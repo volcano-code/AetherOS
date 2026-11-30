@@ -10,12 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloud-ci-\${{ github.workflow }}-\${{ github.ref }}
+  group: cloud-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   contracts:
-    name: Contracts · Python \${{ matrix.python-version }}
+    name: Contracts · Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: \${{ matrix.python-version }}
+          python-version: ${{ matrix.python-version }}
       - name: Verify pinned Hermes submodule metadata
         run: bash scripts/verify_upstream_pin.sh
       - name: Run deterministic contracts

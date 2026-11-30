@@ -11,10 +11,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from aetheros.harness import HarnessSpec
-from aetheros.integrations.hermes import HermesRuntimeAdapter, HermesRuntimeConfig, ModelRoute
-from aetheros.ledger import SQLiteEventStore
-from aetheros.tasks import TaskOrchestrator
+from aetheros.harness import HarnessSpec  # noqa: E402
+from aetheros.integrations.hermes import HermesRuntimeAdapter, HermesRuntimeConfig, ModelRoute  # noqa: E402
+from aetheros.ledger import SQLiteEventStore  # noqa: E402
+from aetheros.tasks import TaskOrchestrator  # noqa: E402
 
 
 async def main() -> int:

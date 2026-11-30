@@ -5,7 +5,6 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 import hashlib
-from typing import Callable
 from uuid import uuid4
 
 from aetheros.harness.schema import HarnessSpec
