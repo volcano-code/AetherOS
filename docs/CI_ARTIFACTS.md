@@ -1,0 +1,13 @@
+# CI artifacts
+
+The cloud CI workflow retains the following artifacts per workflow run:
+
+- **Python package** — wheel and source distribution from the build job.
+- **Runtime dependency manifest** — declared project dependencies extracted from \`pyproject.toml\`.
+- **Environment SBOM** — CycloneDX inventory of the isolated compliance job environment.
+- **License inventory** — package/license/URL inventory for the compliance job environment.
+- **Dependency audit** — pip-audit report for the compliance job environment.
+
+The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
+
+When runtime dependencies are introduced, they must be reflected in \`pyproject.toml\` and the dependency audit must be reviewed for those exact dependencies. A green scan is a point-in-time result, not a permanent guarantee.

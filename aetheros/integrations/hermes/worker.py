@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from contextlib import redirect_stdout
 import json
-import os
 from pathlib import Path
 import sys
 import traceback

@@ -38,7 +38,7 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 
 ## Development
 
-Python 3.12+; current AetherOS control-plane contracts use the standard library.
+Python 3.12+; current AetherOS control-plane contracts use the standard library. Development is cloud-first: GitHub Actions runs the Python matrix, static checks, package build, dependency audit, license inventory, and SBOM generation. See [Cloud Development](docs/CLOUD_DEVELOPMENT.md) and [Release Gates](docs/RELEASE_GATES.md).
 
 ~~~bash
 python -m compileall -q aetheros
@@ -52,6 +52,10 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 ## Phase 1 smoke test
 
 See [Phase 1](docs/PHASE_1.md) for deterministic tests and the explicit live Hermes smoke command. The live command can incur model-provider charges; toolsets are disabled in this integration slice.
+
+## Cloud CI artifacts
+
+Each CI run publishes Python distributions and compliance reports, including the declared runtime dependency manifest, environment license inventory, dependency audit, and CycloneDX SBOM. See [CI Artifacts](docs/CI_ARTIFACTS.md).
 
 ## Architecture and roadmap
 
