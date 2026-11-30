@@ -1,12 +1,21 @@
-name: CI
+name: Cloud CI
 
 on:
   push:
-    branches: [main, develop, "phase0/**", "feat/**"]
+    branches: [main, develop, "phase0/**", "feat/**", "fix/**"]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-ci-\${{ github.workflow }}-\${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   contracts:
+    name: Contracts · Python \${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -16,10 +25,78 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: \${{ matrix.python-version }}
       - name: Verify pinned Hermes submodule metadata
         run: bash scripts/verify_upstream_pin.sh
-      - name: Compile AetherOS
-        run: python -m compileall -q aetheros scripts/aetheros_hermes_smoke.py
-      - name: AetherOS contract and failure-path tests
-        run: python -m unittest discover -s tests -v
+      - name: Run deterministic contracts
+        run: bash scripts/ci/run_contracts.sh
+
+  quality:
+    name: Static quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ruff
+        run: python -m pip install --disable-pip-version-check ruff
+      - name: Check Python correctness
+        run: ruff check --select E4,E7,E9,F aetheros tests scripts
+
+  package:
+    name: Build and install package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install --disable-pip-version-check build
+          python -m build
+      - name: Install wheel in a clean environment
+        run: |
+          python -m venv /tmp/aetheros-wheel-env
+          /tmp/aetheros-wheel-env/bin/python -m pip install --no-deps dist/*.whl
+          cd /tmp
+          /tmp/aetheros-wheel-env/bin/python -c "import aetheros; print(aetheros.__version__)"
+      - name: Upload Python distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: aetheros-python-distributions
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  compliance:
+    name: Dependency, license and SBOM reports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project and reporting tools
+        run: |
+          python -m pip install --disable-pip-version-check .
+          python -m pip install --disable-pip-version-check pip-audit pip-licenses cyclonedx-bom
+      - name: Create report directory and runtime dependency manifest
+        run: |
+          mkdir -p artifacts/compliance
+          python scripts/ci/check_project_metadata.py artifacts/compliance/runtime-dependencies.json
+      - name: Audit installed Python environment
+        run: pip-audit --local --format=json --output=artifacts/compliance/pip-audit.json
+      - name: Inventory installed package licenses
+        run: pip-licenses --format=json --output-file=artifacts/compliance/licenses.json
+      - name: Generate CycloneDX environment SBOM
+        run: cyclonedx-py environment --output-file artifacts/compliance/python-environment.cdx.json
+      - name: Upload compliance reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aetheros-compliance-reports
+          path: artifacts/compliance/*
+          if-no-files-found: warn
+          retention-days: 30

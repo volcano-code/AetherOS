@@ -25,6 +25,10 @@ python -m unittest discover -s tests -v
 - Add deterministic tests for state transitions, authorization, concurrency, crash recovery, and evaluation gates.
 - Preserve upstream and third-party notices when importing source or assets.
 
+## Cloud-first workflow
+
+GitHub is the canonical development and validation environment. Follow [Cloud Development](docs/CLOUD_DEVELOPMENT.md), [Release Gates](docs/RELEASE_GATES.md), and the pull-request template. Do not require local execution for routine code iterations when deterministic cloud tests can cover the change.
+
 ## Pull requests
 
-Use focused branches and include purpose, design, tests, security implications, and migration notes.
+Use focused branches and include purpose, design, tests, security implications, migration notes, and any local-only acceptance gaps. Do not merge without project-owner authorization.
