@@ -28,6 +28,8 @@
 - Do not duplicate Hermes transcript or model/tool loop.
 
 ### Phase 1.2.1 — Hermes dispatch compatibility and Effect Kernel wiring
+
+Design references: [dispatch compatibility and safety gate](docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md), [newer Hermes upstream dispatch notes and pin caveat](docs/HERMES_DISPATCH_UPSTREAM_NOTES.md), and [technology coverage matrix](docs/TECHNOLOGY_COVERAGE.md).
 - [ ] Audit the exact pinned Hermes source call graph for CLI, gateway, cron, plugin, MCP, delegation, terminal, browser, Skills, and memory entry points.
 - [ ] Publish the source-backed Tool Dispatch Compatibility Matrix with exact file/symbol references.
 - [ ] Select one canonical handler-dispatch interception point and prove all supported effect paths converge on it.
