@@ -197,7 +197,8 @@ class DispatchGateway:
         )
         return action
 
-    def issue_permit(self, action: PreparedDispatch, approval: ApprovalRequest) -> DispatchPermit:
+    def validate_approval(self, action: PreparedDispatch, approval: ApprovalRequest) -> None:
+        """Check a host receipt without issuing authority or changing the ledger."""
         self._validate(action)
         if (
             approval.status is not ApprovalStatus.APPROVED
@@ -206,6 +207,9 @@ class DispatchGateway:
             or approval.action_digest != action.action_digest
         ):
             raise DispatchDenied("approval must bind the host approver to this exact action")
+
+    def issue_permit(self, action: PreparedDispatch, approval: ApprovalRequest) -> DispatchPermit:
+        self.validate_approval(action, approval)
         permit = DispatchPermit(action.effect_id, action.action_digest, str(uuid4()))
         self.effects.issue_permit(
             stream_id=action.stream_id,

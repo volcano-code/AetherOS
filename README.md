@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.2.1 registry dispatch slice. An action-bound gateway now wraps explicitly admitted synchronous Hermes registry handlers, with durable one-shot permits, uncertainty handling and an offline probe against the exact upstream pin. The subprocess worker still exposes no model-visible tools; full runtime containment and live connector integration remain pending. The capability registry is in-memory. AetherOS is not a GitHub Fork of Hermes.
+> Status: Phase 1.2.2 reviewed workspace edits. Tasks can present a text-file diff, wait for an exact owner decision, consume a durable permit, and apply the change through a dedicated real Hermes registry worker. Revision conflicts preserve newer edits; uncertain writes are not replayed. Proposals are host-prepared and the AIAgent worker still exposes no model-visible tools. Authentication, persistent capability admission and full runtime containment remain pending. AetherOS is not a GitHub Fork of Hermes.
 
 ## Frozen project decisions
 
@@ -34,6 +34,8 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/security: action-digest-bound approval contract.
 - aetheros/integrations/hermes: isolated AIAgent subprocess adapter and narrow registry handler gateway.
 - aetheros/tasks/orchestrator.py: ledger-backed task execution and recovery.
+- aetheros/tasks/workspace.py: review/approval lifecycle for one scoped workspace change.
+- aetheros/workspaces: revision-checked replacement of explicitly allowed existing text files.
 - tests: deterministic, network-free contract and failure-path tests.
 
 ## Development
@@ -59,6 +61,9 @@ See [Phase 1](docs/PHASE_1.md) for deterministic tests and the explicit live Her
 
 For the implemented authorization boundary and a provider-free probe of the
 real pinned registry, see [Phase 1.2.1 implementation](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md).
+
+For the concrete task-to-worker filesystem flow and its real-file cloud probe,
+see [Phase 1.2.2 workspace worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md).
 
 ## Cloud CI artifacts
 

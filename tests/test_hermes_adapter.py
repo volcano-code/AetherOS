@@ -1,5 +1,6 @@
 import asyncio
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -90,6 +91,27 @@ class HermesAdapterTests(unittest.TestCase):
         with self.assertRaises(HermesExecutionUnknown):
             asyncio.run(self.runtime.run_task(request, on_session_started=started.append))
         self.assertEqual(started, ["fake-hermes-session"])
+
+    def test_configured_virtualenv_interpreter_keeps_its_environment(self):
+        virtualenv = self.hermes_root / "runtime-env"
+        subprocess.run(
+            [sys.executable, "-m", "venv", "--without-pip", str(virtualenv)],
+            check=True, capture_output=True, timeout=30,
+        )
+        executable = virtualenv / "bin" / "python"
+        # The facade reports the actual child prefix, not a host configuration
+        # field. Resolving the executable symlink makes this test fail.
+        source = "import sys\n" + FAKE_HERMES.replace(
+            'self.model = kwargs.get("model") or "fake-default-model"',
+            "self.model = sys.prefix",
+        )
+        (self.hermes_root / "run_agent.py").write_text(source, encoding="utf-8")
+        runtime = HermesRuntimeAdapter(HermesRuntimeConfig(
+            hermes_root=self.hermes_root, python_executable=executable, timeout_seconds=10,
+        ))
+        result = asyncio.run(runtime.run_task(self.request))
+        self.assertEqual(result.model, str(virtualenv))
+        self.assertEqual(runtime.config.python_executable, executable)
 
     def test_unapproved_model_route_is_rejected_before_spawn(self):
         harness = HarnessSpec("other-route", "Prompt.", model_route="unapproved-route")

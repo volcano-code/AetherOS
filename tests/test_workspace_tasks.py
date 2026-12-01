@@ -1,0 +1,416 @@
+"""Task/approval/effect integration with real files and a controllable transport.
+
+The client below replaces only the subprocess boundary. The separate cloud
+probe exercises the actual pinned Hermes registry worker in another process.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+
+from aetheros.capabilities import CapabilityRegistry
+from aetheros.effects import EffectCoordinator, EffectStatus
+from aetheros.effects.gateway import DispatchDenied
+from aetheros.harness import HarnessSpec
+from aetheros.ledger import ConcurrentAppendError, SQLiteEventStore
+from aetheros.ledger.models import canonical_json
+from aetheros.security.approval import ApprovalRequest, decide
+from aetheros.tasks import TaskExecutionError, TaskExecutionUnknown, TaskOrchestrator, TaskState
+from aetheros.tasks.workspace import WorkspaceTaskService
+from aetheros.workspaces.files import ScopedWorkspace, WorkspaceSpec
+
+
+BEFORE = "def add(a, b):\n    return a - b\n"
+AFTER = "def add(a, b):\n    return a + b\n"
+
+
+class ControlledClient:
+    """A trusted host test client, never a model-supplied executor."""
+
+    def __init__(self, workspace):
+        self.workspace = workspace
+        self.session_id = "registry-worker:test-session"
+        self.calls = []
+        self.before_invoke = None
+        self.lose_result = False
+        self.override_result = None
+
+    def invoke(self, arguments):
+        self.calls.append(arguments)
+        if self.before_invoke:
+            self.before_invoke()
+        result = ScopedWorkspace(self.workspace).apply(arguments)
+        if self.lose_result:
+            raise TimeoutError("private transport detail after the write")
+        return self.override_result if self.override_result is not None else result
+
+
+class WorkspaceTaskTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name) / "workspace"
+        self.root.mkdir()
+        self.path = self.root / "example.py"
+        self.path.write_text(BEFORE, encoding="utf-8")
+        self.workspace = WorkspaceSpec(self.root, ("example.py",), "test-workspace")
+        self.client = ControlledClient(self.workspace)
+        self.capabilities = CapabilityRegistry()
+        self.review_capability(True)
+        self.capabilities.pin(self.client.session_id, self.workspace.manifest)
+        self.store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
+        self.tasks = TaskOrchestrator(self.store)
+        self.harness = HarnessSpec("workspace-review", "Prepare only the approved text change.")
+        self.tasks.create_task(
+            user_id="owner", goal="Correct the addition example", harness=self.harness,
+            task_id="workspace-task",
+        )
+        self.service = WorkspaceTaskService(self.tasks, self.client, self.capabilities)
+
+    def tearDown(self):
+        self.store.close()
+        self.temp.cleanup()
+
+    def review_capability(self, approved):
+        manifest = self.workspace.manifest
+        digest = "sha256:" + manifest.digest
+        receipt = decide(
+            ApprovalRequest("capability-review", "owner", digest),
+            actor_id="owner", action_digest=digest, approve=approved,
+        )
+        self.capabilities.review(manifest, approval=receipt)
+
+    def prepare(self, **kwargs):
+        return self.service.prepare(
+            "workspace-task", harness=kwargs.pop("harness", self.harness),
+            path=kwargs.pop("path", "example.py"), replacement=kwargs.pop("replacement", AFTER),
+            expires_at=kwargs.pop("expires_at", datetime.now(timezone.utc) + timedelta(minutes=5)),
+            **kwargs,
+        )
+
+    @staticmethod
+    def approval(proposal, approved=True):
+        request = proposal.approval_request
+        return decide(
+            request, actor_id=request.user_id, action_digest=request.action_digest,
+            approve=approved,
+        )
+
+    def effect(self, proposal):
+        return EffectCoordinator(self.store).get(proposal.action.stream_id, proposal.action.effect_id)
+
+    def test_preparation_presents_diff_and_waits_without_writing_or_starting_worker(self):
+        proposal = self.prepare()
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.WAITING_APPROVAL)
+        self.assertEqual(self.path.read_text(), BEFORE)
+        self.assertEqual(self.client.calls, [])
+        self.assertIn("-    return a - b", proposal.preview.unified_diff)
+        self.assertIn("+    return a + b", proposal.preview.unified_diff)
+        self.assertEqual(proposal.action.scope.hermes_session_id, self.client.session_id)
+        self.assertEqual(proposal.action.scope.harness_digest, self.harness.digest)
+        self.assertEqual(proposal.action.arguments["workspace_digest"], self.workspace.digest)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.INTENT_RECORDED)
+        task_events = self.store.verify_stream("task:workspace-task")
+        self.assertTrue(any(e.event_type == "workspace.change_prepared" for e in task_events))
+        self.assertFalse(any(e.event_type == "execution.session_started" for e in task_events))
+
+    def test_approved_task_consumes_permit_before_real_write_and_completes(self):
+        proposal = self.prepare()
+
+        def check_durable_consume():
+            self.assertEqual(self.effect(proposal).status, EffectStatus.DISPATCH_STARTED)
+            self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.RUNNING)
+
+        self.client.before_invoke = check_durable_consume
+        result = self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(result.status, "applied")
+        self.assertEqual(result.task.state, TaskState.COMPLETED)
+        self.assertEqual(result.effect_id, proposal.action.effect_id)
+        self.assertEqual(self.path.read_text(), AFTER)
+        self.assertEqual(len(self.client.calls), 1)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.SUCCEEDED)
+
+    def test_wrong_or_pending_receipt_leaves_waiting_task_and_file_unchanged(self):
+        proposal = self.prepare()
+        approved = self.approval(proposal)
+        receipts = (
+            proposal.approval_request,
+            replace(approved, user_id="another-owner"),
+            replace(approved, decided_by="another-owner"),
+            replace(approved, action_digest="sha256:" + "0" * 64),
+        )
+        for receipt in receipts:
+            with self.subTest(receipt=receipt):
+                with self.assertRaises((DispatchDenied, TaskExecutionError, ValueError)):
+                    self.service.execute(proposal, receipt)
+                self.assertEqual(self.tasks.get_task("workspace-task").state,
+                                 TaskState.WAITING_APPROVAL)
+                self.assertEqual(self.effect(proposal).status, EffectStatus.INTENT_RECORDED)
+        self.assertEqual(self.client.calls, [])
+        self.assertEqual(self.path.read_text(), BEFORE)
+
+    def test_declined_exact_change_cancels_without_issuing_a_permit(self):
+        proposal = self.prepare()
+        result = self.service.execute(proposal, self.approval(proposal, approved=False))
+        self.assertEqual(result.status, "denied")
+        self.assertEqual(result.task.state, TaskState.CANCELLED)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.INTENT_RECORDED)
+        self.assertEqual(self.client.calls, [])
+        self.assertEqual(self.path.read_text(), BEFORE)
+
+    def test_expired_approval_is_rejected_without_resuming_the_task(self):
+        proposal = self.prepare()
+
+        class FutureTime(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return proposal.action.expires_at + timedelta(seconds=1)
+
+        with patch("aetheros.effects.gateway.datetime", FutureTime):
+            with self.assertRaises((DispatchDenied, TaskExecutionError, ValueError)):
+                self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(self.client.calls, [])
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.WAITING_APPROVAL)
+
+    def test_wrong_harness_and_unadmitted_path_do_not_start_an_execution(self):
+        wrong = HarnessSpec("different-harness", "Different instructions.")
+        with self.assertRaises((TaskExecutionError, ValueError)):
+            self.prepare(harness=wrong)
+        with self.assertRaises((TaskExecutionError, ValueError, PermissionError)):
+            self.prepare(path="unadmitted.py")
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.CREATED)
+        events = self.store.verify_stream("task:workspace-task")
+        self.assertFalse(any(e.event_type.startswith("execution.") for e in events))
+        self.assertEqual(self.client.calls, [])
+
+    def test_repreparing_a_waiting_task_cannot_replace_the_pending_action(self):
+        proposal = self.prepare()
+        events = self.store.verify_stream("task:workspace-task")
+        with self.assertRaises((TaskExecutionError, ValueError)):
+            self.prepare(replacement="unapproved replacement\n")
+        self.assertEqual(self.store.verify_stream("task:workspace-task"), events)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.INTENT_RECORDED)
+
+    def test_created_to_planned_gap_cannot_steal_a_competing_waiting_proposal(self):
+        second_store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
+        second_tasks = TaskOrchestrator(second_store)
+        second_service = WorkspaceTaskService(second_tasks, self.client, self.capabilities)
+        original_transition = self.tasks._transition
+        winning_proposals = []
+
+        def transition_then_interleave(task_id, target, **kwargs):
+            result = original_transition(task_id, target, **kwargs)
+            if target is TaskState.PLANNED:
+                # Another connection takes the task through RUNNING all the
+                # way to WAITING_APPROVAL before the first preparer re-reads.
+                winning_proposals.append(second_service.prepare(
+                    task_id, harness=self.harness, path="example.py", replacement=AFTER,
+                    expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+                ))
+                self.assertEqual(second_tasks.get_task(task_id).state, TaskState.WAITING_APPROVAL)
+            return result
+
+        try:
+            with patch.object(self.tasks, "_transition", side_effect=transition_then_interleave):
+                with self.assertRaises(TaskExecutionError):
+                    self.prepare(replacement="# losing preparer must not replace the review\n")
+            self.assertEqual(len(winning_proposals), 1)
+            events = self.store.verify_stream("task:workspace-task")
+            started = [event for event in events if event.event_type == "execution.started"]
+            prepared = [event for event in events if event.event_type == "workspace.change_prepared"]
+            self.assertEqual(len(started), 1)
+            self.assertEqual(len(prepared), 1)
+            self.assertEqual(prepared[0].payload["effect_id"], winning_proposals[0].action.effect_id)
+            self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.WAITING_APPROVAL)
+            self.assertEqual(self.path.read_text(), BEFORE)
+            self.assertEqual(self.client.calls, [])
+        finally:
+            second_store.close()
+
+    def test_post_approval_external_edit_is_preserved_as_definite_conflict(self):
+        proposal = self.prepare()
+        outside_edit = "# Human revision after review\n"
+        self.path.write_text(outside_edit)
+        result = self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(result.status, "rejected")
+        self.assertEqual(result.task.state, TaskState.FAILED)
+        self.assertEqual(self.path.read_text(), outside_edit)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.FAILED)
+        self.assertEqual(len(self.client.calls), 1)
+
+    def test_lost_ack_after_write_is_unknown_and_cannot_replay(self):
+        proposal = self.prepare()
+        self.client.lose_result = True
+        with self.assertRaises(TaskExecutionUnknown):
+            self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(self.path.read_text(), AFTER)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.UNKNOWN)
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.FAILED)
+        with self.assertRaises((TaskExecutionError, DispatchDenied, ValueError)):
+            self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(len(self.client.calls), 1)
+
+    def test_completed_change_cannot_be_executed_again(self):
+        proposal = self.prepare()
+        approved = self.approval(proposal)
+        self.service.execute(proposal, approved)
+        self.path.write_text("# A later authorized edit\n")
+        with self.assertRaises((TaskExecutionError, DispatchDenied, ValueError)):
+            self.service.execute(proposal, approved)
+        self.assertEqual(self.path.read_text(), "# A later authorized edit\n")
+        self.assertEqual(len(self.client.calls), 1)
+
+    def test_revoked_capability_prevents_dispatch_of_a_waiting_change(self):
+        proposal = self.prepare()
+        self.review_capability(False)
+        with self.assertRaises((TaskExecutionError, DispatchDenied, RuntimeError)):
+            self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(self.path.read_text(), BEFORE)
+        self.assertEqual(self.client.calls, [])
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.WAITING_APPROVAL)
+
+    def test_worker_identity_drift_cannot_reuse_the_pending_proposal(self):
+        proposal = self.prepare()
+        self.client.session_id = "registry-worker:another-session"
+        with self.assertRaises((TaskExecutionError, DispatchDenied, RuntimeError, ValueError)):
+            self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(self.path.read_text(), BEFORE)
+        self.assertEqual(self.client.calls, [])
+
+    def test_changed_action_even_with_new_receipt_does_not_match_durable_proposal(self):
+        proposal = self.prepare()
+        edited = proposal.action.copy_arguments()
+        edited["edit"]["replacement"] = "# changed after preparation\n"
+        forged = replace(proposal, action=replace(proposal.action, arguments=edited))
+        with self.assertRaises((TaskExecutionError, DispatchDenied, RuntimeError, ValueError)):
+            self.service.execute(forged, self.approval(forged))
+        self.assertEqual(self.path.read_text(), BEFORE)
+        self.assertEqual(self.client.calls, [])
+
+    def test_forged_review_display_or_digest_is_rejected(self):
+        proposal = self.prepare()
+        variants = {
+            "unified_diff": "No changes need review.\n",
+            "before_digest": "0" * 64,
+            "after_digest": "1" * 64,
+            "workspace_digest": "2" * 64,
+        }
+        for field, value in variants.items():
+            with self.subTest(field=field):
+                forged = replace(proposal, preview=replace(proposal.preview, **{field: value}))
+                with self.assertRaises((TaskExecutionError, DispatchDenied, ValueError)):
+                    self.service.execute(forged, self.approval(forged))
+        self.assertEqual(self.path.read_text(), BEFORE)
+        self.assertEqual(self.client.calls, [])
+
+    def test_pending_proposal_cannot_be_transferred_to_another_waiting_task(self):
+        first = self.prepare()
+        self.tasks.create_task(
+            user_id="owner", goal="A separately reviewed operation", harness=self.harness,
+            task_id="other-task",
+        )
+        second = self.service.prepare(
+            "other-task", harness=self.harness, path="example.py", replacement=AFTER,
+            expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+        )
+        forged = replace(first, action=replace(first.action, scope=replace(
+            first.action.scope, task_id="other-task",
+            execution_id=second.action.scope.execution_id,
+        )))
+        with self.assertRaises((TaskExecutionError, DispatchDenied, ValueError)):
+            self.service.execute(forged, self.approval(forged))
+        self.assertEqual(self.path.read_text(), BEFORE)
+        self.assertEqual(self.client.calls, [])
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.WAITING_APPROVAL)
+        self.assertEqual(self.tasks.get_task("other-task").state, TaskState.WAITING_APPROVAL)
+
+    def test_malformed_success_evidence_after_write_is_unknown(self):
+        proposal = self.prepare()
+        self.client.override_result = {"status": "applied"}
+        with self.assertRaises(TaskExecutionUnknown):
+            self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(self.path.read_text(), AFTER)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.UNKNOWN)
+        self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.FAILED)
+
+    def test_restart_does_not_replay_a_write_with_lost_acknowledgement(self):
+        proposal = self.prepare()
+        self.client.lose_result = True
+        with self.assertRaises(TaskExecutionUnknown):
+            self.service.execute(proposal, self.approval(proposal))
+        self.store.close()
+        self.store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
+        self.tasks = TaskOrchestrator(self.store)
+        self.service = WorkspaceTaskService(self.tasks, self.client, self.capabilities)
+        with self.assertRaises((TaskExecutionError, DispatchDenied, ValueError)):
+            self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(self.path.read_text(), AFTER)
+        self.assertEqual(len(self.client.calls), 1)
+        self.assertEqual(self.effect(proposal).status, EffectStatus.UNKNOWN)
+
+    def test_preview_and_file_contents_do_not_enter_task_or_effect_ledger(self):
+        secret_before = "SECRET_SOURCE_BEFORE_9284\n"
+        secret_after = "SECRET_SOURCE_AFTER_6745\n"
+        self.path.write_text(secret_before)
+        proposal = self.prepare(replacement=secret_after)
+        self.service.execute(proposal, self.approval(proposal))
+        payloads = [canonical_json(e.payload) for stream in (
+            "task:workspace-task", proposal.action.stream_id,
+        ) for e in self.store.verify_stream(stream)]
+        serialized = "\n".join(payloads)
+        self.assertNotIn(secret_before.strip(), serialized)
+        self.assertNotIn(secret_after.strip(), serialized)
+        self.assertNotIn(proposal.preview.unified_diff, serialized)
+
+    def test_retained_review_can_resume_after_host_store_reopens(self):
+        proposal = self.prepare()
+        self.store.close()
+        self.store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
+        self.tasks = TaskOrchestrator(self.store)
+        self.service = WorkspaceTaskService(self.tasks, self.client, self.capabilities)
+        result = self.service.execute(proposal, self.approval(proposal))
+        self.assertEqual(result.task.state, TaskState.COMPLETED)
+        self.assertEqual(self.path.read_text(), AFTER)
+
+    def test_concurrent_services_cannot_dispatch_one_pending_change_twice(self):
+        proposal = self.prepare()
+        approved = self.approval(proposal)
+        barrier = threading.Barrier(2)
+        second_store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
+        second_tasks = TaskOrchestrator(second_store)
+        second_service = WorkspaceTaskService(second_tasks, self.client, self.capabilities)
+        original_first = self.tasks._transition
+        original_second = second_tasks._transition
+
+        def synchronized(original):
+            def transition(task_id, target, **kwargs):
+                if target is TaskState.RUNNING:
+                    barrier.wait(timeout=5)
+                return original(task_id, target, **kwargs)
+            return transition
+
+        def execute(service):
+            try:
+                return service.execute(proposal, approved).status
+            except (TaskExecutionError, DispatchDenied, ConcurrentAppendError, ValueError):
+                return "denied"
+
+        try:
+            with patch.object(self.tasks, "_transition", side_effect=synchronized(original_first)), \
+                    patch.object(second_tasks, "_transition", side_effect=synchronized(original_second)), \
+                    ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(execute, (self.service, second_service)))
+            self.assertCountEqual(results, ["applied", "denied"])
+            self.assertEqual(len(self.client.calls), 1)
+            self.assertEqual(self.path.read_text(), AFTER)
+            self.assertEqual(self.effect(proposal).status, EffectStatus.SUCCEEDED)
+        finally:
+            second_store.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
