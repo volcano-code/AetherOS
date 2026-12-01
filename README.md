@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1 integration slice. A subprocess adapter now invokes the pinned Hermes AIAgent public facade; the ledger-backed TaskOrchestrator correlates task, execution, Hermes session, and Harness identities. Model-visible toolsets remain disabled until the Effect Kernel is wired into Hermes tool dispatch. The capability registry is currently in-memory. AetherOS is not a GitHub Fork of Hermes.
+> Status: Phase 1.2.1 registry dispatch slice. An action-bound gateway now wraps explicitly admitted synchronous Hermes registry handlers, with durable one-shot permits, uncertainty handling and an offline probe against the exact upstream pin. The subprocess worker still exposes no model-visible tools; full runtime containment and live connector integration remain pending. The capability registry is in-memory. AetherOS is not a GitHub Fork of Hermes.
 
 ## Frozen project decisions
 
@@ -26,19 +26,23 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 ## Repository layout
 
 - aetheros/ledger: event records, SQLite store, integrity verification, replay, and projections.
-- aetheros/effects: Effect Sandwich state machine and one-shot permit contracts.
+- aetheros/effects: Effect Sandwich state machine, host-bound dispatch gateway, and one-shot permits.
 - aetheros/capabilities: capability manifests, exact-digest trust, and session pins.
 - aetheros/tasks: task domain state transitions.
 - aetheros/harness: immutable, content-addressed Harness specifications.
 - aetheros/rsi: baseline promotion gates and two-level Playbook evolution.
 - aetheros/security: action-digest-bound approval contract.
-- aetheros/integrations/hermes: isolated subprocess adapter and worker around Hermes AIAgent.
+- aetheros/integrations/hermes: isolated AIAgent subprocess adapter and narrow registry handler gateway.
 - aetheros/tasks/orchestrator.py: ledger-backed task execution and recovery.
 - tests: deterministic, network-free contract and failure-path tests.
 
 ## Development
 
 Python 3.12+; current AetherOS control-plane contracts use the standard library. Development is cloud-first: GitHub Actions runs the Python matrix, static checks, package build, dependency audit, license inventory, and SBOM generation. See [Cloud Development](docs/CLOUD_DEVELOPMENT.md) and [Release Gates](docs/RELEASE_GATES.md).
+
+The pinned Hermes runtime targets Python 3.14 in its own environment. CI tests
+the real registry seam separately on 3.14 with its minimal import dependency;
+this does not run the complete Hermes runtime or upstream suite.
 
 ~~~bash
 python -m compileall -q aetheros
@@ -52,6 +56,9 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 ## Phase 1 smoke test
 
 See [Phase 1](docs/PHASE_1.md) for deterministic tests and the explicit live Hermes smoke command. The live command can incur model-provider charges; toolsets are disabled in this integration slice.
+
+For the implemented authorization boundary and a provider-free probe of the
+real pinned registry, see [Phase 1.2.1 implementation](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md).
 
 ## Cloud CI artifacts
 

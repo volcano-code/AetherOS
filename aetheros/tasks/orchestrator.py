@@ -15,8 +15,12 @@ from aetheros.integrations.hermes.adapter import (
     HermesRuntime,
     HermesRuntimeError,
 )
-from aetheros.ledger import GENESIS_HASH, SQLiteEventStore
-from aetheros.ledger.projections import replay_task_projection
+from aetheros.ledger import ConcurrentAppendError, GENESIS_HASH, SQLiteEventStore
+from aetheros.ledger.projections import (
+    TaskProjection,
+    reduce_task_projection,
+    replay_task_projection,
+)
 from aetheros.tasks.models import Task, TaskState, transition
 
 
@@ -99,29 +103,56 @@ class TaskOrchestrator:
         events = self.store.verify_stream(stream_id)
         return events[-1].event_hash if events else GENESIS_HASH
 
-    def _append(self, task_id: str, event_type: str, payload: dict, *, actor_id: str | None = None) -> None:
+    def _append(
+        self, task_id: str, event_type: str, payload: dict, *,
+        actor_id: str | None = None, expected_previous_hash: str | None = None,
+    ) -> None:
         stream_id = self.stream_id(task_id)
         self.store.append(
             stream_id=stream_id,
             event_type=event_type,
             actor_id=actor_id or self.actor_id,
             payload=payload,
-            expected_previous_hash=self._last_hash(stream_id),
+            expected_previous_hash=(
+                self._last_hash(stream_id)
+                if expected_previous_hash is None else expected_previous_hash
+            ),
         )
 
-    def _transition(self, task_id: str, target: TaskState) -> Task:
-        task = self.get_task(task_id)
+    @staticmethod
+    def _project_task(events) -> Task | None:
+        projection = TaskProjection()
+        for event in events:
+            projection = reduce_task_projection(projection, event)
+        return projection.task
+
+    def _transition(
+        self, task_id: str, target: TaskState, *, actor_id: str | None = None,
+        expected_previous_hash: str | None = None, reason_code: str | None = None,
+    ) -> Task:
+        events = self.store.verify_stream(self.stream_id(task_id))
+        task = self._project_task(events)
+        last_hash = events[-1].event_hash if events else GENESIS_HASH
+        if expected_previous_hash is not None and last_hash != expected_previous_hash:
+            raise ConcurrentAppendError("task changed since recovery was evaluated")
         if task is None:
             raise TaskNotFoundError(task_id)
         next_task = transition(task, target)
+        payload = {
+            "task_id": task_id,
+            "from_state": task.state.value,
+            "to_state": next_task.state.value,
+        }
+        if reason_code is not None:
+            payload["reason_code"] = reason_code
         self._append(
             task_id,
             "task.state_changed",
-            {
-                "task_id": task_id,
-                "from_state": task.state.value,
-                "to_state": next_task.state.value,
-            },
+            payload,
+            actor_id=actor_id,
+            # The compare-and-append token must describe the same snapshot that
+            # was validated above, never a fresh read after that validation.
+            expected_previous_hash=last_hash,
         )
         result = self.get_task(task_id)
         assert result is not None
@@ -264,14 +295,26 @@ class TaskOrchestrator:
         if task is not None and task.state is TaskState.RUNNING:
             self._transition(task_id, TaskState.FAILED)
 
-    def recover_incomplete_task(self, task_id: str, *, actor_id: str = "recovery") -> Task:
-        """Mark an orphaned RUNNING execution UNKNOWN; never silently replay it."""
-        task = self.get_task(task_id)
+    def recover_incomplete_task(
+        self, task_id: str, *, actor_id: str = "recovery", orphan_confirmed: bool = False,
+    ) -> Task:
+        """Recover a host-confirmed orphan without replaying its execution.
+
+        The caller must stop or fence the old worker before setting
+        ``orphan_confirmed=True``. A RUNNING ledger record alone cannot prove
+        that the worker is dead. This method does not implement worker leases.
+        """
+        if orphan_confirmed is not True:
+            raise TaskExecutionError("recovery requires confirmation that the old worker is stopped")
+        if not actor_id.strip():
+            raise ValueError("actor_id must be non-empty")
+        events = self.store.verify_stream(self.stream_id(task_id))
+        task = self._project_task(events)
         if task is None:
             raise TaskNotFoundError(task_id)
         if task.state is not TaskState.RUNNING:
             raise TaskExecutionError(f"task is not running: {task.state.value}")
-        events = self.store.verify_stream(self.stream_id(task_id))
+        last_hash = events[-1].event_hash
         active_execution: str | None = None
         session_id: str | None = None
         terminal_types = {"execution.completed", "execution.failed", "execution.unknown"}
@@ -293,9 +336,24 @@ class TaskOrchestrator:
         if active_execution is None:
             terminal = terminal_by_id.get(latest_execution or "")
             if terminal == "execution.completed":
-                return self._transition(task_id, TaskState.COMPLETED)
+                return self._transition(
+                    task_id, TaskState.COMPLETED, actor_id=actor_id,
+                    expected_previous_hash=last_hash,
+                )
             if terminal in {"execution.failed", "execution.unknown"}:
-                return self._transition(task_id, TaskState.FAILED)
+                return self._transition(
+                    task_id, TaskState.FAILED, actor_id=actor_id,
+                    expected_previous_hash=last_hash,
+                )
+            if not any(event.event_type.startswith("execution.") for event in events):
+                # execute_task persists execution.started before invoking the
+                # runtime. A crash in the earlier RUNNING transition gap has no
+                # execution to reconcile; fail the task without inventing one.
+                return self._transition(
+                    task_id, TaskState.FAILED, actor_id=actor_id,
+                    expected_previous_hash=last_hash,
+                    reason_code="orphan_before_execution_started",
+                )
             raise TaskExecutionError("RUNNING task has no non-terminal execution record")
         self._append(
             task_id,
@@ -307,5 +365,6 @@ class TaskOrchestrator:
                 "reason_code": "process_restart_recovery",
             },
             actor_id=actor_id,
+            expected_previous_hash=last_hash,
         )
-        return self._transition(task_id, TaskState.FAILED)
+        return self._transition(task_id, TaskState.FAILED, actor_id=actor_id)

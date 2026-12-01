@@ -23,7 +23,7 @@ AetherOS development is cloud-first. GitHub is the canonical source of truth for
 3. **Package** — build wheel/sdist, install the wheel, and import the installed package outside the checkout.
 4. **Compliance** — dependency vulnerability audit, license inventory, and CycloneDX SBOM artifact.
 5. **Upstream provenance** — verify the Hermes submodule URL and exact pinned gitlink SHA without downloading the submodule.
-6. **Integration** — fake Hermes subprocess tests run in CI; live Hermes/model tests remain opt-in and local-only.
+6. **Integration** — fake Hermes subprocess tests run in the control-plane matrix. A separate Python 3.14 job initializes the exact Hermes gitlink, installs only `ruamel.yaml==0.18.16`, and probes real registry dispatch without providers or plugin discovery. Full upstream and live-model tests remain separate opt-in acceptance, not claims made by this probe.
 
 ## Reproducibility
 

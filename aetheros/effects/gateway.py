@@ -1,0 +1,281 @@
+"""Host-owned, action-bound dispatch over the durable Effect Coordinator.
+
+This is an internal API for a trusted host, not an authentication service. The
+host resolves identity and reviews capability pins before constructing a scope;
+model arguments and tool results cannot supply that authority. Every invocation
+requires an explicit decision receipt and a durable, one-use permit.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from enum import StrEnum
+import hashlib
+import json
+import re
+from typing import Any
+from uuid import uuid4
+
+from aetheros.ledger import SQLiteEventStore
+from aetheros.ledger.models import canonical_json, freeze_json, utc_timestamp
+from aetheros.security.approval import ApprovalRequest, ApprovalStatus
+
+from .coordinator import EffectCoordinator
+from .models import EffectStatus
+
+MAX_ARGUMENT_BYTES = 64 * 1024
+_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+
+
+class DispatchDenied(RuntimeError):
+    """No handler was authorized by this dispatch request."""
+
+
+class DispatchOutcomeUnknown(RuntimeError):
+    """Dispatch started but a terminal effect outcome could not be confirmed."""
+
+
+class Outcome(StrEnum):
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+    UNKNOWN = "unknown"
+
+
+def _identifier(value: str, name: str) -> None:
+    if not isinstance(value, str) or not value.strip() or len(value) > 256:
+        raise ValueError(f"{name} must be a non-empty string of at most 256 characters")
+    if any(ord(char) < 32 for char in value):
+        raise ValueError(f"{name} must not contain control characters")
+
+
+def _digest(value: str, name: str) -> None:
+    if not isinstance(value, str) or _DIGEST.fullmatch(value) is None:
+        raise ValueError(f"{name} must be a lowercase SHA-256 hex digest")
+
+
+def content_digest(value: Any) -> str:
+    """Digest the project's deterministic JSON profile; never stringify objects."""
+    return hashlib.sha256(canonical_json(value).encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class DispatchScope:
+    principal_id: str
+    approver_id: str
+    task_id: str
+    execution_id: str
+    hermes_session_id: str
+    profile_id: str
+    harness_digest: str
+    origin: str
+
+    def __post_init__(self) -> None:
+        for name, value in asdict(self).items():
+            _identifier(value, name)
+        _digest(self.harness_digest, "harness_digest")
+
+
+@dataclass(frozen=True, slots=True)
+class ToolIdentity:
+    name: str
+    schema_digest: str
+    capability_digest: str
+
+    def __post_init__(self) -> None:
+        _identifier(self.name, "tool name")
+        _digest(self.schema_digest, "schema_digest")
+        _digest(self.capability_digest, "capability_digest")
+
+
+@dataclass(frozen=True, slots=True)
+class PreparedDispatch:
+    effect_id: str
+    scope: DispatchScope
+    tool: ToolIdentity
+    arguments: Mapping[str, Any]
+    expires_at: datetime
+
+    def __post_init__(self) -> None:
+        _identifier(self.effect_id, "effect_id")
+        if not isinstance(self.scope, DispatchScope) or not isinstance(self.tool, ToolIdentity):
+            raise TypeError("dispatch requires a typed host scope and tool identity")
+        if not isinstance(self.arguments, Mapping):
+            raise TypeError("tool arguments must be an object")
+        encoded = canonical_json(self.arguments)
+        if len(encoded.encode("utf-8")) > MAX_ARGUMENT_BYTES:
+            raise ValueError("tool arguments exceed the 64 KiB dispatch limit")
+        # Validate non-finite values before freezing; make caller mutation harmless.
+        object.__setattr__(self, "arguments", freeze_json(json.loads(encoded)))
+        if not isinstance(self.expires_at, datetime):
+            raise TypeError("expires_at must be a timezone-aware datetime")
+        utc_timestamp(self.expires_at)
+        object.__setattr__(self, "expires_at", self.expires_at.astimezone(timezone.utc))
+
+    @property
+    def stream_id(self) -> str:
+        # Each effect has its own CAS stream; unrelated task events cannot prevent
+        # a successful handler from recording its settlement.
+        return f"effect:{self.effect_id}"
+
+    @property
+    def action_digest(self) -> str:
+        return "sha256:" + content_digest({
+            "version": "aetheros.dispatch.v1",
+            "effect_id": self.effect_id,
+            "stream_id": self.stream_id,
+            "scope": asdict(self.scope),
+            "tool": asdict(self.tool),
+            "arguments": self.arguments,
+            "expires_at": utc_timestamp(self.expires_at),
+        })
+
+    def copy_arguments(self) -> dict[str, Any]:
+        return json.loads(canonical_json(self.arguments))
+
+
+@dataclass(frozen=True, slots=True)
+class DispatchPermit:
+    effect_id: str
+    action_digest: str
+    permit_id: str
+
+
+class DispatchGateway:
+    """Consume authority durably before invoking one trusted, synchronous handler.
+
+    A result classifier belongs to the reviewed tool adapter, never to the model.
+    It may declare FAILED only with evidence of a definite failure. Generic error
+    strings, timeouts and transport errors must classify as UNKNOWN. This class
+    neither retries calls nor claims provider-level exactly-once execution.
+    """
+
+    def __init__(
+        self,
+        store: SQLiteEventStore,
+        scope: DispatchScope,
+        *,
+        clock: Callable[[], datetime] | None = None,
+    ) -> None:
+        if not isinstance(scope, DispatchScope):
+            raise TypeError("scope must be supplied by the trusted host")
+        self.effects = EffectCoordinator(store)
+        self.scope = scope
+        self._clock = clock or (lambda: datetime.now(timezone.utc))
+
+    def _validate(self, action: PreparedDispatch) -> None:
+        if action.scope != self.scope:
+            raise DispatchDenied("dispatch scope does not match the host identity")
+        now = self._clock()
+        utc_timestamp(now)
+        if now >= action.expires_at:
+            raise DispatchDenied("dispatch approval window expired")
+
+    def prepare(
+        self,
+        tool: ToolIdentity,
+        arguments: Mapping[str, Any],
+        *,
+        expires_at: datetime,
+        effect_id: str | None = None,
+    ) -> PreparedDispatch:
+        action = PreparedDispatch(effect_id or str(uuid4()), self.scope, tool, arguments, expires_at)
+        self._validate(action)
+        self.effects.record_intent(
+            stream_id=action.stream_id,
+            effect_id=action.effect_id,
+            action_digest=action.action_digest,
+            actor_id=self.scope.principal_id,
+            context={
+                **asdict(self.scope),
+                "tool_name": tool.name,
+                "schema_digest": tool.schema_digest,
+                "capability_digest": tool.capability_digest,
+                "expires_at": utc_timestamp(action.expires_at),
+            },
+        )
+        return action
+
+    def issue_permit(self, action: PreparedDispatch, approval: ApprovalRequest) -> DispatchPermit:
+        self._validate(action)
+        if (
+            approval.status is not ApprovalStatus.APPROVED
+            or approval.user_id != self.scope.approver_id
+            or approval.decided_by != self.scope.approver_id
+            or approval.action_digest != action.action_digest
+        ):
+            raise DispatchDenied("approval must bind the host approver to this exact action")
+        permit = DispatchPermit(action.effect_id, action.action_digest, str(uuid4()))
+        self.effects.issue_permit(
+            stream_id=action.stream_id,
+            effect_id=action.effect_id,
+            action_digest=permit.action_digest,
+            permit_id=permit.permit_id,
+            approval=approval,
+        )
+        return permit
+
+    def dispatch(
+        self,
+        action: PreparedDispatch,
+        permit: DispatchPermit,
+        invoke: Callable[[dict[str, Any]], Any],
+        *,
+        classify_result: Callable[[Any], Outcome],
+    ) -> Any:
+        self._validate(action)
+        if (
+            not isinstance(permit, DispatchPermit)
+            or permit.effect_id != action.effect_id
+            or permit.action_digest != action.action_digest
+        ):
+            raise DispatchDenied("permit does not match the exact prepared action")
+        # No handler is called if the durable CAS fails, including a competing
+        # process consuming this permit. Do not retry the entire operation.
+        self.effects.begin_dispatch(
+            stream_id=action.stream_id,
+            effect_id=action.effect_id,
+            action_digest=action.action_digest,
+            permit_id=permit.permit_id,
+            dispatcher_id=self.scope.principal_id,
+        )
+        try:
+            # Recheck after potentially waiting for SQLite. An expired consumed
+            # permit stays non-replayable, even though no handler was called.
+            self._validate(action)
+            result = invoke(action.copy_arguments())
+            outcome = classify_result(result)
+            if not isinstance(outcome, Outcome) or outcome is Outcome.UNKNOWN:
+                raise DispatchOutcomeUnknown("handler did not confirm a terminal outcome")
+            result_digest = "sha256:" + content_digest(result)
+            self.effects.settle(
+                stream_id=action.stream_id,
+                effect_id=action.effect_id,
+                outcome=outcome.value,
+                actor_id=self.scope.principal_id,
+                result_digest=result_digest,
+            )
+            return result
+        except BaseException as exc:
+            # Includes cancellation/interrupts and settlement failure after the
+            # effect may have happened. If storage is unavailable, the durable
+            # dispatch_started marker still prevents reuse after restart.
+            try:
+                snapshot = self.effects.get(action.stream_id, action.effect_id)
+                if snapshot is not None and snapshot.status is EffectStatus.DISPATCH_STARTED:
+                    self.effects.mark_unknown(
+                        stream_id=action.stream_id,
+                        effect_id=action.effect_id,
+                        actor_id=self.scope.principal_id,
+                        reason_code="handler_or_settlement_unconfirmed",
+                    )
+            except Exception:
+                pass
+            if not isinstance(exc, Exception):
+                raise
+            # Do not pass arbitrary tool exception text (possibly secrets) into
+            # Hermes' error logger, the ledger, or the model-visible response.
+            raise DispatchOutcomeUnknown(
+                "dispatch outcome is unconfirmed; reconcile before any new attempt"
+            ) from None

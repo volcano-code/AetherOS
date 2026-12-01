@@ -10,9 +10,11 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 - The Event Ledger stores task/effect metadata and digests, not credentials, raw secrets, or unbounded tool arguments.
 - A dispatch-started event consumes the one-shot permit before an external call. If the outcome is uncertain, the effect becomes UNKNOWN and must not be automatically replayed.
 - AetherOS does not claim exactly-once semantics for arbitrary external APIs. Use provider idempotency keys and reconciliation where available.
-- The current Effect Coordinator is a tested control-plane contract and is not yet wired into live Hermes tool dispatch.
+- The Effect Coordinator is wired into explicitly admitted synchronous registry handlers and tested offline against pinned Hermes source. The default Agent worker still exposes no tools; inline, direct-MCP, connector, child-agent and non-tool host paths are not protected by that narrow adapter.
 - Capability manifests are declarations and trust/version metadata. They are not OS sandbox enforcement and do not isolate arbitrary in-process plugin code.
 - Capability Registry persistence and authenticated principal integration are not complete in this phase.
+- Dispatch identity and approval receipts are supplied by a trusted host. Capability review is rechecked per dispatch, but receipt objects are not authentication and in-process checks are not protection against malicious Python. Registry configuration must be frozen before concurrent calls.
+- Task recovery requires the host to stop or fence the previous worker first; a RUNNING record alone does not prove the worker is dead.
 - Session learning cannot automatically publish a global Playbook. Cross-task promotion requires independent evaluation and explicit human approval.
 - No agent may autonomously modify Python source, model weights, security policy, approval rules, or permission boundaries.
 - Harness and Playbook candidates are declarative data; candidate content is never executed as code by the RSI evaluator.

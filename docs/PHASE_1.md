@@ -9,10 +9,10 @@ Run one real Hermes AIAgent turn through the AetherOS control plane, with task i
 - A subprocess adapter around the pinned Hermes public `run_agent.AIAgent` facade.
 - A dedicated child worker using the configured Hermes Python interpreter and Hermes checkout.
 - Operator-approved model-route allowlisting; a Harness cannot introduce arbitrary providers/models.
-- Tools are intentionally disabled (`enabled_toolsets=[]`) in this first slice. This avoids ungoverned external side effects until the Effect Kernel is integrated into Hermes tool dispatch.
+- Model-visible tools are intentionally disabled (`enabled_toolsets=[]`) until all required execution boundaries are governed. Empty toolsets do not sandbox imports or non-tool host features.
 - Hermes memory and context-file loading are disabled in this first controlled smoke path; Personal Memory integration is a later phase.
 - A ledger-backed TaskOrchestrator that persists task creation, planning/running/completion/failure, execution start, Hermes session start, and terminal execution facts.
-- Recovery of orphaned RUNNING tasks as UNKNOWN/FAILED; no automatic replay.
+- Recovery of host-confirmed orphaned RUNNING tasks as UNKNOWN/FAILED; no automatic replay. Stop or fence the old worker before calling `recover_incomplete_task(..., orphan_confirmed=True)`.
 - A deterministic fake-Hermes subprocess test, requiring no model credentials or network access.
 - An explicit, billable local Hermes smoke script.
 
@@ -45,7 +45,7 @@ Hermes remains the only Agent Runtime. AetherOS does not implement an LLM loop o
 Construct `HermesRuntimeConfig` with:
 
 - `hermes_root`: path to the checked-out `vendor/hermes` directory.
-- `python_executable`: Python interpreter from the Hermes PM environment (not necessarily the AetherOS virtualenv).
+- `python_executable`: interpreter from the separately provisioned Hermes environment (Python 3.14 for the current pin, independent of the AetherOS virtualenv).
 - `hermes_home`: optional Hermes user-data directory. If omitted, the child inherits the normal Hermes home resolution.
 - `model_routes`: explicit allowlist mapping Harness route names to `ModelRoute(provider, model)`.
 - `timeout_seconds` and `max_iterations`: bounded execution settings.
@@ -84,4 +84,4 @@ If the provider/model are already selected by Hermes configuration, the last two
 - A worker timeout or failure after a Hermes session starts is recorded as UNKNOWN. It is not automatically retried.
 - AetherOS records the response digest, not the raw response body, in the ledger.
 - The local Event Ledger remains tamper-evident, not tamper-proof.
-- The live Hermes smoke test and upstream Hermes test suite must be run in the user's configured local Hermes environment; GitHub CI only runs deterministic fake-runtime tests.
+- GitHub CI runs fake-runtime contracts and a separate real pinned-registry probe. Full upstream tests and live provider smoke remain separate acceptance steps in a compatible Hermes environment; the user's profile, hardware and local permissions require later workstation acceptance.

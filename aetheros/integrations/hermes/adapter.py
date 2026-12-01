@@ -2,8 +2,9 @@
 
 The adapter runs Hermes in its own Python process. This avoids mixing Hermes'
 large module namespace and dependency environment into the AetherOS API process.
-Phase 1 deliberately exposes no toolsets: live external effects remain disabled
-until the Effect Kernel is wired into the actual Hermes dispatch boundary.
+Phase 1 deliberately exposes no model-visible toolsets until the required
+execution boundaries are governed. Empty toolsets do not sandbox Hermes imports
+or every non-tool host feature.
 """
 
 from __future__ import annotations
@@ -129,9 +130,9 @@ class HermesRuntimeAdapter:
     checkout. The model route is selected from an operator-supplied allowlist;
     Harness data cannot introduce arbitrary provider/model endpoints.
 
-    Toolsets are intentionally fixed to an empty list in this first integration
-    slice. This prevents ungoverned external side effects before the AetherOS
-    Effect Kernel is connected to Hermes tool dispatch.
+    Toolsets are intentionally fixed to an empty list in this integration slice.
+    Model tool execution stays disabled while full dispatch and host-feature
+    containment remain pending; a subprocess is not an OS security sandbox.
     """
 
     def __init__(self, config: HermesRuntimeConfig) -> None:
