@@ -27,7 +27,16 @@
 - [ ] Integrate the Effect Kernel into actual Hermes tool dispatch before enabling any model-visible tools.
 - Do not duplicate Hermes transcript or model/tool loop.
 
-### Phase 1.5 — Evidence & Effect Kernel
+### Phase 1.2.1 — Hermes dispatch compatibility and Effect Kernel wiring
+- [ ] Audit the exact pinned Hermes source call graph for CLI, gateway, cron, plugin, MCP, delegation, terminal, browser, Skills, and memory entry points.
+- [ ] Publish the source-backed Tool Dispatch Compatibility Matrix with exact file/symbol references.
+- [ ] Select one canonical handler-dispatch interception point and prove all supported effect paths converge on it.
+- [ ] Wire durable intent, action-digest-bound approval, one-shot Permit, dispatch-started, settlement, UNKNOWN, and reconciliation around the real handler.
+- [ ] Require independent child-agent Permit scopes; parent permits are never inherited.
+- [ ] Add bypass, concurrency, replay, crash, timeout, MCP schema drift, plugin, and delegation failure-injection tests.
+- [ ] Keep model-visible tools disabled until all exit criteria in `docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md` pass.
+
+### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.
 - Bind every permit to effect ID and action digest.
 - Add provider idempotency keys where supported.
