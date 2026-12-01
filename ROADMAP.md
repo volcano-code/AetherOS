@@ -29,13 +29,18 @@
 
 ### Phase 1.2.1 — Hermes dispatch compatibility and Effect Kernel wiring
 
-Design references: [dispatch compatibility and safety gate](docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md), [newer Hermes upstream dispatch notes and pin caveat](docs/HERMES_DISPATCH_UPSTREAM_NOTES.md), and [technology coverage matrix](docs/TECHNOLOGY_COVERAGE.md).
+References: [dispatch compatibility and safety gate](docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md), [pinned Hermes source audit](docs/HERMES_DISPATCH_UPSTREAM_NOTES.md), [implemented registry slice](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), and [technology coverage matrix](docs/TECHNOLOGY_COVERAGE.md).
+- [x] Inspect pinned model/registry/inline/plugin/MCP/delegation dispatch seams and publish exact source references with known bypasses.
+- [x] Implement a host-scoped gateway with immutable action identity, explicit approver binding, expiry, durable permit consumption and conservative settlement.
+- [x] Wrap admitted synchronous `aetheros_*` registry handlers; deny missing grants, changed arguments/schema/handler, revoked trust and changed capability pins.
+- [x] Add failure/replay/concurrency tests and a provider-free probe that imports the actual pinned Hermes registry.
+- [x] Add a dedicated Python 3.14 registry-probe CI job alongside Python 3.12/3.13 control-plane contracts.
+- [x] Fix stale task-transition compare-and-append, orphan recovery before the execution record, and fresh-process circular imports.
 - [ ] Audit the exact pinned Hermes source call graph for CLI, gateway, cron, plugin, MCP, delegation, terminal, browser, Skills, and memory entry points.
-- [ ] Publish the source-backed Tool Dispatch Compatibility Matrix with exact file/symbol references.
-- [ ] Select one canonical handler-dispatch interception point and prove all supported effect paths converge on it.
-- [ ] Wire durable intent, action-digest-bound approval, one-shot Permit, dispatch-started, settlement, UNKNOWN, and reconciliation around the real handler.
+- [ ] Enforce one policy service through all required boundary adapters; do not assume a universal dispatch hook.
+- [ ] Connect the gateway to authenticated full-runtime task execution and one real low-risk connector, including reconciliation.
 - [ ] Require independent child-agent Permit scopes; parent permits are never inherited.
-- [ ] Add bypass, concurrency, replay, crash, timeout, MCP schema drift, plugin, and delegation failure-injection tests.
+- [ ] Extend failure-injection coverage to actual MCP/schema changes, child delegation, startup features and sandbox/backend paths.
 - [ ] Keep model-visible tools disabled until all exit criteria in `docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md` pass.
 
 ### Phase 1.5 — Evidence & Effect Kernel hardening

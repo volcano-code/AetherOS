@@ -49,12 +49,16 @@ Do not run git submodule update --remote in routine development. Update the pinn
 
 ## Phase 1 adapter
 
-AetherOS invokes the public `run_agent.AIAgent` facade in an isolated child process using the configured Hermes PM Python interpreter. The child calls `AIAgent.run_conversation(..., task_id=execution_id)` and emits a small JSON event protocol containing the Hermes session ID and terminal response. Hermes stdout is redirected away from the protocol stream.
+AetherOS invokes the public `run_agent.AIAgent` facade in an isolated child process using a separately provisioned compatible Hermes interpreter (Python 3.14 for this pin). The child calls `AIAgent.run_conversation(..., task_id=execution_id)` and emits a small JSON event protocol containing the Hermes session ID and terminal response. Hermes stdout is redirected away from the protocol stream.
 
-The first integration deliberately passes `enabled_toolsets=[]`, `skip_memory=True`, and `skip_context_files=True`. This is a controlled model-only execution path; no external tools are exposed until the AetherOS Effect Kernel is integrated at the actual Hermes tool dispatch boundary. Model routing is selected from an operator-configured allowlist, not from arbitrary Harness input.
+The first integration deliberately passes `enabled_toolsets=[]`, `skip_memory=True`, `skip_context_files=True`, and `skip_background_review=True`. No model-visible tools are exposed until the required dispatch boundaries are governed. These flags do not sandbox imports, plugins or every non-tool host feature. Model routing is selected from an operator-configured allowlist, not from arbitrary Harness input.
 
 See [Phase 1](PHASE_1.md) for configuration and the explicit live smoke command.
 
 ## Phase 0 validation
 
-The pinned commit is a source provenance pin. AetherOS CI verifies the gitlink metadata and runs deterministic adapter tests against a fake Hermes checkout; it does not claim to build Hermes or validate the full upstream test suite. Those checks and the live smoke test must be run from `vendor/hermes` in a separately provisioned Hermes developer environment.
+The pinned commit is a source provenance pin. AetherOS CI verifies the gitlink metadata, runs deterministic adapter tests against a fake Hermes checkout, and runs a separate offline probe of the real pinned registry on Python 3.14. It does not build the full Hermes runtime or validate the complete upstream test suite. Those checks and the live smoke test require a separately provisioned Hermes developer environment.
+
+See the [registry implementation](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md) and
+[source audit](HERMES_DISPATCH_UPSTREAM_NOTES.md) for the current supported
+boundary and confirmed bypasses.

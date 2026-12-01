@@ -69,6 +69,20 @@ class CapabilityRegistry:
     def get_pin(self, session_id: str, plugin_id: str) -> CapabilityPin | None:
         return self._pins.get((session_id, plugin_id))
 
+    def require_pin(self, session_id: str, plugin_id: str) -> CapabilityPin:
+        """Require the session's exact pin to still have an approved trust record.
+
+        Recheck this at dispatch, not just at installation: a later denied review
+        revokes admission even if a historical session pin still exists.
+        """
+        pin = self.get_pin(session_id, plugin_id)
+        if pin is None:
+            raise CapabilityAdmissionError("session has no capability pin")
+        trust = self._trust.get((plugin_id, pin.manifest_digest))
+        if trust is None or not trust.approved or trust.version != pin.version:
+            raise CapabilityAdmissionError("pinned capability is no longer approved")
+        return pin
+
     def migrate_pin(
         self, session_id: str, manifest: CapabilityManifest, *, approval: ApprovalRequest,
     ) -> CapabilityPin:

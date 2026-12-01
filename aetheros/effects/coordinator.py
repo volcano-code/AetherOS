@@ -109,11 +109,22 @@ class EffectCoordinator:
     def record_intent(
         self, *, stream_id: str, effect_id: str, action_digest: str,
         actor_id: str, idempotency_key: str | None = None,
+        context: dict[str, str] | None = None,
     ) -> EffectSnapshot:
         if not effect_id.strip() or not action_digest.strip():
             raise ValueError("effect_id and action_digest must be non-empty")
         if idempotency_key is not None and not idempotency_key.strip():
             raise ValueError("idempotency_key must be non-empty when supplied")
+        # Optional bounded correlation metadata from a trusted host. Raw tool
+        # arguments, results and approval credentials do not belong here.
+        if context is not None:
+            if len(context) > 32 or any(
+                not isinstance(key, str) or not key or len(key) > 64
+                or not isinstance(value, str) or len(value) > 256
+                for key, value in context.items()
+            ):
+                raise ValueError("intent context must contain bounded string metadata")
+            context = dict(context)
         current, last_hash = _read(self.store, stream_id, effect_id)
         if current is not None:
             raise EffectTransitionError("effect intent already exists; create a new effect_id for a new attempt")
@@ -125,6 +136,7 @@ class EffectCoordinator:
                 "effect_id": effect_id,
                 "action_digest": action_digest,
                 "idempotency_key": idempotency_key,
+                **({"context": context} if context is not None else {}),
             },
             event_id=f"effect-intent:{stream_id}:{effect_id}",
             expected_previous_hash=last_hash,

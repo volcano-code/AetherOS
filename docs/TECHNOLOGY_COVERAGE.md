@@ -7,10 +7,10 @@ This document distinguishes (a) capabilities supplied by the pinned Hermes runti
 | Technology / capability | Strategic decision | Owner | Current status |
 |---|---|---|---|
 | Hermes Agent Loop / tool runtime | Adopt; keep as the only runtime | Hermes | Pinned submodule and public AIAgent adapter exist; live tool dispatch is disabled in the current AetherOS slice |
-| Tool registry / function calling | Reuse Hermes registry; add one AetherOS policy boundary | Hermes + AetherOS | Hermes adapter exists; Effect Kernel is not wired to actual dispatch |
+| Tool registry / function calling | Reuse Hermes registry; enforce one policy through required boundary adapters | Hermes + AetherOS | Narrow host-owned synchronous registry adapter implemented with an actual pinned-registry offline probe; full Agent tool execution stays disabled |
 | Hermes Skills / progressive disclosure | Reuse native Skills; pin content/version digest and evaluate trust | Hermes + AetherOS | Planned; no AetherOS Skill trust enforcement in live dispatch |
 | MCP client/server tools | Reuse Hermes-native MCP; review server identity, transport and schema digest | Hermes + AetherOS | Planned for governed dispatch |
-| SubAgents / delegation | Reuse Hermes child-agent runtime; add independent AetherOS task identity, Permit and budget | Hermes + AetherOS | Runtime integration exists; AetherOS child-effect authorization is not complete |
+| SubAgents / delegation | Reuse Hermes child-agent runtime; add independent AetherOS task identity, Permit and budget | Hermes + AetherOS | Upstream child-construction path inspected; AetherOS child-task integration, budgets and authorization are not implemented |
 | A2A protocol | Add only after internal Agent Registry/task contracts stabilize | AetherOS integration | Deferred |
 | Gateway / messaging channels | Reuse Hermes adapters; resolve authenticated principal before task creation | Hermes + AetherOS | Not yet integrated into AetherOS task control plane |
 | Cron / scheduled work | Reuse Hermes scheduler where suitable; AetherOS owns authorization, durability and reconciliation | Hermes + AetherOS | Planned |
@@ -23,11 +23,11 @@ This document distinguishes (a) capabilities supplied by the pinned Hermes runti
 | Technology | Why it matters | Status |
 |---|---|---|
 | Append-only Event Ledger / Event Sourcing | Auditable task/effect facts and deterministic projection rebuild | Initial SQLite implementation exists |
-| Effect Sandwich / action-bound approval | Prevent unauthorized or ambiguous external effects | Contract/state machine exists; live dispatch wiring incomplete |
+| Effect Sandwich / action-bound approval | Prevent unauthorized or ambiguous external effects | Gateway and admitted registry-handler wiring implemented and tested offline; live Agent integration and authenticated approval service remain pending |
 | Capability-based authorization | Least privilege for tools, agents, and tasks | Manifest/trust contract exists; authenticated identity and persistent enforcement incomplete |
-| One-shot Permit / idempotency | Prevent duplicate external effects | Contract exists; provider-specific idempotency and live connector integration incomplete |
-| UNKNOWN + reconciliation | Correct handling of timeout/crash after dispatch | State-machine contract exists; operational reconciliation connectors incomplete |
-| Durable Execution / checkpoint / replay | Resume long-running work safely | Task recovery is initial; full durable workflow/checkpoint system is planned |
+| One-shot Permit / idempotency | Prevent duplicate external effects | Durable consumption tested with two independent SQLite connections and restart; provider-specific idempotency and live connector integration incomplete |
+| UNKNOWN + reconciliation | Correct handling of timeout/crash after dispatch | Gateway records uncertainty before Hermes error normalization; persistence-failure/restart tests preserve non-replayability; operational reconciliation connectors incomplete |
+| Durable Execution / checkpoint / replay | Resume long-running work safely | Task transitions use snapshot-bound compare-and-append; host-confirmed orphan recovery covers the pre-execution-record crash gap; leases and full checkpoints remain planned |
 | Memory / Context Engineering | Select, scope, retrieve, update and govern relevant context | Hermes memory is intentionally disabled in current AetherOS smoke path; AetherOS policies planned |
 | Hybrid retrieval / RAG | Combine lexical and semantic retrieval with provenance/citations | Planned for application and memory use cases; not yet selected/implemented |
 | Multi-Agent task graph | Parallelize work and verify independent outputs | Hermes SubAgents exist upstream; AetherOS task graph/budgets/evidence planned |
@@ -76,5 +76,10 @@ The following are not first-release requirements and must not be added solely to
 - Kubernetes/microservices before deployment scale and isolation requirements justify them.
 
 ## Acceptance principle
+
+Current dispatch implementation and reproducible checks are documented in
+[Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md). This matrix does not count
+the offline registry slice as enabling all Hermes tools or all modern Agent
+technologies.
 
 For each technology, maintain one of four labels: **implemented and tested**, **integrated but gated**, **planned**, or **deferred**. Every "implemented" claim must link to code, tests and a reproducible CI or runtime artifact. Do not count an upstream feature as an AetherOS integration until it is exercised through AetherOS.

@@ -8,6 +8,7 @@
 ## Gate B — correctness
 - Python 3.12 and 3.13 CI passes.
 - Compile, deterministic contract tests, and package installation pass.
+- The scoped real-registry compatibility probe passes on Python 3.14 at the exact Hermes pin; its report is distinct from full-runtime/upstream acceptance.
 - Tests cover invalid input, authorization denial, duplicate/replay behavior, failure, recovery, and data integrity for touched modules.
 
 ## Gate C — quality and supply chain

@@ -7,6 +7,11 @@ The cloud CI workflow retains the following artifacts per workflow run:
 - **Environment SBOM** — CycloneDX inventory of the isolated compliance job environment.
 - **License inventory** — package/license/URL inventory for the compliance job environment.
 - **Dependency audit** — pip-audit report for the compliance job environment.
+- **Pinned registry compatibility** — `hermes-registry-python-3.14` contains the
+  real upstream registry probe's JSON checks, exact Hermes SHA, interpreter
+  version and synthetic handler count. It does not represent the full Hermes
+  upstream suite or a live provider run. Its minimal YAML dependency is in the
+  dedicated probe environment, separate from the compliance environment SBOM.
 
 The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
 

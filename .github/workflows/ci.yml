@@ -31,6 +31,33 @@ jobs:
       - name: Run deterministic contracts
         run: bash scripts/ci/run_contracts.sh
 
+  hermes-registry:
+    name: Pinned Hermes registry · Python 3.14
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Verify and initialize the exact reviewed Hermes gitlink
+        run: |
+          bash scripts/verify_upstream_pin.sh
+          git submodule update --init --depth 1 vendor/hermes
+      - name: Install the registry import chain's minimal dependency
+        run: python -m pip install --disable-pip-version-check ruamel.yaml==0.18.16
+      - name: Probe real registry dispatch without providers or plugin discovery
+        run: >-
+          python scripts/aetheros_hermes_dispatch_probe.py
+          --output artifacts/compatibility/hermes-registry.json
+      - name: Upload narrow compatibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-registry-python-3.14
+          path: artifacts/compatibility/hermes-registry.json
+          if-no-files-found: warn
+          retention-days: 14
+
   quality:
     name: Static quality
     runs-on: ubuntu-latest
@@ -61,7 +88,16 @@ jobs:
           python -m venv /tmp/aetheros-wheel-env
           /tmp/aetheros-wheel-env/bin/python -m pip install --no-deps dist/*.whl
           cd /tmp
-          /tmp/aetheros-wheel-env/bin/python -c "import aetheros; print(aetheros.__version__)"
+          /tmp/aetheros-wheel-env/bin/python - <<'PY'
+          import aetheros
+          from aetheros.effects.gateway import DispatchGateway
+          from aetheros.integrations.hermes.registry_gateway import HermesRegistryGateway
+          from aetheros.tasks import TaskOrchestrator
+          assert all(callable(cls) for cls in (
+              DispatchGateway, HermesRegistryGateway, TaskOrchestrator,
+          ))
+          print(aetheros.__version__)
+          PY
       - name: Upload Python distributions
         uses: actions/upload-artifact@v4
         with:
