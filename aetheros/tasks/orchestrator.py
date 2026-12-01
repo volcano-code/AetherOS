@@ -53,7 +53,10 @@ class TaskOrchestrator:
     injected behind a narrow protocol, which makes offline tests deterministic.
     """
 
-    def __init__(self, store: SQLiteEventStore, runtime: HermesRuntime, *, actor_id: str = "aetheros") -> None:
+    def __init__(
+        self, store: SQLiteEventStore, runtime: HermesRuntime | None = None, *,
+        actor_id: str = "aetheros",
+    ) -> None:
         if not actor_id.strip():
             raise ValueError("actor_id must be non-empty")
         self.store = store
@@ -134,7 +137,7 @@ class TaskOrchestrator:
         task = self._project_task(events)
         last_hash = events[-1].event_hash if events else GENESIS_HASH
         if expected_previous_hash is not None and last_hash != expected_previous_hash:
-            raise ConcurrentAppendError("task changed since recovery was evaluated")
+            raise ConcurrentAppendError("task changed since the decision was evaluated")
         if task is None:
             raise TaskNotFoundError(task_id)
         next_task = transition(task, target)
@@ -159,6 +162,8 @@ class TaskOrchestrator:
         return result
 
     async def execute_task(self, task_id: str, *, harness: HarnessSpec) -> TaskExecutionResult:
+        if self.runtime is None:
+            raise TaskExecutionError("a Hermes runtime is required for model task execution")
         task = self.get_task(task_id)
         if task is None:
             raise TaskNotFoundError(task_id)

@@ -43,12 +43,27 @@ References: [dispatch compatibility and safety gate](docs/PHASE_1_2_1_DISPATCH_C
 - [ ] Extend failure-injection coverage to actual MCP/schema changes, child delegation, startup features and sandbox/backend paths.
 - [ ] Keep model-visible tools disabled until all exit criteria in `docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md` pass.
 
+### Phase 1.2.2 — reviewed development workspace tool
+
+Implementation: [workspace task and worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md).
+
+- [x] Prepare a bounded text replacement and unified diff; bind its review to task, Harness, worker and workspace identities.
+- [x] Persist WAITING_APPROVAL and require the exact owner decision before launching a worker.
+- [x] Keep effect authority in the parent and invoke a single fixed tool through a real pinned Hermes registry child process.
+- [x] Replace an explicitly allowed existing text file with revision/root checks, cooperative locking and atomic replacement.
+- [x] Handle denied/stale/uncertain changes without replay; exercise real writes, lost acknowledgement, transport failures and concurrent task claims.
+- [x] Add the workspace probe to Python 3.14 cloud CI, separate from model/provider acceptance.
+- [ ] Persist authenticated approval/review artifacts and provision isolated task workspaces.
+- [ ] Connect real Agent-generated proposals after full-runtime admission/exclusion gates pass.
+- [ ] Add bounded test execution and reviewed GitHub PR delivery.
+
 ### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.
 - Bind every permit to effect ID and action digest.
 - Add provider idempotency keys where supported.
 - Prevent automatic replay after an uncertain external effect.
 - Wire the coordinator into one low-risk, testable external connector before expanding tool coverage.
+- The first local filesystem connector is implemented in Phase 1.2.2; remote API idempotency and operational reconciliation remain pending.
 
 ### Phase 2 — Personal Memory and Context
 - Integrate Hermes memory/provider capabilities rather than reimplementing memory storage.

@@ -49,12 +49,16 @@ jobs:
         run: >-
           python scripts/aetheros_hermes_dispatch_probe.py
           --output artifacts/compatibility/hermes-registry.json
+      - name: Probe reviewed workspace tasks through the real tool worker
+        run: >-
+          python scripts/aetheros_workspace_probe.py
+          --output artifacts/compatibility/workspace-worker.json
       - name: Upload narrow compatibility report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hermes-registry-python-3.14
-          path: artifacts/compatibility/hermes-registry.json
+          path: artifacts/compatibility/*.json
           if-no-files-found: warn
           retention-days: 14
 
@@ -93,8 +97,12 @@ jobs:
           from aetheros.effects.gateway import DispatchGateway
           from aetheros.integrations.hermes.registry_gateway import HermesRegistryGateway
           from aetheros.tasks import TaskOrchestrator
+          from aetheros.tasks.workspace import WorkspaceTaskService
+          from aetheros.integrations.hermes.workspace_client import WorkspaceWorkerClient
+          from aetheros.workspaces.files import ScopedWorkspace
           assert all(callable(cls) for cls in (
               DispatchGateway, HermesRegistryGateway, TaskOrchestrator,
+              WorkspaceTaskService, WorkspaceWorkerClient, ScopedWorkspace,
           ))
           print(aetheros.__version__)
           PY

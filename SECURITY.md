@@ -15,6 +15,8 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 - Capability Registry persistence and authenticated principal integration are not complete in this phase.
 - Dispatch identity and approval receipts are supplied by a trusted host. Capability review is rechecked per dispatch, but receipt objects are not authentication and in-process checks are not protection against malicious Python. Registry configuration must be frozen before concurrent calls.
 - Task recovery requires the host to stop or fence the previous worker first; a RUNNING record alone does not prove the worker is dead.
+- The workspace tool only replaces existing allowlisted text files under a host-pinned root. No-follow descriptors, revision checks and cooperative locks do not isolate hostile same-permission writers. The child executes no edited source or arbitrary shell command. A dedicated process/minimal environment is not an OS sandbox.
+- Workspace authorization and ledger remain in the parent. Child protocol failure or lost acknowledgement after dispatch is UNKNOWN, including when the file already contains new bytes. Task failure must not be interpreted as proof of no filesystem change.
 - Session learning cannot automatically publish a global Playbook. Cross-task promotion requires independent evaluation and explicit human approval.
 - No agent may autonomously modify Python source, model weights, security policy, approval rules, or permission boundaries.
 - Harness and Playbook candidates are declarative data; candidate content is never executed as code by the RSI evaluator.

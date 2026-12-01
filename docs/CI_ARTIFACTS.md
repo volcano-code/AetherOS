@@ -12,6 +12,10 @@ The cloud CI workflow retains the following artifacts per workflow run:
   version and synthetic handler count. It does not represent the full Hermes
   upstream suite or a live provider run. Its minimal YAML dependency is in the
   dedicated probe environment, separate from the compliance environment SBOM.
+- **Workspace task compatibility** — the same compatibility artifact also
+  contains `workspace-worker.json`: host-reviewed tasks, real file writes
+  through child workers, revision conflicts and discarded-acknowledgement
+  uncertainty. It explicitly reports no LLM-generated proposal or provider call.
 
 The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
 

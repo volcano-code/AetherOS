@@ -56,7 +56,9 @@ class HermesRuntimeConfig:
 
     def __post_init__(self) -> None:
         root = Path(self.hermes_root).expanduser().resolve()
-        python = Path(self.python_executable).expanduser().resolve()
+        # Resolving the venv executable symlink would select the base Python and
+        # silently lose the configured Hermes dependency environment.
+        python = Path(self.python_executable).expanduser().absolute()
         home = Path(self.hermes_home).expanduser().resolve() if self.hermes_home else None
         if not root.is_dir() or not (root / "run_agent.py").is_file():
             raise ValueError("hermes_root must point to a Hermes checkout containing run_agent.py")
