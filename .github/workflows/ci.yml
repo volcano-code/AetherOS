@@ -98,11 +98,14 @@ jobs:
           from aetheros.integrations.hermes.registry_gateway import HermesRegistryGateway
           from aetheros.tasks import TaskOrchestrator
           from aetheros.tasks.workspace import WorkspaceTaskService
+          from aetheros.tasks.workspace_review_store import WorkspaceReviewStore
+          from aetheros.tasks.workspace_recovery import WorkspaceReviewRecovery
           from aetheros.integrations.hermes.workspace_client import WorkspaceWorkerClient
           from aetheros.workspaces.files import ScopedWorkspace
           assert all(callable(cls) for cls in (
               DispatchGateway, HermesRegistryGateway, TaskOrchestrator,
-              WorkspaceTaskService, WorkspaceWorkerClient, ScopedWorkspace,
+              WorkspaceTaskService, WorkspaceReviewStore, WorkspaceReviewRecovery,
+              WorkspaceWorkerClient, ScopedWorkspace,
           ))
           print(aetheros.__version__)
           PY
