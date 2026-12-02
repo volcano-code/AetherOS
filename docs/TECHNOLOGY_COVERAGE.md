@@ -1,86 +1,61 @@
 # AetherOS technology coverage matrix
 
-This document distinguishes (a) capabilities supplied by the pinned Hermes runtime, (b) AetherOS-owned governance/control-plane work, (c) planned application work, and (d) deliberately deferred technologies. A technology is not "implemented" merely because it appears in this matrix or is present in a newer upstream Hermes release.
+This document distinguishes Hermes upstream capabilities from AetherOS-owned integration, planned work, and deliberate deferrals. An upstream feature is not counted as integrated until exercised through AetherOS.
 
 ## Core runtime and agent capabilities
 
 | Technology / capability | Strategic decision | Owner | Current status |
 |---|---|---|---|
-| Hermes Agent Loop / tool runtime | Adopt; keep as the only runtime | Hermes | Pinned submodule and public AIAgent adapter exist; live tool dispatch is disabled in the current AetherOS slice |
-| Tool registry / function calling | Reuse Hermes registry; enforce one policy through required boundary adapters | Hermes + AetherOS | Narrow host-owned synchronous registry adapter implemented with an actual pinned-registry offline probe; full Agent tool execution stays disabled |
-| Hermes Skills / progressive disclosure | Reuse native Skills; pin content/version digest and evaluate trust | Hermes + AetherOS | Planned; no AetherOS Skill trust enforcement in live dispatch |
-| MCP client/server tools | Reuse Hermes-native MCP; review server identity, transport and schema digest | Hermes + AetherOS | Planned for governed dispatch |
-| SubAgents / delegation | Reuse Hermes child-agent runtime; add independent AetherOS task identity, Permit and budget | Hermes + AetherOS | Upstream child-construction path inspected; AetherOS child-task integration, budgets and authorization are not implemented |
-| A2A protocol | Add only after internal Agent Registry/task contracts stabilize | AetherOS integration | Deferred |
-| Gateway / messaging channels | Reuse Hermes adapters; resolve authenticated principal before task creation | Hermes + AetherOS | Not yet integrated into AetherOS task control plane |
-| Cron / scheduled work | Reuse Hermes scheduler where suitable; AetherOS owns authorization, durability and reconciliation | Hermes + AetherOS | Planned |
-| Browser / computer use | Reuse Hermes tools; Playwright/DOM first, visual computer-use fallback where needed | Hermes + AetherOS | Not yet governed by AetherOS |
-| Terminal / code execution | Reuse Hermes execution backends; add per-task workspace, isolation and effect governance | Hermes + AetherOS | Reviewed existing-text-file replacement runs in a dedicated registry worker; arbitrary commands/test execution and OS sandboxing remain unimplemented |
-| Model routing / fallback | Use Hermes provider routing; AetherOS adds explicit allowlists, budget and route evidence | Hermes + AetherOS | Initial model-route allowlist exists; adaptive routing/budget optimization deferred |
+| Hermes Agent Loop / tool runtime | Adopt as sole runtime | Hermes | Pinned submodule and AIAgent adapter; default model-visible tools remain disabled |
+| Tool registry / function calling | Reuse Hermes registry with AetherOS governance | Hermes + AetherOS | Narrow synchronous registry gateway and actual pinned-registry worker probe implemented |
+| Hermes Skills / progressive disclosure | Reuse native Skills and govern exact content/version | Hermes + AetherOS | Planned; no live Skill trust enforcement |
+| MCP client/server tools | Reuse Hermes-native MCP with identity/schema review | Hermes + AetherOS | Planned for governed dispatch |
+| SubAgents / delegation | Reuse Hermes child runtime; independent permits and budgets | Hermes + AetherOS | Upstream path inspected; AetherOS child authorization not implemented |
+| A2A protocol | Add after internal task/agent contracts stabilize | AetherOS | Deferred |
+| Gateway / messaging channels | Reuse Hermes adapters and resolve authenticated principals | Hermes + AetherOS | Not integrated into task control plane |
+| Cron / scheduled work | Reuse Hermes scheduler with AetherOS durability | Hermes + AetherOS | Planned |
+| Browser / computer use | DOM/Playwright first; visual fallback when needed | Hermes + AetherOS | Not governed yet |
+| Terminal / code execution | Reuse Hermes backends with isolation and effect governance | Hermes + AetherOS | Reviewed existing-text replacement only; arbitrary commands/tests and OS sandbox remain unimplemented |
+| Model routing / fallback | Hermes routing plus explicit AetherOS allowlists/budgets | Hermes + AetherOS | Initial allowlist exists; adaptive routing deferred |
 
 ## AetherOS control-plane capabilities
 
 | Technology | Why it matters | Status |
 |---|---|---|
-| Append-only Event Ledger / Event Sourcing | Auditable task/effect facts and deterministic projection rebuild | Initial SQLite implementation exists |
-| Effect Sandwich / action-bound approval | Prevent unauthorized or ambiguous external effects | Gateway now governs a real workspace file replacement through a child registry worker; exact host-owner receipts and WAITING_APPROVAL tested; live Agent and authenticated service remain pending |
-| Capability-based authorization | Least privilege for tools, agents, and tasks | Manifest/trust contract exists; authenticated identity and persistent enforcement incomplete |
-| One-shot Permit / idempotency | Prevent duplicate external effects | Durable consumption tested with two independent SQLite connections and restart; provider-specific idempotency and live connector integration incomplete |
-| UNKNOWN + reconciliation | Correct handling of timeout/crash after dispatch | Gateway records uncertainty before Hermes error normalization; persistence-failure/restart tests preserve non-replayability; operational reconciliation connectors incomplete |
-| Durable Execution / checkpoint / replay | Resume long-running work safely | Task transitions use snapshot-bound compare-and-append; host-confirmed orphan recovery covers the pre-execution-record crash gap; leases and full checkpoints remain planned |
-| Memory / Context Engineering | Select, scope, retrieve, update and govern relevant context | Hermes memory is intentionally disabled in current AetherOS smoke path; AetherOS policies planned |
-| Hybrid retrieval / RAG | Combine lexical and semantic retrieval with provenance/citations | Planned for application and memory use cases; not yet selected/implemented |
-| Multi-Agent task graph | Parallelize work and verify independent outputs | Hermes SubAgents exist upstream; AetherOS task graph/budgets/evidence planned |
-| Evaluation / trajectory scoring | Measure task success, tool correctness, safety and long-horizon reliability | RSI contracts exist; full evaluation runner and benchmark suite planned |
-| Observability / OpenTelemetry | Trace model, tool, agent, task, effect and cost | Planned; must avoid sensitive prompt/secret leakage |
-| Model routing / cost budgets | Optimize quality, latency and token cost | Route allowlist exists; dynamic policy and budget accounting planned |
-| Sandboxed execution | Contain code, browser and plugin side effects | Not provided by capability metadata; real isolation boundary must be selected and tested |
-| Human-in-the-loop | Gate consequential actions and production promotion | Reviewable file diff, task wait/decline/resume and exact receipt binding implemented; authenticated approval service/UI and persistent review artifacts planned |
-| Controlled Harness RSI | Evidence-bound, reversible improvement | Candidate/promotion contracts exist; full experiment runner and release operations planned |
+| Append-only Event Ledger / Event Sourcing | Auditable facts and deterministic projections | Initial SQLite implementation exists |
+| Effect Sandwich / action-bound approval | Prevent unauthorized or ambiguous effects | Real workspace file replacement is governed by exact owner decision and one-shot permit; authenticated approval service pending |
+| Capability-based authorization | Least privilege for tools and workers | Manifest trust/version contracts exist; persistent admission/authentication incomplete |
+| One-shot Permit / idempotency | Prevent duplicate external effects | Durable permit consumption and restart/replay tests exist; provider idempotency remains pending |
+| UNKNOWN + reconciliation | Correct handling of uncertain effects | Unknown outcomes are non-replayable; operational reconciliation connectors pending |
+| Durable Execution / checkpoint / replay | Resume long-running work safely | Snapshot-bound task transitions and host-confirmed orphan recovery exist; worker leases remain pending |
+| Review artifact persistence | Restore the exact reviewed change after service restart | Opt-in private artifact store, digest binding, and WAITING_APPROVAL restoration tested; encryption and intrinsic transactional integration pending |
+| Memory / Context Engineering | Scope, retrieve and govern context | Hermes memory disabled in current smoke path; AetherOS policies planned |
+| Hybrid retrieval / RAG | Lexical + semantic retrieval with provenance | Planned; benchmark need not yet established |
+| Multi-Agent task graph | Parallelize and independently verify work | Hermes SubAgents upstream; AetherOS graph/budgets planned |
+| Evaluation / trajectory scoring | Measure success, safety and long-horizon reliability | RSI contracts exist; full runner/benchmark planned |
+| Observability / OpenTelemetry | Trace model, tools, tasks, effects and cost | Planned with privacy-safe telemetry |
+| Sandboxed execution | Contain code/browser/plugin effects | Not provided by capability metadata; OS/backend boundary still required |
+| Human-in-the-loop | Gate consequential actions | Reviewable diff and exact owner decision; approval recovery works for WAITING_APPROVAL; authenticated UI/service pending |
+| Controlled Harness RSI | Evidence-bound reversible improvement | Candidate/promotion contracts exist; full runner pending |
 
 ## Product and application capabilities
 
 | Capability | Planned delivery | Status |
 |---|---|---|
 | Personal Dashboard / Agent Workspace | Conversation, active tasks, traces, status and controls | Planned |
-| Task Center | Long-running task lifecycle, checkpoints, approvals, recovery | Planned |
-| Memory Center | Inspect, correct, export and delete user memory under policy | Planned |
-| Skills & Integrations Center | Install/review/disable Skills and MCP connections | Planned |
+| Task Center | Long-running lifecycle, checkpoints, approvals, recovery | Planned |
+| Memory Center | Inspect, correct, export and delete user memory | Planned |
+| Skills & Integrations Center | Install/review/disable Skills and MCP | Planned |
 | Harness Lab | Compare candidate/baseline runs and approve Playbook releases | Planned |
 | Security Center | Permissions, permits, audit trail and connector risk | Planned |
-| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | First host-prepared reviewed workspace edit implemented with a real registry subprocess; LLM planning, isolated tests and GitHub PR delivery remain planned |
+| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-prepared reviewed file edits and durable pending-review restoration implemented; LLM planning, isolated tests and GitHub PR delivery pending |
 
-## Modern technology coverage: what is in scope and what is not
+## Modern technology coverage
 
-The project intentionally includes the major engineering themes needed for production Agent systems:
+The architecture includes Hermes Agent runtime, Skills, MCP, future A2A, context/memory governance, multi-agent orchestration, durable execution, capability security, approvals, sandboxing, evaluation, observability, model routing, human review and controlled RSI. Not all are implemented yet.
 
-- Agent Runtime and tool calling (Hermes).
-- Agent Skills and progressive disclosure (native Hermes Skills, AetherOS governance).
-- MCP and later A2A interoperability.
-- Context Engineering and memory governance.
-- Multi-Agent orchestration and independent worker permissions.
-- Durable execution, checkpointing, replay and event sourcing.
-- Capability-based security, action-bound approvals and real sandboxing.
-- Agent evaluation, trajectory/trace analysis and regression benchmarks.
-- Observability, latency/token/cost accounting and model routing.
-- Human-in-the-loop controls and bounded self-improvement.
-- Browser/terminal/code execution and real application delivery.
-
-The following are not first-release requirements and must not be added solely to chase trends:
-
-- A second competing Agent Runtime or multiple orchestration frameworks.
-- A vector database or graph database before retrieval benchmarks demonstrate the need.
-- Full RL/post-training or autonomous model-weight updates.
-- Voice, video and multimodal workflows before a concrete user-facing task requires them.
-- A2A before internal task identity, permissions and lifecycle contracts are stable.
-- Kubernetes/microservices before deployment scale and isolation requirements justify them.
+Do not add a second runtime, orchestration framework, vector/graph database, RL training stack, multimodal subsystem, A2A or Kubernetes solely to chase trends. Add them only when a measured product requirement justifies the complexity.
 
 ## Acceptance principle
 
-Current dispatch implementation and reproducible checks are documented in
-[Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md) and the real filesystem
-increment in [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md). This matrix does not count
-the offline registry slice as enabling all Hermes tools or all modern Agent
-technologies.
-
-For each technology, maintain one of four labels: **implemented and tested**, **integrated but gated**, **planned**, or **deferred**. Every "implemented" claim must link to code, tests and a reproducible CI or runtime artifact. Do not count an upstream feature as an AetherOS integration until it is exercised through AetherOS.
+Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), and [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md).

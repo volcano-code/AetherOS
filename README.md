@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.2.2 reviewed workspace edits. Tasks can present a text-file diff, wait for an exact owner decision, consume a durable permit, and apply the change through a dedicated real Hermes registry worker. Revision conflicts preserve newer edits; uncertain writes are not replayed. Proposals are host-prepared and the AIAgent worker still exposes no model-visible tools. Authentication, persistent capability admission and full runtime containment remain pending. AetherOS is not a GitHub Fork of Hermes.
+> Status: Phase 1.2.3 adds private, content-digested persistence for reviewed workspace changes and recovery of the exact pending proposal and owner decision after a service restart. Recovery is limited to WAITING_APPROVAL; in-flight or UNKNOWN effects are never replayed. Artifacts contain source text and are not encrypted by this implementation. Proposals remain host-prepared and the default AIAgent worker still exposes no model-visible tools.
 
 ## Frozen project decisions
 
@@ -28,13 +28,13 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/ledger: event records, SQLite store, integrity verification, replay, and projections.
 - aetheros/effects: Effect Sandwich state machine, host-bound dispatch gateway, and one-shot permits.
 - aetheros/capabilities: capability manifests, exact-digest trust, and session pins.
-- aetheros/tasks: task domain state transitions.
+- aetheros/tasks: task domain state transitions, workspace review and recovery.
+- aetheros/tasks/workspace_review_store.py: private, content-digested review artifact persistence.
+- aetheros/tasks/workspace_recovery.py: restoration of exact WAITING_APPROVAL reviews and owner decisions.
 - aetheros/harness: immutable, content-addressed Harness specifications.
 - aetheros/rsi: baseline promotion gates and two-level Playbook evolution.
 - aetheros/security: action-digest-bound approval contract.
 - aetheros/integrations/hermes: isolated AIAgent subprocess adapter and narrow registry handler gateway.
-- aetheros/tasks/orchestrator.py: ledger-backed task execution and recovery.
-- aetheros/tasks/workspace.py: review/approval lifecycle for one scoped workspace change.
 - aetheros/workspaces: revision-checked replacement of explicitly allowed existing text files.
 - tests: deterministic, network-free contract and failure-path tests.
 
@@ -55,15 +55,11 @@ python -m unittest discover -s tests -v
 
 Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submodules. The submodule retains its upstream Git history and MIT license. AetherOS original files remain separately licensed. See UPSTREAM.md, docs/HERMES_INTEGRATION.md, and THIRD_PARTY_NOTICES.md.
 
-## Phase 1 smoke test
+## Phase implementation notes
 
-See [Phase 1](docs/PHASE_1.md) for deterministic tests and the explicit live Hermes smoke command. The live command can incur model-provider charges; toolsets are disabled in this integration slice.
-
-For the implemented authorization boundary and a provider-free probe of the
-real pinned registry, see [Phase 1.2.1 implementation](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md).
-
-For the concrete task-to-worker filesystem flow and its real-file cloud probe,
-see [Phase 1.2.2 workspace worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md).
+- [Phase 1.2.1: governed Hermes registry dispatch](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md)
+- [Phase 1.2.2: reviewed workspace worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md)
+- [Phase 1.2.3: durable workspace review recovery](docs/PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md)
 
 ## Cloud CI artifacts
 

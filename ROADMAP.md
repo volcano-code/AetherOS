@@ -17,7 +17,7 @@
 - Complete selected dependency/SBOM/license audit.
 
 ### Phase 1 — Hermes integration and ledger-backed task core
-- [x] Implement an isolated Hermes Runtime Adapter around the pinned public `run_agent.AIAgent` facade.
+- [x] Implement an isolated Hermes Runtime Adapter around the pinned public AIAgent facade.
 - [x] Establish task ID, AetherOS execution ID, Hermes session ID, and Harness digest correlation.
 - [x] Integrate the SQLite Event Ledger into task lifecycle.
 - [x] Rebuild task state from verified event streams.
@@ -28,34 +28,36 @@
 - Do not duplicate Hermes transcript or model/tool loop.
 
 ### Phase 1.2.1 — Hermes dispatch compatibility and Effect Kernel wiring
-
-References: [dispatch compatibility and safety gate](docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md), [pinned Hermes source audit](docs/HERMES_DISPATCH_UPSTREAM_NOTES.md), [implemented registry slice](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), and [technology coverage matrix](docs/TECHNOLOGY_COVERAGE.md).
-- [x] Inspect pinned model/registry/inline/plugin/MCP/delegation dispatch seams and publish exact source references with known bypasses.
-- [x] Implement a host-scoped gateway with immutable action identity, explicit approver binding, expiry, durable permit consumption and conservative settlement.
-- [x] Wrap admitted synchronous `aetheros_*` registry handlers; deny missing grants, changed arguments/schema/handler, revoked trust and changed capability pins.
-- [x] Add failure/replay/concurrency tests and a provider-free probe that imports the actual pinned Hermes registry.
-- [x] Add a dedicated Python 3.14 registry-probe CI job alongside Python 3.12/3.13 control-plane contracts.
-- [x] Fix stale task-transition compare-and-append, orphan recovery before the execution record, and fresh-process circular imports.
-- [ ] Audit the exact pinned Hermes source call graph for CLI, gateway, cron, plugin, MCP, delegation, terminal, browser, Skills, and memory entry points.
-- [ ] Enforce one policy service through all required boundary adapters; do not assume a universal dispatch hook.
-- [ ] Connect the gateway to authenticated full-runtime task execution and one real low-risk connector, including reconciliation.
-- [ ] Require independent child-agent Permit scopes; parent permits are never inherited.
-- [ ] Extend failure-injection coverage to actual MCP/schema changes, child delegation, startup features and sandbox/backend paths.
-- [ ] Keep model-visible tools disabled until all exit criteria in `docs/PHASE_1_2_1_DISPATCH_COMPATIBILITY.md` pass.
+- [x] Inspect pinned Hermes dispatch seams and publish source-backed bypass inventory.
+- [x] Implement host-scoped gateway, immutable action identity, approval binding, durable one-shot permit and conservative settlement.
+- [x] Wrap admitted synchronous aetheros registry handlers and probe the actual pinned registry.
+- [x] Add failure/replay/concurrency tests and Python 3.14 registry CI.
+- [ ] Audit every remaining CLI, gateway, cron, plugin, MCP, delegation, terminal, browser, Skills and memory path.
+- [ ] Enforce policy through all required runtime boundary adapters.
+- [ ] Connect authenticated full-runtime task execution and one low-risk external connector.
+- [ ] Keep model-visible tools disabled until the dispatch compatibility exit criteria pass.
 
 ### Phase 1.2.2 — reviewed development workspace tool
-
-Implementation: [workspace task and worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md).
-
-- [x] Prepare a bounded text replacement and unified diff; bind its review to task, Harness, worker and workspace identities.
-- [x] Persist WAITING_APPROVAL and require the exact owner decision before launching a worker.
-- [x] Keep effect authority in the parent and invoke a single fixed tool through a real pinned Hermes registry child process.
-- [x] Replace an explicitly allowed existing text file with revision/root checks, cooperative locking and atomic replacement.
-- [x] Handle denied/stale/uncertain changes without replay; exercise real writes, lost acknowledgement, transport failures and concurrent task claims.
-- [x] Add the workspace probe to Python 3.14 cloud CI, separate from model/provider acceptance.
-- [ ] Persist authenticated approval/review artifacts and provision isolated task workspaces.
+- [x] Prepare a bounded text replacement and unified diff bound to task/Harness/worker/workspace identity.
+- [x] Persist WAITING_APPROVAL and require an exact owner decision before worker launch.
+- [x] Consume durable one-shot authority before a real pinned-Hermes registry child process starts.
+- [x] Replace only explicitly allowlisted existing text files with revision/root checks and atomic replacement.
+- [x] Handle denied, stale and uncertain changes without replay.
+- [x] Add real pinned-registry workspace probe to Python 3.14 cloud CI.
+- [ ] Provision isolated task workspaces and an OS/backend sandbox.
 - [ ] Connect real Agent-generated proposals after full-runtime admission/exclusion gates pass.
 - [ ] Add bounded test execution and reviewed GitHub PR delivery.
+
+### Phase 1.2.3 — durable review artifact and approval recovery
+- [x] Persist exact review payloads outside the Event Ledger with content digest, size limit and private file permissions.
+- [x] Bind artifact digest to task/effect/action identity in the append-only task stream.
+- [x] Persist exact owner approve/deny decision as a task event and restore it after service restart.
+- [x] Reconstruct the same proposal and preview after reopening the SQLite connection.
+- [x] Reject artifact tampering, permission drift, missing references and changed host workspace identity.
+- [ ] Make persistence and review-state transitions intrinsic/transactional in WorkspaceTaskService rather than opt-in adapter calls.
+- [ ] Add encrypted artifact storage/key management and retention/deletion policy.
+- [ ] Add safe recovery for RUNNING tasks using worker leases/fencing; never replay DISPATCH_STARTED or UNKNOWN.
+- [ ] Add an authenticated approval service/UI and durable capability admission.
 
 ### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.
@@ -63,7 +65,6 @@ Implementation: [workspace task and worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md
 - Add provider idempotency keys where supported.
 - Prevent automatic replay after an uncertain external effect.
 - Wire the coordinator into one low-risk, testable external connector before expanding tool coverage.
-- The first local filesystem connector is implemented in Phase 1.2.2; remote API idempotency and operational reconciliation remain pending.
 
 ### Phase 2 — Personal Memory and Context
 - Integrate Hermes memory/provider capabilities rather than reimplementing memory storage.
