@@ -255,6 +255,19 @@ class ScopedWorkspace:
             raise TypeError("a host-owned WorkspaceSpec is required")
         self.spec = spec
 
+    def validate_identity(self) -> None:
+        """Check the original root identity without repinning or reading a file."""
+        try:
+            descriptor = _open_absolute_directory(self.spec.root)
+        except OSError:
+            raise WorkspaceRejected("unsafe_path") from None
+        try:
+            info = os.fstat(descriptor)
+            if (info.st_dev, info.st_ino) != (self.spec.root_device, self.spec.root_inode):
+                raise WorkspaceRejected("workspace_changed")
+        finally:
+            os.close(descriptor)
+
     @contextmanager
     def _parent(self, path: str):
         _relative_path(path)

@@ -34,6 +34,7 @@ from aetheros.ledger.models import canonical_json  # noqa: E402
 from aetheros.security.approval import ApprovalRequest, decide  # noqa: E402
 from aetheros.tasks import TaskExecutionError, TaskExecutionUnknown, TaskOrchestrator, TaskState  # noqa: E402
 from aetheros.tasks.workspace import WorkspaceTaskService  # noqa: E402
+from aetheros.tasks.workspace_review_store import WorkspaceReviewStore  # noqa: E402
 from aetheros.workspaces.files import WorkspaceSpec  # noqa: E402
 
 BEFORE = "# PROJECT_SOURCE_SENTINEL\ndef add(a, b):\n    return a - b\n"
@@ -100,7 +101,10 @@ def run_probe(hermes_root: Path, python_executable: Path) -> dict:
         harness = HarnessSpec("workspace-probe", "Execute only the exact reviewed text change.")
         with SQLiteEventStore(Path(temporary) / "ledger.sqlite") as store:
             tasks = TaskOrchestrator(store)
-            service = WorkspaceTaskService(tasks, client, capabilities)
+            service = WorkspaceTaskService(
+                tasks, client, capabilities,
+                review_store=WorkspaceReviewStore(Path(temporary) / "private-reviews"),
+            )
             effects = EffectCoordinator(store)
             proposals = []
 

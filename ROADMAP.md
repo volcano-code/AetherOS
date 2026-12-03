@@ -54,10 +54,36 @@
 - [x] Persist exact owner approve/deny decision as a task event and restore it after service restart.
 - [x] Reconstruct the same proposal and preview after reopening the SQLite connection.
 - [x] Reject artifact tampering, permission drift, missing references and changed host workspace identity.
-- [ ] Make persistence and review-state transitions intrinsic/transactional in WorkspaceTaskService rather than opt-in adapter calls.
+- [x] Make persistence and review-state transitions intrinsic/transactional in WorkspaceTaskService (completed in Phase 1.2.4).
 - [ ] Add encrypted artifact storage/key management and retention/deletion policy.
 - [ ] Add safe recovery for RUNNING tasks using worker leases/fencing; never replay DISPATCH_STARTED or UNKNOWN.
 - [ ] Add an authenticated approval service/UI and durable capability admission.
+
+### Phase 1.2.4 — transactional reviews and fresh-process recovery
+- [x] Require a private review store in WorkspaceTaskService; persist before any preparation state changes.
+- [x] Atomically commit task lifecycle, effect intent, exact artifact reference and WAITING_APPROVAL across guarded ledger streams.
+- [x] Enforce one durable exact-request owner decision; atomically record decision and execution/cancellation claim.
+- [x] Reopen with a new worker client, original workspace device/inode and independently admitted current capability policy.
+- [x] Restrict restoration to WAITING_APPROVAL plus an unpermitted effect intent; reject stale/concurrent snapshots.
+- [x] Harden artifact file types, ownership, permissions, directory identity, concurrent publication and crash durability.
+- [x] Verify producer/consumer process restart with the real pinned Hermes registry worker in cloud CI.
+- [x] Restore the original Ruff checks without E701/E702 exceptions.
+
+### Phase 1.2.5 — in-flight worker ownership and reconciliation
+- [ ] Add worker ownership/lease records and fencing before any RUNNING-task recovery.
+- [ ] Prove a former worker cannot continue after ownership transfer; keep UNKNOWN effects non-replayable.
+- [ ] Add operator-visible evidence and explicit reconciliation for interrupted dispatches.
+- [ ] Define artifact retention, encrypted-volume/key-management deployment and reviewed migration procedures.
+
+### Phase 1.3 — isolated test execution
+- [ ] Provision isolated per-task workspaces and a defined OS/backend containment boundary.
+- [ ] Admit explicit test commands with time, output, filesystem and network limits.
+- [ ] Bind test results to the exact workspace revision/Harness and retain reviewable evidence.
+
+### Phase 1.4 — reviewed Issue-to-PR delivery
+- [ ] Add governed GitHub connector actions bound to repository, branch and exact diff.
+- [ ] Present code/test evidence for owner approval before creating or updating a product-generated PR.
+- [ ] Exercise the Issue → proposal → edit → isolated tests → review → PR path; keep live model tools gated until dispatch coverage is complete.
 
 ### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.

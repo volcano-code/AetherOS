@@ -21,7 +21,7 @@ import subprocess
 import tempfile
 import time
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from aetheros.effects.gateway import Outcome, content_digest
 from aetheros.ledger.models import canonical_json
@@ -128,9 +128,26 @@ class WorkspaceWorkerConfig:
 
 
 class WorkspaceWorkerClient:
-    def __init__(self, config: WorkspaceWorkerConfig) -> None:
+    def __init__(
+        self, config: WorkspaceWorkerConfig, *, session_id: str | None = None,
+    ) -> None:
         self.config = config
-        self._session_id = "registry-worker:" + str(uuid4())
+        if session_id is None:
+            session_id = "registry-worker:" + str(uuid4())
+        else:
+            # A trusted recovery host may restore a correlation label. The
+            # label conveys no approval, capability admission or permit.
+            prefix = "registry-worker:"
+            if not isinstance(session_id, str) or not session_id.startswith(prefix):
+                raise ValueError("invalid restored worker correlation label")
+            suffix = session_id[len(prefix):]
+            try:
+                valid = str(UUID(suffix)) == suffix
+            except (ValueError, AttributeError):
+                valid = False
+            if not valid:
+                raise ValueError("invalid restored worker correlation label")
+        self._session_id = session_id
 
     @property
     def session_id(self) -> str:

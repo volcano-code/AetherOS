@@ -18,7 +18,7 @@ import re
 from typing import Any
 from uuid import uuid4
 
-from aetheros.ledger import SQLiteEventStore
+from aetheros.ledger import EventAppend, SQLiteEventStore
 from aetheros.ledger.models import canonical_json, freeze_json, utc_timestamp
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
 
@@ -196,6 +196,32 @@ class DispatchGateway:
             },
         )
         return action
+
+    def intent_event(self, action: PreparedDispatch) -> EventAppend:
+        """Build an intent for an atomic host workflow without writing it.
+
+        The caller must submit this event with a GENESIS_HASH precondition on
+        the effect stream. This grants no permit and invokes no handler.
+        """
+        self._validate(action)
+        return EventAppend(
+            stream_id=action.stream_id,
+            event_type="effect.intent_recorded",
+            actor_id=self.scope.principal_id,
+            event_id=f"effect-intent:{action.stream_id}:{action.effect_id}",
+            payload={
+                "effect_id": action.effect_id,
+                "action_digest": action.action_digest,
+                "idempotency_key": None,
+                "context": {
+                    **asdict(self.scope),
+                    "tool_name": action.tool.name,
+                    "schema_digest": action.tool.schema_digest,
+                    "capability_digest": action.tool.capability_digest,
+                    "expires_at": utc_timestamp(action.expires_at),
+                },
+            },
+        )
 
     def validate_approval(self, action: PreparedDispatch, approval: ApprovalRequest) -> None:
         """Check a host receipt without issuing authority or changing the ledger."""

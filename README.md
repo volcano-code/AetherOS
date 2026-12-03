@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.2.3 adds private, content-digested persistence for reviewed workspace changes and recovery of the exact pending proposal and owner decision after a service restart. Recovery is limited to WAITING_APPROVAL; in-flight or UNKNOWN effects are never replayed. Artifacts contain source text and are not encrypted by this implementation. Proposals remain host-prepared and the default AIAgent worker still exposes no model-visible tools.
+> Status: Phase 1.2.4 makes workspace review persistence intrinsic to preparation. A single SQLite transaction commits the task, fresh effect intent, artifact reference and WAITING_APPROVAL state; exact owner decisions are immutable. A fresh host process can reopen the same pending review with a new worker client and independently re-admitted capabilities. Real pinned-Hermes probes cover approved and denied cross-process recovery. In-flight/UNKNOWN effects remain non-replayable. Artifacts are plaintext; proposals are host-prepared and the default AIAgent worker still exposes no model-visible tools.
 
 ## Frozen project decisions
 
@@ -59,7 +59,8 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 
 - [Phase 1.2.1: governed Hermes registry dispatch](docs/PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md)
 - [Phase 1.2.2: reviewed workspace worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md)
-- [Phase 1.2.3: durable workspace review recovery](docs/PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md)
+- [Phase 1.2.3: initial workspace review persistence](docs/PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md)
+- [Phase 1.2.4: transactional workspace review workflow](docs/PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md)
 
 ## Cloud CI artifacts
 
