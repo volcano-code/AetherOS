@@ -15,12 +15,13 @@ from unittest.mock import patch
 
 from aetheros.capabilities import CapabilityRegistry
 from aetheros.effects import EffectCoordinator, EffectStatus
-from aetheros.effects.gateway import DispatchDenied
+from aetheros.effects.gateway import DispatchDenied, DispatchGateway
 from aetheros.harness import HarnessSpec
 from aetheros.ledger import ConcurrentAppendError, SQLiteEventStore
 from aetheros.ledger.models import canonical_json
 from aetheros.security.approval import ApprovalRequest, decide
 from aetheros.tasks import TaskExecutionError, TaskExecutionUnknown, TaskOrchestrator, TaskState
+from aetheros.tasks.workspace_review_store import WorkspaceReviewStore
 from aetheros.tasks.workspace import WorkspaceTaskService
 from aetheros.workspaces.files import ScopedWorkspace, WorkspaceSpec
 
@@ -69,7 +70,10 @@ class WorkspaceTaskTests(unittest.TestCase):
             user_id="owner", goal="Correct the addition example", harness=self.harness,
             task_id="workspace-task",
         )
-        self.service = WorkspaceTaskService(self.tasks, self.client, self.capabilities)
+        self.artifacts = WorkspaceReviewStore(Path(self.temp.name) / "reviews")
+        self.service = WorkspaceTaskService(
+            self.tasks, self.client, self.capabilities, review_store=self.artifacts,
+        )
 
     def tearDown(self):
         self.store.close()
@@ -164,13 +168,11 @@ class WorkspaceTaskTests(unittest.TestCase):
 
     def test_expired_approval_is_rejected_without_resuming_the_task(self):
         proposal = self.prepare()
-
-        class FutureTime(datetime):
-            @classmethod
-            def now(cls, tz=None):
-                return proposal.action.expires_at + timedelta(seconds=1)
-
-        with patch("aetheros.effects.gateway.datetime", FutureTime):
+        gateway = DispatchGateway(
+            self.store, proposal.action.scope,
+            clock=lambda: proposal.action.expires_at + timedelta(seconds=1),
+        )
+        with patch.object(self.service, "_gateway", return_value=gateway):
             with self.assertRaises((DispatchDenied, TaskExecutionError, ValueError)):
                 self.service.execute(proposal, self.approval(proposal))
         self.assertEqual(self.client.calls, [])
@@ -195,37 +197,53 @@ class WorkspaceTaskTests(unittest.TestCase):
         self.assertEqual(self.store.verify_stream("task:workspace-task"), events)
         self.assertEqual(self.effect(proposal).status, EffectStatus.INTENT_RECORDED)
 
-    def test_created_to_planned_gap_cannot_steal_a_competing_waiting_proposal(self):
+    def test_atomic_preparations_commit_only_one_complete_review(self):
         second_store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
         second_tasks = TaskOrchestrator(second_store)
-        second_service = WorkspaceTaskService(second_tasks, self.client, self.capabilities)
-        original_transition = self.tasks._transition
-        winning_proposals = []
+        second_service = WorkspaceTaskService(
+            second_tasks, self.client, self.capabilities, review_store=self.artifacts,
+        )
+        barrier = threading.Barrier(2)
+        preview_lock = threading.Lock()
+        original_preview = ScopedWorkspace.preview
 
-        def transition_then_interleave(task_id, target, **kwargs):
-            result = original_transition(task_id, target, **kwargs)
-            if target is TaskState.PLANNED:
-                # Another connection takes the task through RUNNING all the
-                # way to WAITING_APPROVAL before the first preparer re-reads.
-                winning_proposals.append(second_service.prepare(
-                    task_id, harness=self.harness, path="example.py", replacement=AFTER,
+        def serialized_preview(workspace, path, replacement):
+            # Exercise the database claim race after both real previews. The
+            # workspace's separate nonblocking file lock correctly rejects a
+            # simultaneous preview; that is not the boundary under test here.
+            with preview_lock:
+                return original_preview(workspace, path, replacement)
+
+        def synchronized(original):
+            def append_batch(events, **kwargs):
+                barrier.wait(timeout=5)
+                return original(events, **kwargs)
+            return append_batch
+
+        def prepare(service):
+            try:
+                return service.prepare(
+                    "workspace-task", harness=self.harness, path="example.py", replacement=AFTER,
                     expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
-                ))
-                self.assertEqual(second_tasks.get_task(task_id).state, TaskState.WAITING_APPROVAL)
-            return result
+                )
+            except ConcurrentAppendError:
+                return None
 
         try:
-            with patch.object(self.tasks, "_transition", side_effect=transition_then_interleave):
-                with self.assertRaises(TaskExecutionError):
-                    self.prepare(replacement="# losing preparer must not replace the review\n")
-            self.assertEqual(len(winning_proposals), 1)
+            with patch.object(ScopedWorkspace, "preview", autospec=True, side_effect=serialized_preview), \
+                    patch.object(self.store, "append_batch", side_effect=synchronized(self.store.append_batch)), \
+                    patch.object(second_store, "append_batch", side_effect=synchronized(second_store.append_batch)), \
+                    ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(prepare, (self.service, second_service)))
+            winners = [proposal for proposal in results if proposal is not None]
+            self.assertEqual(len(winners), 1)
             events = self.store.verify_stream("task:workspace-task")
-            started = [event for event in events if event.event_type == "execution.started"]
-            prepared = [event for event in events if event.event_type == "workspace.change_prepared"]
-            self.assertEqual(len(started), 1)
-            self.assertEqual(len(prepared), 1)
-            self.assertEqual(prepared[0].payload["effect_id"], winning_proposals[0].action.effect_id)
+            for event_type in (
+                "execution.started", "workspace.change_prepared", "workspace.review_artifact_saved",
+            ):
+                self.assertEqual(sum(event.event_type == event_type for event in events), 1)
             self.assertEqual(self.tasks.get_task("workspace-task").state, TaskState.WAITING_APPROVAL)
+            self.assertEqual(self.effect(winners[0]).status, EffectStatus.INTENT_RECORDED)
             self.assertEqual(self.path.read_text(), BEFORE)
             self.assertEqual(self.client.calls, [])
         finally:
@@ -345,7 +363,10 @@ class WorkspaceTaskTests(unittest.TestCase):
         self.store.close()
         self.store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
         self.tasks = TaskOrchestrator(self.store)
-        self.service = WorkspaceTaskService(self.tasks, self.client, self.capabilities)
+        self.artifacts = WorkspaceReviewStore(Path(self.temp.name) / "reviews")
+        self.service = WorkspaceTaskService(
+            self.tasks, self.client, self.capabilities, review_store=self.artifacts,
+        )
         with self.assertRaises((TaskExecutionError, DispatchDenied, ValueError)):
             self.service.execute(proposal, self.approval(proposal))
         self.assertEqual(self.path.read_text(), AFTER)
@@ -371,7 +392,10 @@ class WorkspaceTaskTests(unittest.TestCase):
         self.store.close()
         self.store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
         self.tasks = TaskOrchestrator(self.store)
-        self.service = WorkspaceTaskService(self.tasks, self.client, self.capabilities)
+        self.artifacts = WorkspaceReviewStore(Path(self.temp.name) / "reviews")
+        self.service = WorkspaceTaskService(
+            self.tasks, self.client, self.capabilities, review_store=self.artifacts,
+        )
         result = self.service.execute(proposal, self.approval(proposal))
         self.assertEqual(result.task.state, TaskState.COMPLETED)
         self.assertEqual(self.path.read_text(), AFTER)
@@ -382,16 +406,17 @@ class WorkspaceTaskTests(unittest.TestCase):
         barrier = threading.Barrier(2)
         second_store = SQLiteEventStore(Path(self.temp.name) / "ledger.sqlite")
         second_tasks = TaskOrchestrator(second_store)
-        second_service = WorkspaceTaskService(second_tasks, self.client, self.capabilities)
-        original_first = self.tasks._transition
-        original_second = second_tasks._transition
+        second_service = WorkspaceTaskService(
+            second_tasks, self.client, self.capabilities, review_store=self.artifacts,
+        )
+        original_first = self.store.append_batch
+        original_second = second_store.append_batch
 
         def synchronized(original):
-            def transition(task_id, target, **kwargs):
-                if target is TaskState.RUNNING:
-                    barrier.wait(timeout=5)
-                return original(task_id, target, **kwargs)
-            return transition
+            def append_batch(events, **kwargs):
+                barrier.wait(timeout=5)
+                return original(events, **kwargs)
+            return append_batch
 
         def execute(service):
             try:
@@ -400,8 +425,8 @@ class WorkspaceTaskTests(unittest.TestCase):
                 return "denied"
 
         try:
-            with patch.object(self.tasks, "_transition", side_effect=synchronized(original_first)), \
-                    patch.object(second_tasks, "_transition", side_effect=synchronized(original_second)), \
+            with patch.object(self.store, "append_batch", side_effect=synchronized(original_first)), \
+                    patch.object(second_store, "append_batch", side_effect=synchronized(original_second)), \
                     ThreadPoolExecutor(max_workers=2) as pool:
                 results = list(pool.map(execute, (self.service, second_service)))
             self.assertCountEqual(results, ["applied", "denied"])

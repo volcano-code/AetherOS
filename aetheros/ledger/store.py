@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 import json
 import sqlite3
@@ -22,6 +23,30 @@ class ConcurrentAppendError(RuntimeError):
 
 class LedgerIntegrityError(RuntimeError):
     """Raised when a stream is incomplete or its recorded hashes do not verify."""
+
+
+@dataclass(frozen=True, slots=True)
+class EventAppend:
+    """An immutable event request for a multi-stream ledger transaction.
+
+    Sequence numbers and hashes are assigned by the store while holding its
+    database write transaction. Callers supply the heads of the exact snapshots
+    from which they made the decision; payloads cannot change after construction.
+    """
+
+    stream_id: str
+    event_type: str
+    actor_id: str
+    payload: Mapping[str, Any]
+    event_id: str | None = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.payload, Mapping):
+            raise TypeError("event payload must be a mapping")
+        safe_payload = freeze_json(self.payload)
+        # Reject non-finite JSON values before any transaction can be opened.
+        canonical_json(safe_payload)
+        object.__setattr__(self, "payload", safe_payload)
 
 
 class SQLiteEventStore:
@@ -112,6 +137,99 @@ class SQLiteEventStore:
             except Exception:
                 cursor.execute("ROLLBACK")
                 raise
+
+    def append_batch(
+        self,
+        events: Sequence[EventAppend],
+        *,
+        expected_heads: Mapping[str, str],
+    ) -> tuple[LedgerEvent, ...]:
+        """Append all events atomically against explicit initial stream heads.
+
+        Every written stream must have an expected head. Additional heads are
+        read-only guards, useful when a task transition depends on an effect
+        still having the same state. All guards are checked after acquiring the
+        SQLite write transaction, before inserting any events. Repeated writes
+        to a stream advance its hash chain in the supplied event order.
+
+        No external operation runs in this transaction. A private artifact must
+        be made durable before a batch may reference it; a rolled-back batch can
+        therefore leave an unreferenced artifact, never an authorized effect.
+        """
+        if not isinstance(events, Sequence) or isinstance(events, (str, bytes)):
+            raise TypeError("events must be a sequence of EventAppend requests")
+        requests = tuple(events)
+        if not requests or not all(isinstance(event, EventAppend) for event in requests):
+            raise ValueError("an atomic batch requires one or more EventAppend requests")
+        if not isinstance(expected_heads, Mapping):
+            raise TypeError("expected_heads must be a mapping")
+        heads = dict(expected_heads)
+        for stream_id, expected in heads.items():
+            if not isinstance(stream_id, str) or not stream_id.strip():
+                raise ValueError("expected stream identifiers must be non-empty strings")
+            if (
+                not isinstance(expected, str) or len(expected) != 64
+                or any(character not in "0123456789abcdef" for character in expected)
+            ):
+                raise ValueError("expected heads must be lowercase SHA-256 digests")
+        if any(event.stream_id not in heads for event in requests):
+            raise ValueError("every written stream requires an explicit expected head")
+
+        with self._lock:
+            cursor = self._connection.cursor()
+            try:
+                cursor.execute("BEGIN IMMEDIATE")
+                try:
+                    positions: dict[str, tuple[int, str]] = {}
+                    for stream_id, expected in heads.items():
+                        last = cursor.execute(
+                            "SELECT sequence, event_hash FROM ledger_events "
+                            "WHERE stream_id = ? ORDER BY sequence DESC LIMIT 1",
+                            (stream_id,),
+                        ).fetchone()
+                        previous_hash = GENESIS_HASH if last is None else str(last["event_hash"])
+                        if previous_hash != expected:
+                            raise ConcurrentAppendError(
+                                "stream changed since the batch was evaluated"
+                            )
+                        positions[stream_id] = (
+                            1 if last is None else int(last["sequence"]) + 1,
+                            previous_hash,
+                        )
+                    appended = []
+                    for request in requests:
+                        sequence, previous_hash = positions[request.stream_id]
+                        event = build_event(
+                            stream_id=request.stream_id,
+                            sequence=sequence,
+                            event_id=request.event_id or str(uuid4()),
+                            event_type=request.event_type,
+                            actor_id=request.actor_id,
+                            payload=request.payload,
+                            previous_hash=previous_hash,
+                        )
+                        cursor.execute(
+                            """INSERT INTO ledger_events
+                            (stream_id, sequence, event_id, event_type, occurred_at, actor_id,
+                             payload_json, previous_hash, event_hash)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                            (
+                                event.stream_id, event.sequence, event.event_id,
+                                event.event_type, event.occurred_at, event.actor_id,
+                                canonical_json(event.payload), event.previous_hash,
+                                event.event_hash,
+                            ),
+                        )
+                        appended.append(event)
+                        positions[event.stream_id] = (event.sequence + 1, event.event_hash)
+                    cursor.execute("COMMIT")
+                    return tuple(appended)
+                except BaseException:
+                    if self._connection.in_transaction:
+                        cursor.execute("ROLLBACK")
+                    raise
+            finally:
+                cursor.close()
 
     def read_stream(self, stream_id: str) -> tuple[LedgerEvent, ...]:
         with self._lock:

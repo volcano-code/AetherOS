@@ -15,11 +15,14 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 - Approval receipts are trusted-host data, not authentication.
 - Workspace review artifacts contain old/new source text and diffs. The artifact store uses 0700 directories, 0600 files, bounded content, atomic writes and SHA-256 integrity checks, but does not encrypt content. Production hosts must use encrypted storage, service-account-only access, backups and retention/deletion controls.
 - Artifact SHA-256 detects accidental corruption/mismatch; it does not defend against an attacker who can rewrite both artifact and ledger.
-- Review restoration currently accepts only WAITING_APPROVAL tasks. RUNNING, DISPATCH_STARTED and UNKNOWN states require worker fencing and explicit reconciliation, never blind replay.
+- Preparation fsyncs a private artifact before atomically committing task/effect/reference/WAITING_APPROVAL facts. A failed ledger commit can leave an unreferenced artifact, never an authorized dispatch. The filesystem and SQLite are not a shared transaction.
+- Exact owner decisions include the request ID and cannot be overwritten by a later receipt. Execute revalidates current capability admission, artifact identity, task state and fresh effect state before claiming the task.
+- Fresh-process reopening requires an independently supplied expected WorkspaceSpec, preserving its original device/inode, and current host-reviewed capability admission. Stored evidence does not grant trust or authentication.
+- Review restoration accepts only WAITING_APPROVAL tasks with an unpermitted INTENT_RECORDED effect. RUNNING, DISPATCH_STARTED and UNKNOWN states require worker fencing and explicit reconciliation, never blind replay.
 - The workspace tool only replaces existing allowlisted text files under a host-pinned root. It does not execute edited source or arbitrary shell commands. A dedicated process is not an OS sandbox.
 - The host must provide an isolated workspace without hostile same-permission writers.
 - Session learning cannot automatically publish a global Playbook. Cross-task promotion requires independent evaluation and human approval.
-- No agent may autonomously modify security policy, approval rules, permission boundaries, source code or model weights without the applicable reviewed workflow.
+- RSI candidates are restricted to declarative Harness/Playbook data. They cannot modify runtime/control-plane source code, model weights, security policy, approval rules or permission boundaries. Reviewed software-engineering task edits are a separate, explicitly scoped capability.
 
 ## Threat model to implement
 
