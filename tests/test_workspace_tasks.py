@@ -204,6 +204,15 @@ class WorkspaceTaskTests(unittest.TestCase):
             second_tasks, self.client, self.capabilities, review_store=self.artifacts,
         )
         barrier = threading.Barrier(2)
+        preview_lock = threading.Lock()
+        original_preview = ScopedWorkspace.preview
+
+        def serialized_preview(workspace, path, replacement):
+            # Exercise the database claim race after both real previews. The
+            # workspace's separate nonblocking file lock correctly rejects a
+            # simultaneous preview; that is not the boundary under test here.
+            with preview_lock:
+                return original_preview(workspace, path, replacement)
 
         def synchronized(original):
             def append_batch(events, **kwargs):
@@ -221,7 +230,8 @@ class WorkspaceTaskTests(unittest.TestCase):
                 return None
 
         try:
-            with patch.object(self.store, "append_batch", side_effect=synchronized(self.store.append_batch)), \
+            with patch.object(ScopedWorkspace, "preview", autospec=True, side_effect=serialized_preview), \
+                    patch.object(self.store, "append_batch", side_effect=synchronized(self.store.append_batch)), \
                     patch.object(second_store, "append_batch", side_effect=synchronized(second_store.append_batch)), \
                     ThreadPoolExecutor(max_workers=2) as pool:
                 results = list(pool.map(prepare, (self.service, second_service)))
