@@ -132,12 +132,48 @@ jobs:
           python scripts/aetheros_test_execution_probe.py
           --runtime-provenance artifacts/isolation/runtime-provenance.json
           --output artifacts/isolation/test-execution.json
+      - name: Deliver tested Hermes edits through the governed GitHub fixture
+        run: >-
+          python scripts/aetheros_github_delivery_probe.py
+          --runtime-provenance artifacts/isolation/runtime-provenance.json
+          --output artifacts/isolation/github-delivery.json
       - name: Upload containment and exact-revision evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: isolated-tests-docker
           path: artifacts/isolation/*.json
+          if-no-files-found: error
+          retention-days: 14
+
+  github-read-only:
+    name: GitHub connector · Read-only HTTPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the exact event revision without publishing any GitHub object
+        env:
+          AETHEROS_READ_TOKEN: ${{ github.token }}
+          AETHEROS_READ_REPOSITORY: ${{ github.repository }}
+          AETHEROS_READ_REPOSITORY_ID: ${{ github.repository_id }}
+          AETHEROS_READ_BASE: ${{ github.event.pull_request.base.ref || github.ref_name }}
+          AETHEROS_READ_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: >-
+          python scripts/aetheros_github_delivery_probe.py
+          --read-only-github
+          --output artifacts/github/read-only.json
+      - name: Upload real read-only transport evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-read-only
+          path: artifacts/github/read-only.json
           if-no-files-found: error
           retention-days: 14
 
@@ -182,6 +218,9 @@ jobs:
           from aetheros.tasks.workspace_execution_recovery import WorkspaceExecutionRecovery
           from aetheros.tasks.workspace_lease import WorkspaceLeaseCoordinator
           from aetheros.tasks.test_execution import TestExecutionService
+          from aetheros.tasks.github_delivery import GitHubDeliveryService
+          from aetheros.delivery import DeliveryArtifactStore
+          from aetheros.integrations.github import GitHubConnector, GitHubHTTPTransport
           from aetheros.testing.backend import DockerTestBackend
           from aetheros.testing.evidence import TestEvidenceStore
           from aetheros.testing.snapshot import SnapshotStore
@@ -194,6 +233,7 @@ jobs:
               WorkspaceExecutionRecovery, WorkspaceLeaseCoordinator,
               WorkspaceWorkerClient, ScopedWorkspace, WorkspaceFenceStore,
               TestExecutionService, DockerTestBackend, TestEvidenceStore, SnapshotStore,
+              GitHubDeliveryService, DeliveryArtifactStore, GitHubConnector, GitHubHTTPTransport,
           ))
           print(aetheros.__version__)
           PY

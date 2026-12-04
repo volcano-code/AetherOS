@@ -33,6 +33,23 @@ The cloud CI workflow retains the following artifacts per workflow run:
   separate host compliance SBOM. Runtime image SBOM/vulnerability policy remains
   deployment work.
 
+- **Governed delivery fixture** — `github-delivery.json` in the Docker artifact
+  exercises the real pinned-Hermes worker, real isolated Docker tests, separate
+  delivery approval and a simulated GitHub peer backed by independent Git
+  objects. It records exact source/test/plan/effect identities, one dispatch
+  and five create operations per attempt, immutable result readback and replay
+  rejection. A second separately approved attempt loses its final response;
+  read-only observation finds its PR while the original status stays UNKNOWN.
+  The peer's two draft PRs and URLs are fixtures, not live provider writes.
+
+- **Read-only GitHub interoperability** — a separate `github-read-only` artifact
+  records production HTTPS transport reads of the current repository and base,
+  exact file/tree checks and plan construction with **zero mutations**. This
+  job has `contents: read`; its explicit ephemeral token is not part of the
+  artifact. A passing read-only probe is not a successful live write test. The
+  assistant's separate publication of a development PR is also not product
+  connector evidence.
+
 The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
 
 When runtime dependencies are introduced, they must be reflected in \`pyproject.toml\` and the dependency audit must be reviewed for those exact dependencies. A green scan is a point-in-time result, not a permanent guarantee.
