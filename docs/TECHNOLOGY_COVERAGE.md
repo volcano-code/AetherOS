@@ -15,7 +15,7 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Gateway / messaging channels | Reuse Hermes adapters and resolve authenticated principals | Hermes + AetherOS | Not integrated into task control plane |
 | Cron / scheduled work | Reuse Hermes scheduler with AetherOS durability | Hermes + AetherOS | Planned |
 | Browser / computer use | DOM/Playwright first; visual fallback when needed | Hermes + AetherOS | Not governed yet |
-| Terminal / code execution | Reuse Hermes backends with isolation and effect governance | Hermes + AetherOS | Reviewed existing-text replacement only; arbitrary commands/tests and OS sandbox remain unimplemented |
+| Terminal / code execution | Keep model tools gated; admit host test profiles separately | Hermes + AetherOS | Reviewed text replacement plus separately approved fixed unittest execution in Linux Docker implemented; arbitrary commands and model-visible terminal paths remain gated |
 | Model routing / fallback | Hermes routing plus explicit AetherOS allowlists/budgets | Hermes + AetherOS | Initial allowlist exists; adaptive routing deferred |
 
 ## AetherOS control-plane capabilities
@@ -30,12 +30,13 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Durable Execution / checkpoint / replay | Resume long-running work safely | Atomic review preparation/claim, fresh-process pending review restoration, durable local worker leases/heartbeat and cooperative write-boundary fencing tested; no automatic UNKNOWN replay or distributed failover |
 | Worker fencing / ownership epochs | Exclude stale writers and late results | Exact per-effect revocation at the locked rename boundary, guarded settlement and new-process operational recovery tested; local trusted-worker scope |
 | Review artifact persistence | Restore the exact reviewed change after service restart | Intrinsic artifact persistence plus atomic ledger reference, strict private file handling and fresh-process restoration tested; encryption/retention remain pending |
+| Revision-bound test evidence | Verify the exact approved file snapshot and runtime policy | Independent allowlisted snapshots, separate test approval/one-shot dispatch, private output artifacts and fresh-process evidence readback implemented |
 | Memory / Context Engineering | Scope, retrieve and govern context | Hermes memory disabled in current smoke path; AetherOS policies planned |
 | Hybrid retrieval / RAG | Lexical + semantic retrieval with provenance | Planned; benchmark need not yet established |
 | Multi-Agent task graph | Parallelize and independently verify work | Hermes SubAgents upstream; AetherOS graph/budgets planned |
 | Evaluation / trajectory scoring | Measure success, safety and long-horizon reliability | RSI contracts exist; full runner/benchmark planned |
 | Observability / OpenTelemetry | Trace model, tools, tasks, effects and cost | Planned with privacy-safe telemetry |
-| Sandboxed execution | Contain code/browser/plugin effects | Not provided by capability metadata; OS/backend boundary still required |
+| Sandboxed execution | Contain explicitly admitted execution paths | Fixed unittest profile uses inspected Linux Docker isolation and resource limits; host-supervised timeout, trusted daemon/kernel/image; other tools remain outside this boundary |
 | Human-in-the-loop | Gate consequential actions | Reviewable diff and immutable exact-request owner decision; fresh-process approved/denied restoration tested; authenticated UI/service pending |
 | Controlled Harness RSI | Evidence-bound reversible improvement | Candidate/promotion contracts exist; full runner pending |
 
@@ -49,7 +50,7 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Skills & Integrations Center | Install/review/disable Skills and MCP | Planned |
 | Harness Lab | Compare candidate/baseline runs and approve Playbook releases | Planned |
 | Security Center | Permissions, permits, audit trail and connector risk | Planned |
-| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-prepared reviewed edits, atomic reviews, pending-review restoration and fenced in-flight recovery implemented; LLM planning, isolated tests and product GitHub PR delivery pending |
+| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-prepared reviewed edits, recovery and separately approved isolated tests with exact-revision evidence implemented; LLM planning, authenticated UI and product GitHub PR delivery pending |
 
 ## Modern technology coverage
 

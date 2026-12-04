@@ -21,6 +21,18 @@ The cloud CI workflow retains the following artifacts per workflow run:
 
 - **Worker ownership and fencing** — `workspace-leases.json` adds real pinned-Hermes heartbeat renewal beyond the original lease deadline, a fresh-process lost-ack recovery that retains UNKNOWN until explicit evidence, and a revoked-token worker rejection. The fault fixture omits the parent early-cancellation callback only to independently exercise the child write guard; production callbacks remain required by WorkspaceTaskService. No provider/model call or OS-sandbox claim is made.
 
+- **Isolated tests** — the **isolated-tests-docker** artifact contains
+  **runtime-provenance.json** and **test-execution.json**. The new Linux Docker
+  job records the resolved official base RepoDigest, resulting immutable image
+  ID, host/container Python versions and containment checks. Five real
+  scenarios cover independent read-only inputs, network/host access
+  restrictions, assertion failure, timeout, combined-output limit, and a
+  reviewed Hermes edit followed by separately approved tests and fresh-process
+  evidence readback. Docker is required; this gate cannot pass by skipping
+  execution. The test image has its own packages, which are not included in the
+  separate host compliance SBOM. Runtime image SBOM/vulnerability policy remains
+  deployment work.
+
 The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
 
 When runtime dependencies are introduced, they must be reflected in \`pyproject.toml\` and the dependency audit must be reviewed for those exact dependencies. A green scan is a point-in-time result, not a permanent guarantee.
