@@ -26,8 +26,9 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Effect Sandwich / action-bound approval | Prevent unauthorized or ambiguous effects | Real workspace file replacement is governed by exact owner decision and one-shot permit; authenticated approval service pending |
 | Capability-based authorization | Least privilege for tools and workers | Manifest trust/version contracts exist; persistent admission/authentication incomplete |
 | One-shot Permit / idempotency | Prevent duplicate external effects | Durable permit consumption and restart/replay tests exist; provider idempotency remains pending |
-| UNKNOWN + reconciliation | Correct handling of uncertain effects | Unknown outcomes are non-replayable; operational reconciliation connectors pending |
-| Durable Execution / checkpoint / replay | Resume long-running work safely | Atomic workspace review preparation/claim and fresh-process WAITING_APPROVAL restoration tested; in-flight worker leases/fencing remain pending |
+| UNKNOWN + reconciliation | Correct handling of uncertain effects | Workspace interrupted-execution fencing, digest observations and explicit evidence-bound reconciliation implemented; other connectors pending |
+| Durable Execution / checkpoint / replay | Resume long-running work safely | Atomic review preparation/claim, fresh-process pending review restoration, durable local worker leases/heartbeat and cooperative write-boundary fencing tested; no automatic UNKNOWN replay or distributed failover |
+| Worker fencing / ownership epochs | Exclude stale writers and late results | Exact per-effect revocation at the locked rename boundary, guarded settlement and new-process operational recovery tested; local trusted-worker scope |
 | Review artifact persistence | Restore the exact reviewed change after service restart | Intrinsic artifact persistence plus atomic ledger reference, strict private file handling and fresh-process restoration tested; encryption/retention remain pending |
 | Memory / Context Engineering | Scope, retrieve and govern context | Hermes memory disabled in current smoke path; AetherOS policies planned |
 | Hybrid retrieval / RAG | Lexical + semantic retrieval with provenance | Planned; benchmark need not yet established |
@@ -48,7 +49,7 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Skills & Integrations Center | Install/review/disable Skills and MCP | Planned |
 | Harness Lab | Compare candidate/baseline runs and approve Playbook releases | Planned |
 | Security Center | Permissions, permits, audit trail and connector risk | Planned |
-| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-prepared reviewed file edits, atomic review workflow and fresh-process pending-review restoration implemented; LLM planning, isolated tests and product GitHub PR delivery pending |
+| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-prepared reviewed edits, atomic reviews, pending-review restoration and fenced in-flight recovery implemented; LLM planning, isolated tests and product GitHub PR delivery pending |
 
 ## Modern technology coverage
 
@@ -58,4 +59,4 @@ Do not add a second runtime, orchestration framework, vector/graph database, RL 
 
 ## Acceptance principle
 
-Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md), and [Phase 1.2.4](PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md).
+Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md), [Phase 1.2.4](PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md), and [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md).

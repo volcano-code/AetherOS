@@ -8,9 +8,10 @@ unknown and the same effect/permit is never automatically dispatched again.
 from __future__ import annotations
 
 from dataclasses import replace
+from collections.abc import Mapping
 from typing import Literal
 
-from aetheros.ledger import GENESIS_HASH, SQLiteEventStore
+from aetheros.ledger import EventAppend, GENESIS_HASH, SQLiteEventStore
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
 from .models import EffectSnapshot, EffectStatus
 
@@ -106,6 +107,19 @@ class EffectCoordinator:
     def get(self, stream_id: str, effect_id: str) -> EffectSnapshot | None:
         return _read(self.store, stream_id, effect_id)[0]
 
+    def _append_transition(self, *, expected_heads: Mapping[str, str] | None = None, **event):
+        """Guard an effect transition with independently validated host ownership."""
+        if expected_heads is None:
+            return self.store.append(**event)
+        heads = dict(expected_heads)
+        stream = event["stream_id"]
+        previous = event["expected_previous_hash"]
+        if stream in heads and heads[stream] != previous:
+            raise EffectTransitionError("host guard conflicts with the effect snapshot")
+        heads[stream] = previous
+        request = EventAppend(stream, event["event_type"], event["actor_id"], event["payload"])
+        return self.store.append_batch((request,), expected_heads=heads)[0]
+
     def record_intent(
         self, *, stream_id: str, effect_id: str, action_digest: str,
         actor_id: str, idempotency_key: str | None = None,
@@ -148,6 +162,7 @@ class EffectCoordinator:
     def issue_permit(
         self, *, stream_id: str, effect_id: str, action_digest: str,
         permit_id: str, approval: ApprovalRequest,
+        expected_heads: Mapping[str, str] | None = None,
     ) -> EffectSnapshot:
         current, last_hash = _read(self.store, stream_id, effect_id)
         if current is None or current.status is not EffectStatus.INTENT_RECORDED:
@@ -162,7 +177,7 @@ class EffectCoordinator:
             raise EffectTransitionError("approval receipt is not bound to this exact action")
         if not approval.decided_by:
             raise EffectTransitionError("approval receipt is missing a decision actor")
-        self.store.append(
+        self._append_transition(
             stream_id=stream_id,
             event_type="effect.permit_issued",
             actor_id=approval.decided_by,
@@ -174,6 +189,7 @@ class EffectCoordinator:
                 "approval_id": approval.request_id,
             },
             expected_previous_hash=last_hash,
+            expected_heads=expected_heads,
         )
         result = self.get(stream_id, effect_id)
         assert result is not None
@@ -182,13 +198,14 @@ class EffectCoordinator:
     def begin_dispatch(
         self, *, stream_id: str, effect_id: str, action_digest: str, permit_id: str,
         dispatcher_id: str,
+        expected_heads: Mapping[str, str] | None = None,
     ) -> EffectSnapshot:
         current, last_hash = _read(self.store, stream_id, effect_id)
         if current is None or current.status is not EffectStatus.PERMITTED:
             raise EffectTransitionError("effect is not permitted or the one-shot permit was already consumed")
         if current.action_digest != action_digest or current.permit_id != permit_id:
             raise EffectTransitionError("permit is not bound to this exact action")
-        self.store.append(
+        self._append_transition(
             stream_id=stream_id,
             event_type="effect.dispatch_started",
             actor_id=dispatcher_id,
@@ -198,6 +215,7 @@ class EffectCoordinator:
                 "permit_id": permit_id,
             },
             expected_previous_hash=last_hash,
+            expected_heads=expected_heads,
         )
         result = self.get(stream_id, effect_id)
         assert result is not None
@@ -207,13 +225,14 @@ class EffectCoordinator:
         self, *, stream_id: str, effect_id: str, outcome: Literal["succeeded", "failed"],
         actor_id: str, result_digest: str | None = None,
         external_reference: str | None = None,
+        expected_heads: Mapping[str, str] | None = None,
     ) -> EffectSnapshot:
         current, last_hash = _read(self.store, stream_id, effect_id)
         if current is None or current.status is not EffectStatus.DISPATCH_STARTED:
             raise EffectTransitionError("only an in-flight dispatch can be settled")
         if outcome not in ("succeeded", "failed"):
             raise ValueError("outcome must be succeeded or failed")
-        self.store.append(
+        self._append_transition(
             stream_id=stream_id,
             event_type="effect.settled",
             actor_id=actor_id,
@@ -224,6 +243,7 @@ class EffectCoordinator:
                 "external_reference": external_reference,
             },
             expected_previous_hash=last_hash,
+            expected_heads=expected_heads,
         )
         result = self.get(stream_id, effect_id)
         assert result is not None
@@ -231,18 +251,20 @@ class EffectCoordinator:
 
     def mark_unknown(
         self, *, stream_id: str, effect_id: str, actor_id: str, reason_code: str,
+        expected_heads: Mapping[str, str] | None = None,
     ) -> EffectSnapshot:
         current, last_hash = _read(self.store, stream_id, effect_id)
         if current is None or current.status is not EffectStatus.DISPATCH_STARTED:
             raise EffectTransitionError("only an in-flight dispatch can become unknown")
         if not reason_code.strip():
             raise ValueError("reason_code must be non-empty")
-        self.store.append(
+        self._append_transition(
             stream_id=stream_id,
             event_type="effect.unknown",
             actor_id=actor_id,
             payload={"effect_id": effect_id, "reason_code": reason_code},
             expected_previous_hash=last_hash,
+            expected_heads=expected_heads,
         )
         result = self.get(stream_id, effect_id)
         assert result is not None

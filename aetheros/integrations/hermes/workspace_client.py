@@ -8,6 +8,7 @@ boundary; a subprocess and a minimal environment are not an OS sandbox.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 import hashlib
 import json
@@ -32,9 +33,10 @@ from aetheros.workspaces.files import (
     WorkspaceSpec,
     validate_workspace_arguments,
 )
+from aetheros.workspaces.fencing import WorkspaceFenceToken
 from .source import EXPECTED_HERMES_SHA
 
-WORKSPACE_PROTOCOL = "aetheros.workspace.v1"
+WORKSPACE_PROTOCOL = "aetheros.workspace.v2"
 MAX_REQUEST_BYTES = 128 * 1024
 MAX_RESPONSE_BYTES = 16 * 1024
 MAX_STDERR_BYTES = 8 * 1024
@@ -177,7 +179,12 @@ class WorkspaceWorkerClient:
         except subprocess.TimeoutExpired:
             pass
 
-    def _exchange(self, payload: bytes, environment: dict[str, str], directory: str) -> bytes:
+    def _exchange(
+        self, payload: bytes, environment: dict[str, str], directory: str,
+        *, heartbeat: Callable[[], None] | None = None,
+    ) -> bytes:
+        if heartbeat is not None:
+            heartbeat()
         process = subprocess.Popen(
             self._command(), cwd=directory, env=environment,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -196,6 +203,8 @@ class WorkspaceWorkerClient:
                 selector.register(process.stdout, selectors.EVENT_READ, "stdout")
                 selector.register(process.stderr, selectors.EVENT_READ, "stderr")
                 while selector.get_map():
+                    if heartbeat is not None:
+                        heartbeat()
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise WorkspaceWorkerError("workspace worker timed out")
@@ -222,10 +231,20 @@ class WorkspaceWorkerClient:
                             stderr_bytes += len(chunk)
                             if stderr_bytes > MAX_STDERR_BYTES:
                                 raise WorkspaceWorkerError("workspace worker diagnostics exceeded limit")
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    raise WorkspaceWorkerError("workspace worker timed out")
-                if process.wait(timeout=remaining) != 0:
+                # A child can close both output pipes before exiting. Continue
+                # renewing/checking ownership while waiting; do not block for
+                # the entire transport deadline without a heartbeat.
+                while process.poll() is None:
+                    if heartbeat is not None:
+                        heartbeat()
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise WorkspaceWorkerError("workspace worker timed out")
+                    try:
+                        process.wait(timeout=min(remaining, 0.1))
+                    except subprocess.TimeoutExpired:
+                        pass
+                if process.returncode != 0:
                     raise WorkspaceWorkerError("workspace worker exited without confirmed success")
             return bytes(output)
         except BaseException:
@@ -243,13 +262,14 @@ class WorkspaceWorkerClient:
             raise WorkspaceWorkerError("workspace worker emitted invalid protocol data") from None
         keys = {
             "protocol", "request_id", "session_id", "hermes_commit",
-            "schema_digest", "arguments_digest", "result",
+            "schema_digest", "arguments_digest", "fence_digest", "result",
         }
         if not isinstance(response, dict) or set(response) != keys:
             raise WorkspaceWorkerError("workspace worker response shape is invalid")
         if (
             any(response[name] != request[name] for name in (
                 "protocol", "request_id", "session_id", "schema_digest", "arguments_digest",
+                "fence_digest",
             ))
             or response["hermes_commit"] != EXPECTED_HERMES_SHA
         ):
@@ -276,12 +296,24 @@ class WorkspaceWorkerClient:
             raise WorkspaceWorkerError("workspace worker outcome is unconfirmed")
         return result
 
-    def invoke(self, arguments: dict[str, Any]) -> dict[str, Any]:
+    def invoke(
+        self, arguments: dict[str, Any], *, fence: WorkspaceFenceToken,
+        heartbeat: Callable[[], None] | None = None,
+    ) -> dict[str, Any]:
         """Invoke once; call only behind the host's durable DispatchGateway."""
         validate_workspace_arguments(arguments)
         arguments = json.loads(canonical_json(arguments))
         if arguments["workspace_digest"] != self.workspace.digest:
             raise WorkspaceWorkerError("workspace action does not match the configured workspace")
+        arguments_digest = content_digest(arguments)
+        if (
+            not isinstance(fence, WorkspaceFenceToken)
+            or fence.workspace_digest != self.workspace.digest
+            or fence.arguments_digest != arguments_digest
+        ):
+            raise WorkspaceWorkerError("workspace fence does not match the configured action")
+        if heartbeat is not None and not callable(heartbeat):
+            raise TypeError("heartbeat must be a trusted host callback")
         request = {
             "protocol": WORKSPACE_PROTOCOL,
             "request_id": str(uuid4()),
@@ -289,7 +321,9 @@ class WorkspaceWorkerClient:
             "hermes_root": str(self.config.hermes_root),
             "workspace": self.workspace.to_dict(),
             "schema_digest": content_digest(WORKSPACE_SCHEMA),
-            "arguments_digest": content_digest(arguments),
+            "arguments_digest": arguments_digest,
+            "fence": fence.to_dict(),
+            "fence_digest": fence.digest,
             "arguments": arguments,
         }
         payload = canonical_json(request).encode("utf-8") + b"\n"
@@ -309,7 +343,7 @@ class WorkspaceWorkerClient:
                 "TMPDIR": temporary,
             }
             try:
-                raw = self._exchange(payload, environment, temporary)
+                raw = self._exchange(payload, environment, temporary, heartbeat=heartbeat)
                 return self._validate_response(raw, request)
             except WorkspaceWorkerError:
                 raise

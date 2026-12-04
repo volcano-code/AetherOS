@@ -157,6 +157,8 @@ both exceptions and fixes the source/test formatting so the original
 
 ## Remaining boundaries
 
+> Follow-up: [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md) now supplies scoped worker leases, write-boundary fencing and operational recovery. Pending-review reopening remains a separate API and does not resume an in-flight effect.
+
 Worker leases, heartbeats, fencing and in-flight reconciliation are the next
 ownership/recovery increment. Isolated test execution and the product's governed
 GitHub delivery connector follow separately. This development PR being pushed to

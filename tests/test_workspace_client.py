@@ -1,6 +1,7 @@
 """Transport fault injection; real pinned registry evidence is a separate probe."""
 
 from contextlib import contextmanager
+from dataclasses import replace
 import hashlib
 import os
 from pathlib import Path
@@ -11,8 +12,9 @@ import tempfile
 import time
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
-from aetheros.effects.gateway import Outcome
+from aetheros.effects.gateway import Outcome, content_digest
 from aetheros.integrations.hermes.source import (
     EXPECTED_HERMES_SHA, HermesSourceError, verify_hermes_checkout,
 )
@@ -25,6 +27,7 @@ from aetheros.integrations.hermes.workspace_client import (
     parse_protocol_json,
 )
 from aetheros.workspaces.files import ScopedWorkspace, WorkspaceSpec
+from aetheros.workspaces.fencing import WorkspaceFenceStore
 
 
 RESPONSE_SETUP = r'''
@@ -43,7 +46,8 @@ response = {
     "session_id": request["session_id"],
     "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
     "schema_digest": request["schema_digest"],
-    "arguments_digest": request["arguments_digest"], "result": result,
+    "arguments_digest": request["arguments_digest"],
+    "fence_digest": request["fence_digest"], "result": result,
 }
 '''
 
@@ -66,6 +70,12 @@ class WorkspaceClientTests(unittest.TestCase):
         self.client = WorkspaceWorkerClient(self.config)
         preview = ScopedWorkspace(self.spec).preview("note.txt", "after\n")
         self.arguments = {"workspace_digest": self.spec.digest, "edit": preview.edit.to_dict()}
+        self.fences = WorkspaceFenceStore(self.root / "private-fences")
+        self.fence = self.fences.new_token(
+            self.spec, effect_id=str(uuid4()), action_digest="sha256:" + "a" * 64,
+            arguments_digest=content_digest(self.arguments), owner_id=str(uuid4()), epoch=1,
+        )
+        self.fences.issue(self.fence, self.spec)
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -84,7 +94,7 @@ class WorkspaceClientTests(unittest.TestCase):
 
     def test_one_correlated_response_preserves_confirmed_result(self):
         with self.worker("print(json.dumps(response))\n"):
-            result = self.client.invoke(self.arguments)
+            result = self.client.invoke(self.arguments, fence=self.fence)
         self.assertEqual(result["after_digest"], hashlib.sha256(b"after\n").hexdigest())
         self.assertEqual(classify_workspace_result(result), Outcome.SUCCEEDED)
         self.assertEqual(self.target.read_text(), "before\n")  # protocol peer has no handler
@@ -93,7 +103,7 @@ class WorkspaceClientTests(unittest.TestCase):
         behavior = r'''
 assert set(request) == {
     "protocol", "request_id", "session_id", "hermes_root", "workspace",
-    "schema_digest", "arguments_digest", "arguments",
+    "schema_digest", "arguments_digest", "arguments", "fence", "fence_digest",
 }
 for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "AETHEROS_LEDGER", "PYTHONPATH"):
     assert key not in os.environ
@@ -105,7 +115,7 @@ print(json.dumps(response))
             "OPENAI_API_KEY": "do-not-forward", "ANTHROPIC_API_KEY": "do-not-forward",
             "AETHEROS_LEDGER": "private.sqlite", "PYTHONPATH": "untrusted-module-path",
         }), self.worker(behavior):
-            self.client.invoke(self.arguments)
+            self.client.invoke(self.arguments, fence=self.fence)
 
     def test_response_must_match_every_identity_and_content_digest(self):
         mutations = (
@@ -115,6 +125,8 @@ print(json.dumps(response))
             'response["hermes_commit"] = "0" * 40',
             'response["schema_digest"] = "0" * 64',
             'response["arguments_digest"] = "0" * 64',
+            'response["fence_digest"] = "0" * 64',
+            'response.pop("fence_digest")',
             'result["workspace_digest"] = "0" * 64',
             'result["path"] = "another.txt"',
             'result["before_digest"] = "0" * 64',
@@ -125,7 +137,7 @@ print(json.dumps(response))
         for mutation in mutations:
             with self.subTest(mutation=mutation), self.worker(mutation + "\nprint(json.dumps(response))\n"):
                 with self.assertRaises(WorkspaceWorkerError):
-                    self.client.invoke(self.arguments)
+                    self.client.invoke(self.arguments, fence=self.fence)
 
     def test_known_rejection_requires_scoped_closed_evidence(self):
         behavior = '''
@@ -136,7 +148,7 @@ response["result"] = {
 print(json.dumps(response))
 '''
         with self.worker(behavior):
-            result = self.client.invoke(self.arguments)
+            result = self.client.invoke(self.arguments, fence=self.fence)
         self.assertEqual(classify_workspace_result(result), Outcome.FAILED)
         self.assertEqual(self.target.read_text(), "before\n")
 
@@ -154,7 +166,7 @@ print(json.dumps(response))
             with self.subTest(result=result):
                 behavior = "response['result'] = " + repr(result) + "\nprint(json.dumps(response))\n"
                 with self.worker(behavior), self.assertRaises(WorkspaceWorkerError):
-                    self.client.invoke(self.arguments)
+                    self.client.invoke(self.arguments, fence=self.fence)
 
     def test_invalid_multiple_and_duplicate_json_responses_are_rejected(self):
         behaviors = (
@@ -168,12 +180,12 @@ print(json.dumps(response))
         for behavior in behaviors:
             with self.subTest(behavior=behavior), self.worker(behavior):
                 with self.assertRaises(WorkspaceWorkerError):
-                    self.client.invoke(self.arguments)
+                    self.client.invoke(self.arguments, fence=self.fence)
 
     def test_nonzero_exit_and_stderr_do_not_leak_exception_text(self):
         behavior = "print('PRIVATE_TOOL_SECRET', file=sys.stderr)\nprint(json.dumps(response))\nsys.exit(7)\n"
         with self.worker(behavior), self.assertRaises(WorkspaceWorkerError) as raised:
-            self.client.invoke(self.arguments)
+            self.client.invoke(self.arguments, fence=self.fence)
         self.assertNotIn("PRIVATE_TOOL_SECRET", str(raised.exception))
 
     def test_oversized_stdout_or_stderr_stops_worker_without_unbounded_capture(self):
@@ -183,7 +195,7 @@ print(json.dumps(response))
             ):
                 started = time.monotonic()
                 with self.assertRaises(WorkspaceWorkerError):
-                    self.client.invoke(self.arguments)
+                    self.client.invoke(self.arguments, fence=self.fence)
                 self.assertLess(time.monotonic() - started, 3)
 
     def test_timeout_after_file_change_does_not_retry_and_reaps_worker(self):
@@ -197,7 +209,7 @@ root = Path(request["workspace"]["root"])
 time.sleep(60)
 '''
         with self.worker(behavior), self.assertRaises(WorkspaceWorkerError):
-            self.client.invoke(self.arguments)
+            self.client.invoke(self.arguments, fence=self.fence)
         self.assertEqual(self.target.read_text(), "applied before lost response\n")
         pid = int((self.workspace_root / "worker.pid").read_text())
         with self.assertRaises(ProcessLookupError):
@@ -215,7 +227,7 @@ print(json.dumps(response), flush=True)
 sys.exit(0)
 '''
         with self.worker(behavior), self.assertRaises(WorkspaceWorkerError):
-            self.client.invoke(self.arguments)
+            self.client.invoke(self.arguments, fence=self.fence)
         pid = int((self.workspace_root / "child.pid").read_text())
         # Linux may retain an orphan zombie briefly until init reaps it; neither
         # an absent process nor a zombie can keep executing or mutate the file.
@@ -230,7 +242,7 @@ sys.exit(0)
         invalid = dict(self.arguments, workspace_digest="0" * 64)
         with patch.object(self.client, "_exchange") as exchange:
             with self.assertRaises(WorkspaceWorkerError):
-                self.client.invoke(invalid)
+                self.client.invoke(invalid, fence=self.fence)
             exchange.assert_not_called()
 
     def test_real_worker_refuses_unreviewed_source_before_any_file_change(self):
@@ -241,8 +253,88 @@ sys.exit(0)
             "-c", "user.email=test@example.invalid", "commit", "--quiet", "-m", "fixture",
         ], check=True)
         with self.assertRaises(WorkspaceWorkerError):
-            self.client.invoke(self.arguments)
+            self.client.invoke(self.arguments, fence=self.fence)
         self.assertEqual(self.target.read_text(), "before\n")
+
+    def test_missing_or_mismatched_fence_never_launches_worker(self):
+        with patch.object(self.client, "_exchange") as exchange:
+            with self.assertRaises(TypeError):
+                self.client.invoke(self.arguments)
+            for fence in (
+                None,
+                replace(self.fence, workspace_digest="0" * 64),
+                replace(self.fence, arguments_digest="0" * 64),
+            ):
+                with self.subTest(fence=fence), self.assertRaises(WorkspaceWorkerError):
+                    self.client.invoke(self.arguments, fence=fence)
+            exchange.assert_not_called()
+
+    def test_failed_prelaunch_heartbeat_never_starts_worker(self):
+        def heartbeat():
+            raise RuntimeError("PRIVATE_LEASE_DETAILS")
+
+        with patch("aetheros.integrations.hermes.workspace_client.subprocess.Popen") as launch:
+            with self.assertRaises(WorkspaceWorkerError) as raised:
+                self.client.invoke(self.arguments, fence=self.fence, heartbeat=heartbeat)
+            launch.assert_not_called()
+        self.assertNotIn("PRIVATE_LEASE_DETAILS", str(raised.exception))
+
+    def test_failed_heartbeat_kills_worker_and_descendant(self):
+        behavior = r'''
+import subprocess
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+root = Path(request["workspace"]["root"])
+(root / "parent.pid").write_text(str(os.getpid()))
+(root / "child.pid").write_text(str(child.pid))
+time.sleep(60)
+'''
+        child_path = self.workspace_root / "child.pid"
+        calls = []
+
+        def heartbeat():
+            calls.append(time.monotonic())
+            if child_path.exists():
+                raise RuntimeError("ownership lost")
+
+        with self.worker(behavior), self.assertRaises(WorkspaceWorkerError):
+            self.client.invoke(self.arguments, fence=self.fence, heartbeat=heartbeat)
+        self.assertGreaterEqual(len(calls), 2)
+        pid = int((self.workspace_root / "parent.pid").read_text())
+        with self.assertRaises(ProcessLookupError):
+            os.kill(pid, 0)
+        child_pid = int(child_path.read_text())
+        status = Path(f"/proc/{child_pid}/stat")
+        for _ in range(20):
+            if not status.exists() or status.read_text().split()[2] == "Z":
+                break
+            time.sleep(0.01)
+        self.assertTrue(not status.exists() or status.read_text().split()[2] == "Z")
+        self.assertEqual(self.target.read_text(), "before\n")
+
+    def test_heartbeat_continues_after_worker_closes_output_pipes(self):
+        behavior = r'''
+root = Path(request["workspace"]["root"])
+(root / "parent.pid").write_text(str(os.getpid()))
+os.close(1)
+os.close(2)
+time.sleep(0.4)
+(root / "closed-pipes.marker").write_text("still alive")
+time.sleep(60)
+'''
+        marker = self.workspace_root / "closed-pipes.marker"
+        observed = []
+
+        def heartbeat():
+            if marker.exists():
+                observed.append(True)
+                raise RuntimeError("ownership lost after EOF")
+
+        with self.worker(behavior), self.assertRaises(WorkspaceWorkerError):
+            self.client.invoke(self.arguments, fence=self.fence, heartbeat=heartbeat)
+        self.assertEqual(observed, [True])
+        pid = int((self.workspace_root / "parent.pid").read_text())
+        with self.assertRaises(ProcessLookupError):
+            os.kill(pid, 0)
 
     def test_configuration_rejects_unbounded_timeouts(self):
         for timeout in (0, -1, float("nan"), float("inf"), True):
@@ -309,7 +401,7 @@ class WorkspaceProtocolTests(unittest.TestCase):
                             verify_hermes_checkout(root)
 
     def test_protocol_version_is_explicit(self):
-        self.assertEqual(WORKSPACE_PROTOCOL, "aetheros.workspace.v1")
+        self.assertEqual(WORKSPACE_PROTOCOL, "aetheros.workspace.v2")
 
 
 if __name__ == "__main__":

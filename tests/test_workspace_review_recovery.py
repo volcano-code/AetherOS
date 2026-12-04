@@ -23,8 +23,8 @@ class Client:
     def __init__(self, workspace):
         self.workspace, self.session_id = workspace, "registry-worker:recovery-test"
 
-    def invoke(self, arguments):
-        return ScopedWorkspace(self.workspace).apply(arguments)
+    def invoke(self, arguments, *, fence, heartbeat=None):
+        return ScopedWorkspace(self.workspace).apply(arguments, fence=fence)
 
 
 class ReviewRecoveryTests(unittest.TestCase):

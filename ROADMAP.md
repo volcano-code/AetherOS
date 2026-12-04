@@ -56,7 +56,7 @@
 - [x] Reject artifact tampering, permission drift, missing references and changed host workspace identity.
 - [x] Make persistence and review-state transitions intrinsic/transactional in WorkspaceTaskService (completed in Phase 1.2.4).
 - [ ] Add encrypted artifact storage/key management and retention/deletion policy.
-- [ ] Add safe recovery for RUNNING tasks using worker leases/fencing; never replay DISPATCH_STARTED or UNKNOWN.
+- [x] Add scoped RUNNING-task recovery using worker leases/fencing (Phase 1.2.5); never replay DISPATCH_STARTED or UNKNOWN.
 - [ ] Add an authenticated approval service/UI and durable capability admission.
 
 ### Phase 1.2.4 — transactional reviews and fresh-process recovery
@@ -70,10 +70,14 @@
 - [x] Restore the original Ruff checks without E701/E702 exceptions.
 
 ### Phase 1.2.5 — in-flight worker ownership and reconciliation
-- [ ] Add worker ownership/lease records and fencing before any RUNNING-task recovery.
-- [ ] Prove a former worker cannot continue after ownership transfer; keep UNKNOWN effects non-replayable.
-- [ ] Add operator-visible evidence and explicit reconciliation for interrupted dispatches.
-- [ ] Define artifact retention, encrypted-volume/key-management deployment and reviewed migration procedures.
+- [x] Atomically claim task/owner/lease, renew bounded liveness deadlines and keep workspace epochs monotonic.
+- [x] Fence the exact old worker at the file-replacement boundary before releasing or revoking ownership.
+- [x] Guard permits, consumption, settlement and task terminal events against stale ownership snapshots.
+- [x] Recover interrupted workspace executions by fencing and observing; keep UNKNOWN non-replayable.
+- [x] Require explicit operator evidence to reconcile, preserving original execution history.
+- [x] Verify real pinned-Hermes heartbeat, lost-ack fresh-process recovery and stale-worker rejection in CI.
+- [x] Document retention constraints, encrypted-volume deployment prerequisites and protocol migration.
+- [ ] Implement artifact encryption/key management and reviewed retention/garbage collection. These remain deployment work, not implemented cryptographic protection.
 
 ### Phase 1.3 — isolated test execution
 - [ ] Provision isolated per-task workspaces and a defined OS/backend containment boundary.
