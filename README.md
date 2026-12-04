@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.2.5 adds durable workspace worker ownership, renewable leases and write-boundary fencing. Pending reviews still reopen across fresh processes; interrupted executions can now be fenced and inspected without replay. UNKNOWN effects require explicit operator evidence for reconciliation. Real pinned-Hermes probes exercise heartbeats, lost acknowledgements and stale-worker rejection. This remains a trusted-host, local POSIX control plane: no OS sandbox, artifact encryption, authenticated approval UI or model-generated proposals; default model-visible tools stay disabled.
+> Status: Phase 1.3 adds separately approved test execution after a completed workspace edit. A fixed Python unittest profile runs inside a restricted Linux Docker container against an independent read-only snapshot; private results bind the exact file revision, Harness, runtime image and policy. The existing worker leases, fencing and UNKNOWN rules remain in force. Docker test containment is separate from the cooperative host-side edit path. Proposals and approvals remain trusted-host inputs; model-visible tools stay disabled. Artifact encryption, authenticated approval UI, model-generated proposals and product GitHub delivery remain pending.
 
 ## Frozen project decisions
 
@@ -33,6 +33,8 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/tasks/workspace_recovery.py: restoration of exact WAITING_APPROVAL reviews and owner decisions.
 - aetheros/tasks/workspace_lease.py: durable worker ownership, heartbeat and monotonic workspace epochs.
 - aetheros/tasks/workspace_execution_recovery.py: fencing, observation and explicit reconciliation of interrupted executions.
+- aetheros/tasks/test_execution.py: independent test approval, one-shot execution and durable result references.
+- aetheros/testing: immutable source snapshots, restricted Docker unittest execution and private evidence.
 - aetheros/workspaces/fencing.py: private permanent revocation gates checked at the actual file-write boundary.
 - aetheros/harness: immutable, content-addressed Harness specifications.
 - aetheros/rsi: baseline promotion gates and two-level Playbook evolution.
@@ -48,6 +50,10 @@ Python 3.12+; current AetherOS control-plane contracts use the standard library.
 The pinned Hermes runtime targets Python 3.14 in its own environment. CI tests
 the real registry seam separately on 3.14 with its minimal import dependency;
 this does not run the complete Hermes runtime or upstream suite.
+
+The separate Linux Docker CI job exercises real containment, time/output limits,
+and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
+absence of the backend fails the probe. There is no unsandboxed test fallback.
 
 ~~~bash
 python -m compileall -q aetheros
@@ -65,6 +71,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.2.3: initial workspace review persistence](docs/PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md)
 - [Phase 1.2.4: transactional workspace review workflow](docs/PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md)
 - [Phase 1.2.5: worker ownership, fencing and reconciliation](docs/PHASE_1_2_5_WORKER_OWNERSHIP.md)
+- [Phase 1.3: isolated test execution and exact-revision evidence](docs/PHASE_1_3_ISOLATED_TEST_EXECUTION.md)
 
 ## Cloud CI artifacts
 

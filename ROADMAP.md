@@ -44,9 +44,11 @@
 - [x] Replace only explicitly allowlisted existing text files with revision/root checks and atomic replacement.
 - [x] Handle denied, stale and uncertain changes without replay.
 - [x] Add real pinned-registry workspace probe to Python 3.14 cloud CI.
-- [ ] Provision isolated task workspaces and an OS/backend sandbox.
+- [x] Provision independent per-test snapshot workspaces and a defined Docker test boundary (Phase 1.3).
+- [ ] Provision writable per-task development environments beyond the existing reviewed host edit path.
 - [ ] Connect real Agent-generated proposals after full-runtime admission/exclusion gates pass.
-- [ ] Add bounded test execution and reviewed GitHub PR delivery.
+- [x] Add bounded, separately approved test execution (Phase 1.3).
+- [ ] Add reviewed product GitHub PR delivery (Phase 1.4).
 
 ### Phase 1.2.3 — durable review artifact and approval recovery
 - [x] Persist exact review payloads outside the Event Ledger with content digest, size limit and private file permissions.
@@ -80,9 +82,15 @@
 - [ ] Implement artifact encryption/key management and reviewed retention/garbage collection. These remain deployment work, not implemented cryptographic protection.
 
 ### Phase 1.3 — isolated test execution
-- [ ] Provision isolated per-task workspaces and a defined OS/backend containment boundary.
-- [ ] Admit explicit test commands with time, output, filesystem and network limits.
-- [ ] Bind test results to the exact workspace revision/Harness and retain reviewable evidence.
+- [x] Provision independent per-run snapshots of explicitly allowed task files, with strict file/size/identity checks.
+- [x] Implement a defined local Linux Docker test boundary: read-only source/rootfs, no network, non-root, default seccomp and cgroup resource limits.
+- [x] Admit the fixed Python unittest profile with host-supervised time and combined-output limits; no arbitrary command or host fallback.
+- [x] Bind a separate exact owner approval and one-shot test permit to snapshot, Harness, image ID and backend policy.
+- [x] Persist private test output before recording evidence digests, preserving original edit history and rejecting replay.
+- [x] Restore unclaimed pending test reviews and read completed results in a fresh process without Docker execution.
+- [x] Add real Docker containment/failure/limit probes and a real pinned-Hermes edit-to-test workflow to CI.
+- [ ] Add independent host-crash cleanup/reconciliation, durable runtime-image admission and lifecycle retention.
+- [ ] Add more test profiles and task benchmark coverage only after explicit policy review.
 
 ### Phase 1.4 — reviewed Issue-to-PR delivery
 - [ ] Add governed GitHub connector actions bound to repository, branch and exact diff.
