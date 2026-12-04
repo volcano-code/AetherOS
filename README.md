@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.3 adds separately approved test execution after a completed workspace edit. A fixed Python unittest profile runs inside a restricted Linux Docker container against an independent read-only snapshot; private results bind the exact file revision, Harness, runtime image and policy. The existing worker leases, fencing and UNKNOWN rules remain in force. Docker test containment is separate from the cooperative host-side edit path. Proposals and approvals remain trusted-host inputs; model-visible tools stay disabled. Artifact encryption, authenticated approval UI, model-generated proposals and product GitHub delivery remain pending.
+> Status: Phase 1.4 adds governed GitHub draft-PR delivery after a reviewed edit and durably passed isolated tests. A separate approval binds the repository, exact parent/tree/commit, tested file set, new branch and PR text. Durable one-shot dispatch, bounded create-only GitHub operations, mutation journaling and read-only remote observations prevent automatic replay of uncertain attempts. CI distinguishes real GitHub read-only interoperability from simulated writes backed by real Git objects; live product PR creation is not yet validated. Proposals and approvals remain trusted-host inputs, and model-visible tools stay disabled. Issue intake, authenticated approval UI, model-generated proposals, artifact encryption and lifecycle retention remain pending.
 
 ## Frozen project decisions
 
@@ -34,12 +34,15 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/tasks/workspace_lease.py: durable worker ownership, heartbeat and monotonic workspace epochs.
 - aetheros/tasks/workspace_execution_recovery.py: fencing, observation and explicit reconciliation of interrupted executions.
 - aetheros/tasks/test_execution.py: independent test approval, one-shot execution and durable result references.
+- aetheros/tasks/github_delivery.py: separate draft-PR approval, tested-file binding, one-shot delivery and read-only observations.
+- aetheros/delivery: private immutable delivery review and result artifacts.
 - aetheros/testing: immutable source snapshots, restricted Docker unittest execution and private evidence.
 - aetheros/workspaces/fencing.py: private permanent revocation gates checked at the actual file-write boundary.
 - aetheros/harness: immutable, content-addressed Harness specifications.
 - aetheros/rsi: baseline promotion gates and two-level Playbook evolution.
 - aetheros/security: action-digest-bound approval contract.
 - aetheros/integrations/hermes: isolated AIAgent subprocess adapter and narrow registry handler gateway.
+- aetheros/integrations/github: fixed-repository HTTPS reads and create-only draft-PR delivery, without write retries.
 - aetheros/workspaces: revision-checked replacement of explicitly allowed existing text files.
 - tests: deterministic, network-free contract and failure-path tests.
 
@@ -54,6 +57,13 @@ this does not run the complete Hermes runtime or upstream suite.
 The separate Linux Docker CI job exercises real containment, time/output limits,
 and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
 absence of the backend fails the probe. There is no unsandboxed test fallback.
+
+The delivery probe adds an actual pinned-Hermes edit and actual Docker test run,
+then exercises GitHub writes against an explicitly simulated provider backed by
+independent Git objects. Another CI job checks the production HTTPS transport
+against GitHub using read-only credentials. Neither is a live-write benchmark.
+Contract fixtures require the `git` executable; product GitHub object hashing
+uses the Python standard library and does not invoke Git or a shell.
 
 ~~~bash
 python -m compileall -q aetheros
@@ -72,6 +82,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.2.4: transactional workspace review workflow](docs/PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md)
 - [Phase 1.2.5: worker ownership, fencing and reconciliation](docs/PHASE_1_2_5_WORKER_OWNERSHIP.md)
 - [Phase 1.3: isolated test execution and exact-revision evidence](docs/PHASE_1_3_ISOLATED_TEST_EXECUTION.md)
+- [Phase 1.4: governed GitHub draft-PR delivery](docs/PHASE_1_4_GITHUB_DELIVERY.md)
 
 ## Cloud CI artifacts
 

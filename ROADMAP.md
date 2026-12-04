@@ -48,7 +48,7 @@
 - [ ] Provision writable per-task development environments beyond the existing reviewed host edit path.
 - [ ] Connect real Agent-generated proposals after full-runtime admission/exclusion gates pass.
 - [x] Add bounded, separately approved test execution (Phase 1.3).
-- [ ] Add reviewed product GitHub PR delivery (Phase 1.4).
+- [x] Implement separately reviewed product GitHub draft-PR delivery (Phase 1.4); live provider writes remain an acceptance gate.
 
 ### Phase 1.2.3 — durable review artifact and approval recovery
 - [x] Persist exact review payloads outside the Event Ledger with content digest, size limit and private file permissions.
@@ -93,9 +93,16 @@
 - [ ] Add more test profiles and task benchmark coverage only after explicit policy review.
 
 ### Phase 1.4 — reviewed Issue-to-PR delivery
-- [ ] Add governed GitHub connector actions bound to repository, branch and exact diff.
-- [ ] Present code/test evidence for owner approval before creating or updating a product-generated PR.
-- [ ] Exercise the Issue → proposal → edit → isolated tests → review → PR path; keep live model tools gated until dispatch coverage is complete.
+- [x] Add a fixed-repository GitHub HTTPS connector and create-only actions bound to numeric repository identity, parent, exact tree/commit, unique branch and draft PR text.
+- [x] Require every tested file to match the proposed remote tree: reviewed before/after bytes for the one edited file, unchanged parent bytes for every other tested path.
+- [x] Persist an exact private delivery review and a separate owner approval, with atomic one-shot claim and source/test/effect CAS guards.
+- [x] Journal before/after all five create operations; preserve partial/UNKNOWN outcomes without retry, adoption, ref updates, merge or rollback deletion.
+- [x] Restore unclaimed reviews and read historical results offline; record remote observations separately without rewriting UNKNOWN or granting a new attempt.
+- [x] Add real-Git-backed provider fault tests and a pinned-Hermes → real Docker → simulated draft-PR integration probe.
+- [x] Exercise the production HTTPS transport with real read-only GitHub API calls in CI; retain read-only workflow permissions.
+- [ ] Validate live product branch/PR creation in an explicitly provisioned repository with admitted credentials; record provider evidence separately from development PR publication.
+- [ ] Add authenticated Issue intake and model-generated proposals, then exercise the full live Issue → edit → tests → approved PR path. Model-visible tools stay gated until dispatch coverage is complete.
+- [ ] Add separately reviewed updates to existing PRs, remote branch protection/race controls, and explicit cleanup/reconciliation policy. Current delivery creates one new draft PR only.
 
 ### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.
