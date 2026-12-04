@@ -38,6 +38,7 @@ from aetheros.workspaces.files import (  # noqa: E402
     WorkspaceSpec,
     validate_workspace_arguments,
 )
+from aetheros.workspaces.fencing import WorkspaceFenceToken  # noqa: E402
 from aetheros.integrations.hermes.source import verify_hermes_checkout  # noqa: E402
 from aetheros.integrations.hermes.workspace_client import (  # noqa: E402
     MAX_REQUEST_BYTES,
@@ -56,7 +57,7 @@ def main() -> int:
         request = parse_protocol_json(raw)
         expected_keys = {
             "protocol", "request_id", "session_id", "hermes_root", "workspace",
-            "schema_digest", "arguments_digest", "arguments",
+            "schema_digest", "arguments_digest", "arguments", "fence", "fence_digest",
         }
         if not isinstance(request, dict) or set(request) != expected_keys:
             raise ValueError("request shape")
@@ -74,6 +75,13 @@ def main() -> int:
         spec = WorkspaceSpec.from_dict(request["workspace"])
         if request["arguments"]["workspace_digest"] != spec.digest:
             raise ValueError("workspace binding")
+        fence = WorkspaceFenceToken.from_dict(request["fence"])
+        if (
+            fence.digest != request["fence_digest"]
+            or fence.workspace_digest != spec.digest
+            or fence.arguments_digest != request["arguments_digest"]
+        ):
+            raise ValueError("fence binding")
         hermes_root = Path(request["hermes_root"]).resolve(strict=True)
         sha = verify_hermes_checkout(hermes_root)
         sys.path.insert(0, str(hermes_root))
@@ -88,7 +96,7 @@ def main() -> int:
                 try:
                     # Catch uncertainty before ToolRegistry can normalize/log
                     # exceptions and import the wider model/plugin stack.
-                    result = workspace.apply(arguments)
+                    result = workspace.apply(arguments, fence=fence)
                     return canonical_json(result)
                 except BaseException:
                     return canonical_json({"status": "unknown", "code": "workspace_unconfirmed"})
@@ -112,6 +120,7 @@ def main() -> int:
             "hermes_commit": sha,
             "schema_digest": request["schema_digest"],
             "arguments_digest": request["arguments_digest"],
+            "fence_digest": request["fence_digest"],
             "result": result,
         }
         encoded = canonical_json(response) + "\n"

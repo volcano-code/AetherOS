@@ -19,6 +19,8 @@ The cloud CI workflow retains the following artifacts per workflow run:
 
 - **Fresh-process workspace recovery** — `workspace-recovery.json` records distinct producer/consumer host processes, unchanged review identity, independently supplied host admission, an approved real-worker write with one dispatch, and a restored denial with zero dispatches. It covers pending reviews only, not lease-based recovery of in-flight workers.
 
+- **Worker ownership and fencing** — `workspace-leases.json` adds real pinned-Hermes heartbeat renewal beyond the original lease deadline, a fresh-process lost-ack recovery that retains UNKNOWN until explicit evidence, and a revoked-token worker rejection. The fault fixture omits the parent early-cancellation callback only to independently exercise the child write guard; production callbacks remain required by WorkspaceTaskService. No provider/model call or OS-sandbox claim is made.
+
 The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
 
 When runtime dependencies are introduced, they must be reflected in \`pyproject.toml\` and the dependency audit must be reviewed for those exact dependencies. A green scan is a point-in-time result, not a permanent guarantee.

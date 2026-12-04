@@ -157,12 +157,29 @@ class DispatchGateway:
         scope: DispatchScope,
         *,
         clock: Callable[[], datetime] | None = None,
+        guard: Callable[[], Mapping[str, str]] | None = None,
     ) -> None:
         if not isinstance(scope, DispatchScope):
             raise TypeError("scope must be supplied by the trusted host")
         self.effects = EffectCoordinator(store)
         self.scope = scope
         self._clock = clock or (lambda: datetime.now(timezone.utc))
+        self._guard = guard
+
+    def _guard_heads(self) -> Mapping[str, str] | None:
+        if self._guard is None:
+            return None
+        heads = self._guard()
+        if not isinstance(heads, Mapping) or not heads:
+            raise DispatchDenied("host ownership guard must bind a durable snapshot")
+        heads = dict(heads)
+        if any(
+            not isinstance(stream, str) or not stream.strip()
+            or not isinstance(digest, str) or _DIGEST.fullmatch(digest) is None
+            for stream, digest in heads.items()
+        ):
+            raise DispatchDenied("host ownership guard returned invalid stream heads")
+        return heads
 
     def _validate(self, action: PreparedDispatch) -> None:
         if action.scope != self.scope:
@@ -243,6 +260,7 @@ class DispatchGateway:
             action_digest=permit.action_digest,
             permit_id=permit.permit_id,
             approval=approval,
+            expected_heads=self._guard_heads(),
         )
         return permit
 
@@ -269,11 +287,13 @@ class DispatchGateway:
             action_digest=action.action_digest,
             permit_id=permit.permit_id,
             dispatcher_id=self.scope.principal_id,
+            expected_heads=self._guard_heads(),
         )
         try:
             # Recheck after potentially waiting for SQLite. An expired consumed
             # permit stays non-replayable, even though no handler was called.
             self._validate(action)
+            self._guard_heads()
             result = invoke(action.copy_arguments())
             outcome = classify_result(result)
             if not isinstance(outcome, Outcome) or outcome is Outcome.UNKNOWN:
@@ -285,6 +305,7 @@ class DispatchGateway:
                 outcome=outcome.value,
                 actor_id=self.scope.principal_id,
                 result_digest=result_digest,
+                expected_heads=self._guard_heads(),
             )
             return result
         except BaseException as exc:
@@ -299,6 +320,7 @@ class DispatchGateway:
                         effect_id=action.effect_id,
                         actor_id=self.scope.principal_id,
                         reason_code="handler_or_settlement_unconfirmed",
+                        expected_heads=self._guard_heads(),
                     )
             except Exception:
                 pass

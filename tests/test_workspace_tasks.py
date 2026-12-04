@@ -41,11 +41,11 @@ class ControlledClient:
         self.lose_result = False
         self.override_result = None
 
-    def invoke(self, arguments):
+    def invoke(self, arguments, *, fence, heartbeat=None):
         self.calls.append(arguments)
         if self.before_invoke:
             self.before_invoke()
-        result = ScopedWorkspace(self.workspace).apply(arguments)
+        result = ScopedWorkspace(self.workspace).apply(arguments, fence=fence)
         if self.lose_result:
             raise TimeoutError("private transport detail after the write")
         return self.override_result if self.override_result is not None else result
@@ -414,7 +414,8 @@ class WorkspaceTaskTests(unittest.TestCase):
 
         def synchronized(original):
             def append_batch(events, **kwargs):
-                barrier.wait(timeout=5)
+                if any(event.event_type == "workspace.worker_claimed" for event in events):
+                    barrier.wait(timeout=5)
                 return original(events, **kwargs)
             return append_batch
 

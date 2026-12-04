@@ -9,7 +9,7 @@ concurrent writers. No source is executed by this module.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 import difflib
@@ -19,7 +19,7 @@ import os
 from pathlib import Path
 import re
 import stat
-from typing import Any
+from typing import Any, TYPE_CHECKING
 from uuid import uuid4
 
 try:
@@ -30,12 +30,16 @@ except ImportError:  # This backend is deliberately unavailable on Windows.
 from aetheros.capabilities import CapabilityManifest
 from aetheros.ledger.models import canonical_json
 
+if TYPE_CHECKING:
+    from aetheros.workspaces.fencing import WorkspaceFenceToken
+
 MAX_TEXT_BYTES = 16 * 1024
 WORKSPACE_TOOL_NAME = "aetheros_workspace_replace"
 WORKSPACE_REJECTION_CODES = frozenset({
     "invalid_arguments", "workspace_mismatch", "path_not_allowed", "workspace_changed",
     "workspace_busy", "unsafe_path", "unsafe_file", "missing_file", "file_unavailable",
     "invalid_text", "file_too_large", "stale_revision",
+    "worker_fenced",
 })
 _COMPONENT = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -354,7 +358,9 @@ class ScopedWorkspace:
         )
         return WorkspacePreview(edit, diff, old_digest, _sha256(new_data), self.spec.digest)
 
-    def apply(self, arguments: Mapping[str, Any]) -> dict[str, Any]:
+    def apply(
+        self, arguments: Mapping[str, Any], *, fence: WorkspaceFenceToken | None = None,
+    ) -> dict[str, Any]:
         try:
             validate_workspace_arguments(arguments)
         except (TypeError, ValueError):
@@ -362,12 +368,36 @@ class ScopedWorkspace:
         if arguments["workspace_digest"] != self.spec.digest:
             return self._rejected("workspace_mismatch")
         edit = WorkspaceEdit.from_dict(arguments["edit"])
+        arguments_digest = _sha256(canonical_json({
+            "workspace_digest": self.spec.digest, "edit": edit.to_dict(),
+        }).encode("utf-8"))
+
+        def require_live_fence() -> None:
+            # Local import avoids making the low-level filesystem module depend
+            # on the fence store while its WorkspaceSpec class is being defined.
+            from aetheros.workspaces.fencing import (
+                WorkspaceFenceError, WorkspaceFenceStore, WorkspaceFenceToken,
+            )
+            if not isinstance(fence, WorkspaceFenceToken):
+                raise WorkspaceRejected("worker_fenced")
+            try:
+                WorkspaceFenceStore.from_token(fence).assert_live(
+                    fence, self.spec, arguments_digest=arguments_digest,
+                )
+            except WorkspaceFenceError:
+                raise WorkspaceRejected("worker_fenced") from None
+
         try:
             with self._parent(edit.path) as (parent_fd, name):
+                if fence is not None:
+                    require_live_fence()
                 before, info = self._read(parent_fd, name)
                 if _sha256(before) != edit.expected_sha256:
                     raise WorkspaceRejected("stale_revision")
-                self._replace(parent_fd, name, edit, info)
+                if fence is None:
+                    self._replace(parent_fd, name, edit, info)
+                else:
+                    self._replace_checked(parent_fd, name, edit, info, require_live_fence)
         except WorkspaceRejected as exc:
             return self._rejected(exc.code)
         return {
@@ -384,6 +414,12 @@ class ScopedWorkspace:
         return {"status": "rejected", "code": code, "workspace_digest": self.spec.digest}
 
     def _replace(self, parent_fd: int, name: str, edit: WorkspaceEdit, original: os.stat_result) -> None:
+        self._replace_checked(parent_fd, name, edit, original)
+
+    def _replace_checked(
+        self, parent_fd: int, name: str, edit: WorkspaceEdit, original: os.stat_result,
+        before_replace: Callable[[], None] | None = None,
+    ) -> None:
         temporary = f".aetheros-{uuid4().hex}.tmp"
         descriptor = None
         try:
@@ -406,6 +442,10 @@ class ScopedWorkspace:
                 or _sha256(current) != edit.expected_sha256
             ):
                 raise WorkspaceRejected("stale_revision")
+            if before_replace is not None:
+                # The workspace root flock is still held. Revocation uses this
+                # same lock, so it cannot race between this check and rename.
+                before_replace()
             os.replace(temporary, name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
             # An exception here must propagate as UNKNOWN: the target may already
             # contain the approved bytes even if durability cannot be confirmed.

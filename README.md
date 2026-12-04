@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.2.4 makes workspace review persistence intrinsic to preparation. A single SQLite transaction commits the task, fresh effect intent, artifact reference and WAITING_APPROVAL state; exact owner decisions are immutable. A fresh host process can reopen the same pending review with a new worker client and independently re-admitted capabilities. Real pinned-Hermes probes cover approved and denied cross-process recovery. In-flight/UNKNOWN effects remain non-replayable. Artifacts are plaintext; proposals are host-prepared and the default AIAgent worker still exposes no model-visible tools.
+> Status: Phase 1.2.5 adds durable workspace worker ownership, renewable leases and write-boundary fencing. Pending reviews still reopen across fresh processes; interrupted executions can now be fenced and inspected without replay. UNKNOWN effects require explicit operator evidence for reconciliation. Real pinned-Hermes probes exercise heartbeats, lost acknowledgements and stale-worker rejection. This remains a trusted-host, local POSIX control plane: no OS sandbox, artifact encryption, authenticated approval UI or model-generated proposals; default model-visible tools stay disabled.
 
 ## Frozen project decisions
 
@@ -31,6 +31,9 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/tasks: task domain state transitions, workspace review and recovery.
 - aetheros/tasks/workspace_review_store.py: private, content-digested review artifact persistence.
 - aetheros/tasks/workspace_recovery.py: restoration of exact WAITING_APPROVAL reviews and owner decisions.
+- aetheros/tasks/workspace_lease.py: durable worker ownership, heartbeat and monotonic workspace epochs.
+- aetheros/tasks/workspace_execution_recovery.py: fencing, observation and explicit reconciliation of interrupted executions.
+- aetheros/workspaces/fencing.py: private permanent revocation gates checked at the actual file-write boundary.
 - aetheros/harness: immutable, content-addressed Harness specifications.
 - aetheros/rsi: baseline promotion gates and two-level Playbook evolution.
 - aetheros/security: action-digest-bound approval contract.
@@ -61,6 +64,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.2.2: reviewed workspace worker](docs/PHASE_1_2_2_WORKSPACE_WORKER.md)
 - [Phase 1.2.3: initial workspace review persistence](docs/PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md)
 - [Phase 1.2.4: transactional workspace review workflow](docs/PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md)
+- [Phase 1.2.5: worker ownership, fencing and reconciliation](docs/PHASE_1_2_5_WORKER_OWNERSHIP.md)
 
 ## Cloud CI artifacts
 

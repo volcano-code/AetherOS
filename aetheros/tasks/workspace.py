@@ -7,15 +7,16 @@ one-shot child here executes a single registry tool, without a model loop.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import hashlib
 from typing import Any, TYPE_CHECKING
 from uuid import uuid4
 
 from aetheros.capabilities import CapabilityRegistry
 from aetheros.effects import EffectStatus
+from aetheros.effects.coordinator import _snapshot_from_events
 from aetheros.effects.gateway import (
     DispatchDenied,
     DispatchGateway,
@@ -40,6 +41,8 @@ from aetheros.tasks.orchestrator import (
     TaskNotFoundError,
     TaskOrchestrator,
 )
+from aetheros.tasks.workspace_lease import LeaseScope, WorkspaceLeaseCoordinator
+from aetheros.workspaces.fencing import WorkspaceFenceStore
 from aetheros.workspaces.files import (
     WORKSPACE_SCHEMA,
     WORKSPACE_TOOL_NAME,
@@ -92,11 +95,20 @@ class WorkspaceTaskService:
         capabilities: CapabilityRegistry,
         *,
         review_store: WorkspaceReviewStore,
+        fence_store: WorkspaceFenceStore | None = None,
+        owner_id: str | None = None,
+        lease_ttl_seconds: float = 30,
+        clock: Callable[[], datetime] | None = None,
     ) -> None:
         self.tasks = tasks
         self.client = client
         self.capabilities = capabilities
         self.review_store = review_store
+        self.fences = fence_store or WorkspaceFenceStore(review_store.root / "worker-fences")
+        self.owner_id = owner_id or str(uuid4())
+        self.lease_ttl_seconds = lease_ttl_seconds
+        self._clock = clock or (lambda: datetime.now(timezone.utc))
+        self.leases = WorkspaceLeaseCoordinator(tasks.store, clock=self._clock)
 
     def _require_capability(self) -> None:
         manifest = self.client.workspace.manifest
@@ -110,8 +122,8 @@ class WorkspaceTaskService:
             self.client.workspace.manifest.digest,
         )
 
-    def _gateway(self, action: PreparedDispatch) -> DispatchGateway:
-        return DispatchGateway(self.tasks.store, action.scope)
+    def _gateway(self, action: PreparedDispatch, *, guard=None) -> DispatchGateway:
+        return DispatchGateway(self.tasks.store, action.scope, clock=self._clock, guard=guard)
 
     def _event(self, task_id, event_type, payload, *, actor_id=None) -> EventAppend:
         return EventAppend(
@@ -164,7 +176,7 @@ class WorkspaceTaskService:
             harness_digest=harness.digest,
             origin="hermes.registry.workspace",
         )
-        gateway = DispatchGateway(self.tasks.store, scope)
+        gateway = DispatchGateway(self.tasks.store, scope, clock=self._clock)
         arguments = {"workspace_digest": self.client.workspace.digest, "edit": preview.edit.to_dict()}
         action = PreparedDispatch(str(uuid4()), scope, self._tool(), arguments, expires_at)
         gateway._validate(action)
@@ -363,32 +375,62 @@ class WorkspaceTaskService:
 
         gateway = self._gateway(action)
         gateway.validate_approval(action, approval)
-        claim.append(self._state_event(task, TaskState.RUNNING))
-        # The immutable decision and execution claim commit together. A lost
-        # race cannot leave a receipt that overwrites the winning owner's choice.
-        self.tasks.store.append_batch(claim, expected_heads=expected_heads)
+        lease_plan = self.leases.plan_acquire(
+            LeaseScope(task.task_id, scope.execution_id, action.effect_id,
+                       action.action_digest, self.client.workspace.digest),
+            owner_id=self.owner_id, ttl_seconds=self.lease_ttl_seconds,
+        )
+        lease = lease_plan.lease
+        fence = self.fences.new_token(
+            self.client.workspace, effect_id=action.effect_id,
+            action_digest=action.action_digest, arguments_digest=content_digest(action.arguments),
+            owner_id=lease.owner_id, epoch=lease.epoch,
+        )
+        claim.extend([
+            self._state_event(task, TaskState.RUNNING), lease_plan.event,
+            self._event(task.task_id, "workspace.worker_claimed", {
+                "task_id": task.task_id, "execution_id": scope.execution_id,
+                "effect_id": action.effect_id, "owner_id": lease.owner_id,
+                "epoch": lease.epoch, "workspace_digest": self.client.workspace.digest,
+                "fence": fence.to_dict(), "fence_digest": fence.digest,
+            }),
+        ])
+        # Ownership, exact decision and execution claim share one commit. A
+        # persisted descriptor is only a restriction; activate its gate later.
+        self.tasks.store.append_batch(
+            claim, expected_heads={**expected_heads, **lease_plan.expected_heads},
+        )
+        gateway = self._gateway(action, guard=lambda: self._ownership_guard(lease))
         try:
+            self.leases.require_active(lease)
+            self.fences.issue(fence, self.client.workspace)
+            self.leases.require_active(lease)
             permit = gateway.issue_permit(action, approval)
+
+            def heartbeat():
+                # This unlocked read only cancels early. The child repeats the
+                # authoritative gate check under the workspace lock at rename.
+                # A tick is synchronous liveness evidence, not a watchdog.
+                self.fences.assert_live(
+                    fence, self.client.workspace, arguments_digest=fence.arguments_digest,
+                )
+                current, _ = self.leases.require_active(lease)
+                if self._clock() >= current.heartbeat_at + timedelta(
+                    seconds=self.lease_ttl_seconds / 3,
+                ):
+                    self.leases.renew(lease, ttl_seconds=self.lease_ttl_seconds)
+                self.leases.require_active(lease)
 
             def invoke(arguments):
                 self._require_capability()
-                # No proposal/receipt/permit/ledger location is sent to child.
-                return self.client.invoke(arguments)
+                heartbeat()
+                # Child sees a revocable scope descriptor, never approval,
+                # permit, parent ledger path or ownership mutation methods.
+                return self.client.invoke(arguments, fence=fence, heartbeat=heartbeat)
 
             result = gateway.dispatch(action, permit, invoke,
                                       classify_result=classify_workspace_result)
-            if result["status"] == "rejected":
-                self.tasks._mark_failed(task.task_id, scope.execution_id, "workspace_edit_rejected")
-            else:
-                self.tasks._append(task.task_id, "execution.completed", {
-                    "task_id": task.task_id, "execution_id": scope.execution_id,
-                    "worker_session_id": self.client.session_id,
-                    "effect_id": action.effect_id, "result_digest": content_digest(result),
-                    "harness_digest": scope.harness_digest,
-                })
-                self.tasks._transition(task.task_id, TaskState.COMPLETED)
-            final_task = self.tasks.get_task(task.task_id)
-            assert final_task is not None
+            final_task = self._finish_owned(proposal, lease, fence, result)
             return WorkspaceTaskResult(final_task, action.effect_id, result["status"],
                                        freeze_json(result))
         except BaseException as exc:
@@ -402,20 +444,124 @@ class WorkspaceTaskService:
             except Exception:
                 uncertain = True
             try:
-                if uncertain:
-                    self.tasks._mark_unknown(task.task_id, scope.execution_id, None,
-                                             "workspace_outcome_unconfirmed")
-                else:
-                    self.tasks._mark_failed(task.task_id, scope.execution_id,
-                                            "workspace_dispatch_not_completed")
+                uncertain = self._fail_owned(proposal, lease, fence, uncertain=uncertain)
             except Exception:
-                # Leave existing durable execution/effect facts for explicit
-                # recovery after the old worker is stopped. Never retry here.
+                # A fenced/stale owner cannot publish a late terminal event.
+                # Existing effect, lease and task facts remain for recovery.
                 uncertain = True
             if not isinstance(exc, Exception):
                 raise
             if uncertain:
                 raise TaskExecutionUnknown(
-                    "workspace outcome is unconfirmed; inspect and reconcile before a new attempt"
+                    "workspace outcome is unconfirmed; fence and reconcile before a new attempt"
                 ) from None
             raise TaskExecutionError("workspace dispatch did not complete") from None
+
+    def _ownership_guard(self, lease):
+        _, head = self.leases.require_active(lease)
+        return {lease.stream_id: head}
+
+    def _owned_task(self, proposal, lease, fence):
+        events = self.tasks.store.verify_stream(self.tasks.stream_id(proposal.task_id))
+        task = self.tasks._project_task(events)
+        if task is None or task.state is not TaskState.RUNNING:
+            raise TaskExecutionError("worker no longer owns a running task")
+        claimed = [event for event in events if event.event_type == "workspace.worker_claimed"]
+        expected = {
+            "task_id": proposal.task_id, "execution_id": proposal.action.scope.execution_id,
+            "effect_id": proposal.action.effect_id, "owner_id": lease.owner_id,
+            "epoch": lease.epoch, "workspace_digest": self.client.workspace.digest,
+            "fence": fence.to_dict(), "fence_digest": fence.digest,
+        }
+        if len(claimed) != 1 or canonical_json(claimed[0].payload) != canonical_json(expected):
+            raise TaskExecutionError("worker ownership evidence differs from the claim")
+        if any(event.event_type in {"execution.completed", "execution.failed", "execution.unknown"}
+               for event in events):
+            raise TaskExecutionError("worker already has a terminal execution event")
+        return task, events
+
+    def _fenced_event(self, proposal, lease, fence, fence_digest, events):
+        payload = {
+            "task_id": proposal.task_id, "execution_id": proposal.action.scope.execution_id,
+            "effect_id": proposal.action.effect_id, "action_digest": proposal.action.action_digest,
+            "workspace_digest": self.client.workspace.digest, "owner_id": lease.owner_id,
+            "epoch": lease.epoch, "token_digest": fence.digest, "fence_digest": fence_digest,
+        }
+        existing = [event for event in events if event.event_type == "workspace.execution_fenced"]
+        if existing:
+            if len(existing) != 1 or dict(existing[0].payload) != payload:
+                raise TaskExecutionError("worker fencing evidence conflicts with the task")
+            return []
+        return [self._event(proposal.task_id, "workspace.execution_fenced", payload)]
+
+    def _finish_owned(self, proposal, lease, fence, result):
+        self.leases.require_active(lease)
+        # Close the old gate before allowing a new effect to own this workspace.
+        fence_digest = self.fences.revoke(fence, self.client.workspace)
+        release = self.leases.plan_release(lease, fence_evidence_digest=fence_digest)
+        task, events = self._owned_task(proposal, lease, fence)
+        action = proposal.action
+        effect_events = self.tasks.store.verify_stream(action.stream_id)
+        effect = _snapshot_from_events(effect_events, action.stream_id, action.effect_id)
+        target_effect = EffectStatus.SUCCEEDED if result["status"] == "applied" else EffectStatus.FAILED
+        if (
+            effect is None or effect.status is not target_effect
+            or effect.result_digest != "sha256:" + content_digest(result)
+        ):
+            raise TaskExecutionError("worker result lacks the matching durable settlement")
+        terminal = self._fenced_event(proposal, lease, fence, fence_digest, events)
+        target_task = TaskState.COMPLETED if result["status"] == "applied" else TaskState.FAILED
+        terminal.append(self._event(task.task_id,
+            "execution.completed" if target_task is TaskState.COMPLETED else "execution.failed", {
+                "task_id": task.task_id, "execution_id": action.scope.execution_id,
+                "worker_session_id": self.client.session_id, "effect_id": action.effect_id,
+                "result_digest": content_digest(result), "harness_digest": action.scope.harness_digest,
+                **({"error_type": "workspace_edit_rejected"} if target_task is TaskState.FAILED else {}),
+            },
+        ))
+        terminal.extend([self._state_event(task, target_task), release.event])
+        self.tasks.store.append_batch(terminal, expected_heads={
+            self.tasks.stream_id(task.task_id): events[-1].event_hash,
+            action.stream_id: effect_events[-1].event_hash, **release.expected_heads,
+        })
+        final_task = self.tasks.get_task(task.task_id)
+        assert final_task is not None
+        return final_task
+
+    def _fail_owned(self, proposal, lease, fence, *, uncertain):
+        fence_digest = None
+        try:
+            fence_digest = self.fences.revoke(fence, self.client.workspace)
+        except Exception:
+            uncertain = True
+        task, events = self._owned_task(proposal, lease, fence)
+        effect_events = self.tasks.store.verify_stream(proposal.action.stream_id)
+        effect = _snapshot_from_events(effect_events, proposal.action.stream_id, proposal.action.effect_id)
+        uncertain = uncertain or effect is None or effect.status in {
+            EffectStatus.DISPATCH_STARTED, EffectStatus.UNKNOWN, EffectStatus.SUCCEEDED,
+            EffectStatus.RECONCILED_SUCCEEDED,
+        }
+        resolution = (
+            self.leases.plan_mark_unknown(lease, reason_code="workspace_owner_unconfirmed")
+            if uncertain else self.leases.plan_release(
+                lease, fence_evidence_digest=fence_digest,
+                reason_code="workspace_dispatch_not_started",
+            )
+        )
+        pending = []
+        if fence_digest is not None:
+            pending.extend(self._fenced_event(proposal, lease, fence, fence_digest, events))
+        pending.append(self._event(task.task_id,
+            "execution.unknown" if uncertain else "execution.failed", {
+                "task_id": task.task_id, "execution_id": proposal.action.scope.execution_id,
+                "effect_id": proposal.action.effect_id,
+                "reason_code": "workspace_owner_unconfirmed",
+            },
+        ))
+        pending.extend([self._state_event(task, TaskState.FAILED), resolution.event])
+        self.tasks.store.append_batch(pending, expected_heads={
+            self.tasks.stream_id(task.task_id): events[-1].event_hash,
+            proposal.action.stream_id: effect_events[-1].event_hash if effect_events else GENESIS_HASH,
+            **resolution.expected_heads,
+        })
+        return uncertain

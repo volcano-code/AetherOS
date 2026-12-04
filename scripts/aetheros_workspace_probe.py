@@ -63,11 +63,11 @@ class ObservedClient:
     def session_id(self):
         return self.delegate.session_id
 
-    def invoke(self, arguments):
+    def invoke(self, arguments, **kwargs):
         if self.before_call is not None:
             self.before_call()
         self.invocations += 1
-        result = self.delegate.invoke(arguments)
+        result = self.delegate.invoke(arguments, **kwargs)
         if self.lose_next_result:
             self.lose_next_result = False
             # Deliberately discard a successful real write acknowledgement.
