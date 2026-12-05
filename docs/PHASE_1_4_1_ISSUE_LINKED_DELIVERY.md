@@ -15,19 +15,22 @@ workflow is implemented to reproduce the historical defect, apply one reviewed
 replacement through Hermes, run the eight regressions in Docker and invoke the
 production GitHub writer once.
 
-**Actual live writer outcome: pending verification.** The workflow's presence,
-local contract results, simulated PRs and the development PR are not evidence
-that this live acceptance succeeded. The final immutable Actions URL,
-implementation/baseline SHAs, provider identities and settlement result must be
-recorded in the evidence table below.
+**Standard Cloud CI passed; actual PR creation was blocked by HTTP 403.** The
+[live run](https://github.com/volcano-code/AetherOS/actions/runs/47495055861)
+reproduced the Harness defect in real Docker, completed the real Hermes edit,
+passed the same eight Docker regressions and created the Git objects/new
+branch. Its PR POST was rejected, leaving the product effect and workflow
+**UNKNOWN**. The later read-only observation was `diverged`, and no matching PR
+was observed. This establishes a real partial external effect and preserved
+uncertainty; successful live PR creation remains unvalidated.
 
 | Layer | What this phase provides | Evidence boundary |
 | --- | --- | --- |
 | Issue source | Strict read-only client, private snapshot, atomic task association and offline readback | Source text is untrusted; the host chooses owner, goal and Harness. |
 | Delivery | Version 2 Issue provenance, exact approval binding and current-source checks before mutations | GitHub observations are not a remote atomic lock. |
-| Standard integration probe | 20 checks using real pinned Hermes/Docker and a simulated GitHub peer backed by real Git objects | No live GitHub write or model invocation. |
-| Standard HTTPS probe | Five checks, normally nine GETs, including actual Issue #13 identity and digest | Read-only permissions; no product publication. |
-| Separate live acceptance | Fixed owner/manifest/event admission, real Hermes/Docker and production writer | Actual result pending verification; no authenticated end-user UI or model-generated proposal. |
+| Standard integration probe | 20 checks passed in both eight-job Cloud CI runs using real pinned Hermes/Docker and a simulated GitHub peer backed by real Git objects | No live GitHub write or model invocation. |
+| Standard HTTPS probe | Five checks/nine GETs passed in both runs, including actual Issue #13 identity and digest | Read-only permissions; no product publication. |
+| Separate live acceptance | Real bug reproduction, Hermes edit, passing Docker regressions and production Git object/ref creation | Four POSTs returned 201, PR POST returned 403; final UNKNOWN. No authenticated end-user UI or model-generated proposal. |
 
 The [Phase 1.4 document](PHASE_1_4_GITHUB_DELIVERY.md) remains the historical
 description of the original delivery protocol. This document describes the
@@ -273,11 +276,14 @@ Docker boundary and product connector, not the complete Hermes Agent Loop or
 an authenticated end-user approval application.
 
 The live job alone requests `contents: write`, `pull-requests: write` and
-`issues: read`. GitHub's repository Actions setting allowing PR creation can
-still reject the ephemeral `GITHUB_TOKEN`. The adapter does not change that
-setting, broaden credentials or repeat an uncertain write. A branch may exist
-before a PR request is rejected; any remaining objects and UNKNOWN result must
-be reported as observed, not replaced by a fabricated success.
+`issues: read`; the actual runner log confirmed these effective token scopes.
+The PR POST nevertheless returned HTTP 403. GitHub also has
+[repository/organization controls for Actions PR creation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests),
+separate from the YAML permission declaration. Such a restriction is a
+plausible explanation for this response, **not a verified diagnosis or observed
+setting value**. The run did not inspect or change that setting, broaden
+credentials or repeat the uncertain attempt. The created branch and UNKNOWN
+result are retained as observed.
 
 Each attempt records bounded status/digest evidence before I/O and preserves
 sanitized HTTP method/stage/status. The public artifact
@@ -290,26 +296,78 @@ Recreating a consumed launch branch is not an admitted retry.
 
 ### Actual run evidence
 
+The [complete sanitized original report](evidence/phase1-4-1-live-acceptance.json)
+is preserved with SHA-256
+`ee1c55b50acb8023ff231428f5c8e1613d0c9207ea9e9a6812e9224726418502`.
+The [original Actions artifact](https://github.com/volcano-code/AetherOS/actions/runs/47495055861/artifacts/15921799585)
+also contains the runtime provenance. Neither contains a successful PR receipt.
+
 | Evidence | Recorded value |
 | --- | --- |
-| Live writer acceptance status | **Pending verification.** |
-| Prepared acceptance manifest ID | `afbe9911-629e-41c3-a3c7-285b5754f399`; preparation does not establish execution. |
-| Selected Issue snapshot digest | `a9cc7df02a8023ab0f67a443fa740275f5ad11dad6acca0919f150128cb18632`; the live reader must observe the same open source. |
-| Implementation SHA and immutable Actions URL | Pending the actual run. |
-| Prepared baseline branch and SHA | Pending the actual run; must preserve the historical schema and eight regressions. |
-| Baseline failure and post-edit passing Docker evidence | Pending the actual run; report container identities, snapshot/result digests and cleanup. |
-| GitHub write attempts and final HTTP stage/status | Pending the actual run; report even a blocked or partial attempt. |
-| Exact product branch/commit/tree and draft PR identity | Pending observed provider evidence; no merge is part of this acceptance. |
-| Local settlement and later read-only observation | Pending the actual run; an observation cannot upgrade UNKNOWN. |
+| Live writer acceptance status | **UNKNOWN after PR HTTP 403. Successful live PR creation is not validated.** |
+| Acceptance manifest ID and digest | ID `afbe9911-629e-41c3-a3c7-285b5754f399`; digest `696a525b80613101041f24dc386a301146f27ae6121f324019636fc25514b877`. |
+| Selected Issue snapshot | [Issue #13](https://github.com/volcano-code/AetherOS/issues/13), numeric ID `6808315308`; digest `a9cc7df02a8023ab0f67a443fa740275f5ad11dad6acca0919f150128cb18632`. |
+| Implementation and Actions run | Implementation `5439f2c689f597cae3312d503cf6855963840560`; [run 47495055861](https://github.com/volcano-code/AetherOS/actions/runs/47495055861), attempt 1. |
+| Launch commit | `c2babd44a11337aee58618f5a757036f8fcfd47c` on `acceptance/phase141-live-afbe9911-629e-41c3-a3c7-285b5754f399`. |
+| Prepared baseline | `f19689b9eab43b25a08a5d26752c3e070ac84cb8` on `acceptance/phase141-baseline-afbe9911-629e-41c3-a3c7-285b5754f399`; historical schema plus eight regressions. |
+| Baseline Docker result | Eight-test suite reproduced the expected bug, exit 1; snapshot `84ea834496d770e4a904c68558cdc75e9284969b1d815cfe08d5096efc38c3ad`; termination and cleanup confirmed. |
+| Real Hermes edit | Completed through pinned worker `f7e2898aaefc8f967dbf7345e3999a65672fe60e`; effect `4e864684-f489-4235-960d-dcfe2a3b8c22`. |
+| Post-edit Docker result | Same eight tests passed, exit 0; evidence `e9c7a9669abf7c4cf37c67277bcf98b279fd4f842eb66df98639adfcfc21dfbd`; termination and cleanup confirmed. |
+| HTTP operations | 72 total: 67 GET and five POST attempts, with POST statuses `201, 201, 201, 201, 403`; automatic retries 0. |
+| Product delivery run and branch | `93eaec40-407a-4ec9-b6f1-ee1b119bb6dd`; `aetheros/pr-93eaec40-407a-4ec9-b6f1-ee1b119bb6dd`. |
+| Product commit and tree | Commit `8739abe2697598fcdc1ffab2419b3314ae6271d0`; tree `8fb25346f00e51c61bc1d3613d33ddd9e1ac4d63`. |
+| Journal and local settlement | Nine progress events, last `pull_request/before`; effect/workflow `unknown`; result evidence `7e5dbd6a6c9c9f087a0e27d7c6388dc483f736ec157d4cfcc81145ecc66a6c3d`. |
+| Later observation and PR identity | Read-only observation `diverged`; matching PR query empty; `pr_number`/`pr_url` null; original UNKNOWN retained. |
+
+The two actual Docker container identities are preserved in the report:
+baseline `c652af0f51d8d0bfa09816fd5583ef19e907fb87cb3cf95c7139f7b8e487de26`
+and post-edit `88d373110f5079576b5052dbd07f5172a0d7d64a3622a5b7ba31a0f931dfb963`.
+Both have `termination_confirmed=true` and `cleanup_confirmed=true`.
+Independent remote ref/commit reads matched the created branch to the reported
+commit and tree. Fetching that branch and the baseline showed only
+`aetheros/harness/schema.py` changed: three insertions and one deletion, with
+replacement SHA-256
+`1a1d67d52622d45ddd2708b6ffc38218a008e8c60b72e96be659afbc1eebccf4`.
+
+The nine journal records comprise four confirmed before/after pairs and the
+last PR `before` marker. The missing success marker and complete PR receipt
+prevent a successful publication settlement. The empty later PR query is an
+observation at that time; it does not change UNKNOWN or authorize replay.
+
+### Next live acceptance boundary
+
+The repository owner should inspect whether repository/organization policy
+allows Actions to create PRs. The current evidence does not establish the
+setting's value. Once permissions are understood and a further attempt is
+explicitly authorized, prepare a **new reviewed manifest, new UUID/launch
+branch and independent capability/edit/test/delivery approvals**, with a fresh
+Issue snapshot and baseline review. Do not rerun the old Actions attempt,
+recreate its consumed launch branch, reuse its delivery permit, or automatically
+modify settings/credentials or repair/delete the existing partial objects.
 
 ## Verification and remaining work
 
 The local implementation gate completed **566 tests in 20.717 seconds** with
 Ruff and `git diff --check` passing. Separately, the actual pinned Hermes
 registry probe passed **12 checks** and its actual workspace worker probe
-passed **11 checks** locally. These are implementation/registry results, not
-evidence of actual Docker execution or GitHub POSTs. Cloud CI and the live
-writer acceptance remain pending verification.
+passed **11 checks** locally. The subsequent actual cloud evidence is:
+
+| Gate | [Push 47494865356](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) | [PR 47494891956](https://github.com/volcano-code/AetherOS/actions/runs/47494891956) |
+| --- | --- | --- |
+| Overall | 8/8 jobs success, attempt 1 | 8/8 jobs success, attempt 1 |
+| Python 3.12 contracts | 566 tests, 20.767 seconds, OK | 566 tests, 19.057 seconds, OK |
+| Python 3.13 contracts | 566 tests, 21.300 seconds, OK | 566 tests, 13.413 seconds, OK |
+| Actual Hermes registry/workspace/recovery/leases | 12 / 11 / 9 / 12 checks passed | 12 / 11 / 9 / 12 checks passed |
+| Actual Docker containment/failure/limits/workflow | Five scenarios, 24 checks; cleanup confirmed | Five scenarios, 24 checks; cleanup confirmed |
+| Issue delivery using simulated GitHub | 20 checks; stale-source zero-write rejection | 20 checks; stale-source zero-write rejection |
+| Actual read-only HTTPS | Five checks, nine GETs, zero writes | Five checks, nine GETs, zero writes |
+
+Both runs report implementation head
+`5439f2c689f597cae3312d503cf6855963840560`. The PR run's checkout was the
+synthetic test merge `5a6c77d5ebe3833b040cf047bd42d1cd4e18a1a6`. Its HTTPS
+probe read the event's base SHA `7079d3f…`, while the push probe read `5439f2c…`.
+The independent live writer outcome is the 403/UNKNOWN partial attempt above;
+standard CI success does not override it.
 
 Deterministic contracts cover intake validation, untrusted text, atomicity,
 duplicate tasks, restarts, source drift, private artifact integrity and closed
@@ -322,9 +380,10 @@ immutable cloud outcomes should be reported from their actual release run.
 The standard integration and HTTPS probe scopes are described in
 [CI Artifacts](CI_ARTIFACTS.md). A local run that substitutes `ControlledBackend`
 or `FileClient` checks plumbing only and must not be reported as actual
-Hermes/Docker execution. A successful live acceptance, when verified, would
-establish one bounded owner-prepared Issue-to-PR case; it would not establish a
-general autonomous coding benchmark.
+Hermes/Docker execution. This live attempt verifies the real bug-to-tested-branch
+path and conservative handling of the failed PR boundary. A successfully
+created live PR remains an unmet acceptance gate. These host-prepared scenarios
+are not a general autonomous coding benchmark.
 
 Remaining product work includes authenticated intake and approval UX, admitted
 model-generated proposals, broader Hermes dispatch coverage, realistic task

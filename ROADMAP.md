@@ -100,7 +100,7 @@
 - [x] Restore unclaimed reviews and read historical results offline; record remote observations separately without rewriting UNKNOWN or granting a new attempt.
 - [x] Add real-Git-backed provider fault tests and a pinned-Hermes → real Docker → simulated draft-PR integration probe.
 - [x] Exercise the production HTTPS transport with real read-only GitHub API calls in CI; retain read-only workflow permissions.
-- [ ] Validate live product branch/PR creation in an explicitly provisioned repository with admitted credentials; record provider evidence separately from development PR publication.
+- [ ] Validate successful live product branch/PR creation in an explicitly provisioned repository. Phase 1.4.1 confirmed real Git object/branch creation, but PR creation returned HTTP 403 and the complete delivery remains UNKNOWN.
 - [x] Add read-only Issue intake and immutable host-selected task association (Phase 1.4.1). End-user authentication and model-generated proposals remain separate gates.
 - [ ] Add separately reviewed updates to existing PRs, remote branch protection/race controls, and explicit cleanup/reconciliation policy. Current delivery creates one new draft PR only.
 
@@ -114,8 +114,10 @@
 - [x] Add a deterministic PR provenance block containing the Issue URL, snapshot digest and test-evidence digest; keep original Issue text outside the PR and Ledger.
 - [x] Fix Harness policy-key coercion that could silently merge distinct keys. Add eight regression tests for invalid/colliding keys, nested inputs, valid digest compatibility and deep immutability.
 - [x] Extend the standard real-Hermes/Docker plus simulated-GitHub probe to 20 checks, and the read-only HTTPS probe to five checks/nine GETs including Issue #13.
-- [x] Implement an opt-in one-shot live acceptance adapter/workflow with an owner-reviewed manifest, exact historical baseline plus eight regressions, real Hermes/Docker and production GitHub delivery.
-- [ ] Record the actual live writer result, immutable Actions URL, exact branch/PR identities and settlement/observation evidence. **Pending verification; implementation alone does not satisfy this gate.**
+- [x] Verify implementation `5439f2c` in [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47494891956), each with all eight jobs passing, 566 contracts per Python version, Hermes 12/11/9/12 and Docker five scenarios/24 checks.
+- [x] Implement an opt-in one-shot live acceptance adapter/workflow with an owner-reviewed manifest, exact prepared baseline retaining the historical affected file plus eight regressions, real Hermes/Docker and production GitHub delivery.
+- [x] Execute and record the [live partial attempt](https://github.com/volcano-code/AetherOS/actions/runs/47495055861): real baseline failure, real Hermes edit, eight passing Docker regressions, four successful Git object/ref POSTs and PR HTTP 403. Preserve the [sanitized evidence](docs/evidence/phase1-4-1-live-acceptance.json), nine journal events, UNKNOWN and `diverged` observation; no matching PR was observed.
+- [ ] Validate successful live PR creation. The repository owner must first inspect Actions PR permissions; a further authorized attempt requires a new reviewed manifest, UUID and independent approvals. Do not rerun the old attempt or automatically change settings/credentials or repair/delete partial objects.
 - [ ] Add an authenticated intake/approval application and admit model-generated proposals after the relevant Hermes dispatch gates. Current receipts are trusted-host decisions and the acceptance calls no model.
 - [ ] Add durable operational retention and independently reviewed handling of partial live effects. UNKNOWN remains non-replayable; GitHub settings and launch-branch recreation are never automatic recovery.
 

@@ -9,12 +9,14 @@
 - Revalidate the original open Issue before claim and each remote mutation. Reject stale sources without automatic refresh or replay; retain UNKNOWN after uncertain partial effects.
 - Add a PR provenance block with Issue URL and source/test digests, keeping raw Issue text outside the PR and Ledger.
 - Extend the standard Hermes/Docker plus simulated-provider delivery probe to 20 checks, and actual read-only HTTPS to five checks/nine GET requests including Issue #13.
-- Implement a separate owner-manifest-controlled one-shot live acceptance workflow using real Hermes/Docker and the production GitHub writer. Actual writer outcome and immutable run evidence are **pending verification**.
+- Verify implementation `5439f2c` in [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47494891956), each with eight successful jobs and 566 contracts per Python version. Real Hermes checks passed 12/11/9/12 and Docker passed five scenarios/24 checks.
+- Execute the separate owner-manifest-controlled [live acceptance](https://github.com/volcano-code/AetherOS/actions/runs/47495055861): actual Docker reproduced the Harness bug, the real Hermes worker completed the reviewed edit, and all eight regressions passed in actual Docker. Both containers were confirmed terminated and removed.
+- Record the production writer's partial outcome: four Git object/ref POSTs returned 201 and PR creation returned 403; nine journal events end at `pull_request/before`. The effect and workflow remain UNKNOWN after a read-only `diverged` observation, with no matching PR observed. Preserve the [sanitized report](docs/evidence/phase1-4-1-live-acceptance.json); live PR creation remains unvalidated. No retry, settings/credential change or remote cleanup was performed, and the particular permission-policy cause remains an inference.
 
 ### Fixed
 
 - Reject non-string Harness policy keys recursively instead of coercing them with `str()`, which could silently discard distinct approved entries through collisions. Valid string-key policies retain their canonical digest and deep immutability. Eight regression tests cover invalid and colliding keys, nested collections, digest stability and mutation isolation.
-- Preserve the affected `7079d3f` source as the live acceptance baseline, add those eight regression tests, and restrict the acceptance's product replacement to `aetheros/harness/schema.py`. The baseline must reproduce the bug before the reviewed fix passes the same suite; no baseline or live success is inferred merely from adding the workflow.
+- Preserve the affected `7079d3f` source in prepared baseline `f19689b9eab43b25a08a5d26752c3e070ac84cb8`, include those eight regression tests, and restrict the acceptance's product replacement to `aetheros/harness/schema.py`. The actual live run reproduced the baseline defect and passed the same suite after the reviewed fix; this test success does not imply successful PR creation.
 
 ### Added
 - Initial AetherOS Phase 0 repository scaffold.

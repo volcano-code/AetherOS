@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.4.1 adds read-only GitHub Issue intake and an immutable source association to the reviewed edit → isolated tests → approved draft-PR workflow. The host supplies the owner, goal and Harness; Issue text remains private untrusted data. Delivery binds the exact Issue snapshot, repository, tested files, parent/tree/commit and PR text, and checks that the Issue is still unchanged and open before every mutation. Standard CI separates real Hermes/Docker with simulated GitHub writes from actual read-only GitHub HTTPS. A separate one-shot live acceptance workflow is implemented; its actual writer result is **pending verification**. Host-prepared proposals and approval receipts are not an authenticated UI or model-generated plan. Model-visible tools, artifact encryption and lifecycle retention remain pending.
+> Status: Phase 1.4.1 adds read-only GitHub Issue intake and an immutable source association to the reviewed edit → isolated tests → approved draft-PR workflow. The host supplies the owner, goal and Harness; Issue text remains private untrusted data. Delivery binds the exact Issue snapshot, repository, tested files, parent/tree/commit and PR text, with current-source checks before every mutation. Implementation `5439f2c` passed both eight-job Cloud CI runs. The separate live acceptance reproduced the real Harness bug, applied the Hermes edit, passed Docker regressions and created the Git objects/new branch; GitHub rejected PR creation with HTTP 403. Its final state remains **UNKNOWN**, and live PR creation is still unvalidated. [Recorded evidence](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence). Host-prepared proposals and receipts are not an authenticated UI or model-generated plan. Model-visible tools, artifact encryption and lifecycle retention remain pending.
 
 ## Frozen project decisions
 
@@ -65,19 +65,27 @@ pinned-Hermes edit and actual Docker tests, followed by explicitly simulated
 GitHub writes backed by independent Git objects. Its stale-Issue check sends no
 mutation, and a fresh process reads the original source/results offline.
 Another CI job runs five production HTTPS checks with nine GET requests,
-including Issue #13, using only Contents/Issues read permissions. These are
-required probe checks; a particular cloud run still needs its passing artifact.
+including Issue #13, using only Contents/Issues read permissions. Both the
+[push run](https://github.com/volcano-code/AetherOS/actions/runs/47494865356)
+and [PR run](https://github.com/volcano-code/AetherOS/actions/runs/47494891956)
+passed all eight jobs: 566 contracts on each Python version, Hermes checks
+12/11/9/12, Docker's five scenarios/24 checks, delivery's 20 checks and HTTPS's
+five checks/nine GETs/zero writes.
 Contract fixtures require the `git` executable; product GitHub object hashing
 uses the Python standard library and does not invoke Git or a shell.
 
-A separate [one-shot live acceptance](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#one-shot-live-acceptance)
-uses an owner-reviewed manifest and a newly created launch branch to exercise
-the production writer. It reproduces a real Harness policy-key collision from
-historical commit `7079d3f`, adds eight regression tests to that baseline, and
-admits only the reviewed `aetheros/harness/schema.py` replacement. The workflow
-does not change GitHub repository settings if its token cannot create PRs.
-Actual run, branch/PR and settlement evidence remain **pending verification**;
-no live write success is inferred from the simulator or development PR.
+The separate [live acceptance run](https://github.com/volcano-code/AetherOS/actions/runs/47495055861)
+used an owner-reviewed manifest and a newly created launch branch. Its prepared
+baseline preserved the affected Harness file from `7079d3f` and included eight
+regression tests. Actual Docker reproduced the defect; the real Hermes worker
+applied only `aetheros/harness/schema.py`; the same eight tests then passed in
+Docker. Both test containers were confirmed terminated and removed. The five
+production POST responses were **201, 201, 201, 201, 403**. The new branch remains,
+no matching PR was observed, and read-only observation retained UNKNOWN.
+The [sanitized report](docs/evidence/phase1-4-1-live-acceptance.json) records the
+partial attempt. Repository/organization permission policy is a suspected
+cause of the 403, not a verified setting value. The old attempt is not rerun;
+settings, credentials and remote objects are not automatically changed.
 
 ~~~bash
 python -m compileall -q aetheros

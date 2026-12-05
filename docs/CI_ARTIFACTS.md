@@ -63,6 +63,27 @@ must be checked against the report uploaded by that exact workflow run. Local
 validation that substitutes `ControlledBackend` or `FileClient` establishes
 probe wiring only; it cannot stand in for real Hermes/Docker or HTTPS evidence.
 
+### Verified Phase 1.4.1 standard CI
+
+Implementation `5439f2c689f597cae3312d503cf6855963840560` passed both
+[push run 47494865356](https://github.com/volcano-code/AetherOS/actions/runs/47494865356)
+and [PR run 47494891956](https://github.com/volcano-code/AetherOS/actions/runs/47494891956),
+each on attempt 1 with **8/8 jobs successful** and five artifacts uploaded.
+Their job logs independently report the same required results:
+
+| Gate | Verified in each run |
+| --- | --- |
+| Python 3.12 and 3.13 contracts | 566 tests on each interpreter, all passing. |
+| Actual pinned Hermes | Registry 12, workspace 11, fresh-process recovery 9, lease/fencing 12 checks. |
+| Actual Docker | Five scenarios and 24 checks; all five container terminations/removals confirmed. |
+| Issue-linked delivery | 20 checks; ten simulated POSTs across two attempts, stale-Issue attempt zero additional writes, historical read zero HTTP. |
+| Actual GitHub HTTPS | Five checks, nine GETs, zero writes; Issue #13 identity and digest validated. |
+| Quality, package and compliance | All successful. |
+
+The PR run tested GitHub's merge checkout; its HTTPS probe deliberately read
+the event's base SHA `7079d3f…`. The push HTTPS probe read `5439f2c…`. Neither
+read-only report establishes a provider write.
+
 ## Separate one-shot live acceptance artifact
 
 [`github-live-acceptance.yml`](../.github/workflows/github-live-acceptance.yml)
@@ -98,11 +119,34 @@ the public artifact is a bounded status/digest record, not a complete recovery
 backup. Upload is attempted even after failure. Recreating a consumed launch
 branch is not an admitted retry and is outside any global exactly-once claim.
 
-**Actual live acceptance result: pending verification.** Record the immutable
-Actions URL, implementation SHA, baseline SHA, mutation count, exact branch/PR
-identity and settlement/observation result before claiming live completion.
-See [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md) for the source binding and
-acceptance contract.
+### Recorded live partial attempt
+
+[Run 47495055861](https://github.com/volcano-code/AetherOS/actions/runs/47495055861)
+reached actual PR creation, which returned **HTTP 403**. The acceptance and
+product effect remain **UNKNOWN**; successful live PR creation is not validated.
+The [original Actions artifact 15921799585](https://github.com/volcano-code/AetherOS/actions/runs/47495055861/artifacts/15921799585)
+contains the report and runtime provenance. The full sanitized report is also
+preserved as [phase1-4-1-live-acceptance.json](evidence/phase1-4-1-live-acceptance.json),
+with file SHA-256
+`ee1c55b50acb8023ff231428f5c8e1613d0c9207ea9e9a6812e9224726418502`.
+
+| Evidence | Actual observation |
+| --- | --- |
+| Launch and baseline | Launch `c2babd44a11337aee58618f5a757036f8fcfd47c`; baseline `f19689b9eab43b25a08a5d26752c3e070ac84cb8`. |
+| Real bug reproduction and fix | The eight-test suite failed on the historical defect in Docker; the real Hermes edit completed; the same eight tests passed in Docker. Both containers were confirmed terminated and removed. |
+| Provider traffic | 72 requests: 67 GET and five POST attempts. Blob/tree/commit/branch returned 201; PR returned 403. No automatic write retry. |
+| Product delivery | Run `93eaec40-407a-4ec9-b6f1-ee1b119bb6dd`; branch `aetheros/pr-93eaec40-407a-4ec9-b6f1-ee1b119bb6dd`; commit `8739abe2697598fcdc1ffab2419b3314ae6271d0`. |
+| Journal and outcome | Nine progress events, ending at `pull_request/before`; effect and workflow UNKNOWN; later read-only observation `diverged`, matching PR query empty. |
+| Independent remote readback | Ref/commit identities matched the report; the branch differs from the prepared baseline only in `aetheros/harness/schema.py` (three insertions, one deletion), with the reviewed replacement digest. |
+
+The job logged effective Contents/Pull requests write and Issues read scopes.
+An additional repository/organization permission policy is a suspected reason
+for the 403; its actual setting value was not read. No settings, credentials or
+remote objects were automatically changed. A repository owner should inspect
+the relevant permission before authorizing a fresh manifest/UUID and separate
+approvals for any further attempt. The old run is not rerun or repaired.
+See [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence) for
+the complete source binding, provider identities and next-step boundary.
 
 ## Compliance scope
 
