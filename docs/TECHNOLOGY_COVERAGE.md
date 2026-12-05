@@ -31,7 +31,9 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Worker fencing / ownership epochs | Exclude stale writers and late results | Exact per-effect revocation at the locked rename boundary, guarded settlement and new-process operational recovery tested; local trusted-worker scope |
 | Review artifact persistence | Restore the exact reviewed change after service restart | Intrinsic artifact persistence plus atomic ledger reference, strict private file handling and fresh-process restoration tested; encryption/retention remain pending |
 | Revision-bound test evidence | Verify the exact approved file snapshot and runtime policy | Independent allowlisted snapshots, separate test approval/one-shot dispatch, private output artifacts and fresh-process evidence readback implemented |
-| Governed GitHub delivery | Tie tested code to exact reviewed external actions | Fixed-repository HTTPS adapter, exact Git objects, new draft PR only, source/test binding and mutation journal implemented; real read-only CI plus simulated writes, live product writes still an acceptance gate |
+| GitHub Issue intake / source provenance | Bind external requests without trusting their instructions | Read-only exact-repository snapshots, private source artifacts, atomic host-owned task association and offline binding readback implemented; title/body grant no authority |
+| Governed GitHub delivery | Tie tested code to exact reviewed external actions | Issue-linked v2 binding, mutation-boundary freshness and v1 history supported; standard CI verified. Actual production writer created Git objects/new branch, then received PR HTTP 403; UNKNOWN and a separate diverged observation are preserved. Successful live PR creation remains gated; [original report](evidence/phase1-4-1-live-acceptance.json) |
+| Harness policy canonicalization | Preserve every approved policy entry and its digest | Recursive string-key validation fixes lossy key coercion; eight regressions cover collisions, nested mappings, valid digest compatibility and deep immutability |
 | Memory / Context Engineering | Scope, retrieve and govern context | Hermes memory disabled in current smoke path; AetherOS policies planned |
 | Hybrid retrieval / RAG | Lexical + semantic retrieval with provenance | Planned; benchmark need not yet established |
 | Multi-Agent task graph | Parallelize and independently verify work | Hermes SubAgents upstream; AetherOS graph/budgets planned |
@@ -51,14 +53,22 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Skills & Integrations Center | Install/review/disable Skills and MCP | Planned |
 | Harness Lab | Compare candidate/baseline runs and approve Playbook releases | Planned |
 | Security Center | Permissions, permits, audit trail and connector risk | Planned |
-| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-prepared reviewed edits, isolated tests and separately approved GitHub draft-PR delivery core implemented; real Hermes/Docker plus simulated provider writes tested. Live product writes, Issue intake, LLM planning and authenticated UI remain pending |
+| AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Issue intake, immutable task association, host-prepared edits and isolated tests implemented. Both standard CI runs passed eight jobs, including 20 real-Hermes/Docker plus simulated-GitHub checks and five actual HTTPS checks. Live acceptance reproduced the bug, completed the Hermes edit and passed eight Docker regressions, then created a branch but hit PR 403/UNKNOWN. End-to-end live PR success, LLM planning and authenticated UI remain gated |
 
 ## Modern technology coverage
 
-The architecture includes Hermes Agent runtime, Skills, MCP, future A2A, context/memory governance, multi-agent orchestration, durable execution, capability security, approvals, sandboxing, evaluation, observability, model routing, human review and controlled RSI. Not all are implemented yet.
+The architecture includes Hermes Agent runtime, Skills, MCP, future A2A, context/memory governance, multi-agent orchestration, durable execution, capability security, approvals, sandboxing, evaluation, observability, model routing, human review and controlled RSI. Issue provenance adds an implemented boundary between untrusted external requests and host authority. Not all planned capabilities are implemented, and the matrix does not claim to include every current technology or framework.
 
 Do not add a second runtime, orchestration framework, vector/graph database, RL training stack, multimodal subsystem, A2A or Kubernetes solely to chase trends. Add them only when a measured product requirement justifies the complexity.
 
 ## Acceptance principle
 
-Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md), [Phase 1.2.4](PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md), [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md), [Phase 1.3](PHASE_1_3_ISOLATED_TEST_EXECUTION.md), and [Phase 1.4](PHASE_1_4_GITHUB_DELIVERY.md).
+Implementation `5439f2c689f597cae3312d503cf6855963840560` has verified
+[push](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) and
+[PR](https://github.com/volcano-code/AetherOS/actions/runs/47494891956) CI evidence.
+The separate [live run](https://github.com/volcano-code/AetherOS/actions/runs/47495055861)
+is evidence of a partial external effect and preserved uncertainty, not a
+successfully created PR. Its 403 is consistent with a permission-policy
+restriction, but the repository/organization setting itself was not inspected.
+
+Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. A test count is evidence of that suite's scope, not task success, model quality or live provider reliability. Host-prepared receipts are not an authenticated approval application. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md), [Phase 1.2.4](PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md), [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md), [Phase 1.3](PHASE_1_3_ISOLATED_TEST_EXECUTION.md), [Phase 1.4](PHASE_1_4_GITHUB_DELIVERY.md), and [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md).

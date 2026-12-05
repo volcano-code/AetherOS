@@ -31,6 +31,7 @@ from aetheros.ledger import EventAppend, GENESIS_HASH
 from aetheros.ledger.models import canonical_json, freeze_json, utc_timestamp
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
 from aetheros.tasks.orchestrator import TaskExecutionError, TaskExecutionUnknown
+from aetheros.tasks.github_issue import GitHubIssueService, validate_issue_reference
 from aetheros.tasks.test_execution import TestExecutionService
 from aetheros.testing.evidence import canonical_run_id
 
@@ -44,6 +45,10 @@ _SCHEMA = {
     "version": 1, "name": "aetheros_github_create_draft_pr",
     "operation": "one-tested-text-replacement", "draft": True,
     "replay": False, "update_existing_ref": False,
+}
+_ISSUE_SCHEMA = {
+    **_SCHEMA, "version": 2, "source_issue": "immutable-owner-selected-binding",
+    "issue_freshness": "before-each-mutation",
 }
 _TERMINAL = {"github.completed", "github.denied", "github.unknown"}
 _STAGES = ("blob", "tree", "commit", "branch", "pull_request")
@@ -98,7 +103,7 @@ def _arguments(run_id, plan, source):
 
 def _payload(action, plan):
     return {
-        "version": 1,
+        "version": 2 if "issue" in action.arguments["source"] else 1,
         "action": {
             "effect_id": action.effect_id, "scope": asdict(action.scope),
             "tool": asdict(action.tool), "arguments": action.copy_arguments(),
@@ -112,7 +117,7 @@ def _decode(payload, review_digest):
     try:
         if (
             set(payload) != {"version", "action", "plan"}
-            or type(payload["version"]) is not int or payload["version"] != 1
+            or type(payload["version"]) is not int or payload["version"] not in {1, 2}
             or type(review_digest) is not str
             or re.fullmatch(r"[0-9a-f]{64}", review_digest) is None
         ):
@@ -127,10 +132,27 @@ def _decode(payload, review_digest):
         plan = GitHubDeliveryPlan.from_dict(payload["plan"])
         canonical_run_id(action.effect_id)
         source = action.arguments["source"]
-        if not isinstance(source, Mapping) or set(source) != _SOURCE_FIELDS:
+        fields = _SOURCE_FIELDS | {"issue"} if payload["version"] == 2 else _SOURCE_FIELDS
+        if not isinstance(source, Mapping) or set(source) != fields:
             raise ValueError
+        if payload["version"] == 2:
+            validate_issue_reference(source["issue"])
+            reference = source["issue"]
+            if (
+                reference["task_id"] != source["source_task_id"]
+                or reference["user_id"] != action.scope.approver_id
+                or reference["harness_digest"] != action.scope.harness_digest
+                or reference["repository_id"] != plan.base.repository_id
+                or reference["repository_full_name"] != plan.base.repository_full_name
+                or not plan.body.endswith(_issue_footer(source) + (
+                    f"\n\n<!-- aetheros-delivery:{action.effect_id} -->"
+                ))
+            ):
+                raise ValueError
         canonical_run_id(source["test_run_id"])
         for key, item in source.items():
+            if key == "issue":
+                continue
             if key in {"test_run_id", "source_task_id", "source_effect_id"}:
                 if (
                     type(item) is not str or not item.strip() or len(item) > 256
@@ -148,7 +170,8 @@ def _decode(payload, review_digest):
             or action.scope.origin != "aetheros.github_delivery"
             or action.scope.profile_id != "github:create-draft-pr"
             or action.tool != ToolIdentity(
-                _SCHEMA["name"], content_digest(_SCHEMA), plan.connector_digest,
+                _SCHEMA["name"], content_digest(_ISSUE_SCHEMA if payload["version"] == 2 else _SCHEMA),
+                plan.connector_digest,
             )
             or canonical_json(action.arguments)
             != canonical_json(_arguments(action.effect_id, plan, source))
@@ -158,6 +181,16 @@ def _decode(payload, review_digest):
         return GitHubDeliveryProposal(action, plan, review_digest)
     except (ValueError, TypeError, KeyError, AttributeError):
         raise TaskExecutionError("invalid persisted GitHub delivery review") from None
+
+
+def _issue_footer(source):
+    reference = source["issue"]
+    return (
+        "\n\n### AetherOS source and test evidence\n\n"
+        f"Source Issue: {reference['issue_url']}\n\n"
+        f"Issue snapshot SHA-256: `{reference['issue_digest']}`\n\n"
+        f"Test evidence SHA-256: `{source['test_evidence_digest']}`"
+    )
 
 
 class GitHubDeliveryService:
@@ -171,6 +204,7 @@ class GitHubDeliveryService:
     def __init__(
         self, tests: TestExecutionService, review_store: DeliveryArtifactStore,
         result_store: DeliveryArtifactStore, connector: GitHubConnector, *,
+        issue_service: GitHubIssueService | None = None,
         clock: Callable[[], datetime] | None = None,
     ) -> None:
         self.tests = tests
@@ -178,10 +212,16 @@ class GitHubDeliveryService:
         self.reviews = review_store
         self.results = result_store
         self.connector = connector
+        self.issues = issue_service
         self._clock = clock or (lambda: datetime.now(timezone.utc))
+        if issue_service is not None and issue_service.tasks.store is not self.tasks.store:
+            raise ValueError("Issue intake and delivery must use the same ledger connection")
         if review_store.root == result_store.root:
             raise ValueError("delivery reviews and results require separate stores")
-        for store in (review_store, result_store):
+        private_stores = [review_store, result_store]
+        if issue_service is not None:
+            private_stores.append(issue_service.artifacts)
+        for store in private_stores:
             if store.root == tests.workspace.root or store.root.is_relative_to(tests.workspace.root):
                 raise ValueError("delivery stores must be outside the editable workspace")
 
@@ -236,7 +276,38 @@ class GitHubDeliveryService:
             **source_heads, self.tests.stream_id(test_run_id): events[-1].event_hash,
             test.action.stream_id: effect_events[-1].event_hash,
         }
+        issue_stream = GitHubIssueService.stream_id(task.task_id)
+        association = self.tasks.store.verify_stream(issue_stream)
+        if association:
+            if self.issues is None:
+                raise TaskExecutionError("Issue-linked tasks require their admitted source service")
+            binding = self.issues.read(task.task_id)
+            if (
+                binding.user_id != task.user_id or binding.harness_digest != harness_digest
+                or binding.ledger_head != association[-1].event_hash
+                or binding.client_digest != self.issues.client.digest
+                or binding.issue.repository_id != self.connector.repository_id
+                or binding.issue.repository_full_name != self.connector.repository_full_name
+            ):
+                raise DispatchDenied("Issue binding differs from the task or delivery repository policy")
+            source["issue"] = binding.reference
+            heads[issue_stream] = binding.ledger_head
+        else:
+            # Bind absence too: an out-of-band association cannot appear between
+            # source inspection and claim without invalidating the CAS.
+            heads[issue_stream] = GENESIS_HASH
         return test, artifact, source, heads
+
+    def _verify_current_issue(self, source):
+        reference = source.get("issue")
+        if reference is None:
+            return
+        if self.issues is None:
+            raise DispatchDenied("Issue-linked delivery requires its source reader")
+        binding = self.issues.read(reference["task_id"])
+        if canonical_json(binding.reference) != canonical_json(reference):
+            raise TaskExecutionError("Issue binding changed since delivery approval")
+        self.issues.verify_current(binding)
 
     @staticmethod
     def _match_files(test, artifact, base, replacement, path):
@@ -278,6 +349,7 @@ class GitHubDeliveryService:
         expires_at: datetime,
     ) -> GitHubDeliveryProposal:
         test, artifact, source, _ = self._provenance(test_run_id, harness.digest)
+        self._verify_current_issue(source)
         self.tests.snapshots.validate(test.snapshot)
         connector = self.connector
         descriptor = connector.descriptor
@@ -290,7 +362,8 @@ class GitHubDeliveryService:
         plan = connector.build_plan(
             base, run_id=run_id,
             replacements={artifact.proposal.preview.edit.path: replacement},
-            title=title, body=body, commit_message=commit_message,
+            title=title, body=body + (_issue_footer(source) if "issue" in source else ""),
+            commit_message=commit_message,
             author_name=author_name, author_email=author_email, committed_at=self._clock(),
         )
         if plan.connector_digest != connector.digest or connector.digest != self.connector.digest:
@@ -301,7 +374,10 @@ class GitHubDeliveryService:
             harness.digest, "aetheros.github_delivery",
         )
         action = PreparedDispatch(
-            run_id, scope, ToolIdentity(_SCHEMA["name"], content_digest(_SCHEMA), connector.digest),
+            run_id, scope, ToolIdentity(
+                _SCHEMA["name"], content_digest(_ISSUE_SCHEMA if "issue" in source else _SCHEMA),
+                connector.digest,
+            ),
             _arguments(run_id, plan, source), expires_at,
         )
         gateway = DispatchGateway(self.tasks.store, scope, clock=self._clock)
@@ -524,6 +600,7 @@ class GitHubDeliveryService:
             utc_timestamp(now)
             if now >= proposal.action.expires_at:
                 raise DispatchDenied("delivery approval expired before the next remote mutation")
+            self._verify_current_issue(proposal.action.arguments["source"])
         self.tasks.store.append_batch([EventAppend(
             stream, "github.step", self.tasks.actor_id,
             {"run_id": proposal.run_id, "action_digest": proposal.action.action_digest, **data},
@@ -561,8 +638,9 @@ class GitHubDeliveryService:
             raise TaskExecutionError("GitHub success lacks its exact complete mutation journal")
         if publication.status == "rejected" and steps:
             raise TaskExecutionError("GitHub cannot reject after a mutation may have started")
+        source = proposal.action.arguments["source"]
         return {
-            "version": 1, "run_id": proposal.run_id,
+            "version": 2 if "issue" in source else 1, "run_id": proposal.run_id,
             "action_digest": proposal.action.action_digest, "plan_digest": proposal.plan.digest,
             "connector_digest": proposal.plan.connector_digest,
             "test_run_id": proposal.action.arguments["source"]["test_run_id"],
@@ -570,14 +648,17 @@ class GitHubDeliveryService:
             "progress_head": steps[-1].event_hash if steps else GENESIS_HASH,
             "progress_count": len(steps), "publication": publication.to_dict(),
             "completed_at": completed_at if completed_at is not None else utc_timestamp(self._clock()),
+            **({"issue": source["issue"]} if "issue" in source else {}),
         }
 
     @staticmethod
     def _summary(proposal, status, evidence_digest):
+        source = proposal.action.arguments["source"]
         return {
             "run_id": proposal.run_id, "status": status, "evidence_digest": evidence_digest,
             "action_digest": proposal.action.action_digest, "plan_digest": proposal.plan.digest,
             "test_evidence_digest": proposal.action.arguments["source"]["test_evidence_digest"],
+            **({"issue_digest": source["issue"]["issue_digest"]} if "issue" in source else {}),
         }
 
     def execute(self, proposal, approval) -> GitHubDeliveryResult:
@@ -591,6 +672,7 @@ class GitHubDeliveryService:
             self.tasks.store.append_batch(pending, expected_heads=heads)
             return GitHubDeliveryResult(proposal.run_id, "denied")
         initial.validate_approval(action, approval)
+        self._verify_current_issue(action.arguments["source"])
         pending.append(self._event(proposal.run_id, "github.claimed", self._claim(proposal)))
         claim_head = self.tasks.store.append_batch(pending, expected_heads=heads)[-1].event_hash
         gateway = DispatchGateway(self.tasks.store, action.scope, clock=self._clock,
