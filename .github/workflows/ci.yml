@@ -132,7 +132,7 @@ jobs:
           python scripts/aetheros_test_execution_probe.py
           --runtime-provenance artifacts/isolation/runtime-provenance.json
           --output artifacts/isolation/test-execution.json
-      - name: Deliver tested Hermes edits through the governed GitHub fixture
+      - name: Intake an Issue and deliver tested Hermes edits through the governed GitHub fixture
         run: >-
           python scripts/aetheros_github_delivery_probe.py
           --runtime-provenance artifacts/isolation/runtime-provenance.json
@@ -147,23 +147,25 @@ jobs:
           retention-days: 14
 
   github-read-only:
-    name: GitHub connector · Read-only HTTPS
+    name: GitHub Issue and connector · Read-only HTTPS
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
+      issues: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Read the exact event revision without publishing any GitHub object
+      - name: Read the selected Issue and exact event revision without GitHub writes
         env:
           AETHEROS_READ_TOKEN: ${{ github.token }}
           AETHEROS_READ_REPOSITORY: ${{ github.repository }}
           AETHEROS_READ_REPOSITORY_ID: ${{ github.repository_id }}
           AETHEROS_READ_BASE: ${{ github.event.pull_request.base.ref || github.ref_name }}
           AETHEROS_READ_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          AETHEROS_READ_ISSUE_NUMBER: "13"
         run: >-
           python scripts/aetheros_github_delivery_probe.py
           --read-only-github
@@ -219,8 +221,9 @@ jobs:
           from aetheros.tasks.workspace_lease import WorkspaceLeaseCoordinator
           from aetheros.tasks.test_execution import TestExecutionService
           from aetheros.tasks.github_delivery import GitHubDeliveryService
+          from aetheros.tasks.github_issue import GitHubIssueService
           from aetheros.delivery import DeliveryArtifactStore
-          from aetheros.integrations.github import GitHubConnector, GitHubHTTPTransport
+          from aetheros.integrations.github import GitHubConnector, GitHubHTTPTransport, GitHubIssueClient
           from aetheros.testing.backend import DockerTestBackend
           from aetheros.testing.evidence import TestEvidenceStore
           from aetheros.testing.snapshot import SnapshotStore
@@ -234,6 +237,7 @@ jobs:
               WorkspaceWorkerClient, ScopedWorkspace, WorkspaceFenceStore,
               TestExecutionService, DockerTestBackend, TestEvidenceStore, SnapshotStore,
               GitHubDeliveryService, DeliveryArtifactStore, GitHubConnector, GitHubHTTPTransport,
+              GitHubIssueClient, GitHubIssueService,
           ))
           print(aetheros.__version__)
           PY

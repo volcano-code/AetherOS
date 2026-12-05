@@ -101,8 +101,25 @@
 - [x] Add real-Git-backed provider fault tests and a pinned-Hermes → real Docker → simulated draft-PR integration probe.
 - [x] Exercise the production HTTPS transport with real read-only GitHub API calls in CI; retain read-only workflow permissions.
 - [ ] Validate live product branch/PR creation in an explicitly provisioned repository with admitted credentials; record provider evidence separately from development PR publication.
-- [ ] Add authenticated Issue intake and model-generated proposals, then exercise the full live Issue → edit → tests → approved PR path. Model-visible tools stay gated until dispatch coverage is complete.
+- [x] Add read-only Issue intake and immutable host-selected task association (Phase 1.4.1). End-user authentication and model-generated proposals remain separate gates.
 - [ ] Add separately reviewed updates to existing PRs, remote branch protection/race controls, and explicit cleanup/reconciliation policy. Current delivery creates one new draft PR only.
+
+### Phase 1.4.1 — Issue source binding and reproducible live acceptance
+
+- [x] Read a bounded Issue snapshot using the production transport, pinned to repository name/numeric ID, Issue identity and exact URLs; reject PR-shaped Issue responses.
+- [x] Save Issue title/body as private untrusted data, then atomically create the host-owned task and its immutable Issue binding in two genesis-CAS Ledger streams.
+- [x] Bind Issue snapshot/artifact/stream digests, owner, explicit goal, Harness, repository and passed-test evidence into version 2 delivery reviews; retain version 1 unbound history compatibility.
+- [x] Recheck the unchanged open Issue at preparation, before execution claim and before every GitHub mutation; refuse a missing source service rather than silently dropping an existing binding.
+- [x] Restore approved reviews and read original Issue bindings and historical delivery evidence without provider I/O. Freshness reads do not rewrite the source or authorize a retry.
+- [x] Add a deterministic PR provenance block containing the Issue URL, snapshot digest and test-evidence digest; keep original Issue text outside the PR and Ledger.
+- [x] Fix Harness policy-key coercion that could silently merge distinct keys. Add eight regression tests for invalid/colliding keys, nested inputs, valid digest compatibility and deep immutability.
+- [x] Extend the standard real-Hermes/Docker plus simulated-GitHub probe to 20 checks, and the read-only HTTPS probe to five checks/nine GETs including Issue #13.
+- [x] Implement an opt-in one-shot live acceptance adapter/workflow with an owner-reviewed manifest, exact historical baseline plus eight regressions, real Hermes/Docker and production GitHub delivery.
+- [ ] Record the actual live writer result, immutable Actions URL, exact branch/PR identities and settlement/observation evidence. **Pending verification; implementation alone does not satisfy this gate.**
+- [ ] Add an authenticated intake/approval application and admit model-generated proposals after the relevant Hermes dispatch gates. Current receipts are trusted-host decisions and the acceptance calls no model.
+- [ ] Add durable operational retention and independently reviewed handling of partial live effects. UNKNOWN remains non-replayable; GitHub settings and launch-branch recreation are never automatic recovery.
+
+See [Phase 1.4.1 implementation and evidence boundaries](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md).
 
 ### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.
