@@ -4,12 +4,17 @@
 A separate explicitly read-only mode checks the actual GitHub HTTPS transport.
 Neither mode sends real GitHub writes. The full workflow uses independent local
 Git object construction and a REST-shaped provider fixture. No LLM is called.
+The explicit authenticated-approvals mode records the successful edit, test and
+delivery decisions through the production credential/inbox boundary before the
+original services execute them. Capability and fault-case receipts remain
+trusted-host inputs; this mode does not exercise HTTP or an end-user browser.
 """
 
 from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,9 +27,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from aetheros.capabilities import CapabilityRegistry  # noqa: E402
+from aetheros.approvals.adapters import (  # noqa: E402
+    GitHubApprovalAdapter, TestApprovalAdapter, WorkspaceApprovalAdapter,
+)
+from aetheros.approvals.credentials import ApprovalCredentials  # noqa: E402
+from aetheros.approvals.service import ApprovalInbox  # noqa: E402
 from aetheros.delivery import DeliveryArtifactStore  # noqa: E402
 from aetheros.effects import EffectCoordinator, EffectStatus  # noqa: E402
-from aetheros.effects.gateway import DispatchDenied  # noqa: E402
+from aetheros.effects.gateway import DispatchDenied, content_digest  # noqa: E402
 from aetheros.harness import HarnessSpec  # noqa: E402
 from aetheros.integrations.github import (  # noqa: E402
     GitHubConnector, GitHubHTTPTransport, GitHubIssueClient,
@@ -44,6 +54,7 @@ from aetheros.tasks.github_issue import GitHubIssueService  # noqa: E402
 from aetheros.tasks.test_execution import TestExecutionService  # noqa: E402
 from aetheros.tasks.workspace import WorkspaceTaskService  # noqa: E402
 from aetheros.tasks.workspace_review_store import WorkspaceReviewStore  # noqa: E402
+from aetheros.tasks.workspace_recovery import WorkspaceReviewRecovery  # noqa: E402
 from aetheros.testing.backend import DockerTestBackend, TestBackendResult  # noqa: E402
 from aetheros.testing.evidence import TestEvidenceStore  # noqa: E402
 from aetheros.testing.snapshot import SnapshotStore  # noqa: E402
@@ -79,6 +90,80 @@ def _prepare(service, test_run_id):
         author_email="fixture@example.invalid",
         expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
     )
+
+
+class _ObservedWorker:
+    """Count calls while delegating unchanged to the real Hermes worker."""
+
+    def __init__(self, delegate):
+        self.delegate = delegate
+        self.calls = 0
+
+    @property
+    def workspace(self):
+        return self.delegate.workspace
+
+    @property
+    def session_id(self):
+        return self.delegate.session_id
+
+    def invoke(self, *args, **kwargs):
+        self.calls += 1
+        return self.delegate.invoke(*args, **kwargs)
+
+
+class _ObservedBackend:
+    """Count container execution calls without replacing the Docker boundary."""
+
+    def __init__(self, delegate):
+        self.delegate = delegate
+        self.calls = 0
+
+    def __getattr__(self, name):
+        return getattr(self.delegate, name)
+
+    def run(self, *args, **kwargs):
+        self.calls += 1
+        return self.delegate.run(*args, **kwargs)
+
+
+def _authenticated_receipt(inbox, grant, adapter_key, reference, proposal, readback,
+                           counters, records):
+    """Record exact authenticated authority, then read the original domain DTO."""
+    before = counters()
+    review_id = inbox.register(adapter_key, reference)
+    principal = inbox.credentials.authenticate(grant.token)
+    view = inbox.get_review(principal, review_id)
+    require(view["status"] == "pending" and view["owner_id"] == OWNER,
+            "Authenticated review did not preserve the host-selected owner")
+    effect = EffectCoordinator(inbox.store).get(proposal.action.stream_id, proposal.action.effect_id)
+    require(effect is not None and effect.status is EffectStatus.INTENT_RECORDED,
+            "Review already had execution authority before authenticated decision")
+    result = inbox.record_decision(
+        principal, review_id, request_id=view["request_id"],
+        action_digest=view["action_digest"], review_digest=view["review_digest"],
+        decision="approved",
+    )
+    effect = EffectCoordinator(inbox.store).get(proposal.action.stream_id, proposal.action.effect_id)
+    require(effect is not None and effect.status is EffectStatus.INTENT_RECORDED
+            and len(inbox.store.verify_stream(proposal.action.stream_id)) == 1,
+            "Authenticated decision granted or consumed execution authority")
+    require(counters() == before, "Recording an authenticated decision invoked an executor")
+    approval = readback()
+    expected = _receipt(proposal)
+    require(approval == expected, "Original service did not read the authenticated owner decision")
+    require(result["status"] == "approved" and result["receipt"]["credential_id"] == grant.credential_id,
+            "Original decision lacks its atomically bound credential receipt")
+    receipt = result["receipt"]
+    records[adapter_key] = {
+        "review_id": review_id, "decision_id": receipt["decision_id"],
+        "receipt_digest": content_digest(receipt), "credential_id": grant.credential_id,
+        "request_id": approval.request_id, "action_digest": approval.action_digest,
+        "review_digest": view["review_digest"], "effect_status_at_decision": effect.status.value,
+        "executor_calls_before": list(before), "executor_calls_after": list(counters()),
+        "original_service_decision_readback": True,
+    }
+    return approval
 
 
 class _OfflineTransport:
@@ -151,6 +236,17 @@ def _execute_in_child(configuration):
                 == canonical_json(binding.reference) == canonical_json(configuration["issue_reference"]),
                 "Delivery approval lost its exact immutable Issue association")
         require(fixture.calls == [], "Restoring a review performed a remote request")
+        authenticated = configuration.get("authenticated_delivery")
+        if authenticated is not None:
+            audit = store.verify_stream("approval-review:" + authenticated["review_id"])
+            require(len(audit) == 2 and audit[-1].event_type == "approval.authenticated_decision"
+                    and content_digest(audit[-1].payload) == authenticated["receipt_digest"],
+                    "Fresh process lost the original authenticated delivery receipt")
+            require(audit[-1].payload["decision_id"] == authenticated["decision_id"]
+                    and audit[-1].payload["action_digest"] == approval.action_digest
+                    and audit[-1].payload["request_id"] == approval.request_id
+                    and audit[-1].payload["owner_id"] == approval.decided_by == OWNER,
+                    "Fresh process changed the authenticated decision identity")
         active = proposal
 
         def require_consumed(method, path, payload):
@@ -277,6 +373,7 @@ def _execute_in_child(configuration):
             "stale_issue_rejected_before_claim": True, "stale_issue_mutations": 0,
             "simulated_mutations_total": fixture.mutation_count, "simulated_pr_count": len(fixture.pulls),
             "github_network_writes": 0,
+            "authenticated_delivery_receipt_verified": authenticated is not None,
         }
 
 
@@ -293,9 +390,12 @@ def _child(flag, configuration, directory):
     return json.loads(child.stdout)
 
 
-def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" / "hermes"):
+def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" / "hermes",
+              authenticated_approvals=False):
     hermes_commit = verify_hermes_checkout(hermes_root)
-    backend = DockerTestBackend(image_id)
+    backend = _ObservedBackend(DockerTestBackend(image_id))
+    authenticated_records = {}
+    grant = None
     with tempfile.TemporaryDirectory(prefix="aetheros-github-delivery-") as temporary:
         directory = Path(temporary)
         files = {
@@ -322,10 +422,10 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
         delivery_reviews = DeliveryArtifactStore(directory / "delivery-reviews")
         delivery_results = DeliveryArtifactStore(directory / "delivery-results")
         issue_artifacts = DeliveryArtifactStore(directory / "issue-artifacts")
-        client = WorkspaceWorkerClient(WorkspaceWorkerConfig(
+        client = _ObservedWorker(WorkspaceWorkerClient(WorkspaceWorkerConfig(
             hermes_root=hermes_root, python_executable=Path(sys.executable),
             workspace=workspace, timeout_seconds=30,
-        ))
+        )))
         capabilities = CapabilityRegistry()
         manifest = workspace.manifest
         digest = "sha256:" + manifest.digest
@@ -344,6 +444,28 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
                 tasks, issue_artifacts,
                 GitHubIssueClient(fixture.repository_full_name, fixture.repository_id, fixture),
             )
+            tests = TestExecutionService(tasks, snapshots, evidence, backend,
+                                         workspace=workspace, review_store=edit_reviews)
+            service = GitHubDeliveryService(
+                tests, delivery_reviews, delivery_results, connector, issue_service=issues,
+            )
+            inbox = None
+            if authenticated_approvals:
+                credentials = ApprovalCredentials(store, DeliveryArtifactStore(directory / "approval-credentials"))
+                grant = credentials.issue(OWNER, ttl_seconds=600)
+                inbox = ApprovalInbox(
+                    store, credentials, DeliveryArtifactStore(directory / "approval-reviews"),
+                    {"edit": WorkspaceApprovalAdapter(edits), "test": TestApprovalAdapter(tests),
+                     "github": GitHubApprovalAdapter(service)},
+                )
+
+            def authenticated_decision(key, reference, prepared, readback):
+                return _authenticated_receipt(
+                    inbox, grant, key, reference, prepared, readback,
+                    lambda: (client.calls, backend.calls, fixture.mutation_count),
+                    authenticated_records,
+                )
+
             binding = issues.create_task(ISSUE_NUMBER, user_id=OWNER, goal=GOAL, harness=HARNESS)
             task = tasks.get_task(binding.task_id)
             require(task is not None and task.user_id == OWNER and task.goal == GOAL
@@ -354,23 +476,31 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
                     "Issue intake did not create one task with one immutable association")
             edit = edits.prepare(task.task_id, harness=HARNESS, path="addition.py", replacement=AFTER,
                                  expires_at=datetime.now(timezone.utc) + timedelta(minutes=5))
-            edited = edits.execute(edit, _receipt(edit))
+            edit_approval = (authenticated_decision(
+                "edit", task.task_id, edit,
+                lambda: WorkspaceReviewRecovery(edits).restore(task.task_id).approval,
+            ) if authenticated_approvals else _receipt(edit))
+            edited = edits.execute(edit, edit_approval)
             require(edited.task.state is TaskState.COMPLETED, "Pinned Hermes edit did not complete")
-            tests = TestExecutionService(tasks, snapshots, evidence, backend,
-                                         workspace=workspace, review_store=edit_reviews)
+            require(client.calls == 1, "Successful edit did not use one real worker invocation")
             test = tests.prepare(task.task_id, harness=HARNESS,
                                  expires_at=datetime.now(timezone.utc) + timedelta(minutes=5))
-            tested = tests.execute(test, _receipt(test))
+            test_approval = (authenticated_decision(
+                "test", test.run_id, test, lambda: tests.decision(test.run_id),
+            ) if authenticated_approvals else _receipt(test))
+            tested = tests.execute(test, test_approval)
             require(tested.status == "passed", "Real Docker tests did not pass")
+            require(backend.calls == 1, "Successful tests did not use one Docker execution")
             backend_result = TestBackendResult.from_dict(tested.report["result"])
             require("Ran 1 test" in backend_result.stderr and OUTPUT_SENTINEL in backend_result.stdout,
                     "Isolated tests did not execute the intended assertion")
             _assert_removed(backend, backend_result)
-            service = GitHubDeliveryService(
-                tests, delivery_reviews, delivery_results, connector, issue_service=issues,
-            )
             proposal = _prepare(service, test.run_id)
-            service.record_decision(proposal, _receipt(proposal))
+            if authenticated_approvals:
+                authenticated_decision("github", proposal.run_id, proposal,
+                                       lambda: service.decision(proposal.run_id))
+            else:
+                service.record_decision(proposal, _receipt(proposal))
             restored = service.restore(proposal.run_id)
             require(restored.action.action_digest == proposal.action.action_digest,
                     "Review restoration changed the approved delivery")
@@ -391,6 +521,8 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
             "test_run_id": test.run_id, "action_digest": proposal.action.action_digest,
             "source_heads": source_heads,
         }
+        if authenticated_approvals:
+            configuration["authenticated_delivery"] = authenticated_records["github"]
         executed = _child("--execute-review-config", configuration, directory)
         configuration["unknown_run_id"] = executed["unknown_run_id"]
         historical = _child("--read-result-config", configuration, directory)
@@ -400,6 +532,15 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
                 and historical["commit_sha"] == executed["commit_sha"]
                 and historical["issue_reference_digest"] == executed["issue_reference_digest"],
                 "Offline evidence differs from the original delivery")
+        if authenticated_approvals:
+            require(executed["authenticated_delivery_receipt_verified"],
+                    "Fresh process did not consume the authenticated delivery decision")
+            secrets = (grant.token, hashlib.sha256(grant.token.encode("ascii")).hexdigest())
+            for path in (ledger, Path(str(ledger) + "-wal")):
+                if path.exists():
+                    raw = path.read_bytes()
+                    require(all(secret.encode() not in raw for secret in secrets),
+                            "Authentication token or verifier entered the Ledger")
         checks = [
             "read_only_issue_intake_creates_one_host_owned_task_and_binding",
             "real_pinned_hermes_reviewed_edit", "real_docker_assertion_and_confirmed_cleanup",
@@ -420,7 +561,13 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
             "changed_issue_rejected_before_claim_with_zero_mutations",
             "fresh_process_reads_exact_result_without_github_or_docker",
         ]
-        return {
+        if authenticated_approvals:
+            checks.extend([
+                "authenticated_edit_decision_precedes_real_hermes_dispatch",
+                "authenticated_test_decision_precedes_real_docker_dispatch",
+                "authenticated_delivery_decision_consumed_by_fresh_process",
+            ])
+        report = {
             "status": "passed", "python_version": sys.version.split()[0],
             "scope": ("Issue intake and real Hermes/Docker; simulated GitHub reads and writes "
                       "backed by actual local Git objects"),
@@ -434,7 +581,16 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
             "live_provider_calls": 0, "llm_generated_proposal": False,
             "real_github_writes": 0, "github_provider_simulated": True,
             "full_hermes_suite_run": False,
+            "authenticated_approvals": authenticated_approvals,
+            "approval_boundary": "in_process_credential_and_inbox" if authenticated_approvals else "trusted_host_receipts",
+            "http_approval_exercised": False,
+            "authenticated_decisions": authenticated_records,
+            "capability_and_fault_case_decisions": "trusted_host_receipts",
         }
+        if authenticated_approvals:
+            require(all(secret not in json.dumps(report) for secret in secrets),
+                    "Authentication token or verifier entered the public report")
+        return report
 
 
 def run_read_only():
@@ -497,6 +653,7 @@ def main():
     parser.add_argument("--image-id")
     parser.add_argument("--hermes-root", type=Path, default=ROOT / "vendor" / "hermes")
     parser.add_argument("--read-only-github", action="store_true")
+    parser.add_argument("--authenticated-approvals", action="store_true")
     parser.add_argument("--execute-review-config", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--read-result-config", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--output", type=Path)
@@ -516,7 +673,8 @@ def main():
             if provenance:
                 require(provenance["image_id"] == image_id, "Image ID differs from runtime provenance")
             report = run_probe(image_id, runtime_provenance=provenance,
-                               hermes_root=arguments.hermes_root.expanduser().resolve())
+                               hermes_root=arguments.hermes_root.expanduser().resolve(),
+                               authenticated_approvals=arguments.authenticated_approvals)
     except Exception as exc:
         report = {"status": "failed", "error_type": type(exc).__name__, "error": str(exc)}
     raw = json.dumps(report, indent=2, ensure_ascii=False) + "\n"

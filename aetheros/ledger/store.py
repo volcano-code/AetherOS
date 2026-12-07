@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 import json
 import sqlite3
@@ -23,6 +24,10 @@ class ConcurrentAppendError(RuntimeError):
 
 class LedgerIntegrityError(RuntimeError):
     """Raised when a stream is incomplete or its recorded hashes do not verify."""
+
+
+class LedgerDeadlineError(RuntimeError):
+    """The caller's authority expired before the batch acquired admission."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -143,6 +148,8 @@ class SQLiteEventStore:
         events: Sequence[EventAppend],
         *,
         expected_heads: Mapping[str, str],
+        not_after: datetime | None = None,
+        clock: Callable[[], datetime] | None = None,
     ) -> tuple[LedgerEvent, ...]:
         """Append all events atomically against explicit initial stream heads.
 
@@ -155,6 +162,9 @@ class SQLiteEventStore:
         No external operation runs in this transaction. A private artifact must
         be made durable before a batch may reference it; a rolled-back batch can
         therefore leave an unreferenced artifact, never an authorized effect.
+        A deadline is checked after acquiring the write transaction and guards,
+        so waiting for a SQLite lock cannot admit an already expired approval.
+        The optional clock is trusted host code and must perform no I/O.
         """
         if not isinstance(events, Sequence) or isinstance(events, (str, bytes)):
             raise TypeError("events must be a sequence of EventAppend requests")
@@ -174,6 +184,13 @@ class SQLiteEventStore:
                 raise ValueError("expected heads must be lowercase SHA-256 digests")
         if any(event.stream_id not in heads for event in requests):
             raise ValueError("every written stream requires an explicit expected head")
+        if not_after is not None and (
+            not isinstance(not_after, datetime) or not_after.tzinfo is None
+            or not_after.utcoffset() is None
+        ):
+            raise ValueError("batch deadline must be an aware datetime")
+        if clock is not None and (not callable(clock) or not_after is None):
+            raise ValueError("a batch clock requires an explicit deadline")
 
         with self._lock:
             cursor = self._connection.cursor()
@@ -196,6 +213,15 @@ class SQLiteEventStore:
                             1 if last is None else int(last["sequence"]) + 1,
                             previous_hash,
                         )
+                    if not_after is not None:
+                        now = clock() if clock is not None else datetime.now(timezone.utc)
+                        if (
+                            not isinstance(now, datetime) or now.tzinfo is None
+                            or now.utcoffset() is None
+                        ):
+                            raise ValueError("batch clock must return an aware datetime")
+                        if now >= not_after:
+                            raise LedgerDeadlineError("batch authority expired before admission")
                     appended = []
                     for request in requests:
                         sequence, previous_hash = positions[request.stream_id]

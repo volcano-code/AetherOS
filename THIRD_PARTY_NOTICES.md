@@ -25,4 +25,20 @@ AetherOS independently implements its own Python contracts. No Agnes code or ass
 
 ## Dependency and asset audit
 
-The Phase 0 control-plane contracts use Python standard-library modules only. A complete dependency/SBOM and asset-license audit remains a release gate for selected Hermes extras/plugins and the future web application.
+The control-plane core and approval application use Python standard-library
+modules. The optional `web` extra installs Uvicorn 0.55.0, whose package metadata
+declares BSD-3-Clause; its source is [Kludex/uvicorn](https://github.com/Kludex/uvicorn).
+No Uvicorn source is copied into this repository. The compliance job installs the
+extra and retains the resolved dependency audit, license inventory and SBOM.
+
+The browser CI job uses Playwright for Python 1.65.3 (package metadata:
+Apache-2.0; [upstream](https://github.com/microsoft/playwright-python)) and its
+downloaded Chromium. They are CI dependencies rather than bundled application
+assets, and their separate environment is not covered by the host compliance
+SBOM. The approval HTML/CSS/JavaScript are original repository files and load no
+third-party font, script or image from the network.
+
+Selected Hermes extras/plugins, the Docker image and deployment/browser
+environments retain separate dependency and asset-license release gates. See
+[ADR 0004](docs/adr/0004-authenticated-approval-boundary.md#dependency-decision)
+for the server pin and update policy.

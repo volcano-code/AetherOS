@@ -7,12 +7,12 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 ## Current invariants
 
 - The Event Ledger is a local tamper-evident hash chain, not tamper-proof storage.
-- The ledger stores task/effect metadata and digests, not credentials, raw secrets, or unbounded tool arguments.
+- The ledger stores bounded task/effect and credential-admission metadata and digests, not bearer secrets, credential verifiers, raw secrets, or unbounded tool arguments.
 - A dispatch-started event consumes the one-shot permit before an external call. Uncertain effects become UNKNOWN and are never automatically replayed.
 - AetherOS does not claim exactly-once semantics for arbitrary external APIs.
 - The default AIAgent worker still exposes no model-visible tools. Inline, direct-MCP, connector, child-agent and non-tool host paths are not yet all governed.
 - Capability manifests are declarations and trust/version metadata, not OS sandbox enforcement.
-- Approval receipts are trusted-host data, not authentication.
+- Internal `ApprovalRequest` values remain trusted-host data. The Phase 1.5 HTTP boundary authenticates its own owner decisions and commits a separate attribution receipt atomically with the original service decision; this does not authenticate every Python host entry point or the earlier acceptance fixtures.
 - Harness policy mappings require string keys at every nesting level, including mappings inside lists and tuples. Invalid keys fail before freezing/digesting; converting keys with `str()` could collapse distinct entries such as `1` and `"1"`. The fix preserves existing valid string-key policy digests and does not expand any tool permission.
 - Workspace review artifacts contain old/new source text and diffs. The artifact store uses 0700 directories, 0600 files, bounded content, atomic writes and SHA-256 integrity checks, but does not encrypt content. Production hosts must use encrypted storage, service-account-only access, backups and retention/deletion controls.
 - Artifact SHA-256 detects accidental corruption/mismatch; it does not defend against an attacker who can rewrite both artifact and ledger.
@@ -45,7 +45,7 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 - Delivery reviews and results use separate pinned private stores with canonical, immutable artifacts bounded to 2 MiB each. Source, commit and PR text remain outside the Ledger; progress/result metadata is a closed schema. Artifacts are plaintext and can include sensitive repository contents. Size limits can reject otherwise valid larger test snapshots; no truncation is used to admit them.
 - A lost response, callback persistence failure, changed policy or uncertain final settlement makes delivery UNKNOWN and non-replayable. Read-only `observe` can report matched/absent/diverged/unknown without settling the original effect. Absence does not prove an outstanding request will never complete; a match establishes current state, not causal ownership. No automatic cleanup, retry or new approval is created from an observation. One-shot protection is per run, not semantic deduplication of separately approved new runs.
 - Pending delivery restoration and historical result reads make no provider calls. A saved remote publication with uncertain local finalization remains an UNKNOWN workflow even if its Effect Kernel settlement succeeded. Success requires exact publication identity and complete mutation-journal evidence; that journal is hash-bound and CAS-guarded with the result.
-- Standard CI retains read-only GitHub permissions (`contents: read`, with `issues: read` only in the HTTPS job). It verifies real provider reads and separately exercises Issue-linked writes against an explicitly simulated peer backed by real Git objects. Its 20-check Hermes/Docker delivery probe and five-check/nine-GET HTTPS probe do not establish live product PR creation or a model benchmark.
+- Standard CI retains read-only GitHub permissions (`contents: read`, with `issues: read` only in the HTTPS job). It verifies real provider reads and separately exercises Issue-linked writes against an explicitly simulated peer backed by real Git objects. Its 23-check authenticated Hermes/Docker delivery probe and five-check/nine-GET HTTPS probe do not establish live product PR creation or a model benchmark.
 - Implementation `5439f2c` passed all eight jobs in both [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47494891956). These standard-CI results are separate from each live writer and read-only observation outcome.
 - The separate live acceptance workflow requests Contents/Pull requests write plus Issues read only for the fixed owner/repository and a newly created, manifest-matched launch branch on attempt 1. The Python adapter independently checks the actual Actions event and context. This is a narrow trusted-host admission mechanism, not a public authentication or approval service. Capability, edit, test and delivery decisions are independently action-bound host receipts derived from the owner-reviewed manifest; no model is called.
 - The historical [2026-12-05 live run](https://github.com/volcano-code/AetherOS/actions/runs/47495055861) logged effective Contents/Pull requests write and Issues read permissions, yet its PR POST returned HTTP 403 after four successful Git object/ref creations. Repository/organization permission policy was a suspected cause; that run did not establish a setting value. Its UNKNOWN result, read-only `diverged` observation, original report and partial branch remain unchanged. No matching PR was observed in that attempt, and it was not rerun or repaired.
@@ -56,7 +56,36 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 - Session learning cannot automatically publish a global Playbook. Cross-task promotion requires independent evaluation and human approval.
 - RSI candidates are restricted to declarative Harness/Playbook data. They cannot modify runtime/control-plane source code, model weights, security policy, approval rules or permission boundaries. Reviewed software-engineering task edits are a separate, explicitly scoped capability.
 
-## Threat model to implement
+## Authenticated approval boundary — Phase 1.5
+
+The [approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) exposes only
+owner-scoped review reads and exact approve/deny decisions for host-registered
+workspace edits, isolated tests and GitHub deliveries. No HTTP route creates a
+task, chooses an artifact path, provisions credentials, grants a capability,
+consumes an execution permit or invokes a worker/provider. Approved execution
+remains a separate host operation with its original admission and freshness
+checks. A recorded denial also does not claim that a task cancellation has run.
+
+- Credentials contain a public UUID and random 256-bit secret. The host returns the opaque token once; only its SHA-256 verifier is persisted in a private immutable artifact. The Ledger contains bounded identity, validity, revocation and artifact references, never the token or verifier. The default lifetime is one hour and the maximum is 24 hours. CLI handoff uses a new private token file, never secret argv/stdout; a failed handoff revokes the newly issued credential.
+- The owner derives from credential authentication, never a browser-supplied actor. Malformed, unknown, expired, revoked or unreadable credentials receive the same public 401 response. Owner checks precede private review loading; another owner's review and an unknown review both return 404. The bounded catalog is host-admitted and durable, while list summaries do not establish current review availability.
+- Original service decisions are exposed as immutable `DecisionWritePlan` values. The Inbox commits the original decision and authentication receipt in one `append_batch()`, guarded by source, catalog, review and credential stream heads. Receipt verification binds the original decision event and payload digest; a pre-existing host decision cannot acquire new authenticated attribution after the fact.
+- Credential revocation and decision admission have one transactional order. Revocation committed first invalidates the decision guard; a decision committed first remains historical after later credential revocation. The earlier action/credential deadline is checked after acquiring the SQLite write lock and validating guards, so waiting for that lock cannot admit an expired authority. The host clock and callback remain trusted.
+- An exact repeated authenticated decision returns its original receipt without another event or permit. Opposite decisions and changed request/action/review digests are rejected. New decisions for claimed effects or unavailable sources are rejected; an exact existing authenticated receipt remains readable without asserting current execution state. Request cancellation or disconnect after persistence starts may leave a committed decision; readback establishes the result, with no automatic write retry or rollback claim. Synchronous service work runs outside the ASGI event loop.
+- HTTPS is the default. HTTP is permitted only for explicitly configured loopback development/CI. Host, scheme and Origin are fixed; forwarded headers do not supply authority. Authentication uses a single Bearer header, never cookies or query parameters. POST requires same-origin JSON with exactly four fields, a 4096-byte body limit and bounded receive time/chunk count; duplicate keys/headers, ambiguous framing, encoded paths, invalid Unicode and compressed bodies are rejected.
+- The UI renders private content through text nodes, including full diffs and PR bodies. Responses are `no-store` with restrictive CSP, `nosniff`, no-referrer and frame restrictions. Tokens stay only in page memory; login clears the input, and logout/page exit clears private DOM and aborts pending requests. No browser persistent credential storage or external resource dependency is used.
+- Run the outer server with access logging disabled and explicit proxy settings. An upstream access log can otherwise retain a mistakenly pasted query token before the application rejects it. Public edge rate limits, TLS deployment and production identity operations are not supplied by the application library.
+- Credential and Inbox artifact roots must be outside every admitted editable workspace. Existing owner-only, no-follow, immutable artifact checks apply, but files remain plaintext. Encryption, key management, archival and reviewed retention/deletion remain pending. A hostile process with the service account's permissions is outside the protection offered by local hashes and filesystem modes.
+
+This phase implements provisioned opaque-credential authentication, an API/UI
+and atomic decision attribution. It does not implement account registration,
+SSO/MFA, durable capability admission or model-generated proposals. Capability
+trust/pins remain independently supplied by the host and in memory; the default
+model-visible tool surface remains gated. See the
+[Phase 1.5 verification record](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification)
+for the distinction between local contracts, browser checks, runtime probes and
+historical real GitHub publication. None changes an earlier UNKNOWN settlement.
+
+## Threats and remaining coverage
 
 - Prompt injection in retrieved content and tool outputs.
 - Malicious or compromised MCP servers and Skills.

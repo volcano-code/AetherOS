@@ -59,7 +59,8 @@
 - [x] Make persistence and review-state transitions intrinsic/transactional in WorkspaceTaskService (completed in Phase 1.2.4).
 - [ ] Add encrypted artifact storage/key management and retention/deletion policy.
 - [x] Add scoped RUNNING-task recovery using worker leases/fencing (Phase 1.2.5); never replay DISPATCH_STARTED or UNKNOWN.
-- [ ] Add an authenticated approval service/UI and durable capability admission.
+- [x] Add an authenticated owner approval service/UI for existing host-prepared workspace, test and GitHub reviews (Phase 1.5). Recording a decision does not execute the action.
+- [ ] Persist capability trust/admission and session pins with explicit revocation and fresh-process recovery. The current registry remains host-provisioned and in memory.
 
 ### Phase 1.2.4 — transactional reviews and fresh-process recovery
 - [x] Require a private review store in WorkspaceTaskService; persist before any preparation state changes.
@@ -101,7 +102,7 @@
 - [x] Add real-Git-backed provider fault tests and a pinned-Hermes → real Docker → simulated draft-PR integration probe.
 - [x] Exercise the production HTTPS transport with real read-only GitHub API calls in CI; retain read-only workflow permissions.
 - [x] Validate successful live product branch/PR creation in the provisioned repository. The fresh 2026-12-07 attempt created [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15), with delivery `published` and effect `succeeded`; a separate corrected observer matched its exact plan with zero writes. The original acceptance report remains `failed` due to its later observation error, and the 2026-12-05 partial attempt remains UNKNOWN.
-- [x] Add read-only Issue intake and immutable host-selected task association (Phase 1.4.1). End-user authentication and model-generated proposals remain separate gates.
+- [x] Add read-only Issue intake and immutable host-selected task association (Phase 1.4.1). Existing reviews gained an authenticated HTTP approval boundary in Phase 1.5; user-facing task intake and model-generated proposals remain separate gates.
 - [ ] Add separately reviewed updates to existing PRs, remote branch protection/race controls, and explicit cleanup/reconciliation policy. Current delivery creates one new draft PR only.
 
 ### Phase 1.4.1 — Issue source binding and reproducible live acceptance
@@ -119,17 +120,33 @@
 - [x] Preserve the historical [2026-12-05 partial attempt](https://github.com/volcano-code/AetherOS/actions/runs/47495055861): real baseline failure, real Hermes edit, eight passing Docker regressions, four successful Git object/ref POSTs and PR HTTP 403. Its [original report](docs/evidence/phase1-4-1-live-acceptance.json), partial branch, nine journal events, UNKNOWN and `diverged` observation are unchanged; no matching PR was observed in that attempt.
 - [x] Validate live PR creation after owner confirmation of Actions PR permission using a new manifest/UUID, baseline, launch branch and independent approvals. [Run 47756967424](https://github.com/volcano-code/AetherOS/actions/runs/47756967424) reproduced the bug, passed the eight regressions and created draft PR #15 with five POST 201 responses and ten journal events. Preserve its [original report](docs/evidence/phase1-4-1-live-acceptance-2026-12-07.json) as overall `failed`, delivery `published`, effect `succeeded`, observation `unknown`.
 - [x] Correct read-only observation of GitHub PR-list summaries by verifying the full detail response. [Run 47758799616](https://github.com/volcano-code/AetherOS/actions/runs/47758799616) rebuilt the original plan and matched PR #15 with 23 GETs, zero writes and no historical settlement update; retain its [separate report](docs/evidence/phase1-4-1-observation-2026-12-07.json). Product PR CI passed all eight jobs on attempt 2; both development PR #14 and product PR #15 remain draft and unmerged.
-- [ ] Add an authenticated intake/approval application and admit model-generated proposals after the relevant Hermes dispatch gates. Current receipts are trusted-host decisions and the acceptance calls no model.
+- [x] Add an authenticated owner approval application for existing host-prepared reviews (Phase 1.5). The original Phase 1.4.1 acceptance still used trusted-host receipts and called no model; later UI work does not change that evidence.
+- [ ] Add user-facing task/Issue intake bound to an authenticated principal. The approval workbench cannot create tasks or select their owner, workspace or Harness.
+- [ ] Admit model-generated proposals after the relevant Hermes dispatch gates. An authenticated approval page does not enable model-visible tools or authenticate every internal runtime entry point.
 - [ ] Add durable operational retention and independently reviewed handling of partial live effects. UNKNOWN remains non-replayable; GitHub settings and launch-branch recreation are never automatic recovery.
 
 See [Phase 1.4.1 implementation and evidence boundaries](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md).
 
-### Phase 1.5 — Evidence & Effect Kernel hardening
-- Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.
-- Bind every permit to effect ID and action digest.
-- Add provider idempotency keys where supported.
-- Prevent automatic replay after an uncertain external effect.
-- Wire the coordinator into one low-risk, testable external connector before expanding tool coverage.
+### Phase 1.5 — Authenticated approval workbench
+
+The existing intent, exact-action permits, settlement, UNKNOWN handling and
+GitHub connector remain the execution foundation from Phases 1.2–1.4.1. This
+phase adds an authenticated owner decision boundary over those services.
+
+- [x] Provision opaque 256-bit, short-lived owner credentials through a host-only API/CLI; store only their verifiers in private artifacts and keep tokens/verifiers out of the Ledger and application output.
+- [x] Register a bounded durable review catalog for the three production services, with owner checks before private content reads, complete immutable review details and independent exact request/action/view bindings.
+- [x] Expose immutable decision write plans from the existing services and atomically commit each original decision with its authenticated receipt under source, review, catalog and credential CAS guards.
+- [x] Recheck credential/action expiry after acquiring the SQLite write lock; reject revocation races, stale bindings, conflicting decisions and pre-existing host decisions without adding execution authority.
+- [x] Return the original receipt for an identical authenticated decision and restore it after restart; retain UNKNOWN and original execution histories without replay or retroactive authentication claims.
+- [x] Deliver a Chinese ASGI approval UI with owner-scoped summaries, full edit/test/PR details, approve/deny and durable readback. Require exact origin and bounded same-origin JSON; render private text safely and keep credentials only in page memory.
+- [x] Add private credential-file handoff/revocation, packaged static assets and a synthetic demonstration whose worker rejects execution. The HTTP surface has no task creation, capability administration, execution or credential-issuance route.
+- [x] Pass 629 local contracts, including 59 new authentication/approval/HTTP contracts, and a real loopback HTTP smoke with 8 checks/22 requests and an independent server restart. The loopback smoke invokes no worker or provider.
+- [x] Verify Chromium acceptance and authenticated-decision → Hermes/Docker integration coverage in [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47782146025) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47782197694), each with nine successful jobs. The integration's GitHub peer remains simulated.
+- [ ] Persist exact-manifest capability admission and session pins, including revocation/restore guards, before extending the admitted proposal chain. This is the next implementation priority; model-generated proposals remain gated by Hermes dispatch coverage.
+- [ ] Add production identity deployment, account lifecycle, SSO/OIDC/MFA and authenticated user-facing task intake. Host-provisioned approval credentials do not implement these features.
+- [ ] Complete encrypted artifact storage, reviewed retention and operational recovery. Add provider idempotency keys only where the selected connector supports and verifies them.
+
+See [Phase 1.5 implementation, usage and evidence boundaries](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md).
 
 ### Phase 2 — Personal Memory and Context
 - Integrate Hermes memory/provider capabilities rather than reimplementing memory storage.

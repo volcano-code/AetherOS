@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AetherOS · 审批工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AetherOS 审批工作台"><span class="brand-mark">A</span><span>AetherOS<span class="brand-caption">审批工作台</span></span></a>
+    <div id="session-controls" class="session-controls" hidden>
+      <span id="identity" data-testid="identity"></span>
+      <button id="logout-button" data-testid="logout-button" class="button button-quiet" type="button">退出</button>
+    </div>
+    <span id="public-label" class="topbar-note">每一项操作，都由你决定</span>
+  </header>
+  <div id="status-message" data-testid="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+  <main>
+    <section id="login-view" class="login-layout">
+      <div class="login-intro">
+        <span class="eyebrow">HUMAN IN CONTROL</span>
+        <h1>看清变更，<br>再决定。</h1>
+        <p class="intro-copy">在一个地方查看代码修改、测试计划与 GitHub 交付请求。你的批准绑定当前内容，决定记录后由任务主机继续执行。</p>
+        <div class="intro-steps"><span>01 查看内容</span><span>02 核对范围</span><span>03 记录决定</span></div>
+      </div>
+      <section class="login-card" aria-labelledby="login-title">
+        <span class="small-label">安全访问</span>
+        <h2 id="login-title">进入你的审批空间</h2>
+        <p>使用主机为你签发的访问凭证。每个身份只能查看自己的审批。</p>
+        <form id="login-form" autocomplete="off">
+          <label for="token-input">访问凭证</label>
+          <input id="token-input" data-testid="token-input" name="credential" type="password" autocomplete="off" spellcheck="false" maxlength="512" required placeholder="粘贴访问凭证">
+          <button id="login-button" data-testid="login-button" class="button button-primary login-submit" type="submit">进入工作台 <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="privacy-note">凭证仅保存在当前页面内存中。刷新或退出后需要重新认证。</p>
+      </section>
+    </section>
+    <section id="app-shell" class="workspace" hidden>
+      <div class="workspace-heading"><div><span class="eyebrow">REVIEW CENTER</span><h1>你的审批工作台</h1><p>确认每项操作的具体内容与影响范围。</p></div><button id="refresh-button" data-testid="refresh-button" class="button button-secondary" type="button">刷新列表</button></div>
+      <div class="metrics" aria-label="审批统计">
+        <div class="metric"><span>等待你的决定</span><strong id="pending-count">0</strong><span class="metric-dot pending-dot"></span></div>
+        <div class="metric"><span>已批准</span><strong id="approved-count">0</strong><span class="metric-dot approved-dot"></span></div>
+        <div class="metric"><span>已拒绝</span><strong id="denied-count">0</strong><span class="metric-dot denied-dot"></span></div>
+      </div>
+      <div class="review-layout">
+        <aside class="inbox-panel" aria-labelledby="inbox-title"><div class="panel-title"><h2 id="inbox-title">审批列表</h2><span id="review-count" class="count-pill">0</span></div><div id="review-list" data-testid="review-list" class="review-list"></div></aside>
+        <section class="detail-panel" aria-label="审批详情">
+          <div id="empty-detail" class="empty-detail"><span class="empty-symbol" aria-hidden="true">✓</span><h2>选择一项审批</h2><p>完整变更、测试范围和交付内容会在这里展开。</p></div>
+          <div id="review-detail" data-testid="review-detail" hidden></div>
+          <div id="decision-bar" class="decision-bar" hidden><p id="decision-note">决定仅针对当前内容。记录审批不会立即执行操作。</p><div class="decision-buttons"><button id="deny-button" data-testid="deny-button" class="button button-danger" type="button">拒绝这项操作</button><button id="approve-button" data-testid="approve-button" class="button button-primary" type="button">批准这项操作</button></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>Hermes 执行 · AetherOS 治理 · 由你掌握决定权</footer>
+</body>
+</html>

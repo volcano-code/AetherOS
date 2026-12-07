@@ -9,6 +9,8 @@
 - Python 3.12 and 3.13 CI passes.
 - Compile, deterministic contract tests, and package installation pass.
 - The scoped real-registry compatibility probe passes on Python 3.14 at the exact Hermes pin; its report is distinct from full-runtime/upstream acceptance.
+- The real Docker probe and authenticated edit/test/delivery integration pass; a simulated provider is identified explicitly in its report.
+- The real HTTP/Chromium approval gate passes owner isolation, complete review rendering, approve/deny, restart readback and zero execution. HTTP-only smoke cannot replace this gate.
 - Tests cover invalid input, authorization denial, duplicate/replay behavior, failure, recovery, and data integrity for touched modules.
 
 ## Gate C — quality and supply chain

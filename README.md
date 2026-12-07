@@ -4,7 +4,14 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.4.1 binds an immutable read-only GitHub Issue snapshot to the reviewed edit → isolated tests → separately approved draft-PR workflow. The fresh 2026-12-07 live attempt created [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15), with delivery `published` and effect `succeeded`. Its original acceptance report remains `failed` because the subsequent observer rejected incomplete PR-list metadata. A corrected, separate read-only run matched the same approved PR with 23 GETs and zero writes. The 2026-12-05 partial attempt remains **UNKNOWN**. [Recorded evidence](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence). Host-prepared proposals and receipts are not an authenticated UI or model-generated plan. Model-visible tools, artifact encryption and lifecycle retention remain pending.
+> Status: Phase 1.5 adds an **authenticated approval workbench** for the existing workspace edit → isolated tests → draft-PR workflow. A credential-authenticated owner can inspect the complete original review and approve or deny it; the original service decision and its authenticated audit receipt commit atomically and survive restart. Approval does not start execution. [Implementation and scope](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md). Durable capability admission, model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
+
+The earlier live product [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15)
+remains separate evidence: its delivery succeeded, its original acceptance report
+retains a later observer failure, and a corrected read-only run matched the exact
+approved PR. The 2026-12-05 partial attempt remains **UNKNOWN**.
+[Historical outcomes](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence)
+are preserved without replay or rewriting their results.
 
 ## Frozen project decisions
 
@@ -19,6 +26,7 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 
 - Event Ledger: append-only task/effect streams, sequence checks, SHA-256 hash chain, deterministic replay, and task projections.
 - Effect Kernel: durable intent, action-bound one-shot permit, dispatch-started, settlement, UNKNOWN outcome, and explicit reconciliation. Unknown effects are never automatically replayed.
+- Authenticated Approvals: short-lived owner credentials, private exact review envelopes, owner-filtered browser review, and atomic service-decision/audit receipts without execution.
 - Capability Governance: exact-manifest-digest trust and session version pins. Declarations are not an OS sandbox.
 - Two-level RSI: session-scoped learning and cross-task declarative Playbook candidates requiring independent evaluation and human promotion.
 - Hermes Adapter: a narrow integration boundary; AetherOS does not reimplement Hermes' Agent Loop or duplicate its conversation store.
@@ -28,6 +36,7 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/ledger: event records, SQLite store, integrity verification, replay, and projections.
 - aetheros/effects: Effect Sandwich state machine, host-bound dispatch gateway, and one-shot permits.
 - aetheros/capabilities: capability manifests, exact-digest trust, and session pins.
+- aetheros/approvals: credential administration, durable owner-scoped reviews, authenticated decisions, strict ASGI API and packaged browser workbench.
 - aetheros/tasks: task domain state transitions, workspace review and recovery.
 - aetheros/tasks/workspace_review_store.py: private, content-digested review artifact persistence.
 - aetheros/tasks/workspace_recovery.py: restoration of exact WAITING_APPROVAL reviews and owner decisions.
@@ -50,7 +59,12 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 
 ## Development
 
-Python 3.12+; current AetherOS control-plane contracts use the standard library. Development is cloud-first: GitHub Actions runs the Python matrix, static checks, package build, dependency audit, license inventory, and SBOM generation. See [Cloud Development](docs/CLOUD_DEVELOPMENT.md) and [Release Gates](docs/RELEASE_GATES.md).
+Python 3.12+; the control-plane core and ASGI application use the standard library.
+The optional `web` extra installs the pinned Uvicorn server. Development is
+cloud-first: GitHub Actions runs the Python matrix, static checks, package build,
+dependency audit, license inventory, SBOM generation and real Chromium approval
+acceptance. See [Cloud Development](docs/CLOUD_DEVELOPMENT.md) and
+[Release Gates](docs/RELEASE_GATES.md).
 
 The pinned Hermes runtime targets Python 3.14 in its own environment. CI tests
 the real registry seam separately on 3.14 with its minimal import dependency;
@@ -60,12 +74,33 @@ The separate Linux Docker CI job exercises real containment, time/output limits,
 and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
 absence of the backend fails the probe. There is no unsandboxed test fallback.
 
-The standard delivery probe has 20 checks: read-only Issue intake, an actual
-pinned-Hermes edit and actual Docker tests, followed by explicitly simulated
-GitHub writes backed by independent Git objects. Its stale-Issue check sends no
-mutation, and a fresh process reads the original source/results offline.
+The standard delivery probe now runs **23 checks** with authenticated approvals:
+read-only Issue intake, three owner-authenticated decisions consumed by the
+production services, an actual pinned-Hermes edit and actual Docker tests,
+followed by explicitly simulated GitHub writes backed by independent Git objects.
+It verifies that recording each approval changes no execution counter. Its
+stale-Issue check sends no mutation, and a fresh process reads the original
+source/results offline. This probe's credential/inbox calls are in process;
+the separate real HTTP/Chromium job validates the browser boundary.
+
+Implementation `6141deb` passed [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47782146025)
+and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47782197694), each
+with **9/9 successful jobs** and **629 contracts per Python version**. Actual
+reports verified 13 browser checks, 23 authenticated Hermes/Docker delivery
+checks, 24 Docker containment checks and Hermes 12/11/9/12 checks. The optional
+server was included in the successful dependency audit and package checks.
+[Phase 1.5 verification](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification)
+preserves the reports and their exact scope.
+
+The refined UI at `445fd2d` also passed [push](https://github.com/volcano-code/AetherOS/actions/runs/47784203751)
+and [PR](https://github.com/volcano-code/AetherOS/actions/runs/47784215164) CI,
+both 9/9 jobs. Its 13 browser checks additionally verify complete expandable
+technical details and accurate historical-decision wording. See the
+[actual screenshot and immutable evidence](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md#reviewed-ui-follow-up).
+
 Another CI job runs five production HTTPS checks with nine GET requests,
-including Issue #13, using only Contents/Issues read permissions. Both the
+including Issue #13, using only Contents/Issues read permissions. The historical
+Phase 1.4.1
 [push run](https://github.com/volcano-code/AetherOS/actions/runs/47494865356)
 and [PR run](https://github.com/volcano-code/AetherOS/actions/runs/47494891956)
 passed all eight jobs: 566 contracts on each Python version, Hermes checks
@@ -115,6 +150,30 @@ python -m compileall -q aetheros
 python -m unittest discover -s tests -v
 ~~~
 
+## Authenticated approval workbench
+
+The browser workbench displays the exact original file changes, test command and
+snapshot identity, or draft-PR title/body/diff and source/test evidence. Credentials
+are issued and revoked by a trusted host; web requests derive the owner from the
+credential and cannot choose an owner ID. The token stays in page memory and is
+cleared on logout or page exit.
+
+This synthetic example provides Alice and Bob reviews backed by the real
+persistent services, with execution explicitly disabled:
+
+```bash
+python -m pip install '.[web]'
+python scripts/aetheros_approval_demo.py init --data-dir /tmp/aetheros-approval-demo
+python scripts/aetheros_approval_demo.py serve --data-dir /tmp/aetheros-approval-demo --port 8765
+```
+
+Open `http://127.0.0.1:8765` and enter the credential from the owner-only
+`alice.token` file named by initialization. Restart `serve` with the same directory
+to read back the decisions. The demo requires loopback HTTP explicitly; a real
+host must provide its admitted services and an HTTPS origin. Full setup,
+credential handoff, API contracts and remaining deployment work are in
+[Phase 1.5](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md).
+
 ## Repository relationship
 
 Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submodules. The submodule retains its upstream Git history and MIT license. AetherOS original files remain separately licensed. See UPSTREAM.md, docs/HERMES_INTEGRATION.md, and THIRD_PARTY_NOTICES.md.
@@ -129,6 +188,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.3: isolated test execution and exact-revision evidence](docs/PHASE_1_3_ISOLATED_TEST_EXECUTION.md)
 - [Phase 1.4: governed GitHub draft-PR delivery](docs/PHASE_1_4_GITHUB_DELIVERY.md)
 - [Phase 1.4.1: Issue-linked delivery and one-shot live acceptance](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md)
+- [Phase 1.5: authenticated approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md)
 
 ## Cloud CI artifacts
 

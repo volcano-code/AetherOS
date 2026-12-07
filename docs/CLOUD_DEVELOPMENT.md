@@ -24,6 +24,9 @@ AetherOS development is cloud-first. GitHub is the canonical source of truth for
 4. **Compliance** — dependency vulnerability audit, license inventory, and CycloneDX SBOM artifact.
 5. **Upstream provenance** — verify the Hermes submodule URL and exact pinned gitlink SHA without downloading the submodule.
 6. **Integration** — fake Hermes subprocess tests run in the control-plane matrix. A separate Python 3.14 job initializes the exact Hermes gitlink, installs only `ruamel.yaml==0.18.16`, and probes real registry dispatch plus approved workspace file changes through child workers, without providers or plugin discovery. Full upstream and live-model tests remain separate opt-in acceptance, not claims made by these probes.
+7. **Isolated execution and delivery** — real Linux Docker containment and the pinned Hermes worker exercise the edit/test/delivery chain. CI's authenticated-approval mode records three owner decisions before execution. The GitHub peer in this chain is an explicit fixture; its writes are not live publication evidence.
+8. **Read-only provider interoperability** — production GitHub HTTPS reads verify the selected Issue and exact Git objects without mutation authority. Live publication has its own owner-reviewed one-shot workflow and immutable evidence.
+9. **Approval browser** — real Chromium drives the ASGI workbench over HTTP, including owner isolation, full review text, approve/deny, logout and process-restart readback. Its worker rejects execution. Only synthetic screenshots and sanitized reports are retained.
 
 ## Reproducibility
 
@@ -32,6 +35,7 @@ AetherOS development is cloud-first. GitHub is the canonical source of truth for
 - Runtime dependencies must be declared in \`pyproject.toml\`, reviewed, and included in compliance reports.
 - Do not add a dependency solely for convenience if the standard library or an existing Hermes interface is sufficient.
 - Generated SBOM, license, and audit reports are CI artifacts; do not commit environment-specific reports.
+- The core package has no third-party runtime dependency. The `web` extra pins Uvicorn; compliance installs that extra and records its resolved environment. Playwright is pinned in the browser job, outside the application dependency set. See [ADR 0004](adr/0004-authenticated-approval-boundary.md#dependency-decision) for the update boundary.
 
 ## Local-only acceptance boundary
 

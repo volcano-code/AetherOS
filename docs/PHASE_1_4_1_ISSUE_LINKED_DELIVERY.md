@@ -464,12 +464,16 @@ while preserving the historical partial effect and original observation
 failure. These host-prepared scenarios are not a general autonomous coding
 benchmark and do not implement model planning or an authenticated approval UI.
 
-Remaining product work includes authenticated intake and approval UX, admitted
+The subsequent [Phase 1.5 approval workbench](PHASE_1_5_AUTHENTICATED_APPROVALS.md)
+adds scoped owner authentication, complete review UI and atomic authenticated
+decision receipts. It does not retroactively authenticate this phase's historical
+host receipts or change its live acceptance reports. Remaining product work
+includes authenticated task intake, durable capability admission, admitted
 model-generated proposals, broader Hermes dispatch coverage, realistic task
-evaluation, managed credentials, encrypted artifact lifecycle and operational
-handling of partial remote effects. Model-visible tools remain disabled until
-their admission gates pass. Updates to existing PRs, merges and cleanup require
-separate explicit contracts.
+evaluation, provider credential management, encrypted artifact lifecycle and
+operational handling of partial remote effects. Model-visible tools remain
+disabled until their admission gates pass. Updates to existing PRs, merges and
+cleanup require separate explicit contracts.
 
 ## Implementation references
 

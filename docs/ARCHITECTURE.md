@@ -6,29 +6,13 @@ Hermes remains the only Agent Runtime: model interaction, native Agent Loop, too
 
 AetherOS is the cross-session Personal Agent control plane. It coordinates tasks and specialist workers, tracks versioned Harness configurations, governs external effects, and runs controlled cross-task evaluation. It does not implement a second model/tool loop.
 
-~~~text
-Web / API / Automations
-        |
-AetherOS Control Plane
-  | Personal Task Orchestrator
-  | Supervisor / Agent Registry
-  | Memory & Context Policies
-  | Harness Registry / Skills Governance
-  | Controlled RSI / Playbook Evaluation
-        |
-Evidence & Effect Kernel
-  | Append-only Event Ledger
-  | Task / Effect Projections
-  | Intent -> Approval -> One-shot Permit
-  | Settlement / Unknown Outcome / Reconciliation
-  | Capability Trust / Session Version Pins
-        |
-Hermes Integration Adapter
-        |
-Hermes Agent Runtime (sole runtime)
-        |
-Hermes Tools / Skills / MCP / Subagents / Browser / Terminal / Providers
-~~~
+| Layer | Responsibility | Current boundary |
+| --- | --- | --- |
+| Web / API | Present review content and accept authenticated owner decisions. | The Phase 1.5 approval workbench is implemented; general task intake and automation entry points remain planned. |
+| AetherOS control plane | Own cross-session tasks, Harness policy and cross-task evaluation. | Reviewed edit/test/delivery services are implemented; the broader specialist, memory and Playbook product remains staged work. |
+| Evidence & Effect Kernel | Persist intent, exact approval, one-shot execution authority, settlement and observations. | Original service decisions and HTTP authentication receipts commit atomically; recording a decision never dispatches an operation. |
+| Integration adapters | Connect admitted execution paths to the sole runtime and bounded external services. | Pinned Hermes registry worker, fixed Docker tests and create-only GitHub delivery have explicit contracts. |
+| Hermes Agent Runtime | Own model interaction, Agent Loop, native tool/Skill/MCP interfaces and session internals. | The complete model-visible tool surface remains gated while its dispatch paths are audited. |
 
 ## State ownership
 
@@ -38,6 +22,9 @@ Hermes Tools / Skills / MCP / Subagents / Browser / Terminal / Providers
 | AetherOS task lifecycle and cross-agent orchestration facts | AetherOS Event Ledger |
 | External effect intent, permit consumption, settlement, reconciliation | AetherOS Event Ledger |
 | Current task status and UI timelines | Rebuildable projections of the AetherOS ledger |
+| Approval credential admission, validity and revocation | AetherOS Event Ledger, bound to a private immutable verifier artifact |
+| HTTP approval attribution and owner decision | Original domain decision and authenticated receipt in one guarded Ledger batch |
+| Owner-visible review content | Original service review artifacts, referenced by an immutable host-admitted catalog |
 | Harness specification and version digest | AetherOS Harness Registry |
 | Capability review and session pin | AetherOS Capability Registry (initial contract; persistence follows) |
 | Session-local learning | Session-scoped learning records |
@@ -54,6 +41,35 @@ The initial SQLite store is append-only through its API and keeps per-stream seq
 ### Effect lifecycle
 
 A durable intent precedes approval and dispatch. A one-shot permit is bound to an exact effect ID and action digest. The dispatch-started event consumes the permit before the external call. A timeout/disconnect after dispatch-started becomes UNKNOWN; the runtime must reconcile rather than automatically replay. This is not a universal exactly-once guarantee.
+
+### Authenticated approval boundary
+
+The [Phase 1.5 workbench](PHASE_1_5_AUTHENTICATED_APPROVALS.md) is an owner-facing
+entry point to the existing workspace, test and GitHub review services. The host
+registers already prepared reviews and provisions short-lived opaque credentials.
+Authentication derives the owner from the credential; a browser-supplied owner,
+artifact path or replacement proposal cannot acquire authority. Complete private
+content is loaded only after the catalog's owner binding has been checked.
+
+Each service exposes an immutable `DecisionWritePlan` for its original decision.
+The Inbox adds an authentication receipt and commits both in one Ledger batch,
+guarded by the credential, catalog, review and original source stream heads.
+Admission checks the earlier credential/action expiry after the database write
+lock has been acquired. Exact repeated decisions return the original receipt;
+conflicts and changed authority are rejected. An interrupted HTTP response may
+leave a committed decision, so recovery reads the receipt without blind retry.
+
+The ASGI application and packaged UI expose review reading and approve/deny
+only. They cannot prepare tasks, grant capabilities, issue execution permits or
+invoke workers/providers. A separate trusted host executes under the existing
+capability, source freshness and one-shot gates. Internal Python approval values
+remain trusted-host inputs; adding HTTP authentication does not authenticate
+every possible host entry point or retroactively authenticate earlier fixtures.
+
+Credential verifiers and complete review content remain in private artifacts
+outside editable workspaces. The Ledger stores bounded identities, validity,
+digests, revocation and decision references. Encryption, retention, enterprise
+identity federation and production perimeter deployment remain separate work.
 
 ### Capability governance
 
@@ -77,9 +93,25 @@ Session learning stays local to its source session. Cross-task Playbook candidat
 
 ## Current implementation boundary
 
-The Phase 0.3 contracts provide a SQLite event store, hash verification, deterministic task projection, effect state machine, one-shot permit semantics, exact-digest capability review/pinning, and two-level Playbook promotion gates.
+The initial Phase 0.3 contracts established the SQLite event store, task/effect
+projections, one-shot permits, capability version contracts and declarative
+Playbook promotion gates. Later phases preserve those authorities while adding
+the following implemented paths:
 
-The Phase 1 integration slice adds an isolated subprocess adapter around the pinned Hermes `run_agent.AIAgent` public facade and a ledger-backed TaskOrchestrator. Task, execution, Hermes session, and Harness identities are correlated in the ledger. Model-visible toolsets are deliberately disabled in this first slice; the Effect Coordinator is not yet wired into live Hermes tool dispatch. The Capability Registry is currently in-memory. No production multi-user service, external API connector, OS sandbox, or live RSI worker is claimed.
+| Area | Implemented scope | Evidence and remaining boundary |
+| --- | --- | --- |
+| Hermes integration | Public AIAgent subprocess adapter plus a narrow governed synchronous registry worker. | Task/execution/session/Harness correlation, real registry dispatch and workspace recovery are covered by [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md) through [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md). Broader model-visible paths remain disabled. |
+| Isolated tests | Separately approved, allowlisted snapshots and a fixed unittest profile in inspected Linux Docker containment. | [Phase 1.3](PHASE_1_3_ISOLATED_TEST_EXECUTION.md) verifies the actual backend. This is not a sandbox for arbitrary Hermes tools or hostile same-UID host code. |
+| GitHub delivery | Read-only Issue provenance, exact tested-source binding and separately approved create-only draft PRs. | [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md) preserves actual PR #15 publication, its original observer failure and the successful independent read-only match. |
+| Authenticated approvals | Opaque credential lifecycle, owner-scoped catalog/API/UI, complete review display and atomic original-decision/authentication receipts. | [Phase 1.5](PHASE_1_5_AUTHENTICATED_APPROVALS.md) records the current verification scope. General account management, SSO/MFA and public production deployment are not implemented. |
+
+Capability trust and session pins remain host-provisioned and in memory;
+durable capability admission is not supplied by the approval credential system.
+Model-generated proposals, complete Hermes dispatch admission, memory and Skills
+governance, broader multi-agent orchestration and a live RSI evaluation worker
+remain gated or planned. Private artifact encryption and operational retention
+are also pending. The workbench's decision record is neither an execution result
+nor evidence of autonomous model task performance.
 
 ## Deferred decisions
 

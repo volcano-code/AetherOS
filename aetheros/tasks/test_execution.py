@@ -24,6 +24,7 @@ from aetheros.harness import HarnessSpec
 from aetheros.ledger import EventAppend, GENESIS_HASH
 from aetheros.ledger.models import canonical_json, freeze_json, utc_timestamp
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
+from aetheros.security.decision import DecisionWritePlan
 from aetheros.tasks.models import TaskState
 from aetheros.tasks.orchestrator import TaskExecutionError, TaskExecutionUnknown, TaskOrchestrator
 from aetheros.tasks.workspace_review_store import WorkspaceReviewStore
@@ -413,11 +414,16 @@ class TestExecutionService:
             raise TaskExecutionError("invalid persisted test decision") from None
         return decision
 
-    def record_decision(self, proposal: TestRunProposal, approval: ApprovalRequest) -> None:
+    def plan_decision(self, proposal: TestRunProposal, approval: ApprovalRequest) -> DecisionWritePlan:
+        """Return guarded decision events without recording or dispatching them."""
         events, heads = self._pending(proposal)
         pending = self._decision_event(proposal, approval, events)
-        if pending:
-            self.tasks.store.append_batch(pending, expected_heads=heads)
+        return DecisionWritePlan(tuple(pending), heads)
+
+    def record_decision(self, proposal: TestRunProposal, approval: ApprovalRequest) -> None:
+        plan = self.plan_decision(proposal, approval)
+        if plan.events:
+            self.tasks.store.append_batch(plan.events, expected_heads=plan.expected_heads)
 
     def _guard(self, proposal, claim_head):
         if self.backend.digest != proposal.backend_digest:
