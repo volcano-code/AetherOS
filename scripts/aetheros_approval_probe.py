@@ -125,6 +125,13 @@ def _decision(view, decision):
     }
 
 
+def _assert_decision_message(page, decision):
+    label = "批准" if decision == "approved" else "拒绝"
+    expected = label + "已记录。本次审批未启动执行，后续执行状态由任务主机确认。"
+    require(page.locator("#decision-note").inner_text() == expected,
+            "approval_history_claimed_current_execution_state")
+
+
 def _assert_no_execution(host, tokens):
     records = host.configuration["reviews"]
     events = []
@@ -175,8 +182,9 @@ def _browser_accept(peer, tokens, reviews, screenshot, checks, executable=None):
         require("BOB_PRIVATE_REVIEW_SENTINEL" not in listing.inner_text(), "cross_owner_browser_list")
         page.locator(f'[data-review-id="{reviews["approve"]}"]').click()
         detail = page.get_by_test_id("review-detail")
-        detail.get_by_text("return a + b", exact=False).first.wait_for()
-        rendered = detail.inner_text()
+        primary = page.get_by_test_id("decision-content")
+        primary.get_by_text("return a + b", exact=False).first.wait_for()
+        rendered = primary.inner_text()
         require(XSS_SENTINEL in rendered and "return a - b" in rendered
                 and "return a + b" in rendered, "full_review_diff_not_visible")
         require(detail.locator("img, script, iframe").count() == 0
@@ -187,17 +195,35 @@ def _browser_accept(peer, tokens, reviews, screenshot, checks, executable=None):
         page.get_by_test_id("approve-button").click()
         page.get_by_test_id("status-message").filter(has_text="批准已记录").wait_for()
         require(page.get_by_test_id("approve-button").is_disabled(), "approved_review_still_actionable")
+        _assert_decision_message(page, "approved")
         status, _, view = peer.request("GET", "/api/reviews/" + reviews["approve"], token=tokens["alice"])
         require(status == 200 and view["status"] == "approved", "browser_approval_not_durable")
+        require(all(value in primary.inner_text() for value in (
+            view["details"]["goal"], view["details"]["path"], view["details"]["diff"].rstrip("\n"),
+        )), "primary_review_lost_goal_path_or_full_diff")
         checks.append("chromium_approval_records_without_execution")
         screenshot.parent.mkdir(parents=True, exist_ok=True)
         require(all(token not in page.content() for token in tokens.values()), "token_in_browser_markup")
+        technical = page.get_by_test_id("technical-details")
+        require(technical.get_attribute("open") is None, "technical_review_not_initially_collapsed")
         page.screenshot(path=str(screenshot), full_page=True)
+        technical.locator("summary").first.click()
+        original = page.get_by_test_id("original-review-content")
+        original.wait_for(state="visible")
+        original_text = original.inner_text()
+        require(all(value in original_text for value in (
+            view["details"]["replacement"].rstrip("\n"), view["details"]["scope"]["principal_id"],
+            view["details"]["workspace"]["root"], view["details"]["tool"]["name"],
+        )), "collapsed_review_lost_original_details")
+        require(all(view[field] in technical.inner_text() for field in (
+            "request_id", "action_digest", "review_digest",
+        )), "collapsed_review_lost_decision_binding")
 
         page.locator(f'[data-review-id="{reviews["deny"]}"]').click()
         page.get_by_test_id("deny-button").click()
         page.get_by_test_id("status-message").filter(has_text="拒绝已记录").wait_for()
         require(page.get_by_test_id("deny-button").is_disabled(), "denied_review_still_actionable")
+        _assert_decision_message(page, "denied")
         checks.append("chromium_denial_records_without_execution")
 
         page.get_by_test_id("logout-button").click()
@@ -240,6 +266,7 @@ def _browser_readback(peer, token, review_id, checks, executable=None):
         page.get_by_test_id("review-detail").get_by_text("已批准", exact=True).wait_for()
         require(page.get_by_test_id("approve-button").is_disabled(), "restart_reopened_decided_review")
         require("已批准" in page.get_by_test_id("review-detail").inner_text(), "restart_lost_browser_decision")
+        _assert_decision_message(page, "approved")
         page.get_by_test_id("logout-button").click()
         browser.close()
     checks.append("chromium_reauth_after_process_restart_reads_same_decision")

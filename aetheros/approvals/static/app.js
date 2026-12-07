@@ -28,6 +28,20 @@
     draft: "草稿 PR", replay: "允许重放", update_existing_ref: "允许更新已有分支",
     author_name: "提交作者", author_email: "作者邮箱", committed_at: "提交时间",
     size: "大小（字节）", sha256: "SHA-256", before: "修改前完整内容", after: "修改后完整内容",
+    scope: "执行身份与范围", tool: "工具身份", action_arguments: "原始操作参数",
+    workspace: "工作区身份", workspace_location: "目标工作区", effect_id: "效果编号", decision_only: "仅记录决定",
+    source_review_digest: "源审批摘要", allowed_paths: "允许访问的文件", root: "主机目录",
+    root_device: "目录设备编号", root_inode: "目录 inode", workspace_id: "工作区编号",
+    version: "格式版本", profile_id: "配置档案", hermes_session_id: "Hermes 会话编号",
+    principal_id: "主机执行身份", approver_id: "审批所有者", execution_id: "执行编号",
+    origin: "操作来源", capability_digest: "权限清单摘要", schema_digest: "工具模式摘要",
+    name: "名称", review_id: "工作台审批编号", kind: "操作类型", status: "审批状态",
+    summary: "原始摘要", reason: "状态原因", source_events: "原决定事件",
+    decision: "审批决定", decided_at: "记录时间", decision_id: "决定编号",
+    credential_stream_id: "凭证事件流", credential_stream_head: "凭证事件流摘要",
+    stream_id: "事件流", event_id: "事件编号", event_type: "事件类型", payload_digest: "事件内容摘要",
+    argv: "命令参数", network: "网络访问", workspace_access: "源文件访问", user: "运行用户",
+    cpus: "CPU 上限", pids: "进程数上限", tmpfs_bytes: "临时空间上限（字节）",
   };
   let token = null;
   let epoch = 0;
@@ -108,7 +122,11 @@
     return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("zh-CN", {hour12: false});
   }
   function summary(review) {
-    if (typeof review.summary === "string") return review.summary;
+    if (typeof review.summary === "string") {
+      const common = {"Review a workspace edit": "查看代码修改", "Review isolated Python tests": "查看测试计划",
+        "Review a draft pull request": "查看草稿 PR"};
+      return Object.hasOwn(common, review.summary) ? common[review.summary] : review.summary;
+    }
     const data = review.summary || {};
     return data.title || data.goal || data.operation || labels[review.kind] || "审批请求";
   }
@@ -127,7 +145,8 @@
       item.setAttribute("aria-pressed", String(review.review_id === selected));
       const top = node("div", "review-card-top");
       top.append(node("span", "kind-label", labels[review.kind] || review.kind), statusBadge(review.status));
-      item.append(top, node("h3", "", summary(review)), node("div", "review-card-sub", "有效期至 " + readableTime(review.expires_at)));
+      item.append(top, node("h3", "", summary(review)),
+        node("div", "review-card-sub", "审批 " + review.review_id.slice(0, 8) + " · 有效期至 " + readableTime(review.expires_at)));
       item.addEventListener("click", () => loadReview(review.review_id).catch(reportError));
       list.append(item);
     }
@@ -159,13 +178,13 @@
       for (const [name, child] of Object.entries(value)) {
         if (child !== null && typeof child === "object") {
           const section = node("section", "detail-group");
-          section.append(node("h3", "", fieldLabels[name] || name.replaceAll("_", " ")), renderValue(child, name));
+          section.append(node("h3", "", Object.hasOwn(fieldLabels, name) ? fieldLabels[name] : name.replaceAll("_", " ")), renderValue(child, name));
           grid.append(section);
         } else {
           const row = node("dl", "data-row");
           const content = node("dd");
           content.append(leaf(child, name));
-          row.append(node("dt", "", fieldLabels[name] || name.replaceAll("_", " ")), content);
+          row.append(node("dt", "", Object.hasOwn(fieldLabels, name) ? fieldLabels[name] : name.replaceAll("_", " ")), content);
           grid.append(row);
         }
       }
@@ -173,13 +192,93 @@
     }
     return leaf(value, key);
   }
+  function primarySection(title, content) {
+    const section = node("section", "primary-section");
+    section.append(node("h3", "primary-heading", title), content);
+    return section;
+  }
+  function primaryFields(parent, title, fields) {
+    const available = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
+    if (!Object.keys(available).length) return;
+    const content = renderValue(available, "primary");
+    content.classList.add("compact-fields");
+    parent.append(primarySection(title, content));
+  }
+  function fileManifest(files) {
+    const wrapper = node("div", "manifest-scroll");
+    const table = node("table", "manifest-table");
+    const head = node("thead");
+    const header = node("tr");
+    for (const title of ["文件路径", "大小（字节）"]) {
+      const cell = node("th", "", title);
+      cell.scope = "col";
+      header.append(cell);
+    }
+    head.append(header);
+    const body = node("tbody");
+    for (const file of files) {
+      const row = node("tr");
+      row.append(node("td", "", file.path), node("td", "", String(file.size)));
+      body.append(row);
+    }
+    table.append(head, body);
+    wrapper.append(table);
+    return wrapper;
+  }
+  function renderDecisionContent(review) {
+    const data = review.details || {};
+    const content = node("div", "decision-content");
+    content.dataset.testid = "decision-content";
+    if (typeof data.goal === "string") {
+      const goal = node("section", "goal-card");
+      goal.append(node("h3", "small-label", "任务目标"), node("p", "", data.goal));
+      content.append(goal);
+    }
+    const diff = data.diff ?? data.unified_diff;
+    if (["workspace", "workspace_edit"].includes(review.kind)) {
+      primaryFields(content, "本次修改范围", {operation: "替换一个已存在的文件",
+        workspace_location: data.workspace?.root ?? data.workspace?.workspace_id,
+        path: data.path ?? data.action_arguments?.edit?.path});
+      if (typeof diff === "string") content.append(primarySection("完整文件差异", leaf(diff, "diff")));
+      else if (typeof data.replacement === "string") content.append(primarySection("替换后的完整内容", leaf(data.replacement, "replacement")));
+    } else if (["test", "test_execution"].includes(review.kind)) {
+      const backend = data.backend || {};
+      primaryFields(content, "将运行的测试", {command_id: data.command_id, image_id: backend.image_id});
+      if (Array.isArray(backend.argv)) {
+        const command = backend.argv.map((argument) => JSON.stringify(argument)).join(" ");
+        content.append(primarySection("完整命令参数", node("pre", "code-content command-content", command)));
+      }
+      primaryFields(content, "运行边界", {network: backend.network, workspace_access: backend.workspace_access, user: backend.user});
+      if (backend.limits) primaryFields(content, "资源与时间限制", backend.limits);
+      if (Array.isArray(data.snapshot?.files)) {
+        content.append(primarySection("测试文件（" + data.snapshot.files.length + "）", fileManifest(data.snapshot.files)));
+      }
+    } else if (["github", "github_delivery"].includes(review.kind)) {
+      const plan = data.plan || {};
+      const base = plan.base || {};
+      primaryFields(content, "交付范围", {repository_full_name: base.repository_full_name,
+        base_branch: base.base_branch, head_branch: data.head_branch, draft: data.draft, path: plan.path,
+        issue_url: data.source?.issue?.issue_url});
+      if (typeof plan.title === "string") content.append(primarySection("PR 标题", node("p", "pr-title", plan.title)));
+      if (typeof plan.body === "string") content.append(primarySection("完整 PR 正文", leaf(plan.body, "body")));
+      if (typeof diff === "string") content.append(primarySection("完整文件差异", leaf(diff, "diff")));
+    } else {
+      content.append(node("p", "data-text", "请展开技术核验信息，查看此请求的完整原始审核内容。"));
+    }
+    return content;
+  }
+  function recordedMessage(decision) {
+    return (decision === "approved" ? "批准" : "拒绝") + "已记录。本次审批未启动执行，后续执行状态由任务主机确认。";
+  }
   function renderReview(review) {
     currentReview = review;
     const detail = byId("review-detail");
     detail.replaceChildren();
     const heading = node("div", "detail-heading");
     const title = node("div");
-    title.append(node("span", "eyebrow", labels[review.kind] || review.kind), node("h2", "", summary(review)));
+    const titles = {workspace: "修改 " + (review.details?.path || "已审阅文件"), test: "运行隔离测试", github: "创建草稿 PR"};
+    title.append(node("span", "eyebrow", labels[review.kind] || review.kind),
+      node("h2", "", Object.hasOwn(titles, review.kind) ? titles[review.kind] : summary(review)));
     heading.append(title, statusBadge(review.status));
     detail.append(heading);
     const meta = node("div", "detail-meta");
@@ -188,22 +287,30 @@
       row.append(node("dt", "", label), node("dd", "", value));
       meta.append(row);
     }
-    detail.append(meta, renderValue(review.details || {}, "details"));
+    detail.append(meta, renderDecisionContent(review));
     const verification = node("details", "verification");
-    verification.append(node("summary", "", "核验标识：当前决定绑定的请求与内容"), renderValue({
-      request_id: review.request_id, action_digest: review.action_digest, review_digest: review.review_digest,
-    }, "verification"));
+    verification.dataset.testid = "technical-details";
+    verification.append(node("summary", "", "技术核验信息"),
+      node("p", "verification-note", "展开可查看请求与内容绑定、完整原始审核字段，以及已有的审批记录。"));
+    const bindings = Object.fromEntries(Object.entries(review).filter(([key]) => !["details", "receipt"].includes(key)));
+    verification.append(primarySection("请求与内容绑定", renderValue(bindings, "verification")));
+    const original = renderValue(review.details || {}, "details");
+    original.dataset.testid = "original-review-content";
+    original.classList.add("original-review-content");
+    verification.append(primarySection("完整原始审核内容", original));
+    if (review.receipt) verification.append(primarySection("已记录的审批凭据", renderValue(review.receipt, "receipt")));
     detail.append(verification);
     detail.hidden = false;
     byId("empty-detail").hidden = true;
     byId("decision-bar").hidden = false;
-    const expired = new Date(review.expires_at).getTime() <= Date.now();
+    const expiry = new Date(review.expires_at).getTime();
+    const expired = !Number.isFinite(expiry) || expiry <= Date.now();
     const canDecide = review.status === "pending" && !expired && !deciding;
     byId("approve-button").disabled = !canDecide;
     byId("deny-button").disabled = !canDecide;
-    byId("decision-note").textContent = review.status === "approved" ? "批准已记录，尚未执行。后续执行由任务主机独立领取。"
-      : review.status === "denied" ? "拒绝已记录，尚未执行。这项决定不能被替换。"
+    byId("decision-note").textContent = ["approved", "denied"].includes(review.status) ? recordedMessage(review.status)
       : expired ? "审批已到期，请由任务主机准备新的审批。"
+      : review.status !== "pending" ? "当前无法记录决定，请查看技术核验信息或刷新审批。"
       : "决定仅针对当前内容。记录审批不会立即执行操作。";
   }
   async function loadReview(id) {
@@ -243,7 +350,7 @@
           review_digest: review.review_digest, decision}),
       });
       await refresh();
-      message(decision === "approved" ? "批准已记录，尚未执行。" : "拒绝已记录，尚未执行。");
+      message(recordedMessage(decision));
     } catch (error) { reportError(error); }
     finally {
       deciding = false;

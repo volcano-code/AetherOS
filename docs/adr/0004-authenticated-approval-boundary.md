@@ -44,3 +44,27 @@ and credential/artifact retention need separate operational review.
 ## Validation
 
 See [Phase 1.5 implementation and evidence](../PHASE_1_5_AUTHENTICATED_APPROVALS.md).
+
+## Dependency decision
+
+Use `uvicorn==0.55.0` only in the optional `web` extra to provide an established
+ASGI transport instead of maintaining a custom production HTTP server. The
+application and domain package remain standard-library code. Installed upstream
+package metadata declares BSD-3-Clause, Python 3.11–3.15 support and a beta
+development classifier. Uvicorn is an external transport dependency; upstream
+maintenance and security updates remain part of our release review. See the
+[upstream source and releases](https://github.com/Kludex/uvicorn) and
+[package metadata](https://pypi.org/project/uvicorn/0.55.0/).
+
+The direct server version is exact-pinned. Its transitive dependencies currently
+resolve at install time, so this is not a complete dependency lock. The compliance
+job installs `.[web]`, audits the resolved environment and retains its SBOM/license
+inventory. A server upgrade must be an explicit reviewed change with the ASGI
+contracts, clean-wheel installation, real browser acceptance and dependency audit
+passing again. A deployment lock and broader production server hardening remain
+operational work.
+
+`playwright==1.65.3` is a CI-only browser driver, with Apache-2.0 declared in its
+installed package metadata. Its matching Chromium build is installed by the
+driver's installer. Neither Playwright nor a browser is bundled into the AetherOS
+wheel. The separate browser environment is outside the host compliance SBOM.

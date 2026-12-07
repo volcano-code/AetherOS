@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "python_version": "3.14.10",
+  "scope": "Issue intake and real Hermes/Docker; simulated GitHub reads and writes backed by actual local Git objects",
+  "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+  "image_id": "sha256:da6a734a6df0ea21877a36a2405362129f519e75daa622da0e7c7a484d49ad61",
+  "runtime_provenance": {
+    "base_tag_for_ci_sampling": "python:3.13-slim-bookworm",
+    "base_repo_digest": "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+    "base_image_id": "sha256:fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64",
+    "image_id": "sha256:da6a734a6df0ea21877a36a2405362129f519e75daa622da0e7c7a484d49ad61",
+    "architecture": "amd64",
+    "os": "linux",
+    "source_recipe": "scripts/ci/test-runtime.Dockerfile",
+    "cross_run_image_pin_claimed": false
+  },
+  "backend_digest": "c52dae3402e03e0050200e5e4b81c188ca6ecbf90aacb0aff1b9ca2c8923842e",
+  "test_run_id": "da8e9e95-1c48-46c1-922f-be70b7181255",
+  "test_evidence_digest": "3c488c9423375f3985496a7863634d32dc4fba21a422087b45c50b045ba58730",
+  "snapshot_revision": "10243b6578cff794548064f7af7133bc68bb5d05b4703d3e584a2567d8131a3f",
+  "harness_digest": "65b4713cb5b627c5ef574a5a7232949602b2a3fc0de76e4dc631d5136b8ec75d",
+  "container_id": "1c460e917a0b28b995516b1bdb36acae43e4e9415227c34b214e1b5e99e9219d",
+  "termination_confirmed": true,
+  "cleanup_confirmed": true,
+  "checks_passed": 23,
+  "checks": [
+    "read_only_issue_intake_creates_one_host_owned_task_and_binding",
+    "real_pinned_hermes_reviewed_edit",
+    "real_docker_assertion_and_confirmed_cleanup",
+    "prepare_approve_restore_have_zero_provider_writes",
+    "fresh_process_restores_exact_approved_review",
+    "approved_delivery_binds_exact_original_issue_snapshot",
+    "durable_permit_and_step_markers_precede_mutations",
+    "five_mutations_have_ten_durable_progress_events",
+    "independent_git_objects_match_reviewed_tree_and_commit",
+    "tested_helpers_and_untested_siblings_preserved",
+    "only_new_draft_unmerged_pr_and_parent_unchanged",
+    "completed_delivery_cannot_replay",
+    "completed_source_histories_preserved",
+    "private_source_and_output_absent_from_delivery_ledger",
+    "private_issue_text_absent_from_ledger_and_pr",
+    "draft_pr_contains_issue_and_test_evidence_digests",
+    "lost_ack_after_fixture_pr_exists_stays_unknown_without_retry",
+    "read_only_observation_does_not_settle_unknown_or_write",
+    "changed_issue_rejected_before_claim_with_zero_mutations",
+    "fresh_process_reads_exact_result_without_github_or_docker",
+    "authenticated_edit_decision_precedes_real_hermes_dispatch",
+    "authenticated_test_decision_precedes_real_docker_dispatch",
+    "authenticated_delivery_decision_consumed_by_fresh_process"
+  ],
+  "delivery": {
+    "status": "passed",
+    "pid": 3726,
+    "run_id": "1508a800-6f6e-4456-91c2-b2709b49da39",
+    "action_digest": "sha256:072bfe15af66416cb75c6cff0e5cd95d89ddf42f3e09bb4c8b3b0a58a49f96e7",
+    "plan_digest": "0df40b50f2a22f4b13a7f10faf4de86aa699f5ee1295d58cb6666f115a14c8d0",
+    "review_digest": "225bbc3d8df1b913608346f24edc50f06b8b429f5b18d7a9eab01b886b571fb8",
+    "evidence_digest": "8d0fc0221b0963444518846379d06396ef1df4126015b083494414e8d9d42829",
+    "tree_sha": "5ee2be007bfb162883ec60c48a9d5ecb224f634e",
+    "commit_sha": "16c524afc4b326d45cd5143659db179f5fc65f39",
+    "base_commit_sha": "2e09f0749c938b1e26796a637ef5d52353f001fd",
+    "successful_mutations": 5,
+    "successful_progress_events": 10,
+    "unknown_run_id": "678095fa-d027-4ada-8c8f-b432505d386b",
+    "unknown_remote_observation": "matched",
+    "unknown_status_after_observation": "unknown",
+    "issue_number": 13,
+    "issue_url": "https://github.com/fixture/agent-project/issues/13",
+    "issue_digest": "260b8654684b5ff393eeb65cd6df42171f3de95abc82c133b4f58d0a9156affa",
+    "issue_reference_digest": "39ba59f7f6a45b585b034b4fa8a653387d1857b2ce0b8a1f679dbae0a0d315b9",
+    "stale_issue_rejected_before_claim": true,
+    "stale_issue_mutations": 0,
+    "simulated_mutations_total": 10,
+    "simulated_pr_count": 2,
+    "github_network_writes": 0,
+    "authenticated_delivery_receipt_verified": true
+  },
+  "historical_read": {
+    "status": "passed",
+    "pid": 3771,
+    "evidence_digest": "8d0fc0221b0963444518846379d06396ef1df4126015b083494414e8d9d42829",
+    "commit_sha": "16c524afc4b326d45cd5143659db179f5fc65f39",
+    "unknown_status": "unknown",
+    "github_requests": 0,
+    "issue_digest": "260b8654684b5ff393eeb65cd6df42171f3de95abc82c133b4f58d0a9156affa",
+    "issue_reference_digest": "39ba59f7f6a45b585b034b4fa8a653387d1857b2ce0b8a1f679dbae0a0d315b9",
+    "docker_executable_available": false
+  },
+  "live_provider_calls": 0,
+  "llm_generated_proposal": false,
+  "real_github_writes": 0,
+  "github_provider_simulated": true,
+  "full_hermes_suite_run": false,
+  "authenticated_approvals": true,
+  "approval_boundary": "in_process_credential_and_inbox",
+  "http_approval_exercised": false,
+  "authenticated_decisions": {
+    "edit": {
+      "review_id": "93529939-3d33-4317-819e-7d28192ee2a1",
+      "decision_id": "9946e7d2-9125-4fc2-b4c0-f1b10f9db76d",
+      "receipt_digest": "03e1ccad85dbac4413bc1d6ee1b78dc43199b051067444263df6db933168fbab",
+      "credential_id": "5693fcc7-df67-4dd0-b4d9-7b2b9766c2a4",
+      "request_id": "workspace-approval:80e51eff-083f-4efd-9952-8e70b8c9b8d1",
+      "action_digest": "sha256:c47e65c249c9afc66516a94c3d4cfbb01fc1bec1f0b53d4d49b27c62f57b6f76",
+      "review_digest": "9dc79f6b1214bebb7595919b916ef855bc7be6553346bb79b05df54e07c19ed0",
+      "effect_status_at_decision": "intent_recorded",
+      "executor_calls_before": [
+        0,
+        0,
+        0
+      ],
+      "executor_calls_after": [
+        0,
+        0,
+        0
+      ],
+      "original_service_decision_readback": true
+    },
+    "test": {
+      "review_id": "c50af1f9-6332-44d1-b294-b92830e73e52",
+      "decision_id": "f2eeca6e-2ea1-449f-8736-5ddf4933e223",
+      "receipt_digest": "9e321ff035479b6003f1fd94c89b2a1f433cf31cb115bdee4f81389e6b82d267",
+      "credential_id": "5693fcc7-df67-4dd0-b4d9-7b2b9766c2a4",
+      "request_id": "test-approval:da8e9e95-1c48-46c1-922f-be70b7181255",
+      "action_digest": "sha256:f0e9b9c82b2d5706fe5a18a40b21d5882d118982cd7885e733103cb5730c5be6",
+      "review_digest": "125224288061b96829704fab4e32b723e988119f7f546c50255d8c2c55100d68",
+      "effect_status_at_decision": "intent_recorded",
+      "executor_calls_before": [
+        1,
+        0,
+        0
+      ],
+      "executor_calls_after": [
+        1,
+        0,
+        0
+      ],
+      "original_service_decision_readback": true
+    },
+    "github": {
+      "review_id": "144df2ff-2d00-447b-b978-e1ee5d36278f",
+      "decision_id": "f4db7185-2cac-49a3-b265-0c8d482a8b54",
+      "receipt_digest": "4407e0850a57ee121d0cb6330f36e29cb6cfbd409d9fa979d1478248b5b5ff49",
+      "credential_id": "5693fcc7-df67-4dd0-b4d9-7b2b9766c2a4",
+      "request_id": "github-approval:1508a800-6f6e-4456-91c2-b2709b49da39",
+      "action_digest": "sha256:072bfe15af66416cb75c6cff0e5cd95d89ddf42f3e09bb4c8b3b0a58a49f96e7",
+      "review_digest": "2919b4f32ac701cf3b881b8ecaa4dd98a7a36f9825a4cd023bd4d5fa5339f015",
+      "effect_status_at_decision": "intent_recorded",
+      "executor_calls_before": [
+        1,
+        1,
+        0
+      ],
+      "executor_calls_after": [
+        1,
+        1,
+        0
+      ],
+      "original_service_decision_readback": true
+    }
+  },
+  "capability_and_fault_case_decisions": "trusted_host_receipts"
+}

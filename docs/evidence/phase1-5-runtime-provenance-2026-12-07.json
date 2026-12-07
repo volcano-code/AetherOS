@@ -1,0 +1,10 @@
+{
+  "base_tag_for_ci_sampling": "python:3.13-slim-bookworm",
+  "base_repo_digest": "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+  "base_image_id": "sha256:fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64",
+  "image_id": "sha256:da6a734a6df0ea21877a36a2405362129f519e75daa622da0e7c7a484d49ad61",
+  "architecture": "amd64",
+  "os": "linux",
+  "source_recipe": "scripts/ci/test-runtime.Dockerfile",
+  "cross_run_image_pin_claimed": false
+}

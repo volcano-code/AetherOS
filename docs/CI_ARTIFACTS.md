@@ -3,7 +3,7 @@
 The cloud CI workflow retains the following artifacts per workflow run:
 
 - **Python package** — wheel and source distribution from the build job.
-- **Runtime dependency manifest** — declared project dependencies extracted from \`pyproject.toml\`.
+- **Runtime dependency manifest** — declared base and optional project dependencies extracted from `pyproject.toml`, including the pinned `web` server extra.
 - **Environment SBOM** — CycloneDX inventory of the isolated compliance job environment.
 - **License inventory** — package/license/URL inventory for the compliance job environment.
 - **Dependency audit** — pip-audit report for the compliance job environment.
@@ -34,7 +34,7 @@ The cloud CI workflow retains the following artifacts per workflow run:
   deployment work.
 
 - **Governed delivery fixture** — `github-delivery.json` in the Docker artifact
-  has **20 checks** covering read-only Issue #13 intake and atomic task binding,
+  has **23 checks** in CI's `--authenticated-approvals` mode, covering read-only Issue #13 intake and atomic task binding,
   the real pinned-Hermes worker, real isolated Docker tests, separate delivery
   approval and a simulated GitHub peer backed by independent Git objects. It
   records exact source/Issue/test/plan/effect identities, five create operations
@@ -46,6 +46,24 @@ The cloud CI workflow retains the following artifacts per workflow run:
   Ledger/PR metadata, and another fresh process reads its binding and delivery
   results with **zero HTTP requests** and no usable Docker executable. The
   peer's two draft PRs, ten writes and URLs are fixtures, not live provider writes.
+  Three additional checks verify that the edit, test and delivery decisions go
+  through the real credential/inbox boundary, create authenticated receipts,
+  leave all execution counters unchanged, and are consumed by the original
+  production services. The delivery consumer also verifies the receipt from a
+  fresh process. These are in-process authenticated decisions;
+  `http_approval_exercised=false` explicitly separates them from browser evidence.
+
+- **Authenticated approval console** — the ninth CI job runs the production
+  ASGI application in an independent Uvicorn process and drives it with real
+  Playwright/Chromium. Its `authenticated-approval-console` artifact contains
+  `approval-browser.json` and `approval-console.png`, retained for 14 days.
+  Synthetic owner-isolated reviews exercise complete text rendering, login,
+  approval, denial, logout, independent process restart and durable readback.
+  The probe rejects a missing browser, checks token absence from the Ledger and
+  report, and verifies unchanged workspace content and zero execution calls.
+  The screenshot contains only synthetic review content. Neither private token
+  files nor the review database are uploaded. Local `--http-only` smoke is
+  explicitly reported as such and cannot satisfy this browser gate.
 
 - **Read-only GitHub interoperability** — a separate `github-read-only` artifact
   records production HTTPS transport reads of the current repository and base,
@@ -62,6 +80,33 @@ These counts describe the required probe implementations. Each cloud result
 must be checked against the report uploaded by that exact workflow run. Local
 validation that substitutes `ControlledBackend` or `FileClient` establishes
 probe wiring only; it cannot stand in for real Hermes/Docker or HTTPS evidence.
+
+### Verified Phase 1.5 authenticated approvals
+
+Implementation `6141deb7a923465dd340b1a0dda632876978c543` passed both
+[push run 47782146025](https://github.com/volcano-code/AetherOS/actions/runs/47782146025)
+and [PR run 47782197694](https://github.com/volcano-code/AetherOS/actions/runs/47782197694),
+each on attempt 1 with **9/9 jobs successful**. Python 3.12/3.13 each passed
+629 contracts. The new browser job passed 13 checks; the authenticated
+Hermes/Docker delivery probe passed 23 checks. Existing Docker containment
+passed 24 checks, Hermes probes passed 12/11/9/12, and production read-only
+HTTPS passed five checks/nine GETs/zero writes. Quality, package and compliance
+also passed, with no known vulnerability reported in the audited host Python
+environment.
+
+The downloaded PR artifacts were independently checked against their GitHub
+SHA-256 digests:
+
+| Artifact | GitHub identity and ZIP SHA-256 |
+| --- | --- |
+| Authenticated approval console | [16043655527](https://github.com/volcano-code/AetherOS/actions/runs/47782197694/artifacts/16043655527); `4b845f03e46cda472f217ede335dcdd91ac07c7d182d623d525fcd6f585b7799` |
+| Isolated tests and delivery | [16043272465](https://github.com/volcano-code/AetherOS/actions/runs/47782197694/artifacts/16043272465); `455888b07ee734057ad0b9569b5154743f083aefa947c5000ae47c7b2910362e` |
+| Pinned Hermes | [16042427099](https://github.com/volcano-code/AetherOS/actions/runs/47782197694/artifacts/16042427099); `adcf5577a66b0011c493becf27f278c70bfeea7201e0d0ea083f2a44f55329c9` |
+
+Preserved reports and the browser/in-process/live-provider scope distinctions
+are in [Phase 1.5 verification](PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification).
+The initial screenshot belongs to this exact run; the later UI layout/status
+follow-up is validated separately rather than changing the original artifact.
 
 ### Verified Phase 1.4.1 standard CI
 
@@ -123,7 +168,7 @@ separate approved test execution must then pass the same eight tests before
 delivery can be prepared. The product PR may change only
 `aetheros/harness/schema.py` relative to that prepared baseline.
 
-Capability, edit, test and delivery decisions are trusted-host receipts derived
+This historical live adapter's capability, edit, test and delivery decisions are trusted-host receipts derived
 from the owner-reviewed manifest. No model is called, and there is no claim of
 authenticated end-user approval UI. Standard CI still has no writer token;
 the live job explicitly requests Contents/Pull requests write and Issues read.
@@ -222,4 +267,9 @@ for the separate original outcomes, provider identities and observation.
 
 The compliance environment intentionally includes its audit/reporting tools. Therefore its environment SBOM and license inventory describe the complete CI compliance environment, not only AetherOS runtime dependencies. The runtime dependency manifest separately identifies the dependencies declared by AetherOS.
 
-When runtime dependencies are introduced, they must be reflected in \`pyproject.toml\` and the dependency audit must be reviewed for those exact dependencies. A green scan is a point-in-time result, not a permanent guarantee.
+The compliance job installs `.[web]` so the server extra is included in the
+environment audit and license inventory. Playwright, its downloaded browser and
+the separate Docker image have their own CI environments; this host SBOM does not
+claim to inventory those environments. Declared runtime dependencies must be
+reflected in `pyproject.toml` and reviewed in the dependency audit. A green scan
+is a point-in-time result, not a permanent guarantee.

@@ -24,11 +24,13 @@ not replay that writer, update product PR #15 or rewrite an UNKNOWN outcome.
 2. The owner enters a host-provisioned credential. The server resolves the owner
    from the admitted credential; a browser-supplied user ID has no authority.
 3. The list returns bounded metadata. Opening one item loads its complete
-   private review and verifies its relationship to the original pending action.
+   private review and verifies its relationship to the original action. An
+   undecided review must also pass current approvability checks.
 4. Approve/deny submits only the request ID, action digest, review artifact
    digest and chosen decision. The owner identity comes from authentication.
 5. The original service decision and authenticated receipt commit together.
-   The page says the decision was recorded and execution has not been started.
+   The page confirms that this approval operation did not start execution.
+   It does not infer a later task execution state from the historical decision.
 6. A separate trusted host may subsequently consume the same original decision.
    Reloading the page or restarting the service does not create another permit.
 
@@ -86,6 +88,12 @@ immutable host-admitted catalog binds the owner, adapter, source reference,
 request/action identity and content digest. It has a maximum of 1000 reviews;
 there is no browser API for registering an arbitrary ID or filesystem path.
 The configured adapters, credentials and Inbox share one SQLiteEventStore.
+
+The main panel prioritizes the task goal, target workspace/file, complete diff,
+test command/range/limits or PR destination and complete text. Full original
+fields, exact request/content bindings and any existing receipt remain available
+in the expandable technical verification section. A recorded approval or refusal
+describes the decision, not the task's current execution status.
 
 Owner checks happen before loading private review artifacts. Requests for an
 unknown review and another owner's review both return 404. The index is read
@@ -214,12 +222,43 @@ Python compilation and JavaScript syntax checks passed. A real loopback HTTP
 smoke exercised 8 checks and 22 requests, including an independent uvicorn
 process restart, without invoking any worker or external provider.
 
-Cloud evidence will be recorded from the actual run. The new ninth CI job runs
-Playwright/Chromium against the real HTTP application and uploads only a bounded
-JSON report and synthetic screenshots. A separate Hermes/Docker probe connects
-authenticated decisions to the existing execution chain; its GitHub peer remains
-an explicit simulator. Browser acceptance, real runtime execution and the earlier
-real GitHub publication are distinct evidence scopes.
+### Actual cloud acceptance
+
+Implementation `6141deb7a923465dd340b1a0dda632876978c543` passed
+[push run 47782146025](https://github.com/volcano-code/AetherOS/actions/runs/47782146025)
+and [PR run 47782197694](https://github.com/volcano-code/AetherOS/actions/runs/47782197694),
+both on attempt 1 with **9/9 jobs successful**. Their new ninth job runs
+Playwright/Chromium against the actual HTTP application. The PR run's downloaded
+artifact ZIP hashes matched GitHub's artifact digests; the browser screenshot
+hash matched its report. The reports below are preserved without altering their
+original content.
+
+| Gate | Actual result and scope |
+| --- | --- |
+| Python contracts | 629 tests passed on each of Python 3.12 and 3.13. |
+| HTTP/Chromium workbench | 13 checks passed using Chromium 159.0.8154.6, two recorded source decisions and one independent server restart. The synthetic workspace's worker/Docker/provider/model invocation counts stayed zero. [Initial browser report](evidence/phase1-5-browser-initial-2026-12-07.json). |
+| Authenticated execution chain | 23 checks passed with the actual pinned Hermes worker and actual Docker tests. Three credential/Inbox decisions were read by the original production services; a fresh delivery process verified its authenticated receipt. GitHub remained an explicit local-object fixture. [Delivery report](evidence/phase1-5-authenticated-delivery-2026-12-07.json). |
+| Docker containment | Five scenarios, 24 checks; terminations and removals confirmed. [Report](evidence/phase1-5-isolated-tests-2026-12-07.json) and [image provenance](evidence/phase1-5-runtime-provenance-2026-12-07.json). |
+| Pinned Hermes compatibility | Registry 12, workspace 11, fresh-process recovery 9 and lease/fencing 12 checks passed. |
+| Production GitHub HTTPS | Five read-only checks; nine GETs and zero writes. |
+| Quality/package/compliance | Ruff, clean wheel/static-asset installation and dependency/license/SBOM jobs passed; the audited host Python environment reported no known vulnerabilities. |
+
+At each decision, the integration probe's `[worker, Docker, provider-write]`
+counters stayed exactly `[0,0,0]` for edit approval, `[1,0,0]` for test approval
+and `[1,1,0]` for delivery approval. The associated effect remained
+`intent_recorded`; only the subsequent host execution consumed its authority.
+These three decisions use the in-process credential/Inbox boundary, explicitly
+`http_approval_exercised=false`. The separate browser probe covers real HTTP but
+uses an execution-denying synthetic host. Neither report claims a model-generated
+proposal or another live GitHub write. Capability admission and fault-case
+decisions in the integration probe remain trusted-host receipts.
+
+The initial screenshot was inspected: Chinese text, complete diff and inert
+untrusted markup rendered correctly. Its expanded internal metadata and a status
+label that could be mistaken for current execution state motivated a UI follow-up:
+show decision-relevant content first, retain full technical verification on demand,
+and describe only the approval operation's lack of dispatch. Its browser evidence
+is recorded separately after that follow-up, rather than rewriting this run.
 
 The clean wheel job reads the three packaged static assets from outside the
 checkout. Dependency/license/SBOM checks install the optional web server as well
