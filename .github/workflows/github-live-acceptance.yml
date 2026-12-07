@@ -1,0 +1,104 @@
+name: One-shot live GitHub acceptance
+
+# Creating an explicitly reviewed launch branch is the sole trigger. Existing
+# branch pushes and run re-runs are rejected again inside the Python adapter.
+on:
+  push:
+    branches: ["acceptance/phase141-live-*"]
+
+permissions: {}
+
+concurrency:
+  group: phase141-live-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live-acceptance:
+    name: Owner manifest · Issue → Hermes → Docker → draft PR
+    if: >-
+      github.event_name == 'push' && github.event.created == true &&
+      github.event.deleted == false && github.run_attempt == '1' &&
+      github.repository == 'volcano-code/AetherOS' &&
+      github.repository_id == '1462425511' && github.actor_id == '218069880' &&
+      github.event.repository.id == 1462425511 && github.event.sender.id == 218069880
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Check the exact manifest and actual branch-creation event before setup
+        run: >-
+          python scripts/aetheros_live_github_acceptance.py
+          --validate-only --output artifacts/live-acceptance/report.json
+      - name: Initialize the exact reviewed Hermes worker
+        run: |
+          bash scripts/verify_upstream_pin.sh
+          git submodule update --init --depth 1 vendor/hermes
+          python -m pip install --disable-pip-version-check ruamel.yaml==0.18.16
+      - name: Provision the existing isolated-test recipe and record its identities
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import subprocess
+
+          destination = Path("artifacts/live-acceptance")
+          destination.mkdir(parents=True, exist_ok=True)
+          base_tag = "python:3.13-slim-bookworm"
+          subprocess.run(["docker", "info"], check=True)
+          subprocess.run(["docker", "pull", base_tag], check=True)
+          base = json.loads(subprocess.check_output(
+              ["docker", "image", "inspect", base_tag], text=True,
+          ))[0]
+          base_digest = base["RepoDigests"][0]
+          assert "@sha256:" in base_digest
+          image_tag = "aetheros-live-acceptance:phase141"
+          recipe = "scripts/ci/test-runtime.Dockerfile"
+          subprocess.run([
+              "docker", "build", "--network=none", "--pull=false",
+              "--build-arg", "BASE_IMAGE=" + base_digest,
+              "--file", recipe, "--tag", image_tag, "scripts/ci",
+          ], check=True)
+          image = json.loads(subprocess.check_output(
+              ["docker", "image", "inspect", image_tag], text=True,
+          ))[0]
+          provenance = {
+              "base_tag_for_ci_sampling": base_tag,
+              "base_repo_digest": base_digest,
+              "base_image_id": base["Id"], "image_id": image["Id"],
+              "architecture": image["Architecture"], "os": image["Os"],
+              "source_recipe": recipe,
+              "source_recipe_sha256": hashlib.sha256(Path(recipe).read_bytes()).hexdigest(),
+              "cross_run_image_pin_claimed": False,
+          }
+          (destination / "runtime-provenance.json").write_text(
+              json.dumps(provenance, indent=2) + "\n", encoding="utf-8",
+          )
+          print(json.dumps(provenance, indent=2))
+          PY
+      - name: Execute the separately approved host operations exactly once
+        env:
+          AETHEROS_LIVE_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/aetheros_live_github_acceptance.py
+          --runtime-provenance artifacts/live-acceptance/runtime-provenance.json
+          --output artifacts/live-acceptance/report.json
+      - name: Preserve only the public status and digest evidence, including UNKNOWN
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase141-live-acceptance-${{ github.run_id }}
+          path: |
+            artifacts/live-acceptance/report.json
+            artifacts/live-acceptance/runtime-provenance.json
+          if-no-files-found: warn
+          retention-days: 30

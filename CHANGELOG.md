@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### Phase 1.4.1 — Issue-linked delivery
+
+- Add a strict read-only GitHub Issue client, private immutable source snapshots and atomic task/Issue association with explicit trusted-host owner, goal and Harness.
+- Bind Issue identities and source/artifact/Ledger digests into version 2 delivery approval and result evidence; preserve version 1 unbound review compatibility and offline historical reads.
+- Revalidate the original open Issue before claim and each remote mutation. Reject stale sources without automatic refresh or replay; retain UNKNOWN after uncertain partial effects.
+- Add a PR provenance block with Issue URL and source/test digests, keeping raw Issue text outside the PR and Ledger.
+- Extend the standard Hermes/Docker plus simulated-provider delivery probe to 20 checks, and actual read-only HTTPS to five checks/nine GET requests including Issue #13.
+- Verify implementation `5439f2c` in [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47494891956), each with eight successful jobs and 566 contracts per Python version. Real Hermes checks passed 12/11/9/12 and Docker passed five scenarios/24 checks.
+- Preserve the historical 2026-12-05 owner-manifest-controlled [live acceptance](https://github.com/volcano-code/AetherOS/actions/runs/47495055861): actual Docker reproduced the Harness bug, the real Hermes worker completed the reviewed edit, and all eight regressions passed in actual Docker. Both containers were confirmed terminated and removed.
+- Preserve that attempt's partial outcome: four Git object/ref POSTs returned 201 and PR creation returned 403; nine journal events end at `pull_request/before`. The effect and workflow remain UNKNOWN after a read-only `diverged` observation, with no matching PR observed. The [original report](docs/evidence/phase1-4-1-live-acceptance.json) and partial branch are retained without retry or cleanup; the particular permission-policy cause remains an inference.
+- After owner confirmation of Actions PR permission, execute a fresh [2026-12-07 live attempt](https://github.com/volcano-code/AetherOS/actions/runs/47756967424) with a new reviewed manifest/UUID, baseline, launch branch and independent approvals. Real Docker reproduced the defect, the real Hermes edit completed, the same eight regressions passed and both containers were removed. Five POSTs returned 201, ten journal events completed and [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15) settled as delivery `published` and effect `succeeded`.
+- Keep that [original report](docs/evidence/phase1-4-1-live-acceptance-2026-12-07.json) unchanged as overall `failed` with subsequent observation `unknown`. After correcting the PR-list/detail compatibility bug, a [separate read-only run](https://github.com/volcano-code/AetherOS/actions/runs/47758799616) reconstructed the exact original plan and matched PR #15 using 23 GETs and zero writes, without updating historical settlement or accessing the private Ledger. Preserve its [separate report](docs/evidence/phase1-4-1-observation-2026-12-07.json).
+- Verify product PR #15 in [Cloud CI 47757130710](https://github.com/volcano-code/AetherOS/actions/runs/47757130710), attempt 2, with all eight jobs successful. Development PR #14 and product PR #15 remain open drafts and unmerged. These host-prepared runs call no model and do not supply an authenticated approval UI.
+
+### Fixed
+
+- Reject non-string Harness policy keys recursively instead of coercing them with `str()`, which could silently discard distinct approved entries through collisions. Valid string-key policies retain their canonical digest and deep immutability. Eight regression tests cover invalid and colliding keys, nested collections, digest stability and mutation isolation.
+- Preserve the affected `7079d3f` source in the historical baseline `f19689b9eab43b25a08a5d26752c3e070ac84cb8` and the new independently reviewed baseline `2c1cd55d17269f8a22b340e037ef7b5da0520d55`, with the same eight regression tests. Each product replacement is restricted to `aetheros/harness/schema.py`; test evidence and provider publication evidence remain separate.
+- Fix read-only PR observation that applied full-detail validation to GitHub list summaries missing `maintainer_can_modify`. Resolve only a valid fixed-repository candidate, fetch its detail and retain every approved-property check. Make the provider fixture return realistic partial list summaries and add four contracts for successful observation, invalid candidate identity, detail drift and candidate substitution. The observer fix `91b240b` passed 570 local contracts, Ruff and compilation; [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47758739431) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47758746178) each passed all eight jobs with 570 contracts per Python version.
+
 ### Added
 - Initial AetherOS Phase 0 repository scaffold.
 - Phase 1 isolated subprocess adapter for the pinned Hermes `run_agent.AIAgent` public facade.

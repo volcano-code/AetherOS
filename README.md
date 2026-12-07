@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.4 adds governed GitHub draft-PR delivery after a reviewed edit and durably passed isolated tests. A separate approval binds the repository, exact parent/tree/commit, tested file set, new branch and PR text. Durable one-shot dispatch, bounded create-only GitHub operations, mutation journaling and read-only remote observations prevent automatic replay of uncertain attempts. CI distinguishes real GitHub read-only interoperability from simulated writes backed by real Git objects; live product PR creation is not yet validated. Proposals and approvals remain trusted-host inputs, and model-visible tools stay disabled. Issue intake, authenticated approval UI, model-generated proposals, artifact encryption and lifecycle retention remain pending.
+> Status: Phase 1.4.1 binds an immutable read-only GitHub Issue snapshot to the reviewed edit → isolated tests → separately approved draft-PR workflow. The fresh 2026-12-07 live attempt created [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15), with delivery `published` and effect `succeeded`. Its original acceptance report remains `failed` because the subsequent observer rejected incomplete PR-list metadata. A corrected, separate read-only run matched the same approved PR with 23 GETs and zero writes. The 2026-12-05 partial attempt remains **UNKNOWN**. [Recorded evidence](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence). Host-prepared proposals and receipts are not an authenticated UI or model-generated plan. Model-visible tools, artifact encryption and lifecycle retention remain pending.
 
 ## Frozen project decisions
 
@@ -35,6 +35,8 @@ AetherOS is a Personal Agent control plane built around Hermes Agent as its sole
 - aetheros/tasks/workspace_execution_recovery.py: fencing, observation and explicit reconciliation of interrupted executions.
 - aetheros/tasks/test_execution.py: independent test approval, one-shot execution and durable result references.
 - aetheros/tasks/github_delivery.py: separate draft-PR approval, tested-file binding, one-shot delivery and read-only observations.
+- aetheros/tasks/github_issue.py: atomic task/Issue association, offline source readback and current-source verification.
+- aetheros/integrations/github/issues.py: bounded read-only snapshots pinned to the exact repository and Issue identities.
 - aetheros/delivery: private immutable delivery review and result artifacts.
 - aetheros/testing: immutable source snapshots, restricted Docker unittest execution and private evidence.
 - aetheros/workspaces/fencing.py: private permanent revocation gates checked at the actual file-write boundary.
@@ -58,12 +60,55 @@ The separate Linux Docker CI job exercises real containment, time/output limits,
 and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
 absence of the backend fails the probe. There is no unsandboxed test fallback.
 
-The delivery probe adds an actual pinned-Hermes edit and actual Docker test run,
-then exercises GitHub writes against an explicitly simulated provider backed by
-independent Git objects. Another CI job checks the production HTTPS transport
-against GitHub using read-only credentials. Neither is a live-write benchmark.
+The standard delivery probe has 20 checks: read-only Issue intake, an actual
+pinned-Hermes edit and actual Docker tests, followed by explicitly simulated
+GitHub writes backed by independent Git objects. Its stale-Issue check sends no
+mutation, and a fresh process reads the original source/results offline.
+Another CI job runs five production HTTPS checks with nine GET requests,
+including Issue #13, using only Contents/Issues read permissions. Both the
+[push run](https://github.com/volcano-code/AetherOS/actions/runs/47494865356)
+and [PR run](https://github.com/volcano-code/AetherOS/actions/runs/47494891956)
+passed all eight jobs: 566 contracts on each Python version, Hermes checks
+12/11/9/12, Docker's five scenarios/24 checks, delivery's 20 checks and HTTPS's
+five checks/nine GETs/zero writes.
 Contract fixtures require the `git` executable; product GitHub object hashing
 uses the Python standard library and does not invoke Git or a shell.
+
+After the owner confirmed Actions PR-creation permission, the new
+[2026-12-07 live run](https://github.com/volcano-code/AetherOS/actions/runs/47756967424)
+used a fresh reviewed manifest, UUID, baseline and launch branch. Actual Docker
+reproduced the historical Harness defect; the pinned Hermes worker changed only
+`aetheros/harness/schema.py`; the same eight regressions then passed in Docker.
+Both containers were confirmed terminated and removed. All five production
+POSTs returned **201**, all ten journal events were recorded, and product
+[draft PR #15](https://github.com/volcano-code/AetherOS/pull/15) was verified and
+settled as `published` with effect `succeeded`.
+
+The [original 2026-12-07 report](docs/evidence/phase1-4-1-live-acceptance-2026-12-07.json)
+retains its overall `failed` result and later observation `unknown`: the
+observer required `maintainer_can_modify` from a PR-list item, where GitHub
+omits that detail-only field. The fix retrieves and fully verifies the PR
+detail. A separate [read-only run](https://github.com/volcano-code/AetherOS/actions/runs/47758799616)
+rebuilt the exact original plan and matched PR #15 using **23 GETs and zero
+writes**; its [report](docs/evidence/phase1-4-1-observation-2026-12-07.json)
+does not update historical settlement or access the private Ledger.
+
+The product PR's [Cloud CI](https://github.com/volcano-code/AetherOS/actions/runs/47757130710)
+passed all eight jobs on attempt 2, including 566 Python 3.12 contracts. The
+observer fix `91b240b` passed [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47758739431)
+and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47758746178),
+each with all eight jobs successful and 570 contracts per Python version;
+local contracts, Ruff and compilation also passed. The
+[development PR #14](https://github.com/volcano-code/AetherOS/pull/14) and product
+PR #15 remain open drafts and unmerged; the development PR is separate from
+product connector evidence.
+
+The historical [2026-12-05 run](https://github.com/volcano-code/AetherOS/actions/runs/47495055861)
+and its [original report](docs/evidence/phase1-4-1-live-acceptance.json) are
+preserved: four POSTs returned 201, the PR POST returned 403, and the partial
+branch remains with UNKNOWN. Its permission-policy cause was not established
+by that run. Neither historical attempt was rerun, and the later read-only
+check did not create, repair or delete remote objects.
 
 ~~~bash
 python -m compileall -q aetheros
@@ -83,6 +128,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.2.5: worker ownership, fencing and reconciliation](docs/PHASE_1_2_5_WORKER_OWNERSHIP.md)
 - [Phase 1.3: isolated test execution and exact-revision evidence](docs/PHASE_1_3_ISOLATED_TEST_EXECUTION.md)
 - [Phase 1.4: governed GitHub draft-PR delivery](docs/PHASE_1_4_GITHUB_DELIVERY.md)
+- [Phase 1.4.1: Issue-linked delivery and one-shot live acceptance](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md)
 
 ## Cloud CI artifacts
 

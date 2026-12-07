@@ -48,7 +48,7 @@
 - [ ] Provision writable per-task development environments beyond the existing reviewed host edit path.
 - [ ] Connect real Agent-generated proposals after full-runtime admission/exclusion gates pass.
 - [x] Add bounded, separately approved test execution (Phase 1.3).
-- [x] Implement separately reviewed product GitHub draft-PR delivery (Phase 1.4); live provider writes remain an acceptance gate.
+- [x] Implement separately reviewed product GitHub draft-PR delivery (Phase 1.4); live product creation was verified in the fresh 2026-12-07 attempt and a separate read-only observation (Phase 1.4.1).
 
 ### Phase 1.2.3 — durable review artifact and approval recovery
 - [x] Persist exact review payloads outside the Event Ledger with content digest, size limit and private file permissions.
@@ -100,9 +100,29 @@
 - [x] Restore unclaimed reviews and read historical results offline; record remote observations separately without rewriting UNKNOWN or granting a new attempt.
 - [x] Add real-Git-backed provider fault tests and a pinned-Hermes → real Docker → simulated draft-PR integration probe.
 - [x] Exercise the production HTTPS transport with real read-only GitHub API calls in CI; retain read-only workflow permissions.
-- [ ] Validate live product branch/PR creation in an explicitly provisioned repository with admitted credentials; record provider evidence separately from development PR publication.
-- [ ] Add authenticated Issue intake and model-generated proposals, then exercise the full live Issue → edit → tests → approved PR path. Model-visible tools stay gated until dispatch coverage is complete.
+- [x] Validate successful live product branch/PR creation in the provisioned repository. The fresh 2026-12-07 attempt created [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15), with delivery `published` and effect `succeeded`; a separate corrected observer matched its exact plan with zero writes. The original acceptance report remains `failed` due to its later observation error, and the 2026-12-05 partial attempt remains UNKNOWN.
+- [x] Add read-only Issue intake and immutable host-selected task association (Phase 1.4.1). End-user authentication and model-generated proposals remain separate gates.
 - [ ] Add separately reviewed updates to existing PRs, remote branch protection/race controls, and explicit cleanup/reconciliation policy. Current delivery creates one new draft PR only.
+
+### Phase 1.4.1 — Issue source binding and reproducible live acceptance
+
+- [x] Read a bounded Issue snapshot using the production transport, pinned to repository name/numeric ID, Issue identity and exact URLs; reject PR-shaped Issue responses.
+- [x] Save Issue title/body as private untrusted data, then atomically create the host-owned task and its immutable Issue binding in two genesis-CAS Ledger streams.
+- [x] Bind Issue snapshot/artifact/stream digests, owner, explicit goal, Harness, repository and passed-test evidence into version 2 delivery reviews; retain version 1 unbound history compatibility.
+- [x] Recheck the unchanged open Issue at preparation, before execution claim and before every GitHub mutation; refuse a missing source service rather than silently dropping an existing binding.
+- [x] Restore approved reviews and read original Issue bindings and historical delivery evidence without provider I/O. Freshness reads do not rewrite the source or authorize a retry.
+- [x] Add a deterministic PR provenance block containing the Issue URL, snapshot digest and test-evidence digest; keep original Issue text outside the PR and Ledger.
+- [x] Fix Harness policy-key coercion that could silently merge distinct keys. Add eight regression tests for invalid/colliding keys, nested inputs, valid digest compatibility and deep immutability.
+- [x] Extend the standard real-Hermes/Docker plus simulated-GitHub probe to 20 checks, and the read-only HTTPS probe to five checks/nine GETs including Issue #13.
+- [x] Verify implementation `5439f2c` in [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47494865356) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47494891956), each with all eight jobs passing, 566 contracts per Python version, Hermes 12/11/9/12 and Docker five scenarios/24 checks.
+- [x] Implement an opt-in one-shot live acceptance adapter/workflow with an owner-reviewed manifest, exact prepared baseline retaining the historical affected file plus eight regressions, real Hermes/Docker and production GitHub delivery.
+- [x] Preserve the historical [2026-12-05 partial attempt](https://github.com/volcano-code/AetherOS/actions/runs/47495055861): real baseline failure, real Hermes edit, eight passing Docker regressions, four successful Git object/ref POSTs and PR HTTP 403. Its [original report](docs/evidence/phase1-4-1-live-acceptance.json), partial branch, nine journal events, UNKNOWN and `diverged` observation are unchanged; no matching PR was observed in that attempt.
+- [x] Validate live PR creation after owner confirmation of Actions PR permission using a new manifest/UUID, baseline, launch branch and independent approvals. [Run 47756967424](https://github.com/volcano-code/AetherOS/actions/runs/47756967424) reproduced the bug, passed the eight regressions and created draft PR #15 with five POST 201 responses and ten journal events. Preserve its [original report](docs/evidence/phase1-4-1-live-acceptance-2026-12-07.json) as overall `failed`, delivery `published`, effect `succeeded`, observation `unknown`.
+- [x] Correct read-only observation of GitHub PR-list summaries by verifying the full detail response. [Run 47758799616](https://github.com/volcano-code/AetherOS/actions/runs/47758799616) rebuilt the original plan and matched PR #15 with 23 GETs, zero writes and no historical settlement update; retain its [separate report](docs/evidence/phase1-4-1-observation-2026-12-07.json). Product PR CI passed all eight jobs on attempt 2; both development PR #14 and product PR #15 remain draft and unmerged.
+- [ ] Add an authenticated intake/approval application and admit model-generated proposals after the relevant Hermes dispatch gates. Current receipts are trusted-host decisions and the acceptance calls no model.
+- [ ] Add durable operational retention and independently reviewed handling of partial live effects. UNKNOWN remains non-replayable; GitHub settings and launch-branch recreation are never automatic recovery.
+
+See [Phase 1.4.1 implementation and evidence boundaries](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md).
 
 ### Phase 1.5 — Evidence & Effect Kernel hardening
 - Integrate durable effect intent, policy/approval evidence, one-shot permit, dispatch-started, settlement, UNKNOWN, and reconciliation.

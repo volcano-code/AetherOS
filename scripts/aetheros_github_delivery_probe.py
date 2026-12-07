@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Probe real Hermes/Docker delivery with simulated GitHub mutations.
+"""Probe Issue intake and real Hermes/Docker delivery with simulated GitHub writes.
 
 A separate explicitly read-only mode checks the actual GitHub HTTPS transport.
 Neither mode sends real GitHub writes. The full workflow uses independent local
@@ -26,7 +26,9 @@ from aetheros.delivery import DeliveryArtifactStore  # noqa: E402
 from aetheros.effects import EffectCoordinator, EffectStatus  # noqa: E402
 from aetheros.effects.gateway import DispatchDenied  # noqa: E402
 from aetheros.harness import HarnessSpec  # noqa: E402
-from aetheros.integrations.github import GitHubConnector, GitHubHTTPTransport  # noqa: E402
+from aetheros.integrations.github import (  # noqa: E402
+    GitHubConnector, GitHubHTTPTransport, GitHubIssueClient,
+)
 from aetheros.integrations.hermes.source import verify_hermes_checkout  # noqa: E402
 from aetheros.integrations.hermes.workspace_client import (  # noqa: E402
     WorkspaceWorkerClient, WorkspaceWorkerConfig,
@@ -38,6 +40,7 @@ from aetheros.tasks import (  # noqa: E402
     TaskExecutionError, TaskExecutionUnknown, TaskOrchestrator, TaskState,
 )
 from aetheros.tasks.github_delivery import GitHubDeliveryService  # noqa: E402
+from aetheros.tasks.github_issue import GitHubIssueService  # noqa: E402
 from aetheros.tasks.test_execution import TestExecutionService  # noqa: E402
 from aetheros.tasks.workspace import WorkspaceTaskService  # noqa: E402
 from aetheros.tasks.workspace_review_store import WorkspaceReviewStore  # noqa: E402
@@ -49,6 +52,8 @@ from scripts.aetheros_test_execution_probe import _assert_removed  # noqa: E402
 from scripts.ci.github_fixture import GitHubFixture  # noqa: E402
 
 OWNER = "github-delivery-probe-owner"
+GOAL = "Fix addition and deliver a reviewed draft PR"
+ISSUE_NUMBER = 13
 BEFORE = "def add(a, b):\n    return a - b\n"
 AFTER = "def add(a, b):\n    return a + b\n"
 OUTPUT_SENTINEL = "PRIVATE_DELIVERY_TEST_OUTPUT"
@@ -92,15 +97,20 @@ def _service_from_config(configuration, store, transport):
     backend = DockerTestBackend(configuration["image_id"],
                                 docker_path="/aetheros-no-docker-executable")
     require(not backend.docker_path.exists(), "Offline Docker path unexpectedly exists")
+    tasks = TaskOrchestrator(store)
     tests = TestExecutionService(
-        TaskOrchestrator(store), SnapshotStore(configuration["snapshots"]),
+        tasks, SnapshotStore(configuration["snapshots"]),
         TestEvidenceStore(configuration["test_evidence"]), backend,
         workspace=workspace, review_store=WorkspaceReviewStore(configuration["edit_reviews"]),
     )
     connector = GitHubConnector(configuration["repository"], configuration["repository_id"], transport)
+    issues = GitHubIssueService(
+        tasks, DeliveryArtifactStore(configuration["issue_artifacts"]),
+        GitHubIssueClient(configuration["repository"], configuration["repository_id"], transport),
+    )
     return GitHubDeliveryService(
         tests, DeliveryArtifactStore(configuration["delivery_reviews"]),
-        DeliveryArtifactStore(configuration["delivery_results"]), connector,
+        DeliveryArtifactStore(configuration["delivery_results"]), connector, issue_service=issues,
     )
 
 
@@ -110,12 +120,16 @@ def _read_in_child(configuration):
         service = _service_from_config(configuration, store, transport)
         result = service.read_result(configuration["run_id"])
         unknown = service.read_result(configuration["unknown_run_id"])
+        binding = service.issues.read(configuration["task_id"])
+        require(canonical_json(binding.reference) == canonical_json(configuration["issue_reference"]),
+                "Offline Issue binding differs from the original source")
         require(result.status == "published", "Offline result lost the settled publication")
         require(unknown.status == "unknown", "Observation incorrectly settled an UNKNOWN attempt")
         require(transport.calls == 0, "Offline read made a GitHub request")
         return {"status": "passed", "pid": os.getpid(), "evidence_digest": result.evidence_digest,
                 "commit_sha": result.publication["commit_sha"],
                 "unknown_status": unknown.status, "github_requests": transport.calls,
+                "issue_digest": binding.issue.digest, "issue_reference_digest": binding.digest,
                 "docker_executable_available": False}
 
 
@@ -125,12 +139,17 @@ def _execute_in_child(configuration):
         repository_full_name=configuration["repository"],
         repository_id=configuration["repository_id"],
     )
+    fixture.issues[ISSUE_NUMBER] = configuration["fixture_issue"]
     with SQLiteEventStore(configuration["ledger"]) as store:
         service = _service_from_config(configuration, store, fixture)
         proposal = service.restore(configuration["run_id"])
         approval = service.decision(proposal.run_id)
         require(proposal.action.action_digest == configuration["action_digest"],
                 "Fresh process restored a different approved delivery")
+        binding = service.issues.read(configuration["task_id"])
+        require(canonical_json(proposal.action.arguments["source"]["issue"])
+                == canonical_json(binding.reference) == canonical_json(configuration["issue_reference"]),
+                "Delivery approval lost its exact immutable Issue association")
         require(fixture.calls == [], "Restoring a review performed a remote request")
         active = proposal
 
@@ -160,6 +179,11 @@ def _execute_in_child(configuration):
         pr = fixture.pulls[result.publication["pr_number"]]
         require(pr["draft"] is True and pr["merged"] is False,
                 "Delivery did not leave a draft unmerged PR")
+        require(binding.issue.url in pr["body"] and binding.issue.digest in pr["body"]
+                and proposal.action.arguments["source"]["test_evidence_digest"] in pr["body"],
+                "Draft PR lacks the bound Issue and test evidence provenance")
+        require(binding.issue.body not in pr["body"] and binding.issue.title not in pr["title"],
+                "Raw Issue source text entered the published PR")
         require(len(store.verify_stream(service.steps_stream_id(proposal.run_id))) == 10,
                 "Delivery lacks the exact before/after mutation journal")
         try:
@@ -199,16 +223,46 @@ def _execute_in_child(configuration):
         else:
             raise RuntimeError("UNKNOWN delivery was replayed")
         require(fixture.mutation_count == 10, "UNKNOWN handling retried a provider mutation")
+
+        # An Issue edited after approval invalidates the exact source before
+        # claim. Keep the original private snapshot for historical reads.
+        stale = _prepare(service, configuration["test_run_id"])
+        active = stale
+        fixture.issues[ISSUE_NUMBER] = {
+            **fixture.issues[ISSUE_NUMBER],
+            "body": fixture.issues[ISSUE_NUMBER]["body"] + "\nChanged after approval.",
+            "updated_at": "2026-12-04T00:00:01Z",
+        }
+        mutation_count = fixture.mutation_count
+        try:
+            service.execute(stale, _receipt(stale))
+        except (TaskExecutionError, DispatchDenied):
+            pass
+        else:
+            raise RuntimeError("Delivery accepted an Issue edited after approval")
+        stale_effect = EffectCoordinator(store).get(stale.action.stream_id, stale.run_id)
+        require(fixture.mutation_count == mutation_count and stale_effect is not None
+                and stale_effect.status is EffectStatus.INTENT_RECORDED,
+                "Stale Issue rejection claimed execution or sent a mutation")
+        require(service.issues.read(binding.task_id).digest == binding.digest,
+                "Freshness verification rewrote the original Issue binding")
         for stream, expected_head in configuration["source_heads"].items():
             require(store.verify_stream(stream)[-1].event_hash == expected_head,
                     "Delivery rewrote completed edit/test history")
-        streams = [service.stream_id(proposal.run_id), proposal.action.stream_id,
+        streams = [*configuration["source_heads"],
+                   service.stream_id(proposal.run_id), proposal.action.stream_id,
                    service.steps_stream_id(proposal.run_id),
-                   service.observations_stream_id(proposal.run_id)]
+                   service.observations_stream_id(proposal.run_id),
+                   service.stream_id(uncertain.run_id), uncertain.action.stream_id,
+                   service.steps_stream_id(uncertain.run_id),
+                   service.observations_stream_id(uncertain.run_id),
+                   service.stream_id(stale.run_id), stale.action.stream_id]
         events = [event for stream in streams for event in store.verify_stream(stream)]
         ledger_text = "\n".join(canonical_json(event.payload) for event in events)
         require(OUTPUT_SENTINEL not in ledger_text and "return a + b" not in ledger_text,
                 "Raw source or test output entered the delivery ledger")
+        require("PRIVATE_ISSUE_BODY" not in ledger_text and "PRIVATE_ISSUE_TITLE" not in ledger_text,
+                "Raw Issue text entered a task, source, effect or delivery ledger")
         return {
             "status": "passed", "pid": os.getpid(), "run_id": proposal.run_id,
             "action_digest": proposal.action.action_digest, "plan_digest": proposal.plan.digest,
@@ -218,6 +272,9 @@ def _execute_in_child(configuration):
             "successful_mutations": 5, "successful_progress_events": 10,
             "unknown_run_id": uncertain.run_id, "unknown_remote_observation": observation.status,
             "unknown_status_after_observation": service.read_result(uncertain.run_id).status,
+            "issue_number": binding.issue.number, "issue_url": binding.issue.url,
+            "issue_digest": binding.issue.digest, "issue_reference_digest": binding.digest,
+            "stale_issue_rejected_before_claim": True, "stale_issue_mutations": 0,
             "simulated_mutations_total": fixture.mutation_count, "simulated_pr_count": len(fixture.pulls),
             "github_network_writes": 0,
         }
@@ -264,6 +321,7 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
         evidence = TestEvidenceStore(directory / "test-evidence")
         delivery_reviews = DeliveryArtifactStore(directory / "delivery-reviews")
         delivery_results = DeliveryArtifactStore(directory / "delivery-results")
+        issue_artifacts = DeliveryArtifactStore(directory / "issue-artifacts")
         client = WorkspaceWorkerClient(WorkspaceWorkerConfig(
             hermes_root=hermes_root, python_executable=Path(sys.executable),
             workspace=workspace, timeout_seconds=30,
@@ -282,8 +340,18 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
         with SQLiteEventStore(ledger) as store:
             tasks = TaskOrchestrator(store)
             edits = WorkspaceTaskService(tasks, client, capabilities, review_store=edit_reviews)
-            task = tasks.create_task(user_id=OWNER, goal="Fix addition and deliver a reviewed draft PR",
-                                     harness=HARNESS)
+            issues = GitHubIssueService(
+                tasks, issue_artifacts,
+                GitHubIssueClient(fixture.repository_full_name, fixture.repository_id, fixture),
+            )
+            binding = issues.create_task(ISSUE_NUMBER, user_id=OWNER, goal=GOAL, harness=HARNESS)
+            task = tasks.get_task(binding.task_id)
+            require(task is not None and task.user_id == OWNER and task.goal == GOAL
+                    and task.harness_digest == HARNESS.digest,
+                    "Untrusted Issue text changed host-selected task authority")
+            require(len(store.verify_stream(tasks.stream_id(task.task_id))) == 1
+                    and len(store.verify_stream(binding.stream_id)) == 1,
+                    "Issue intake did not create one task with one immutable association")
             edit = edits.prepare(task.task_id, harness=HARNESS, path="addition.py", replacement=AFTER,
                                  expires_at=datetime.now(timezone.utc) + timedelta(minutes=5))
             edited = edits.execute(edit, _receipt(edit))
@@ -298,14 +366,16 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
             require("Ran 1 test" in backend_result.stderr and OUTPUT_SENTINEL in backend_result.stdout,
                     "Isolated tests did not execute the intended assertion")
             _assert_removed(backend, backend_result)
-            service = GitHubDeliveryService(tests, delivery_reviews, delivery_results, connector)
+            service = GitHubDeliveryService(
+                tests, delivery_reviews, delivery_results, connector, issue_service=issues,
+            )
             proposal = _prepare(service, test.run_id)
             service.record_decision(proposal, _receipt(proposal))
             restored = service.restore(proposal.run_id)
             require(restored.action.action_digest == proposal.action.action_digest,
                     "Review restoration changed the approved delivery")
             require(fixture.mutation_count == 0, "Preparing or approving a PR wrote to the provider")
-            source_streams = [tasks.stream_id(task.task_id), edit.action.stream_id,
+            source_streams = [binding.stream_id, tasks.stream_id(task.task_id), edit.action.stream_id,
                               tests.stream_id(test.run_id), test.action.stream_id]
             source_heads = {stream: store.verify_stream(stream)[-1].event_hash
                             for stream in source_streams}
@@ -314,6 +384,8 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
             "snapshots": str(snapshots.root), "test_evidence": str(evidence.root),
             "edit_reviews": str(edit_reviews.root), "delivery_reviews": str(delivery_reviews.root),
             "delivery_results": str(delivery_results.root), "fixture_root": str(fixture.root),
+            "issue_artifacts": str(issue_artifacts.root), "fixture_issue": fixture.issues[ISSUE_NUMBER],
+            "issue_reference": json.loads(canonical_json(binding.reference)), "task_id": task.task_id,
             "baseline_files": files, "repository": fixture.repository_full_name,
             "repository_id": fixture.repository_id, "run_id": proposal.run_id,
             "test_run_id": test.run_id, "action_digest": proposal.action.action_digest,
@@ -325,12 +397,15 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
         require(executed["pid"] != os.getpid() and historical["pid"] not in {os.getpid(), executed["pid"]},
                 "Cross-process review/result checks did not use independent interpreters")
         require(historical["evidence_digest"] == executed["evidence_digest"]
-                and historical["commit_sha"] == executed["commit_sha"],
+                and historical["commit_sha"] == executed["commit_sha"]
+                and historical["issue_reference_digest"] == executed["issue_reference_digest"],
                 "Offline evidence differs from the original delivery")
         checks = [
+            "read_only_issue_intake_creates_one_host_owned_task_and_binding",
             "real_pinned_hermes_reviewed_edit", "real_docker_assertion_and_confirmed_cleanup",
             "prepare_approve_restore_have_zero_provider_writes",
             "fresh_process_restores_exact_approved_review",
+            "approved_delivery_binds_exact_original_issue_snapshot",
             "durable_permit_and_step_markers_precede_mutations",
             "five_mutations_have_ten_durable_progress_events",
             "independent_git_objects_match_reviewed_tree_and_commit",
@@ -338,13 +413,17 @@ def run_probe(image_id, *, runtime_provenance=None, hermes_root=ROOT / "vendor" 
             "only_new_draft_unmerged_pr_and_parent_unchanged",
             "completed_delivery_cannot_replay", "completed_source_histories_preserved",
             "private_source_and_output_absent_from_delivery_ledger",
+            "private_issue_text_absent_from_ledger_and_pr",
+            "draft_pr_contains_issue_and_test_evidence_digests",
             "lost_ack_after_fixture_pr_exists_stays_unknown_without_retry",
             "read_only_observation_does_not_settle_unknown_or_write",
+            "changed_issue_rejected_before_claim_with_zero_mutations",
             "fresh_process_reads_exact_result_without_github_or_docker",
         ]
         return {
             "status": "passed", "python_version": sys.version.split()[0],
-            "scope": "real Hermes and Docker; simulated GitHub writes backed by actual local Git objects",
+            "scope": ("Issue intake and real Hermes/Docker; simulated GitHub reads and writes "
+                      "backed by actual local Git objects"),
             "hermes_commit": hermes_commit, "image_id": image_id,
             "runtime_provenance": runtime_provenance, "backend_digest": backend.digest,
             "test_run_id": test.run_id, "test_evidence_digest": tested.evidence_digest,
@@ -374,15 +453,20 @@ def run_read_only():
             return self.delegate.request(method, path, payload)
 
     token = os.environ.get("AETHEROS_READ_TOKEN")
-    require(bool(token), "Read-only CI requires an explicit contents-read credential")
+    require(bool(token), "Read-only CI requires an explicit contents/Issues read credential")
     repository = os.environ["AETHEROS_READ_REPOSITORY"]
     repository_id = int(os.environ["AETHEROS_READ_REPOSITORY_ID"])
     branch = os.environ["AETHEROS_READ_BASE"]
     expected_sha = os.environ["AETHEROS_READ_SHA"]
+    issue_number = int(os.environ["AETHEROS_READ_ISSUE_NUMBER"])
     transport = ReadOnlyTransport(GitHubHTTPTransport(token))
     connector = GitHubConnector(repository, repository_id, transport)
     base = connector.read_base(branch, ("README.md",))
     require(base.commit_sha == expected_sha, "Observed GitHub branch differs from the CI event SHA")
+    issue = GitHubIssueClient(repository, repository_id, transport).read(issue_number)
+    require(issue.repository_full_name == repository and issue.repository_id == repository_id
+            and issue.number == issue_number,
+            "Observed GitHub Issue differs from the explicitly selected source")
     plan = connector.build_plan(
         base, run_id=str(uuid4()),
         replacements={"README.md": base.files[0].content + "\n<!-- read-only CI fixture -->\n"},
@@ -396,10 +480,13 @@ def run_read_only():
         "base_branch": branch, "base_commit_sha": base.commit_sha, "base_tree_sha": base.tree_sha,
         "plan_digest": plan.digest, "expected_tree_sha": plan.tree_sha,
         "expected_commit_sha": plan.commit_sha, "https_get_requests": transport.calls,
+        "issue": {"number": issue.number, "id": issue.issue_id, "url": issue.url,
+                  "state": issue.state, "snapshot_digest": issue.digest},
         "real_github_writes": 0, "publish_invoked": False, "live_provider_calls": 0,
-        "checks_passed": 4, "checks": ["actual_github_https_and_repository_identity",
+        "checks_passed": 5, "checks": ["actual_github_https_and_repository_identity",
                                           "event_commit_and_git_tree_match",
                                           "reviewed_blob_content_hash_verified",
+                                          "actual_issue_identity_and_private_snapshot_digest",
                                           "local_plan_without_publication"],
     }
 

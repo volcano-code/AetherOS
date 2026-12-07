@@ -1,6 +1,7 @@
 """GitHub protocol contracts; fixture writes real local Git objects, no network."""
 
 import base64
+from copy import deepcopy
 from dataclasses import FrozenInstanceError, replace
 from datetime import datetime, timezone
 import hashlib
@@ -285,6 +286,107 @@ class GitHubConnectorTests(unittest.TestCase):
                               "html_url": "https://github.com/example/project/pull/2"}
         self.assertEqual(self.connector.observe(self.plan).status, "diverged")
         self.assertEqual(self.peer.mutation_count, before)
+
+    def test_observation_verifies_detail_after_realistic_partial_list_entry(self):
+        self.assertEqual(self.connector.publish(self.plan).status, "published")
+        writes_before = self.peer.mutation_count
+        self.peer.calls.clear()
+        summaries = []
+
+        def capture(method, path, payload, response):
+            if method == "GET" and path.startswith(self.peer.prefix + "/pulls?"):
+                summaries.extend(response.data)
+            return response
+
+        self.peer.response_hook = capture
+        observation = self.connector.observe(self.plan)
+        self.assertEqual(observation.status, "matched")
+        self.assertEqual(observation.pr_number, 1)
+        self.assertEqual(len(summaries), 1)
+        self.assertNotIn("maintainer_can_modify", summaries[0])
+        self.assertNotIn("merged", summaries[0])
+        self.assertIn(self.peer.prefix + "/pulls/1", [call["path"] for call in self.peer.calls])
+        self.assertTrue(all(call["method"] == "GET" for call in self.peer.calls))
+        self.assertEqual(self.peer.mutation_count, writes_before)
+
+    def test_observation_rejects_missing_or_invalid_candidate_identity_before_detail(self):
+        self.assertEqual(self.connector.publish(self.plan).status, "published")
+        writes_before = self.peer.mutation_count
+        candidates = [None, [], {}, {"number": 1}]
+        candidates.extend({"number": number, "html_url": "https://github.com/example/project/pull/1"}
+                          for number in (None, True, 0, -1, "1", 1.0, "../1"))
+        candidates.append({"number": 1, "html_url": "https://attacker.invalid/pull/1"})
+        for candidate in candidates:
+            with self.subTest(candidate=candidate):
+                self.peer.calls.clear()
+
+                def change_list(method, path, payload, response):
+                    if method == "GET" and path.startswith(self.peer.prefix + "/pulls?"):
+                        return GitHubResponse(200, [candidate])
+                    return response
+
+                self.peer.response_hook = change_list
+                observation = self.connector.observe(self.plan)
+                self.assertEqual(observation.status, "unknown")
+                self.assertIsNone(observation.pr_number)
+                self.assertFalse(any(call["path"].startswith(self.peer.prefix + "/pulls/")
+                                     for call in self.peer.calls))
+                self.assertTrue(all(call["method"] == "GET" for call in self.peer.calls))
+                self.assertEqual(self.peer.mutation_count, writes_before)
+
+    def test_observation_rejects_detail_drift_even_when_list_candidate_matches(self):
+        self.assertEqual(self.connector.publish(self.plan).status, "published")
+        writes_before = self.peer.mutation_count
+        changes = [
+            (("draft",), False), (("state",), "closed"), (("merged",), True),
+            (("maintainer_can_modify",), True), (("maintainer_can_modify",), None),
+            (("title",), "changed"), (("body",), "changed"),
+            (("html_url",), "https://attacker.invalid/pull/1"),
+        ]
+        for role in ("head", "base"):
+            changes.extend([
+                ((role, "ref"), "other"), ((role, "sha"), "b" * 40),
+                ((role, "repo", "id"), 999), ((role, "repo", "full_name"), "other/repository"),
+            ])
+        for keys, value in changes:
+            with self.subTest(keys=keys, value=value):
+                self.peer.calls.clear()
+
+                def change_detail(method, path, payload, response):
+                    if method == "GET" and path == self.peer.prefix + "/pulls/1":
+                        detail = deepcopy(response.data)
+                        target = detail
+                        for key in keys[:-1]:
+                            target = target[key]
+                        target[keys[-1]] = value
+                        return GitHubResponse(200, detail)
+                    return response
+
+                self.peer.response_hook = change_detail
+                self.assertEqual(self.connector.observe(self.plan).status, "unknown")
+                self.assertIn(self.peer.prefix + "/pulls/1", [call["path"] for call in self.peer.calls])
+                self.assertTrue(all(call["method"] == "GET" for call in self.peer.calls))
+                self.assertEqual(self.peer.mutation_count, writes_before)
+
+    def test_observation_cannot_substitute_another_pr_detail_for_the_candidate(self):
+        self.assertEqual(self.connector.publish(self.plan).status, "published")
+        writes_before = self.peer.mutation_count
+        self.peer.calls.clear()
+
+        def substitute(method, path, payload, response):
+            if method == "GET" and path == self.peer.prefix + "/pulls/1":
+                return GitHubResponse(200, {
+                    **response.data, "number": 2,
+                    "html_url": "https://github.com/example/project/pull/2",
+                })
+            return response
+
+        self.peer.response_hook = substitute
+        observation = self.connector.observe(self.plan)
+        self.assertEqual(observation.status, "unknown")
+        self.assertIsNone(observation.pr_number)
+        self.assertTrue(all(call["method"] == "GET" for call in self.peer.calls))
+        self.assertEqual(self.peer.mutation_count, writes_before)
 
     def test_receipts_closed_schema_and_invariants(self):
         result = self.connector.publish(self.plan)
