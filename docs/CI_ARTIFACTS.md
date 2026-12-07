@@ -84,6 +84,25 @@ The PR run tested GitHub's merge checkout; its HTTPS probe deliberately read
 the event's base SHA `7079d3f…`. The push HTTPS probe read `5439f2c…`. Neither
 read-only report establishes a provider write.
 
+### Verified PR-observer compatibility fix
+
+The fix `91b240bbe2b2d8e007e59383dcabdea55fab6c50` passed
+[push run 47758739431](https://github.com/volcano-code/AetherOS/actions/runs/47758739431)
+and [PR run 47758746178](https://github.com/volcano-code/AetherOS/actions/runs/47758746178),
+both on attempt 1 with **8/8 jobs successful**. Each Python 3.12/3.13 job passed
+**570 contracts**. Both runs also verified Hermes 12/11/9/12 checks, Docker's
+24 containment checks, Issue delivery's 20 checks and HTTPS's five checks/nine
+GETs/zero writes. The new four contracts cover PR-list/detail compatibility,
+invalid candidate identities, detail drift and candidate substitution.
+
+The PR checkout was the synthetic merge
+`a7d85f22b28181903dbbc7095d4f8b3bee31df5f`; its HTTPS probe still read the event's
+base `7079d3f…`. The push probe read `91b240b…`. These standard-CI runs remain
+separate from the live writer and the dedicated read-only observation below.
+Product PR #15 also passed its own [Cloud CI 47757130710](https://github.com/volcano-code/AetherOS/actions/runs/47757130710)
+on attempt 2 with all eight jobs successful; its Python 3.12 job passed 566
+contracts against the product change, before the observer fix.
+
 ## Separate one-shot live acceptance artifact
 
 [`github-live-acceptance.yml`](../.github/workflows/github-live-acceptance.yml)
@@ -119,11 +138,62 @@ the public artifact is a bounded status/digest record, not a complete recovery
 backup. Upload is attempted even after failure. Recreating a consumed launch
 branch is not an admitted retry and is outside any global exactly-once claim.
 
-### Recorded live partial attempt
+### 2026-12-07 live publication and original failed acceptance
+
+After owner confirmation of Actions PR-creation permission,
+[run 47756967424](https://github.com/volcano-code/AetherOS/actions/runs/47756967424)
+used a new owner-reviewed manifest/UUID and independent baseline, launch branch
+and approvals. It created [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15),
+but the subsequent read-only observer rejected a PR-list item missing the
+detail-only `maintainer_can_modify` field. The original overall `failed` result
+is preserved alongside delivery `published`, effect `succeeded` and observation
+`unknown`; these are different layers of evidence.
+
+The [original Actions artifact 16032641457](https://github.com/volcano-code/AetherOS/actions/runs/47756967424/artifacts/16032641457)
+contains the live report and runtime provenance. The unchanged full report is
+[phase1-4-1-live-acceptance-2026-12-07.json](evidence/phase1-4-1-live-acceptance-2026-12-07.json),
+with SHA-256
+`a070e5cdbf50ac2b7498bec8cb7e0f5038f5b4e65ac38989afefdb33dbc43b7e`.
+
+| Evidence | Actual observation |
+| --- | --- |
+| New reviewed attempt | Manifest UUID `abaa12c9-d08b-4837-a740-071b5cf11475`; launch `7ebcc08d82628ca769ebf5e07ec41ac6550ba0ad`; baseline `2c1cd55d17269f8a22b340e037ef7b5da0520d55`. |
+| Real execution | Historical defect reproduced in Docker; pinned Hermes edit completed; the same eight regressions passed in Docker. Both container terminations/removals confirmed. |
+| Provider traffic and journal | 77 requests: 72 GETs and five POSTs, all POSTs 201; zero automatic retries; ten journal events ending at `pull_request/after`. |
+| Product publication | Draft PR #15; delivery run `08887a79-3418-48bb-aac9-f10dbd00f6e9`; commit `6ebd520b5ecb24df5a47f51997a816d2a8fabd0f`; delivery `published`, effect `succeeded`. |
+| Original acceptance outcome | Overall `failed`; subsequent observation `unknown`; saved delivery remains `published`. The original report was not amended. |
+| Independent content readback | Real Git objects differ from the approved baseline only in `aetheros/harness/schema.py`, three insertions and one deletion, with the reviewed replacement digest. |
+
+### Separate read-only observation artifact
+
+The corrected observer fetches full PR detail before validating every approved
+property. [`github-observation.yml`](../.github/workflows/github-observation.yml)
+runs [`aetheros_github_observation_probe.py`](../scripts/aetheros_github_observation_probe.py)
+with only Contents/Pull requests read permissions. Its transport rejects
+non-GET methods and request payloads before delegation. It pins the unchanged
+original report and reviewed manifest, reconstructs the original plan, and
+requires the exact original plan/object identities before observing PR #15.
+
+[Run 47758799616](https://github.com/volcano-code/AetherOS/actions/runs/47758799616)
+passed on attempt 1 at `91b240b`: **23 GETs, all 200; zero writes; zero blocked
+requests; observation `matched`**. The artifact
+[`phase141-read-only-observation-47758799616`](https://github.com/volcano-code/AetherOS/actions/runs/47758799616/artifacts/16033481224)
+contains its `report.json`. The preserved
+[phase1-4-1-observation-2026-12-07.json](evidence/phase1-4-1-observation-2026-12-07.json)
+has SHA-256
+`092a45aa0f551db0645d095f44cea745a736c4bcb6a1f985b16a3bc5229d157c`.
+The plan digest is
+`37abbc6d0af234b308a68498540403101ef949017da509f52c076be4c3290458`.
+No private Ledger was accessed and no historical settlement was updated.
+This is a separate observation of the existing publication, not another writer
+attempt or a replacement for the original failed acceptance report.
+
+### Historical 2026-12-05 partial attempt
 
 [Run 47495055861](https://github.com/volcano-code/AetherOS/actions/runs/47495055861)
-reached actual PR creation, which returned **HTTP 403**. The acceptance and
-product effect remain **UNKNOWN**; successful live PR creation is not validated.
+reached actual PR creation, which returned **HTTP 403**. This historical
+acceptance and product effect remain **UNKNOWN**; that attempt did not validate
+successful live PR creation.
 The [original Actions artifact 15921799585](https://github.com/volcano-code/AetherOS/actions/runs/47495055861/artifacts/15921799585)
 contains the report and runtime provenance. The full sanitized report is also
 preserved as [phase1-4-1-live-acceptance.json](evidence/phase1-4-1-live-acceptance.json),
@@ -141,12 +211,12 @@ with file SHA-256
 
 The job logged effective Contents/Pull requests write and Issues read scopes.
 An additional repository/organization permission policy is a suspected reason
-for the 403; its actual setting value was not read. No settings, credentials or
-remote objects were automatically changed. A repository owner should inspect
-the relevant permission before authorizing a fresh manifest/UUID and separate
-approvals for any further attempt. The old run is not rerun or repaired.
-See [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence) for
-the complete source binding, provider identities and next-step boundary.
+for the 403; its actual setting value was not read by this run. No settings,
+credentials or partial remote objects were automatically changed. The owner
+later confirmed permission before the independent 2026-12-07 manifest/UUID and
+approvals. This old run and its partial branch were not rerun, repaired or
+deleted. See [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence)
+for the separate original outcomes, provider identities and observation.
 
 ## Compliance scope
 
