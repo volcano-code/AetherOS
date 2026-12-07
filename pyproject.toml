@@ -12,8 +12,17 @@ license = { text = "MIT" }
 authors = [{ name = "AetherOS Contributors" }]
 dependencies = []
 
+[project.optional-dependencies]
+web = ["uvicorn==0.55.0"]
+
+[project.scripts]
+aetheros-approval-credentials = "aetheros.approvals.cli:main"
+
 [tool.setuptools.packages.find]
 include = ["aetheros*"]
+
+[tool.setuptools.package-data]
+"aetheros.approvals" = ["static/*.html", "static/*.css", "static/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

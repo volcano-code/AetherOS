@@ -30,6 +30,7 @@ from aetheros.integrations.github import (
 from aetheros.ledger import EventAppend, GENESIS_HASH
 from aetheros.ledger.models import canonical_json, freeze_json, utc_timestamp
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
+from aetheros.security.decision import DecisionWritePlan
 from aetheros.tasks.orchestrator import TaskExecutionError, TaskExecutionUnknown
 from aetheros.tasks.github_issue import GitHubIssueService, validate_issue_reference
 from aetheros.tasks.test_execution import TestExecutionService
@@ -536,11 +537,16 @@ class GitHubDeliveryService:
         return [self._event(proposal.run_id, "github.decision_recorded", payload,
                             actor_id=approval.decided_by)]
 
-    def record_decision(self, proposal, approval) -> None:
+    def plan_decision(self, proposal, approval) -> DecisionWritePlan:
+        """Return guarded decision events without publishing or issuing authority."""
         events, heads = self._pending(proposal)
         pending = self._decision_events(proposal, approval, events)
-        if pending:
-            self.tasks.store.append_batch(pending, expected_heads=heads)
+        return DecisionWritePlan(tuple(pending), heads)
+
+    def record_decision(self, proposal, approval) -> None:
+        plan = self.plan_decision(proposal, approval)
+        if plan.events:
+            self.tasks.store.append_batch(plan.events, expected_heads=plan.expected_heads)
 
     def _guard(self, proposal, claim_head):
         if proposal.plan.connector_digest != self.connector.digest:

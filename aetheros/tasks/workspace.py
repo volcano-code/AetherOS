@@ -34,6 +34,7 @@ from aetheros.integrations.hermes.workspace_client import (
 from aetheros.ledger import EventAppend, GENESIS_HASH
 from aetheros.ledger.models import canonical_json, freeze_json
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
+from aetheros.security.decision import DecisionWritePlan
 from aetheros.tasks.models import Task, TaskState, transition
 from aetheros.tasks.orchestrator import (
     TaskExecutionError,
@@ -333,17 +334,22 @@ class WorkspaceTaskService:
         return self._event(proposal.task_id, "workspace.approval_decided", payload,
                            actor_id=approval.decided_by)
 
-    def record_decision(self, proposal, approval) -> None:
-        """Persist one exact decision without dispatching or claiming the task."""
+    def plan_decision(self, proposal, approval) -> DecisionWritePlan:
+        """Validate one exact decision and return its atomic write plan."""
         _, events, effect_hash = self._review_snapshot(proposal)
         event = self._decision_event(proposal, approval, events)
         if approval.status is ApprovalStatus.APPROVED:
             self._gateway(proposal.action).validate_approval(proposal.action, approval)
-        if event is not None:
-            self.tasks.store.append_batch([event], expected_heads={
-                self.tasks.stream_id(proposal.task_id): events[-1].event_hash,
-                proposal.action.stream_id: effect_hash,
-            })
+        return DecisionWritePlan(() if event is None else (event,), {
+            self.tasks.stream_id(proposal.task_id): events[-1].event_hash,
+            proposal.action.stream_id: effect_hash,
+        })
+
+    def record_decision(self, proposal, approval) -> None:
+        """Persist one exact decision without dispatching or claiming the task."""
+        plan = self.plan_decision(proposal, approval)
+        if plan.events:
+            self.tasks.store.append_batch(plan.events, expected_heads=plan.expected_heads)
 
     def execute(
         self, proposal: WorkspaceTaskProposal, approval: ApprovalRequest,

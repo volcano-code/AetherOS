@@ -23,6 +23,14 @@ dependencies = project.get("dependencies", [])
 if not isinstance(dependencies, list):
     raise SystemExit("[project].dependencies must be an array")
 
+optional = project.get("optional-dependencies", {})
+if not isinstance(optional, dict) or not all(
+    isinstance(name, str) and isinstance(values, list)
+    and all(isinstance(value, str) for value in values)
+    for name, values in optional.items()
+):
+    raise SystemExit("[project].optional-dependencies must contain dependency arrays")
+
 manifest = {
     "project": project["name"],
     "version": project["version"],
@@ -30,6 +38,7 @@ manifest = {
     "license": project["license"],
     "runtime_dependencies": sorted(dependencies),
     "runtime_dependency_count": len(dependencies),
+    "optional_runtime_dependencies": {name: sorted(values) for name, values in optional.items()},
 }
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
