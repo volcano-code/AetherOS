@@ -92,6 +92,12 @@ server was included in the successful dependency audit and package checks.
 [Phase 1.5 verification](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification)
 preserves the reports and their exact scope.
 
+The refined UI at `445fd2d` also passed [push](https://github.com/volcano-code/AetherOS/actions/runs/47784203751)
+and [PR](https://github.com/volcano-code/AetherOS/actions/runs/47784215164) CI,
+both 9/9 jobs. Its 13 browser checks additionally verify complete expandable
+technical details and accurate historical-decision wording. See the
+[actual screenshot and immutable evidence](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md#reviewed-ui-follow-up).
+
 Another CI job runs five production HTTPS checks with nine GET requests,
 including Issue #13, using only Contents/Issues read permissions. The historical
 Phase 1.4.1

@@ -1,0 +1,93 @@
+{
+  "artifact_zip_sha256": {
+    "16042384740": "766a46c2a66ef73a836f5a5bfe0bdb97893f6ee0aaafec08e53bc172db611475",
+    "16043272465": "455888b07ee734057ad0b9569b5154743f083aefa947c5000ae47c7b2910362e",
+    "16043655527": "4b845f03e46cda472f217ede335dcdd91ac07c7d182d623d525fcd6f585b7799"
+  },
+  "preserved_files": [
+    {
+      "file": "phase1-5-browser-initial-2026-12-07.json",
+      "sha256": "5f694c3b8a14ee872e1d4a05154da9b25fa85c1264b39a41606810a37feb3f9e",
+      "source_artifact_id": 16043655527,
+      "source_run_id": 47782197694
+    },
+    {
+      "file": "phase1-5-authenticated-delivery-2026-12-07.json",
+      "sha256": "8a7ac7e73c293afc583b2a6708b1b4a9af7309cfe199bc926560974546a1a4cc",
+      "source_artifact_id": 16043272465,
+      "source_run_id": 47782197694
+    },
+    {
+      "file": "phase1-5-isolated-tests-2026-12-07.json",
+      "sha256": "e0f6d1123e68d0fb82cae6f448283959b7c5a1675042720b8eba086a9140ceeb",
+      "source_artifact_id": 16043272465,
+      "source_run_id": 47782197694
+    },
+    {
+      "file": "phase1-5-runtime-provenance-2026-12-07.json",
+      "sha256": "f206624bf3023b5bebeac7b8e0e307899f60cb4bf941363c976b31b03f1a9c39",
+      "source_artifact_id": 16043272465,
+      "source_run_id": 47782197694
+    },
+    {
+      "file": "phase1-5-browser-reviewed-ui-2026-12-07.json",
+      "sha256": "9ed985cdf53309d88dd9a26b5053fd2d0fd41808ea5fb235d1cd5b5a01af0721",
+      "source_artifact_id": 16042384740,
+      "source_run_id": 47784215164
+    },
+    {
+      "file": "phase1-5-approval-console-2026-12-07.png",
+      "sha256": "b5234c6de3b8d2e24d33e742840f44d674158f0f11c99cb47a942c57168af2e0",
+      "source_artifact_id": 16042384740,
+      "source_run_id": 47784215164
+    }
+  ],
+  "runs": [
+    {
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "6141deb7a923465dd340b1a0dda632876978c543",
+      "jobs_succeeded": 9,
+      "run_id": 47782146025
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "6141deb7a923465dd340b1a0dda632876978c543",
+      "jobs_succeeded": 9,
+      "run_id": 47782197694
+    },
+    {
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "445fd2d40e852c6b97321061dd27c398ee80452f",
+      "jobs_succeeded": 9,
+      "run_attempt": 1,
+      "run_id": 47784203751
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "445fd2d40e852c6b97321061dd27c398ee80452f",
+      "jobs_succeeded": 9,
+      "run_attempt": 1,
+      "run_id": 47784215164
+    }
+  ],
+  "scope": "Phase 1.5 authenticated approval workbench; immutable CI evidence index",
+  "scope_boundaries": {
+    "browser": "Real HTTP/Chromium against synthetic workspace reviews; execution-denying demo host; no model/provider calls.",
+    "capability_and_fault_case_decisions": "trusted_host_receipts",
+    "execution_chain": "Actual pinned Hermes worker and Docker tests; three successful decisions use in-process credentials/Inbox; simulated GitHub provider.",
+    "historical_failed_unknown_reports_rewritten": false,
+    "new_live_product_github_publication": false
+  },
+  "screenshot": {
+    "capture_stage": "after approval, before denial; later denial is checked in the same browser run",
+    "file": "phase1-5-approval-console-2026-12-07.png",
+    "height": 1437,
+    "synthetic_content": true,
+    "width": 1440
+  },
+  "version": 1
+}

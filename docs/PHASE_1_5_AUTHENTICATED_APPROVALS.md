@@ -257,8 +257,36 @@ The initial screenshot was inspected: Chinese text, complete diff and inert
 untrusted markup rendered correctly. Its expanded internal metadata and a status
 label that could be mistaken for current execution state motivated a UI follow-up:
 show decision-relevant content first, retain full technical verification on demand,
-and describe only the approval operation's lack of dispatch. Its browser evidence
-is recorded separately after that follow-up, rather than rewriting this run.
+and describe only the approval operation's lack of dispatch.
+
+### Reviewed UI follow-up
+
+The UI follow-up `445fd2d40e852c6b97321061dd27c398ee80452f` passed
+[push run 47784203751](https://github.com/volcano-code/AetherOS/actions/runs/47784203751)
+and [PR run 47784215164](https://github.com/volcano-code/AetherOS/actions/runs/47784215164),
+both on attempt 1 with **9/9 jobs successful** and 629 contracts on each Python
+interpreter. The real browser again passed all 13 checks, now also asserting the
+complete primary diff/goal/path, default-collapsed technical verification,
+expandable original content and exact request bindings, and the corrected
+approve/deny/history status wording. Actual Docker checks remained 24/24 and
+authenticated delivery remained 23/23.
+
+The [separate browser report](evidence/phase1-5-browser-reviewed-ui-2026-12-07.json)
+and the exact 1440×1437 screenshot below come from PR run 47784215164's
+[artifact 16042384740](https://github.com/volcano-code/AetherOS/actions/runs/47784215164/artifacts/16042384740).
+Its ZIP SHA-256 is
+`766a46c2a66ef73a836f5a5bfe0bdb97893f6ee0aaafec08e53bc172db611475`;
+the screenshot SHA-256 is
+`b5234c6de3b8d2e24d33e742840f44d674158f0f11c99cb47a942c57168af2e0`.
+Both hashes were verified. The [evidence index](evidence/phase1-5-ci-evidence-2026-12-07.json)
+records source commits/runs/artifacts and every preserved file digest.
+
+![Actual Chromium approval workbench, synthetic reviewed content](evidence/phase1-5-approval-console-2026-12-07.png)
+
+This screenshot was captured after approval and before denial, so its counters
+show one pending, one approved and zero denied. The same run subsequently
+verified denial, logout, owner switching and restart readback. The initial report
+remains separate and unchanged.
 
 The clean wheel job reads the three packaged static assets from outside the
 checkout. Dependency/license/SBOM checks install the optional web server as well

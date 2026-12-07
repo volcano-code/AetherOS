@@ -105,8 +105,18 @@ SHA-256 digests:
 
 Preserved reports and the browser/in-process/live-provider scope distinctions
 are in [Phase 1.5 verification](PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification).
-The initial screenshot belongs to this exact run; the later UI layout/status
-follow-up is validated separately rather than changing the original artifact.
+The initial screenshot belongs to this exact run. UI follow-up `445fd2d` passed
+[push 47784203751](https://github.com/volcano-code/AetherOS/actions/runs/47784203751)
+and [PR 47784215164](https://github.com/volcano-code/AetherOS/actions/runs/47784215164),
+both 9/9 jobs on attempt 1, with the same 629 contracts per Python interpreter,
+13 browser, 23 authenticated-delivery and 24 Docker checks. Its new
+[approval artifact 16042384740](https://github.com/volcano-code/AetherOS/actions/runs/47784215164/artifacts/16042384740)
+has ZIP SHA-256
+`766a46c2a66ef73a836f5a5bfe0bdb97893f6ee0aaafec08e53bc172db611475`.
+The [browser report](evidence/phase1-5-browser-reviewed-ui-2026-12-07.json),
+[actual screenshot](evidence/phase1-5-approval-console-2026-12-07.png) and
+[file-digest index](evidence/phase1-5-ci-evidence-2026-12-07.json) are retained in
+the repository; none replaces the earlier report.
 
 ### Verified Phase 1.4.1 standard CI
 
