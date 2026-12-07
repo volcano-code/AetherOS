@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "acceptance_id": "abaa12c9-d08b-4837-a740-071b5cf11475",
+  "repository_full_name": "volcano-code/AetherOS",
+  "repository_id": 1462425511,
+  "actor_id": 218069880,
+  "base_branch": "acceptance/phase141-baseline-abaa12c9-d08b-4837-a740-071b5cf11475",
+  "base_sha": "2c1cd55d17269f8a22b340e037ef7b5da0520d55",
+  "issue_number": 13,
+  "issue_digest": "a9cc7df02a8023ab0f67a443fa740275f5ad11dad6acca0919f150128cb18632",
+  "source_path": "aetheros/harness/schema.py",
+  "source_before_sha256": "6525c08cd3301e6ed9961cef3128cb2a8eed40f6eeabdb6a3da31beecce3e2e5",
+  "replacement": "\"\"\"Data-only, deeply immutable Harness specs; candidate content is never executed.\"\"\"\n\nfrom collections.abc import Mapping\nfrom dataclasses import dataclass, field\nimport hashlib\nimport json\nfrom types import MappingProxyType\nfrom typing import Any\n\n\ndef _freeze(value: Any) -> Any:\n    if isinstance(value, Mapping):\n        if not all(isinstance(key, str) for key in value):\n            raise TypeError(\"Harness policy keys must be strings\")\n        return MappingProxyType({key: _freeze(item) for key, item in value.items()})\n    if isinstance(value, (list, tuple)):\n        return tuple(_freeze(item) for item in value)\n    if isinstance(value, set):\n        return frozenset(_freeze(item) for item in value)\n    if value is None or isinstance(value, (str, int, float, bool)):\n        return value\n    raise TypeError(f\"unsupported Harness value type: {type(value).__name__}\")\n\n\ndef _thaw(value: Any) -> Any:\n    if isinstance(value, Mapping):\n        return {k: _thaw(v) for k, v in value.items()}\n    if isinstance(value, (tuple, frozenset)):\n        items = [_thaw(v) for v in value]\n        return sorted(items, key=repr) if isinstance(value, frozenset) else items\n    return value\n\n\ndef canonical_digest(value: Any) -> str:\n    payload = json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False)\n    return hashlib.sha256(payload.encode(\"utf-8\")).hexdigest()\n\n\n@dataclass(frozen=True, slots=True)\nclass HarnessSpec:\n    name: str\n    system_prompt: str\n    tool_policy: Mapping[str, Any] = field(default_factory=dict)\n    memory_policy: Mapping[str, Any] = field(default_factory=dict)\n    skill_refs: tuple[str, ...] = ()\n    subagent_policy: Mapping[str, Any] = field(default_factory=dict)\n    workflow_policy: Mapping[str, Any] = field(default_factory=dict)\n    model_route: str = \"approved-default\"\n\n    def __post_init__(self) -> None:\n        if not self.name.strip():\n            raise ValueError(\"Harness name must be non-empty\")\n        if not self.system_prompt.strip():\n            raise ValueError(\"system_prompt must be non-empty\")\n        if not self.model_route.strip():\n            raise ValueError(\"model_route must be non-empty\")\n        for name in (\"tool_policy\", \"memory_policy\", \"subagent_policy\", \"workflow_policy\"):\n            object.__setattr__(self, name, _freeze(getattr(self, name)))\n        object.__setattr__(self, \"skill_refs\", tuple(self.skill_refs))\n\n    def to_dict(self) -> dict[str, Any]:\n        return {\n            \"name\": self.name,\n            \"system_prompt\": self.system_prompt,\n            \"tool_policy\": _thaw(self.tool_policy),\n            \"memory_policy\": _thaw(self.memory_policy),\n            \"skill_refs\": list(self.skill_refs),\n            \"subagent_policy\": _thaw(self.subagent_policy),\n            \"workflow_policy\": _thaw(self.workflow_policy),\n            \"model_route\": self.model_route,\n        }\n\n    @property\n    def digest(self) -> str:\n        return canonical_digest(self.to_dict())\n",
+  "replacement_sha256": "1a1d67d52622d45ddd2708b6ffc38218a008e8c60b72e96be659afbc1eebccf4",
+  "selected_files": [
+    {
+      "path": "aetheros/__init__.py",
+      "sha256": "3cc1cb27df5031e186046383ef0c2b5cbbdb651d4aee2da0d858766ebf0032cf"
+    },
+    {
+      "path": "aetheros/harness/__init__.py",
+      "sha256": "18f6dfa710c5991b561566737b98dcc26b95b201687ee4d9750c7cb77f631b2a"
+    },
+    {
+      "path": "aetheros/harness/schema.py",
+      "sha256": "6525c08cd3301e6ed9961cef3128cb2a8eed40f6eeabdb6a3da31beecce3e2e5"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_harness_policy_keys.py",
+      "sha256": "aa9da7a2ae11dd0eed07b418750dca9ea87850c0cfc93dd4a94289bc53be06ea"
+    }
+  ],
+  "title": "fix: reject non-string Harness policy keys [governed acceptance]",
+  "body": "## Reviewed correction\n\nReject non-string Harness policy keys recursively instead of silently converting keys and losing entries. Valid string-key policies retain their canonical digest and deep immutability.\n\nThe acceptance parent preserves the actual affected schema from `7079d3f086fe0b214f53a52583dddd8b2f0719ae` and adds the regression suite. The exact same eight tests must reproduce the defect before the change and pass after it in isolated Docker execution. The only product change is `aetheros/harness/schema.py`.\n\nThis draft is generated by the AetherOS production GitHub delivery service following a real pinned-Hermes edit and a separately approved Docker test run. The proposal and individual approval receipts are prepared by the trusted host from the reviewed acceptance manifest; no language model or authenticated approval UI is claimed. Keep this PR draft and unmerged.\n\nSource before SHA-256: `6525c08cd3301e6ed9961cef3128cb2a8eed40f6eeabdb6a3da31beecce3e2e5`\n\nApproved replacement SHA-256: `1a1d67d52622d45ddd2708b6ffc38218a008e8c60b72e96be659afbc1eebccf4`\n\nThis is a fresh owner-authorized acceptance after the repository owner confirmed enabling the Actions PR-creation setting on 2026-12-07. The previous delivery 93eaec40-407a-4ec9-b6f1-ee1b119bb6dd remains UNKNOWN; its report and remote objects are retained. This execution has a new manifest, baseline, launch identity and independent approval receipts.",
+  "commit_message": "fix: reject non-string Harness policy keys",
+  "author_name": "AetherOS Acceptance",
+  "author_email": "aetheros-acceptance@users.noreply.github.com"
+}

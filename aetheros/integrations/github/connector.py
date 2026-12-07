@@ -941,10 +941,22 @@ class GitHubConnector:
                     status = "diverged"
                 else:
                     self._verify_commit(self._commit(plan.commit_sha), plan)
-                    number, url = self._verify_pr(prs[0], plan)
-                    detail = self._request("GET", "/pulls/" + str(number))
-                    if self._verify_pr(detail, plan) != (number, url):
+                    # GitHub list responses omit detail-only fields such as
+                    # maintainer_can_modify. Use the candidate only to select
+                    # a fixed-repository detail GET; verify every approved
+                    # property against that complete response below.
+                    candidate = prs[0]
+                    candidate_number = candidate.get("number") if isinstance(candidate, Mapping) else None
+                    if type(candidate_number) is not int or candidate_number < 1:
+                        raise GitHubError("invalid_github_pr_candidate")
+                    candidate_url = f"https://github.com/{self.repository_full_name}/pull/{candidate_number}"
+                    if candidate.get("html_url") != candidate_url:
+                        raise GitHubError("invalid_github_pr_candidate")
+                    detail = self._request("GET", "/pulls/" + str(candidate_number))
+                    verified = self._verify_pr(detail, plan)
+                    if verified != (candidate_number, candidate_url):
                         raise GitHubError("github_pr_changed")
+                    number, url = verified
                     self._base_current(plan)
                     if self._ref(plan.head_branch) != plan.commit_sha:
                         raise GitHubError("github_head_changed")

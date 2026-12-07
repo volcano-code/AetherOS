@@ -1,0 +1,621 @@
+{
+  "acceptance_id": "abaa12c9-d08b-4837-a740-071b5cf11475",
+  "actions": {
+    "ref": "refs/heads/acceptance/phase141-live-abaa12c9-d08b-4837-a740-071b5cf11475",
+    "run_attempt": 1,
+    "run_id": "47756967424",
+    "sha": "7ebcc08d82628ca769ebf5e07ec41ac6550ba0ad",
+    "url": "https://github.com/volcano-code/AetherOS/actions/runs/47756967424"
+  },
+  "actor_id": 218069880,
+  "approval_authority": "fixed owner manifest and independent trusted-host decisions",
+  "automatic_write_retries": 0,
+  "backend_digest": "0de3007cd48527d47e75643009f5c25292308ca6f9edab2762e43eca4eaf180b",
+  "base_branch": "acceptance/phase141-baseline-abaa12c9-d08b-4837-a740-071b5cf11475",
+  "base_sha": "2c1cd55d17269f8a22b340e037ef7b5da0520d55",
+  "base_tree_sha": "f893e757227976bee6481e486d01dc3dcdfcf1c1",
+  "baseline_regression": {
+    "backend_digest": "0de3007cd48527d47e75643009f5c25292308ca6f9edab2762e43eca4eaf180b",
+    "cleanup_confirmed": true,
+    "container_id": "71d1060836480b8f722a5e60aede9f639714bf7a56eaded8a6c1711df7807ab3",
+    "exit_code": 1,
+    "image_id": "sha256:ab7bfecb894b74ce36d9775a4c2840a265be8378b012643911f866b70a97fa8d",
+    "reason_code": "command_failed",
+    "run_id": "011d125f-f393-43b7-a9b6-4dcb5428114e",
+    "snapshot_digest": "99a26640b8491ccf9a33591971c4755ca1e431f729b69ce8e2117ee9dba65acc",
+    "status": "failed",
+    "stderr_sha256": "d97bf09511f8f5ed9aa0c97a1276e680ffc3886ec8d8689b31ef2eee7b5cf055",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "termination_confirmed": true
+  },
+  "delivery": {
+    "action_digest": "sha256:f4bd9e593db22ae88ebf2fe4f869a41918d431542a6d695893af59c5eae1fe51",
+    "base_commit_sha": "2c1cd55d17269f8a22b340e037ef7b5da0520d55",
+    "blob_sha": "199e444cbd51c2b6404012279eb6f467bf2f7f95",
+    "body_sha256": "fa58044e9cc49567faf54278a3dfcc03b4234725378018607ec5d49a475168fb",
+    "commit_message_sha256": "330aa867bbefdd71fc1d281612dcba54e555f44d0c97857ac9489f7d362c1cc4",
+    "commit_sha": "6ebd520b5ecb24df5a47f51997a816d2a8fabd0f",
+    "effect_status": "succeeded",
+    "evidence_digest": "02b43030b9238b727f0a220b3dafd442b5ddcf2cbca4bfe70f57e83ebf95fa05",
+    "head_branch": "aetheros/pr-08887a79-3418-48bb-aac9-f10dbd00f6e9",
+    "last_phase": "after",
+    "last_stage": "pull_request",
+    "plan_digest": "37abbc6d0af234b308a68498540403101ef949017da509f52c076be4c3290458",
+    "progress_events": 10,
+    "progress_head": "ca798c8f1c74854fb878a17eee93b2cf89c686b59de6fae267c23089a58668b2",
+    "publication": {
+      "commit_sha": "6ebd520b5ecb24df5a47f51997a816d2a8fabd0f",
+      "head_branch": "aetheros/pr-08887a79-3418-48bb-aac9-f10dbd00f6e9",
+      "pr_number": 15,
+      "pr_url": "https://github.com/volcano-code/AetherOS/pull/15",
+      "reason_code": "verified_draft",
+      "run_id": "08887a79-3418-48bb-aac9-f10dbd00f6e9",
+      "stage": "verify",
+      "status": "published",
+      "tree_sha": "9ce626d06083237dfc4dd11cf6756a741cac5d4a"
+    },
+    "review_digest": "692f2922c1ac90a23784c80498820792405254b4070dc69162d41a45c14971cb",
+    "run_id": "08887a79-3418-48bb-aac9-f10dbd00f6e9",
+    "status": "published",
+    "status_after_observation": "published",
+    "title_sha256": "4f6324d14aea0dfeefb5a14182fdba17bf947fdf73eab0acb3c57d4e8904b28a",
+    "tree_sha": "9ce626d06083237dfc4dd11cf6756a741cac5d4a"
+  },
+  "edit": {
+    "action_digest": "sha256:f0290f81bb6f54deecfbbe90cf6c7913ddebd53f6a0b3653b55c36876b8e0e83",
+    "effect_id": "b4f2c637-8261-4975-b50b-eececb323adb",
+    "status": "completed"
+  },
+  "github_provider_simulated": false,
+  "global_exactly_once_claimed": false,
+  "harness_digest": "a4b55314019c51727103894c255cf1f96cc6c396d75db39271f099c99896b11a",
+  "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+  "http": [
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 404,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "POST",
+      "stage": "blob",
+      "status": 201,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "POST",
+      "stage": "tree",
+      "status": 201,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "POST",
+      "stage": "commit",
+      "status": 201,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 404,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "POST",
+      "stage": "branch",
+      "status": 201,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "issue_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "POST",
+      "stage": "pull_request",
+      "status": 201,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    },
+    {
+      "method": "GET",
+      "stage": "repository_read",
+      "status": 200,
+      "transport_error": false
+    }
+  ],
+  "issue": {
+    "binding_digest": "d6a7de812b50bd2c86dc9316dc694bf71fff12f62afddb85f6ad74a0448f12ed",
+    "digest": "a9cc7df02a8023ab0f67a443fa740275f5ad11dad6acca0919f150128cb18632",
+    "id": 6808315308,
+    "ledger_head": "78abacd81b5d09ed329b035fb96d92cd68bf4cba505360618238621d8b7ab26f",
+    "number": 13,
+    "url": "https://github.com/volcano-code/AetherOS/issues/13"
+  },
+  "issue_digest": "a9cc7df02a8023ab0f67a443fa740275f5ad11dad6acca0919f150128cb18632",
+  "issue_number": 13,
+  "llm_generated_proposal": false,
+  "manifest_digest": "23c3c12ffbd582c0c676fa0289f2e9fc78d2d38b947ed3e8404b4736a0b48e6e",
+  "observation": {
+    "commit_sha": "6ebd520b5ecb24df5a47f51997a816d2a8fabd0f",
+    "head_branch": "aetheros/pr-08887a79-3418-48bb-aac9-f10dbd00f6e9",
+    "pr_number": null,
+    "pr_url": null,
+    "run_id": "08887a79-3418-48bb-aac9-f10dbd00f6e9",
+    "status": "unknown",
+    "tree_sha": "9ce626d06083237dfc4dd11cf6756a741cac5d4a"
+  },
+  "phase": "completed",
+  "private_ledger_uploaded": false,
+  "pull_request_http_status": 201,
+  "python_version": "3.14.10",
+  "real_github_write_attempts": 5,
+  "replacement_sha256": "1a1d67d52622d45ddd2708b6ffc38218a008e8c60b72e96be659afbc1eebccf4",
+  "repository": "volcano-code/AetherOS",
+  "repository_id": 1462425511,
+  "runtime_provenance": {
+    "architecture": "amd64",
+    "base_image_id": "sha256:fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64",
+    "base_repo_digest": "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+    "base_tag_for_ci_sampling": "python:3.13-slim-bookworm",
+    "cross_run_image_pin_claimed": false,
+    "image_id": "sha256:ab7bfecb894b74ce36d9775a4c2840a265be8378b012643911f866b70a97fa8d",
+    "os": "linux",
+    "source_recipe": "scripts/ci/test-runtime.Dockerfile",
+    "source_recipe_sha256": "b81cfd5e074565c1d3a0d36af27aff05d26fadb815e2a643cee865197b329f8a"
+  },
+  "selected_files": [
+    {
+      "path": "aetheros/__init__.py",
+      "sha256": "3cc1cb27df5031e186046383ef0c2b5cbbdb651d4aee2da0d858766ebf0032cf"
+    },
+    {
+      "path": "aetheros/harness/__init__.py",
+      "sha256": "18f6dfa710c5991b561566737b98dcc26b95b201687ee4d9750c7cb77f631b2a"
+    },
+    {
+      "path": "aetheros/harness/schema.py",
+      "sha256": "6525c08cd3301e6ed9961cef3128cb2a8eed40f6eeabdb6a3da31beecce3e2e5"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_harness_policy_keys.py",
+      "sha256": "aa9da7a2ae11dd0eed07b418750dca9ea87850c0cfc93dd4a94289bc53be06ea"
+    }
+  ],
+  "source_before_sha256": "6525c08cd3301e6ed9961cef3128cb2a8eed40f6eeabdb6a3da31beecce3e2e5",
+  "source_histories_preserved": true,
+  "status": "failed",
+  "task_id": "3df93300-cb7e-48d2-901a-568c3bbeec71",
+  "tests": {
+    "action_digest": "sha256:5917ffc1a86a6ce263deb48e37b1fd76607a71c222a6de3fc1425608bd1dd6ec",
+    "backend_digest": "0de3007cd48527d47e75643009f5c25292308ca6f9edab2762e43eca4eaf180b",
+    "cleanup_confirmed": true,
+    "container_id": "01dfdfb2e15be3ecb50a17a13d84e14b3399d446516051d60335141e8106fd71",
+    "evidence_digest": "aa696aca6bfc7ede22d0c9a7cc333f378d75d0c0a36118673ece0eb29cf19aaa",
+    "exit_code": 0,
+    "image_id": "sha256:ab7bfecb894b74ce36d9775a4c2840a265be8378b012643911f866b70a97fa8d",
+    "reason_code": "command_completed",
+    "revision": "368a435c3a68d5430ef3bbcd39cc01cf83bd44887b5a780bed12891f246a9ea9",
+    "run_id": "4ea1e680-98af-4be8-a7dc-5d9fff2e7d32",
+    "snapshot_digest": "b8284441612ed5884ad4cf2dc168b5e2f259e7412a96ec6ea49f7e527e538355",
+    "status": "passed",
+    "stderr_sha256": "c6352adff70a6982c739a1cd77bbb43d2425eefd2dc2112b92b0ceebf2a6ca31",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "termination_confirmed": true
+  },
+  "version": 1
+}

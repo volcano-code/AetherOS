@@ -233,6 +233,11 @@ class GitHubFixture:
                             + ":" + self.pulls[number]["head"]["ref"])
                         and (base is None or base == self.pulls[number]["base"]["ref"])
                         and (state == "all" or state == self.pulls[number]["state"])]
+            # Real GitHub list entries are summaries. Publication and detail
+            # responses below retain these fields for strict final validation.
+            for pull in selected:
+                pull.pop("maintainer_can_modify", None)
+                pull.pop("merged", None)
             per_page = int(query.get("per_page", [30])[0])
             page = int(query.get("page", [1])[0])
             return GitHubResponse(200, selected[(page - 1) * per_page:page * per_page])
