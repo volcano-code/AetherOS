@@ -1,0 +1,405 @@
+{
+  "action_decision_boundary": "in_process_credential_and_inbox",
+  "capability_decision_boundary": "trusted_host_receipts",
+  "checks": [
+    "exact_pinned_hermes_source",
+    "fresh_process_restores_exact_grant_and_session_pin",
+    "recovery_and_execution_do_not_append_admission_events",
+    "original_authenticated_action_decision_consumed",
+    "real_hermes_edit_consumes_one_permit",
+    "completed_action_does_not_replay",
+    "resident_registry_observes_independent_process_revocation",
+    "existing_restored_service_rejects_revocation_before_claim",
+    "fresh_consumer_cannot_reauthorize_revoked_pin",
+    "unreviewed_manifest_cannot_be_pinned",
+    "new_version_review_does_not_migrate_existing_session",
+    "migration_requires_exact_old_pin_and_target_grant_binding",
+    "version_migration_invalidates_original_prepared_action",
+    "same_digest_regrant_does_not_revive_old_pin",
+    "explicit_same_digest_repin_has_new_admission_generation",
+    "same_digest_repin_cannot_revive_original_prepared_action",
+    "missing_session_pin_cannot_prepare_or_self_admit"
+  ],
+  "checks_passed": 17,
+  "consumer_admission_mutations": 0,
+  "credential_values_in_report": false,
+  "docker_invocations": 0,
+  "full_hermes_suite_run": false,
+  "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+  "http_approval_exercised": false,
+  "inflight_revocation_cancellation_claimed": false,
+  "live_provider_calls": 0,
+  "model_calls": 0,
+  "observed_at": "2026-12-08T07:02:03.559591+00:00",
+  "parent_pid": 2728,
+  "python_version": "3.14.10",
+  "real_github_writes": 0,
+  "revocation_boundary": "before workspace claim and permit consumption",
+  "scenarios": [
+    {
+      "checks": [
+        "fresh_process_restores_exact_grant_and_session_pin",
+        "recovery_and_execution_do_not_append_admission_events",
+        "original_authenticated_action_decision_consumed",
+        "real_hermes_edit_consumes_one_permit",
+        "completed_action_does_not_replay"
+      ],
+      "producer": {
+        "action_digest": "sha256:458c3e2a0e9b4be1e18753d992ff4596101d7378f7ec67fc36bc198ecffd7c2a",
+        "admission": {
+          "binding_digest": "05059ffe8e31a276463503dc8f6730547d456e8bab863b61e7a697db4c18d7da",
+          "heads": {
+            "capability-pin:v1:8cb4ea9e91feac031ca5e2ddf84741e8693cccbafc7a5b0368689ad12efbd584": "77e74b3d97c03996a3ab15baf209f4942977b46fee9a854f6f3faa80ac78ff6e",
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": "fa5061248082b5ca2b0f5a5ea982cf14e2f8af6f49b3969798e93b7560ed36fe",
+            "capability-trust:v1:07562a308ecb5f4d32b2e0b05c07451b4c7c490b059b45faa56dd86b31f265ac": "04f12f40ed48410f2699d79c7b45e2af78985416da2b97b89d6971eef417eb93"
+          },
+          "history": {
+            "capability-pin:v1:8cb4ea9e91feac031ca5e2ddf84741e8693cccbafc7a5b0368689ad12efbd584": {
+              "events": 1,
+              "head": "77e74b3d97c03996a3ab15baf209f4942977b46fee9a854f6f3faa80ac78ff6e"
+            },
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": {
+              "events": 1,
+              "head": "fa5061248082b5ca2b0f5a5ea982cf14e2f8af6f49b3969798e93b7560ed36fe"
+            },
+            "capability-trust:v1:07562a308ecb5f4d32b2e0b05c07451b4c7c490b059b45faa56dd86b31f265ac": {
+              "events": 1,
+              "head": "04f12f40ed48410f2699d79c7b45e2af78985416da2b97b89d6971eef417eb93"
+            }
+          },
+          "manifest_digest": "53c82105903eca842413ac118903c76dc4974da87ed9c6b76e3788f06ec82eda",
+          "owner_id": "capability-probe-owner",
+          "plugin_id": "aetheros.workspace",
+          "session_id": "registry-worker:3a39470d-c2d1-47de-994d-ccc151f4dd46",
+          "version": "1"
+        },
+        "admission_digest": "05059ffe8e31a276463503dc8f6730547d456e8bab863b61e7a697db4c18d7da",
+        "artifact_digest": "b9b714bdbc12094d646f12d5f807fa09d948dbd22c7875510b69ab9e5f57f5ff",
+        "decision_id": "a41564b0-d9b1-4dee-a283-9cdc665214a4",
+        "effect_id": "58dc6e00-bbb4-4607-b0f7-baba11b96b21",
+        "pid": 2751,
+        "receipt_digest": "960a2f31805b982db84850f27d1f7068f5bcda0fd533640856d1502d6e0f4419",
+        "review_id": "5a0f709c-b217-4763-8395-dd1660701ded",
+        "stage": "produce",
+        "status": "passed",
+        "task_id": "7f257c9a-69bc-4e2b-a3de-084903f77271",
+        "worker_invocations": 0
+      },
+      "scenario": "fresh-process",
+      "stages": [
+        {
+          "authenticated_action_receipt_verified": true,
+          "authority_history_unchanged": true,
+          "checks": [
+            "fresh_process_restores_exact_grant_and_session_pin",
+            "recovery_and_execution_do_not_append_admission_events",
+            "original_authenticated_action_decision_consumed",
+            "real_hermes_edit_consumes_one_permit",
+            "completed_action_does_not_replay"
+          ],
+          "durable_dispatches": 1,
+          "effect_state": "succeeded",
+          "pid": 2752,
+          "stage": "consume",
+          "status": "passed",
+          "task_state": "completed",
+          "worker_invocations": 1
+        }
+      ]
+    },
+    {
+      "checks": [
+        "resident_registry_observes_independent_process_revocation",
+        "existing_restored_service_rejects_revocation_before_claim",
+        "fresh_consumer_cannot_reauthorize_revoked_pin"
+      ],
+      "producer": {
+        "action_digest": "sha256:a8175ca43eea4a4fc2adbe975fd4541879e72d1e07f5bc2c86b3ed884b4ab473",
+        "admission": {
+          "binding_digest": "c879c9abd23614658876abefff830a3d580d4a6181777c70f7a5302612a01b9e",
+          "heads": {
+            "capability-pin:v1:db49232e7bbfef30eabc03b20c98c8c8cad08d281186e8ea662ab780cc8dfb4c": "a4eb471e016c04c8620b83edf2c28e70680bc47fbe962277429c9178043efcfd",
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": "3cbbfc5803dfa32588d2979fd84d8c4644ac14393f5b0aff779eeb1ba76b9eed",
+            "capability-trust:v1:ac587608d62e467dabdbb27d5458ed05dd534931eb791d7e055bdcb7e30861aa": "a34252ecf4430f03b334e7da6da9dffa5d5602a71067ceb57bd14ff471a9534e"
+          },
+          "history": {
+            "capability-pin:v1:db49232e7bbfef30eabc03b20c98c8c8cad08d281186e8ea662ab780cc8dfb4c": {
+              "events": 1,
+              "head": "a4eb471e016c04c8620b83edf2c28e70680bc47fbe962277429c9178043efcfd"
+            },
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": {
+              "events": 1,
+              "head": "3cbbfc5803dfa32588d2979fd84d8c4644ac14393f5b0aff779eeb1ba76b9eed"
+            },
+            "capability-trust:v1:ac587608d62e467dabdbb27d5458ed05dd534931eb791d7e055bdcb7e30861aa": {
+              "events": 1,
+              "head": "a34252ecf4430f03b334e7da6da9dffa5d5602a71067ceb57bd14ff471a9534e"
+            }
+          },
+          "manifest_digest": "b2ca3a4b3f27d3be860fdbc5b9c8e0e44690b7c2fe4ddb7e2fa82b13ea86b058",
+          "owner_id": "capability-probe-owner",
+          "plugin_id": "aetheros.workspace",
+          "session_id": "registry-worker:2d00ec14-2e12-4348-a347-1a2d6a95df33",
+          "version": "1"
+        },
+        "admission_digest": "c879c9abd23614658876abefff830a3d580d4a6181777c70f7a5302612a01b9e",
+        "artifact_digest": "7fd756991e670775e9a59b0f1397423c9eae985f0d3a1eea158dc2547d3971d8",
+        "decision_id": "475e4fa2-6c64-42e2-8016-c732bd04f541",
+        "effect_id": "c21bf608-9937-4a02-b9da-f14d71a994a8",
+        "pid": 2776,
+        "receipt_digest": "fb96ad635177ef54a9d52f6c4ecf67f2da4c78136a4d779e913e1fb806ec937a",
+        "review_id": "975b106a-a75d-4114-aa52-0b9cb07ff303",
+        "stage": "produce",
+        "status": "passed",
+        "task_id": "5a6501fb-3d7f-41db-a233-71362912ec27",
+        "worker_invocations": 0
+      },
+      "scenario": "revocation",
+      "stages": [
+        {
+          "authority_history_unchanged_after_revocation": true,
+          "checks": [
+            "resident_registry_observes_independent_process_revocation",
+            "existing_restored_service_rejects_revocation_before_claim"
+          ],
+          "pid": 2777,
+          "revoker_pid": 2778,
+          "stage": "watch-revoke",
+          "status": "passed",
+          "worker_invocations": 0
+        },
+        {
+          "authority_history_unchanged": true,
+          "pid": 2779,
+          "rejection_type": "CapabilityAdmissionError",
+          "stage": "reject",
+          "status": "passed",
+          "unpermitted_task_unchanged": true,
+          "worker_invocations": 0
+        }
+      ]
+    },
+    {
+      "checks": [
+        "unreviewed_manifest_cannot_be_pinned",
+        "new_version_review_does_not_migrate_existing_session",
+        "migration_requires_exact_old_pin_and_target_grant_binding",
+        "version_migration_invalidates_original_prepared_action"
+      ],
+      "producer": {
+        "action_digest": "sha256:57e1f35ce429c3a1d4b787b828e2111a8c404d16bb22012329ca2b42da90fa4c",
+        "admission": {
+          "binding_digest": "26f701c4d0c8ea5d123d378bbacaa08f7261a03aea9595390a65501d55a85470",
+          "heads": {
+            "capability-pin:v1:cf2da67e3cbc3a6e0fdd14bbbce012e1d4bb5b25c535d749ed121af86de84937": "455e4d9800bfc4a136b32af92c543e4e513a89c34f80848df736327db44b981e",
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": "6b36a6bd414fbc968f9aaa09a1e695146e5b7c11ef4e6b580ffe8b82e2d5ce4b",
+            "capability-trust:v1:9c1355603aac0b5f2f5c9112dece1b594c0ab8c476a453582be0b4049ac3a248": "e5f111bb70d077ab0ebcfcdd5bd127ff212c1525c425c3fc9b37abf1215a628f"
+          },
+          "history": {
+            "capability-pin:v1:cf2da67e3cbc3a6e0fdd14bbbce012e1d4bb5b25c535d749ed121af86de84937": {
+              "events": 1,
+              "head": "455e4d9800bfc4a136b32af92c543e4e513a89c34f80848df736327db44b981e"
+            },
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": {
+              "events": 1,
+              "head": "6b36a6bd414fbc968f9aaa09a1e695146e5b7c11ef4e6b580ffe8b82e2d5ce4b"
+            },
+            "capability-trust:v1:9c1355603aac0b5f2f5c9112dece1b594c0ab8c476a453582be0b4049ac3a248": {
+              "events": 1,
+              "head": "e5f111bb70d077ab0ebcfcdd5bd127ff212c1525c425c3fc9b37abf1215a628f"
+            }
+          },
+          "manifest_digest": "b64b08fde9902ae6659da5340f8b38a8945f70fca887e3c115648d785e3ad1a4",
+          "owner_id": "capability-probe-owner",
+          "plugin_id": "aetheros.workspace",
+          "session_id": "registry-worker:6f1d7c98-14b0-48ec-bb6a-916d10151230",
+          "version": "1"
+        },
+        "admission_digest": "26f701c4d0c8ea5d123d378bbacaa08f7261a03aea9595390a65501d55a85470",
+        "artifact_digest": "e6b34ffda0c51b8e49d4e60a61d50affe89ab7810a9d12348fedcf0c1e5bbd27",
+        "decision_id": "b637ab8c-0d55-46c2-9d65-d467da6c7e08",
+        "effect_id": "99d9316b-b1c8-4a59-ad43-072412f57bea",
+        "pid": 2780,
+        "receipt_digest": "23ff9fec814362eb97e3cd69e0ade89a7b1d6fb5acbd943fc34f48cc5f3fba06",
+        "review_id": "7bc011b3-c074-42ab-b78e-c52203a9bd27",
+        "stage": "produce",
+        "status": "passed",
+        "task_id": "bb4b4817-56b4-40a9-ac45-ce704e4b91c0",
+        "worker_invocations": 0
+      },
+      "scenario": "migration",
+      "stages": [
+        {
+          "checks": [
+            "unreviewed_manifest_cannot_be_pinned",
+            "new_version_review_does_not_migrate_existing_session",
+            "migration_requires_exact_old_pin_and_target_grant_binding"
+          ],
+          "pid": 2781,
+          "stage": "migrate",
+          "status": "passed",
+          "worker_invocations": 0
+        },
+        {
+          "authority_history_unchanged": true,
+          "pid": 2782,
+          "rejection_type": "DispatchDenied",
+          "stage": "reject",
+          "status": "passed",
+          "unpermitted_task_unchanged": true,
+          "worker_invocations": 0
+        }
+      ]
+    },
+    {
+      "checks": [
+        "same_digest_regrant_does_not_revive_old_pin",
+        "explicit_same_digest_repin_has_new_admission_generation",
+        "same_digest_repin_cannot_revive_original_prepared_action"
+      ],
+      "producer": {
+        "action_digest": "sha256:2df0045d94ef213799c4634d0aae10de9f8398135a7477ba1a9dce668052b786",
+        "admission": {
+          "binding_digest": "9c3399c4bfe4ddb333a80b09beed3d2140f8989d04cacefd63f73250bee684aa",
+          "heads": {
+            "capability-pin:v1:db6e97c3bd48a922902b3afc95947cef503bfd77b2c95d61e40bb224a7579b73": "61e5147a250cbf0acd33fc5a3cba5a5fedec2eb9a33705c6402b432f24dc8d12",
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": "39c94bf0dac343264553b1abc82eda36cc7fa7e57d0b73e2ec78213c1095be92",
+            "capability-trust:v1:808a9c758381cabbed1343e2d52f711ec01156399a01697e93b60c697387932b": "291bf7b8adf5392fc5bebf47ac73838e05113597212635ca1e8dd10b94fb4ab6"
+          },
+          "history": {
+            "capability-pin:v1:db6e97c3bd48a922902b3afc95947cef503bfd77b2c95d61e40bb224a7579b73": {
+              "events": 1,
+              "head": "61e5147a250cbf0acd33fc5a3cba5a5fedec2eb9a33705c6402b432f24dc8d12"
+            },
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": {
+              "events": 1,
+              "head": "39c94bf0dac343264553b1abc82eda36cc7fa7e57d0b73e2ec78213c1095be92"
+            },
+            "capability-trust:v1:808a9c758381cabbed1343e2d52f711ec01156399a01697e93b60c697387932b": {
+              "events": 1,
+              "head": "291bf7b8adf5392fc5bebf47ac73838e05113597212635ca1e8dd10b94fb4ab6"
+            }
+          },
+          "manifest_digest": "29addfba09f66f896539f459f76af1c33d36d8b8a4a79d8d5b2ab26356ccd851",
+          "owner_id": "capability-probe-owner",
+          "plugin_id": "aetheros.workspace",
+          "session_id": "registry-worker:a8e3cbdf-820c-4fbc-9bfa-99d972ff3443",
+          "version": "1"
+        },
+        "admission_digest": "9c3399c4bfe4ddb333a80b09beed3d2140f8989d04cacefd63f73250bee684aa",
+        "artifact_digest": "71ae6ef140b46a55914b0c2070734966273f25807b3adc6a04b819f06f532fb2",
+        "decision_id": "58b1c49b-7267-43c0-9fad-82dc552d2915",
+        "effect_id": "d8972983-5648-41f0-8b0f-d4d3d1cf9dca",
+        "pid": 2783,
+        "receipt_digest": "9a17c68bd362c63f509d10b827258225014c885f3f795d9329c1fee34047bfd8",
+        "review_id": "1449746b-8f05-4a72-9e70-bec40b2f89c0",
+        "stage": "produce",
+        "status": "passed",
+        "task_id": "65646cf5-92ac-4529-a5f2-3b48cc7009c7",
+        "worker_invocations": 0
+      },
+      "scenario": "same-digest-regrant",
+      "stages": [
+        {
+          "checks": [
+            "same_digest_regrant_does_not_revive_old_pin"
+          ],
+          "pid": 2784,
+          "stage": "regrant",
+          "status": "passed",
+          "worker_invocations": 0
+        },
+        {
+          "authority_history_unchanged": true,
+          "pid": 2785,
+          "rejection_type": "CapabilityAdmissionError",
+          "stage": "reject",
+          "status": "passed",
+          "unpermitted_task_unchanged": true,
+          "worker_invocations": 0
+        },
+        {
+          "checks": [
+            "explicit_same_digest_repin_has_new_admission_generation"
+          ],
+          "pid": 2786,
+          "stage": "repin",
+          "status": "passed",
+          "worker_invocations": 0
+        },
+        {
+          "authority_history_unchanged": true,
+          "pid": 2787,
+          "rejection_type": "DispatchDenied",
+          "stage": "reject",
+          "status": "passed",
+          "unpermitted_task_unchanged": true,
+          "worker_invocations": 0
+        }
+      ]
+    },
+    {
+      "checks": [
+        "missing_session_pin_cannot_prepare_or_self_admit"
+      ],
+      "producer": {
+        "action_digest": "sha256:28525bac5f7cf1b79fd9546be7310ea0c1e462f67b5318d9855a8748fe846018",
+        "admission": {
+          "binding_digest": "3620358e172c4ae09e7f094a70c6b3e1a0d38738b984de8697fcd1bf706d6603",
+          "heads": {
+            "capability-pin:v1:215d465951eb62e260dc8fbaaee66f99c54f656a9167632dfa1573da9eb23ffa": "6c021e2e63eeea6f1ffb955af620a34c6b76967e12faa2b7ea90387d18822789",
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": "3533689f0354d5917b80ec230b8744090eca360bef16070389c60d2a12c51e67",
+            "capability-trust:v1:572ad75db22d5955495fb4ca2fe83b73f80f13fae05cc5410cb821af736f9f1d": "b7897bafeb9f161647cd5476ae8763fbdb414d71d0de9da0270b62877fc53db9"
+          },
+          "history": {
+            "capability-pin:v1:215d465951eb62e260dc8fbaaee66f99c54f656a9167632dfa1573da9eb23ffa": {
+              "events": 1,
+              "head": "6c021e2e63eeea6f1ffb955af620a34c6b76967e12faa2b7ea90387d18822789"
+            },
+            "capability-request:v1:5bbb36321bf614071acad012a3c84d0f503362cf16d1e9b137a0707fa07502ba": {
+              "events": 1,
+              "head": "3533689f0354d5917b80ec230b8744090eca360bef16070389c60d2a12c51e67"
+            },
+            "capability-trust:v1:572ad75db22d5955495fb4ca2fe83b73f80f13fae05cc5410cb821af736f9f1d": {
+              "events": 1,
+              "head": "b7897bafeb9f161647cd5476ae8763fbdb414d71d0de9da0270b62877fc53db9"
+            }
+          },
+          "manifest_digest": "af2ce454c33416fb93a59fe79b0559d27069e07140aeaa395c62f73bf63830cf",
+          "owner_id": "capability-probe-owner",
+          "plugin_id": "aetheros.workspace",
+          "session_id": "registry-worker:562ebf0b-1c18-4a6b-8776-18b322d7c232",
+          "version": "1"
+        },
+        "admission_digest": "3620358e172c4ae09e7f094a70c6b3e1a0d38738b984de8697fcd1bf706d6603",
+        "artifact_digest": "5033f0e97c39bbb52e07c3be7c76d3c94f99d9d3bd82022eaf71e223a8d4207e",
+        "decision_id": "2e22bfdc-ed0c-452e-8299-56672d717a45",
+        "effect_id": "bed5e08d-2fde-469d-a0f2-7002f1168551",
+        "pid": 2788,
+        "receipt_digest": "cfcca8c2d7a83dfe588dec6d3204b151c50b179f69cbc2957eac854197ecaa96",
+        "review_id": "bc953335-cd74-4006-8c60-50f1cec52e0d",
+        "stage": "produce",
+        "status": "passed",
+        "task_id": "294cbc8c-e0a6-4209-bc99-eb03d92457ba",
+        "worker_invocations": 0
+      },
+      "scenario": "missing-pin",
+      "stages": [
+        {
+          "checks": [
+            "missing_session_pin_cannot_prepare_or_self_admit"
+          ],
+          "pid": 2789,
+          "stage": "missing-pin",
+          "status": "passed",
+          "worker_invocations": 0
+        }
+      ]
+    }
+  ],
+  "scope": "durable workspace capability admission across independent host processes",
+  "status": "passed",
+  "synthetic_workspace": true,
+  "version": 1,
+  "worker_invocations": 1
+}

@@ -74,6 +74,16 @@ The separate Linux Docker CI job exercises real containment, time/output limits,
 and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
 absence of the backend fails the probe. There is no unsandboxed test fallback.
 
+Phase 1.6 implementation `e8ba613` passed [push CI](https://github.com/volcano-code/AetherOS/actions/runs/48006968830)
+and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/48007043679), both
+**9/9 jobs on attempt 1**, with **697 contracts per Python version**. Its new
+real-Hermes durable admission probe passed **17 checks** across five process
+scenarios, including one real edit and **zero consumer reauthorization events**.
+The original Hermes 12/11/9/12, Chromium 13, Docker 24, authenticated-delivery 23
+and HTTPS five-check gates also passed. Actual reports, scope distinctions and
+verified archive/file digests are retained in
+[Phase 1.6 verification](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md#verified-cloud-implementation).
+
 The standard delivery probe now runs **23 checks** with authenticated approvals:
 read-only Issue intake, three owner-authenticated decisions consumed by the
 production services, an actual pinned-Hermes edit and actual Docker tests,

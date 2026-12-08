@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "real GitHub HTTPS reads and local plan construction only",
+  "repository": "volcano-code/AetherOS",
+  "repository_id": 1462425511,
+  "base_branch": "feat/phase1-authenticated-approval-console",
+  "base_commit_sha": "1f03939e12810ed33e75877840836df9d1117c64",
+  "base_tree_sha": "6c9834d00202baceab208625363e123f6c7ab25d",
+  "plan_digest": "07e9d4b912634f5fbc75b4a191e8d641e5ff0384e2a865695ba181e73a5d3f8c",
+  "expected_tree_sha": "2e64586cb82b03da477a2a7f13968144a4702642",
+  "expected_commit_sha": "f811de49a44b84feeab5435cec6f19281f644593",
+  "https_get_requests": 9,
+  "issue": {
+    "number": 13,
+    "id": 6808315308,
+    "url": "https://github.com/volcano-code/AetherOS/issues/13",
+    "state": "open",
+    "snapshot_digest": "a9cc7df02a8023ab0f67a443fa740275f5ad11dad6acca0919f150128cb18632"
+  },
+  "real_github_writes": 0,
+  "publish_invoked": false,
+  "live_provider_calls": 0,
+  "checks_passed": 5,
+  "checks": [
+    "actual_github_https_and_repository_identity",
+    "event_commit_and_git_tree_match",
+    "reviewed_blob_content_hash_verified",
+    "actual_issue_identity_and_private_snapshot_digest",
+    "local_plan_without_publication"
+  ]
+}

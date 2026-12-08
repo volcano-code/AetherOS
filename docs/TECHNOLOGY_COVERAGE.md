@@ -75,6 +75,15 @@ host processes and the pinned real workspace worker. The
 [verification record](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md#verification)
 distinguishes deterministic contracts from actual runtime acceptance.
 
+Implementation `e8ba613` and [draft PR #17](https://github.com/volcano-code/AetherOS/pull/17)
+passed [push](https://github.com/volcano-code/AetherOS/actions/runs/48006968830)
+and [PR](https://github.com/volcano-code/AetherOS/actions/runs/48007043679) CI,
+both 9/9 jobs on attempt 1 with 697 contracts per Python version. The new
+real-Hermes capability probe passed 17 checks, one real worker invocation and
+zero consumer authority mutations. Existing runtime, browser, Docker and HTTPS
+gates also passed; [raw reports and digests](evidence/phase1-6-ci-evidence-2026-12-08.json)
+preserve their individual scopes.
+
 This does not implement full Hermes dispatch policy, a capability administration
 UI, or durable Docker/GitHub policy lifecycle. It preserves the existing
 authenticated exact-action decision interface and the legacy in-memory path.

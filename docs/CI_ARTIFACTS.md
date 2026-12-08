@@ -92,6 +92,35 @@ must be checked against the report uploaded by that exact workflow run. Local
 validation that substitutes `ControlledBackend` or `FileClient` establishes
 probe wiring only; it cannot stand in for real Hermes/Docker or HTTPS evidence.
 
+### Verified Phase 1.6 durable admission
+
+Implementation `e8ba61301eb7c015c77a0ab58acf0657bcf74b07` passed
+[push run 48006968830](https://github.com/volcano-code/AetherOS/actions/runs/48006968830)
+and [PR run 48007043679](https://github.com/volcano-code/AetherOS/actions/runs/48007043679),
+both **9/9 jobs on attempt 1**. Python 3.12/3.13 each passed 697 contracts.
+The new real-Hermes capability report passed 17 checks with one worker invocation
+and zero consumer authority mutations. Existing Hermes checks passed 12/11/9/12,
+Chromium 13, Docker 24, authenticated delivery 23 and HTTPS five checks/nine
+GETs/zero writes. Quality, packaging and compliance passed as well.
+
+Four downloaded PR artifacts were verified against GitHub's advertised ZIP
+SHA-256 values:
+
+| Artifact | Identity | Verified ZIP SHA-256 |
+| --- | --- | --- |
+| Pinned Hermes, including durable admission | 16143562389 | `c8835f1728305fe341467952f28aa77ad86cd6ed656f0b7b8326bd1c44a36513` |
+| Authenticated Chromium | 16143981155 | `725878c8003baa4aaa6396240013a8f84c82853b0dea1b33967b958923d9aa02` |
+| Isolated tests and authenticated delivery | 16144365957 | `720498befca651cb6db9b1d7aca65ebb7dfeb2c1a40f17d198152ea9574d4d9b` |
+| Read-only HTTPS | 16143831365 | `1c3720fafbc4d24681b2027c2340f344dfb3e655b480d611b47f6ed09b276b4f` |
+
+The [evidence index](evidence/phase1-6-ci-evidence-2026-12-08.json) records exact
+workflow/job/report identities and six unchanged preserved JSON reports. The
+complete [new capability report](evidence/phase1-6-capability-admission-2026-12-08.json)
+distinguishes trusted-host capability decisions from in-process authenticated
+action decisions. Browser evidence remains separate; the delivery peer is
+explicitly simulated, and the HTTPS report performs reads only. See
+[Phase 1.6 verification](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md#verified-cloud-implementation).
+
 ### Verified Phase 1.5 authenticated approvals
 
 Implementation `6141deb7a923465dd340b1a0dda632876978c543` passed both

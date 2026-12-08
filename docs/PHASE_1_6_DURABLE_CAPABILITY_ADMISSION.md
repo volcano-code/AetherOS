@@ -216,10 +216,49 @@ contains bounded identities, digests, counts and checks; raw credentials and
 private permission/source text are excluded. Its in-process authenticated
 decision uses the existing credential/Inbox services, not a new HTTP grant API.
 
-Cloud results will be recorded from the actual uploaded report before this
-phase is reported as verified. Existing Chromium, Docker, delivery and HTTPS
-jobs retain their separate evidence scopes. The new capability probe calls no
-model or provider and does not establish full Hermes runtime admission.
+### Verified cloud implementation
+
+Implementation [`e8ba613`](https://github.com/volcano-code/AetherOS/commit/e8ba61301eb7c015c77a0ab58acf0657bcf74b07)
+passed [push run 48006968830](https://github.com/volcano-code/AetherOS/actions/runs/48006968830)
+and [PR run 48007043679](https://github.com/volcano-code/AetherOS/actions/runs/48007043679),
+both on attempt 1 with **9/9 jobs successful**. Python 3.12 and 3.13 each passed
+all **697 contracts**. [Development PR #17](https://github.com/volcano-code/AetherOS/pull/17)
+is a draft stacked on PR #16; it remains separate from the historical product PR.
+
+The downloaded PR-run reports establish the following results:
+
+| Gate | Actual result and scope |
+| --- | --- |
+| New durable admission probe | **17/17 checks**, exact Hermes `f7e2898…`, Python 3.14.10, five independent-process scenarios and exactly one real worker invocation. Consumer admission mutations: **0**. |
+| Original registry / workspace / recovery / fencing probes | **12 / 11 / 9 / 12** checks. Their original host-provisioned admission fixtures remain explicitly separate from the new durable probe. |
+| Authenticated browser | **13 checks**, real Chromium, 20 HTTP requests and one server-process restart; zero execution attempts. |
+| Real Docker containment | **24 checks** across five scenarios; container termination and cleanup confirmed. |
+| Authenticated edit → tests → delivery | **23 checks**, actual Hermes and Docker, original credential/Inbox decisions, explicitly simulated GitHub peer and zero real provider writes. |
+| Real GitHub HTTPS | **5 checks**, **9 GET requests**, **0 writes**; the PR probe reads its event base `1f03939…`. |
+| Quality / package / compliance | Ruff, clean-wheel install including the new exports, dependency audit, license inventory and SBOM jobs all successful. |
+
+The [complete new admission report](evidence/phase1-6-capability-admission-2026-12-08.json)
+is preserved unchanged with file SHA-256
+`29668fcdbcaa5b55c70cf783fc4cd53d19d05fc267dfb9c4c294b04394d549a2`.
+It records distinct producer/consumer process identities, the original action
+and authenticated receipt, unchanged authority history, one successful dispatch
+and zero worker invocations for every rejected scenario. The missing-pin case
+uses a fresh unpinned session; it is not a deleted-database reconstruction claim.
+
+The source [Hermes artifact 16143562389](https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16143562389)
+has verified ZIP SHA-256
+`c8835f1728305fe341467952f28aa77ad86cd6ed656f0b7b8326bd1c44a36513`.
+The browser, Docker/delivery and read-only HTTPS ZIPs were also independently
+verified against GitHub's advertised digests. The
+[evidence index](evidence/phase1-6-ci-evidence-2026-12-08.json) records both
+workflow identities, all nine jobs, source artifact identities, report digests
+and the six preserved reports. Package/compliance artifacts are indexed from
+their metadata and passing jobs; the index does not claim they were downloaded.
+
+Existing Chromium, Docker, delivery and HTTPS jobs retain their separate
+evidence scopes. The new capability probe calls no model or provider and does
+not establish full Hermes runtime admission. These reports belong to the
+implementation commit above; later documentation commits do not rewrite them.
 
 ## Next development priority
 
