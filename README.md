@@ -4,7 +4,7 @@
 
 AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
 
-> Status: Phase 1.5 adds an **authenticated approval workbench** for the existing workspace edit → isolated tests → draft-PR workflow. A credential-authenticated owner can inspect the complete original review and approve or deny it; the original service decision and its authenticated audit receipt commit atomically and survive restart. Approval does not start execution. [Implementation and scope](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md). Durable capability admission, model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
+> Status: Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
 
 The earlier live product [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15)
 remains separate evidence: its delivery succeeded, its original acceptance report
@@ -27,7 +27,7 @@ are preserved without replay or rewriting their results.
 - Event Ledger: append-only task/effect streams, sequence checks, SHA-256 hash chain, deterministic replay, and task projections.
 - Effect Kernel: durable intent, action-bound one-shot permit, dispatch-started, settlement, UNKNOWN outcome, and explicit reconciliation. Unknown effects are never automatically replayed.
 - Authenticated Approvals: short-lived owner credentials, private exact review envelopes, owner-filtered browser review, and atomic service-decision/audit receipts without execution.
-- Capability Governance: exact-manifest-digest trust and session version pins. Declarations are not an OS sandbox.
+- Capability Governance: owner-scoped durable manifest trust, revocation and session pin generations; transactional admission for workspace and narrow registry dispatch. Declarations are not an OS sandbox.
 - Two-level RSI: session-scoped learning and cross-task declarative Playbook candidates requiring independent evaluation and human promotion.
 - Hermes Adapter: a narrow integration boundary; AetherOS does not reimplement Hermes' Agent Loop or duplicate its conversation store.
 
@@ -35,7 +35,7 @@ are preserved without replay or rewriting their results.
 
 - aetheros/ledger: event records, SQLite store, integrity verification, replay, and projections.
 - aetheros/effects: Effect Sandwich state machine, host-bound dispatch gateway, and one-shot permits.
-- aetheros/capabilities: capability manifests, exact-digest trust, and session pins.
+- aetheros/capabilities: capability manifests, legacy in-memory admission and durable owner-scoped trust/pin histories.
 - aetheros/approvals: credential administration, durable owner-scoped reviews, authenticated decisions, strict ASGI API and packaged browser workbench.
 - aetheros/tasks: task domain state transitions, workspace review and recovery.
 - aetheros/tasks/workspace_review_store.py: private, content-digested review artifact persistence.
@@ -73,6 +73,16 @@ this does not run the complete Hermes runtime or upstream suite.
 The separate Linux Docker CI job exercises real containment, time/output limits,
 and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
 absence of the backend fails the probe. There is no unsandboxed test fallback.
+
+Phase 1.6 implementation `e8ba613` passed [push CI](https://github.com/volcano-code/AetherOS/actions/runs/48006968830)
+and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/48007043679), both
+**9/9 jobs on attempt 1**, with **697 contracts per Python version**. Its new
+real-Hermes durable admission probe passed **17 checks** across five process
+scenarios, including one real edit and **zero consumer reauthorization events**.
+The original Hermes 12/11/9/12, Chromium 13, Docker 24, authenticated-delivery 23
+and HTTPS five-check gates also passed. Actual reports, scope distinctions and
+verified archive/file digests are retained in
+[Phase 1.6 verification](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md#verified-cloud-implementation).
 
 The standard delivery probe now runs **23 checks** with authenticated approvals:
 read-only Issue intake, three owner-authenticated decisions consumed by the
@@ -174,6 +184,23 @@ host must provide its admitted services and an HTTPS origin. Full setup,
 credential handoff, API contracts and remaining deployment work are in
 [Phase 1.5](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md).
 
+## Durable capability admission
+
+Use `DurableCapabilityRegistry` with the consuming service's Ledger connection
+and a private manifest artifact store outside the editable workspace. The host
+reviews and pins authority deliberately; a restarted process reads it without
+issuing new grants. Workspace actions bind the original grant and pin generation,
+and the atomic claim/permit/consume gates reject changed or revoked authority.
+The owner-facing approval receipt remains readable after later revocation.
+
+Revoke-before-consume prevents a new dispatch. Work already consumed is in
+flight, and its result or UNKNOWN record must still be retained. This is
+distinct from the workspace's write-boundary fencing. The durable registry
+covers existing workspace/registry consumers; test and GitHub policies retain
+their own separate service gates. Capability administration remains a trusted
+host API, and the browser demo keeps its synthetic in-memory setup.
+See [Phase 1.6 usage and verification](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md).
+
 ## Repository relationship
 
 Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submodules. The submodule retains its upstream Git history and MIT license. AetherOS original files remain separately licensed. See UPSTREAM.md, docs/HERMES_INTEGRATION.md, and THIRD_PARTY_NOTICES.md.
@@ -189,6 +216,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.4: governed GitHub draft-PR delivery](docs/PHASE_1_4_GITHUB_DELIVERY.md)
 - [Phase 1.4.1: Issue-linked delivery and one-shot live acceptance](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md)
 - [Phase 1.5: authenticated approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md)
+- [Phase 1.6: durable capability admission and session pins](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md)
 
 ## Cloud CI artifacts
 

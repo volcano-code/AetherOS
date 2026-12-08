@@ -60,7 +60,7 @@
 - [ ] Add encrypted artifact storage/key management and retention/deletion policy.
 - [x] Add scoped RUNNING-task recovery using worker leases/fencing (Phase 1.2.5); never replay DISPATCH_STARTED or UNKNOWN.
 - [x] Add an authenticated owner approval service/UI for existing host-prepared workspace, test and GitHub reviews (Phase 1.5). Recording a decision does not execute the action.
-- [ ] Persist capability trust/admission and session pins with explicit revocation and fresh-process recovery. The current registry remains host-provisioned and in memory.
+- [x] Persist capability trust/admission and session pins with explicit revocation and fresh-process recovery for existing workspace/registry consumers (Phase 1.6). Legacy in-memory admission remains explicit and separate.
 
 ### Phase 1.2.4 — transactional reviews and fresh-process recovery
 - [x] Require a private review store in WorkspaceTaskService; persist before any preparation state changes.
@@ -142,11 +142,28 @@ phase adds an authenticated owner decision boundary over those services.
 - [x] Add private credential-file handoff/revocation, packaged static assets and a synthetic demonstration whose worker rejects execution. The HTTP surface has no task creation, capability administration, execution or credential-issuance route.
 - [x] Pass 629 local contracts, including 59 new authentication/approval/HTTP contracts, and a real loopback HTTP smoke with 8 checks/22 requests and an independent server restart. The loopback smoke invokes no worker or provider.
 - [x] Verify Chromium acceptance and authenticated-decision → Hermes/Docker integration coverage in [push CI](https://github.com/volcano-code/AetherOS/actions/runs/47782146025) and [PR CI](https://github.com/volcano-code/AetherOS/actions/runs/47782197694), each with nine successful jobs. The integration's GitHub peer remains simulated.
-- [ ] Persist exact-manifest capability admission and session pins, including revocation/restore guards, before extending the admitted proposal chain. This is the next implementation priority; model-generated proposals remain gated by Hermes dispatch coverage.
+- [x] Persist exact-manifest capability admission and session pins, including revocation/restore guards, before extending the admitted proposal chain (Phase 1.6). Model-generated proposals remain gated by Hermes dispatch coverage.
 - [ ] Add production identity deployment, account lifecycle, SSO/OIDC/MFA and authenticated user-facing task intake. Host-provisioned approval credentials do not implement these features.
 - [ ] Complete encrypted artifact storage, reviewed retention and operational recovery. Add provider idempotency keys only where the selected connector supports and verifies them.
 
 See [Phase 1.5 implementation, usage and evidence boundaries](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md).
+
+### Phase 1.6 — Durable capability admission and session pins
+
+- [x] Add an owner-scoped durable registry with append-only trust, pin and operation histories; store complete manifests in private artifacts and bounded metadata in the Ledger.
+- [x] Bind actions to the exact trust grant and pin generations. Reject old actions after revoke/regrant of identical bytes or A → B → A migration; require a new reviewed action.
+- [x] Require explicit migration approval bound to owner, session, original pin head and target trust grant. Reject stale, conflicting and repurposed requests.
+- [x] Include capability heads in atomic workspace preparation, authenticated decision, claim, permit and consumption transactions; bind the narrow Hermes registry gateway to the same authority.
+- [x] Restore durable workspace reviews without reviewing, pinning or migrating capabilities. Read current authority across independent connections rather than caching it in a process.
+- [x] Preserve ownership-guarded settlement and UNKNOWN after a post-consumption revoke. Capability revocation does not replace the actual workspace write fence or prove an in-flight effect stopped.
+- [x] Keep legacy in-memory admission and original action/review formats compatible. Reject silent promotion of an old unbound action into durable mode.
+- [x] Add deterministic two-connection race contracts and a required fresh-process capability probe in the real pinned-Hermes CI job.
+- [x] Verify implementation `e8ba613` in [push](https://github.com/volcano-code/AetherOS/actions/runs/48006968830) and [PR](https://github.com/volcano-code/AetherOS/actions/runs/48007043679) CI, both 9/9 on attempt 1 with 697 contracts per Python version, the new 17-check real-Hermes probe and all existing runtime gates. Preserve raw reports and verified artifact digests in the [Phase 1.6 evidence index](docs/evidence/phase1-6-ci-evidence-2026-12-08.json); subsequent documentation-head status is tracked on draft PR #17.
+- [ ] Add authenticated capability administration and reviewed migration UI when the product requires it. The current API remains trusted-host-only.
+- [ ] Extend durable policy lifecycle to other services only under their own reviewed contracts; current Docker/GitHub service policies are not CapabilityRegistry consumers.
+- [ ] Admit a bounded model-generated proposal path with independent evaluation, exact review and explicit runtime-route exclusions. Full model-visible tool access remains gated.
+
+See [Phase 1.6 implementation, usage and evidence boundaries](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md).
 
 ### Phase 2 — Personal Memory and Context
 - Integrate Hermes memory/provider capabilities rather than reimplementing memory storage.

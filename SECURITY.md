@@ -18,7 +18,7 @@ AetherOS is a control plane around Hermes Agent. It must not grant an agent broa
 - Artifact SHA-256 detects accidental corruption/mismatch; it does not defend against an attacker who can rewrite both artifact and ledger.
 - Preparation fsyncs a private artifact before atomically committing task/effect/reference/WAITING_APPROVAL facts. A failed ledger commit can leave an unreferenced artifact, never an authorized dispatch. The filesystem and SQLite are not a shared transaction.
 - Exact owner decisions include the request ID and cannot be overwritten by a later receipt. Execute revalidates current capability admission, artifact identity, task state and fresh effect state before claiming the task.
-- Fresh-process reopening requires an independently supplied expected WorkspaceSpec, preserving its original device/inode, and current host-reviewed capability admission. Stored evidence does not grant trust or authentication.
+- Fresh-process reopening requires an independently supplied expected WorkspaceSpec, preserving its original device/inode, and current host-reviewed capability admission. Durable mode reads the original exact pin and generation without creating authority; the legacy in-memory mode still requires separately supplied host admission. A saved workspace review does not itself grant trust or authentication.
 - Pending-review restoration accepts only WAITING_APPROVAL tasks with an unpermitted INTENT_RECORDED effect. The separate operational recovery path fences interrupted RUNNING/uncertain executions and records observations; it never dispatches them again.
 - Workspace ownership is bound to task/execution/effect/action, owner UUID and a monotonic epoch. Lease expiry is liveness evidence, not proof that a process stopped. Heartbeats and effect/task transitions compare the original ownership snapshot before committing.
 - Production workspace protocol v2 requires an exact fence descriptor. The worker checks the permanent gate while holding the same root-directory flock that revocation acquires, including immediately before rename. A successful, synced revocation is the write-exclusion boundary; a busy lock is not successful fencing.
@@ -76,14 +76,28 @@ checks. A recorded denial also does not claim that a task cancellation has run.
 - Run the outer server with access logging disabled and explicit proxy settings. An upstream access log can otherwise retain a mistakenly pasted query token before the application rejects it. Public edge rate limits, TLS deployment and production identity operations are not supplied by the application library.
 - Credential and Inbox artifact roots must be outside every admitted editable workspace. Existing owner-only, no-follow, immutable artifact checks apply, but files remain plaintext. Encryption, key management, archival and reviewed retention/deletion remain pending. A hostile process with the service account's permissions is outside the protection offered by local hashes and filesystem modes.
 
-This phase implements provisioned opaque-credential authentication, an API/UI
+Phase 1.5 implements provisioned opaque-credential authentication, an API/UI
 and atomic decision attribution. It does not implement account registration,
-SSO/MFA, durable capability admission or model-generated proposals. Capability
-trust/pins remain independently supplied by the host and in memory; the default
-model-visible tool surface remains gated. See the
+SSO/MFA or model-generated proposals. Capability authority remains independently
+supplied by the host; Phase 1.6 adds the durable implementation described below.
+The default model-visible tool surface remains gated. See the
 [Phase 1.5 verification record](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification)
 for the distinction between local contracts, browser checks, runtime probes and
 historical real GitHub publication. None changes an earlier UNKNOWN settlement.
+
+## Durable capability admission boundary
+
+- `DurableCapabilityRegistry` binds trust, pins and mutation request identities to a host-supplied owner. Complete manifests remain in private immutable artifacts; the Ledger contains bounded identities, decisions, digests and references. Strict reconstruction validates closed schemas and cross-stream relationships before returning a snapshot. Local hashes cannot protect against an attacker able to rewrite both the Ledger and artifacts.
+- Every new review request is a distinct trust generation. Pins bind a particular grant; the action additionally binds its pin generation. Revoking and reapproving identical permission bytes, or migrating A → B → A, cannot revive the older action. An existing pin moves only through explicit migration approval over owner, session, old pin head and target grant.
+- Durable restoration reads original authority rather than reviewing, pinning or migrating it. Missing, revoked, corrupt or superseded records fail closed. A legacy unbound review cannot be silently upgraded to durable admission.
+- Workspace preparation, approval decisions, claims, permit issuance and consumption include exact capability heads in the original atomic transaction. The narrow Hermes registry gateway uses the same guards and rejects owner or Ledger mismatches. Each host's consuming service and durable registry share one `SQLiteEventStore`; other hosts use separate connections to the same database.
+- Revoke-before-consume blocks a new dispatch. After atomic consumption, work is in flight: a final admission recheck can prevent handler entry, but revocation alone does not prove cancellation or exclude every later file write. The existing cooperative workspace fence remains the write-exclusion mechanism.
+- Settlement and UNKNOWN retain ownership guards without requiring active admission. This preserves the actual result after a mid-flight revoke and never authorizes replay. Historical authenticated approval receipts likewise remain readable without asserting current execution permission.
+- Durable manifest artifacts and the Ledger must be outside the editable workspace. Private store permissions and no-follow checks remain in force; plaintext encryption, lifecycle retention and distributed failover are separate operational work.
+- Administration is a trusted-host Python API, not an authenticated grant/migration web service. The current change covers existing workspace and narrow registry consumers; Docker and GitHub policies remain their independent service contracts. Legacy in-memory admission and the synthetic browser demo are not silently converted. No full Hermes model/tool admission is claimed.
+
+See [Phase 1.6 scope and verification](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md)
+and [ADR 0005](docs/adr/0005-durable-capability-admission.md).
 
 ## Threats and remaining coverage
 

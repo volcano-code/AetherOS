@@ -83,7 +83,16 @@ class HermesRegistryGateway:
         self._validate_arguments = validate_arguments
         self._classify_result = classify_result
         self._profile = gateway.scope.profile_id
-        self._pin = capabilities.require_pin(gateway.scope.hermes_session_id, plugin_id)
+        if capabilities.durable and capabilities.store is not gateway.effects.store:
+            raise ValueError("durable capabilities must use the dispatch Ledger connection")
+        self._admission = capabilities.admission_snapshot(
+            gateway.scope.hermes_session_id, plugin_id, owner_id=gateway.scope.approver_id,
+        )
+        self._pin = self._admission.pin
+        if self._admission.binding_digest is not None:
+            self.gateway = gateway.with_admission(
+                self._admission.binding_digest, self._admission_heads,
+            )
         self._entry = registry.get_entry(tool_name, scope=self._profile)
         if self._entry is None or self._entry.is_async:
             raise ValueError("a registered synchronous Hermes tool is required")
@@ -166,12 +175,22 @@ class HermesRegistryGateway:
             or content_digest(entry.schema) != self._tool.schema_digest
         ):
             raise DispatchDenied("tool implementation or schema changed; review is required")
-        current = self.capabilities.require_pin(self.gateway.scope.hermes_session_id, self.plugin_id)
-        if current != self._pin:
+        self._admission_heads()
+
+    def _admission_heads(self):
+        current = self.capabilities.admission_snapshot(
+            self.gateway.scope.hermes_session_id, self.plugin_id,
+            owner_id=self.gateway.scope.approver_id,
+        )
+        if current.pin != self._pin or current.binding_digest != self._admission.binding_digest:
             raise DispatchDenied("capability pin changed; review is required")
+        return current.expected_heads
 
     def _check_action(self, action: PreparedDispatch) -> None:
-        if action.tool != self._tool or action.scope != self.gateway.scope:
+        if (
+            action.tool != self._tool or action.scope != self.gateway.scope
+            or action.admission_digest != self._admission.binding_digest
+        ):
             raise DispatchDenied("action is not bound to this tool and host scope")
 
     def prepare(
@@ -189,6 +208,12 @@ class HermesRegistryGateway:
         return self.gateway.prepare(
             self._tool, copy, expires_at=expires_at, effect_id=effect_id,
         )
+
+    def issue_permit(self, action: PreparedDispatch, approval) -> DispatchPermit:
+        """Issue through this binding's gateway, including durable admission."""
+        self._check_binding()
+        self._check_action(action)
+        return self.gateway.issue_permit(action, approval)
 
     def dispatch(self, action: PreparedDispatch, permit: DispatchPermit) -> Any:
         """Call Hermes' real registry, with authority unavailable to model data.

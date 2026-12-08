@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "phase": "1.6",
+  "recorded_at": "2026-12-08T07:07:37.616159+00:00",
+  "repository": "volcano-code/AetherOS",
+  "pull_request": "https://github.com/volcano-code/AetherOS/pull/17",
+  "implementation_commit": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+  "implementation_tree": "062427c4832e1f8e09eae00135eb3fd7b7103ebd",
+  "base_commit": "1f03939e12810ed33e75877840836df9d1117c64",
+  "local_validation": {
+    "contracts": 697,
+    "new_core_contracts": 31,
+    "new_integration_contracts": 37,
+    "ruff": "passed",
+    "compileall": "passed",
+    "diff_check": "passed"
+  },
+  "implementation_workflows": [
+    {
+      "id": 48006968830,
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48006968830",
+      "event": "push",
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    },
+    {
+      "id": 48007043679,
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679",
+      "event": "pull_request",
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    }
+  ],
+  "jobs": {
+    "push": [
+      {
+        "id": 147275427712,
+        "name": "Static quality",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275427938,
+        "name": "Isolated test execution · Docker",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275427998,
+        "name": "Contracts · Python 3.13",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275428092,
+        "name": "Pinned Hermes registry · Python 3.14",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275428178,
+        "name": "Dependency, license and SBOM reports",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275428185,
+        "name": "Contracts · Python 3.12",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275428219,
+        "name": "Build and install package",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275428276,
+        "name": "Authenticated approval console · Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275428337,
+        "name": "GitHub Issue and connector · Read-only HTTPS",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "pull_request": [
+      {
+        "id": 147275652963,
+        "name": "Dependency, license and SBOM reports",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653181,
+        "name": "GitHub Issue and connector · Read-only HTTPS",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653242,
+        "name": "Contracts · Python 3.13",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653253,
+        "name": "Isolated test execution · Docker",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653295,
+        "name": "Contracts · Python 3.12",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653404,
+        "name": "Static quality",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653411,
+        "name": "Build and install package",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653446,
+        "name": "Authenticated approval console · Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147275653457,
+        "name": "Pinned Hermes registry · Python 3.14",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "contracts_per_python": {
+    "3.12": 697,
+    "3.13": 697
+  },
+  "artifacts": [
+    {
+      "id": 16144600311,
+      "name": "aetheros-compliance-reports",
+      "digest": "sha256:ed078112898ee8f4b797c3598ffc3287724beaade6f43d36172736d91b36b66e",
+      "size_in_bytes": 13420,
+      "run_id": 48007043679,
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16144600311",
+      "archive_downloaded_and_sha256_verified": false
+    },
+    {
+      "id": 16144365957,
+      "name": "isolated-tests-docker",
+      "digest": "sha256:720498befca651cb6db9b1d7aca65ebb7dfeb2c1a40f17d198152ea9574d4d9b",
+      "size_in_bytes": 6310,
+      "run_id": 48007043679,
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16144365957",
+      "archive_downloaded_and_sha256_verified": true
+    },
+    {
+      "id": 16143981155,
+      "name": "authenticated-approval-console",
+      "digest": "sha256:725878c8003baa4aaa6396240013a8f84c82853b0dea1b33967b958923d9aa02",
+      "size_in_bytes": 120127,
+      "run_id": 48007043679,
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16143981155",
+      "archive_downloaded_and_sha256_verified": true
+    },
+    {
+      "id": 16143831365,
+      "name": "github-read-only",
+      "digest": "sha256:1c3720fafbc4d24681b2027c2340f344dfb3e655b480d611b47f6ed09b276b4f",
+      "size_in_bytes": 806,
+      "run_id": 48007043679,
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16143831365",
+      "archive_downloaded_and_sha256_verified": true
+    },
+    {
+      "id": 16143562389,
+      "name": "hermes-registry-python-3.14",
+      "digest": "sha256:c8835f1728305fe341467952f28aa77ad86cd6ed656f0b7b8326bd1c44a36513",
+      "size_in_bytes": 8144,
+      "run_id": 48007043679,
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16143562389",
+      "archive_downloaded_and_sha256_verified": true
+    },
+    {
+      "id": 16143404664,
+      "name": "aetheros-python-distributions",
+      "digest": "sha256:9a4203819a755e9f67823a481e9a8ea50dd112aa3c9abed5b0ecc1dae68b6409",
+      "size_in_bytes": 444331,
+      "run_id": 48007043679,
+      "head_sha": "e8ba61301eb7c015c77a0ab58acf0657bcf74b07",
+      "url": "https://github.com/volcano-code/AetherOS/actions/runs/48007043679/artifacts/16143404664",
+      "archive_downloaded_and_sha256_verified": false
+    }
+  ],
+  "reports": [
+    {
+      "source_report": "hermes-registry.json",
+      "artifact_id": 16143562389,
+      "sha256": "8edebcc970e92d92a27f8f0c87f425de5288056358ddf52b1823177c97230ace",
+      "bytes": 861,
+      "status": "passed",
+      "scope": "offline synchronous host-owned registry tool",
+      "checks_passed": 12,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "live_provider_calls": 0
+    },
+    {
+      "source_report": "workspace-worker.json",
+      "artifact_id": 16143562389,
+      "sha256": "51661e4a538a6bbd0ac81cfab7b7a298484318e1ee09ff6bb4ea7019be6958ca",
+      "bytes": 952,
+      "status": "passed",
+      "scope": "host-prepared workspace task with real pinned registry subprocess",
+      "checks_passed": 11,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "worker_invocations": 3,
+      "live_provider_calls": 0
+    },
+    {
+      "source_report": "workspace-recovery.json",
+      "artifact_id": 16143562389,
+      "sha256": "7275172072387976bf8a0beb3c5b254251fa6453b50bcdd46b14d92ff37bc399",
+      "bytes": 2758,
+      "status": "passed",
+      "scope": "pending review recovery across fresh host processes and real pinned Hermes worker",
+      "checks_passed": 9,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "live_provider_calls": 0
+    },
+    {
+      "source_report": "workspace-leases.json",
+      "artifact_id": 16143562389,
+      "sha256": "077ed5ae5d062411353c15664cd222d0f0da626fa77885453f556e9d2d6b87c5",
+      "bytes": 2713,
+      "status": "passed",
+      "scope": "host-owned leases, real worker fencing, and explicit uncertain-effect recovery",
+      "checks_passed": 12,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "worker_invocations": 3,
+      "live_provider_calls": 0
+    },
+    {
+      "source_report": "capability-admission.json",
+      "artifact_id": 16143562389,
+      "sha256": "29668fcdbcaa5b55c70cf783fc4cd53d19d05fc267dfb9c4c294b04394d549a2",
+      "bytes": 18938,
+      "status": "passed",
+      "scope": "durable workspace capability admission across independent host processes",
+      "checks_passed": 17,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "worker_invocations": 1,
+      "consumer_admission_mutations": 0,
+      "model_calls": 0,
+      "live_provider_calls": 0,
+      "real_github_writes": 0,
+      "http_approval_exercised": false,
+      "inflight_revocation_cancellation_claimed": false,
+      "preserved_path": "docs/evidence/phase1-6-capability-admission-2026-12-08.json"
+    },
+    {
+      "source_report": "approval-browser.json",
+      "artifact_id": 16143981155,
+      "sha256": "b706d12da17a6425aac745949d7190480a5bd0e875f8f383efabf9aedd1697c8",
+      "bytes": 1579,
+      "status": "passed",
+      "scope": "authenticated approval of synthetic workspace proposals",
+      "checks_passed": 13,
+      "python_version": "3.12.16",
+      "model_calls": 0,
+      "live_provider_calls": 0,
+      "real_github_writes": 0,
+      "browser_exercised": true,
+      "http_requests": 20,
+      "server_process_restarts": 1,
+      "preserved_path": "docs/evidence/phase1-6-browser-2026-12-08.json"
+    },
+    {
+      "source_report": "test-execution.json",
+      "artifact_id": 16144365957,
+      "sha256": "6eb4756988021917b25644eeec8e9e981c7c7ca1207538e6cd3d552d2ccf8922",
+      "bytes": 8688,
+      "status": "passed",
+      "scope": "real Docker containment of immutable source snapshots and fixed unittest command",
+      "checks_passed": 24,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "live_provider_calls": 0,
+      "image_id": "sha256:7d1700cb27252bd49f92ecc3188d9f9946949d2f1a5d3b07431742def5b71ff5",
+      "preserved_path": "docs/evidence/phase1-6-isolated-tests-2026-12-08.json"
+    },
+    {
+      "source_report": "github-delivery.json",
+      "artifact_id": 16144365957,
+      "sha256": "aa739461e87bede25cad26f8ace7ebac55deb47d86d0c501bc11d80b3529fd4f",
+      "bytes": 7529,
+      "status": "passed",
+      "scope": "Issue intake and real Hermes/Docker; simulated GitHub reads and writes backed by actual local Git objects",
+      "checks_passed": 23,
+      "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+      "python_version": "3.14.10",
+      "live_provider_calls": 0,
+      "real_github_writes": 0,
+      "http_approval_exercised": false,
+      "github_provider_simulated": true,
+      "authenticated_approvals": true,
+      "image_id": "sha256:7d1700cb27252bd49f92ecc3188d9f9946949d2f1a5d3b07431742def5b71ff5",
+      "preserved_path": "docs/evidence/phase1-6-authenticated-delivery-2026-12-08.json"
+    },
+    {
+      "source_report": "runtime-provenance.json",
+      "artifact_id": 16144365957,
+      "sha256": "6a56a7f8e3cc1ef410b72a60b9e108e4abde2c23544d229242535cbb6e85675e",
+      "bytes": 490,
+      "image_id": "sha256:7d1700cb27252bd49f92ecc3188d9f9946949d2f1a5d3b07431742def5b71ff5",
+      "cross_run_image_pin_claimed": false,
+      "preserved_path": "docs/evidence/phase1-6-runtime-provenance-2026-12-08.json"
+    },
+    {
+      "source_report": "read-only.json",
+      "artifact_id": 16143831365,
+      "sha256": "af274229f810132d095d5ec4e3a0e8d2fb8669ba460f512d9af8dc916e341721",
+      "bytes": 1192,
+      "status": "passed",
+      "scope": "real GitHub HTTPS reads and local plan construction only",
+      "checks_passed": 5,
+      "live_provider_calls": 0,
+      "real_github_writes": 0,
+      "https_get_requests": 9,
+      "publish_invoked": false,
+      "preserved_path": "docs/evidence/phase1-6-read-only-https-2026-12-08.json"
+    }
+  ],
+  "evidence_boundaries": {
+    "capability_administration": "trusted_host_api",
+    "durable_registry_consumers": [
+      "workspace",
+      "narrow_hermes_registry"
+    ],
+    "new_probe_decision_boundary": "in_process_credential_and_inbox",
+    "http_browser_evidence": "separate_approval_browser_report",
+    "delivery_provider": "explicit_simulation_with_real_Hermes_and_Docker",
+    "model_calls": 0,
+    "new_live_product_publication": false,
+    "historical_failed_unknown_reports_modified": false,
+    "inflight_cancellation_from_capability_revoke_claimed": false
+  }
+}

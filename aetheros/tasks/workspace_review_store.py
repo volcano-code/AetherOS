@@ -179,7 +179,7 @@ class WorkspaceReviewStore:
     def _encode(proposal: WorkspaceTaskProposal, workspace: WorkspaceSpec | None) -> bytes:
         action, preview = proposal.action, proposal.preview
         payload = {
-            "version": 2,
+            "version": 3 if action.admission_digest is not None else 2,
             "effect_id": action.effect_id,
             "action_digest": action.action_digest,
             "scope": asdict(action.scope),
@@ -195,6 +195,8 @@ class WorkspaceReviewStore:
             },
             "workspace": workspace.to_dict() if workspace is not None else None,
         }
+        if action.admission_digest is not None:
+            payload["admission_digest"] = action.admission_digest
         envelope = {"payload": payload, "payload_digest": content_digest(payload)}
         raw = (canonical_json(envelope) + "\n").encode("utf-8")
         if len(raw) > LIMIT:
@@ -256,9 +258,13 @@ class WorkspaceReviewStore:
             if type(payload) is not dict:
                 raise ValueError("invalid artifact payload")
             version = payload.get("version")
-            if type(version) is not int or version not in {1, 2}:
+            if type(version) is not int or version not in {1, 2, 3}:
                 raise ValueError("unsupported artifact version")
-            expected = _PAYLOAD_FIELDS | ({"workspace"} if version == 2 else set())
+            expected = _PAYLOAD_FIELDS | ({"workspace"} if version >= 2 else set())
+            if version == 3:
+                expected |= {"admission_digest"}
+                if type(payload.get("admission_digest")) is not str:
+                    raise ValueError("v3 review requires an exact admission binding")
             if set(payload) != expected:
                 raise ValueError("invalid artifact payload fields")
             if envelope["payload_digest"] != content_digest(payload) or payload["effect_id"] != effect_id:
@@ -267,6 +273,7 @@ class WorkspaceReviewStore:
             action = PreparedDispatch(
                 effect_id, DispatchScope(**payload["scope"]), ToolIdentity(**payload["tool"]),
                 payload["arguments"], datetime.fromisoformat(payload["expires_at"]),
+                payload.get("admission_digest"),
             )
             if (
                 action.action_digest != payload["action_digest"]
@@ -292,7 +299,7 @@ class WorkspaceReviewStore:
             ):
                 raise ValueError("artifact preview and action differ")
             workspace = None
-            if version == 2 and payload["workspace"] is not None:
+            if version >= 2 and payload["workspace"] is not None:
                 workspace = WorkspaceSpec.from_dict(payload["workspace"])
                 if (
                     canonical_json(workspace.to_dict()) != canonical_json(payload["workspace"])
