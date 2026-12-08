@@ -82,8 +82,10 @@ class WorkspaceReviewRecovery:
 
         ``expected_workspace`` must come from the host's saved configuration,
         retaining its original device/inode. ``capabilities`` must already trust
-        that exact manifest under current host policy. This method can re-pin a
-        reviewed manifest; it never manufactures a trust record from an artifact.
+        that exact manifest under current host policy. A durable registry must
+        already contain the original exact pin; restoration never creates or
+        migrates durable authority. The legacy in-memory path can re-pin only
+        a manifest separately admitted by its trusted host.
         """
         events, artifact = cls._load(tasks, artifacts, task_id)
         workspace = artifact.workspace
@@ -94,7 +96,18 @@ class WorkspaceReviewRecovery:
             WorkspaceWorkerConfig(hermes_root, python_executable, workspace, timeout_seconds),
             session_id=artifact.proposal.action.scope.hermes_session_id,
         )
-        capabilities.pin(client.session_id, workspace.manifest)
+        if capabilities.durable:
+            snapshot = capabilities.admission_snapshot(
+                client.session_id, workspace.manifest.plugin_id,
+                owner_id=artifact.proposal.action.scope.approver_id,
+            )
+            if (
+                snapshot.pin.manifest_digest != workspace.manifest.digest
+                or snapshot.binding_digest != artifact.proposal.action.admission_digest
+            ):
+                raise DispatchDenied("recovery cannot replace the original capability admission")
+        else:
+            capabilities.pin(client.session_id, workspace.manifest)
         service = WorkspaceTaskService(tasks, client, capabilities, review_store=artifacts)
         recovery = cls(service)
         recovery._restore(task_id, events, artifact)

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 
 from .manifest import CapabilityManifest
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
@@ -29,8 +31,51 @@ class CapabilityPin:
     manifest_digest: str
 
 
+@dataclass(frozen=True, slots=True)
+class CapabilitySnapshot:
+    """An exact admission read and the Ledger heads needed to consume it.
+
+    Legacy in-memory admission has no durable binding or owner assertion. A
+    durable implementation supplies both and returns immutable read guards.
+    The snapshot itself never issues execution authority.
+    """
+
+    pin: CapabilityPin
+    expected_heads: Mapping[str, str]
+    binding_digest: str | None
+    owner_id: str | None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.pin, CapabilityPin) or not isinstance(self.expected_heads, Mapping):
+            raise TypeError("capability snapshots require a pin and stream-head mapping")
+        heads = dict(self.expected_heads)
+        if any(
+            not isinstance(stream, str) or not stream.strip()
+            or type(head) is not str or len(head) != 64
+            or any(char not in "0123456789abcdef" for char in head)
+            for stream, head in heads.items()
+        ):
+            raise ValueError("invalid capability admission stream guards")
+        if self.binding_digest is None:
+            if heads or self.owner_id is not None:
+                raise ValueError("unbound admission cannot assert durable owner or guards")
+        elif (
+            type(self.binding_digest) is not str or len(self.binding_digest) != 64
+            or any(char not in "0123456789abcdef" for char in self.binding_digest)
+            or not heads or type(self.owner_id) is not str or not self.owner_id.strip()
+        ):
+            raise ValueError("durable admission requires exact owner, digest and guards")
+        object.__setattr__(self, "expected_heads", MappingProxyType(heads))
+
+
 class CapabilityRegistry:
-    """In-memory Phase-0 registry; durable storage and runtime enforcement are later phases."""
+    """Legacy host-provisioned in-memory trust and session pins.
+
+    DurableCapabilityRegistry supplies the separately persisted admission path.
+    Existing callers retain this deliberately unbound compatibility behavior.
+    """
+
+    durable = False
 
     def __init__(self) -> None:
         self._trust: dict[tuple[str, str], TrustRecord] = {}
@@ -82,6 +127,12 @@ class CapabilityRegistry:
         if trust is None or not trust.approved or trust.version != pin.version:
             raise CapabilityAdmissionError("pinned capability is no longer approved")
         return pin
+
+    def admission_snapshot(
+        self, session_id: str, plugin_id: str, *, owner_id: str,
+    ) -> CapabilitySnapshot:
+        """Return the legacy pin without claiming owner-authenticated persistence."""
+        return CapabilitySnapshot(self.require_pin(session_id, plugin_id), {}, None, None)
 
     def migrate_pin(
         self, session_id: str, manifest: CapabilityManifest, *, approval: ApprovalRequest,

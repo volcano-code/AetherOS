@@ -117,13 +117,16 @@ class EffectCoordinator:
         if stream in heads and heads[stream] != previous:
             raise EffectTransitionError("host guard conflicts with the effect snapshot")
         heads[stream] = previous
-        request = EventAppend(stream, event["event_type"], event["actor_id"], event["payload"])
+        request = EventAppend(
+            stream, event["event_type"], event["actor_id"], event["payload"], event.get("event_id"),
+        )
         return self.store.append_batch((request,), expected_heads=heads)[0]
 
     def record_intent(
         self, *, stream_id: str, effect_id: str, action_digest: str,
         actor_id: str, idempotency_key: str | None = None,
         context: dict[str, str] | None = None,
+        expected_heads: Mapping[str, str] | None = None,
     ) -> EffectSnapshot:
         if not effect_id.strip() or not action_digest.strip():
             raise ValueError("effect_id and action_digest must be non-empty")
@@ -142,7 +145,7 @@ class EffectCoordinator:
         current, last_hash = _read(self.store, stream_id, effect_id)
         if current is not None:
             raise EffectTransitionError("effect intent already exists; create a new effect_id for a new attempt")
-        self.store.append(
+        self._append_transition(
             stream_id=stream_id,
             event_type="effect.intent_recorded",
             actor_id=actor_id,
@@ -154,6 +157,7 @@ class EffectCoordinator:
             },
             event_id=f"effect-intent:{stream_id}:{effect_id}",
             expected_previous_hash=last_hash,
+            expected_heads=expected_heads,
         )
         result = self.get(stream_id, effect_id)
         assert result is not None

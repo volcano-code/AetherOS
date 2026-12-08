@@ -21,6 +21,17 @@ The cloud CI workflow retains the following artifacts per workflow run:
 
 - **Worker ownership and fencing** — `workspace-leases.json` adds real pinned-Hermes heartbeat renewal beyond the original lease deadline, a fresh-process lost-ack recovery that retains UNKNOWN until explicit evidence, and a revoked-token worker rejection. The fault fixture omits the parent early-cancellation callback only to independently exercise the child write guard; production callbacks remain required by WorkspaceTaskService. No provider/model call or OS-sandbox claim is made.
 
+- **Durable capability admission** — `capability-admission.json` in the same
+  `hermes-registry-python-3.14` artifact records independent producer, consumer
+  and revoker processes. It verifies original pin/action and authenticated
+  decision recovery without new grants, one real pinned-Hermes workspace edit,
+  and rejection of revoked, regranted or unpinned-session authority without
+  worker invocation. Permission text, source content, tokens and private Ledger
+  files are excluded. The probe requires actual Hermes and has no skip-to-pass
+  path. Its credential/Inbox calls are in process, not a new HTTP capability
+  administration boundary; no model, Docker or provider call is claimed by this
+  report. It adds a step to the existing runtime job, not another CI job.
+
 - **Isolated tests** — the **isolated-tests-docker** artifact contains
   **runtime-provenance.json** and **test-execution.json**. The new Linux Docker
   job records the resolved official base RepoDigest, resulting immutable image

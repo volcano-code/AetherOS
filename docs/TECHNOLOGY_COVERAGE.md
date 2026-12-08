@@ -24,7 +24,8 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 |---|---|---|
 | Append-only Event Ledger / Event Sourcing | Auditable facts and deterministic projections | SQLite hash-chained streams and multi-stream atomic CAS batches implemented and tested |
 | Effect Sandwich / action-bound approval | Prevent unauthorized or ambiguous effects | Workspace edits, isolated tests and create-only GitHub delivery use separate exact decisions and one-shot permits. Phase 1.5 records an authenticated owner decision through those original services without dispatching work; [implementation](PHASE_1_5_AUTHENTICATED_APPROVALS.md) |
-| Capability-based authorization | Least privilege for tools and workers | Manifest trust/version contracts remain host-provisioned and in memory; durable capability admission is pending. Approval authentication does not grant tool capabilities |
+| Capability-based authorization | Least privilege for tools and workers | Owner-scoped durable trust, revocation and session pin generations now guard existing workspace/registry consumers; [Phase 1.6](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). Administration remains trusted-host-only; the approval UI does not grant capabilities |
+| Authorization generation / explicit migration | Prevent old actions regaining authority after a regrant or version round trip | Actions bind the exact grant and pin generations; migration binds owner/session/old pin/target grant and uses guarded append-only history. Durable recovery reads authority without granting again |
 | Opaque approval credentials | Resolve the owner without accepting a browser-supplied identity | Host-provisioned 256-bit secrets, private verifiers, bounded expiry, revocation and exact credential-stream guards implemented; [code](../aetheros/approvals/credentials.py) / [contracts](../tests/test_approval_credentials.py). Account registration and SSO/MFA remain pending |
 | Atomic decision attribution | Keep the original service decision and authenticated audit consistent | Immutable decision plans commit the source decision and authentication receipt in one guarded Ledger transaction; expiry is checked after acquiring the write lock. Exact duplicates read the original receipt; conflicts cannot replace it; [code](../aetheros/approvals/service.py) / [contracts](../tests/test_approval_service.py) |
 | One-shot Permit / idempotency | Prevent duplicate external effects | Durable permit consumption and restart/replay tests exist; provider idempotency remains pending |
@@ -64,6 +65,20 @@ The architecture includes Hermes Agent runtime, Skills, MCP, future A2A, context
 Do not add a second runtime, orchestration framework, vector/graph database, RL training stack, multimodal subsystem, A2A or Kubernetes solely to chase trends. Add them only when a measured product requirement justifies the complexity.
 
 ## Acceptance principle
+
+### Phase 1.6 implementation and verification scope
+
+The durable registry extends existing workspace and narrow synchronous Hermes
+registry admission. Tests exercise separate SQLite connections and the same
+atomic transition used in production; the required cloud probe uses independent
+host processes and the pinned real workspace worker. The
+[verification record](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md#verification)
+distinguishes deterministic contracts from actual runtime acceptance.
+
+This does not implement full Hermes dispatch policy, a capability administration
+UI, or durable Docker/GitHub policy lifecycle. It preserves the existing
+authenticated exact-action decision interface and the legacy in-memory path.
+Model planning quality and autonomous coding success remain unmeasured here.
 
 ### Phase 1.5 implementation and current verification
 
@@ -116,4 +131,4 @@ eight jobs on attempt 2; both it and
 drafts and unmerged. Successful product publication, standard CI and historical
 acceptance status are distinct claims.
 
-Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. A test count is evidence of that suite's scope, not task success, model quality or live provider reliability. Earlier host-prepared receipts remain historical host inputs; the Phase 1.5 authentication claim applies to its explicit HTTP boundary and atomic receipts. Durable capability admission, full runtime authentication, SSO/MFA, artifact encryption and model-generated proposals remain separate work. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md), [Phase 1.2.4](PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md), [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md), [Phase 1.3](PHASE_1_3_ISOLATED_TEST_EXECUTION.md), [Phase 1.4](PHASE_1_4_GITHUB_DELIVERY.md), [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md), and [Phase 1.5](PHASE_1_5_AUTHENTICATED_APPROVALS.md).
+Use four labels: implemented and tested, integrated but gated, planned, deferred. Every implemented claim must link to code, tests and reproducible CI/runtime evidence. A test count is evidence of that suite's scope, not task success, model quality or live provider reliability. Earlier host-prepared receipts remain historical host inputs; the Phase 1.5 authentication claim applies to its explicit HTTP boundary and atomic receipts. Phase 1.6 adds durable capability admission to its explicit workspace/registry consumers; full runtime authentication, SSO/MFA, artifact encryption and model-generated proposals remain separate work. See [Phase 1.2.1](PHASE_1_2_1_DISPATCH_IMPLEMENTATION.md), [Phase 1.2.2](PHASE_1_2_2_WORKSPACE_WORKER.md), [Phase 1.2.3](PHASE_1_2_3_WORKSPACE_REVIEW_RECOVERY.md), [Phase 1.2.4](PHASE_1_2_4_DURABLE_WORKSPACE_WORKFLOW.md), [Phase 1.2.5](PHASE_1_2_5_WORKER_OWNERSHIP.md), [Phase 1.3](PHASE_1_3_ISOLATED_TEST_EXECUTION.md), [Phase 1.4](PHASE_1_4_GITHUB_DELIVERY.md), [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md), [Phase 1.5](PHASE_1_5_AUTHENTICATED_APPROVALS.md), and [Phase 1.6](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md).

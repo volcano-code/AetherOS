@@ -43,12 +43,15 @@ def _common(service, proposal):
     task = service.tasks.get_task(action.scope.task_id)
     if task is None or task.user_id != action.scope.approver_id:
         raise ValueError("review owner does not match the source task")
-    return {
+    details = {
         "task_id": task.task_id, "goal": task.goal,
         "scope": asdict(action.scope), "tool": asdict(action.tool),
         "effect_id": action.effect_id, "action_arguments": action.copy_arguments(),
         "decision_only": True,
     }
+    if action.admission_digest is not None:
+        details["admission_digest"] = action.admission_digest
+    return details
 
 
 def _decision(events, event_type):
@@ -113,7 +116,8 @@ class WorkspaceApprovalAdapter(_Adapter):
         return ReviewSnapshot(
             proposal, "Edit " + preview.edit.path, details,
             restored.approval if restored.decision_recorded else None,
-            {self.service.tasks.stream_id(task.task_id): events[-1].event_hash,
+            {**self.service._require_capability(task.user_id, action=proposal.action).expected_heads,
+             self.service.tasks.stream_id(task.task_id): events[-1].event_hash,
              proposal.action.stream_id: effect_head},
         )
 

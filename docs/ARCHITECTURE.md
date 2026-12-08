@@ -26,7 +26,7 @@ AetherOS is the cross-session Personal Agent control plane. It coordinates tasks
 | HTTP approval attribution and owner decision | Original domain decision and authenticated receipt in one guarded Ledger batch |
 | Owner-visible review content | Original service review artifacts, referenced by an immutable host-admitted catalog |
 | Harness specification and version digest | AetherOS Harness Registry |
-| Capability review and session pin | AetherOS Capability Registry (initial contract; persistence follows) |
+| Capability review and session pin | AetherOS Event Ledger and private immutable manifest artifacts; explicit legacy in-memory registry remains available |
 | Session-local learning | Session-scoped learning records |
 | Global Playbook release | Human-approved, evaluation-bound release record |
 
@@ -75,6 +75,21 @@ identity federation and production perimeter deployment remain separate work.
 
 Capability manifests describe requested access. Trust is bound to an exact manifest digest; sessions pin the reviewed version. A changed digest requires review and explicit migration. These declarations do not create OS sandbox isolation and must be backed by Hermes authorization and a real execution boundary.
 
+The [durable implementation](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md) stores
+owner-scoped trust and pin generations in the Ledger and complete manifests in
+private immutable artifacts. Its snapshot supplies both an action binding and
+stream-head guards. Workspace and narrow registry transitions include those
+heads in their existing atomic admission transaction. Restart reads authority
+without recreating it; identical-manifest regrants and migration back to an old
+version cannot revive an earlier action.
+
+Admission and execution ownership have different lifetimes. Revocation that
+commits before permit consumption blocks new dispatch. After consumption, the
+effect is in flight; its settlement or UNKNOWN record remains writable under
+the ownership guard. The separate workspace fencing protocol governs actual
+cooperative file-write exclusion. Capability administration remains a trusted
+host API, while the approval workbench authenticates exact action decisions.
+
 ### Two-level RSI
 
 Session learning stays local to its source session. Cross-task Playbook candidates require evidence from multiple sessions/tasks and an evaluation bound to exact candidate/baseline/benchmark/OOD/model/budget identities. A candidate is only eligible for promotion after task-success, safety, OOD, sample-size, and human-approval gates.
@@ -104,9 +119,10 @@ the following implemented paths:
 | Isolated tests | Separately approved, allowlisted snapshots and a fixed unittest profile in inspected Linux Docker containment. | [Phase 1.3](PHASE_1_3_ISOLATED_TEST_EXECUTION.md) verifies the actual backend. This is not a sandbox for arbitrary Hermes tools or hostile same-UID host code. |
 | GitHub delivery | Read-only Issue provenance, exact tested-source binding and separately approved create-only draft PRs. | [Phase 1.4.1](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md) preserves actual PR #15 publication, its original observer failure and the successful independent read-only match. |
 | Authenticated approvals | Opaque credential lifecycle, owner-scoped catalog/API/UI, complete review display and atomic original-decision/authentication receipts. | [Phase 1.5](PHASE_1_5_AUTHENTICATED_APPROVALS.md) records the current verification scope. General account management, SSO/MFA and public production deployment are not implemented. |
+| Durable capabilities | Owner-scoped exact-manifest grants, revocation, session pin generations, explicit migration and guarded workspace/registry admission. | [Phase 1.6](PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md) covers existing registry consumers. Test/GitHub policies remain independent, and capability administration is trusted-host-only. |
 
-Capability trust and session pins remain host-provisioned and in memory;
-durable capability admission is not supplied by the approval credential system.
+Capability trust and session pins can now be persisted independently of the
+approval credential system; the legacy in-memory registry remains available.
 Model-generated proposals, complete Hermes dispatch admission, memory and Skills
 governance, broader multi-agent orchestration and a live RSI evaluation worker
 remain gated or planned. Private artifact encryption and operational retention

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Phase 1.6 — Durable capability admission and session pins
+
+- Add an explicit owner-scoped `DurableCapabilityRegistry` with append-only trust, pin and operation histories. Persist complete manifests in private immutable artifacts and bounded references in the Ledger; validate schemas, identities and current grants on reads without an authority cache.
+- Bind workspace and narrow Hermes registry actions to the exact trust grant and pin generations. Revoke/regrant of identical bytes and A → B → A migration cannot revive earlier actions. Require explicit session migration approval over the original pin and target grant; reject stale or repurposed operation requests.
+- Include admission stream heads in atomic preparation, original/authenticated decision, claim, permit and consumption transactions. Restore the original durable workspace pin without granting again. Reject owner/store mismatch and durable authority stored inside the editable workspace.
+- Separate admission guards from ownership guards: revoke-before-consume blocks a new dispatch, while post-consumption settlement and UNKNOWN still record the actual execution history. Capability revocation does not replace workspace write fencing or authorize automatic replay.
+- Preserve legacy in-memory admission, v1 action digests and v1/v2 review artifacts; durable actions use an admission-bound v2 digest and v3 workspace artifact. A generic unbound gateway rejects those actions, and durable recovery cannot silently adopt an old unbound review.
+- Add deterministic two-connection races and a required independent-process admission probe in the existing real-Hermes CI job, preserving the separate Chromium, Docker and provider evidence scopes. See [Phase 1.6](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md) and [ADR 0005](docs/adr/0005-durable-capability-admission.md).
+- Pass all **697 local contracts**, including 68 new core/integration contracts, plus Ruff, Python compilation and whitespace checks. Actual cloud results are recorded separately from controlled local execution fixtures.
+- Keep capability administration trusted-host-only and scope this lifecycle to existing workspace/registry consumers. Docker/GitHub policies, full runtime admission, model-generated proposals and encrypted artifact retention remain separate work. Preserve all prior failed/UNKNOWN reports without rewriting them.
+
 ### Phase 1.5 — Authenticated approval workbench
 
 - Add a Chinese owner-scoped approval UI and bounded ASGI API for existing workspace edits, isolated test runs and GitHub draft-PR reviews. Restore complete private review details through the production services; the browser cannot create tasks, select an owner/workspace, grant capabilities or invoke execution.

@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
+from pathlib import Path
 from typing import Any, TYPE_CHECKING
 from uuid import uuid4
 
@@ -85,7 +86,8 @@ class WorkspaceTaskService:
     """One reviewed text replacement per task in a host-configured workspace.
 
     Approval receipts are internal trusted-host inputs, not authenticated web
-    requests. Capability configuration must be frozen while dispatch is active.
+    requests. Durable capability admission is checked at atomic claim/consume;
+    revocation after consumption does not promise cancellation of in-flight work.
     Raw source, proposed replacement and unified diff stay out of the ledger.
     """
 
@@ -110,12 +112,27 @@ class WorkspaceTaskService:
         self.lease_ttl_seconds = lease_ttl_seconds
         self._clock = clock or (lambda: datetime.now(timezone.utc))
         self.leases = WorkspaceLeaseCoordinator(tasks.store, clock=self._clock)
+        if capabilities.durable:
+            if capabilities.store is not tasks.store:
+                raise ValueError("durable capabilities must use the task Ledger connection")
+            roots = [capabilities.artifacts.root]
+            if tasks.store.database != ":memory:":
+                roots.append(Path(tasks.store.database).resolve())
+            if any(root == client.workspace.root or root.is_relative_to(client.workspace.root)
+                   for root in roots):
+                raise ValueError("capability authority must be outside the editable workspace")
 
-    def _require_capability(self) -> None:
+    def _require_capability(self, owner_id: str, *, action: PreparedDispatch | None = None):
         manifest = self.client.workspace.manifest
-        pin = self.capabilities.require_pin(self.client.session_id, manifest.plugin_id)
+        snapshot = self.capabilities.admission_snapshot(
+            self.client.session_id, manifest.plugin_id, owner_id=owner_id,
+        )
+        pin = snapshot.pin
         if pin.manifest_digest != manifest.digest or pin.version != manifest.version:
             raise DispatchDenied("worker workspace does not match the reviewed capability pin")
+        if action is not None and action.admission_digest != snapshot.binding_digest:
+            raise DispatchDenied("workspace action belongs to another capability admission")
+        return snapshot
 
     def _tool(self) -> ToolIdentity:
         return ToolIdentity(
@@ -124,7 +141,13 @@ class WorkspaceTaskService:
         )
 
     def _gateway(self, action: PreparedDispatch, *, guard=None) -> DispatchGateway:
-        return DispatchGateway(self.tasks.store, action.scope, clock=self._clock, guard=guard)
+        return DispatchGateway(
+            self.tasks.store, action.scope, clock=self._clock, guard=guard,
+            admission_digest=action.admission_digest,
+            admission_guard=(lambda: self._require_capability(
+                action.scope.approver_id, action=action,
+            ).expected_heads) if action.admission_digest is not None else None,
+        )
 
     def _event(self, task_id, event_type, payload, *, actor_id=None) -> EventAppend:
         return EventAppend(
@@ -162,7 +185,7 @@ class WorkspaceTaskService:
             for event in events
         ):
             raise TaskExecutionError("task already has an execution or proposal")
-        self._require_capability()
+        admission = self._require_capability(task.user_id)
         preview = ScopedWorkspace(self.client.workspace).preview(path, replacement)
         execution_id = str(uuid4())
         scope = DispatchScope(
@@ -177,15 +200,17 @@ class WorkspaceTaskService:
             harness_digest=harness.digest,
             origin="hermes.registry.workspace",
         )
-        gateway = DispatchGateway(self.tasks.store, scope, clock=self._clock)
         arguments = {"workspace_digest": self.client.workspace.digest, "edit": preview.edit.to_dict()}
-        action = PreparedDispatch(str(uuid4()), scope, self._tool(), arguments, expires_at)
+        action = PreparedDispatch(
+            str(uuid4()), scope, self._tool(), arguments, expires_at, admission.binding_digest,
+        )
+        gateway = self._gateway(action)
         gateway._validate(action)
         proposal = WorkspaceTaskProposal(action, preview)
         # Persist and fsync first. A crash here can leave an unreferenced private
         # artifact, but never a visible WAITING_APPROVAL task without its review.
         artifact_digest = self.review_store.save(proposal, workspace=self.client.workspace)
-        self._require_capability()
+        admission = self._require_capability(task.user_id, action=action)
         pending = []
         if task.state is TaskState.CREATED:
             pending.append(self._state_event(task, TaskState.PLANNED))
@@ -218,6 +243,7 @@ class WorkspaceTaskService:
             self._state_event(task, TaskState.WAITING_APPROVAL),
         ])
         self.tasks.store.append_batch(pending, expected_heads={
+            **admission.expected_heads,
             self.tasks.stream_id(task_id): events[-1].event_hash,
             action.stream_id: GENESIS_HASH,
         })
@@ -273,7 +299,7 @@ class WorkspaceTaskService:
             and event.payload.get("execution_id") == scope.execution_id for event in events
         ):
             raise TaskExecutionError("workspace execution already has a terminal outcome")
-        self._require_capability()
+        self._require_capability(task.user_id, action=action)
         ScopedWorkspace(self.client.workspace).validate_identity()
         saved = [event for event in events if event.event_type == "workspace.review_artifact_saved"]
         if len(saved) != 1 or dict(saved[0].payload) != {
@@ -341,6 +367,9 @@ class WorkspaceTaskService:
         if approval.status is ApprovalStatus.APPROVED:
             self._gateway(proposal.action).validate_approval(proposal.action, approval)
         return DecisionWritePlan(() if event is None else (event,), {
+            **self._require_capability(
+                proposal.action.scope.approver_id, action=proposal.action,
+            ).expected_heads,
             self.tasks.stream_id(proposal.task_id): events[-1].event_hash,
             proposal.action.stream_id: effect_hash,
         })
@@ -360,6 +389,7 @@ class WorkspaceTaskService:
         decision_event = self._decision_event(proposal, approval, events)
         claim = [] if decision_event is None else [decision_event]
         expected_heads = {
+            **self._require_capability(task.user_id, action=action).expected_heads,
             self.tasks.stream_id(task.task_id): events[-1].event_hash,
             action.stream_id: effect_hash,
         }
@@ -428,7 +458,7 @@ class WorkspaceTaskService:
                 self.leases.require_active(lease)
 
             def invoke(arguments):
-                self._require_capability()
+                self._require_capability(task.user_id, action=action)
                 heartbeat()
                 # Child sees a revocable scope descriptor, never approval,
                 # permit, parent ledger path or ownership mutation methods.
