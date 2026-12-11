@@ -2,14 +2,28 @@
 
 This document distinguishes Hermes upstream capabilities from AetherOS-owned integration, planned work, and deliberate deferrals. An upstream feature is not counted as integrated until exercised through AetherOS.
 
+## Delivery priority as of 2026-12-11
+
+Phase 1.6 remains the implemented baseline. The next milestones are real-model
+proposals (1.7), independent task evaluation (1.8), a complete task application
+(1.9), then governed MCP and measured retrieval (1.10). See the
+[delivery plan](DELIVERY_PLAN_2026_12.md). The latest inspected upstream release
+is a version-assessment candidate; the existing Hermes gitlink has not changed.
+[Runtime/version policy](adr/0006-evidence-led-runtime-evolution.md).
+
+Technology selection follows an observed product requirement or measured task
+failure. Planned coverage is not implementation evidence, and no claim is made
+that every popular AI technology belongs in this project.
+
 ## Core runtime and agent capabilities
 
 | Technology / capability | Strategic decision | Owner | Current status |
 |---|---|---|---|
 | Hermes Agent Loop / tool runtime | Adopt as sole runtime | Hermes | Pinned submodule and AIAgent adapter; default model-visible tools remain disabled |
+| Real model / structured proposal | Hermes produces bounded data; existing services execute reviewed actions | Hermes + AetherOS | Planned in Phase 1.7; complete AIAgent/provider admission and live proposal evidence remain missing |
 | Tool registry / function calling | Reuse Hermes registry with AetherOS governance | Hermes + AetherOS | Narrow synchronous registry gateway and actual pinned-registry worker probe implemented |
 | Hermes Skills / progressive disclosure | Reuse native Skills and govern exact content/version | Hermes + AetherOS | Planned; no live Skill trust enforcement |
-| MCP client/server tools | Reuse Hermes-native MCP with identity/schema review | Hermes + AetherOS | Planned for governed dispatch |
+| MCP client/server tools | Reuse Hermes-native MCP with identity/schema review | Hermes + AetherOS | Planned in Phase 1.10; first admit read-only repository/Issue clients, not a general public MCP server |
 | SubAgents / delegation | Reuse Hermes child runtime; independent permits and budgets | Hermes + AetherOS | Upstream path inspected; AetherOS child authorization not implemented |
 | A2A protocol | Add after internal task/agent contracts stabilize | AetherOS | Deferred |
 | Gateway / messaging channels | Reuse Hermes adapters and resolve authenticated principals | Hermes + AetherOS | Not integrated into task control plane |
@@ -38,10 +52,10 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Governed GitHub delivery | Tie tested code to exact reviewed external actions | Issue-linked v2 binding, mutation-boundary freshness and v1 history supported. The fresh 2026-12-07 writer created draft PR #15 with delivery `published` and effect `succeeded`; its original acceptance remains `failed` after observation `unknown`. A corrected separate read-only run matched the exact approved PR with 23 GETs and zero writes. The 2026-12-05 UNKNOWN history is retained; [evidence](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence) |
 | Harness policy canonicalization | Preserve every approved policy entry and its digest | Recursive string-key validation fixes lossy key coercion; eight regressions cover collisions, nested mappings, valid digest compatibility and deep immutability |
 | Memory / Context Engineering | Scope, retrieve and govern context | Hermes memory disabled in current smoke path; AetherOS policies planned |
-| Hybrid retrieval / RAG | Lexical + semantic retrieval with provenance | Planned; benchmark need not yet established |
+| Repository retrieval / RAG | Source-version citations and measured context selection | Phase 1.10 plans a file/symbol/lexical baseline; embedding, hybrid retrieval and reranking require a measured need and comparison |
 | Multi-Agent task graph | Parallelize and independently verify work | Hermes SubAgents upstream; AetherOS graph/budgets planned |
-| Evaluation / trajectory scoring | Measure success, safety and long-horizon reliability | RSI contracts exist; full runner/benchmark planned |
-| Observability / OpenTelemetry | Trace model, tools, tasks, effects and cost | Planned with privacy-safe telemetry |
+| Evaluation / trajectory scoring | Measure success, safety and long-horizon reliability | RSI contracts exist; Phase 1.8 plans independent task evaluation, with development fixtures and metrics starting in 1.7; no measured model task-success result yet |
+| Observability / OpenTelemetry | Trace model, tools, tasks, effects and cost | Existing task/execution/session/Harness correlation is a foundation; real model usage capture is planned in 1.7 and task timelines/export in 1.9 |
 | Sandboxed execution | Contain explicitly admitted execution paths | Fixed unittest profile uses inspected Linux Docker isolation and resource limits; host-supervised timeout, trusted daemon/kernel/image; other tools remain outside this boundary |
 | Human-in-the-loop | Gate consequential actions | Chinese authenticated approval UI/API presents complete original edit/test/PR reviews and records exact owner approve/deny decisions. Review restoration, atomic receipts and owner isolation have local contract evidence; see [Phase 1.5 verification](PHASE_1_5_AUTHENTICATED_APPROVALS.md#verification) for actual cloud status |
 | Controlled Harness RSI | Evidence-bound reversible improvement | Candidate/promotion contracts exist; full runner pending |
@@ -51,7 +65,7 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | Capability | Planned delivery | Status |
 |---|---|---|
 | Personal Dashboard / Agent Workspace | Conversation, active tasks, traces, status and controls | Planned |
-| Task Center | Long-running lifecycle, checkpoints, approvals, recovery | Approval workbench implemented for host-admitted workspace/test/GitHub reviews; general task intake, execution control and historical task/UNKNOWN dashboards remain planned |
+| Task Center | Long-running lifecycle, checkpoints, approvals, recovery | Approval workbench implemented for host-admitted workspace/test/GitHub reviews; Phase 1.9 plans authenticated intake, orchestration commands and task/UNKNOWN views |
 | Memory Center | Inspect, correct, export and delete user memory | Planned |
 | Skills & Integrations Center | Install/review/disable Skills and MCP | Planned |
 | Harness Lab | Compare candidate/baseline runs and approve Playbook releases | Planned |
@@ -59,6 +73,19 @@ This document distinguishes Hermes upstream capabilities from AetherOS-owned int
 | AI Software Engineering Agent | Issue → plan → code → tests → review → approved PR | Host-selected Issue intake, immutable association, reviewed Hermes edit, eight actual Docker regressions and production draft PR #15 verified. Its observation error was corrected independently without another write. Phase 1.5 adds an authenticated approval interface to the three original services; it does not retroactively authenticate the historical writer. LLM planning and broader autonomous task evaluation remain gated |
 
 ## Modern technology coverage
+
+### Job-relevant capability backlog, not additional installed dependencies
+
+| Capability | First milestone | Deliberate boundary |
+| --- | --- | --- |
+| Structured output / context engineering / bounded repair | 1.7 | One existing target file, one initial proposal plus at most one repair; no model-issued authority |
+| Independent eval / cost and latency analysis | 1.7–1.8 | Real provider outcomes remain separate from deterministic contracts and connector writes |
+| Web application / authenticated task APIs / progress streaming | 1.9 | Extend the current ASGI application first; a new web framework or frontend is a separate product decision |
+| MCP / retrieval / reranking experiments | 1.10 | Govern actual dispatch; establish a lexical baseline before selecting embeddings or a vector database |
+| Memory / Skills / Multi-Agent / A2A | Later, based on measured need | Upstream capability is not AetherOS admission or task evidence |
+| FastAPI / LangGraph / LangChain familiarity | Separate learning or justified future integration | Not current project dependencies; no second Agent runtime for resume keywords |
+| Java / Spring Boot / MySQL / Redis | Separate Java engineering track | This Python repository does not establish implementation experience in those technologies |
+| SFT / LoRA / DPO / RLHF / Agentic RL | Out of the near-term application milestone | Declarative Harness experiments are not model training |
 
 The architecture includes Hermes Agent runtime, Skills, MCP, future A2A, context/memory governance, multi-agent orchestration, durable execution, capability security, approvals, sandboxing, evaluation, observability, model routing, human review and controlled RSI. Issue provenance separates untrusted external requests from host authority; the Phase 1.5 workbench authenticates its own owner decisions without expanding execution authority. Not all planned capabilities are implemented, and the matrix does not claim to include every current technology or framework.
 

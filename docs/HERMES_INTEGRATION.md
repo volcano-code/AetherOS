@@ -47,6 +47,12 @@ Do not run git submodule update --remote in routine development. Update the pinn
 3. Upstream checks and AetherOS integration tests.
 4. License/SBOM changes.
 
+The [2026-12-11 runtime decision](adr/0006-evidence-led-runtime-evolution.md)
+records upstream v1.0.2 as a compatibility candidate and retains the current
+gitlink. Phase 1.7a must admit the complete proposal-process startup, configuration,
+provider and shutdown path, not only the existing narrow registry import.
+Upstream release activity is not AetherOS compatibility or integration evidence.
+
 ## Phase 1 adapter
 
 AetherOS invokes the public `run_agent.AIAgent` facade in an isolated child process using a separately provisioned compatible Hermes interpreter (Python 3.14 for this pin). The child calls `AIAgent.run_conversation(..., task_id=execution_id)` and emits a small JSON event protocol containing the Hermes session ID and terminal response. Hermes stdout is redirected away from the protocol stream.

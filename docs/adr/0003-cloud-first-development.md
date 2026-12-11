@@ -3,6 +3,11 @@
 - Status: Accepted
 - Date: 2026-11-30
 
+> 2026-12-11 refinement: [ADR 0006](0006-evidence-led-runtime-evolution.md)
+> permits opt-in model-provider acceptance in an explicitly authorized, bounded
+> cloud environment. The local-only provider assignment below is superseded
+> for that case; user-device/GPU acceptance remains local when required.
+
 ## Context
 
 AetherOS has multiple dependent phases and a local workstation with valuable GPU and user-specific credentials. Requiring local setup after every small code change slows iteration and mixes development failures with environment-specific failures.
