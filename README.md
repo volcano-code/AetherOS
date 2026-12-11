@@ -1,10 +1,18 @@
 # AetherOS
 
-**The Self-Evolving Personal Super Agent**
+**Governed Agent execution, with a software-engineering workflow as the first product**
 
-AetherOS is a Personal Agent control plane built around Hermes Agent as its sole execution runtime. It adds durable cross-session task orchestration, evidence-first external-effect governance, versioned Harness management, and controlled cross-task Playbook improvement.
+AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
 
 > Status: Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
+
+> Planning update — 2026-12-11: prioritize an admitted real-model proposal path,
+> independent task evaluation, and an authenticated end-to-end task workspace;
+> then add governed MCP and measured repository retrieval. See the
+> [delivery plan](docs/DELIVERY_PLAN_2026_12.md) and [roadmap](ROADMAP.md).
+> Hermes remains the runtime. The upstream v1.0.2 release is a compatibility
+> assessment candidate, not an installed or validated upgrade;
+> [runtime decision](docs/adr/0006-evidence-led-runtime-evolution.md).
 
 The earlier live product [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15)
 remains separate evidence: its delivery succeeded, its original acceptance report
@@ -17,7 +25,7 @@ are preserved without replay or rewriting their results.
 
 - Base runtime: Hermes Agent (the only Agent Runtime).
 - Upstream reference: NousResearch/hermes-agent, pinned at f7e2898aaefc8f967dbf7345e3999a65672fe60e.
-- Scope: Full.
+- Long-term scope: Full. Near-term delivery: one bounded Issue-to-draft-PR workflow.
 - RSI mode: controlled Harness/Playbook optimization only.
 - Agnes Harness: architectural reference only; no Agnes source, package, or runtime is imported.
 - Architecture: extension-first; preserve Hermes prompt-cache, plugin, tool, and profile-isolation invariants.
@@ -28,7 +36,7 @@ are preserved without replay or rewriting their results.
 - Effect Kernel: durable intent, action-bound one-shot permit, dispatch-started, settlement, UNKNOWN outcome, and explicit reconciliation. Unknown effects are never automatically replayed.
 - Authenticated Approvals: short-lived owner credentials, private exact review envelopes, owner-filtered browser review, and atomic service-decision/audit receipts without execution.
 - Capability Governance: owner-scoped durable manifest trust, revocation and session pin generations; transactional admission for workspace and narrow registry dispatch. Declarations are not an OS sandbox.
-- Two-level RSI: session-scoped learning and cross-task declarative Playbook candidates requiring independent evaluation and human promotion.
+- Two-level RSI contracts: session-scoped learning and declarative Playbook candidates requiring independent evaluation and human promotion; an evaluation worker and measured improvement remain planned.
 - Hermes Adapter: a narrow integration boundary; AetherOS does not reimplement Hermes' Agent Loop or duplicate its conversation store.
 
 ## Repository layout
@@ -224,8 +232,11 @@ Each CI run publishes Python distributions and compliance reports, including the
 
 ## Architecture and roadmap
 
-- Architecture: docs/ARCHITECTURE.md
-- Architecture decisions: docs/adr/
-- Roadmap: ROADMAP.md
-- Phase 0 gates: docs/PHASE_0.md
-- Security model: SECURITY.md
+- [Architecture](docs/ARCHITECTURE.md)
+- [Architecture decisions](docs/adr/)
+- [Roadmap](ROADMAP.md)
+- [2026-12 delivery plan: real proposals, evaluation and application](docs/DELIVERY_PLAN_2026_12.md)
+- [Hermes maintenance and upgrade decision](docs/adr/0006-evidence-led-runtime-evolution.md)
+- [Release gates](docs/RELEASE_GATES.md)
+- [Phase 0 gates](docs/PHASE_0.md)
+- [Security model](SECURITY.md)

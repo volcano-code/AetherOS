@@ -4,7 +4,7 @@
 
 Hermes remains the only Agent Runtime: model interaction, native Agent Loop, tool execution, native Skills/MCP integration, memory provider interfaces, gateway, and existing execution backends.
 
-AetherOS is the cross-session Personal Agent control plane. It coordinates tasks and specialist workers, tracks versioned Harness configurations, governs external effects, and runs controlled cross-task evaluation. It does not implement a second model/tool loop.
+AetherOS is the cross-session Personal Agent control plane. Its current implementation governs reviewed software edits, tests and delivery, with versioned Harness and effect/task facts. Broader specialist orchestration and controlled cross-task evaluation are planned responsibilities. It does not implement a second model/tool loop.
 
 | Layer | Responsibility | Current boundary |
 | --- | --- | --- |
@@ -136,3 +136,39 @@ nor evidence of autonomous model task performance.
 - A2A: add after the internal Agent Registry and task contract are stable.
 - Computer Use: Playwright/DOM first; visual fallback only for unsupported interfaces.
 - External ledger anchoring/signatures: consider only when a threat model requires tamper evidence beyond local hash-chain verification.
+
+## Next bounded model-proposal path — planned
+
+The [2026-12 delivery plan](DELIVERY_PLAN_2026_12.md) keeps Hermes as the sole
+model runtime. A trusted host supplies a revision-bound Issue/context snapshot
+and explicit budget to an admitted AIAgent process. Hermes returns an untrusted
+structured proposal; AetherOS validates it before preparing the existing exact
+workspace review. The proposal does not select its owner, credentials, provider
+endpoint, capability policy or permit, and it cannot write the target workspace.
+
+The existing workspace worker, isolated test service and GitHub service remain
+the execution paths after their own approvals. A bounded repair is a new
+proposal using permitted development-test feedback, with new reviews for changed
+actions. This task-level orchestration does not duplicate Hermes conversations
+or introduce a second model/tool runtime. Held-out oracle feedback cannot enter
+the repair context.
+
+The initial proposal slice can retain an empty model-visible toolset. Admission
+still requires exact-version inspection and observation of AIAgent imports,
+plugin discovery, configuration, environment inheritance, auxiliary model calls,
+shutdown and timeout behavior. A private runtime home and a minimal environment
+are requirements to implement, not protections already provided by the current
+adapter. The existing Docker test boundary does not contain the model process.
+The proposal process needs its own verified execution and provider-egress
+boundary before a live run.
+
+Model/provider/context/budget and usage references will be added to the current
+task/execution/session/Harness correlation. Raw prompts, private source and
+credentials stay out of public traces. The future task API will authenticate
+intake and orchestration commands separately from the existing decision-only
+approval API; approval persistence still will not implicitly execute an action.
+
+Hermes upgrades follow
+[ADR 0006](adr/0006-evidence-led-runtime-evolution.md). Upstream auto-resume,
+plugin discovery or cache keep-alives cannot confer AetherOS dispatch authority,
+repeat an UNKNOWN effect or silently exceed the admitted provider budget.

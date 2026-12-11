@@ -1,14 +1,43 @@
 # AetherOS Roadmap
 
-## Frozen scope
+## Project decisions
 
 - Base runtime: NousResearch Hermes Agent (sole Agent Runtime).
-- Project scale: Full.
+- Long-term project scale: Full; near-term delivery is one bounded software-engineering application.
 - RSI: controlled Harness and declarative Playbook optimization only.
 - Product: Personal Super Agent with long-running tasks, memory, Skills, tools, dynamic specialist agents, and governed external actions.
 - Agnes Harness: architectural reference for Event Ledger, Effect Sandwich, capability governance, version pinning, and two-level learning. No second runtime or Agnes code dependency.
 
-## Phases
+## Delivery priority — updated 2026-12-11
+
+The implemented baseline is Phase 1.6 at
+[99f015d](https://github.com/volcano-code/AetherOS/commit/99f015db1c4123467de9ba28ce1df65f1f27f0f6),
+on draft PR #17. The 697 deterministic contracts and real runtime probes verify
+their stated execution boundaries; they do not measure model task success.
+
+The next product milestone is a real model-produced proposal that can complete
+the existing independently approved edit, test and draft-PR workflow. Evaluation
+fixtures and basic usage/latency records start with that work. A complete user
+journey follows before broad memory, delegation or self-improvement features.
+
+| Order | Milestone | Evidence required before claiming completion |
+| --- | --- | --- |
+| 1 | Phase 1.7a: runtime admission and upstream compatibility assessment | Exact-pin AIAgent startup audit, bounded provider configuration, real-provider smoke when authorized, and an explicit keep/upgrade decision |
+| 2 | Phase 1.7b: bounded model-generated proposals and one repair round | Model-origin proposal, exact context/revision binding, separate approvals, real edit/tests and opt-in product delivery evidence |
+| 3 | Phase 1.8: independent Agent evaluation | Versioned development/held-out tasks, protected oracle, complete attempt records, success/cost/latency and failure report |
+| 4 | Phase 1.9: authenticated task application and observability | A user completes intake, proposal review, tests and draft-PR delivery; restart, denial, cancellation and UNKNOWN are visible |
+| 5 | Phase 1.10: governed MCP and repository retrieval | Governed read-only tool calls and a measured retrieval baseline with source/version references |
+| Later | Phases 2–8: wider Personal Agent capabilities | Each addition addresses an observed task failure or product need and passes an incremental evaluation |
+
+All new milestones below are **planned**, not implemented. Evaluation and
+observability are cross-cutting from Phase 1.7, rather than work postponed until
+Phase 7. Phase numbers 0–1.6 preserve historical implementation/evidence, while
+2–8 retain the long-term capability backlog rather than a mandatory serial order.
+The [delivery plan](docs/DELIVERY_PLAN_2026_12.md) defines scope, acceptance
+artifacts, effort estimates and the immediate work queue. Runtime updates follow
+[ADR 0006](docs/adr/0006-evidence-led-runtime-evolution.md).
+
+## Implemented foundation and preserved historical gates
 
 ### Phase 0 — provenance and safe bootstrap
 - Pin Hermes as a Git submodule and preserve its upstream license/history.
@@ -165,6 +194,57 @@ See [Phase 1.5 implementation, usage and evidence boundaries](docs/PHASE_1_5_AUT
 
 See [Phase 1.6 implementation, usage and evidence boundaries](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md).
 
+## Next delivery milestones — planned
+
+### Phase 1.7a — Runtime admission and version assessment
+
+- [ ] Compare the current Hermes pin with the exact v1.0.2 candidate on an isolated compatibility branch; record old/new source identities, API/import changes, relevant upstream checks and dependency/license changes.
+- [ ] Admit a complete AIAgent proposal process with a private runtime home, minimal environment, reviewed configuration and provider endpoint, bounded inputs/outputs/time/usage, and verified exclusions for plugins, background calls and unadmitted routes.
+- [ ] Keep model-visible tools disabled. An empty toolset and a child process do not prove startup or provider isolation.
+- [ ] Run a clearly labeled real-provider smoke only in an authorized environment with configured credentials and a cost limit. Missing access is blocked evidence, never a mock success.
+- [ ] Keep the current pin if it satisfies the proposal gates; promote a candidate only after compatibility and existing regression gates pass. Record the decision without opening a second runtime.
+
+### Phase 1.7b — Bounded model-generated software proposals
+
+- [ ] Give Hermes a host-selected, revision-bound Issue/context bundle and require a closed structured proposal schema for one allowlisted existing text file.
+- [ ] Treat all model output as untrusted data; validate file identity, before-content digest, replacement limits and schema before preparing a review.
+- [ ] Reuse the existing workspace, Docker and GitHub services, with independent exact decisions for each action. Model output cannot grant authority.
+- [ ] Admit at most two proposal attempts by default: an initial proposal and one repair from bounded development-test feedback. Each changed action requires a fresh review.
+- [ ] Keep oracle tests outside the model's writable context. Invalid output, exhausted budget, stale source and uncertain effects stop their respective paths without silent retries.
+- [ ] Record real model/session/route/context/Harness/usage identities from the first attempt. Complete a real-provider edit/test acceptance, then a separately approved live draft-PR acceptance.
+
+### Phase 1.8 — Independent task evaluation
+
+- [ ] Freeze a small versioned task set and splits before tuning: initially 10 development tasks and 10 held-out tasks with independent oracle checks, all within the supported edit/test profile.
+- [ ] Separate deterministic infrastructure contracts, live model outcomes, retrieval quality and actual connector publication in reports.
+- [ ] Compare one-shot proposals with the bounded repair workflow using the same task snapshots, model route and budgets.
+- [ ] Report first-attempt/final task success, schema validity, unauthorized dispatch count, latency, tokens/cost, blocked/time-out cases and failure classes, preserving every attempt.
+- [ ] Keep held-out oracle feedback out of model repair and prompt tuning; start a new benchmark version if the split is exposed.
+- [ ] Publish task counts, denominators, raw sanitized evidence and limitations. A small benchmark is a baseline, not proof of general coding ability.
+
+### Phase 1.9 — Task application and operational visibility
+
+- [ ] Add authenticated Issue/task intake whose principal and host-reviewed repository/workspace policy determine authority; browser/model fields cannot choose their owner or capability.
+- [ ] Present context, model proposal, exact approvals, test output, delivery links and correlated task/effect/session status in one minimal workspace.
+- [ ] Connect an authenticated orchestration command boundary to the existing services. Recording an approval still does not execute work.
+- [ ] Add bounded progress streaming, cancellation states, restart readback and explicit blocked/failed/UNKNOWN views without external-effect replay.
+- [ ] Add privacy-safe model/tool/task traces and usage summaries; map existing correlation IDs into optional OpenTelemetry export when the basic events are verified.
+- [ ] Publish a reproducible demonstration and deployment/runbook. Freeze the product slice here before adding broad centers or unrelated infrastructure.
+
+### Phase 1.10 — Governed MCP and measured repository retrieval
+
+- [ ] Admit a small read-only repository/Issue tool set through Hermes-native MCP, covering server identity, transport, schema, result size, timeout, cancellation and exact dispatch.
+- [ ] Keep sampling/elicitation, dynamic tool expansion and write tools excluded until separately admitted. A tool's read-only declaration is not authorization or containment.
+- [ ] Establish revision-bound file/symbol/lexical retrieval with citations and compare it with the fixed-context baseline on independent tasks.
+- [ ] Evaluate embedding/hybrid retrieval and reranking only after a concrete retrieval failure or context-cost need is measured; record actual quality/cost tradeoffs.
+- [ ] Extend cross-owner isolation, prompt-injection and malicious-server tests as each route becomes reachable; reuse the independent task evaluation.
+
+## Longer-term capability backlog
+
+The following phases retain the Personal Super Agent vision. Prioritize them
+from evidence produced by Phases 1.7–1.10; no phase is completed by an upstream
+Hermes feature announcement.
+
 ### Phase 2 — Personal Memory and Context
 - Integrate Hermes memory/provider capabilities rather than reimplementing memory storage.
 - Add AetherOS user profile and task-context policy.
@@ -198,12 +278,14 @@ See [Phase 1.6 implementation, usage and evidence boundaries](docs/PHASE_1_6_DUR
 - Keep source-code/model-weight/security-policy modification out of scope.
 
 ### Phase 7 — Security, Evaluation, and Observability
+- Extend the evaluation and observability foundation delivered in Phases 1.7–1.9; basic task evidence is not deferred until this phase.
 - Add threat-model-driven prompt injection, malicious Skill/MCP, capability, replay, and memory-poisoning tests.
 - Add crash/fault injection around dispatch and settlement.
 - Add ledger integrity checks and privacy-safe traces.
 - Measure task success, recovery, duplicate-effect prevention, latency, token cost, and OOD generalization.
 
 ### Phase 8 — Product delivery
+- Extend the minimal task product delivered in Phase 1.9; the full suite of centers is not a prerequisite for the first demonstrated workflow.
 - Deliver Personal Dashboard, Agent Workspace, Task Center, Memory Center, Skills/Integrations, Harness Lab, and Security Center.
 - Add deployment, migrations, backup/restore, CI/CD, docs, demos, and benchmark report.
 - Publish only after reproducible end-to-end acceptance tests pass.
@@ -211,7 +293,7 @@ See [Phase 1.6 implementation, usage and evidence boundaries](docs/PHASE_1_6_DUR
 ## Non-goals for the initial release
 
 - A second Agent Runtime alongside Hermes.
-- Autonomous modification of source code or model weights.
+- Autonomous modification of AetherOS' own runtime, execution/authorization rules or model weights. Reviewed changes to explicitly authorized target-repository files are the software-engineering product scope.
 - Unbounded autonomous operation.
 - Unreviewed permission expansion.
 - Claiming exactly-once effects for arbitrary third-party APIs.
