@@ -171,7 +171,7 @@ class WorkQueue:
         job = {
             **entry, **_issue(entry["issue_number"]), "status": "queued", "round": 0,
             "created_at": history[0].occurred_at, "updated_at": history[-1].occurred_at,
-            "head": history[-1].event_hash, "events": [], "cancel_requested": False,
+            "head": history[-1].event_hash, "events": [], "reviews": [], "cancel_requested": False,
             "review_id": None, "ref": None, "rounds": [], "reason": None, "provider_attempts": 0,
             "total_tokens": None, "estimated_micro_usd": None, "base_commit": None,
             "draft_commit": None,
@@ -186,6 +186,9 @@ class WorkQueue:
             elif event.event_type == "workflow.progress" and event.actor_id == "workbench-worker":
                 updates = json.loads(canonical_json(event.payload))
                 _transition(job, updates.pop("status"), updates)
+                if job["review_id"]:
+                    # Keep the private link even if cancellation wins before scheduling.
+                    job["reviews"].append((job["round"], job["status"], job["ref"], job["review_id"]))
             elif event.sequence != 1:
                 raise ApprovalError("workflow_history_invalid", 409)
             job["events"].append({
@@ -238,6 +241,16 @@ class WorkQueue:
 
     def get_workflow(self, principal, workflow_id):
         return self._detail(principal, self._owned(principal, workflow_id))
+
+    def trace(self, principal, workflow_id):
+        from .trace import project
+
+        job = self._owned(principal, workflow_id)
+        if job["status"] not in TERMINAL:
+            raise ApprovalError("workflow_in_progress", 409)
+        result = project(self.store, job)
+        self.credentials.guard(principal)
+        return result
 
     def _command(self, principal, events, heads):
         guards = self.credentials.guard(principal)

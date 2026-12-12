@@ -4,6 +4,7 @@ import asyncio
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import json
+import multiprocessing
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
@@ -15,6 +16,8 @@ from aetheros.approvals import ApprovalError
 from aetheros.approvals.cli import open_credentials
 from aetheros.evaluation import TASKS
 from aetheros.ledger.models import canonical_json
+from aetheros.tasks.repair import RepairWorkflow
+from aetheros.tasks.workspace_recovery import WorkspaceReviewRecovery
 from aetheros.workbench.host import Workbench, initialize
 from aetheros.workbench.worker import Worker, _provider
 from scripts.ci.github_fixture import GitHubFixture
@@ -30,6 +33,18 @@ class LocalClient(FileClient):
     def __init__(self, config, session_id):
         super().__init__(config.workspace)
         self.session_id = session_id
+
+
+def _compete_for_test(root, workflow_id, channel):
+    # Spawn with an independent SQLite connection and no inherited directory lock.
+    store, credentials = open_credentials(root)
+    with store, channel:
+        host = Workbench(root, credentials)
+        worker = Worker(host, GitHubFixture, runtime=LocalRuntime())
+        channel.send("ready")
+        if not channel.poll(10) or channel.recv() != "run":
+            raise AssertionError("test never entered the backend")
+        channel.send((host.queue.read(workflow_id)["status"], worker.step(workflow_id)))
 
 
 class WorkerTests(unittest.TestCase):
@@ -227,6 +242,27 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.runtime.calls, 1)
         self.assertIsNone(self.job()["draft_commit"])
 
+    def test_revoked_edit_after_approval_blocks_with_only_the_original_intent(self):
+        self.submit()
+        self.reach("awaiting_edit")
+        receipt = self.decide()
+        job = self.reach("editing")
+        editor = self.host.services(job).editor
+        review = WorkspaceReviewRecovery(editor).restore(job["ref"])
+        action = review.proposal.action
+        self.assertEqual(action.action_digest, receipt["action_digest"])
+        workspace = editor.client.workspace
+        editor.capabilities.revoke(workspace.manifest, request_id=str(uuid4()))
+        self.restart()
+        self.worker.step(self.identifier)
+        status = self.job()
+        self.assertEqual((status["status"], status["reason"]), ("blocked", "dispatch_denied"))
+        self.assertFalse(self.worker.step(self.identifier))
+        self.assertEqual((workspace.root / "solution.py").read_text(), TASKS["config"].before)
+        events = self.host.store.verify_stream(action.stream_id)
+        self.assertEqual([e.event_type for e in events], ["effect.intent_recorded"])
+        self.assertFalse(self.backend.calls)
+
     def test_expired_dispatch_after_approval_does_not_stop_the_worker(self):
         for target in ("editing", "testing", "delivering"):
             with self.subTest(stage=target):
@@ -290,6 +326,100 @@ class WorkerTests(unittest.TestCase):
         self.assertFalse(self.worker._cached[1].mutations)
         self.assertEqual(self.runtime.calls, 1)
         self.assertEqual(len(self.backend.calls), 1)
+
+    def interrupt_after_test(self):
+        self.submit()
+        self.reach("awaiting_edit")
+        self.decide()
+        self.reach("awaiting_test")
+        self.decide()
+        job = self.reach("testing")
+        # The test service committed its result, the parent has not classified it.
+        with patch.object(RepairWorkflow, "settle", side_effect=ProcessLoss):
+            with self.assertRaises(ProcessLoss):
+                self.worker.step(self.identifier)
+        self.restart()
+        self.assertEqual(self.job()["head"], job["head"])
+        return self.host.services(job).tests.read_result(job["ref"])
+
+    def test_restart_after_test_settlement_releases_only_one_repair(self):
+        self.development(good=False)
+        result = self.interrupt_after_test()
+        self.assertEqual(result.status, "failed")
+        job = self.reach("repairing")
+        self.assertEqual(job["rounds"][0]["evidence_digest"], result.evidence_digest)
+        self.assertEqual(job["rounds"][0]["outcome"], "repairable")
+        self.restart()
+        second = self.reach("awaiting_edit")
+        self.restart()
+        self.assertFalse(self.worker.step(self.identifier))
+        self.assertEqual(self.job()["head"], second["head"])
+        review = self.inbox.get_review(self.principal, second["review_id"])
+        self.assertEqual(review["status"], "pending")
+        self.assertEqual(self.runtime.calls, 2)
+        self.assertEqual([run for run, _ in self.backend.calls], [result.run_id])
+
+    def test_cleanup_unconfirmed_stays_unknown_across_restart(self):
+        self.backend.status = "unknown"
+        # A successful exit alone cannot authorize repair or delivery.
+        self.backend.override = lambda r: replace(r, exit_code=0)
+        result = self.interrupt_after_test()
+        self.assertEqual(result.status, "unknown")
+        self.assertEqual(result.report["result"]["reason_code"], "cleanup_unconfirmed")
+        self.assertFalse(result.report["result"]["cleanup_confirmed"])
+        self.queue.cancel(self.principal, self.identifier)
+        job = self.reach("unknown")
+        self.assertEqual(job["rounds"][0]["test_status"], "unknown")
+        self.assertEqual(job["rounds"][0]["evidence_digest"], result.evidence_digest)
+        self.assertNotIn("PRIVATE_TEST_OUTPUT", canonical_json(job))
+        self.assertIsNone(job["review_id"])
+        self.assertIsNone(job["draft_commit"])
+        self.restart()
+        self.assertFalse(self.worker.step(self.identifier))
+        self.assertEqual(self.runtime.calls, 1)
+        self.assertEqual([run for run, _ in self.backend.calls], [result.run_id])
+
+    def test_competing_process_cannot_steal_inflight_test(self):
+        self.submit()
+        self.reach("awaiting_edit")
+        self.decide()
+        self.reach("awaiting_test")
+        self.decide()
+        job = self.reach("testing")
+        test = self.host.services(job).tests.restore(job["ref"])
+        # Credential setup briefly locks the directory too. Open both hosts
+        # before the test starts so the competing call reaches Worker.step.
+        ctx = multiprocessing.get_context("spawn")
+        parent, child = ctx.Pipe()
+        observed = []
+
+        def contend():
+            parent.send("run")
+            if parent.poll(10):
+                observed.append(parent.recv())
+
+        self.development(good=True)
+        self.backend.before_run = contend
+        process = ctx.Process(target=_compete_for_test, args=(self.root, self.identifier, child))
+        with parent, child:
+            process.start()
+            try:
+                self.assertTrue(parent.poll(10))
+                self.assertEqual(parent.recv(), "ready")
+                self.worker.step(self.identifier)
+                process.join(10)
+                self.assertEqual(process.exitcode, 0)
+            finally:
+                if process.is_alive():
+                    process.kill()
+                    process.join()
+                process.close()
+        self.assertEqual(observed, [("testing", False)])
+        self.assertEqual(self.job()["status"], "preparing_delivery")
+        self.assertEqual([run for run, _ in self.backend.calls], [test.run_id])
+        effects = self.host.store.verify_stream(test.action.stream_id)
+        self.assertEqual([e.event_type for e in effects].count("effect.dispatch_started"), 1)
+        self.assertEqual(effects[-1].event_type, "effect.settled")
 
     def test_cancel_during_test_preserves_its_settlement_and_skips_delivery(self):
         self.submit()

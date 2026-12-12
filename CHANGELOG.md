@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 1.9 — Offline release checks and workflow traces
+
+- Verify linkages between offline proposals, sessions, decisions and dispatches. Let owners download a small JSON trace for completed workflows.
+- Report revoked edit capabilities as blocked before the claim. Keep uncertain outcomes visible after process loss.
+- Add an offline regression command, cross-process recovery checks, browser download verification and a [Chinese interview guide](docs/INTERVIEW_WALKTHROUGH_ZH.md).
+
 ### Phase 1.8 — Versioned offline evaluation
 
 - Expand the public development catalogue and browser intake from three to ten Python defects. Preserve the original three manifest digests.

@@ -44,6 +44,11 @@ The cloud CI workflow retains the following artifacts per workflow run:
   separate host compliance SBOM. Runtime image SBOM/vulnerability policy remains
   deployment work.
 
+- **Offline release checks** — each contracts job saves `release.json` under
+  `offline-release-python-<version>`. This report contains the source commit,
+  Hermes gitlink, individual results for 22 named regressions and a replay of
+  the published development batch. It omits test diagnostics and requires a
+  clean checkout. Downloading an artifact does not imply its checks passed.
 - **Offline evaluation** — verify the public manifest and commitment in the contracts matrix.
   The Docker job saves `development-oracle.json` (88 behavior checks),
   `repair.json` (the original three delivery scenarios) and `development-batch.json`
@@ -54,7 +59,7 @@ The cloud CI workflow retains the following artifacts per workflow run:
   `workbench.json` and `workbench-ui/*.png` cover three synthetic Issues,
   a separate cancellation and denial, server/worker restart, and independent
   reads of two local Git drafts. The probe records screenshot hashes, browser
-  version, development evidence and commit identities. It writes no user
+  version, development evidence, commit identities and the two pseudonymous JSON exports verified in the browser. It writes no user
   credentials or private state to the artifact. The approval-only Chromium job
   still tests the earlier standalone application.
 

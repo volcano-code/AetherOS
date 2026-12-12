@@ -248,6 +248,73 @@
     }
     return wrap;
   }
+  function downloadTrace(report) {
+    const data = new Blob([JSON.stringify(report, null, 2) + "\n"], {type:"application/json"});
+    const link = el("a");
+    const url = URL.createObjectURL(data);
+    link.href = url;
+    link.download = "aetheros-trace.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function traceView(t) {
+    const wrap = el("section", "trace");
+    const body = el("div");
+    body.hidden = true;
+    body.id = "trace-data";
+    const toggle = button("trace-toggle", "", "核对执行记录", async () => {
+      const open = body.hidden;
+      body.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "收起执行记录" : "核对执行记录";
+      if (!open || body.childElementCount) return;
+      const identity = session;
+      toggle.disabled = true;
+      body.textContent = "正在核对审批回执和执行记录…";
+      try {
+        const report = await api("workflows/" + t.id + "/trace");
+        if (identity !== session || selected !== t.id || !body.isConnected) return;
+        const metrics = el("div", "trace-metrics");
+        for (const [key, value] of [["审批回执",report.receipts], ["已启动执行",report.dispatches],
+                                   ["任务总耗时", fmt(report.elapsed_ms, " ms")]]) {
+          const metric = el("div");
+          metric.append(el("small", "", key), el("strong", "", value));
+          metrics.append(metric);
+        }
+        body.replaceChildren(metrics);
+        for (const round of report.rounds) {
+          const heading = el("h3", "", "第 " + round.round + " 轮");
+          heading.append(el("small", "", "提案耗时 " + fmt(round.proposal?.elapsed_ms, " ms")));
+          body.append(heading);
+          for (const action of round.actions) {
+            const name = {edit:"修改", test:"开发测试", delivery:"模拟交付"}[action.kind];
+            const state = !action.dispatched ? "未启动" : ({
+              succeeded:"成功", failed:"失败", reconciled_succeeded:"核实成功",
+              reconciled_failed:"核实失败", reconciled_not_applied:"核实未执行"
+            }[action.effect_status] || "待核实");
+            const row = el("div", "trace-action");
+            row.append(el("strong", "", name), el("span", "", title(action.decision)),
+              el("strong", ["失败","待核实"].includes(state) ? "error" : "", state),
+              el("small", "", "等待审批 " + fmt(action.review_ms, " ms") +
+                (action.dispatched ? "　执行 " + fmt(action.execution_ms, " ms") : "")));
+            body.append(row);
+          }
+        }
+        body.append(el("p", "", "导出文件保留状态、耗时和任务内代号，省略账号、源码、凭证和原始编号。"),
+          button("download-trace", "", "下载脱敏记录 · JSON", () => downloadTrace(report)));
+      } catch (error) {
+        if (identity !== session || !body.isConnected) return;
+        body.textContent = "无法核对完整记录，未生成导出文件。请收起后重试。";
+        if (error.status === 401) errorMessage(error);
+      } finally {
+        toggle.disabled = false;
+      }
+    });
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", body.id);
+    wrap.append(toggle, body);
+    return wrap;
+  }
   function rail(t) {
     const panel = el("section", "rail");
     panel.append(el("h2", "", "执行明细"), fields({
@@ -335,6 +402,7 @@
         guidance[t.status] || "等待本地执行进程更新任务。"));
       if (t.reason && t.reason !== t.status) summary.append(el("p", "error", title(t.reason)));
       if (t.draft_commit) summary.append(fields({"模拟提交":t.draft_commit}));
+      if (terminal.has(t.status)) summary.append(traceView(t));
       article.append(summary);
     }
     article.append(showRounds(t), fold("任务与版本", fields({

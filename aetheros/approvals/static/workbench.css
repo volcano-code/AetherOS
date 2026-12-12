@@ -175,3 +175,13 @@ summary:hover {color:var(--blue)}
 @media (prefers-reduced-motion:reduce) {
   button {transition:none}
 }
+.trace {margin-top:14px}
+.trace button {font-size:13px; padding:8px 12px; color:var(--blue)}
+.trace small,.trace p {color:var(--muted); font-size:12px; font-weight:400}
+.trace-metrics {display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:16px}
+.trace-metrics strong {display:block; font-size:17px}
+.trace h3 {display:flex; align-items:center; gap:8px; font-size:14px; margin:18px 0 4px}
+.trace-action {display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 6px; border-top:1px solid var(--line); padding:8px 0; font-size:13px}
+.trace-action strong:last-of-type {text-align:right}
+.trace-action small {grid-column:1/-1; font-variant-numeric:tabular-nums}
+.trace p {margin:10px 0}

@@ -161,6 +161,31 @@ def exercise(args, root, token, peer, browser, report):
                 "private_http_read_failed")
         return value
 
+    def export_trace(path, job, count, dispatched):
+        trace = get(path + "/trace")
+        raw = json.dumps(trace)
+        require(trace["mode"] == "offline_fixture" and trace["status"] == job["status"]
+                and (trace["receipts"], trace["dispatches"]) == (count, dispatched)
+                and all(r["proposal"]["model_session"] for r in trace["rounds"])
+                and all(v not in raw for v in (job["id"], token, "solution.py",
+                        *[e["receipt_id"] for e in job["events"] if "receipt_id" in e])),
+                "incorrect_trace")
+        require(page.locator("#trace-toggle").count() == 1, "missing_trace_button")
+        page.locator("#trace-toggle").click()
+        page.locator("#download-trace").wait_for()
+        require(page.locator(".trace-action").count() == count, "incorrect_trace_rows")
+        with page.expect_download() as pending:
+            page.locator("#download-trace").click()
+        download = pending.value
+        require(download.suggested_filename == "aetheros-trace.json"
+                and json.loads(download.path().read_text(encoding="utf-8")) == trace,
+                "trace_download_mismatch")
+        download.delete()
+        screenshots["trace-" + job["status"]] = capture(
+            page, token, args.screenshots, "trace-" + job["status"],
+        )
+        report.setdefault("offline_traces", {})[job["status"]] = trace
+
     def login():
         field = page.locator("#token-input")
         field.wait_for()
@@ -306,6 +331,8 @@ def exercise(args, root, token, peer, browser, report):
             require(len(set(decisions)) == 5, "reused_approval")
             screenshots["published"] = capture(page, token, args.screenshots, "published")
             checks.append("worker_restart_five_distinct_decisions_two_tests_and_one_fixture_draft")
+            export_trace(main, done, 5, 5)
+            checks.append("terminal_trace_download_matches_ledger_after_restart")
             archive = page.locator(".attempt details:has(.receipts)").first
             archive.locator("summary").click()
             archive.locator(".receipts .diff").wait_for()
@@ -328,6 +355,8 @@ def exercise(args, root, token, peer, browser, report):
                 row["test_status"] for row in rejected["rounds"]
             ), "denied_edit_started_tests_or_delivery")
             checks.append("mobile_denial_without_followup_test_or_delivery")
+            export_trace(denied, rejected, 1, 0)
+            checks.append("mobile_denial_trace_has_one_receipt_and_no_dispatch")
             page.set_viewport_size({"width": 1440, "height": 1000})
             pagination = create(14)
             review(pagination, "edit", 1)

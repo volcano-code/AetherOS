@@ -231,7 +231,8 @@ The checked items have offline verification using fixture completions.
 - [x] Run the worker separately. Support bounded polling, cancellation, blocked and UNKNOWN outcomes and restart without automatic replay.
 - [x] Publish a [local demo, browser probe and runbook](docs/PHASE_1_9_OFFLINE_WORKBENCH.md).
 - [ ] Extend the offline application to separately authorized external providers and real product delivery links. Verify actual usage, latency and billing.
-- [ ] Correlate task, session and effect traces for optional telemetry export. Keep private contents outside the export.
+- [x] Link tasks, proposals, sessions, authenticated decisions and effects for [owner-only terminal trace downloads](docs/PHASE_1_9_OFFLINE_WORKBENCH.md#核对一次任务的审批与执行). Keep raw identifiers and source text out of the JSON.
+- [x] Run an [offline recovery regression set](scripts/aetheros_release_checks.py) and publish an [interview walkthrough](docs/INTERVIEW_WALKTHROUGH_ZH.md).
 
 ### Phase 1.10 — Governed MCP and measured repository retrieval
 

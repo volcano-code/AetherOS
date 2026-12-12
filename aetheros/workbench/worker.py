@@ -15,6 +15,7 @@ import os
 
 from aetheros.approvals import ApprovalError
 from aetheros.approvals.service import ApprovalInbox
+from aetheros.capabilities import CapabilityAdmissionError
 from aetheros.effects.gateway import DispatchDenied, DispatchOutcomeUnknown
 from aetheros.evaluation import TASKS
 from aetheros.harness import HarnessSpec
@@ -239,8 +240,13 @@ class Worker:
             if state is TaskState.WAITING_APPROVAL:
                 if job["cancel_requested"]:
                     return finish("cancelled", reason="cancel_requested")
-                original = WorkspaceReviewRecovery(editor).restore(ref)
-                state = editor.execute(original.proposal, original.approval).task.state
+                try:
+                    original = WorkspaceReviewRecovery(editor).restore(ref)
+                    state = editor.execute(original.proposal, original.approval).task.state
+                except CapabilityAdmissionError:
+                    # A revoked pin prevents the claim. After a claim the editor
+                    # converts any uncertain execution to TaskExecutionUnknown.
+                    return finish("blocked", reason="dispatch_denied")
             if state is TaskState.COMPLETED:
                 return finish("preparing_test")
             if state in (TaskState.CANCELLED, TaskState.FAILED):

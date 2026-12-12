@@ -32,6 +32,16 @@ jobs:
         run: python scripts/aetheros_eval_split.py check
       - name: Run deterministic contracts
         run: bash scripts/ci/run_contracts.sh
+      - name: Check offline recovery and replay the public batch
+        run: python -I scripts/aetheros_release_checks.py > "$RUNNER_TEMP/release.json"
+      - name: Save named offline checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-release-python-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/release.json
+          if-no-files-found: warn
+          retention-days: 14
 
   hermes-registry:
     name: Pinned Hermes registry · Python 3.14

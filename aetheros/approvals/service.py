@@ -248,6 +248,11 @@ class ApprovalInbox:
             raise ApprovalError("review_integrity_error", 409) from None
 
     def _receipt(self, entry, events):
+        return self.verify_receipt(self.store, entry, events)
+
+    @staticmethod
+    def verify_receipt(store, entry, events):
+        """Check a verified review stream without restoring its private artifact or adapter."""
         if len(events) == 1:
             return None
         try:
@@ -266,7 +271,7 @@ class ApprovalInbox:
                     or _HEX.fullmatch(receipt["credential_stream_head"]) is None):
                 raise ValueError("invalid credential reference")
             decided_at = _time(receipt["decided_at"])
-            credential_events = self.store.verify_stream(receipt["credential_stream_id"])
+            credential_events = store.verify_stream(receipt["credential_stream_id"])
             if not 1 <= len(credential_events) <= 2:
                 raise ValueError("credential admission is missing")
             admitted = credential_events[0]
@@ -306,7 +311,7 @@ class ApprovalInbox:
                     or reference["stream_id"] != stream_prefix + entry["reference"]
                     or reference["event_type"] != event_type):
                 raise ValueError("misbound original decision reference")
-            source_events = self.store.verify_stream(reference["stream_id"])
+            source_events = store.verify_stream(reference["stream_id"])
             matches = [event for event in source_events if event.event_id == reference["event_id"]]
             if len(matches) != 1:
                 raise ValueError("original decision is missing")
