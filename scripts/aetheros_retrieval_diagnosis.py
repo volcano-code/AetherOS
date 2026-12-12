@@ -74,7 +74,7 @@ def main(argv=None):
     argparse.ArgumentParser(description=__doc__).parse_args(argv)
     try:
         result = diagnose(load_verified(EVIDENCE), load_cases())
-    except Exception:
+    except (Exception, SystemExit):
         print(json.dumps({"status": "failed"}))
         return 1
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))

@@ -91,6 +91,15 @@ class DiagnosisTests(unittest.TestCase):
                 self.assertEqual(cli.main([]), 1)
         self.assertEqual(json.loads(stream.getvalue()), {"status": "failed"})
 
+    def test_verifier_exit_cannot_report_success_or_leak_its_message(self):
+        for code in (0, "PRIVATE_FAILURE"):
+            stream = StringIO()
+            with self.subTest(code=code), patch.object(
+                cli, "load_verified", side_effect=SystemExit(code)
+            ), redirect_stdout(stream), redirect_stderr(stream):
+                self.assertEqual(cli.main([]), 1)
+                self.assertEqual(json.loads(stream.getvalue()), {"status": "failed"})
+
     def test_cli_from_outside_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:
             run = subprocess.run([sys.executable, "-IB", cli.__file__], cwd=tmp,
