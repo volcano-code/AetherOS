@@ -232,6 +232,7 @@ Each CI run publishes Python distributions and compliance reports, including the
 
 ## Architecture and roadmap
 
+- [Work handoff — verified development state and continuation instructions (2026-12-12)](docs/AETHEROS_WORK_HANDOFF_2026_12_12.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Architecture decisions](docs/adr/)
 - [Roadmap](ROADMAP.md)
