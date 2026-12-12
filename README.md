@@ -4,6 +4,10 @@
 
 AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
 
+**[90 秒复盘两次漏检](docs/RETRIEVAL_DIAGNOSIS_ZH.md)** ·
+[检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
+[固定复算版本 7d2e6a9](https://github.com/volcano-code/AetherOS/tree/7d2e6a9415a83422db9884675a4fd3e2a9e50f4f)
+
 ## Start here · 代码修复的五次审批
 
 **[三分钟看懂项目与实测结果](docs/evidence/phase1-9/README.md)** ·
@@ -20,8 +24,6 @@ recovery and exports owner-scoped traces.
 [![Replay of the first failing development test](docs/evidence/phase1-9/preview.png)](docs/evidence/phase1-9/README.md)
 
 ## Verify the offline evidence
-
-[90 秒复盘两次漏检 · 行李计费与卸货车位](docs/RETRIEVAL_DIAGNOSIS_ZH.md)
 
 From a clean Linux Git checkout with Python 3.12 or 3.13, run 22 recovery
 and privacy checks and replay the public batch and retrieval experiment.

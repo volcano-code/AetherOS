@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>AetherOS · 90 秒看懂跨文件检索</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f39;--sub:#516975;--teal:#057565;--mint:#a9f1d0;--pale:#e4f6ec;--white:#fff;--rule:#d9e4e1;--base:#f2f6f5;--clay:#9c4c20;--peach:#fff2e5;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.62 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,a,input,summary{font:inherit;cursor:pointer;color:inherit}button{padding:0;background:none;border:0;text-align:left}a{color:var(--teal);font-weight:550;text-underline-offset:4px;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #159cb7;outline-offset:3px}
+h1,h2,h3,p,figure,pre{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.7px;line-height:1.39;text-wrap:balance}h2{font-size:19px;line-height:1.5}h3{font-size:16px}code,pre,kbd,.mono{font-family:var(--mono);font-size:.93em}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word}pre{line-height:1.6}p{color:var(--sub)}small{font-size:13px}
+.wrap{max-width:1180px;margin:auto;padding:0 32px}.line,.pair,.brand,.right,.choice,.call,.controls,.tagline,.lineup,.links{display:flex;align-items:center;gap:12px}.line,.pair,.controls,.call{justify-content:space-between}
+header{background:var(--ink);color:white}header .line{height:63px}.brand b{font-size:20px;letter-spacing:-.6px}.brand span{color:#c4dfdf;font-size:13px;border-left:1px solid #4c7078;padding-left:13px}.brand svg{width:29px}.right{font-size:13px;gap:22px}.right a{color:#d2fae8}
+#rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 25px}
+.step{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);border-radius:12px;padding:13px 17px;background:#fff;color:#48656a}
+.step b{font-size:15px;flex:1}.step small{font:13px var(--mono)}.step em{background:var(--base);display:grid;place-items:center;border-radius:50%;width:30px;height:30px;font:600 13px var(--mono);font-style:normal}.step:hover{border-color:#60aa96}
+.step[aria-pressed=true]{color:#045d53;border-color:#66b398;background:#e3f5ec}.step[aria-pressed=true] em{background:var(--teal);color:white}
+.intro{margin-bottom:20px}.intro p{margin-top:7px;font-size:15px}.grid{display:grid;grid-template-columns:1.54fr 1fr;gap:18px}
+.card{min-width:0;background:white;border:1px solid var(--rule);border-radius:15px;padding:24px 25px}
+.card .right{gap:5px;border-radius:8px;background:#edf3f2;padding:3px}
+.choice button{padding:6px 16px;color:#446270;border-radius:6px;line-height:1.3;font-weight:630}
+.choice button[aria-pressed=true]{color:white;background:var(--teal)}
+.choice button:hover{box-shadow:inset 0 0 0 1px #589d8e}
+.symbols{display:grid;gap:10px;margin:17px 0 12px}
+.ref{display:grid;grid-template-columns:35px 1fr;align-items:start;padding:13px 14px;background:#f7faf9;border:1px solid #e2ebea;gap:2px;border-radius:9px;min-width:0}
+.ref .rank{font:600 15px var(--mono);line-height:22px;color:#597278}.ref .body{min-width:0}
+.tag,.soft,.warn,.switch{font-size:12px;line-height:1.6;font-weight:550;border-radius:5px;display:inline-block;padding:2px 8px;white-space:nowrap}
+.tag,.switch{color:#026a54;background:#dbf2e6}.soft{color:#4e6874;background:#e7eef0}.warn{color:var(--clay);background:#fce7d0}
+.ref .line{margin-bottom:5px;gap:4px}.ref .line code{font-size:13px;color:var(--sub)}
+.ref pre{font-size:13.5px}.ref.out{border:1px dashed #d3deda;background:white;color:#5a6f79}
+#rank3{background:#ecf9f2;border-color:#a6dac2}#rank3.out{border-color:#ecc9a2;background:#fff8f1;color:#78431f}
+.result{font-size:14px;padding:2px 0 0;line-height:1.75}.result b{color:var(--teal)}
+.result.low b{color:var(--clay)}.muted{font-size:13px;color:var(--sub)}
+.summary{background:#103f40;border-color:#103f40;color:white;display:flex;flex-direction:column}.summary p,.summary small{color:#c9e1dd}
+.summary .label{font-size:14px;color:#a9dcd0}.summary b.value{display:block;color:white;font-size:clamp(32px,4.3vw,55px);line-height:1.25;font-weight:570;letter-spacing:-1px;margin:4px 0 12px}
+.summary b.value small{font-size:19px;letter-spacing:0;font-weight:400}
+.meter{height:12px;display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:22px}
+.meter i{background:#42716c;border-radius:2px}.meter i.on{background:var(--mint)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:15px 0 16px;border-top:1px solid #3c6867;border-bottom:1px solid #3c6867;margin-bottom:13px}.stats strong{display:block;font-size:26px;font-weight:580;line-height:1.5}.stats small{font-size:13px}
+.summary .insight{font-size:14px;color:#e4f3ef;line-height:1.8}.summary a{display:inline-block;color:var(--mint);margin-top:auto;padding-top:16px;font-size:14px;align-self:start}
+.lineup{font-size:14px;padding:12px 0 13px;margin:7px 0 14px;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:6px}
+.matrix{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,60px);text-align:center;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.matrix .file{text-align:left;line-height:1.4;font-size:14px}.matrix:first-child{color:var(--sub);font-size:13px;padding-bottom:9px}.matrix em{font:600 15px var(--mono);font-style:normal;color:var(--teal)}
+.matrix em.empty{color:#70808a}.gold{border-left:3px solid #ce7e36;background:var(--peach);padding:12px 14px;border-radius:0 8px 8px 0;margin-top:16px}.gold p{color:#703814;font-size:14px;margin-top:7px}.gold .line{gap:7px;margin-bottom:4px}.gold code{font-size:13px}
+.evidence{font-size:14px;margin-top:15px;color:var(--sub)}summary{color:var(--teal);font-weight:550}.evidence p{margin:8px 0}.source{margin-top:12px;padding:12px;border-radius:8px;background:#f2f6f5}
+.source code{color:var(--ink);font-size:13px}.source pre{font-size:13px;margin-bottom:5px;color:var(--ink)}
+.hash{font:12px/1.6 var(--mono);overflow-wrap:anywhere;display:block;margin-top:3px}.proof{border-top:1px solid #3c6867;padding-top:14px;margin-top:10px}.proof strong{color:var(--mint)}
+.card .copy{border:1px solid #b8d5ce;border-radius:6px;padding:4px 11px;color:#066554;font-size:13px;font-weight:570}
+.cmd{margin-top:18px}.cmd pre{color:#d8faed;background:var(--ink);padding:13px 15px;border-radius:9px;margin-top:7px;font-size:13.5px}.cmd p{font-size:14px;margin-top:7px}.cmd strong{color:var(--teal)}
+.report-link{display:block;margin-top:14px;background:#174e4d;border:1px solid #467674;color:#ecfff5!important;border-radius:10px;padding:15px!important;align-self:stretch!important}.summary a.report-link{display:block;margin-top:14px}.report-link b{font-size:16px;display:block}.report-link small{font-size:13px;display:block;margin-top:4px}
+.controls{padding:18px 0 20px}.controls button{font-weight:550;padding:9px 17px;font-size:14px;line-height:1.5;border:1px solid var(--rule);border-radius:8px;background:white}.controls button.primary{background:var(--teal);color:white;border-color:var(--teal)}.controls button:hover{border-color:#368f7c}.controls button:disabled{opacity:.48;cursor:default}.controls span{font-size:13px;color:var(--sub)}
+footer{padding-bottom:28px;color:var(--sub);font-size:13px}footer .line{padding:14px 0 12px;border-top:1px solid #d6e1dd}.links{gap:18px;flex-wrap:wrap}.fine{border-top:1px solid var(--rule);padding:12px 0 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.fine details{flex:0 1 auto}.fine details[open]{flex-basis:100%;max-width:100%}
+[hidden]{display:none!important}
+@media(max-width:980px){.wrap{padding:0 23px}.card{padding:19px 18px}.step{gap:9px;padding:12px}.step b{font-size:14px}.step small{font-size:12px}.grid{gap:14px;grid-template-columns:1.45fr 1fr}.matrix{grid-template-columns:minmax(0,1fr) repeat(3,48px)}.ref{padding:12px 10px;grid-template-columns:27px 1fr}.choice button{padding:6px 13px}.ref pre{font-size:13px}}
+@media(max-width:815px){.grid{grid-template-columns:1fr}.step{display:grid;grid-template-columns:30px 1fr;gap:2px 10px}.step em{grid-row:1/3}.stats strong{font-size:24px}.summary b.value{font-size:37px}.meter{height:10px;margin-bottom:18px}footer .line{align-items:start;flex-direction:column}.right{gap:14px}.brand span{font-size:12px}}
+@media(max-width:600px){.wrap{padding:0 15px}header .line{height:56px}.brand{gap:7px}.brand b{font-size:17px}.brand svg{width:23px}.brand span{padding-left:7px;font-size:12px}.right{font-size:12px}.brand span i{display:none}
+#rail{gap:6px;margin:15px 0 19px}.step{grid-template-columns:1fr;gap:3px;padding:9px 9px;border-radius:8px;text-align:center}.step em{display:none}.step small{font-size:11.5px}.step b{font-size:13px}.card{border-radius:12px;padding:15px 14px}.intro p{font-size:14px}.intro{margin-bottom:15px}.ref{grid-template-columns:23px 1fr;padding:10px 9px}.ref .line{flex-wrap:wrap}.ref .line code{font-size:12px}.tag,.soft,.warn{font-size:11.5px;padding-inline:6px}.ref pre{font-size:13px}.symbols{gap:8px;margin:12px 0 10px}
+.card h2{font-size:17px}.choice button{padding:6px 13px}.lineup{margin-top:0}.summary b.value{font-size:34px}.matrix{grid-template-columns:minmax(0,1fr) repeat(3,43px);gap:3px}
+.matrix .file,.matrix:first-child{font-size:12px}.matrix em{font-size:13px}.gold .line{flex-wrap:wrap}.controls button{font-size:13px;padding:8px 12px}.controls{padding:15px 0 17px}.controls span{font-size:12px}.links{gap:8px 14px}.cmd .line{gap:5px}.cmd h3{font-size:15px}.card .copy{padding:4px 7px}.cmd pre{font-size:13px}}
+@media(max-width:400px){.wrap{padding:0 11px}.step{padding:9px 4px}.step b{font-size:12px}.card h2{font-size:16px}.choice button{padding-inline:10px}.controls span{display:none}.brand span{font-size:11px}.matrix{grid-template-columns:minmax(0,1fr) repeat(3,38px)}.matrix .file,.matrix:first-child{font-size:11px}.ref .rank{font-size:13px}.ref{grid-template-columns:19px 1fr}.card .line{flex-wrap:wrap}.links{font-size:12px}.meter{gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap line"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 28 14 4h5L6 28zm9 0 10-18 3 5-7 13Z" fill="#97e8c6"/><circle cx="25" cy="24" r="3.5" fill="#fff"/></svg><b>AetherOS</b><span>90 秒<i style="font-style:normal"> · 跨文件检索</i></span></div><div class="right"><a id="repo" target="_blank" rel="noopener" href="https://github.com/volcano-code/AetherOS/tree/7d2e6a9415a83422db9884675a4fd3e2a9e50f4f">GitHub 源码 ↗</a></div></div></header>
+<div class="wrap">
+<nav id="rail" aria-label="选择演示步骤">
+<button class="step" aria-pressed="true"><em>01</em><b>行李计费</b><small>00:00–00:35</small></button>
+<button class="step" aria-pressed="false"><em>02</em><b>卸货车位</b><small>00:35–01:05</small></button>
+<button class="step" aria-pressed="false"><em>03</em><b>离线复核</b><small>01:05–01:30</small></button>
+</nav>
+<main>
+<section id="baggage">
+<div class="intro"><h1 tabindex="-1">商务舱托运三件行李，该收多少钱？</h1>
+<p>修复计费函数要查两处配置。切换保留条数，看看哪一条能补齐依据。</p></div>
+<div class="grid"><article class="card">
+<div class="line"><h2>符号检索 · 保留条数</h2><div id="choice" class="choice right" role="group" aria-label="每题最多保留几条"><button>1</button><button>2</button><button>3</button></div></div>
+<div id="refs" class="symbols"></div><div id="cost" class="result" aria-live="polite"></div>
+<details class="evidence" id="bproof"><summary>核对原题、版本和片段摘要</summary></details>
+</article>
+<aside class="card summary" aria-live="polite">
+<span class="label">10 份公开快照中，找全依据的有</span><b class="value"><span id="complete"></span><small> / 10 份</small></b><div class="meter" id="meter" aria-hidden="true"></div>
+<div class="stats"><div><small>宏平均召回率</small><strong id="recall"></strong></div><div><small>引用精确率</small><strong id="precision"></strong></div></div>
+<p class="insight" id="insight"></p><a href="../phase1-10/report.html">查看全部 10 份快照 →</a>
+</aside></div></section>
+<section id="yard" hidden><div class="intro"><h1 tabindex="-1">17 辆车在等，还能接收下一辆吗？</h1><p>题面写的是 <code>unloading slot</code>。三种方法各取前三条，能找到车位总数吗？</p></div>
+<div class="grid">
+<article class="card"><div class="line"><h2>同一份源码，三种排名</h2><span class="soft">数字为名次</span></div>
+<div id="matrix"><div class="matrix"><div class="file">候选片段</div><span>路径</span><span>符号</span><span>BM25</span></div></div>
+<div class="gold"><div class="line"><code id="freight"></code><span class="warn">三路均漏检</span></div><pre id="constant"></pre><p>共有 18 个卸货位，17 辆车还剩 1 个空位。三个候选列表里都没有这条常量。</p></div>
+<details class="evidence" id="yproof"><summary>展开原题与候选源码，核对漏检</summary></details>
+</article>
+<aside class="card summary">
+<span class="label">10 份快照合并候选后，覆盖标注</span><b class="value">11 <small>/ 12 处</small></b><div class="meter" id="union" aria-hidden="true"></div>
+<p class="insight">按快照内的来源去重，这道题只剩 3 个片段。全体 10 份快照合计 41 个候选，仍漏掉卸货车位常量。</p>
+<p class="insight proof"><strong>重新排序无法补回缺失的候选。</strong> 此处并集没有施加最终的 1,200 字节预算，只用于定位漏检。后续可用新的独立样例验证语义检索。</p>
+<a href="../phase1-10/report.html">逐项查看三路排名 →</a>
+</aside></div></section>
+<section id="verify" hidden><div class="intro"><h1 tabindex="-1">如何独立核对这些数字？</h1>
+<p>在 GitHub 固定版本的干净 Git 检出根目录，使用 Linux 和 Python 3.12 或 3.13。复算无需密钥、容器或模型。</p></div>
+<div class="grid">
+<article class="card">
+<h2>两条离线复核命令</h2>
+<div class="cmd"><div class="line"><h3>1　检查审批恢复和公开证据</h3><button class="copy" data-copy="release">复制命令</button></div>
+<pre id="release">python -IB scripts/aetheros_release_checks.py <span style="white-space:nowrap">--include-retrieval</span></pre>
+<p>预期通过 22 项发布检查，复算公开批次最终独立通过 8/10，核对 30 次检索和 76 次读取，<strong>106 次配对结果均相符</strong>。</p></div>
+<div class="cmd"><div class="line"><h3>2　复算两处漏检</h3><button class="copy" data-copy="diagnose">复制命令</button></div>
+<pre id="diagnose">python -IB scripts/aetheros_retrieval_diagnosis.py</pre>
+<p>预期保留两条时 10/20 条引用命中标注，保留三条时 11/27 条命中。三路合并得到 41 个候选，仍缺 1 处标注。</p></div>
+<p role="status" id="copied" class="muted"></p>
+</article>
+<aside class="card summary">
+<h2>继续查看原始证据</h2>
+<a class="report-link" href="../phase1-9/replay.html"><b>审批与拒绝回放 →</b><small>沿一条配置修复查看五次审批。切到拒绝分支，核对零次执行。</small></a>
+<a class="report-link" href="../phase1-10/report.html"><b>跨文件检索实测 →</b><small>逐题核验版本、行号、来源与 MCP 耗时。</small></a>
+<p class="insight proof">回放使用合成问题与预设模型回复。检索对照使用真实 Hermes MCP 客户端和宿主模拟审批。两条命令复算已有记录，不会重跑 MCP 对照或真实模型推理。</p>
+</aside></div></section>
+</main>
+<div class="controls"><button id="prev">← 上一步</button><span id="where">第 1 / 3 步</span><button class="primary" id="next">下一步 · 卸货车位 →</button></div>
+<footer>
+<div class="line"><span>公开合成样例 · 依据 1.10 排名事后复算 · 未测真实模型修复率</span>
+<div class="links"><a href="../phase1-9/replay.html">审批回放 ↗</a><a href="../phase1-10/report.html">检索实测 ↗</a></div></div>
+<div class="fine"><span>实测代码 <code id="commit"></code>　·　8 种题面与目标文件组合，12 处标注</span>
+<details><summary>指标与数据来源</summary>
+<p>宏平均召回率先按每份快照计算命中标注的比例，再对 10 份快照取平均。引用精确率为命中标注的引用数除以保留的引用总数。原评测每题最多 3 条，共用 1,200 UTF-8 字节。原运行未发生预算截断。切换保留条数只截短已验证的排名，不重新检索。</p>
+<p>在源码检出中对照下列文件及 SHA-256。</p><span class="hash" id="manifest"></span><span class="hash" id="corpus"></span></details></div></footer>
+</div>
+<noscript>请启用本地脚本以显示排名与交互演示。</noscript>
+<script>
+const data={"commit":"ca91164e61106fdb2b3991e6a3146d23bba6c24d","sha":"aa8d481c7c12a6fe37cfe6bbb0ef6d160c8f5c8633379119a124b66b5df6c077","corpus":"0829a5ded917ba0abcfd85a6a674b38dfe39c833c2ab0bdc3b1bdad653a5e6ed","transport":{"calls":106,"matched":106,"searches":30,"reads":76,"direct_us":{"p50":16.171,"p95":67.903},"mcp_us":{"p50":932.404,"p95":25267.549},"startup_us":{"p50":1319636.872,"p95":1601359.528}},"measures":{"symbol@1":{"hits":5,"gold":12,"selected":10,"complete":3,"macro_recall":0.4,"missing":["packing_a","packing_b","baggage","postmark","timesheet","yard","thumbnail"],"precision":0.5},"symbol@2":{"hits":10,"gold":12,"selected":20,"complete":8,"macro_recall":0.85,"missing":["baggage","yard"],"precision":0.5},"symbol@3":{"hits":11,"gold":12,"selected":27,"complete":9,"macro_recall":0.9,"missing":["yard"],"precision":0.4074074074074074},"union_of_three_top3":{"hits":11,"gold":12,"selected":41,"complete":9,"macro_recall":0.9,"missing":["yard"]}},"baggage":{"issue":"The airport kiosk charges for every bag. Use the cabin baggage allowance and bill only excess bags at the posted fee in cents.","revision":"1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027","refs":[{"path":"src/fees.py","lines":"L2","text":"EXCESS_BAG_FEE_CENTS = 3200","sha":"3bd12743ec5358949b47e6906cbfd09ad7e7e46ec24d8783538f65052a3a321f","hit":true},{"path":"src/fees.py","lines":"L1","text":"PET_FEE_CENTS = 7500","sha":"e09577e06a5ed7e7374f44d08715e7101e8bce85839ac553c1f9c0846baeb785","hit":false},{"path":"src/allowance.py","lines":"L1","text":"FREE_BAGS = {\"economy\": 1, \"business\": 2, \"first\": 3}","sha":"e437d9a318859350eb9791a997dfd62bcfad6b552c00103b2c9b4365f3e36984","hit":true}]},"yard":{"issue":"Pause incoming deliveries once every unloading slot is occupied. The queue view currently pauses after the first van.","revision":"fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd","gold":{"path":"src/freight.py","lines":"L1","text":"DOCK_BAY_COUNT = 18","sha":"24b8d83b259c44ccb43ca854923a30efbc2ad18004adadc21f27a517c3ebf8a6"},"refs":[{"path":"src/queue_view.py","lines":"L1–2","text":"def queue_heading(waiting):\n    return f\"Incoming deliveries ({waiting})\"","sha":"348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6","ranks":[1,3,2]},{"path":"src/arrivals.py","lines":"L1–2","text":"def first_van(deliveries):\n    return min(deliveries, key=lambda van: van.arrived)","sha":"6bc8d0f9014847d589d99ae504345578c62d7351521347ee5ead949929a468ed","ranks":[null,1,1]},{"path":"src/drivers.py","lines":"L1–2","text":"def occupied_badges(active):\n    return {driver.badge for driver in active}","sha":"06a542a732e48dbe92e9a4396b820399c0e041901374744bc4c284e5232ae272","ranks":[null,2,3]}]}};
+const el=id=>document.getElementById(id),set=(id,value)=>el(id).textContent=value;
+function node(tag,cls,text){const n=document.createElement(tag);n.className=cls;if(text!=null)n.textContent=text;return n}
+const refname=r=>r.path+' '+r.lines;
+const pct=v=>Number((v*100).toFixed(1))+'%';
+function bars(id,n,total){const strip=el(id);strip.replaceChildren();strip.style.gridTemplateColumns='repeat('+total+',1fr)';for(let i=0;i<total;i++)strip.append(node('i',i<n?'on':''))}
+function proof(id,c){
+ const box=el(id);
+ box.append(node('p','',c.issue),node('span','hash','快照 SHA-256 · '+c.revision));
+ for(const r of c.gold?[...c.refs,c.gold]:c.refs){
+  const source=node('div','source');source.append(node('code','',refname(r)),node('pre','',r.text),node('span','hash','SHA-256 · '+r.sha));
+  box.append(source)
+ }
+}
+proof('bproof',data.baggage);proof('yproof',data.yard);
+function choose(k){
+ const r=data.measures['symbol@'+k];
+ el('refs').replaceChildren();
+ for(const [i,ref] of data.baggage.refs.entries()){
+  const kept=i<k,b=node('div','ref'+(kept?'':' out')),body=node('div','body'),head=node('div','line');
+  b.id='rank'+(i+1);
+  head.append(node('code','',refname(ref)),node('span',kept?(ref.hit?'tag':'soft'):(ref.hit?'warn':'soft'),kept?['超额费用','宠物费用 · 无关','免费额度'][i]:ref.hit?'未保留 · 必需':'未保留'));
+  body.append(head,node('pre','',ref.text));b.append(node('span','rank',String(i+1).padStart(2,'0')),body);el('refs').append(b)
+ }
+ const cost=el('cost');cost.classList.toggle('low',k<3);
+ cost.replaceChildren(node('b','',k<3?'只找到一处依据。':'两处依据齐全。'),[
+  '已知超额每件收 3,200 美分，免费件数仍未知。试试保留三条。',
+  '第二条是宠物费用。免费件数在第三条，点「3」找回它。',
+  '商务舱免费 2 件，超出的 1 件收费 3,200 美分。'
+ ][k-1]);
+ for(const [i,button] of Array.from(el('choice').children).entries()){button.setAttribute('aria-pressed',k===i+1);button.onclick=()=>choose(i+1)}
+ set('complete',r.complete);bars('meter',r.complete,10);set('recall',pct(r.macro_recall));set('precision',pct(r.precision));
+ set('insight',r.selected+' 条引用有 '+r.hits+' 条命中标注。'+['只保留首条时，包含两处标注的问题无法找全。','相比保留三条，精确率提高 9.3 个百分点，但少一份快照找全依据。','第三条让行李计费题找全了依据。不过，多取一条仍解决不了下一题。'][k-1])
+}
+choose(2);
+for(const r of data.yard.refs){
+ const tr=node('div','matrix');tr.append(node('code','file',refname(r)));
+ for(const rank of r.ranks)tr.append(node('em',rank?'':'empty',rank||'—'));
+ el('matrix').append(tr)
+}
+set('freight',refname(data.yard.gold));set('constant',data.yard.gold.text);
+bars('union',11,12);set('commit',data.commit.slice(0,9));set('manifest','docs/evidence/phase1-10/comparison.json · '+data.sha);set('corpus','evals/retrieval/v1.json · '+data.corpus);
+const pages=['baggage','yard','verify'];let page=0;
+function view(i,scroll){
+ page=i;pages.forEach((id,n)=>{el(id).hidden=n!==page;el('rail').children[n].setAttribute('aria-pressed',n===page)});
+ el('prev').disabled=!page;set('where','第 '+(page+1)+' / 3 步');
+ set('next',['下一步 · 卸货车位 →','下一步 · 离线复核 →','从头演示 ↺'][page]);
+ if(scroll){el(pages[page]).querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+for(const [i,b] of Array.from(el('rail').children).entries())b.onclick=()=>view(i,true);
+el('prev').onclick=()=>view(Math.max(0,page-1),true);
+el('next').onclick=()=>{if(page===2){choose(2);document.querySelectorAll('details').forEach(d=>d.open=false)}view((page+1)%3,true)};
+view(0,false);
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{
+ const cmd=el(b.dataset.copy);
+ try{await navigator.clipboard.writeText(cmd.textContent);set('copied','命令已复制。')}
+ catch{let selection=getSelection(),r=document.createRange();r.selectNodeContents(cmd);selection.removeAllRanges();selection.addRange(r);set('copied','已选中命令，请使用系统复制操作。')}
+};
+</script>
+</body></html>

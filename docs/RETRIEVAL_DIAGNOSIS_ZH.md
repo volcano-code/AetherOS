@@ -1,5 +1,9 @@
 # 90 秒复盘两次漏检
 
+[打开交互演示](evidence/r2-01/walkthrough.html) · [含两条复算命令的固定版本 7d2e6a9](https://github.com/volcano-code/AetherOS/tree/7d2e6a9415a83422db9884675a4fd3e2a9e50f4f)
+
+在源码目录中直接用浏览器打开 `docs/evidence/r2-01/walkthrough.html`。也可以从 GitHub 下载源码并完整解压，保留两份历史回放的相对位置。页面不发起外部请求。下文提供同样的逐步解读。
+
 **只留两条引用，精确率升到 50%，却算不出商务舱的行李费。** 另一个例子更棘手，三种方法的候选里都没有答案。一个需要改善排序，另一个需要让更多相关片段进入候选集。
 
 [审批与拒绝回放](evidence/phase1-9/replay.html) · [逐题检索报告](evidence/phase1-10/report.html) · [公开快照](../evals/retrieval/v1.json) · [原始记录](evidence/phase1-10/comparison.json)
