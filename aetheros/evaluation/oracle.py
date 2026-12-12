@@ -17,6 +17,7 @@ from aetheros.testing.snapshot import SnapshotError, SnapshotStore
 from aetheros.workspaces.files import WorkspaceSpec, _text_bytes
 
 from .catalog import TASKS, Task, _sha, driver
+from .private_driver import private_driver
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,9 +46,18 @@ def _validate(task, suite):
         raise ValueError("unknown evaluation suite")
 
 
+def _driver(task: Task, suite: str) -> str:
+    if TASKS.get(task.slug) is task:
+        return driver(task, suite)
+    return private_driver(task, suite)
+
+
 def _assess(task: Task, suite: str, result: TestBackendResult | None) -> Grade:
     examples = task.development if suite == "development" else task.independent
-    digest = task.manifest()["dev_sha256" if suite == "development" else "oracle_sha256"]
+    script = _driver(task, suite)
+    digest = _sha(script if suite == "development" else canonical_json({
+        "driver": script, "expected": examples.outcomes,
+    }))
     grade = Grade(
         task.slug, suite, "blocked", "backend_unavailable", len(examples.outcomes), None,
         digest, None, result.run_id if result else None, result.backend_digest if result else None,
@@ -99,6 +109,11 @@ def grade(
 ) -> Grade:
     """Trusted offline evaluation only. No paths, commands, or tests from the candidate."""
     _validate(task, suite)
+    return _grade_snapshot(task, source, backend, suite)
+
+
+def _grade_snapshot(task: Task, source: str, backend: DockerTestBackend, suite: str) -> Grade:
+    """Internal executor shared with sealed fixture QA after split validation."""
     raw = _text_bytes(source)
     if not isinstance(backend, DockerTestBackend):
         raise TypeError("a local Docker backend is required")
@@ -114,7 +129,7 @@ def grade(
             (root / "tests").mkdir(parents=True)
             (root / task.path).write_bytes(raw)
             (root / "tests/__init__.py").write_bytes(b"")
-            (root / "tests/test_contract.py").write_text(driver(task, suite), encoding="utf-8")
+            (root / "tests/test_contract.py").write_text(_driver(task, suite), encoding="utf-8")
             workspace = WorkspaceSpec(
                 root, (task.path,), "evaluation-" + task.slug,
                 read_only_paths=("tests/__init__.py", "tests/test_contract.py"),

@@ -41,13 +41,10 @@ def _expiry():
 
 def _provider(job):
     case = TASKS[job["case_id"]]
-    # Deterministic replies exercise three paths. Never read credentials or
-    # invoke a remote completion, even when a local runtime is unavailable.
-    reply = {
-        "config": case.first if job["round"] == 1 else case.equivalent,
-        "pagination": case.reference,
-        "timezone": case.first,
-    }[case.slug]
+    # Match the public offline trial. No remote completion or independent grade.
+    reply = case.reference if case.slug == "pagination" else case.first
+    if job["round"] == 2 and case.slug != "timezone":
+        reply = case.equivalent
 
     async def respond(body):
         prompt = json.loads(json.loads(body)["messages"][-1]["content"])

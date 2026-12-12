@@ -20,7 +20,16 @@
     input_budget: "请求超出预算", config_explicit_false: "配置中的 false 被覆盖",
     config_preserve_zero: "配置中的 0 被覆盖", config_default_fallback: "默认配置未生效",
     pagination_next_offset: "分页游标不正确", pagination_end_cursor: "结束游标不正确",
-    timezone_instant_order: "跨时区顺序不正确"
+    timezone_instant_order: "跨时区顺序不正确",
+    csv_delimiter: "含逗号的字段未正确加引号", csv_quote: "字段内双引号转义不正确",
+    csv_plain: "普通字段应保持原样", labels_preserve_first: "去重后未保留首次拼写和顺序",
+    labels_discard_blank: "未过滤空白标签", billing_tie: "半美分舍入方向不正确",
+    billing_round_up: "金额未正确进位", billing_exact: "整美分金额换算不准确",
+    reopens_initial: "初始打开状态被计为重开", reopens_noise: "无关事件干扰了重开统计",
+    reopens_cycles: "多次重开统计不正确", query_space: "空格未编码为 %20",
+    query_separators: "查询参数中的分隔符未正确转义", workload_balance: "剩余分钟分配不均",
+    workload_exact: "可整除的工时未均分", blockers_transitive: "遗漏间接依赖",
+    blockers_exclude_root: "循环依赖中未排除起点"
   };
   const guidance = {
     queued: "等待本地执行进程领取任务。长时间无变化时，请检查执行进程是否已启动。",

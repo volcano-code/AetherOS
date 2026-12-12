@@ -4,12 +4,24 @@
 
 AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
 
+## Reproduce the offline evaluation
+
+[Phase 1.8 · 中文复现实验](docs/PHASE_1_8_BATCH_EVALUATION.md) ·
+[10 public task profiles](evals/v1/development.json) ·
+[Commitment to 10 separate held-out tasks](evals/v1/holdout.lock.json)
+
+A paired run keeps the same first proposal for both policies. Only a confirmed
+development failure can start one repair. Independent grading waits until the
+whole batch is frozen. Try the Unicode label task to see a change that passes
+the development tests but fails independent examples. Replies are scripted.
+Live inference and model quality on the held-out split remain unmeasured.
+
 ## Try the offline Issue workbench
 
 [Start the workbench · 中文启动与三分钟演示](docs/PHASE_1_9_OFFLINE_WORKBENCH.md) ·
 [Review the browser acceptance test](scripts/aetheros_workbench_probe.py)
 
-Submit a sample Issue, inspect the full diff, approve an edit and its isolated
+Choose one of ten public Issues, inspect the full diff, approve an edit and its isolated
 tests separately, then review a simulated draft PR. The browser records decisions.
 A separate worker runs the pinned Hermes agent with scripted replies, edits a
 disposable copy and runs development tests in Docker. No API key is required.
@@ -248,6 +260,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.5: authenticated approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md)
 - [Phase 1.6: durable capability admission and session pins](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md)
 - [Phase 1.7a offline proposal admission](docs/PHASE_1_7A_MODEL_ADMISSION.md)
+- [Phase 1.8 batch evaluation and private split](docs/PHASE_1_8_BATCH_EVALUATION.md)
 - [Phase 1.7b offline repair and independent evaluation](docs/PHASE_1_7B_OFFLINE_REPAIR.md)
 
 ## Cloud CI artifacts

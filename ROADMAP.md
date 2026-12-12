@@ -18,8 +18,9 @@ still has an open provider gate. Keep the current Hermes pin.
 
 The [Phase 1.9 offline workbench](docs/PHASE_1_9_OFFLINE_WORKBENCH.md)
 now connects authenticated intake, progress, approvals, restart recovery and
-local draft evidence. Next, expand the Phase 1.8 development set and freeze
-a separate evaluation split. Real inference and
+local draft evidence. [Phase 1.8](docs/PHASE_1_8_BATCH_EVALUATION.md) now
+covers ten public tasks and a separate ten-task private commitment. The
+offline pair comparison exercises scripted responses. Real inference and
 live product delivery require separate authorization and evidence.
 
 | Order | Milestone | Evidence required before claiming completion |
@@ -217,14 +218,11 @@ The checked items have offline verification using fixture completions.
 
 ### Phase 1.8 — Independent task evaluation
 
-- [x] Verify three public development tasks, each with separate developer and independent inputs, equivalent implementations and a failing original.
-
-- [ ] Freeze a small versioned task set and splits before tuning: initially 10 development tasks and 10 held-out tasks with independent oracle checks, all within the supported edit/test profile.
-- [ ] Separate deterministic infrastructure contracts, live model outcomes, retrieval quality and actual connector publication in reports.
-- [ ] Compare one-shot proposals with the bounded repair workflow using the same task snapshots, model route and budgets.
-- [ ] Report first-attempt/final task success, schema validity, unauthorized dispatch count, latency, tokens/cost, blocked/time-out cases and failure classes, preserving every attempt.
-- [ ] Keep held-out oracle feedback out of model repair and prompt tuning; start a new benchmark version if the split is exposed.
-- [ ] Publish task counts, denominators, raw sanitized evidence and limitations. A small benchmark is a baseline, not proof of general coding ability.
+- [x] Version ten public development tasks and ten separately authored, sealed tasks. Test the broken, reference and equivalent variants on both suites.
+- [x] Check the public profile and private commitment separately. Keep held-out material outside the repository, candidate contexts and CI.
+- [x] Compare a shared first attempt and one permitted repair with scripted responses. Freeze all development candidates before independent grading.
+- [x] Preserve every planned task and started attempt. Report independent outcomes, development misses, approval and execution counts, latency, failure reasons and missing usage. Recompute summaries without dispatch.
+- [ ] Freeze an approved real inference route and its budget before measuring model performance. No held-out agent attempt has been made.
 
 ### Phase 1.9 — Task application and operational visibility
 

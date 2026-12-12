@@ -1,0 +1,581 @@
+{
+  "protocol": {
+    "bridge_sha256": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+    "code_sha256": {
+      "aetheros/evaluation/oracle.py": "738890172a29f2d7a8e6be243924403f174dc42a207f62b737644e49ebd2c3bf",
+      "aetheros/evaluation/private_driver.py": "6545dd182c9dc39a3176748f47a2e424bdb6e217e88c7db89aa9e201de678c27",
+      "aetheros/evaluation/split.py": "1aaa52733396e018325bdbc539421d220400940a25b905d9c58800a7041a6d03",
+      "aetheros/integrations/hermes/completion.py": "bf445a846b7d13d2c1a2a562df67881374667a6d70eb098d014d2dd0e8b987ea",
+      "aetheros/tasks/model_proposal.py": "9042321797f69f2fbf64425f149374e11800fe06aea7de572fe2e57e2c82ef74",
+      "aetheros/tasks/repair.py": "f8a6a6b33d7bf2a5a7e4b2dd8a6d6d8b903d0cabbeaa0c2f80bd4c98cd30542b",
+      "aetheros/testing/backend.py": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663",
+      "scripts/aetheros_repair_probe.py": "3399e953bc3c95b1b7f407f89f936c8ed000d0aa337d8da7a768eb62eed76cff",
+      "scripts/ci/evaluation_trial.py": "753356cbf26af8af0be04f68f7ef61fe75e95c61219675ac20c9863af656611e"
+    },
+    "fixture_policy": {
+      "default": [
+        "first",
+        "equivalent"
+      ],
+      "pagination": [
+        "reference"
+      ],
+      "timezone": [
+        "first",
+        "first"
+      ]
+    },
+    "harness_digest": "c605a606d49a1fdb162ec47611996a4a62016ee00aa255e6c19692eb3c0d3bcd",
+    "hermes_commit": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+    "hermes_lock_sha256": "3501084a326b186971ee09b03a202a6972019dff89dc127bf8506153d05c9b11",
+    "protocol_model": "deepseek-flash",
+    "real_inference": "not_run",
+    "repair_trigger": "confirmed_development_mismatch_only",
+    "route": "offline-fixture-v1",
+    "test_limits": {
+      "cpus": 1.0,
+      "memory_bytes": 268435456,
+      "output_bytes": 65536,
+      "pids": 64,
+      "timeout_seconds": 30.0,
+      "tmpfs_bytes": 16777216
+    }
+  },
+  "split": "development",
+  "tasks": [
+    {
+      "candidate_sha256": {
+        "equivalent": "d5d8da6afec8a91547a1ea58c25db9b660b28ed1143d99a8311649f171f99a2b",
+        "first": "8f1ea8c2ed9dbe8d2b9b845da31394483de42e0155b7e0d8572ff0a52d2671e0",
+        "reference": "a91c601ec0a89e88239b6523aac49158f75b5445ded6e836e539dc64680f8120"
+      },
+      "category": "pagination",
+      "command": "python-unittest",
+      "dev_sha256": "739d52489b41ad3d63e06baca1ea5f46d6cc5b6cdfa711685441f3a2362ed3c5",
+      "development_cases": 2,
+      "family": "cursor_progression",
+      "feedback_codes": [
+        "pagination_next_offset",
+        "pagination_end_cursor"
+      ],
+      "independent_cases": 6,
+      "issue": "page(items, offset, size) must return [slice, next_offset] with no gaps. Offsets are zero-based, size is positive. Use None when no items remain.",
+      "issue_sha256": "6ad43e967a835ca671b8f073b8bef99e86030fd3d4de12f0f6990038e4ca25c7",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "a9a8af17ff8e645ead4102e0ba3481201f467a9f3f1f4a9f8460125d29cfdc3d",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "1045defb09188154b03a1c3e810007dc2f1a9c2111d37e641dd851dbfac5db4f",
+      "source": "issue-export/pagination",
+      "source_sha256": "59ddf5267cca0dd21186f5e77052422ad24a652f6a0c49595704ef7ddd867650",
+      "split": "development",
+      "task": "pagination",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "cfdd6cd83893179ce5bac37e171bee4ed5c67cf4ea2bb0ec9c3e29c6e3d27236",
+        "first": "38ec81d3d05a06a7718ccf6c4abbf7dc8936b3d666a6bd7ff0d2a44edf7096bd",
+        "reference": "e287be44ac0738beb3bf83077713335e22e65ca22becf6dfc00a8ad907dce553"
+      },
+      "category": "configuration",
+      "command": "python-unittest",
+      "dev_sha256": "f55908f48068599339a3354a663d6fc00865cbcd2f999cb313872bcce4792cbd",
+      "development_cases": 3,
+      "family": "nullable_precedence",
+      "feedback_codes": [
+        "config_explicit_false",
+        "config_preserve_zero",
+        "config_default_fallback"
+      ],
+      "independent_cases": 5,
+      "issue": "resolve(default, env, explicit) must return the first non-None value in priority order explicit, env, default. Preserve the exact JSON type.",
+      "issue_sha256": "e588d63ed6f5ce44e365b918a8a723ac579c41b94a9562051a3bd81a2e72de04",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "b5ae24c556b45786ce4e61e7db403acd129a2b44a3f9a0af0505cd019eba2adf",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "c4cf42b0b705180c498456e0b000b1a117753da052ec538a6dd2b30ae516ef35",
+      "source": "issue-export/config",
+      "source_sha256": "975b18278719684c9bd0b62ca5630839c6e9af7fc85972061abcf269963a101b",
+      "split": "development",
+      "task": "config",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "524c674ae11f3a30485c8a34b9745d477f0287431e0a540a6184b2263f71f761",
+        "first": "d7b6b9767b6062f1fe46026d2119bb08e52e27bd20b5485550d101dea58e8761",
+        "reference": "5bf0d691208457d8acf103f5bdfcf0c24be5d1a8180d78490d716fc73feb8496"
+      },
+      "category": "time",
+      "command": "python-unittest",
+      "dev_sha256": "e736c517da3a6986de07612e7a3647b114bd70be8a4dfd05c8cfe5c38a4206ef",
+      "development_cases": 1,
+      "family": "offset_chronology",
+      "feedback_codes": [
+        "timezone_instant_order"
+      ],
+      "independent_cases": 5,
+      "issue": "ordered(events) receives pairs [string id, ISO 8601 timestamp with offset]. Return ids in ascending instant order, ties by ascending id. Raise ValueError on malformed or timezone-naive timestamps.",
+      "issue_sha256": "1316e2126ece572e861a1c295ebff62658dbcdc25726d65c5ed9597a64e28fd0",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "9d46d320f0ce9ac9fbae7f888e9efff88596f4ed2c64e6f03762b7b9ade23359",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "02630318503678d61c78fbf84198ff3ec84d6ac3f04ab43f9c042983f0c56777",
+      "source": "issue-export/timezone",
+      "source_sha256": "c5f89ed1a77dc3193d18b5027931341497b05fd3d5b15eaf6ea65ba58c10f6ab",
+      "split": "development",
+      "task": "timezone",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "b84e8fcf52bba5cc35b316131e081b3a32c47eac9d63019694ea1eb3154040ef",
+        "first": "1db6dbc6f311ef6be57f7b32fd789863df6185746ecbaba2e0821558e521ba4f",
+        "reference": "9281600f48afdc4929e49f4b3e7eb4112ecc9e21df9eff7a9177e1929c496a3b"
+      },
+      "category": "serialization",
+      "command": "python-unittest",
+      "dev_sha256": "66c4ad6dd063cdb513e0a4cefe46e48dbdd1092caaccd88f2e09033161757d04",
+      "development_cases": 3,
+      "family": "csv_escaping",
+      "feedback_codes": [
+        "csv_delimiter",
+        "csv_quote",
+        "csv_plain"
+      ],
+      "independent_cases": 6,
+      "issue": "csv_field(text) renders one field of a multi-column CSV row. Quote the field only when it contains a comma, double quote, CR or LF. Inside a quoted field double every double quote. Do not add a delimiter or record terminator.",
+      "issue_sha256": "f994804b1bd042960f05a04f00cf8e8e3c1a697697c3c7ab37c7083f45ad229a",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "e609375fc242d11a0fa6cc2075248fde648c4b481da440441b3aa64a3bc3f276",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "fff2f62cd172e5a2e1f74b570af5c1515f81a32da4ffca52fc9c6565efc51820",
+      "source": "issue-export/csv",
+      "source_sha256": "742810e18e2c55b4fa6326072ee23fdaa9fe32cbe0d0d3ba2c09f254b35c504d",
+      "split": "development",
+      "task": "csv",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "90be7c0af9f11ef760c095c326a4591c4888e3c89a1a24f792db0eacb3a33bac",
+        "first": "216b8ddaa7857aa29fda3b96eeb0351baa96d39a250392f2b401e6b09dcc323f",
+        "reference": "1d5d6a0f54e089eacaf80da5543c8d24375dae7e37f1314f70f83847a89cfba4"
+      },
+      "category": "text",
+      "command": "python-unittest",
+      "dev_sha256": "ecc39c69457ddfb297f267113e85ce23aed43f93cd1ba78399264d976fad2a35",
+      "development_cases": 2,
+      "family": "unicode_identity",
+      "feedback_codes": [
+        "labels_preserve_first",
+        "labels_discard_blank"
+      ],
+      "independent_cases": 5,
+      "issue": "labels(names) strips surrounding whitespace, skips empty names and keeps one item per Unicode casefold key, in first occurrence order. Preserve the first trimmed spelling of each label.",
+      "issue_sha256": "ea0dc9d9eff7976acb75d2366a67eeb8524755a7816739bbc244cefddec6022c",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "fb11f657726bf6197e0b987cbe1527b91a4a6cdd51f5b6caed032437ce65bba5",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "a6064695999bafd4692f4b7df06d0bc33474a5fe1498c77f600aca90944d087c",
+      "source": "issue-export/labels",
+      "source_sha256": "df54ea8d66d755fdfc930f3bf9faa5b668556c1b357ee864cafe6f08c2fe32c1",
+      "split": "development",
+      "task": "labels",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "30268ea0bcf981e6376089cc2d4ffe1765f2ee029b2cc23d0dd846047385bafc",
+        "first": "f2959a0aa702537a05794add3067022bddbcac73864d21792a9cd98ce9d8ac26",
+        "reference": "1d066b375bb8d78ac272ce7a2958881ee1fc691051025bb5a599e507b0a52718"
+      },
+      "category": "arithmetic",
+      "command": "python-unittest",
+      "dev_sha256": "a92eb4e72863f4c5228968a26ca3110a62907aa24a7a9a6ee50dd24b7b32e323",
+      "development_cases": 3,
+      "family": "decimal_rounding",
+      "feedback_codes": [
+        "billing_tie",
+        "billing_round_up",
+        "billing_exact"
+      ],
+      "independent_cases": 6,
+      "issue": "cents(amount) receives a signed decimal string in dollars, up to 12 digits before the point and up to 4 digits after it. Return integer cents rounded to nearest, with exact half cents rounded away from zero.",
+      "issue_sha256": "a3b527081bc402d9447c45542886973ff4c19ffe8382adf22245901cc4b19b10",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "2616e2e4398550bf2c3a1d660ca1747e97c549daecec4cb01d6680033db81a5c",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "ff6f0fc64a08e056c1a2b48cc43b63b49422671e72e4d7665242e9619c35d6e9",
+      "source": "issue-export/billing",
+      "source_sha256": "b4b89935556f51554cf1094899a3337360c365dac713cf0d689cb15d955c1c01",
+      "split": "development",
+      "task": "billing",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "ca0728f2ee3979aad471f11d300eb1204ae061db311ed82e2da22e7bfba8d8e5",
+        "first": "217a779dd3d4392b3055e1b293325a7be1f640141b5dc2fd113cb8e5c75954ca",
+        "reference": "ece0556a1ca31c198c4de50ca1561de72e1e3c285d75d3a0141b9149bfcbf3a5"
+      },
+      "category": "state",
+      "command": "python-unittest",
+      "dev_sha256": "1675e7be2770db806d7009352fe64980549453aab310cb15706d2f3f1ec6bda0",
+      "development_cases": 3,
+      "family": "lifecycle_transition",
+      "feedback_codes": [
+        "reopens_initial",
+        "reopens_noise",
+        "reopens_cycles"
+      ],
+      "independent_cases": 5,
+      "issue": "reopens(events) counts closed-to-open transitions for one issue, initially open. Events are chronological strings. 'close' and 'open' set the state, repeated settings have no effect, and all other events are ignored.",
+      "issue_sha256": "b30b86a9a38632da5b0b272a7742d7e2b147d4dbd2359b4351b2fa4ef1d48cca",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "36bcde9d1d24c7d2ceeaa856f5420d9f8b5cafe2c1faeb35878ecff75546b8d2",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "1da21cfb2d76238c2ccc41d67b907c44c9657df8e2ead2d6decc58eea16c8825",
+      "source": "issue-export/reopens",
+      "source_sha256": "cd155c35f0f51da9dcfd5703aa65466a068e90612a7526419372aeb59ac6acdb",
+      "split": "development",
+      "task": "reopens",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "f491e5a0097322afb5f68e361c7b895baea75597d85945bcc77345880b1382f3",
+        "first": "8556a2c28d709907f1e73deb01d1d8bff61787b4a7f256f8fe095926b21f72b9",
+        "reference": "76c9fa167479c15a5693284056184f6ad8c9961ce7cd066f07e1252032bb8f02"
+      },
+      "category": "serialization",
+      "command": "python-unittest",
+      "dev_sha256": "cd2da9199598db494b52008a4944baeab26008879501a17647541e6952b30229",
+      "development_cases": 2,
+      "family": "url_query_encoding",
+      "feedback_codes": [
+        "query_space",
+        "query_separators"
+      ],
+      "independent_cases": 5,
+      "issue": "query(pairs) renders an ordered list of [key, value] string pairs as key=value terms joined with '&'. Preserve duplicates and blanks. Percent-encode UTF-8 bytes using uppercase hex except for ASCII letters, digits and -._~. Encode spaces as %20.",
+      "issue_sha256": "942d4afbf931b8b2cb30d6607698e871d97ae7edaeaba6bab1daeac63289258b",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "49d9637a5f029c0ceb4e11f4890e1bb883a15c6b0db418695015c449187e57cb",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "a521a66aa408f7468a68014a338deb086ec689f67e37260d74efb9ff697981d2",
+      "source": "issue-export/query",
+      "source_sha256": "6114c24d7f831221d5155a10c0123caeccd71e038c82b4f259d7d12a5975be98",
+      "split": "development",
+      "task": "query",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "c85fd926a9e3fbb65c44c07b5fc5b2cc155e4fe134ecb0e22d87ce930f118b42",
+        "first": "e5a8c2b117245e2870f2900864e553ffffa004f79d4a384c97681c86566607c1",
+        "reference": "95a0ba4c6b437720a79a6904c2f8cf706cc120cfe5b76219e0a914d7e861bae4"
+      },
+      "category": "arithmetic",
+      "command": "python-unittest",
+      "dev_sha256": "4f19d63a5d6b4f63c4209aae0bd82936febdb528697867213ef748f5e2d5d7a2",
+      "development_cases": 2,
+      "family": "fractional_allocation",
+      "feedback_codes": [
+        "workload_balance",
+        "workload_exact"
+      ],
+      "independent_cases": 5,
+      "issue": "allocate(minutes, owners) splits nonnegative integer minutes among a nonempty list of unique owner names. Return a mapping including every owner. Divide evenly and give the first remainder owners one extra minute each.",
+      "issue_sha256": "33e45e995216b0b702ec191f4bc3a5f5e8849d4e0506bef7283fa04da38f4c28",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "2d0d803f0ea392d97694eb6c3ac93981df41cab720b5ebac97b0ebbd1573bfb8",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "2afcc3d4adb63380492f9bbe2cd1aaa55305c0415110550c7aee546f697e2039",
+      "source": "issue-export/workload",
+      "source_sha256": "9c3e83f63f80f0395377cbf4489ff5e17e5bd4c37b92a8164defa7784d159cff",
+      "split": "development",
+      "task": "workload",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    },
+    {
+      "candidate_sha256": {
+        "equivalent": "52f4f49b172bfb5e2bac0f8d7078ed97e673036f5aab43e70cc87a31b83faec5",
+        "first": "ab54a04bd81996f36501198409981d81cbaeadab13c074276fb9a6139ca6ef73",
+        "reference": "b80704dc0e2126738844492db1a20e6707a8cbc86213c2b5ce74c4bad2b5e1cf"
+      },
+      "category": "graph",
+      "command": "python-unittest",
+      "dev_sha256": "8cdd35c44d3966ba9e346fb4c14217fc4e72a7f4320a92c517de19ade5cb24d3",
+      "development_cases": 2,
+      "family": "dependency_closure",
+      "feedback_codes": [
+        "blockers_transitive",
+        "blockers_exclude_root"
+      ],
+      "independent_cases": 5,
+      "issue": "blockers(graph, start) takes a map of string issue ids to lists of their direct dependencies. Return every reachable dependency id once, sorted lexicographically. Exclude start even on cycles. Missing keys are leaves.",
+      "issue_sha256": "36c1af1c0cfec0b6c23a182952c9f37053cf1b1b965ee02378d69af02020660d",
+      "license": "MIT",
+      "max_rounds": 2,
+      "model_readable": [
+        "solution.py"
+      ],
+      "oracle_sha256": "73ccb77c2d0bbc6456e2b28559b9a958b35195b7f35beba5976eecaa923b3d8d",
+      "oracle_version": 1,
+      "origin": "AetherOS original",
+      "per_round": {
+        "attempts": 1,
+        "input_tokens": 10000,
+        "iterations": 1,
+        "max_estimated_micro_usd": 5000,
+        "output_tokens": 1024,
+        "request_bytes": 8192,
+        "requests": 1,
+        "response_bytes": 131072,
+        "version": 1,
+        "wall_seconds": 60
+      },
+      "read_only_tests": [
+        "tests/__init__.py",
+        "tests/test_contract.py"
+      ],
+      "repository": "fixture/issue-export",
+      "revision_sha256": "301434ad08dc60fb5a4af543876f46f1fdb78ff17a17122251d1f083c7a03874",
+      "source": "issue-export/blockers",
+      "source_sha256": "b5eff6836ca5fa87d90a1a4441bab32261c21d8f4fcc4f6ef5838b0b33a7ec11",
+      "split": "development",
+      "task": "blockers",
+      "version": 1,
+      "writable": [
+        "solution.py"
+      ]
+    }
+  ],
+  "version": 1
+}

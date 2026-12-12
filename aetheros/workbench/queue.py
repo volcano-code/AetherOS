@@ -23,10 +23,18 @@ _CATALOG = "workbench:catalog:v1"
 _MAX_JOBS = 200
 _MAX_EVENTS = 50
 _REPOSITORY = "fixture/issue-export"
+# Ledger records and browser requests use these permanent public issue numbers.
 _ISSUES = {
     13: ("config", "修复配置覆盖时丢失的零值", "保留显式设置的 False 和 0，仅缺失时使用默认值。"),
     14: ("pagination", "修复分页游标遗漏记录", "逐页读取数据时，记录应完整、不重复，末页不再返回游标。"),
     15: ("timezone", "按实际时刻排序跨时区事件", "将不同时区的时间统一比较，同一时刻按事件 ID 排序。"),
+    16: ("csv", "修复 CSV 字段转义", "仅给含逗号、双引号或换行符的字段加引号，内部双引号写两次。"),
+    17: ("labels", "合并大小写不同的标签", "去掉首尾空白和空标签，按 Unicode 大小写折叠去重，保留首次拼写和顺序。"),
+    18: ("billing", "修复金额换算的舍入误差", "将十进制美元金额换算成整数美分，恰好半美分时向远离零的方向舍入。"),
+    19: ("reopens", "修复问题重开次数统计", "只统计从关闭到打开的状态变化，忽略重复操作和无关事件。"),
+    20: ("query", "修复查询参数编码", "保留参数顺序、重复项和空值，按 UTF-8 百分号编码，空格写成 %20。"),
+    21: ("workload", "均分工时并分配余数", "按整分钟均分工时，剩余分钟按顺序每人多分一分钟，保留零工时成员。"),
+    22: ("blockers", "补全间接依赖", "返回全部可达依赖，去重后按字典序排列。即使存在循环也要排除起点。"),
 }
 TERMINAL = frozenset({"published", "exhausted", "denied", "cancelled", "unknown", "failed", "blocked"})
 _NEXT = {

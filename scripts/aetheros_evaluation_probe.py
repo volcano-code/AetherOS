@@ -24,8 +24,10 @@ def exercise(backend, report):
 
     for task in TASKS.values():
         for suite in ("development", "independent"):
+            # A developer-only pass should not be mistaken for an oracle pass.
+            first_passes = task.slug == "labels" and suite == "development"
             for variant, status in (
-                ("before", "failed"), ("first", "failed"),
+                ("before", "failed"), ("first", "passed" if first_passes else "failed"),
                 ("reference", "passed"), ("equivalent", "passed"),
             ):
                 run(task, suite, variant, getattr(task, variant), status)

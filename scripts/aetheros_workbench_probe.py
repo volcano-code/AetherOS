@@ -270,6 +270,15 @@ def exercise(args, root, token, peer, browser, report):
         require(peer.request("GET", "/api/workflows")[0] == 401, "anonymous_queue_access")
         page.goto(peer.origin)
         login()
+        issues = get("/api/workflows")["issues"]
+        options = page.locator("#issue option").evaluate_all(
+            "items => items.map(item => [item.value, item.textContent.replace(/ +/g, ' ')])"
+        )
+        require(len(issues) == 10 and {item["case_id"] for item in issues} == set(TASKS)
+                and [item["issue_number"] for item in issues] == list(range(13, 23))
+                and options == [[str(item["issue_number"]), f'#{item["issue_number"]} {item["title"]}']
+                                for item in issues], "public_development_catalog_mismatch")
+        checks.append("browser_lists_only_ten_public_development_tasks")
         cancelled = create(15)
         post("#cancel-task", cancelled + "/cancel")
         require(get(cancelled)["cancel_requested"], "lost_cancellation")

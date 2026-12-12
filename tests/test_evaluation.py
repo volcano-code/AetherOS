@@ -7,7 +7,10 @@ import unittest
 from uuid import uuid4
 
 from aetheros.evaluation import DEVELOPMENT_CODES, TASKS, check_development, grade
-from aetheros.evaluation.catalog import driver
+from aetheros.evaluation.catalog import development_metadata, driver
+from aetheros.integrations.github import GitHubIssueSnapshot
+from aetheros.integrations.hermes.completion import OneCompletion, ProposalBudget, Provider
+from aetheros.tasks.model_proposal import ProposalContext, RepairFeedback
 from aetheros.ledger.models import canonical_json
 from aetheros.testing.backend import BackendUnavailable, DockerTestBackend, TestBackendResult
 
@@ -126,7 +129,10 @@ class GradeTests(unittest.TestCase):
                 self.assertIsNone(result.matched)
 
     def test_manifest_is_bound_to_code_and_dev_driver_without_disclosing_grading_material(self):
-        self.assertEqual(set(TASKS), {"config", "pagination", "timezone"})
+        self.assertEqual(set(TASKS), {
+            "config", "pagination", "timezone", "csv", "labels", "billing",
+            "reopens", "query", "workload", "blockers",
+        })
         for task in TASKS.values():
             manifest = task.manifest()
             self.assertEqual(manifest["split"], "development")
@@ -186,3 +192,62 @@ class GradeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             grade(self.task, "x" * 20000, backend)
         self.assertFalse(hasattr(backend, "files"))
+
+    def test_catalogue_origins_feedback_and_cases_are_disjoint(self):
+        metadata = [development_metadata(task) for task in TASKS.values()]
+        for data in metadata:
+            self.assertEqual(set(data), {"source", "category", "family"})
+            self.assertRegex(data["source"], r"^issue-export/[a-z]+$")
+            for key in ("family", "category"):
+                self.assertRegex(data[key], r"^[a-z]+(?:_[a-z]+)*$")
+        for key in ("source", "family"):
+            self.assertEqual(len({m[key] for m in metadata}), len(TASKS))
+        self.assertGreaterEqual(len({m["category"] for m in metadata}), 5)
+        self.assertEqual(sum(len(t.development_codes) for t in TASKS.values()), len(DEVELOPMENT_CODES))
+        for task in TASKS.values():
+            with self.subTest(slug=task.slug):
+                self.assertEqual(task.manifest()["license"], "MIT")
+                self.assertEqual(len({task.before, task.first, task.reference, task.equivalent}), 4)
+                examples = [canonical_json(args) for suite in (task.development, task.independent)
+                            for args in json.loads(suite.inputs)]
+                self.assertEqual(len(set(examples)), len(examples))
+                self.assertGreaterEqual(len(task.independent.outcomes), 5)
+                for code in task.development_codes:
+                    self.assertTrue(code.startswith(task.slug + "_"))
+                with self.assertRaises(ValueError):
+                    development_metadata(replace(task, before="pass"))
+
+    def test_original_manifest_digests_are_stable_for_persisted_repairs(self):
+        for slug, expected in {
+            "pagination": "dd813bf12e77249db0dec5996fec41b561691ebd4d4f31e3115058909fef938f",
+            "config": "b48471cd8222850f6d4d37a45bdf662c922c52b518f46312487ad1cca1912366",
+            "timezone": "7a04638ca5a30dd95cd09834f57c338a3b656fa3706e538f9da9dc66d42afc1c",
+        }.items():
+            raw = canonical_json(TASKS[slug].manifest()).encode()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
+
+    def test_all_tasks_fit_proposal_and_repair_contracts_without_oracle_material(self):
+        budget = ProposalBudget()
+        stamp = "2026-12-12T00:00:00Z"
+        provider = Provider(lambda _: self.fail("only local serialization is required"))
+        for task in TASKS.values():
+            issue = GitHubIssueSnapshot(
+                "fixture/issue-export", 42, 99, 7, "https://github.com/fixture/issue-export/issues/7",
+                "Fix " + task.slug, task.issue, "open", 1, "fixture", stamp, stamp, False,
+            )
+            feedback = RepairFeedback(task.first, "d" * 64, task.development_codes)
+            for previous in (None, feedback):
+                with self.subTest(task=task.slug, repair=previous is not None):
+                    context = ProposalContext(issue, "a" * 40, task.path, task.before, repair=previous)
+                    prompt = context.prompt()
+                    admission = OneCompletion(provider, budget, prompt, "Propose one complete fix.")
+                    self.assertLessEqual(len(admission.body), budget.request_bytes)
+                    self.assertNotIn(task.manifest()["oracle_sha256"], prompt)
+                    self.assertNotIn(task.independent.inputs, prompt)
+                    for source in (task.first, task.reference, task.equivalent):
+                        body = canonical_json(dict(json.loads(prompt)["reply"], replacement=source,
+                                                   explanation="Offline fixture candidate."))
+                        self.assertEqual(context.parse(body).replacement, source)
+                        # Conservative fixture size check at one byte per token.
+                        # This does not estimate a real provider's tokenizer or usage.
+                        self.assertLessEqual(len(body.encode()), budget.output_tokens)

@@ -14,3 +14,7 @@ artifacts/private/
 runs/*.sqlite
 runs/*.sqlite-shm
 runs/*.sqlite-wal
+
+# Private evaluation fixtures must live outside this checkout.
+evals/private/
+*.holdout.json

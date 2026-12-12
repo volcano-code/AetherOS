@@ -44,6 +44,12 @@ The cloud CI workflow retains the following artifacts per workflow run:
   separate host compliance SBOM. Runtime image SBOM/vulnerability policy remains
   deployment work.
 
+- **Offline evaluation** — verify the public manifest and commitment in the contracts matrix.
+  The Docker job saves `development-oracle.json` (88 behavior checks),
+  `repair.json` (the original three delivery scenarios) and `development-batch.json`
+  (ten paired public tasks). Recompute its summary with `scripts/aetheros_eval_batch.py replay`.
+  CI has no private fixtures, model credentials or held-out agent scores.
+
 - **Offline task workbench** — the Docker job also runs the [browser probe](../scripts/aetheros_workbench_probe.py).
   `workbench.json` and `workbench-ui/*.png` cover three synthetic Issues,
   a separate cancellation and denial, server/worker restart, and independent

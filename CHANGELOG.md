@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 1.8 — Versioned offline evaluation
+
+- Expand the public development catalogue and browser intake from three to ten Python defects. Preserve the original three manifest digests.
+- Freeze a separate ten-task private split. Publish only its commitment. Check failing baselines, reference implementations and equivalent solutions without model calls.
+- Add [paired batch execution and report replay](docs/PHASE_1_8_BATCH_EVALUATION.md) with a durable plan, per-attempt approval and snapshot evidence, explicit failure denominators and independent grading after all repairs finish.
+
 ### Phase 1.9 — Offline Issue workbench
 
 - Add authenticated, owner-scoped intake for three sample Issues, idempotent submission, a task timeline and cooperative cancellation. Keep the existing approval-only application available.

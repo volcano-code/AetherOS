@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -14,6 +15,7 @@ from uuid import uuid4
 from aetheros.approvals.credentials import ApprovalCredentials
 from aetheros.approvals.web import ApprovalWebApp
 from aetheros.delivery import DeliveryArtifactStore
+from aetheros.evaluation import DEVELOPMENT_CODES, TASKS
 from aetheros.ledger import ConcurrentAppendError, SQLiteEventStore
 from test_approval_web import exchange, ORIGIN
 
@@ -81,11 +83,32 @@ class WorkbenchTests(unittest.TestCase):
             else:
                 self.assertEqual(asyncio.run(exchange(default, path=path, token=None))[0], 404)
 
+    def test_issue_numbers_bind_only_the_ten_public_development_tasks_across_restarts(self):
+        expected = ["config", "pagination", "timezone", "csv", "labels", "billing",
+                    "reopens", "query", "workload", "blockers"]
+        self.assertEqual(set(expected), set(TASKS))
+        issues = self.send()["issues"]
+        self.assertEqual([(i["issue_number"], i["case_id"]) for i in issues],
+                         list(enumerate(expected, 13)))
+        for item in issues:
+            self.assertEqual(set(item), {"issue_number", "case_id", "repository", "title", "description"})
+            self.assertEqual(item["repository"], TASKS[item["case_id"]].manifest()["repository"])
+            for key in ("title", "description"):
+                self.assertRegex(item[key], "[一-鿿]")
+            detail = self.send(body=intake(item["issue_number"]))
+            self.assertEqual({key: detail[key] for key in item}, item)
+        self.assertEqual([j["case_id"] for j in self.host().list_jobs()], expected)
+        for number in (12, 23):
+            self.send(body=intake(number), expected=400)
+
+    def test_feedback_codes_have_chinese_labels(self):
+        _, _, raw, _ = asyncio.run(exchange(self.app, path="/workbench.js", token=None))
+        labels = set(re.findall(r'\b([a-z_]+):\s*"[^"]*[一-鿿]', raw.decode()))
+        self.assertFalse(DEVELOPMENT_CODES - labels)
+
     def test_no_side_effect_at_intake_and_only_admitted_issues_are_selectable(self):
         catalog = self.send()
         self.assertEqual(catalog["workflows"], [])
-        self.assertEqual({i["issue_number"]: i["case_id"] for i in catalog["issues"]},
-                         {13: "config", 14: "pagination", 15: "timezone"})
         request = intake()
         detail = self.send(body=request)
         self.assertEqual(detail["case_id"], "config")

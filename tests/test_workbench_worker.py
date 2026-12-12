@@ -1,7 +1,9 @@
 """Real SQLite and approval services. Substitute only Docker, Hermes and remote GitHub."""
 
+import asyncio
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
@@ -11,9 +13,10 @@ from uuid import uuid4
 
 from aetheros.approvals import ApprovalError
 from aetheros.approvals.cli import open_credentials
+from aetheros.evaluation import TASKS
 from aetheros.ledger.models import canonical_json
 from aetheros.workbench.host import Workbench, initialize
-from aetheros.workbench.worker import Worker
+from aetheros.workbench.worker import Worker, _provider
 from scripts.ci.github_fixture import GitHubFixture
 from test_proposal_run import LocalRuntime
 from test_test_execution import ControlledBackend, FileClient
@@ -95,6 +98,37 @@ class WorkerTests(unittest.TestCase):
         raw = canonical_json({"case": "config:development:1", "values": values}) + "\n"
         self.backend.status = "passed" if good else "failed"
         self.backend.override = lambda r: replace(r, stdout=raw)
+
+    def test_public_tasks_use_the_offline_trial_replies_for_both_rounds(self):
+        body = canonical_json({"messages": [{"content": canonical_json({"reply": {}})}]}).encode()
+        for slug, case in TASKS.items():
+            first = case.reference if slug == "pagination" else case.first
+            second = case.first if slug == "timezone" else case.equivalent
+            for number, expected in enumerate((first, second), 1):
+                with self.subTest(case=slug, round=number):
+                    provider = _provider({"case_id": slug, "round": number})
+                    self.assertFalse(provider.live)
+                    reply = json.loads(asyncio.run(provider.complete(body)))
+                    message = reply["choices"][0]["message"]
+                    self.assertEqual(json.loads(message["content"])["replacement"], expected)
+
+    def test_query_feedback_reaches_second_edit_without_automatic_approval(self):
+        self.submit(20)
+        self.assertEqual(self.reach("awaiting_edit")["case_id"], "query")
+        self.assertIn("urlencode", self.decide()["details"]["diff"])
+        self.reach("awaiting_test")
+        self.decide()
+        raw = canonical_json({"case": "query:development:1", "values": ["tag=a+b&tag=c", "key=%26%3D"]})
+        self.backend.status = "failed"
+        self.backend.override = lambda r: replace(r, stdout=raw + "\n")
+        self.restart()
+        job = self.reach("awaiting_edit")
+        self.assertEqual(job["round"], 2)
+        self.assertEqual(job["rounds"][0]["feedback_codes"], ["query_space"])
+        self.assertEqual(job["provider_attempts"], 2)
+        self.assertEqual(len(self.backend.calls), 1)
+        review = self.inbox.get_review(self.principal, job["review_id"])
+        self.assertEqual(review["status"], "pending")
 
     def test_independent_decisions_across_restarts_end_in_one_simulated_draft(self):
         self.submit()
