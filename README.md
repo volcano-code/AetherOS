@@ -6,7 +6,7 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 
 **[90 秒复盘两次漏检](docs/RETRIEVAL_DIAGNOSIS_ZH.md)** ·
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
-[固定复算版本 7d2e6a9](https://github.com/volcano-code/AetherOS/tree/7d2e6a9415a83422db9884675a4fd3e2a9e50f4f)
+[完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
 ## Start here · 代码修复的五次审批
 

@@ -1,6 +1,6 @@
 # 90 秒复盘两次漏检
 
-[打开交互演示](evidence/r2-01/walkthrough.html) · [含两条复算命令的固定版本 7d2e6a9](https://github.com/volcano-code/AetherOS/tree/7d2e6a9415a83422db9884675a4fd3e2a9e50f4f)
+[打开交互演示](evidence/r2-01/walkthrough.html) · [含演示与复算命令的固定版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
 在源码目录中直接用浏览器打开 `docs/evidence/r2-01/walkthrough.html`。也可以从 GitHub 下载源码并完整解压，保留两份历史回放的相对位置。页面不发起外部请求。下文提供同样的逐步解读。
 
