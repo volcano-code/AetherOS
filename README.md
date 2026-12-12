@@ -19,13 +19,26 @@ recovery and exports owner-scoped traces.
 
 [![Replay of the first failing development test](docs/evidence/phase1-9/preview.png)](docs/evidence/phase1-9/README.md)
 
-Run 22 named recovery and privacy checks, then replay the public batch, in
-a clean Linux Git checkout with Python 3.12 or 3.13. This command requires
-no model key, initialized submodule or Docker.
+## Verify the offline evidence
+
+[90 秒复盘两次漏检 · 行李计费与卸货车位](docs/RETRIEVAL_DIAGNOSIS_ZH.md)
+
+From a clean Linux Git checkout with Python 3.12 or 3.13, run 22 recovery
+and privacy checks and replay the public batch and retrieval experiment.
+No model key, initialized submodule or Docker is needed. Save output
+outside the checkout to keep the source check clean.
 
 ```bash
-python -I scripts/aetheros_release_checks.py
+python -IB scripts/aetheros_release_checks.py --include-retrieval
+python -IB scripts/aetheros_retrieval_diagnosis.py
 ```
+
+The first command emits a v2 report with the original measurements'
+commit IDs and the current checkout ID. Omit the flag for the original
+v1 report. The second command shows why retaining only two citations
+lost the free baggage allowance and why merging three candidate lists
+still missed a loading bay limit. Both commands replay public evidence
+without running a model or launching a new MCP session.
 
 ## Cross-file retrieval and Hermes MCP
 
