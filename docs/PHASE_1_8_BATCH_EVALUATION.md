@@ -2,6 +2,14 @@
 
 这套评测用 10 道公开 Python 缺陷检验从提案、授权、编辑到判题的完整流程。另有 10 道独立编写的保留题，已经封存，尚未进行任何 Agent 尝试。公开批次用预设回复。它能验证流程、发现测试漏检和测量本机执行耗时，不能估计模型修复率、真实思考时间或账单。
 
+[本机实测记录](evidence/phase1-8/README.md) · [下载后打开交互报告](evidence/phase1-8/report.html) · [逐轮原始数据](evidence/phase1-8/development-batch.json)
+
+在项目根目录运行下方命令即可核对这份已提交的公开报告，无需创建容器。
+
+```bash
+python scripts/aetheros_eval_batch.py replay --input docs/evidence/phase1-8/development-batch.json
+```
+
 ## 先看一条漏检
 
 在[修复工作台](PHASE_1_9_OFFLINE_WORKBENCH.md)选择 #17。首轮实现用 `lower()` 合并标签，能够通过两条开发输入。独立判题加入 Unicode 大小写折叠的差异，五条输入只通过三条。开发测试已经通过，程序不允许使用独立判题的失败申请第二轮。这条漏检会在批次报告里保留。

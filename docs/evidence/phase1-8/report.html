@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>AetherOS 离线评测</title>
+<style>
+:root{--ink:#162e43;--soft:#496175;--muted:#e2eaf0;--blue:#184fbc;--teal:#00705c;--burnt:#983408;--body:#eff4f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--body);font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:32px 34px 60px}
+h1,h2,h3,p,dl{margin:0}h1{display:flex;gap:13px;align-items:center;font-size:clamp(23px,3vw,32px);line-height:1.4;letter-spacing:-.7px}
+header,.toolbar,nav,.caption,.labels,.summary-line,.observations,.tally,.track,.result,.record-head,.record-stats{display:flex;align-items:center}
+header,.toolbar,.caption,.labels,.record-head{justify-content:space-between;gap:14px;flex-wrap:wrap}
+header p{font-size:14px;color:var(--soft)}.lead{color:var(--soft);margin:9px 0 22px}
+.overview{display:grid;grid-template-columns:1.17fr 1fr;border-radius:20px;overflow:hidden;background:white}
+.chart{background:#133449;color:white;padding:24px 31px 26px}
+h2{font-size:20px;line-height:1.45}h3{font-size:16px}.caption small{font-size:13px;color:#bcd2df}
+.summary-line{gap:13px;margin-top:14px}.series{flex:1;min-width:0}.track{gap:5px}
+.track span{height:16px;border-radius:3px;flex:1;background:#36566d}
+.dev .yes{background:#8bbdff}.ind .yes{background:#77e0be}
+.track .miss{background:repeating-linear-gradient(115deg,#ffbb84 0 4px,#895d46 4px 7px)}
+.track .failed{background:#36566d;box-shadow:inset 0 0 0 1px #768d9e}
+.summary-line>b{width:4.4em;font-size:14px;font-weight:500}
+.summary-line>strong{text-align:right;min-width:64px;font:600 20px/1.1 "Trebuchet MS",sans-serif}
+.summary-line strong small{font-size:15px;color:#d8e4ed;font-weight:400}
+.summary-line:first-child{margin-top:0}
+.part{display:grid;grid-template-columns:44px auto;gap:12px;align-items:center;margin-top:18px}
+.part+.part{border-top:1px solid #406073;padding-top:17px}
+.phase{color:#c5dce8;font-weight:600}.legend{font-size:13px;color:#d9e5ee;margin-top:18px}
+aside{padding:26px 31px;display:flex;flex-direction:column;justify-content:center}
+aside p{font-size:14px;line-height:1.9;margin-top:8px;color:#365063}
+aside h2 em{color:#a2420e;font-style:normal}
+.tally{gap:30px;margin-top:15px;padding-top:14px;border-top:1px solid var(--muted)}
+.tally b{display:block;font-size:19px;white-space:nowrap}.tally span{color:var(--soft);font-size:13px;white-space:nowrap}
+.toolbar{margin:30px 0 11px}.toolbar .tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{gap:2px;padding:4px;background:#dfe8ef;border-radius:11px}
+button,summary{cursor:pointer}
+button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.45;color:#354f67;background:none;border:0;padding:8px 14px;border-radius:8px}
+button:hover{background:#f6fafc}button[aria-pressed=true]{background:var(--blue);color:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #ef9222;outline-offset:3px}
+#sort{color:var(--blue);padding-right:4px;padding-left:4px}
+.explain,.explain b{font-size:13px;color:var(--soft);margin-bottom:12px}
+.table{background:white;border-radius:15px;padding:0 24px}
+.cols{display:grid;grid-template-columns:1.1fr repeat(3,1.12fr) .49fr .92fr .77fr 16px;gap:12px;align-items:center}
+.labels{color:var(--soft);font-weight:600;font-size:13px;padding:14px 0;border-bottom:1px solid #c7d6e2}
+details+details{border-top:1px solid var(--muted)}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary.cols{padding:15px 0;font-size:14px}
+summary.cols:hover{color:var(--blue)}summary.cols:after,.more>summary:after{content:"";display:block;width:8px;height:8px;justify-self:end;border:solid #526d83;border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-3px,-2px)}
+details[open]>summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+.task-id{overflow-wrap:anywhere;font-weight:700}.observations{gap:8px}
+.observations span{font:600 15px/1.45 "Trebuchet MS",sans-serif;color:#536a7b;white-space:nowrap}
+.observations .ok{color:var(--teal)}.divider{font-style:normal;font-size:11px;color:#b8c6cf;font-weight:400}
+.result{font-weight:600;gap:7px;color:var(--teal);white-space:nowrap}
+.result:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.result.miss{color:var(--burnt)}.result.spent{color:#93405e}
+.more{margin-top:18px}.more>summary{display:flex;align-items:center;gap:16px;font-weight:600;color:var(--blue);padding:4px}
+.records{background:#f0f6fa;border-radius:12px;margin:0 0 18px;padding:19px 24px;font-size:14px}
+.record-head{margin-bottom:8px}.record-head b{font-size:16px}
+.record-stats{font-size:13px;color:#3d5a70;gap:7px 20px;flex-wrap:wrap;margin:7px 0 11px}
+.record+.record{border-top:1px dashed #b7ccdc;margin-top:17px;padding-top:17px}
+dl{display:grid;grid-template-columns:8em 1fr;gap:6px 12px;font-size:13px;padding-top:12px;color:var(--soft)}
+dd{margin:0;color:var(--ink);font:13px/1.7 "Cascadia Code",Consolas,monospace;overflow-wrap:anywhere}
+.seal{margin:25px 0;border-top:1px solid #c7d5e0;padding:19px 0 0}.seal p{margin-top:7px;color:var(--soft);font-size:14px}
+#empty{padding:18px 0}.mobi{display:none}
+@media(max-width:1000px){
+main{padding:24px 20px 40px}.chart,aside{padding:22px}.tally{gap:16px}
+.cols{grid-template-columns:1fr repeat(3,1fr) .48fr .85fr .8fr 12px;gap:8px}
+.table{padding:0 17px}.observations{gap:4px}.result{gap:4px;font-size:13px}
+}
+@media(max-width:835px){
+.overview{grid-template-columns:100%}.labels{display:none}
+summary.cols{grid-template-columns:repeat(3,1fr) 14px;gap:9px 4px}
+.task-id{grid-column:1/3;font-size:17px}.result{grid-row:1;grid-column:3/4}
+summary.cols:after{grid-row:1;grid-column:4}
+.mobi{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.nums{grid-row:2}.nround{grid-row:3;grid-column:1/2}.time{grid-row:3;grid-column:2/4}
+.time .mobi,.nround .mobi{display:inline;margin-right:6px}
+.tally{justify-content:flex-start;gap:6vw}
+}
+@media(max-width:580px){
+main{padding:20px 13px 32px}h1 svg{width:29px;height:29px}header{gap:6px}.lead{font-size:14px;margin-bottom:15px}
+header p,.legend{font-size:12px}.chart,aside{padding:17px}h2{font-size:18px}
+.part{gap:5px;grid-template-columns:36px auto}.summary-line{gap:7px}.track{gap:3px}.track span{height:13px;border-radius:2px}
+.summary-line>strong{min-width:44px;font-size:16px}.summary-line strong small{font-size:13px}
+.summary-line>b{font-size:13px;width:4.1em}
+.tally{gap:14px;flex-wrap:wrap}.tally b{font-size:16px}.tally span{font-size:12px}
+.toolbar{gap:8px;margin-top:20px}.toolbar .tools{gap:6px;width:100%;justify-content:space-between}
+button{padding:7px 8px;font-size:13px}.table{padding:0 13px}.records{padding:15px}.result{font-size:12px}
+dl{display:block}dd{margin-bottom:10px;font-size:12px}.record-stats{gap:4px 10px}
+}
+@media print{body{background:white}main{padding:0}.tools{display:none!important}details[hidden]{display:block}summary.cols{break-inside:avoid}.chart{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><h1><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32"><path d="M3 27L16 4l13 23H17l-4-7" stroke="#194fc2" stroke-width="5" stroke-linejoin="round" fill="none"/><circle cx="9" cy="26" r="4" fill="#0c896e"/></svg>AetherOS 离线评测</h1><p>开发集 10 题　保留集封存 10 题</p></header>
+<p class="lead">用预设响应检验审批、编辑和测试流程。未调用真实模型，Token 用量与费用不可用。以下结果只反映工程对照。</p>
+<section class="overview">
+<div class="chart"><div class="caption"><h2>首轮与最终结果</h2><small>通过题数 / 开发题数</small></div>
+<div class="part"><div class="phase">首轮</div><div><div class="summary-line dev"><b>开发测试</b>
+        <div class="series"><div aria-hidden="true" class="track"><span class="yes"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span><span class="yes"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span></div></div>
+        <strong>2<small> / 10</small></strong></div><div class="summary-line ind"><b>独立复核</b>
+        <div class="series"><div aria-hidden="true" class="track"><span class="yes"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span><span class="miss"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span><span class="failed"></span></div></div>
+        <strong>1<small> / 10</small></strong></div></div></div><div class="part"><div class="phase">最终</div><div><div class="summary-line dev"><b>开发测试</b>
+        <div class="series"><div aria-hidden="true" class="track"><span class="yes"></span><span class="yes"></span><span class="failed"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span></div></div>
+        <strong>9<small> / 10</small></strong></div><div class="summary-line ind"><b>独立复核</b>
+        <div class="series"><div aria-hidden="true" class="track"><span class="yes"></span><span class="yes"></span><span class="failed"></span><span class="yes"></span><span class="miss"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span><span class="yes"></span></div></div>
+        <strong>8<small> / 10</small></strong></div></div></div>
+<p class="legend">每格对应一道开发题，顺序按原始报告排列。斜纹表示开发测试漏检，空格表示未通过。</p></div>
+<aside><h2>独立复核发现 <em>1 道漏检</em></h2>
+        <p>首轮结束后，8 道题进入第二轮。独立复核中，有 7 道由失败转为通过，0 道由通过转为失败。</p>
+        <p>最终有 1 道题通过开发测试却未通过独立复核，另有 1 道题用尽轮次。独立复核在冻结结果后执行，不参与修复。</p>
+        <div class="tally"><div><b>18 轮</b><span>执行回合</span></div>
+        <div><b>0 次</b><span>未授权执行</span></div>
+        <div><b>134.98 秒</b><span>批次总耗时</span></div></div></aside></section>
+<div class="toolbar"><h2>逐题记录</h2><div class="tools"><nav aria-label="筛选题目">
+<button data-mode="all" aria-pressed="true">全部 10</button>
+<button data-mode="miss" aria-pressed="false">漏检 1</button>
+<button data-mode="spent" aria-pressed="false">耗尽 1</button>
+</nav><button id="sort">耗时排序 ↓</button></div></div>
+<p class="explain">每列左侧为<b>开发测试</b>，右侧为<b>独立复核</b>，均显示匹配数 / 观测总数。展开题目可查看每轮反馈、耗时与证据。</p>
+<section class="table" aria-label="开发题明细">
+<div class="cols labels"><span>开发题</span><span>初始代码</span><span>首轮提案</span><span>最终提案</span><span>轮数</span><span>最终结果</span><span>累计耗时</span><span></span></div>
+<div id="tasks"><details class="task" data-kind="ok" data-ms="7014">
+      <summary class="cols"><span class="task-id">pagination</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">1/2</span><i class="divider">│</i><span class="">4/6</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="ok">6/6</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="ok">6/6</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>1</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>7.01 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 1/2　独立 4/6</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>24a28c70aedc52e36e5cbf87451043a165159479</dd><dt>初始代码摘要</dt><dd>59ddf5267cca0dd21186f5e77052422ad24a652f6a0c49595704ef7ddd867650</dd><dt>开发探针 ID</dt><dd>53c82d60-c1b1-4cae-a4b3-217071dd0408</dd><dt>独立探针 ID</dt><dd>e36a94e9-4e49-4817-8b82-76202d9ca397</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 2/2　独立 6/6</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,753 ms</span><span>审批 51 ms</span><span>编辑 321 ms</span><span>开发测试 682 ms</span><span>独立复核 632 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>f3dfb5fb-9069-4685-8250-24437813512e</dd><dt>来源 SHA-256</dt><dd>a91c601ec0a89e88239b6523aac49158f75b5445ded6e836e539dc64680f8120</dd><dt>编辑审批回执</dt><dd>ba47a43f5681e1862926f83552b58849f9c9675cc7c04382bc137de19a7ff797</dd><dt>测试审批回执</dt><dd>1118072251a4673092a5cedeb83c85091df26aa2d6029bbfd5414eb2c7ccfc9f</dd><dt>快照摘要</dt><dd>4f8910daee51529f405060d284457ff9550ff3c4da1cdd4f4d6ebb7a4fd14cd2</dd><dt>测试证据摘要</dt><dd>377613c5efe813b3c9ad4acc4541b75a6a3f929d7baaac4cd699c89339fca481</dd><dt>开发探针 ID</dt><dd>cd369dd6-18db-4e9d-97b5-04e8de059fbb</dd><dt>开发测试摘要</dt><dd>739d52489b41ad3d63e06baca1ea5f46d6cc5b6cdfa711685441f3a2362ed3c5</dd><dt>独立复核 ID</dt><dd>7ed271b8-1ca2-4ea7-9a0a-8dbbc5555dc2</dd><dt>独立测试摘要</dt><dd>a9a8af17ff8e645ead4102e0ba3481201f467a9f3f1f4a9f8460125d29cfdc3d</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="13710">
+      <summary class="cols"><span class="task-id">config</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">1/3</span><i class="divider">│</i><span class="">2/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">2/3</span><i class="divider">│</i><span class="">4/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">3/3</span><i class="divider">│</i><span class="ok">5/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>13.71 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 1/3　独立 2/5</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>9046383a5e369651749e073cf6f27b0b513333c2</dd><dt>初始代码摘要</dt><dd>975b18278719684c9bd0b62ca5630839c6e9af7fc85972061abcf269963a101b</dd><dt>开发探针 ID</dt><dd>17eab302-bc18-462a-b0e1-8bd67cc3f295</dd><dt>独立探针 ID</dt><dd>7d8bc879-82ab-4afd-82e5-9638f64c42c3</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 2/3　独立 4/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　config_preserve_zero</p><div class="record-stats"><span>提案 5,599 ms</span><span>审批 49 ms</span><span>编辑 323 ms</span><span>开发测试 681 ms</span><span>独立复核 562 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>ca516b37-9cbc-4140-b865-e7c1b1e4594d</dd><dt>来源 SHA-256</dt><dd>38ec81d3d05a06a7718ccf6c4abbf7dc8936b3d666a6bd7ff0d2a44edf7096bd</dd><dt>编辑审批回执</dt><dd>c429f1e9bd8337fd32a423f36f3f88df2d4af02b4a4eefd52da0f50e9caf8558</dd><dt>测试审批回执</dt><dd>d38004578c9b8471ae5478cc4ab715fd7c47416b9607836ca99e6a3f0b0a088a</dd><dt>快照摘要</dt><dd>1d75ef8cd145865f84bcd311fc412eef033f63971c8f95e53a2b9fff84971e84</dd><dt>测试证据摘要</dt><dd>aa2b9117b6e65c4608015068a3373f86a14e077e61e6d13694b1dac05f9c1a25</dd><dt>开发探针 ID</dt><dd>a4e897e6-37ee-41cd-ac7f-73ad6754e132</dd><dt>开发测试摘要</dt><dd>f55908f48068599339a3354a663d6fc00865cbcd2f999cb313872bcce4792cbd</dd><dt>独立复核 ID</dt><dd>d0f16b3a-6d11-4297-8606-31a9f64d8706</dd><dt>独立测试摘要</dt><dd>b5ae24c556b45786ce4e61e7db403acd129a2b44a3f9a0af0505cd019eba2adf</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 3/3　独立 5/5</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,713 ms</span><span>审批 52 ms</span><span>编辑 331 ms</span><span>开发测试 623 ms</span><span>独立复核 524 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>45559805-8421-43a3-8b02-f35b79429405</dd><dt>来源 SHA-256</dt><dd>cfdd6cd83893179ce5bac37e171bee4ed5c67cf4ea2bb0ec9c3e29c6e3d27236</dd><dt>编辑审批回执</dt><dd>276c70698010dcaa022ae07dd0f4d857270a6ec95e6ee4c1e2a91b2f655325c1</dd><dt>测试审批回执</dt><dd>61704ee4df40bff35ba14fcde11084b676fe1d90205fa7be6fee7fdbebf999d5</dd><dt>快照摘要</dt><dd>851ceee29b3757800dc02192bb320b4f2c69e0931fa87650785d1d9fd835326a</dd><dt>测试证据摘要</dt><dd>02f027dd99a86e9d287820469c3e4df5846a21cb9063f2b9b7bf831f07b8f47a</dd><dt>开发探针 ID</dt><dd>fbe4b13d-46ae-4f50-b17c-aba6e5349c5c</dd><dt>开发测试摘要</dt><dd>f55908f48068599339a3354a663d6fc00865cbcd2f999cb313872bcce4792cbd</dd><dt>独立复核 ID</dt><dd>289daa09-b568-41c8-b313-6c39daaad23d</dd><dt>独立测试摘要</dt><dd>b5ae24c556b45786ce4e61e7db403acd129a2b44a3f9a0af0505cd019eba2adf</dd></dl></details></div></div></details><details class="task" data-kind="spent" data-ms="14257">
+      <summary class="cols"><span class="task-id">timezone</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">0/1</span><i class="divider">│</i><span class="">2/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">0/1</span><i class="divider">│</i><span class="">2/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="">0/1</span><i class="divider">│</i><span class="">2/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result spent">轮次耗尽</span><span class="time"><span class="mobi">耗时</span>14.26 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 0/1　独立 2/5</strong></div>
+      <p>开发流程终态 exhausted　结束原因 assertion_mismatch</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>574de4cad0af955b0f219edfc8f04b4609e2af72</dd><dt>初始代码摘要</dt><dd>c5f89ed1a77dc3193d18b5027931341497b05fd3d5b15eaf6ea65ba58c10f6ab</dd><dt>开发探针 ID</dt><dd>3d4dfeff-cc2c-4bf4-9754-fe62ae141433</dd><dt>独立探针 ID</dt><dd>00de046b-8006-4fdc-8053-d7e4bace2988</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 0/1　独立 2/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　timezone_instant_order</p><div class="record-stats"><span>提案 5,837 ms</span><span>审批 54 ms</span><span>编辑 223 ms</span><span>开发测试 655 ms</span><span>独立复核 543 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>641d7812-5b21-4aae-99db-c806ac3bc763</dd><dt>来源 SHA-256</dt><dd>d7b6b9767b6062f1fe46026d2119bb08e52e27bd20b5485550d101dea58e8761</dd><dt>编辑审批回执</dt><dd>4295c877c204d5aafd3e35cf24f89f202bfad9dc15702e025aa0bcaa57c3bf6b</dd><dt>测试审批回执</dt><dd>4da52aa8aee89c090a5c2c0907cb6a7624f97121d80bcdc54fe48f93736ea680</dd><dt>快照摘要</dt><dd>01986611e9e14fd71f4b3760c335f1ba97786482bd3bef10b78937341b071bf5</dd><dt>测试证据摘要</dt><dd>56089b1dd81452d75b61c0c93f9818b0efad14002f8635dabfd253aa5a9dba37</dd><dt>开发探针 ID</dt><dd>b3528b3b-5437-441a-be63-771058dcec3b</dd><dt>开发测试摘要</dt><dd>e736c517da3a6986de07612e7a3647b114bd70be8a4dfd05c8cfe5c38a4206ef</dd><dt>独立复核 ID</dt><dd>a60c9d21-18a4-4c68-be8d-da8e73e294ba</dd><dt>独立测试摘要</dt><dd>9d46d320f0ce9ac9fbae7f888e9efff88596f4ed2c64e6f03762b7b9ade23359</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 0/1　独立 2/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 exhausted</p>
+      <p>开发反馈码　timezone_instant_order</p><div class="record-stats"><span>提案 6,092 ms</span><span>审批 59 ms</span><span>编辑 232 ms</span><span>开发测试 675 ms</span><span>独立复核 523 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>f0b0c49c-8b55-4a84-aab9-ee3dfec8bbf1</dd><dt>来源 SHA-256</dt><dd>d7b6b9767b6062f1fe46026d2119bb08e52e27bd20b5485550d101dea58e8761</dd><dt>编辑审批回执</dt><dd>3652c94a9bcc0aaf549e49c7d311e547f5424c3d5b041a59cda39a368a477bb2</dd><dt>测试审批回执</dt><dd>1be4acc38841871b8e883df660a61ddf1fe25c8bb8d9fb84e6e619a056b2871d</dd><dt>快照摘要</dt><dd>1db501b90c23aa1d6fc1fc0ea63f34d209b868aa992fa0dc3865564295316e62</dd><dt>测试证据摘要</dt><dd>7cacbb856cfa68ee10bf71b6d504b1e3fdcc98325b49a4655accd0177fc50bce</dd><dt>开发探针 ID</dt><dd>b3528b3b-5437-441a-be63-771058dcec3b</dd><dt>开发测试摘要</dt><dd>e736c517da3a6986de07612e7a3647b114bd70be8a4dfd05c8cfe5c38a4206ef</dd><dt>独立复核 ID</dt><dd>7ea0951c-13cf-4aaf-9fca-fba7abd6e2f3</dd><dt>独立测试摘要</dt><dd>9d46d320f0ce9ac9fbae7f888e9efff88596f4ed2c64e6f03762b7b9ade23359</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="14033">
+      <summary class="cols"><span class="task-id">csv</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">1/3</span><i class="divider">│</i><span class="">2/6</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">2/3</span><i class="divider">│</i><span class="">3/6</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">3/3</span><i class="divider">│</i><span class="ok">6/6</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>14.03 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 1/3　独立 2/6</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>b36d0bbcd5f5de55cd5cbe9649618f68521c7d11</dd><dt>初始代码摘要</dt><dd>742810e18e2c55b4fa6326072ee23fdaa9fe32cbe0d0d3ba2c09f254b35c504d</dd><dt>开发探针 ID</dt><dd>cd6b3da3-2803-4c12-93db-e8efe1d3b6bc</dd><dt>独立探针 ID</dt><dd>cb08f743-2390-454b-980c-a5224f6b0493</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 2/3　独立 3/6</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　csv_quote</p><div class="record-stats"><span>提案 5,787 ms</span><span>审批 43 ms</span><span>编辑 223 ms</span><span>开发测试 585 ms</span><span>独立复核 520 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>dc056ac3-ace0-4584-8e08-aa856256954b</dd><dt>来源 SHA-256</dt><dd>1db6dbc6f311ef6be57f7b32fd789863df6185746ecbaba2e0821558e521ba4f</dd><dt>编辑审批回执</dt><dd>0d15344b981f1da15e0e9a4b1181d0dec214e1d66d52b4646c6ca063ce323f89</dd><dt>测试审批回执</dt><dd>e2eaf60919a4fa087ee5c5ebddaa7c14ac13bac3bc7bc15bf4d23668fd1d6603</dd><dt>快照摘要</dt><dd>928728c3d12fa2ce809719a70d7b54a805cce5857befa1caacb646fcfd67b0f0</dd><dt>测试证据摘要</dt><dd>3cba75f6e0eb0eeea4bbceb578675f255aa7111f9bd05c6d833fbb1092934084</dd><dt>开发探针 ID</dt><dd>ed1e77a9-9faa-4b23-8568-94e0f651e170</dd><dt>开发测试摘要</dt><dd>66c4ad6dd063cdb513e0a4cefe46e48dbdd1092caaccd88f2e09033161757d04</dd><dt>独立复核 ID</dt><dd>227591f8-5d20-498d-bb31-682e3e36e351</dd><dt>独立测试摘要</dt><dd>e609375fc242d11a0fa6cc2075248fde648c4b481da440441b3aa64a3bc3f276</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 3/3　独立 6/6</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,838 ms</span><span>审批 50 ms</span><span>编辑 195 ms</span><span>开发测试 901 ms</span><span>独立复核 676 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>8d3d22eb-290a-4a18-902d-9d2c47001369</dd><dt>来源 SHA-256</dt><dd>b84e8fcf52bba5cc35b316131e081b3a32c47eac9d63019694ea1eb3154040ef</dd><dt>编辑审批回执</dt><dd>f600e9e0f5184e074379d249c45c6b68599facd14c4886c21fa0dc7c74b36a50</dd><dt>测试审批回执</dt><dd>792f901bae4900a79ab549ab0b97a8f2899f82d90c2b91e728626d772517a257</dd><dt>快照摘要</dt><dd>bc8e9fe17cc6ec427e2a7654f19fa07aa5868b34b29d19ccb2895c492dd47b3f</dd><dt>测试证据摘要</dt><dd>abed7b15dbeb8fc009a6a0ed5f7a3bdce6a4ee5a39f9f881c3909a985d88424e</dd><dt>开发探针 ID</dt><dd>1699bf50-151f-48e4-b77d-e578402c88e8</dd><dt>开发测试摘要</dt><dd>66c4ad6dd063cdb513e0a4cefe46e48dbdd1092caaccd88f2e09033161757d04</dd><dt>独立复核 ID</dt><dd>922b52e0-dd0b-4609-bdc8-d72a987da707</dd><dt>独立测试摘要</dt><dd>e609375fc242d11a0fa6cc2075248fde648c4b481da440441b3aa64a3bc3f276</dd></dl></details></div></div></details><details class="task" data-kind="miss" data-ms="7458">
+      <summary class="cols"><span class="task-id">labels</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">0/2</span><i class="divider">│</i><span class="">1/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="">3/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="">3/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>1</span>
+      <span class="result miss">开发漏检</span><span class="time"><span class="mobi">耗时</span>7.46 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 0/2　独立 1/5</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>919db2093a006c654b6ab5be8d1f89858cf5cb5b</dd><dt>初始代码摘要</dt><dd>df54ea8d66d755fdfc930f3bf9faa5b668556c1b357ee864cafe6f08c2fe32c1</dd><dt>开发探针 ID</dt><dd>21860065-010f-4c86-bfa8-5930fd4c9ee5</dd><dt>独立探针 ID</dt><dd>8e4b956b-53d7-4d64-bd73-aa09d20218e5</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 2/2　独立 3/5</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 failed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 6,210 ms</span><span>审批 50 ms</span><span>编辑 273 ms</span><span>开发测试 670 ms</span><span>独立复核 790 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>e2ad768b-5df6-43d1-a790-df716ba6e04c</dd><dt>来源 SHA-256</dt><dd>216b8ddaa7857aa29fda3b96eeb0351baa96d39a250392f2b401e6b09dcc323f</dd><dt>编辑审批回执</dt><dd>802ddfdca7228d342ab953cd09a84c525eafa9a9ddd54d27ccbe45c819f7a42b</dd><dt>测试审批回执</dt><dd>8b41decf458483b7828287ce603a955974d0310a2ee3b04b1a648abd33f4011e</dd><dt>快照摘要</dt><dd>545a490bfab3752e695374f9e2d1dff8decdfdf24b38651c79d0f564eed9d39b</dd><dt>测试证据摘要</dt><dd>e4dd2ccd391e4c4df5751dd435721d1f358a403fbb07f35fe3c6e1ff674a9504</dd><dt>开发探针 ID</dt><dd>88aafb8b-9652-4c46-b6bf-84a7031ba174</dd><dt>开发测试摘要</dt><dd>ecc39c69457ddfb297f267113e85ce23aed43f93cd1ba78399264d976fad2a35</dd><dt>独立复核 ID</dt><dd>43ad7192-5a23-4219-86c0-c7342bca9cc7</dd><dt>独立测试摘要</dt><dd>fb11f657726bf6197e0b987cbe1527b91a4a6cdd51f5b6caed032437ce65bba5</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="13607">
+      <summary class="cols"><span class="task-id">billing</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">1/3</span><i class="divider">│</i><span class="">2/6</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">2/3</span><i class="divider">│</i><span class="">5/6</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">3/3</span><i class="divider">│</i><span class="ok">6/6</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>13.61 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 1/3　独立 2/6</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>6ab8a9cfae4821a751a5693201e23087d753bdaf</dd><dt>初始代码摘要</dt><dd>b4b89935556f51554cf1094899a3337360c365dac713cf0d689cb15d955c1c01</dd><dt>开发探针 ID</dt><dd>775145bd-75ed-4300-9965-994c160c8fbe</dd><dt>独立探针 ID</dt><dd>2b851bea-eb21-462b-a218-562932e22b53</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 2/3　独立 5/6</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　billing_tie</p><div class="record-stats"><span>提案 5,686 ms</span><span>审批 50 ms</span><span>编辑 197 ms</span><span>开发测试 614 ms</span><span>独立复核 545 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>5195c710-3583-4218-b468-0b8124050702</dd><dt>来源 SHA-256</dt><dd>f2959a0aa702537a05794add3067022bddbcac73864d21792a9cd98ce9d8ac26</dd><dt>编辑审批回执</dt><dd>5690fd5ae4a657934c78a6e2b0f4ace0679f6962d0095681529000cb583e2f61</dd><dt>测试审批回执</dt><dd>fa7eb84aa8e86314c47ab0b6b52754fb69192f4d7a62c80653670e52b49ee277</dd><dt>快照摘要</dt><dd>4c3b1a9457e2ad958b20221262f7f65c1b1a79305cbfae1e579b4cf1232544e6</dd><dt>测试证据摘要</dt><dd>79d6b533e2cc1f75d9edcb5d7712e0455d7ae6b00ef8e7eb0df42645fd48f6aa</dd><dt>开发探针 ID</dt><dd>4de0df31-ca94-45d8-936c-56b50b1a807b</dd><dt>开发测试摘要</dt><dd>a92eb4e72863f4c5228968a26ca3110a62907aa24a7a9a6ee50dd24b7b32e323</dd><dt>独立复核 ID</dt><dd>eda34d57-f993-4024-9b8d-6ccdfd696ee1</dd><dt>独立测试摘要</dt><dd>2616e2e4398550bf2c3a1d660ca1747e97c549daecec4cb01d6680033db81a5c</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 3/3　独立 6/6</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,788 ms</span><span>审批 54 ms</span><span>编辑 192 ms</span><span>开发测试 617 ms</span><span>独立复核 618 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>60c59286-2197-46c3-92bd-c93369ed5dbb</dd><dt>来源 SHA-256</dt><dd>30268ea0bcf981e6376089cc2d4ffe1765f2ee029b2cc23d0dd846047385bafc</dd><dt>编辑审批回执</dt><dd>5c935f327d8027ae56271f780d49bfef89e030747a2b41b2de7ce7dd29f6eae9</dd><dt>测试审批回执</dt><dd>0ca271452a0712c910fd290af6829ea6810ed8995105573bb4959197b8cf223d</dd><dt>快照摘要</dt><dd>9a4effbce58f6be0818933910165e66d448726aeb86165040d7fb5a6fa5bfffc</dd><dt>测试证据摘要</dt><dd>ac5c92b07c02a55986c6fb49031cb2aaae75373150f02094df2d91ae7f55e20e</dd><dt>开发探针 ID</dt><dd>6c4f2fdd-5a80-47fc-92db-3bdcedc2f8eb</dd><dt>开发测试摘要</dt><dd>a92eb4e72863f4c5228968a26ca3110a62907aa24a7a9a6ee50dd24b7b32e323</dd><dt>独立复核 ID</dt><dd>e886d720-46cf-4289-b4ac-064be2905236</dd><dt>独立测试摘要</dt><dd>2616e2e4398550bf2c3a1d660ca1747e97c549daecec4cb01d6680033db81a5c</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="13141">
+      <summary class="cols"><span class="task-id">reopens</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">2/3</span><i class="divider">│</i><span class="">2/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">2/3</span><i class="divider">│</i><span class="">3/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">3/3</span><i class="divider">│</i><span class="ok">5/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>13.14 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 2/3　独立 2/5</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>68cbc605a898885090cc6295f15aa5d45361789a</dd><dt>初始代码摘要</dt><dd>cd155c35f0f51da9dcfd5703aa65466a068e90612a7526419372aeb59ac6acdb</dd><dt>开发探针 ID</dt><dd>d54e5e87-f4d9-4a7c-8dcd-90b4ee8e7e09</dd><dt>独立探针 ID</dt><dd>19541c0a-af9b-47ff-a653-833516ac94ef</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 2/3　独立 3/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　reopens_noise</p><div class="record-stats"><span>提案 5,446 ms</span><span>审批 58 ms</span><span>编辑 214 ms</span><span>开发测试 619 ms</span><span>独立复核 522 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>262f9d14-8a19-41dd-a549-1294be3ccd68</dd><dt>来源 SHA-256</dt><dd>217a779dd3d4392b3055e1b293325a7be1f640141b5dc2fd113cb8e5c75954ca</dd><dt>编辑审批回执</dt><dd>8b6a90bca22b007bad68f3efd765c9d6ac7d02de30fb0f7bf52b73e6e26cb219</dd><dt>测试审批回执</dt><dd>44944aec35f21a8f829aa9e6dd74987a2b20f948c634162b65bd4079171b0c37</dd><dt>快照摘要</dt><dd>0bf1512abde451579de94a35e8e98d911ca271b19bd0ae1a63b9d51b749e02f5</dd><dt>测试证据摘要</dt><dd>523fde85acc97330c823ec5046ace2e56d6acc0fa5de8badc86e4f1caf09c66b</dd><dt>开发探针 ID</dt><dd>2b9c768c-47bd-49cc-8171-a34764c03f9f</dd><dt>开发测试摘要</dt><dd>1675e7be2770db806d7009352fe64980549453aab310cb15706d2f3f1ec6bda0</dd><dt>独立复核 ID</dt><dd>c70d3e19-c640-4c72-907a-5f554530ab8c</dd><dt>独立测试摘要</dt><dd>36bcde9d1d24c7d2ceeaa856f5420d9f8b5cafe2c1faeb35878ecff75546b8d2</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 3/3　独立 5/5</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,570 ms</span><span>审批 55 ms</span><span>编辑 209 ms</span><span>开发测试 554 ms</span><span>独立复核 517 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>982e2852-0c7f-4c2b-820b-c11b0cea813b</dd><dt>来源 SHA-256</dt><dd>ca0728f2ee3979aad471f11d300eb1204ae061db311ed82e2da22e7bfba8d8e5</dd><dt>编辑审批回执</dt><dd>9c5708ed80f81aac3c50fff5a6204d53991825d28f0b5357daabc730f294df32</dd><dt>测试审批回执</dt><dd>cf0321e26a9509ac8e75b3e0c5fe6a2deba626f2dbc89d07ccc4330c6448f99e</dd><dt>快照摘要</dt><dd>8cfb9fddd48ec3c2f96770eb498b34f14161fabd35815ea685ebe4862a2b3b85</dd><dt>测试证据摘要</dt><dd>e341180c0c61ad2f779ad3bca83c8897d2750ea9d35beac18f228e5df2190c68</dd><dt>开发探针 ID</dt><dd>c6b00f7a-ebbb-418e-adc3-8cd236df2ad0</dd><dt>开发测试摘要</dt><dd>1675e7be2770db806d7009352fe64980549453aab310cb15706d2f3f1ec6bda0</dd><dt>独立复核 ID</dt><dd>031c86e9-61df-4987-9ddf-c03ba6949f30</dd><dt>独立测试摘要</dt><dd>36bcde9d1d24c7d2ceeaa856f5420d9f8b5cafe2c1faeb35878ecff75546b8d2</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="12873">
+      <summary class="cols"><span class="task-id">query</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">0/2</span><i class="divider">│</i><span class="">2/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">1/2</span><i class="divider">│</i><span class="">4/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="ok">5/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>12.87 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 0/2　独立 2/5</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>218ac9f5f1aaa97573731915f7df300a8a549b55</dd><dt>初始代码摘要</dt><dd>6114c24d7f831221d5155a10c0123caeccd71e038c82b4f259d7d12a5975be98</dd><dt>开发探针 ID</dt><dd>ea40b311-6609-426e-8931-d09b5ffd9332</dd><dt>独立探针 ID</dt><dd>9158a079-740f-4528-ae96-62ea5d5c14dd</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 1/2　独立 4/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　query_space</p><div class="record-stats"><span>提案 5,452 ms</span><span>审批 47 ms</span><span>编辑 218 ms</span><span>开发测试 538 ms</span><span>独立复核 532 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>12508e23-2bec-46b2-b823-d28857647e69</dd><dt>来源 SHA-256</dt><dd>8556a2c28d709907f1e73deb01d1d8bff61787b4a7f256f8fe095926b21f72b9</dd><dt>编辑审批回执</dt><dd>979ac3854d907bb4bebc275fd69fe9391ec3c28b6248f6273c557264162a2762</dd><dt>测试审批回执</dt><dd>85b697dd4dbd754caa7643e5678048328eb980cce505d536d3a19ef4453726ab</dd><dt>快照摘要</dt><dd>003cbfe89418d3a59d7b81a88fa5a51582b5b1e3043b465a9f2304617aef3f91</dd><dt>测试证据摘要</dt><dd>4bc4bfda5beae5f234fe23b1d0a46719fd82cc10aabcb4bb5673d0c99ec7b34a</dd><dt>开发探针 ID</dt><dd>bd603ee9-50cd-486a-af89-f5ad1b860300</dd><dt>开发测试摘要</dt><dd>cd2da9199598db494b52008a4944baeab26008879501a17647541e6952b30229</dd><dt>独立复核 ID</dt><dd>c9105139-3785-481d-9a0d-33388381b4a2</dd><dt>独立测试摘要</dt><dd>49d9637a5f029c0ceb4e11f4890e1bb883a15c6b0db418695015c449187e57cb</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 2/2　独立 5/5</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,377 ms</span><span>审批 55 ms</span><span>编辑 199 ms</span><span>开发测试 625 ms</span><span>独立复核 558 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>70c9c57d-a0f8-4de1-82d1-769bce90d493</dd><dt>来源 SHA-256</dt><dd>f491e5a0097322afb5f68e361c7b895baea75597d85945bcc77345880b1382f3</dd><dt>编辑审批回执</dt><dd>5c8a6804d4aff321ac40222b03b342685200778e3de9bd88f7d31080d6de67d6</dd><dt>测试审批回执</dt><dd>fcf47d0e67515f8b72d103ec8edddcb292fbf7e269db08c2d1a508410a8df243</dd><dt>快照摘要</dt><dd>17475a715817060a3cc73d94c45eaea7712782d7bb11cf6b3d5e24f9cd7f26b7</dd><dt>测试证据摘要</dt><dd>96a7e559241d9b6beb486bd92a8741ab828f4890ec913bbe110faebec1c9c83e</dd><dt>开发探针 ID</dt><dd>2b7fdb68-6af0-4668-820a-8fca93ce1a84</dd><dt>开发测试摘要</dt><dd>cd2da9199598db494b52008a4944baeab26008879501a17647541e6952b30229</dd><dt>独立复核 ID</dt><dd>003bafae-2755-4c9a-9d66-f621c2879eda</dd><dt>独立测试摘要</dt><dd>49d9637a5f029c0ceb4e11f4890e1bb883a15c6b0db418695015c449187e57cb</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="13749">
+      <summary class="cols"><span class="task-id">workload</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">1/2</span><i class="divider">│</i><span class="">2/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">1/2</span><i class="divider">│</i><span class="">3/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="ok">5/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>13.75 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 1/2　独立 2/5</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>dfaef00f069be15d3517384d925f444136e94437</dd><dt>初始代码摘要</dt><dd>9c3e83f63f80f0395377cbf4489ff5e17e5bd4c37b92a8164defa7784d159cff</dd><dt>开发探针 ID</dt><dd>18f55dab-632d-48f2-bc04-a245dd24419a</dd><dt>独立探针 ID</dt><dd>c27fe1a2-be34-4d92-8f58-cb65802b1d13</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 1/2　独立 3/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　workload_balance</p><div class="record-stats"><span>提案 5,717 ms</span><span>审批 58 ms</span><span>编辑 206 ms</span><span>开发测试 661 ms</span><span>独立复核 532 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>3be535b9-6625-4f3c-838d-64ddaea7bee4</dd><dt>来源 SHA-256</dt><dd>e5a8c2b117245e2870f2900864e553ffffa004f79d4a384c97681c86566607c1</dd><dt>编辑审批回执</dt><dd>f2b0892efa98a5e4a91a8e7948c3a6be4d94e0261c6ee4af8cddce4f522da2dd</dd><dt>测试审批回执</dt><dd>a5778dd34fbe8b6cb9a6dafbb8b5f8c812b368e44730a805c4d05e3c0f299b78</dd><dt>快照摘要</dt><dd>45a9d05cf84e0a5992f663ea4c97d84b478a61860a2b57dd2a09941bf70c8b90</dd><dt>测试证据摘要</dt><dd>afe992ad5c97b4217f34ba5fb0338dfe97044643754c88f7253d91a7ce4616c6</dd><dt>开发探针 ID</dt><dd>e73768c1-22ca-43c8-a476-b94490a220c8</dd><dt>开发测试摘要</dt><dd>4f19d63a5d6b4f63c4209aae0bd82936febdb528697867213ef748f5e2d5d7a2</dd><dt>独立复核 ID</dt><dd>944f71da-8239-4212-98e9-1df480f1367a</dd><dt>独立测试摘要</dt><dd>2d0d803f0ea392d97694eb6c3ac93981df41cab720b5ebac97b0ebbd1573bfb8</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 2/2　独立 5/5</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,865 ms</span><span>审批 51 ms</span><span>编辑 203 ms</span><span>开发测试 599 ms</span><span>独立复核 517 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>8d142cdb-8a99-4018-9cee-786448083bd2</dd><dt>来源 SHA-256</dt><dd>c85fd926a9e3fbb65c44c07b5fc5b2cc155e4fe134ecb0e22d87ce930f118b42</dd><dt>编辑审批回执</dt><dd>18849a6e91be316fb8b18eea7fb0557d0de2c82fe8928d980f3026110ae4757a</dd><dt>测试审批回执</dt><dd>f7f286c16d8ba4a90f6cd3f32123dec4ee5388669e9425e0318e46ae51c21c37</dd><dt>快照摘要</dt><dd>e5cc3c2c4bf735cfcf5cb54ffe68ab6845a93e7ff1d605f672c99f23e76e5b22</dd><dt>测试证据摘要</dt><dd>d984b02c62f4175d1bc98ed918542994a3b7baa9bf86e52c56209e1c92b07460</dd><dt>开发探针 ID</dt><dd>5d78d3b0-fc49-47a0-84fb-42177507785c</dd><dt>开发测试摘要</dt><dd>4f19d63a5d6b4f63c4209aae0bd82936febdb528697867213ef748f5e2d5d7a2</dd><dt>独立复核 ID</dt><dd>8c50a3f3-5b76-4640-bb0e-cb193bee5269</dd><dt>独立测试摘要</dt><dd>2d0d803f0ea392d97694eb6c3ac93981df41cab720b5ebac97b0ebbd1573bfb8</dd></dl></details></div></div></details><details class="task" data-kind="ok" data-ms="13998">
+      <summary class="cols"><span class="task-id">blockers</span><div class="nums"><span class="mobi">初始代码</span><div class="observations"><span class="">1/2</span><i class="divider">│</i><span class="">3/5</span></div></div><div class="nums"><span class="mobi">首轮提案</span><div class="observations"><span class="">1/2</span><i class="divider">│</i><span class="">4/5</span></div></div><div class="nums"><span class="mobi">最终提案</span><div class="observations"><span class="ok">2/2</span><i class="divider">│</i><span class="ok">5/5</span></div></div>
+      <span class="nround"><span class="mobi">轮数</span>2</span>
+      <span class="result ok">通过</span><span class="time"><span class="mobi">耗时</span>14.00 秒</span></summary>
+      <div class="records"><div class="record"><div class="record-head"><b>初始代码</b><strong>开发 1/2　独立 3/5</strong></div>
+      <p>开发流程终态 passed　结束原因 正常结束</p>
+      <details class="more"><summary>基线与探针记录</summary><dl><dt>基线提交</dt><dd>d56a24adb8dbbe68b75ed9690199350943349b2e</dd><dt>初始代码摘要</dt><dd>b5eff6836ca5fa87d90a1a4441bab32261c21d8f4fcc4f6ef5838b0b33a7ec11</dd><dt>开发探针 ID</dt><dd>dce737e7-1c54-4352-b77a-e3d5c736fd23</dd><dt>独立探针 ID</dt><dd>e2977f5d-795f-408f-ac0e-c54043f41b34</dd></dl></details></div><div class="record"><div class="record-head"><b>第 1 轮</b>
+      <strong>开发 1/2　独立 4/5</strong></div>
+      <p>提案 accepted　开发测试 failed　独立复核 failed　流程状态 repairable</p>
+      <p>开发反馈码　blockers_transitive</p><div class="record-stats"><span>提案 6,086 ms</span><span>审批 52 ms</span><span>编辑 215 ms</span><span>开发测试 638 ms</span><span>独立复核 922 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>2005bd61-0fc1-4556-ae8d-40aad61f3c9d</dd><dt>来源 SHA-256</dt><dd>ab54a04bd81996f36501198409981d81cbaeadab13c074276fb9a6139ca6ef73</dd><dt>编辑审批回执</dt><dd>8b33693d6673e354b2247c8789e9db610c7b56d2b674bce2142dc16a4c99a330</dd><dt>测试审批回执</dt><dd>0dab571ed4d241b72242d7ea28a555170cf6a20f0ae97930648b44a93baea75f</dd><dt>快照摘要</dt><dd>a500544b52f72f0eb0060f7f188302121a98bfc0660985a76763e1e095b62cdb</dd><dt>测试证据摘要</dt><dd>11d3b0153a6b1fe615e1c24ec35607eedb78e3e30eb53fe9a590278e13e7320e</dd><dt>开发探针 ID</dt><dd>e6b09faa-04ed-4779-8266-22e4faf703f4</dd><dt>开发测试摘要</dt><dd>8cdd35c44d3966ba9e346fb4c14217fc4e72a7f4320a92c517de19ade5cb24d3</dd><dt>独立复核 ID</dt><dd>d7d73cd0-c001-4a5b-ad25-a5a959f264d7</dd><dt>独立测试摘要</dt><dd>73ccb77c2d0bbc6456e2b28559b9a958b35195b7f35beba5976eecaa923b3d8d</dd></dl></details></div><div class="record"><div class="record-head"><b>第 2 轮</b>
+      <strong>开发 2/2　独立 5/5</strong></div>
+      <p>提案 accepted　开发测试 passed　独立复核 passed　流程状态 passed</p>
+      <p>开发反馈码　无</p><div class="record-stats"><span>提案 5,786 ms</span><span>审批 45 ms</span><span>编辑 186 ms</span><span>开发测试 603 ms</span><span>独立复核 505 ms</span></div>
+      <details class="more"><summary>审批回执与执行证据</summary><dl><dt>任务 ID</dt><dd>acf6c631-7f38-4947-85f8-5780b0ea108f</dd><dt>来源 SHA-256</dt><dd>52f4f49b172bfb5e2bac0f8d7078ed97e673036f5aab43e70cc87a31b83faec5</dd><dt>编辑审批回执</dt><dd>1378c2ff74417d68edc6809bc688403b5e6e70df47173e8dd3712d64fb29ddff</dd><dt>测试审批回执</dt><dd>b85f6549465002058ef89c35213ca8c37a7ba3f73175c5d7b9debd7e36349e58</dd><dt>快照摘要</dt><dd>f0fc2edd794ceae15c26705d944879d3dabb3eb12a2aea7a05a2a7704893b0a7</dd><dt>测试证据摘要</dt><dd>af7884eddf60fe541adaa929cd1999315bf9b32c651ccae10adaa8f0f787b7c6</dd><dt>开发探针 ID</dt><dd>5b848d72-81ef-4bae-b7cb-6ec8bc38c1da</dd><dt>开发测试摘要</dt><dd>8cdd35c44d3966ba9e346fb4c14217fc4e72a7f4320a92c517de19ade5cb24d3</dd><dt>独立复核 ID</dt><dd>31fa1ed0-4557-449b-aee7-0f69ba8834d8</dd><dt>独立测试摘要</dt><dd>73ccb77c2d0bbc6456e2b28559b9a958b35195b7f35beba5976eecaa923b3d8d</dd></dl></details></div></div></details></div><p id="empty" hidden>此分类没有符合的题目。</p>
+</section>
+<section class="seal"><h2>保留集仅做题目校验</h2>
+    <p>已封存 10 道保留题，完成 60 次校验。模型尝试 0 次，无智能体得分。上方独立复核仅针对开发题。</p></section>
+    <section class="seal"><h2>如何核对数字</h2>
+    <p>首轮和最终按任务计数。只有一轮的任务沿用首轮结果。模拟服务提供预设响应，审批由认证夹具完成。实际记录含 18 次模拟请求、18 次编辑、18 次开发测试和 18 次独立复核。未执行外部交付。</p>
+    <p>初始结果取自开发探针。每轮开发观测数按任务和代码摘要从开发探针匹配，开发测试通过与否以本批次记录为准。独立观测数直接取自本批次冻结后的复核。耗时为任务执行时间，独立复核时间另列。</p>
+    <details class="more"><summary>查看耗时分布</summary><p>任务（10 次）　P50 13,607 ms　P95 14,257 ms</p><p>提案（18 次）　P50 5,753 ms　P95 6,210 ms</p><p>审批（18 次）　P50 51 ms　P95 59 ms</p><p>编辑（18 次）　P50 214 ms　P95 331 ms</p><p>开发测试（18 次）　P50 623 ms　P95 901 ms</p><p>独立复核（18 次）　P50 532 ms　P95 922 ms</p></details>
+    <details class="more"><summary>查看环境和报告摘要</summary><dl><dt>控制面提交</dt><dd>1b6c0ce94678d8c2aa4524ac6274cd404d763ca1（工作区干净）</dd><dt>开发集清单</dt><dd>151c7eb582fc129bbab041227c85595aba0e24069cbe744139b8c60235ae0971</dd><dt>保留集封存</dt><dd>be361ebf9ad3f648fc04fb1f72ec4a23e27fde865e1188412c8b6d76ff5c869b</dd><dt>运行时镜像</dt><dd>sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53</dd><dt>测试镜像</dt><dd>sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8</dd><dt>执行后端</dt><dd>ff86c1a43610d2698902340c25455d8c9ec72d30d31c653cfc5302a8eaace5b9</dd><dt>冻结摘要</dt><dd>007332093cd9fd504f6e2671c187ab33795267638dad58705da08154a56cc0a5</dd><dt>结果摘要</dt><dd>8cb300c8e0fd5cf727b186d9e5d2a1746aee9582cc0cc0c08b7e02f06b18f33b</dd><dt>批量报告摘要</dt><dd>b6fbe17e66fd34666ee3e6ab89a327ef90059e92fa2154ffa554a05f7b14aeec</dd><dt>开发探针摘要</dt><dd>416dfa919f658e7009be3c0012131e41f74dcb866ce99690a717ce523a91e04e</dd><dt>封存报告摘要</dt><dd>23b64c6740c733c72a00920e2410906f5a10f7bcbe836364bb8523f9d1b4d04d</dd></dl></details></section>
+</main>
+<script>
+const items=Array.from(document.querySelectorAll('.task')), filters=document.querySelectorAll('nav button');
+const tasks=document.getElementById('tasks'), order=document.getElementById('sort');
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  const mode=btn.dataset.mode;
+  items.forEach(row=>row.hidden=mode!=='all' && row.dataset.kind!==mode);
+  document.getElementById('empty').hidden=items.some(row=>!row.hidden);
+}));
+let state=0;
+order.addEventListener('click',()=>{
+  state=(state+1)%3;
+  const sorted=items.slice();
+  if(state) sorted.sort((a,b)=>(a.dataset.ms-b.dataset.ms)*(state===1?-1:1));
+  tasks.append(...sorted);
+  order.textContent=['耗时排序 ↓','耗时排序 ↑','恢复原顺序'][state];
+});
+</script></body></html>

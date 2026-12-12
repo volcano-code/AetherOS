@@ -7,6 +7,7 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 ## Reproduce the offline evaluation
 
 [Phase 1.8 · 中文复现实验](docs/PHASE_1_8_BATCH_EVALUATION.md) ·
+[Results and downloadable interactive report](docs/evidence/phase1-8/README.md) ·
 [10 public task profiles](evals/v1/development.json) ·
 [Commitment to 10 separate held-out tasks](evals/v1/holdout.lock.json)
 
