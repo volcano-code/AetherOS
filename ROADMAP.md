@@ -16,8 +16,10 @@ worker, authenticated approvals, Docker runs and local Git objects are real.
 Replies and remote publication are fixtures. [Phase 1.7a](docs/PHASE_1_7A_MODEL_ADMISSION.md)
 still has an open provider gate. Keep the current Hermes pin.
 
-The next offline priorities are independent task intake, a task detail view,
-a larger development set and a sealed evaluation split. Real inference and
+The [Phase 1.9 offline workbench](docs/PHASE_1_9_OFFLINE_WORKBENCH.md)
+now connects authenticated intake, progress, approvals, restart recovery and
+local draft evidence. Next, expand the Phase 1.8 development set and freeze
+a separate evaluation split. Real inference and
 live product delivery require separate authorization and evidence.
 
 | Order | Milestone | Evidence required before claiming completion |
@@ -226,12 +228,12 @@ The checked items have offline verification using fixture completions.
 
 ### Phase 1.9 — Task application and operational visibility
 
-- [ ] Add authenticated Issue/task intake whose principal and host-reviewed repository/workspace policy determine authority; browser/model fields cannot choose their owner or capability.
-- [ ] Present context, model proposal, exact approvals, test output, delivery links and correlated task/effect/session status in one minimal workspace.
-- [ ] Connect an authenticated orchestration command boundary to the existing services. Recording an approval still does not execute work.
-- [ ] Add bounded progress streaming, cancellation states, restart readback and explicit blocked/failed/UNKNOWN views without external-effect replay.
-- [ ] Add privacy-safe model/tool/task traces and usage summaries; map existing correlation IDs into optional OpenTelemetry export when the basic events are verified.
-- [ ] Publish a reproducible demonstration and deployment/runbook. Freeze the product slice here before adding broad centers or unrelated infrastructure.
+- [x] Accept authenticated tasks from a host-defined offline Issue catalogue. Bind the owner to the credential and the workspace and image policies to the local host.
+- [x] Show the proposed diff, per-round development results, historical receipts and simulated delivery commit. Require separate edit, test and delivery decisions.
+- [x] Run the worker separately. Support bounded polling, cancellation, blocked and UNKNOWN outcomes and restart without automatic replay.
+- [x] Publish a [local demo, browser probe and runbook](docs/PHASE_1_9_OFFLINE_WORKBENCH.md).
+- [ ] Extend the offline application to separately authorized external providers and real product delivery links. Verify actual usage, latency and billing.
+- [ ] Correlate task, session and effect traces for optional telemetry export. Keep private contents outside the export.
 
 ### Phase 1.10 — Governed MCP and measured repository retrieval
 

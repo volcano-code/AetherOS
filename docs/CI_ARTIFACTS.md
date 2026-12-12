@@ -44,6 +44,14 @@ The cloud CI workflow retains the following artifacts per workflow run:
   separate host compliance SBOM. Runtime image SBOM/vulnerability policy remains
   deployment work.
 
+- **Offline task workbench** — the Docker job also runs the [browser probe](../scripts/aetheros_workbench_probe.py).
+  `workbench.json` and `workbench-ui/*.png` cover three synthetic Issues,
+  a separate cancellation and denial, server/worker restart, and independent
+  reads of two local Git drafts. The probe records screenshot hashes, browser
+  version, development evidence and commit identities. It writes no user
+  credentials or private state to the artifact. The approval-only Chromium job
+  still tests the earlier standalone application.
+
 - **Governed delivery fixture** — `github-delivery.json` in the Docker artifact
   has **23 checks** in CI's `--authenticated-approvals` mode, covering read-only Issue #13 intake and atomic task binding,
   the real pinned-Hermes worker, real isolated Docker tests, separate delivery

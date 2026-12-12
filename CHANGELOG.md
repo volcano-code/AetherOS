@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 1.9 — Offline Issue workbench
+
+- Add authenticated, owner-scoped intake for three sample Issues, idempotent submission, a task timeline and cooperative cancellation. Keep the existing approval-only application available.
+- Run approved work in a separate local process. Recover durable progress, preserve uncertain outcomes and prevent duplicate proposals or dispatch after a restart.
+- Show the complete diff, per-round development results, verified receipts, budget use and local Git delivery evidence. Add a [one-command demo and browser acceptance guide](docs/PHASE_1_9_OFFLINE_WORKBENCH.md). Model responses and GitHub endpoints are simulated.
+
 ### Phase 1.7b — Offline repair and evaluation foundations
 
 - Bind up to two independently approved proposal, edit and test rounds to a single Issue and immutable Git parent. Restore settled candidates from private storage and keep unconfirmed attempts occupied.

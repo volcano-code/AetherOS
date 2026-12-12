@@ -77,7 +77,7 @@ jobs:
   isolated-tests:
     name: Isolated test execution · Docker
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -159,12 +159,23 @@ jobs:
             --output artifacts/isolation/development-oracle.json
           python scripts/aetheros_repair_probe.py --image-id "$(cat "$RUNNER_TEMP/model.id")" \
             --test-image-id "$test_image" --output artifacts/isolation/repair.json
+      - name: Exercise the offline Issue workbench across HTTP and worker restarts
+        run: |
+          python -m pip install --disable-pip-version-check ".[web]" playwright==1.65.3
+          python -m playwright install --with-deps chromium
+          sudo apt-get install --yes fonts-noto-cjk
+          test_image="$(python -c 'import json; print(json.load(open("artifacts/isolation/runtime-provenance.json"))["image_id"])')"
+          python scripts/aetheros_workbench_probe.py --image-id "$(cat "$RUNNER_TEMP/model.id")" \
+            --test-image-id "$test_image" --output artifacts/isolation/workbench.json \
+            --screenshots artifacts/isolation/workbench-ui
       - name: Upload containment and exact-revision evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: isolated-tests-docker
-          path: artifacts/isolation/*.json
+          path: |
+            artifacts/isolation/*.json
+            artifacts/isolation/workbench-ui/*.png
           if-no-files-found: error
           retention-days: 14
 
@@ -308,7 +319,10 @@ jobs:
               ApprovalCredentials, ApprovalInbox, ApprovalWebApp,
               CapabilitySnapshot, DurableCapabilityRegistry,
           ))
-          for name in ("index.html", "app.js", "style.css"):
+          from aetheros.workbench.worker import Worker
+          from aetheros.workbench.host import Workbench
+          assert callable(Workbench) and callable(Worker)
+          for name in ("index.html", "app.js", "style.css", "workbench.html", "workbench.js", "workbench.css"):
               asset = files("aetheros.approvals").joinpath("static", name)
               assert asset.is_file() and len(asset.read_text(encoding="utf-8")) > 100
           print(aetheros.__version__)

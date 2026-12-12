@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AetherOS · 修复工作台</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <script src="/workbench.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="branch" viewBox="0 0 24 24">
+      <circle cx="6" cy="5" r="2.7"/><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="19" r="2.7"/>
+      <path d="M6 8v8m0 0c0-6 12 0 12-8"/>
+    </symbol>
+    <symbol id="refresh" viewBox="0 0 24 24">
+      <path d="M21 3v6h-6M3 21v-6h6m11.7-6a9 9 0 0 0-17-.7m-.4 6.7a9 9 0 0 0 17 .7"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#8ee2ce" d="M2 30 16 4h5L7 30zm9 0 11-20 12 20h-6l-6-11-6 11z"/>
+        <circle cx="22" cy="28" r="2.7" fill="#fff"/>
+      </svg>
+      AetherOS
+    </div>
+    <span class="area">修复工作台</span>
+    <span class="mode">离线演示</span>
+    <div id="session" hidden>
+      <span id="identity"></span>
+      <button id="logout-button" type="button">退出</button>
+    </div>
+  </header>
+  <div id="status-message" role="status" hidden></div>
+  <main id="login-view">
+    <section class="welcome" aria-labelledby="login-title">
+      <div class="blueprint">
+        <h1 id="login-title">从 Issue 到代码修复</h1>
+        <p>查看改动，批准测试。每一轮修复都留下可核对的记录。</p>
+        <svg viewBox="0 0 408 209" role="img" aria-label="同一份源代码，首轮开发测试失败后可再修复一次，通过后申请交付">
+          <g fill="none" stroke-linecap="round" stroke-width="3">
+            <path d="M16 143H385" stroke="#94b0df" stroke-dasharray="1 7"/>
+            <path d="M32 143H133C190 143 165 179 221 179H296C348 179 326 143 376 143" stroke="#83e6d4"/>
+            <path d="M32 143H240" stroke="#adc6ed"/>
+            <path d="M63 96v11q0 8 9 8h51q9 0 9 9v17" stroke="#adc6ed" stroke-width="1.5"/>
+          </g>
+          <rect x="12" y="5" width="342" height="92" rx="8" fill="#142744" stroke="#527295"/>
+          <path d="M12 35H354" stroke="#325276"/>
+          <g font-size="12.5" fill="#fff">
+            <text x="27" y="25">代码示例</text>
+            <text x="264" y="25" fill="#bdcff3">solution.py</text>
+            <text x="26" y="58" fill="#ffb8ae" font-family="monospace">−    if explicit:</text>
+            <text x="26" y="81" fill="#8bebd5" font-family="monospace">+    if explicit is not None:</text>
+            <text x="16" y="126">源代码</text>
+            <text x="207" y="125">首轮失败</text>
+            <text x="209" y="205">再次修复</text>
+            <text x="352" y="125">通过</text>
+          </g>
+          <g stroke-width="3" fill="#1b385e">
+            <circle cx="32" cy="143" r="6" stroke="#adc6ed"/>
+            <circle cx="132" cy="143" r="6" stroke="#adc6ed"/>
+            <circle cx="234" cy="143" r="10" stroke="#ffb8ae"/>
+            <path d="m230 139 8 8m0-8-8 8" stroke="#ffb8ae" stroke-width="2"/>
+            <circle cx="234" cy="179" r="6" stroke="#83e6d4"/>
+            <circle cx="366" cy="143" r="10" stroke="#83e6d4"/>
+            <path d="m361 143 3 3 6-7" stroke="#83e6d4" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="credentials">
+        <h2>登录工作台</h2>
+        <p>使用本地主机签发的凭证，查看并处理自己的任务。</p>
+        <form id="login-form" autocomplete="off">
+          <label for="token-input">访问凭证</label>
+          <input id="token-input" type="password" required autocomplete="off" spellcheck="false"
+                 maxlength="512" placeholder="粘贴访问凭证" aria-describedby="privacy">
+          <button class="primary" id="login-button">进入工作台</button>
+        </form>
+        <p id="privacy">
+          <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+          凭证仅存于页面内存，刷新后需重新登录。
+        </p>
+      </div>
+    </section>
+    <p class="scope">使用合成 Issue 和预设模型回复。编辑与容器测试在本机执行，GitHub 交付仅作模拟。</p>
+  </main>
+  <main id="app-shell" hidden>
+    <aside>
+      <div class="heading"><h2>我的任务</h2>
+        <button id="refresh-button" type="button" title="刷新任务" aria-label="刷新任务">
+          <svg class="icon" aria-hidden="true"><use href="#refresh"/></svg>
+        </button>
+      </div>
+      <button id="new-task" class="primary" type="button"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>新建修复任务</button>
+      <nav id="task-list" aria-label="我的任务"></nav>
+    </aside>
+    <div id="content">
+      <section id="intake" hidden>
+        <div class="repo"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><span id="new-repository"></span></div>
+        <h1>新建修复任务</h1>
+        <p>选择一个开发样例。收到修改方案后，先查看差异，再决定是否允许写入。</p>
+        <div class="columns">
+          <form id="task-form">
+            <label for="issue">待修复的 Issue</label>
+            <select id="issue" required aria-describedby="issue-description"></select>
+            <p id="issue-description"></p>
+            <div class="target"><code>solution.py</code><span>唯一可修改文件</span></div>
+            <button class="primary" id="submit-task">提交任务</button>
+          </form>
+          <section class="rail">
+            <h2>本次执行范围</h2>
+            <ol class="guide">
+              <li><strong>审核代码修改</strong>模型回复由样例提供，批准后在本地副本中写入。</li>
+              <li><strong>审核开发测试</strong>在断网容器中执行。确认断言失败后可再修复一次，每轮重新审批。</li>
+              <li><strong>审核模拟交付</strong>仅在本机创建草稿 PR 模拟记录，不写入远端仓库。</li>
+            </ol>
+          </section>
+        </div>
+      </section>
+      <section id="task-detail" hidden aria-label="任务详情"></section>
+      <p id="loading" hidden role="status">正在读取任务…</p>
+    </div>
+  </main>
+  <noscript>请启用 JavaScript 后使用工作台。</noscript>
+</body>
+</html>

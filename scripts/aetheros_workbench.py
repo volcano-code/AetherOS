@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Local Issue workbench. Run serve and worker as separate processes."""
+
+from __future__ import annotations
+
+import argparse
+import http.client
+import json
+from pathlib import Path
+import signal
+import socket
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from threading import Event
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from aetheros.approvals.cli import open_credentials, write_private_token  # noqa: E402
+from aetheros.approvals.web import ApprovalWebApp  # noqa: E402
+from aetheros.integrations.hermes.source import verify_hermes_checkout  # noqa: E402
+from aetheros.workbench.host import HERMES, Workbench, initialize  # noqa: E402
+from aetheros.workbench.queue import TERMINAL  # noqa: E402
+
+
+def provision(args, token_file, *, resume=False):
+    verify_hermes_checkout(HERMES)
+    existing = resume and args.data_dir.is_dir()
+    if not existing:
+        args.data_dir.mkdir(mode=0o700)
+    store, credentials = open_credentials(args.data_dir)
+    with store:
+        if existing:
+            profile = Workbench(args.data_dir, credentials).config
+            if (args.image_id != profile["image_id"] or args.test_image_id != profile["test_image_id"]
+                    or str(args.hermes_python.expanduser().absolute()) != profile["hermes_python"]):
+                raise ValueError("profile changed")
+        else:
+            initialize(credentials, image_id=args.image_id, test_image_id=args.test_image_id,
+                       hermes_python=args.hermes_python)
+        grant = credentials.issue("demo:operator", ttl_seconds=3600)
+        try:
+            write_private_token(token_file, grant.token)
+        except BaseException:
+            credentials.revoke(grant.credential_id)
+            raise
+        return {"status": "initialized", "mode": "offline", "owner": grant.owner_id,
+                "credential_id": grant.credential_id, "expires_at": grant.expires_at.isoformat()}
+
+
+def serve(host, port):
+    import uvicorn
+
+    origin = f"http://127.0.0.1:{port}"
+    app = ApprovalWebApp(host.inbox, origin=origin, allow_loopback_http=True, workflows=host.queue)
+    uvicorn.run(app, host="127.0.0.1", port=port, access_log=False, proxy_headers=False,
+                server_header=False, loop="asyncio", http="h11", ws="none",
+                limit_concurrency=32, timeout_keep_alive=5)
+
+
+def run_worker(host):
+    from aetheros.workbench.worker import Worker
+    from scripts.ci.github_fixture import GitHubFixture
+
+    verify_hermes_checkout(HERMES)
+    worker = Worker(host, GitHubFixture)
+    stopped = Event()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: stopped.set())
+    while not stopped.is_set():
+        changed = False
+        for job in host.queue.list_jobs():
+            if stopped.is_set():
+                return
+            if job["status"] not in TERMINAL:
+                changed |= worker.step(job["id"])
+        stopped.wait(0.01 if changed else 0.4)
+
+
+def supervise(root, port, secret):
+    """One-command local demo. Close both children when either stops."""
+    stopped = Event()
+    processes = []
+    previous = {sig: signal.signal(sig, lambda *_: stopped.set())
+                for sig in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        for role, options in [("serve", ["--port", str(port)]), ("worker", [])]:
+            processes.append(subprocess.Popen(
+                [sys.executable, str(Path(__file__).resolve()), role, "--data-dir", root, *options],
+                stdin=subprocess.DEVNULL, start_new_session=True,
+            ))
+        ready = False
+        deadline = time.monotonic() + 30
+        while not stopped.wait(0.2):
+            if any(child.poll() is not None for child in processes):
+                raise RuntimeError("workbench child stopped")
+            if ready:
+                continue
+            if time.monotonic() > deadline:
+                raise TimeoutError("loopback server did not start")
+            connection = http.client.HTTPConnection("127.0.0.1", port, timeout=1)
+            try:
+                connection.request("GET", "/")
+                ready = connection.getresponse().status == 200
+            except (OSError, http.client.HTTPException):
+                continue
+            finally:
+                connection.close()
+            if ready and processes[0].poll() is None:
+                print(f"打开 http://127.0.0.1:{port} ，从以下私有文件复制登录凭据（1 小时有效）", flush=True)
+                print(secret, flush=True)
+                print("按 Ctrl+C 停止工作台并撤销该凭据。保留任务记录。", flush=True)
+    finally:
+        for child in processes:
+            if child.poll() is None:
+                child.terminate()
+        # Let active Docker work finish and persist its outcome.
+        for child in processes:
+            child.wait()
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+
+
+def demo(args):
+    # Fail before issuing a credential or launching an executor on a busy port.
+    with socket.socket() as check:
+        check.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        check.bind(("127.0.0.1", args.port))
+    with TemporaryDirectory(prefix="aetheros-login-") as tmp:
+        secret = Path(tmp) / "token"
+        metadata = provision(args, secret, resume=True)
+        try:
+            supervise(args.data_dir, args.port, secret)
+        finally:
+            store, credentials = open_credentials(args.data_dir)
+            with store:
+                credentials.revoke(metadata["credential_id"])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init", help="Create a new private state directory and token")
+    init.add_argument("--token-file", type=Path, required=True)
+    local = commands.add_parser("demo", help="Initialize or resume and run both local processes")
+    for command in (init, local):
+        command.add_argument("--image-id", required=True)
+        command.add_argument("--test-image-id", required=True)
+        command.add_argument("--hermes-python", type=Path, default=Path(sys.executable))
+    web = commands.add_parser("serve", help="Serve the authenticated workbench on loopback")
+    for command in (web, local):
+        command.add_argument("--port", type=int, default=8765)
+    worker = commands.add_parser("worker", help="Poll this host's ledger and execute approved actions")
+    for command in (init, web, worker, local):
+        command.add_argument("--data-dir", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if args.command in ("demo", "serve") and not 1024 <= args.port <= 65535:
+        parser.error("port must be between 1024 and 65535")
+    try:
+        if args.command == "init":
+            print(json.dumps(provision(args, args.token_file)))
+        elif args.command == "demo":
+            demo(args)
+        else:
+            if not args.data_dir.is_dir():
+                raise ValueError("missing state")
+            store, credentials = open_credentials(args.data_dir)
+            with store:
+                host = Workbench(args.data_dir, credentials)
+                if args.command == "serve":
+                    serve(host, args.port)
+                else:
+                    run_worker(host)
+        return 0
+    except Exception as error:
+        print(json.dumps({"status": "blocked", "stage": args.command,
+                          "error_type": type(error).__name__}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

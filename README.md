@@ -4,6 +4,18 @@
 
 AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
 
+## Try the offline Issue workbench
+
+[Start the workbench · 中文启动与三分钟演示](docs/PHASE_1_9_OFFLINE_WORKBENCH.md) ·
+[Review the browser acceptance test](scripts/aetheros_workbench_probe.py)
+
+Submit a sample Issue, inspect the full diff, approve an edit and its isolated
+tests separately, then review a simulated draft PR. The browser records decisions.
+A separate worker runs the pinned Hermes agent with scripted replies, edits a
+disposable copy and runs development tests in Docker. No API key is required.
+
+![Round two highlights the replacement for solution.py and retains the first failed test](docs/evidence/phase1-9-round-2.png)
+
 > **Phase 1.7b · one bounded repair** · [Run the offline workflow / 中文复现与判题说明](docs/PHASE_1_7B_OFFLINE_REPAIR.md).
 > Three public Python defects exercise first-pass success, one repair and a failed second attempt.
 > Each edit and test requires a new authenticated decision. Docker evaluates frozen

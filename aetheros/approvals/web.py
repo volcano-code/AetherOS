@@ -28,6 +28,11 @@ _ASSETS = {
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
+_WORKBENCH_ASSETS = {
+    "/": ("workbench.html", "text/html; charset=utf-8"),
+    "/workbench.js": ("workbench.js", "text/javascript; charset=utf-8"),
+    "/workbench.css": ("workbench.css", "text/css; charset=utf-8"),
+}
 _CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
     "frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
@@ -55,9 +60,9 @@ def _canonical_uuid(value):
 
 
 class ApprovalWebApp:
-    """Expose only host-admitted reviews and an authenticated approve/deny API."""
+    """Serve authenticated decisions and optional host-configured task intake."""
 
-    def __init__(self, inbox, *, origin: str, allow_loopback_http: bool = False):
+    def __init__(self, inbox, *, origin: str, allow_loopback_http: bool = False, workflows=None):
         if type(origin) is not str or not origin.isascii():
             raise ValueError("origin must be an exact ASCII HTTP(S) origin")
         try:
@@ -80,6 +85,10 @@ class ApprovalWebApp:
                 raise ValueError
         except (ValueError, TypeError):
             raise ValueError("HTTPS is required unless loopback HTTP is explicitly enabled") from None
+        if workflows is not None and workflows.credentials is not inbox.credentials:
+            raise ValueError("workflows and reviews must share credentials")
+        self.workflows = workflows
+        self._assets = _WORKBENCH_ASSETS if workflows is not None else _ASSETS
         self.inbox = inbox
         self.origin = origin
         self._host = parsed.netloc
@@ -135,7 +144,7 @@ class ApprovalWebApp:
             # Expiration, revocation and unknown credentials share one public response.
             raise ApprovalError("unauthorized", 401) from None
 
-    async def _decision_body(self, headers, receive):
+    async def _json_body(self, headers, receive):
         if headers.get("origin") != self.origin:
             raise ApprovalError("same_origin_required", 403)
         media_type = headers.get("content-type", "").lower().replace(" ", "")
@@ -173,6 +182,10 @@ class ApprovalWebApp:
             )
         except (ValueError, UnicodeError, RecursionError):
             raise ApprovalError("invalid_json", 400) from None
+        return value
+
+    async def _decision_body(self, headers, receive):
+        value = await self._json_body(headers, receive)
         if (
             type(value) is not dict or set(value) != _DECISION_FIELDS
             or any(type(item) is not str or not item or len(item) > 256 for item in value.values())
@@ -181,6 +194,30 @@ class ApprovalWebApp:
             or value["decision"] not in {"approved", "denied"}
         ):
             raise ApprovalError("invalid_decision", 400)
+        return value
+
+    async def _workflow(self, principal, method, path, headers, receive):
+        if path == "/api/workflows":
+            if method == "GET":
+                return await asyncio.to_thread(self.workflows.list_workflows, principal)
+            data = await self._json_body(headers, receive)
+            return await asyncio.to_thread(self.workflows.submit, principal, data)
+        match = re.fullmatch(r"/api/workflows/([^/]+)(/events|/cancel)?", path)
+        if match is None or not _canonical_uuid(match.group(1)):
+            raise ApprovalError("not_found", 404)
+        workflow_id, operation = match.groups()
+        if operation == "/cancel" and method == "POST":
+            if await self._json_body(headers, receive) != {}:
+                raise ApprovalError("invalid_cancel", 400)
+            return await asyncio.to_thread(self.workflows.cancel, principal, workflow_id)
+        if operation == "/cancel" or method != "GET":
+            raise ApprovalError("method_not_allowed", 405)
+        value = await asyncio.to_thread(self.workflows.get_workflow, principal, workflow_id)
+        if operation == "/events":
+            after = headers.get("x-events-after", "0")
+            if not re.fullmatch(r"0|[1-9][0-9]?", after) or int(after) > 50:
+                raise ApprovalError("invalid_cursor", 400)
+            return {"events": value["events"][int(after):]}
         return value
 
     async def _dispatch(self, scope, receive):
@@ -193,10 +230,10 @@ class ApprovalWebApp:
             headers.get("content-length", "0") != "0" or "transfer-encoding" in headers
         ):
             raise ApprovalError("get_body_not_supported", 400)
-        if path in _ASSETS:
+        if path in self._assets:
             if method != "GET":
                 raise ApprovalError("method_not_allowed", 405)
-            name, content_type = _ASSETS[path]
+            name, content_type = self._assets[path]
             return 200, files("aetheros.approvals").joinpath("static", name).read_bytes(), content_type
         if not path.startswith("/api/"):
             raise ApprovalError("not_found", 404)
@@ -206,6 +243,8 @@ class ApprovalWebApp:
                 "owner_id": principal.owner_id, "credential_id": principal.credential_id,
                 "expires_at": principal.expires_at.isoformat(),
             }
+        elif self.workflows is not None and path.startswith("/api/workflows"):
+            value = await self._workflow(principal, method, path, headers, receive)
         elif path == "/api/reviews" and method == "GET":
             value = {"reviews": await asyncio.to_thread(self.inbox.list_reviews, principal)}
         else:
