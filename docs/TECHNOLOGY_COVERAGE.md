@@ -2,13 +2,12 @@
 
 This document distinguishes Hermes upstream capabilities from AetherOS-owned integration, planned work, and deliberate deferrals. An upstream feature is not counted as integrated until exercised through AetherOS.
 
-## Delivery priority as of 2026-12-11
+## Delivery priority as of 2026-12-13
 
-Phase 1.6 remains the implemented baseline. The next milestones are real-model
-proposals (1.7), independent task evaluation (1.8), a complete task application
-(1.9), then governed MCP and measured retrieval (1.10). See the
-[delivery plan](DELIVERY_PLAN_2026_12.md). The latest inspected upstream release
-is a version-assessment candidate; the existing Hermes gitlink has not changed.
+The offline milestones cover bounded proposals, paired evaluation, a repair
+workbench and an isolated [MCP retrieval experiment](PHASE_1_10_RETRIEVAL_MCP.md).
+Real inference and general model-visible tools remain gated. The
+[delivery plan](DELIVERY_PLAN_2026_12.md) provides historical scope.
 [Runtime/version policy](adr/0006-evidence-led-runtime-evolution.md).
 
 Technology selection follows an observed product requirement or measured task
@@ -23,7 +22,7 @@ that every popular AI technology belongs in this project.
 | Real model / structured proposal | Hermes produces bounded data; existing services execute reviewed actions | Hermes + AetherOS | [Phase 1.7a](PHASE_1_7A_MODEL_ADMISSION.md) implements isolated AIAgent, a one-request broker, strict proposals and approval binding. Live model results remain pending. |
 | Tool registry / function calling | Reuse Hermes registry with AetherOS governance | Hermes + AetherOS | Narrow synchronous registry gateway and actual pinned-registry worker probe implemented |
 | Hermes Skills / progressive disclosure | Reuse native Skills and govern exact content/version | Hermes + AetherOS | Planned; no live Skill trust enforcement |
-| MCP client/server tools | Reuse Hermes-native MCP with identity/schema review | Hermes + AetherOS | Planned in Phase 1.10; first admit read-only repository/Issue clients, not a general public MCP server |
+| MCP client/server tools | Reuse Hermes-native MCP with identity/schema review | Hermes + AetherOS | Offline Hermes stdio experiment with two pinned snapshot tools. No public server or automatic model registration |
 | SubAgents / delegation | Reuse Hermes child runtime; independent permits and budgets | Hermes + AetherOS | Upstream path inspected; AetherOS child authorization not implemented |
 | A2A protocol | Add after internal task/agent contracts stabilize | AetherOS | Deferred |
 | Gateway / messaging channels | Reuse Hermes adapters and resolve authenticated principals | Hermes + AetherOS | Not integrated into task control plane |
@@ -52,7 +51,7 @@ that every popular AI technology belongs in this project.
 | Governed GitHub delivery | Tie tested code to exact reviewed external actions | Issue-linked v2 binding, mutation-boundary freshness and v1 history supported. The fresh 2026-12-07 writer created draft PR #15 with delivery `published` and effect `succeeded`; its original acceptance remains `failed` after observation `unknown`. A corrected separate read-only run matched the exact approved PR with 23 GETs and zero writes. The 2026-12-05 UNKNOWN history is retained; [evidence](PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md#actual-run-evidence) |
 | Harness policy canonicalization | Preserve every approved policy entry and its digest | Recursive string-key validation fixes lossy key coercion; eight regressions cover collisions, nested mappings, valid digest compatibility and deep immutability |
 | Memory / Context Engineering | Scope, retrieve and govern context | Hermes memory disabled in current smoke path; AetherOS policies planned |
-| Repository retrieval / RAG | Source-version citations and measured context selection | Phase 1.10 plans a file/symbol/lexical baseline; embedding, hybrid retrieval and reranking require a measured need and comparison |
+| Repository retrieval / RAG | Source-version citations and measured context selection | Phase 1.10 measures file, symbol and BM25 evidence recall on public snapshots. Downstream model quality and vector retrieval remain unmeasured |
 | Multi-Agent task graph | Parallelize and independently verify work | Hermes SubAgents upstream; AetherOS graph/budgets planned |
 | Evaluation / trajectory scoring | Measure success, safety and long-horizon reliability | RSI contracts exist; Phase 1.8 plans independent task evaluation, with development fixtures and metrics starting in 1.7; no measured model task-success result yet |
 | Observability / OpenTelemetry | Trace model, tools, tasks, effects and cost | Existing task/execution/session/Harness correlation is a foundation; real model usage capture is planned in 1.7 and task timelines/export in 1.9 |

@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "packing_a",
+      "issue": "The fulfillment export undercounts cartons. Round up using the active per-carton capacity in src/packing.py.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def cartons_needed(units):\n    return units // 10\n",
+        "src/freight.py": "def pallet_count(cartons):\n    return (cartons + 39) // 40\n",
+        "src/stock.py": "def pickable_units(on_hand, reserved):\n    return max(0, on_hand - reserved)\n",
+        "src/packing.py": "CARTON_UNITS = 8\n\ndef shipping_weight(grams, cartons):\n    return grams + 150 * cartons\n",
+        "src/export.py": "def carton_label(order, index, count):\n    return f\"{order} - {index}/{count}\"\n",
+        "src/inventory.py": "def needs_restock(units):\n    return units < 20\n"
+      },
+      "gold": [
+        {
+          "path": "src/packing.py",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "explanation": "In this snapshot one carton holds 8 units. A pick of 25 units needs 4 cartons."
+    },
+    {
+      "id": "packing_b",
+      "issue": "The fulfillment export undercounts cartons. Round up using the active per-carton capacity in src/packing.py.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def cartons_needed(units):\n    return units // 10\n",
+        "src/freight.py": "def pallet_count(cartons):\n    return (cartons + 39) // 40\n",
+        "src/stock.py": "def pickable_units(on_hand, reserved):\n    return max(0, on_hand - reserved)\n",
+        "src/packing.py": "CARTON_UNITS = 12\n\ndef shipping_weight(grams, cartons):\n    return grams + 150 * cartons\n",
+        "src/export.py": "def carton_label(order, index, count):\n    return f\"{order} - {index}/{count}\"\n",
+        "src/inventory.py": "def needs_restock(units):\n    return units < 20\n"
+      },
+      "gold": [
+        {
+          "path": "src/packing.py",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "explanation": "In this snapshot one carton holds 12 units. A pick of 25 units needs 3 cartons."
+    },
+    {
+      "id": "renewal_a",
+      "issue": "The expired-plan banner never offers a renewal. Allow it through the last hour of RENEWAL_GRACE_HOURS.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def can_renew(hours_since_expiry):\n    return hours_since_expiry == 0\n",
+        "src/reminders.py": "RENEWAL_NOTICE_HOURS = 48\n\ndef remind(hours_left):\n    return 0 < hours_left <= RENEWAL_NOTICE_HOURS\n",
+        "src/terms.py": "PLAN_LENGTH_DAYS = 30\nRENEWAL_GRACE_HOURS = 24\n",
+        "src/banner.py": "def expired_plan_text(name):\n    return f\"{name} has expired.\"\n",
+        "src/invoice.py": "def renewal_amount(months, monthly_rate):\n    return months * monthly_rate\n",
+        "src/retention.py": "EXPIRED_PLAN_ARCHIVE_DAYS = 180\n"
+      },
+      "gold": [
+        {
+          "path": "src/terms.py",
+          "start": 2,
+          "end": 2
+        }
+      ],
+      "explanation": "The grace period is 24 hours, so an expiry 48 hours ago is outside the inclusive window."
+    },
+    {
+      "id": "renewal_b",
+      "issue": "The expired-plan banner never offers a renewal. Allow it through the last hour of RENEWAL_GRACE_HOURS.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def can_renew(hours_since_expiry):\n    return hours_since_expiry == 0\n",
+        "src/reminders.py": "RENEWAL_NOTICE_HOURS = 48\n\ndef remind(hours_left):\n    return 0 < hours_left <= RENEWAL_NOTICE_HOURS\n",
+        "src/terms.py": "PLAN_LENGTH_DAYS = 30\nRENEWAL_GRACE_HOURS = 72\n",
+        "src/banner.py": "def expired_plan_text(name):\n    return f\"{name} has expired.\"\n",
+        "src/invoice.py": "def renewal_amount(months, monthly_rate):\n    return months * monthly_rate\n",
+        "src/retention.py": "EXPIRED_PLAN_ARCHIVE_DAYS = 180\n"
+      },
+      "gold": [
+        {
+          "path": "src/terms.py",
+          "start": 2,
+          "end": 2
+        }
+      ],
+      "explanation": "The grace period is 72 hours, so an expiry 48 hours ago is inside the inclusive window."
+    },
+    {
+      "id": "baggage",
+      "issue": "The airport kiosk charges for every bag. Use the cabin baggage allowance and bill only excess bags at the posted fee in cents.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def surcharge(cabin, bags):\n    return bags * 1500\n",
+        "src/receipts.py": "def baggage_line(bags, cents):\n    return f\"{bags} bags for {cents} cents\"\n",
+        "src/allowance.py": "FREE_BAGS = {\"economy\": 1, \"business\": 2, \"first\": 3}\n",
+        "src/flight.py": "CABIN_CODES = {\"economy\": \"Y\", \"business\": \"C\", \"first\": \"F\"}\n",
+        "src/gate.py": "def remaining_slots(capacity, checked_in):\n    return capacity - checked_in\n",
+        "src/fees.py": "PET_FEE_CENTS = 7500\nEXCESS_BAG_FEE_CENTS = 3200\n",
+        "src/claims.py": "def missing_bags(checked, delivered):\n    return set(checked).difference(delivered)\n"
+      },
+      "gold": [
+        {
+          "path": "src/allowance.py",
+          "start": 1,
+          "end": 1
+        },
+        {
+          "path": "src/fees.py",
+          "start": 2,
+          "end": 2
+        }
+      ],
+      "explanation": "For three business-class bags the first two are free and the one excess bag costs 3200 cents."
+    },
+    {
+      "id": "postmark",
+      "issue": "Shipment tracking exports must combine the canonical carrier abbreviation from src/carriers.py with the parcel number using TRACKING_SEPARATOR.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def tracking_key(carrier, parcel):\n    return carrier + str(parcel)\n",
+        "src/carriers.py": "def abbreviated_carrier(name):\n    aliases = {\"North Express\": \"NX\", \"South Mail\": \"SM\"}\n    return aliases[name]\n",
+        "src/labels.py": "def parcel_label(carrier, number):\n    return f\"{carrier} #{number}\"\n",
+        "src/csv_format.py": "COLUMN_SEPARATOR = \",\"\nTRACKING_SEPARATOR = \"::\"\n",
+        "src/tracking.py": "def tracking_url(parcel):\n    return \"/parcels/\" + str(parcel)\n",
+        "src/shipment.py": "def is_dispatched(parcel):\n    return parcel[\"shipped_at\"] is not None\n"
+      },
+      "gold": [
+        {
+          "path": "src/carriers.py",
+          "start": 1,
+          "end": 3
+        },
+        {
+          "path": "src/csv_format.py",
+          "start": 2,
+          "end": 2
+        }
+      ],
+      "explanation": "North Express parcel 47 exports as NX::47. The CSV column separator and the label's number sign serve other purposes."
+    },
+    {
+      "id": "timesheet",
+      "issue": "The time card rounds partial shifts down. Match payroll rounding for worked minutes when reporting billable units.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def billed_units(minutes):\n    return minutes // 60\n",
+        "src/calendar.py": "def is_weekend(weekday):\n    return weekday in (5, 6)\n",
+        "src/card.py": "def time_card_title(employee):\n    return employee + \" / shifts\"\n",
+        "src/times.py": "def elapsed_minutes(start, end):\n    return int((end - start).total_seconds() // 60)\n",
+        "src/payroll.py": "def shift_units(minutes):\n    \"\"\"Count each started quarter hour of work.\"\"\"\n    return (minutes + 14) // 15\n",
+        "src/schedule.py": "def overlapping_shifts(left, right):\n    return left.start < right.end and right.start < left.end\n"
+      },
+      "gold": [
+        {
+          "path": "src/payroll.py",
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "explanation": "Sixteen worked minutes represent two billable quarter hours. The elapsed-time utility only converts seconds."
+    },
+    {
+      "id": "yard",
+      "issue": "Pause incoming deliveries once every unloading slot is occupied. The queue view currently pauses after the first van.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def must_pause(waiting):\n    return waiting > 0\n",
+        "src/arrivals.py": "def first_van(deliveries):\n    return min(deliveries, key=lambda van: van.arrived)\n",
+        "src/queue_view.py": "def queue_heading(waiting):\n    return f\"Incoming deliveries ({waiting})\"\n",
+        "src/freight.py": "DOCK_BAY_COUNT = 18\n",
+        "src/drivers.py": "def occupied_badges(active):\n    return {driver.badge for driver in active}\n",
+        "src/roster.py": "def crew_size(shift):\n    return 6 if shift == \"day\" else 4\n"
+      },
+      "gold": [
+        {
+          "path": "src/freight.py",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "explanation": "The dock has eighteen bays. A bay is an unloading slot, so seventeen vans still leave room for another delivery."
+    },
+    {
+      "id": "thumbnail",
+      "issue": "Image previews are rendered at full size. Apply the thumbnail limits in src/media_limits.py while preserving the original aspect ratio.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def preview_size(width, height):\n    return width, height\n",
+        "src/aspect.py": "def is_portrait(width, height):\n    return height > width\n",
+        "src/upload.py": "MAX_UPLOAD_BYTES = 8388608\n",
+        "src/renderer.py": "def preview_name(image):\n    return \"preview-\" + image.name\n",
+        "src/media_limits.py": "THUMBNAIL_BOX = (240, 180)\nBANNER_BOX = (1200, 480)\n",
+        "src/cache.py": "def thumbnail_cache_key(image_id, size):\n    return (image_id, size)\n"
+      },
+      "gold": [
+        {
+          "path": "src/media_limits.py",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "explanation": "The thumbnail box measures 240 by 180. Scaling a 600 by 600 square down to fit yields 180 by 180."
+    },
+    {
+      "id": "priority",
+      "issue": "Sort incidents by SEVERITY_ORDER, then by ascending incident id. The dashboard currently alphabetizes severity names.",
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def sort_key(incident):\n    return incident.severity, incident.id\n",
+        "src/dashboard.py": "def incident_caption(incident):\n    return f\"{incident.id} - {incident.severity}\"\n",
+        "src/escalation.py": "def needs_page(severity):\n    return severity in {\"critical\", \"high\"}\n",
+        "src/policy.py": "SEVERITY_ORDER = (\"critical\", \"high\", \"medium\", \"low\")\n",
+        "src/filtering.py": "def open_incidents(incidents):\n    return [incident for incident in incidents if not incident.closed]\n",
+        "src/triage.py": "def oldest_first(incident):\n    return incident.created, incident.id\n"
+      },
+      "gold": [
+        {
+          "path": "src/policy.py",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "explanation": "Medium incidents precede low incidents. Comparing severity names directly reverses those two groups."
+    }
+  ]
+}

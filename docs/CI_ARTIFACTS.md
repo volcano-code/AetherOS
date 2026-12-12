@@ -49,6 +49,10 @@ The cloud CI workflow retains the following artifacts per workflow run:
   Hermes gitlink, individual results for 22 named regressions and a replay of
   the published development batch. It omits test diagnostics and requires a
   clean checkout. Downloading an artifact does not imply its checks passed.
+- **Retrieval baseline** — the same contracts artifact includes `retrieval.json`.
+  It contains 40 public context comparisons scored without a model, Docker or MCP.
+  [Hermes stdio verification](PHASE_1_10_RETRIEVAL_MCP.md) remains a separate
+  local exercise with an approved base image and cached dependencies.
 - **Offline evaluation** — verify the public manifest and commitment in the contracts matrix.
   The Docker job saves `development-oracle.json` (88 behavior checks),
   `repair.json` (the original three delivery scenarios) and `development-batch.json`

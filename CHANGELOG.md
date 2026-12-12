@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 1.10 — Cross-file retrieval and a read-only MCP experiment
+
+- Compare fixed context, paths, symbols and BM25 over ten [independent public snapshots](evals/retrieval/v1.json). Verify each cited revision, line range, text and digest under one byte budget.
+- Bind each search and follow-up read to its host session, approved range and single-use dispatch. Exercise the pinned Hermes MCP client in a separate networkless container.
+- Add [offline benchmark, paired latency and replay commands](docs/PHASE_1_10_RETRIEVAL_MCP.md). Keep the proposal worker and its model-visible tools unchanged.
+
 ### Phase 1.9 — Offline release checks and workflow traces
 
 - Verify linkages between offline proposals, sessions, decisions and dispatches. Let owners download a small JSON trace for completed workflows.

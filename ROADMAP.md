@@ -8,7 +8,7 @@
 - Product: Personal Super Agent with long-running tasks, memory, Skills, tools, dynamic specialist agents, and governed external actions.
 - Agnes Harness: architectural reference for Event Ledger, Effect Sandwich, capability governance, version pinning, and two-level learning. No second runtime or Agnes code dependency.
 
-## Delivery priority · 2026-12-12
+## Delivery priority · 2026-12-13
 
 [Phase 1.7b](docs/PHASE_1_7B_OFFLINE_REPAIR.md) exercises the offline two-round
 workflow and three public development tasks. The pinned AIAgent and registry
@@ -22,6 +22,10 @@ local draft evidence. [Phase 1.8](docs/PHASE_1_8_BATCH_EVALUATION.md) now
 covers ten public tasks and a separate ten-task private commitment. The
 offline pair comparison exercises scripted responses. Real inference and
 live product delivery require separate authorization and evidence.
+
+[Phase 1.10](docs/PHASE_1_10_RETRIEVAL_MCP.md) compares four context strategies
+on a separate cross-file corpus. The Hermes MCP experiment uses two read-only
+tools in an isolated local image. The proposal worker still has no visible tools.
 
 | Order | Milestone | Evidence required before claiming completion |
 | --- | --- | --- |
@@ -236,11 +240,12 @@ The checked items have offline verification using fixture completions.
 
 ### Phase 1.10 — Governed MCP and measured repository retrieval
 
-- [ ] Admit a small read-only repository/Issue tool set through Hermes-native MCP, covering server identity, transport, schema, result size, timeout, cancellation and exact dispatch.
-- [ ] Keep sampling/elicitation, dynamic tool expansion and write tools excluded until separately admitted. A tool's read-only declaration is not authorization or containment.
-- [ ] Establish revision-bound file/symbol/lexical retrieval with citations and compare it with the fixed-context baseline on independent tasks.
+- [x] Exercise two read-only snapshot tools through the pinned Hermes MCP client. Verify server identity, transport, schema, result size, timeout, cancellation and exact dispatch.
+- [x] Reject sampling, elicitation, manifest drift and write tools in this profile. Keep the model tool registry empty.
+- [x] Establish revision-bound file/symbol/lexical retrieval with citations and compare it with the fixed-context baseline on independent tasks.
 - [ ] Evaluate embedding/hybrid retrieval and reranking only after a concrete retrieval failure or context-cost need is measured; record actual quality/cost tradeoffs.
-- [ ] Extend cross-owner isolation, prompt-injection and malicious-server tests as each route becomes reachable; reuse the independent task evaluation.
+- [x] Test cross-owner isolation, instructions embedded in source as inert data and malformed MCP replies.
+- [ ] Measure retrieval effects on actual model proposals with separately approved usage. A general repository connector remains out of scope.
 
 ## Longer-term capability backlog
 
