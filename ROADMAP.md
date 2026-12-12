@@ -8,7 +8,11 @@
 - Product: Personal Super Agent with long-running tasks, memory, Skills, tools, dynamic specialist agents, and governed external actions.
 - Agnes Harness: architectural reference for Event Ledger, Effect Sandwich, capability governance, version pinning, and two-level learning. No second runtime or Agnes code dependency.
 
-## Delivery priority — updated 2026-12-11
+## Delivery priority · 2026-12-12
+
+[Phase 1.7a](docs/PHASE_1_7A_MODEL_ADMISSION.md) now includes an offline
+proposal-to-review path, an isolated AIAgent and a four-input arithmetic
+oracle. The real-provider gate is open. Hermes stays pinned.
 
 The implemented baseline is Phase 1.6 at
 [99f015d](https://github.com/volcano-code/AetherOS/commit/99f015db1c4123467de9ba28ce1df65f1f27f0f6),
@@ -29,7 +33,7 @@ journey follows before broad memory, delegation or self-improvement features.
 | 5 | Phase 1.10: governed MCP and repository retrieval | Governed read-only tool calls and a measured retrieval baseline with source/version references |
 | Later | Phases 2–8: wider Personal Agent capabilities | Each addition addresses an observed task failure or product need and passes an incremental evaluation |
 
-All new milestones below are **planned**, not implemented. Evaluation and
+The following milestones describe target scope. Phase 1.7a is in progress. Evaluation and
 observability are cross-cutting from Phase 1.7, rather than work postponed until
 Phase 7. Phase numbers 0–1.6 preserve historical implementation/evidence, while
 2–8 retain the long-term capability backlog rather than a mandatory serial order.

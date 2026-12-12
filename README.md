@@ -4,7 +4,12 @@
 
 AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
 
-> Status: Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
+> **Phase 1.7a · offline proposal demo** · [Run the three scenarios / 中文演示](docs/PHASE_1_7A_MODEL_ADMISSION.md).
+> A pinned Hermes AIAgent runs in a networkless container with a simulated provider.
+> The approved fixture edit is tested in a separate container. A wrong path is
+> rejected and a timed-out turn remains UNKNOWN. Live model quality is unmeasured.
+
+> Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
 
 > Planning update — 2026-12-11: prioritize an admitted real-model proposal path,
 > independent task evaluation, and an authenticated end-to-end task workspace;
@@ -78,7 +83,7 @@ The pinned Hermes runtime targets Python 3.14 in its own environment. CI tests
 the real registry seam separately on 3.14 with its minimal import dependency;
 this does not run the complete Hermes runtime or upstream suite.
 
-The separate Linux Docker CI job exercises real containment, time/output limits,
+The separate Linux Docker CI job builds the isolated AIAgent image and exercises real containment, time/output limits,
 and reviewed edit-to-test evidence. It requires cgroup v2 and default seccomp;
 absence of the backend fails the probe. There is no unsandboxed test fallback.
 
@@ -225,6 +230,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.4.1: Issue-linked delivery and one-shot live acceptance](docs/PHASE_1_4_1_ISSUE_LINKED_DELIVERY.md)
 - [Phase 1.5: authenticated approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md)
 - [Phase 1.6: durable capability admission and session pins](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md)
+- [Phase 1.7a offline proposal admission](docs/PHASE_1_7A_MODEL_ADMISSION.md)
 
 ## Cloud CI artifacts
 

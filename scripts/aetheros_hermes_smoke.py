@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit, billable smoke test against a locally configured Hermes runtime."""
+"""Legacy smoke for trusted local Hermes and a loopback fixture only."""
 
 from __future__ import annotations
 
@@ -19,20 +19,24 @@ from aetheros.tasks import TaskOrchestrator  # noqa: E402
 
 async def main() -> int:
     hermes_root = Path(os.environ["AETHEROS_HERMES_ROOT"]).expanduser().resolve()
-    hermes_python = Path(os.environ.get("AETHEROS_HERMES_PYTHON", sys.executable)).expanduser().resolve()
-    hermes_home = os.environ.get("HERMES_HOME")
-    provider = os.environ.get("AETHEROS_HERMES_PROVIDER") or None
-    model = os.environ.get("AETHEROS_HERMES_MODEL") or None
+    hermes_python = Path(
+        os.environ.get("AETHEROS_HERMES_PYTHON", sys.executable)
+    ).expanduser().absolute()
+    route = ModelRoute(
+        provider=os.environ["AETHEROS_HERMES_PROVIDER"],
+        model=os.environ["AETHEROS_HERMES_MODEL"],
+        base_url=os.environ["AETHEROS_HERMES_BASE_URL"],
+    )
     db_path = Path(os.environ.get("AETHEROS_DB", "runs/aetheros-phase1-smoke.sqlite")).expanduser()
     db_path.parent.mkdir(parents=True, exist_ok=True)
 
     config = HermesRuntimeConfig(
         hermes_root=hermes_root,
         python_executable=hermes_python,
-        hermes_home=Path(hermes_home) if hermes_home else None,
-        model_routes={"approved-default": ModelRoute(provider=provider, model=model)},
+        model_routes={"approved-default": route},
         timeout_seconds=float(os.environ.get("AETHEROS_HERMES_TIMEOUT", "180")),
-        max_iterations=int(os.environ.get("AETHEROS_HERMES_MAX_ITERATIONS", "8")),
+        max_iterations=1,
+        max_tokens=128,
     )
     harness = HarnessSpec(
         name="phase1-smoke",
@@ -44,16 +48,16 @@ async def main() -> int:
         orchestrator = TaskOrchestrator(store, HermesRuntimeAdapter(config))
         task = orchestrator.create_task(
             user_id=os.environ.get("AETHEROS_USER_ID", "local-user"),
-            goal=os.environ.get("AETHEROS_SMOKE_PROMPT", "Reply with exactly: AETHEROS_HERMES_OK"),
+            goal="Reply with exactly: AETHEROS_HERMES_OK",
             harness=harness,
         )
         result = await orchestrator.execute_task(task.task_id, harness=harness)
         print("task_id:", result.task.task_id)
         print("execution_id:", result.execution_id)
-        print("hermes_session_id:", result.hermes_session_id)
         print("response_digest:", result.response_digest)
-        print("final_response:")
-        print(result.final_response)
+        if result.final_response.strip() != "AETHEROS_HERMES_OK":
+            print("unexpected fixture response")
+            return 1
     return 0
 
 

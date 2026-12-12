@@ -243,11 +243,12 @@ def _read_evidence_in_child(configuration: dict) -> dict:
         }
 
 
-def _reviewed_edit_case(directory, snapshots, backend, hermes_root, python_executable):
+def _reviewed_edit_case(directory, snapshots, backend, hermes_root, python_executable, *,
+                        model_prepare=None, test_source=None):
     hermes_commit = verify_hermes_checkout(hermes_root)
     workspace = _write_workspace(
         directory, "reviewed-edit",
-        _simple_tests("from addition import add\nself.assertEqual(add(2, 3), 5)\n"
+        test_source or _simple_tests("from addition import add\nself.assertEqual(add(2, 3), 5)\n"
                       f"print({OUTPUT_SENTINEL!r})"),
         source=BEFORE,
     )
@@ -265,7 +266,10 @@ def _reviewed_edit_case(directory, snapshots, backend, hermes_root, python_execu
         actor_id=OWNER, action_digest=capability_digest, approve=True,
     ))
     capabilities.pin(client.session_id, manifest)
-    harness = HarnessSpec("isolated-test-probe", "Review a bounded fix, then review its isolated tests.")
+    harness = HarnessSpec(
+        "isolated-test-probe", "Review a bounded fix, then review its isolated tests.",
+        model_route="offline-fixture-v1" if model_prepare else "approved-default",
+    )
     observed = _ObservedBackend(backend)
     ledger = directory / "reviewed-ledger.sqlite"
     with SQLiteEventStore(ledger) as store:
@@ -274,10 +278,18 @@ def _reviewed_edit_case(directory, snapshots, backend, hermes_root, python_execu
         edits = WorkspaceTaskService(tasks, client, capabilities, review_store=reviews)
         task = tasks.create_task(user_id=OWNER, goal="Fix addition and verify the exact snapshot",
                                  harness=harness)
-        edit = edits.prepare(
-            task.task_id, harness=harness, path="addition.py", replacement=AFTER,
-            expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
-        )
+        expires_at = datetime.now(timezone.utc) + timedelta(minutes=5)
+        if model_prepare:
+            edit = model_prepare(edits, task.task_id, harness, expires_at)
+            require((workspace.root / "addition.py").read_text() == BEFORE
+                    and tasks.get_task(task.task_id).state is TaskState.WAITING_APPROVAL,
+                    "Model proposal must await approval without editing")
+            require(edit.preview.edit.replacement == AFTER, "Unexpected offline fixture")
+        else:
+            edit = edits.prepare(
+                task.task_id, harness=harness, path="addition.py", replacement=AFTER,
+                expires_at=expires_at,
+            )
         edited = edits.execute(edit, decide(
             edit.approval_request, actor_id=OWNER,
             action_digest=edit.action.action_digest, approve=True,

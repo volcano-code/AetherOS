@@ -1,6 +1,6 @@
 """Reviewable workspace tool tasks over the existing task/effect ledger.
 
-The proposal is supplied by a trusted host (or a future reviewed Agent output).
+The trusted host may supply an edit or a validated model candidate for review.
 This service is not an LLM planner. Hermes remains the only Agent runtime; the
 one-shot child here executes a single registry tool, without a model loop.
 """
@@ -36,6 +36,8 @@ from aetheros.ledger import EventAppend, GENESIS_HASH
 from aetheros.ledger.models import canonical_json, freeze_json
 from aetheros.security.approval import ApprovalRequest, ApprovalStatus
 from aetheros.security.decision import DecisionWritePlan
+from aetheros.tasks.github_issue import GitHubIssueService
+from aetheros.tasks.model_proposal import ProposalContext
 from aetheros.tasks.models import Task, TaskState, transition
 from aetheros.tasks.orchestrator import (
     TaskExecutionError,
@@ -49,6 +51,7 @@ from aetheros.workspaces.files import (
     WORKSPACE_SCHEMA,
     WORKSPACE_TOOL_NAME,
     ScopedWorkspace,
+    WorkspaceEdit,
     WorkspacePreview,
 )
 
@@ -174,6 +177,67 @@ class WorkspaceTaskService:
         replacement: str,
         expires_at: datetime,
     ) -> WorkspaceTaskProposal:
+        return self._prepare(
+            task_id, harness=harness, path=path, replacement=replacement, expires_at=expires_at,
+        )
+
+    def prepare_candidate(
+        self, context: ProposalContext, candidate: WorkspaceEdit, *,
+        harness: HarnessSpec, expires_at: datetime,
+    ) -> WorkspaceTaskProposal:
+        """Stage the exact accepted model edit for an independent owner decision."""
+        if (
+            type(context) is not ProposalContext or type(candidate) is not WorkspaceEdit
+            or candidate.path != context.path or candidate.expected_sha256 != context.source_sha256
+            or not candidate.replacement.strip() or candidate.replacement == context.source
+        ):
+            raise TaskExecutionError("candidate differs from the selected source or has no change")
+        return self._prepare(
+            context.task_id, harness=harness, path=candidate.path, replacement=candidate.replacement,
+            expires_at=expires_at, context=context,
+        )
+
+    def _candidate_source_heads(
+        self, task: Task, context: ProposalContext, preview: WorkspacePreview,
+    ) -> dict[str, str]:
+        from aetheros.tasks.proposal_run import proposal_stream_id
+
+        if preview.before_digest != context.source_sha256:
+            raise TaskExecutionError("workspace changed after the candidate source was selected")
+        run_stream = proposal_stream_id(task.task_id)
+        run = self.tasks.store.verify_stream(run_stream)
+        if (
+            len(run) != 2 or run[0].event_type != "model.proposal_reserved"
+            or run[0].payload.get("context_digest") != context.digest
+            or run[0].payload.get("harness_digest") != task.harness_digest
+            or run[1].event_type != "model.proposal_settled"
+            or run[1].payload.get("status") != "accepted"
+            or run[1].payload.get("context_digest") != context.digest
+            or run[1].payload.get("candidate_digest") != content_digest(preview.edit.to_dict())
+        ):
+            raise TaskExecutionError("workspace requires the exact accepted model candidate")
+        heads = {run_stream: run[1].event_hash}
+        # A standalone task may lack a GitHub intake stream. Guard its absence
+        # too, so the review cannot race a change of source association.
+        stream = GitHubIssueService.stream_id(task.task_id)
+        events = self.tasks.store.verify_stream(stream)
+        if not events:
+            return {**heads, stream: GENESIS_HASH}
+        source = events[0].payload
+        if (
+            len(events) != 1 or events[0].event_type != "github.issue_bound"
+            or source.get("task_id") != task.task_id or source.get("user_id") != task.user_id
+            or source.get("harness_digest") != task.harness_digest
+            or source.get("goal_digest") != content_digest(task.goal)
+            or source.get("issue_digest") != context.issue.digest
+        ):
+            raise TaskExecutionError("candidate does not match the task's bound Issue")
+        return {**heads, stream: events[0].event_hash}
+
+    def _prepare(
+        self, task_id: str, *, harness: HarnessSpec, path: str, replacement: str,
+        expires_at: datetime, context: ProposalContext | None = None,
+    ) -> WorkspaceTaskProposal:
         events = self.tasks.store.verify_stream(self.tasks.stream_id(task_id))
         task = self.tasks._project_task(events)
         if task is None:
@@ -187,6 +251,9 @@ class WorkspaceTaskService:
             raise TaskExecutionError("task already has an execution or proposal")
         admission = self._require_capability(task.user_id)
         preview = ScopedWorkspace(self.client.workspace).preview(path, replacement)
+        source_heads = (
+            self._candidate_source_heads(task, context, preview) if context is not None else {}
+        )
         execution_id = str(uuid4())
         scope = DispatchScope(
             principal_id=self.tasks.actor_id,
@@ -217,6 +284,14 @@ class WorkspaceTaskService:
             task = transition(task, TaskState.PLANNED)
         pending.append(self._state_event(task, TaskState.RUNNING))
         task = transition(task, TaskState.RUNNING)
+        if context is not None:
+            # Keep the existing closed change_prepared and recovery schemas.
+            pending.append(self._event(task_id, "workspace.model_candidate_bound", {
+                "version": 1, "task_id": task_id, "execution_id": execution_id,
+                "effect_id": action.effect_id, "action_digest": action.action_digest,
+                "context_digest": context.digest,
+                "candidate_digest": content_digest(preview.edit.to_dict()),
+            }))
         pending.extend([
             self._event(task_id, "execution.started", {
                 "task_id": task_id,
@@ -243,6 +318,7 @@ class WorkspaceTaskService:
             self._state_event(task, TaskState.WAITING_APPROVAL),
         ])
         self.tasks.store.append_batch(pending, expected_heads={
+            **source_heads,
             **admission.expected_heads,
             self.tasks.stream_id(task_id): events[-1].event_hash,
             action.stream_id: GENESIS_HASH,

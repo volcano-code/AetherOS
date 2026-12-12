@@ -1,10 +1,7 @@
-"""Isolated adapter to the pinned Hermes AIAgent public facade.
+"""Legacy Hermes facade for trusted local tests with a synthetic provider.
 
-The adapter runs Hermes in its own Python process. This avoids mixing Hermes'
-large module namespace and dependency environment into the AetherOS API process.
-Phase 1 deliberately exposes no model-visible toolsets until the required
-execution boundaries are governed. Empty toolsets do not sandbox Hermes imports
-or every non-tool host feature.
+Per-turn environment and process-group controls are not an OS sandbox. This
+adapter does not admit proposal workloads or meter external provider traffic.
 """
 
 from __future__ import annotations
@@ -16,11 +13,19 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import signal
 import sys
+import tempfile
 from types import MappingProxyType
 from typing import Protocol
 
 from aetheros.harness.schema import HarnessSpec
+from .worker import MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, SESSION_PATTERN
+from .workspace_client import parse_protocol_json
+
+MAX_STDOUT_BYTES = 128 * 1024
+MAX_STDERR_BYTES = 128 * 1024
 
 
 class HermesRuntimeError(RuntimeError):
@@ -39,8 +44,19 @@ class HermesProtocolError(HermesExecutionUnknown):
 class ModelRoute:
     """An operator-approved mapping from a Harness route name to Hermes settings."""
 
-    provider: str | None = None
-    model: str | None = None
+    provider: str
+    model: str
+    base_url: str
+
+    def __post_init__(self) -> None:
+        for value in (self.provider, self.model):
+            if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,256}", value):
+                raise ValueError("an explicit provider and model are required")
+        if not isinstance(self.base_url, str):
+            raise ValueError("an explicit base_url is required")
+        match = re.fullmatch(r"http://127[.]0[.]0[.]1:([1-9][0-9]{0,4})/v1", self.base_url)
+        if not match or int(match[1]) > 65535:
+            raise ValueError("legacy adapter requires a loopback provider at an explicit port")
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,11 +64,10 @@ class HermesRuntimeConfig:
     hermes_root: Path
     python_executable: Path = field(default_factory=lambda: Path(sys.executable))
     hermes_home: Path | None = None
-    model_routes: Mapping[str, ModelRoute] = field(
-        default_factory=lambda: {"approved-default": ModelRoute()}
-    )
+    model_routes: Mapping[str, ModelRoute] = field(default_factory=dict)
     timeout_seconds: float = 300.0
-    max_iterations: int = 12
+    max_iterations: int = 1
+    max_tokens: int = 1024
 
     def __post_init__(self) -> None:
         root = Path(self.hermes_root).expanduser().resolve()
@@ -64,12 +79,21 @@ class HermesRuntimeConfig:
             raise ValueError("hermes_root must point to a Hermes checkout containing run_agent.py")
         if not python.is_file():
             raise ValueError("python_executable must point to an existing interpreter")
-        if self.timeout_seconds <= 0:
-            raise ValueError("timeout_seconds must be positive")
-        if self.max_iterations < 1:
-            raise ValueError("max_iterations must be positive")
+        if os.name != "posix":
+            raise ValueError("Hermes process groups require POSIX")
+        if home is not None and not home.is_dir():
+            raise ValueError("hermes_home must be an existing parent for private profiles")
+        if (
+            type(self.timeout_seconds) not in (int, float)
+            or not 0 < self.timeout_seconds <= 3600
+        ):
+            raise ValueError("timeout_seconds must be in (0, 3600]")
+        if type(self.max_iterations) is not int or not 1 <= self.max_iterations <= 12:
+            raise ValueError("max_iterations must be in [1, 12]")
+        if type(self.max_tokens) is not int or not 1 <= self.max_tokens <= 65536:
+            raise ValueError("max_tokens must be in [1, 65536]")
         routes = dict(self.model_routes)
-        if not routes or any(not name.strip() for name in routes):
+        if not routes or any(not isinstance(name, str) or not name.strip() for name in routes):
             raise ValueError("at least one non-empty approved model route is required")
         if any(not isinstance(route, ModelRoute) for route in routes.values()):
             raise TypeError("model_routes values must be ModelRoute instances")
@@ -91,7 +115,7 @@ class HermesRunRequest:
         for name in ("task_id", "execution_id", "user_id", "goal"):
             if not getattr(self, name).strip():
                 raise ValueError(f"{name} must be non-empty")
-        if len(self.harness.system_prompt) > 100_000:
+        if len(self.harness.system_prompt.encode("utf-8")) > 100_000:
             raise ValueError("Harness system_prompt exceeds the 100 KB runtime limit")
 
 
@@ -126,28 +150,11 @@ class HermesRuntime(Protocol):
 
 
 class HermesRuntimeAdapter:
-    """Runs the pinned Hermes AIAgent facade in an isolated child process.
-
-    The child process uses the configured Hermes Python environment and Hermes
-    checkout. The model route is selected from an operator-supplied allowlist;
-    Harness data cannot introduce arbitrary provider/model endpoints.
-
-    Toolsets are intentionally fixed to an empty list in this integration slice.
-    Model tool execution stays disabled while full dispatch and host-feature
-    containment remain pending; a subprocess is not an OS security sandbox.
-    """
+    """Run a trusted checkout with an explicit local model route and no credentials."""
 
     def __init__(self, config: HermesRuntimeConfig) -> None:
         self.config = config
         self.worker_path = Path(__file__).with_name("worker.py")
-
-    def _route(self, route_name: str) -> ModelRoute:
-        try:
-            return self.config.model_routes[route_name]
-        except KeyError as exc:
-            raise HermesRuntimeError(
-                f"Harness requested unapproved model route: {route_name}"
-            ) from exc
 
     async def run_task(
         self,
@@ -155,151 +162,196 @@ class HermesRuntimeAdapter:
         *,
         on_session_started: Callable[[str], None] | None = None,
     ) -> HermesRunResult:
-        route = self._route(request.harness.model_route)
+        route = self.config.model_routes.get(request.harness.model_route)
+        if route is None:
+            raise HermesRuntimeError("Harness requested an unapproved model route")
+        # The pinned facade also checks the source root for a project .env.
+        if os.path.lexists(self.config.hermes_root / ".env"):
+            raise HermesRuntimeError("legacy checkout must not contain a project .env")
         payload = {
-            "task_id": request.task_id,
             "execution_id": request.execution_id,
             "user_id": request.user_id,
             "goal": request.goal,
             "system_prompt": request.harness.system_prompt,
-            "model_route": request.harness.model_route,
             "provider": route.provider,
             "model": route.model,
+            "base_url": route.base_url,
             "max_iterations": self.config.max_iterations,
+            "max_tokens": self.config.max_tokens,
         }
-        env = os.environ.copy()
-        env["PYTHONUNBUFFERED"] = "1"
-        env.pop("HERMES_KANBAN_TASK", None)
-        env.pop("HERMES_TUI", None)
-        if self.config.hermes_home is not None:
-            env["HERMES_HOME"] = str(self.config.hermes_home)
+        if any(isinstance(v, str) and len(v) > MAX_REQUEST_BYTES for v in payload.values()):
+            raise HermesRuntimeError("Hermes request exceeded limit")
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        if len(data) > MAX_REQUEST_BYTES:
+            raise HermesRuntimeError("Hermes request exceeded limit")
 
-        process = await asyncio.create_subprocess_exec(
-            str(self.config.python_executable),
-            str(self.worker_path),
-            cwd=str(self.config.hermes_root),
-            env=env,
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
-        )
-        stderr_task = asyncio.create_task(self._read_stderr(process.stderr))
-        session_id: str | None = None
-        result_event: dict | None = None
-        error_event: dict | None = None
-        deadline = asyncio.get_running_loop().time() + self.config.timeout_seconds
+        with tempfile.TemporaryDirectory(dir=self.config.hermes_home, prefix="aetheros-turn-") as home:
+            profile = Path(home) / "hermes"
+            profile.mkdir(mode=0o700)
+            # Pin a fixture context window to avoid local server discovery and
+            # avoid an implicit streaming transport on the loopback endpoint.
+            settings = {
+                "model": {
+                    "default": route.model, "provider": route.provider,
+                    "base_url": route.base_url, "context_length": 65536, "streaming": False,
+                },
+                "agent": {"api_max_retries": 1},
+            }
+            (profile / "config.yaml").write_text(json.dumps(settings), encoding="utf-8")
+            env = {
+                "PATH": os.defpath,
+                "LANG": "C.UTF-8",
+                "LC_ALL": "C.UTF-8",
+                "HOME": home,
+                "TMPDIR": home,
+                "HERMES_HOME": str(profile),
+                "XDG_CONFIG_HOME": str(Path(home) / "config"),
+                "XDG_CACHE_HOME": str(Path(home) / "cache"),
+            }
+            process = await asyncio.create_subprocess_exec(
+                str(self.config.python_executable), "-I", "-B", "-u", str(self.worker_path),
+                cwd=str(self.config.hermes_root), env=env, start_new_session=True,
+                stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+                limit=MAX_STDOUT_BYTES,
+            )
+            assert process.stdin and process.stdout and process.stderr
+            tasks = [
+                asyncio.create_task(self._write(process.stdin, data)),
+                asyncio.create_task(self._read_stdout(process.stdout, route, on_session_started)),
+                asyncio.create_task(self._read_stderr(process.stderr)),
+                asyncio.create_task(process.wait()),
+            ]
+            try:
+                # Apply one deadline across stdin backpressure, both output streams and exit.
+                async with asyncio.timeout(self.config.timeout_seconds):
+                    _, result, _, return_code = await asyncio.gather(*tasks)
+            except TimeoutError:
+                raise HermesExecutionUnknown("Hermes worker timed out") from None
+            except OSError:
+                raise HermesExecutionUnknown("Hermes transport failed") from None
+            finally:
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
+                group_killed = await self._terminate(process)
+            if return_code != 0 or group_killed:
+                raise HermesExecutionUnknown("Hermes process group did not exit cleanly")
+            if result["interrupted"]:
+                raise HermesExecutionUnknown("Hermes turn was interrupted")
+            if result["failed"]:
+                raise HermesRuntimeError("Hermes reported a failed turn")
+            return HermesRunResult.from_response(
+                session_id=result["session_id"],
+                final_response=result["final_response"],
+                model=result["model"],
+            )
 
-        try:
-            assert process.stdin is not None
-            process.stdin.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
-            await process.stdin.drain()
-            process.stdin.close()
-            if hasattr(process.stdin, "wait_closed"):
-                await process.stdin.wait_closed()
+    @staticmethod
+    async def _write(stream: asyncio.StreamWriter, data: bytes) -> None:
+        stream.write(data)
+        await stream.drain()
+        stream.close()
+        await stream.wait_closed()
 
-            assert process.stdout is not None
-            while True:
-                remaining = deadline - asyncio.get_running_loop().time()
-                if remaining <= 0:
-                    raise asyncio.TimeoutError
-                line = await asyncio.wait_for(process.stdout.readline(), timeout=remaining)
+    @staticmethod
+    async def _read_stderr(stream: asyncio.StreamReader) -> None:
+        # Diagnostics may contain private data. Discard each bounded chunk.
+        size = 0
+        while chunk := await stream.read(8192):
+            size += len(chunk)
+            if size > MAX_STDERR_BYTES:
+                raise HermesProtocolError("Hermes diagnostics exceeded limit")
+
+    @staticmethod
+    async def _read_stdout(
+        stream: asyncio.StreamReader, route: ModelRoute, callback: Callable[[str], None] | None,
+    ) -> dict:
+        size = 0
+        session_id = None
+        result = None
+        while True:
+            try:
+                line = await stream.readline()
                 if not line:
                     break
-                try:
-                    event = json.loads(line.decode("utf-8"))
-                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                    raise HermesProtocolError("Hermes worker emitted invalid JSON protocol data") from exc
-                if not isinstance(event, dict):
-                    raise HermesProtocolError("Hermes worker protocol event must be an object")
-                event_type = event.get("type")
-                if event_type == "session_started":
-                    value = event.get("session_id")
-                    if not isinstance(value, str) or not value.strip():
-                        raise HermesProtocolError("Hermes worker emitted an invalid session_id")
-                    if session_id is not None and session_id != value:
-                        raise HermesProtocolError("Hermes worker changed session_id during one execution")
-                    session_id = value
-                    if on_session_started is not None:
-                        on_session_started(value)
-                elif event_type == "result":
-                    if result_event is not None:
-                        raise HermesProtocolError("Hermes worker emitted multiple result events")
-                    result_event = event
-                elif event_type == "error":
-                    error_event = event
-                else:
-                    raise HermesProtocolError(f"Unknown Hermes worker event type: {event_type!r}")
-
-            remaining = deadline - asyncio.get_running_loop().time()
-            if remaining <= 0:
-                raise asyncio.TimeoutError
-            return_code = await asyncio.wait_for(process.wait(), timeout=remaining)
-            await stderr_task
-
-            if error_event is not None:
-                error_type = str(error_event.get("error_type") or "UnknownError")
-                if bool(error_event.get("outcome_unknown")) or session_id is not None:
-                    raise HermesExecutionUnknown(
-                        f"Hermes execution ended without a confirmed result ({error_type})"
-                    )
-                raise HermesRuntimeError(f"Hermes worker failed during initialization ({error_type})")
-            if return_code != 0:
-                if session_id is not None:
-                    raise HermesExecutionUnknown("Hermes worker exited after starting a session")
-                raise HermesRuntimeError(f"Hermes worker exited with status {return_code}")
-            if result_event is None:
-                if session_id is not None:
-                    raise HermesExecutionUnknown("Hermes worker exited without a terminal result")
-                raise HermesRuntimeError("Hermes worker exited before creating a session")
-            result_session = result_event.get("session_id")
-            if not isinstance(result_session, str) or not result_session.strip():
-                raise HermesProtocolError("Hermes result omitted session_id")
-            if session_id is not None and result_session != session_id:
-                raise HermesProtocolError("Hermes result session_id does not match session_started")
-            if result_event.get("interrupted") is True:
-                raise HermesExecutionUnknown("Hermes turn was interrupted before a terminal response")
-            if result_event.get("failed") is True:
-                raise HermesRuntimeError("Hermes reported a failed turn")
-            final_response = result_event.get("final_response")
-            if not isinstance(final_response, str):
-                raise HermesProtocolError("Hermes result omitted a string final_response")
-            model = result_event.get("model")
-            return HermesRunResult.from_response(
-                session_id=result_session,
-                final_response=final_response,
-                model=model if isinstance(model, str) else None,
-            )
-        except asyncio.TimeoutError as exc:
-            await self._terminate(process)
-            await stderr_task
-            if session_id is not None:
-                raise HermesExecutionUnknown("Hermes worker timed out after creating a session") from exc
-            raise HermesRuntimeError("Hermes worker timed out before creating a session") from exc
-        except asyncio.CancelledError:
-            await self._terminate(process)
-            await stderr_task
-            raise
-        except Exception:
-            await self._terminate(process)
-            if not stderr_task.done():
-                await stderr_task
-            raise
+                size += len(line)
+                if size > MAX_STDOUT_BYTES or not line.endswith(b"\n"):
+                    raise ValueError
+                event = parse_protocol_json(line)
+            except (ValueError, RecursionError):
+                raise HermesProtocolError("invalid or oversized Hermes event") from None
+            if result is not None or not isinstance(event, dict):
+                raise HermesProtocolError("unexpected Hermes event")
+            if event.get("type") == "error":
+                if (
+                    session_id is None
+                    and set(event) == {"type", "error_type", "outcome_unknown"}
+                    and event["error_type"] == "InvalidRequest"
+                    and event["outcome_unknown"] is False
+                ):
+                    raise HermesRuntimeError("Hermes worker rejected the request")
+                raise HermesExecutionUnknown("Hermes runtime failed without a confirmed result")
+            if session_id is None:
+                session_id = event.get("session_id")
+                if (
+                    set(event) != {"type", "session_id"}
+                    or event["type"] != "session_started"
+                    or not isinstance(session_id, str)
+                    or not SESSION_PATTERN.fullmatch(session_id)
+                ):
+                    raise HermesProtocolError("invalid Hermes session event")
+                if callback is not None:
+                    callback(session_id)
+                continue
+            if (
+                set(event) != {
+                    "type", "session_id", "final_response", "failed", "interrupted",
+                    "provider", "model", "base_url",
+                }
+                or event["type"] != "result"
+                or event["session_id"] != session_id
+                or event["provider"] != route.provider
+                or event["model"] != route.model
+                or event["base_url"] != route.base_url
+                or type(event["failed"]) is not bool
+                or type(event["interrupted"]) is not bool
+                or not isinstance(event["final_response"], str)
+            ):
+                raise HermesProtocolError("invalid or uncorrelated Hermes result")
+            try:
+                if len(event["final_response"].encode("utf-8")) > MAX_RESPONSE_BYTES:
+                    raise ValueError
+            except ValueError:
+                raise HermesProtocolError("invalid or oversized Hermes response") from None
+            result = event
+        if result is None:
+            raise HermesExecutionUnknown("Hermes worker exited without a terminal result")
+        return result
 
     @staticmethod
-    async def _read_stderr(stream) -> str:
-        if stream is None:
-            return ""
-        data = await stream.read()
-        return data.decode("utf-8", errors="replace")[-4000:]
+    async def _terminate(process: asyncio.subprocess.Process) -> bool:
+        # A group leader may already have exited while descendants hold the pipes.
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+            group_killed = True
+        except ProcessLookupError:
+            group_killed = False
+        except OSError:
+            raise HermesExecutionUnknown("Hermes process group shutdown failed") from None
+        if process.stdin:
+            process.stdin.close()
 
-    @staticmethod
-    async def _terminate(process: asyncio.subprocess.Process) -> None:
-        if process.returncode is None:
-            try:
-                process.kill()
-            except ProcessLookupError:
+        async def discard(stream: asyncio.StreamReader) -> None:
+            # A paused reader can otherwise keep asyncio's process.wait() pending.
+            while await stream.read(8192):
                 pass
-            try:
-                await asyncio.wait_for(process.wait(), timeout=5)
-            except asyncio.TimeoutError:
-                pass
+
+        try:
+            async with asyncio.timeout(2):
+                assert process.stdout and process.stderr
+                await asyncio.gather(discard(process.stdout), discard(process.stderr), process.wait())
+        except (TimeoutError, OSError):
+            raise HermesExecutionUnknown("Hermes shutdown could not be confirmed") from None
+        return group_killed

@@ -142,6 +142,16 @@ jobs:
           --runtime-provenance artifacts/isolation/runtime-provenance.json
           --authenticated-approvals
           --output artifacts/isolation/github-delivery.json
+      - name: Build the pinned AIAgent in a separate environment
+        run: |
+          python -m pip install --disable-pip-version-check uv==0.13.5
+          bash scripts/ci/build_model_runtime.sh "$RUNNER_TEMP/model.id"
+      - name: Exercise the networkless proposal, reviewed edit and independent oracle
+        run: |
+          python scripts/aetheros_model_probe.py \
+            --image-id "$(cat "$RUNNER_TEMP/model.id")" \
+            --test-image-id "$(python -c 'import json; print(json.load(open("artifacts/isolation/runtime-provenance.json"))["image_id"])')" \
+            --output artifacts/isolation/model-proposal.json
       - name: Upload containment and exact-revision evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -258,6 +268,10 @@ jobs:
           from aetheros.integrations.hermes.registry_gateway import HermesRegistryGateway
           from aetheros.tasks import TaskOrchestrator
           from aetheros.tasks.workspace import WorkspaceTaskService
+          from aetheros.tasks.model_proposal import ProposalContext
+          from aetheros.tasks.proposal_run import propose
+          from aetheros.integrations.hermes.proposal_runtime import bridge_digest
+          assert callable(propose) and callable(ProposalContext) and len(bridge_digest()) == 64
           from aetheros.tasks.workspace_review_store import WorkspaceReviewStore
           from aetheros.tasks.workspace_recovery import WorkspaceReviewRecovery
           from aetheros.tasks.workspace_execution_recovery import WorkspaceExecutionRecovery

@@ -20,7 +20,7 @@ that every popular AI technology belongs in this project.
 | Technology / capability | Strategic decision | Owner | Current status |
 |---|---|---|---|
 | Hermes Agent Loop / tool runtime | Adopt as sole runtime | Hermes | Pinned submodule and AIAgent adapter; default model-visible tools remain disabled |
-| Real model / structured proposal | Hermes produces bounded data; existing services execute reviewed actions | Hermes + AetherOS | Planned in Phase 1.7; complete AIAgent/provider admission and live proposal evidence remain missing |
+| Real model / structured proposal | Hermes produces bounded data; existing services execute reviewed actions | Hermes + AetherOS | [Phase 1.7a](PHASE_1_7A_MODEL_ADMISSION.md) implements isolated AIAgent, a one-request broker, strict proposals and approval binding. Live model results remain pending. |
 | Tool registry / function calling | Reuse Hermes registry with AetherOS governance | Hermes + AetherOS | Narrow synchronous registry gateway and actual pinned-registry worker probe implemented |
 | Hermes Skills / progressive disclosure | Reuse native Skills and govern exact content/version | Hermes + AetherOS | Planned; no live Skill trust enforcement |
 | MCP client/server tools | Reuse Hermes-native MCP with identity/schema review | Hermes + AetherOS | Planned in Phase 1.10; first admit read-only repository/Issue clients, not a general public MCP server |
