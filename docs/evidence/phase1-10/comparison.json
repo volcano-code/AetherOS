@@ -1,0 +1,3310 @@
+{
+  "version": 1,
+  "mode": "offline_hermes_stdio",
+  "commit": "ca91164e61106fdb2b3991e6a3146d23bba6c24d",
+  "image_id": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+  "corpus": "0829a5ded917ba0abcfd85a6a674b38dfe39c833c2ab0bdc3b1bdad653a5e6ed",
+  "hermes": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+  "probe": "69fdaf09fe5bc888af696f99eeee4622b1a170be1286765631ca1e9cfaadf17c",
+  "protocol": "2025-11-25",
+  "manifest": "ae3f3847b5c8ecd8aafa1a518b5f340a65bddf810e9325e118ad2eeff176ee6e",
+  "dependencies": [
+    "httpcore2==2.15.1",
+    "httpx2==2.15.1",
+    "mcp-types==2.3.0",
+    "mcp==2.3.0",
+    "opentelemetry-api==1.45.2",
+    "sse-starlette==3.7.0"
+  ],
+  "approval": "synthetic_host_per_call",
+  "live_model": false,
+  "tokens": null,
+  "billed_cost": null,
+  "records": [
+    {
+      "case_id": "packing_a",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "cc4437b9746fe6e6ab3d284ca8d6ba7682b04a3c645b28c9506abd20845fac32",
+      "result_sha256": "f13c349fa525de01d3261e19c32b956170b7c65d0af870ef38ec721a82b439fd",
+      "direct_ns": 174238,
+      "mcp_ns": 25424617,
+      "action_digest": "sha256:a20ab819f58b35e45afa2b2ac0180c5637aec134eeb7947ed006339bcf3d0b56",
+      "ledger_head": "78b0418f5794f6dd5a1015676bd24d94b5bd33ac5d15074a74ce5bfc4d883f6a"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "8a8ee7fcf35ffa2d3a1792afe172cea7a8727ccea2514634314393f3d373ec42",
+      "result_sha256": "a7663b82e188a48cf6a6b4fcd2a20c673767ec6ff3facf33604aa0fd733a4c85",
+      "direct_ns": 23421,
+      "mcp_ns": 971156,
+      "action_digest": "sha256:8e5e20d1e7931d65829f31533e21281e7ccf7bc42dbd4c93fe60b5c52ecf60ac",
+      "ledger_head": "f2a5c51f5524f33f4caa790b00461ffcf16ff7bc3991458f3efac98ddbdd8ce1"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "57948ad5722851a841514cce18c372cef803af7dca2a13e2f3453fa7cd5b1a12",
+      "result_sha256": "78b4d24c0f3602b84cc070133da1995ffd8e362898745112ec46b456907afcd5",
+      "direct_ns": 18191,
+      "mcp_ns": 1143874,
+      "action_digest": "sha256:63ca3c574cd4a87ad24248c8972b72547649c19d22e937469c707e09c2fb9e75",
+      "ledger_head": "2a53af5b7bde7ed12942deb2b98a525aa4fe1c974262a855f1c5784e2e040420"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "3c7ef199678720173eb03d2f5c96bf395f627e6aae192108917aa0c2231a710c",
+      "result_sha256": "fcd9e2f8b509b746a9c25c6568912155b868c92fa2596ce6efef9a879eb9e892",
+      "direct_ns": 20101,
+      "mcp_ns": 1128193,
+      "action_digest": "sha256:c2bc5d85289f860e10cd885023e4d5b72dd959c14b8ce46f26b6516f0db09070",
+      "ledger_head": "2cc5634f17408a61f2aca2b0cf8985d66daf013cc8de5abc4844b7da81555c55"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "fdc9763f3148298d60f1294ffc220009aaf17fcc5a17005325ab0644e48b5321",
+      "result_sha256": "5314c989890d6fa1f362bd2fbe658e48b1e82738ce3074efa2cedf59df7e2137",
+      "direct_ns": 60603,
+      "mcp_ns": 892032,
+      "action_digest": "sha256:78ab55925865f30d27f873199a72be3e3bc96d6fac5aa6310722c9b7e5885af6",
+      "ledger_head": "0a3d15df05c8bffd2f8c7e444eea0af59a46cfbb58fd921f1ebe74f4a9e67487"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "8a8ee7fcf35ffa2d3a1792afe172cea7a8727ccea2514634314393f3d373ec42",
+      "result_sha256": "a7663b82e188a48cf6a6b4fcd2a20c673767ec6ff3facf33604aa0fd733a4c85",
+      "direct_ns": 14430,
+      "mcp_ns": 917073,
+      "action_digest": "sha256:d081a3da47068557b5487588c6451e26755d38d5f6feb9c464dfa93b782e0c83",
+      "ledger_head": "fa518b094c6096e8b5ab951ab86bf4b024218dd986f2322734444d1edcb7bc3e"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "57948ad5722851a841514cce18c372cef803af7dca2a13e2f3453fa7cd5b1a12",
+      "result_sha256": "78b4d24c0f3602b84cc070133da1995ffd8e362898745112ec46b456907afcd5",
+      "direct_ns": 11380,
+      "mcp_ns": 855940,
+      "action_digest": "sha256:2e982eebe4741cf87f2a7f07f0c68e64d7a139ae1750914c6e7bbbc9e2e1312d",
+      "ledger_head": "24e09e0031fb7015e558bde5ba4d1a0071c755acd9b58d3a5125ab7bc25dab26"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "f230b25259f9fc0e224720fc5c8d8b11921d55a1db209fc5cba44cb9ebd5a02f",
+      "result_sha256": "c12ba9d697f392fc98f268ccb63b31e85a1b3aee896663eccf782a2d3fec80ed",
+      "direct_ns": 60183,
+      "mcp_ns": 942565,
+      "action_digest": "sha256:0e8c297d496a98968ed1f77153a3f6f2fb287a2dcec8eea8fea5e10be2f2794e",
+      "ledger_head": "f7127bc139f64d51bca931d5f5f50a19abf70ec0dee3b05191ad3524ed146aa2"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "4320b83980dec66b9e404a555b249c0985d045c0d00246ee9ae448dfb9047037",
+      "result_sha256": "2b7e52a07e8a5e11d4346fe0f8a44438b292ac2b4153d57998e41df8611bcb8b",
+      "direct_ns": 12381,
+      "mcp_ns": 1026889,
+      "action_digest": "sha256:7ed0bdedabc1ee055bb47cf6346398139c499091e4d08c33ca94df73322756d8",
+      "ledger_head": "bcc0374b2db562aa765dd9f8b245ebf51640ae33fade567a1c4c8a6f5c4bcd7e"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "57948ad5722851a841514cce18c372cef803af7dca2a13e2f3453fa7cd5b1a12",
+      "result_sha256": "78b4d24c0f3602b84cc070133da1995ffd8e362898745112ec46b456907afcd5",
+      "direct_ns": 15441,
+      "mcp_ns": 693142,
+      "action_digest": "sha256:ca80ac1f8c2b02b67ed2511b500c4a7e13f7245451a440c1005567f743d58905",
+      "ledger_head": "c6816cd90e4729a6b5c124217ba2b86d190da54c35888910ffbebe6c6c973a27"
+    },
+    {
+      "case_id": "packing_a",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "3c7ef199678720173eb03d2f5c96bf395f627e6aae192108917aa0c2231a710c",
+      "result_sha256": "fcd9e2f8b509b746a9c25c6568912155b868c92fa2596ce6efef9a879eb9e892",
+      "direct_ns": 14371,
+      "mcp_ns": 727394,
+      "action_digest": "sha256:2f551a83b92a73c8927f79e3a2b4aead3dbe9609d511b09d05bd21e6389c1c69",
+      "ledger_head": "1ee091a96d3bdc0549067ca5da3ded61d4c6e759037832131075d397b01b2d61"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "6770890f4d90083ae8c6ae8127cc22b6a821fcf4032522452f47a896d2d82cfb",
+      "result_sha256": "f42e71d36706dc6ef6825837f428e963d3ed9b46eb78ddf88b817a7f4e4106d3",
+      "direct_ns": 50003,
+      "mcp_ns": 23377551,
+      "action_digest": "sha256:35067a5e71f5d5b398f33fecc8348d2efccc34fe7cba26427c504120986eaaa6",
+      "ledger_head": "c06fd66ed7eab7feb49feec6b93a1ced2a03f1c518d24dd7e6167bc4155913cb"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "20e9898d0b2c03e644ff8f25dcb1ea6f61446996dc9a2f21bc9e6fd6d0d71542",
+      "result_sha256": "2f74b3a443bb6cddd41da988b0599481b887031ee65b7566878b09ec0e2ce166",
+      "direct_ns": 16731,
+      "mcp_ns": 947055,
+      "action_digest": "sha256:66c19dc7f1e19bb14377c7f04b310ca9b71f58bd8ca292de0973cfa16970c67b",
+      "ledger_head": "5e7bcf4199ad19b9693033958cfca4891e7850177cb0a2483bce3445074f83fa"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "a5ec59ae4165039093554913bb288cceec38e96a8daa6d162fc6b073bc12edb0",
+      "result_sha256": "4c4d8a7de62d481d78e94e77988b12170138e1cacbd1356faf390f634c3ba72f",
+      "direct_ns": 12321,
+      "mcp_ns": 634430,
+      "action_digest": "sha256:f3af50fa31a65ab69c7f84db0890bc8ea3140ba1ee22d003a8f2c32637e575e5",
+      "ledger_head": "2576aa4c2c8950fb8c045c9ee6d3166001b37a7c5ab9b69c17576ae879813923"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "5319ef396756e575d30be2a5c2a95816d7c8f2f237361969bd7c8bd47d193de5",
+      "result_sha256": "f090b9eee0ffed96be954fb03ef1ea000678a639cce6d1f703eb1760b958153d",
+      "direct_ns": 16521,
+      "mcp_ns": 616689,
+      "action_digest": "sha256:aaf698b9768b59dbb14bf1290d7756962f8dfc908c50ae46a051def73a2b0902",
+      "ledger_head": "2c2110c04efe7ec3a052b2cb723e0e341712adc1a5a836bc1ab095678ee86558"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "0cfb9c60019241b4803d55d170f8441e3c7ed82462b4b8a8c8a46242f89c6ae9",
+      "result_sha256": "5e195cc05487e249fa57c4783ce390b1772963ba1320d287071e3eb01d8c7486",
+      "direct_ns": 44022,
+      "mcp_ns": 511364,
+      "action_digest": "sha256:db92c312598ad7bcdbab372aac9ed08915458fd608b161f0e3c0932a5e55fdde",
+      "ledger_head": "a8f6dea115335351453bf0816032c7aac8cc9dcbbd780332f2c1f554c26008bc"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "20e9898d0b2c03e644ff8f25dcb1ea6f61446996dc9a2f21bc9e6fd6d0d71542",
+      "result_sha256": "2f74b3a443bb6cddd41da988b0599481b887031ee65b7566878b09ec0e2ce166",
+      "direct_ns": 9711,
+      "mcp_ns": 495864,
+      "action_digest": "sha256:b2b1b753f0c858667ee4a74212460f9486bc1043ec477b6fccc423f66d7fc14c",
+      "ledger_head": "5761c023806485acb1b3a0aeec5ca491f038e0d868cc34a2aa8986cd10f98962"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "a5ec59ae4165039093554913bb288cceec38e96a8daa6d162fc6b073bc12edb0",
+      "result_sha256": "4c4d8a7de62d481d78e94e77988b12170138e1cacbd1356faf390f634c3ba72f",
+      "direct_ns": 9871,
+      "mcp_ns": 494033,
+      "action_digest": "sha256:3995d02697c5cc24fb0773bc4b12ba3aa5ac42dd1e60f8d682add2642ca6829c",
+      "ledger_head": "b66fc3e1c1999037a5f7cdf20768d0f63a51a7fb614887a3c6b0f66187c996a8"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "b9ff4c4ba77dac439c7370e3b95c216eef0139827273f2a13d34eaa94e79187e",
+      "result_sha256": "5a1efedf0031b8c67b2c90d24e85025a495b54a1dfa97401fb0b06ba9d8701ef",
+      "direct_ns": 50422,
+      "mcp_ns": 466452,
+      "action_digest": "sha256:cff4e80530816c5abd8bb992e4bb3df8b7702768e8546e70c374fd13f1819cba",
+      "ledger_head": "bf831cbd5dd75ca520c706a383193a2fc328988bc0cbf8c718425a27cd138c95"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "f18ec3380f8a8f1964f7fbadb37999f115187bfdd0540f5fb6facf1d3c163cc6",
+      "result_sha256": "deaad98d87cf7b131556d0958f9b8a8ec5d206302416412e63459e9df657e7fa",
+      "direct_ns": 9340,
+      "mcp_ns": 414669,
+      "action_digest": "sha256:616579364168ea6247bcab38c501d2f841be935981b7b4b7f67299880a03f955",
+      "ledger_head": "502588cb165187a35b616a36299f78525b10655e180e57a534b9799c83c32e94"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "a5ec59ae4165039093554913bb288cceec38e96a8daa6d162fc6b073bc12edb0",
+      "result_sha256": "4c4d8a7de62d481d78e94e77988b12170138e1cacbd1356faf390f634c3ba72f",
+      "direct_ns": 8610,
+      "mcp_ns": 408759,
+      "action_digest": "sha256:f81150f85ad4228282d11e64854898165373ed47b0c9f84bcb25fba24b992239",
+      "ledger_head": "11ae79d59ba9c860283bab06d083d553b59736205f462c29588f00915af2c93a"
+    },
+    {
+      "case_id": "packing_b",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "5319ef396756e575d30be2a5c2a95816d7c8f2f237361969bd7c8bd47d193de5",
+      "result_sha256": "f090b9eee0ffed96be954fb03ef1ea000678a639cce6d1f703eb1760b958153d",
+      "direct_ns": 9231,
+      "mcp_ns": 448181,
+      "action_digest": "sha256:0d71e5eb0083c3dfb447ff4d316a41fdda11d52499a5392dc72adf32769d5e2b",
+      "ledger_head": "c2469298b8f6891c6af85eb56f7bf183b33558f5875a144476ab4ee3f4f2cb58"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "5dbf397faca8c64aa66731f43dc0b9137dde84b71d40d2f905609f3e4a0f0afe",
+      "result_sha256": "65f4d8e0c4cfb51a000589e5feb47b85303d1d85c0600303c2c6967f7c90f590",
+      "direct_ns": 50952,
+      "mcp_ns": 26062887,
+      "action_digest": "sha256:6bee0bb282e119e7ec80acf76e7430269137b45a0104cc312f714785404c00f6",
+      "ledger_head": "9b154fc91b4c58785ac47d2d3c44de2b1165b822b57cfd5e0d3e9d7723a92d27"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "51a0381c1d191993d05002054753acd8b96b0e874245db7a2906fe4b4572f1c3",
+      "result_sha256": "65f4d8e0c4cfb51a000589e5feb47b85303d1d85c0600303c2c6967f7c90f590",
+      "direct_ns": 21852,
+      "mcp_ns": 1245759,
+      "action_digest": "sha256:1fc88943127d077207e0cea110210b82ac02a5da5e8e7377e7b42f2a3546b772",
+      "ledger_head": "4ba1a7246f90e68b18ed339697be8250d24f0acf81b3ee0375f16be59d845897"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "6dfeef0ec58178dc87dd51dea5f9becb29fe3f3f44d0145e332caf46c8cba413",
+      "result_sha256": "0dadf9e595d8751dee9d7e167827a7783ec0bdb283d97c73029ff4362d7fa7c6",
+      "direct_ns": 71223,
+      "mcp_ns": 1369095,
+      "action_digest": "sha256:ed7329297b213fb43c9effcee651f49cd55b54bb4ec07419b1d574adb7e4eee6",
+      "ledger_head": "153acd273cfe7404b4307c1e5e53f6991b1294d9559f09b6a6daa89925abfcb5"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "569df7fbaaa353612867bfab36adb7f5053f7a3d30b48f5f6d37aa7a0a6f5a22",
+      "result_sha256": "0615944e39d0c2cc62cb0de266cd80ecc22e449eabeb01c59019b7763c5bb49b",
+      "direct_ns": 24021,
+      "mcp_ns": 1053960,
+      "action_digest": "sha256:41e9c9564738002fb15382e43ad38badf2fa1d80170718086e1ba22a453bf203",
+      "ledger_head": "450eeed10f7e99bf747cbabaf5f554408ef1b0abb6884bae44717806882d11db"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "51a0381c1d191993d05002054753acd8b96b0e874245db7a2906fe4b4572f1c3",
+      "result_sha256": "65f4d8e0c4cfb51a000589e5feb47b85303d1d85c0600303c2c6967f7c90f590",
+      "direct_ns": 21601,
+      "mcp_ns": 813549,
+      "action_digest": "sha256:fc8d35bc259b9905b13d24d0f19b157c1bac0ef01be634fb1c26635c3382d9bc",
+      "ledger_head": "36d6df27d0391283cf0db3e744d78a36c8b6286b3b2ee326bbeb69a9790c4224"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "3740d22c301f3df483523c25eafd7705e8c1f0e53c8de92f31946caed047bd1a",
+      "result_sha256": "2a602757b25e774e9836f362d01401470ed300aa43dbccad0f9b2a60c30f1555",
+      "direct_ns": 19591,
+      "mcp_ns": 904663,
+      "action_digest": "sha256:deeaea0c79ae0fea85509aff7ef12e88eb56b874264d46077df87e3b5e31a351",
+      "ledger_head": "0569b768be2f333d9f58cd4797727fc8a9fb4124854f9a660f33cc68e427758e"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "d0d6ed517cfafa059d4767eaf7e5a3d63ca46944b15210c9ca5686b6d704e8c6",
+      "result_sha256": "9c9a3336d715f984b803242d6a0501323363d44e4193f831cab5dcd84342a00a",
+      "direct_ns": 60863,
+      "mcp_ns": 1057700,
+      "action_digest": "sha256:a1a2e85134331004a69d621fc0854d1108cc68449c35bc7ed35825002846d988",
+      "ledger_head": "5ea4e675adec55adb70af665f02df119e171d39e944d016abd775b5562de53d8"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "569df7fbaaa353612867bfab36adb7f5053f7a3d30b48f5f6d37aa7a0a6f5a22",
+      "result_sha256": "0615944e39d0c2cc62cb0de266cd80ecc22e449eabeb01c59019b7763c5bb49b",
+      "direct_ns": 18060,
+      "mcp_ns": 965906,
+      "action_digest": "sha256:657dfcd32ca41756fa93d61d140326d1b1420fa9b7a8ecc43bd670592d5cfcb0",
+      "ledger_head": "49affc38ea37725cebc50ce40a8dc0f9f02f7bb0003e7f9b9ffdd394b917ed1a"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "aeb0a393ba81349d7ddd6472472d169c1085b081783a9a15000e7d2f120bf567",
+      "result_sha256": "db372cbfe4be7e83a9bdc9e9d0e3d2ab8fac5a28d116ee64cc3cefd79a67c64f",
+      "direct_ns": 16341,
+      "mcp_ns": 1403886,
+      "action_digest": "sha256:f7d98555218e1d88a1f52d9082078ecce6ef96d39991cf9dac5a17627a5c7678",
+      "ledger_head": "ceef0d321474d3636a933a3c376d3e5830f864d75ace0a82c6d49bd571b88489"
+    },
+    {
+      "case_id": "renewal_a",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "51a0381c1d191993d05002054753acd8b96b0e874245db7a2906fe4b4572f1c3",
+      "result_sha256": "65f4d8e0c4cfb51a000589e5feb47b85303d1d85c0600303c2c6967f7c90f590",
+      "direct_ns": 14170,
+      "mcp_ns": 1272710,
+      "action_digest": "sha256:379ff57a5084278a249b7e6a9effa1ee52f0ec4cd106387a4c1945ae2eaf6996",
+      "ledger_head": "f83f6655e42986e289e79aef8e0a64e411467aa15c04a58ca781224617a892c7"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "7a4f540b6f51493d49acbb944308fb23f2b0e6bf6509264366e1e28c92b31623",
+      "result_sha256": "c628285178bef986ff3c0b557acde68261307c7d3efa34b8a3c6f4e361b3884b",
+      "direct_ns": 67903,
+      "mcp_ns": 26734699,
+      "action_digest": "sha256:241ff16ad97ffb820dd1c38315238d7dc4fc971379fb472335bf17635b5ed309",
+      "ledger_head": "5406d19c7e6529fdd457a70f4f362b9ed86a838e699f39ddd1eb2464fcfcb508"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "51499e9e99d947268dcf77a8245f6d21de9e979a869cc7811c3a6cdd94a5e034",
+      "result_sha256": "c628285178bef986ff3c0b557acde68261307c7d3efa34b8a3c6f4e361b3884b",
+      "direct_ns": 20291,
+      "mcp_ns": 1589495,
+      "action_digest": "sha256:22e7c206ab974a27f49bb9b682fab96cd3e2e453c937f9fec35dda03e1bb0fc6",
+      "ledger_head": "0e69b0bec577bf4840190dba5dc38fe669b25bc873126bd0026e8911df561786"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "8d4f4ca9e0e350a37933a2e013cdeb309396f75015115b826a7c2e299a16a167",
+      "result_sha256": "fb78c6f98f87f68cade2b9551dcf39fd4656f836c30e7d0756e2e0ae206cd4fc",
+      "direct_ns": 74294,
+      "mcp_ns": 1438178,
+      "action_digest": "sha256:822bdd2c63b97551780b8e266ab87c4ad7c8091d361dd86fb10eb1f061337695",
+      "ledger_head": "00644b72d1cb8cad7713a28eb048b9fd1e9ba74f41e283dc602e24663686c232"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "a5f0e946ebfe984f3a1cefa3483cd4e459d3a992b77d4afbcdd83495e1ee17a0",
+      "result_sha256": "2eb4c2ff2e84222357b823c525b4e7a5589408de7ff09acdb04412ee7203ec69",
+      "direct_ns": 15600,
+      "mcp_ns": 1305392,
+      "action_digest": "sha256:6ca8a9b4256646d609bd4bb9e37cefc859cf7924721c5087dc970ab2895030c2",
+      "ledger_head": "8245e9c3a27b0ca74c1671ad719f109a2fbe1e5013f99b8581dac3e19a15f210"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "51499e9e99d947268dcf77a8245f6d21de9e979a869cc7811c3a6cdd94a5e034",
+      "result_sha256": "c628285178bef986ff3c0b557acde68261307c7d3efa34b8a3c6f4e361b3884b",
+      "direct_ns": 18661,
+      "mcp_ns": 1349663,
+      "action_digest": "sha256:cb454bb3916661d1dde7c274f67ad185cfff9802a825c7c48cbad16a946b7375",
+      "ledger_head": "cc858f3bd2a0af6a9044a432b754bb7b51ec3eb4fc91cdd55e06001c49080ed9"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "6ab2899a3f2a0bbdc6338e5156a28decf48d4d7d740ea415bc275915e388a3bd",
+      "result_sha256": "86a577ab17428e45c2caa4fb627531801af8435ccd62f4c8ff8d8550caff2a01",
+      "direct_ns": 26382,
+      "mcp_ns": 1135324,
+      "action_digest": "sha256:7ec9a96dac7a887c0f2d1f923f5b584f35746e7931f7e089d0dee9996745d4b2",
+      "ledger_head": "f1410f57f5cf4066b17a14ef91299b750f15d7c2c8d75df2741680e2f7c7e328"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "8bb5039279b0183009e525f529496a48410f3be14d14eeda12b14ba59d301e36",
+      "result_sha256": "3dabe99e01ab89c383df535da67892a536c52d28c755476f9fa8bf510e8db513",
+      "direct_ns": 62403,
+      "mcp_ns": 1955672,
+      "action_digest": "sha256:77507f6f52d55b0d43a958a0743be8e08c34c1c2cc8ce74ceffb1382f86b7aa9",
+      "ledger_head": "e07929cb00108a3f3feabfe186d9490f162b6f8ec0f1bd7f76e82e817d0217d5"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "a5f0e946ebfe984f3a1cefa3483cd4e459d3a992b77d4afbcdd83495e1ee17a0",
+      "result_sha256": "2eb4c2ff2e84222357b823c525b4e7a5589408de7ff09acdb04412ee7203ec69",
+      "direct_ns": 15790,
+      "mcp_ns": 1011618,
+      "action_digest": "sha256:45c24ca540f011e733ea9cec835a8e1f161159a470fefcca6874a0c07cb4f187",
+      "ledger_head": "5d3bf9f61325a23a500190fa2d7c9e0f38bc509348f6ea3150b82c3ff980eb72"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "7f33ddfe1ac64953050b4efcc164ac8bb7c8691a6d63b52f82ac43d0c90445b3",
+      "result_sha256": "9c97014916ebf8605c3e06b3c7de21a61daa3db6afb65ee5e1e3160bc60795b9",
+      "direct_ns": 14511,
+      "mcp_ns": 1340163,
+      "action_digest": "sha256:503af70432d219215b5333caaa651a91f49b1c31910acc7d3702f20e61614982",
+      "ledger_head": "d4b08b6b0028bfa051aed774fd1532cd071540a3141d13e9d4dab6eb8426fa8d"
+    },
+    {
+      "case_id": "renewal_b",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "51499e9e99d947268dcf77a8245f6d21de9e979a869cc7811c3a6cdd94a5e034",
+      "result_sha256": "c628285178bef986ff3c0b557acde68261307c7d3efa34b8a3c6f4e361b3884b",
+      "direct_ns": 14520,
+      "mcp_ns": 997827,
+      "action_digest": "sha256:97ff9c08e7a88b06db3bfc232b460b8bc1278d1da08611b3963682de3438ab60",
+      "ledger_head": "a8d1e53c38da8c995bf84b7b805116f46891090845a3051ecad501428c8affe1"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "d618d9b7c00aca85e483751a54e6142025f8fe4c2e2599eef60ef7f1eefb257e",
+      "result_sha256": "af074c5437279843b1a62c249e282ac468ac84f6a306a10adca2779ea4b68c2c",
+      "direct_ns": 61143,
+      "mcp_ns": 29654276,
+      "action_digest": "sha256:27f62c168838a76a5b9b6b6b87596f4d3ee0d7a4842209c974ea0e5b07dbb628",
+      "ledger_head": "be84e28d8f5064e4e16e8c21c6d139c1664036690bcbe35fc874d57094b6b6a6"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "57885b8da4ec3604f2cc76bee98bb740e6ddb2a5cd5a6de9b70612b0dffe0905",
+      "result_sha256": "af074c5437279843b1a62c249e282ac468ac84f6a306a10adca2779ea4b68c2c",
+      "direct_ns": 14281,
+      "mcp_ns": 1058309,
+      "action_digest": "sha256:7539fd89fca11dea8c7e043ec892b8411a8cbfa0b8f4536e65d103775692322c",
+      "ledger_head": "0a1e6aabbf7bd596109760a4d547560d21f98c1060257112d5d1a574b55f7d53"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "ad621bbec444acbf10261bdc8c18ac28afa611e41e5f05268beeb025b88666c7",
+      "result_sha256": "458bc61b72d009851dd761f5ee58fb6c7968fe8faf4eb84243d102619457fed6",
+      "direct_ns": 77204,
+      "mcp_ns": 1306862,
+      "action_digest": "sha256:763d8e3c57341e7767fff5f162a99a101a34f5f211a09985550ac52db0147717",
+      "ledger_head": "0d08b6ec690f43d9176bf7536bd3956ce9ea6d515dd407d7957166f4f1c74fdb"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "bb1009cb29fac8f87b8bc539ddb6abbe0b01a49b4a2c009b3df671a889cf8e33",
+      "result_sha256": "f549e7cd7811cccd164d6adf3b7ef77410b239810a95940a9c7b1ad4d8ddc685",
+      "direct_ns": 34571,
+      "mcp_ns": 1043589,
+      "action_digest": "sha256:9012560d97af52842b37de6a6fc740341d90b9b092f363d749f0af408cbec181",
+      "ledger_head": "f361447274ec70a7f9cba7ab5de172fb91999596bfa629a6402efe654f13df46"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "08711b716e7cfc67027be5e8dd87e272eaad01017fe43321ec1109e428188c37",
+      "result_sha256": "a4fe869f9073c60bd9c9ea133ab611577deb19956cd77d9e4cbdbabf39c87447",
+      "direct_ns": 16171,
+      "mcp_ns": 1335433,
+      "action_digest": "sha256:f1d060c1212b05dca87e85f143b28f0ab15d34f9425d1d34309293bdb855ba6d",
+      "ledger_head": "e2a9ae0c55beffca6eebb900a7cde8753089b2473aef04926ef82661feed0051"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "57885b8da4ec3604f2cc76bee98bb740e6ddb2a5cd5a6de9b70612b0dffe0905",
+      "result_sha256": "af074c5437279843b1a62c249e282ac468ac84f6a306a10adca2779ea4b68c2c",
+      "direct_ns": 26982,
+      "mcp_ns": 1076151,
+      "action_digest": "sha256:f238994cf78a39adf309ab4c89a150a58bf0b56eeadd085399db5adea4026df4",
+      "ledger_head": "d19a06c54cdc8ea7667bf5caefe31db3db22f8c286408dac622f50b28c479eb0"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "8352dd7641f36b3e4ff1be5e8e6768509b8e1db929f42c15c6765a56f7617615",
+      "result_sha256": "5e20c767cadbe7745a305984d8f03248f72bc7ba5c03a2a569081a9cfe6bffc9",
+      "direct_ns": 65563,
+      "mcp_ns": 983317,
+      "action_digest": "sha256:9dea739eb9271c119e8b97649102bb9f1b9179da51dc7cba475839952b10acf0",
+      "ledger_head": "6d1d480bedfec10cb3c9e42d593a9fdad26c0eeae4f5c9ba2d05424a602bb908"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "bb1009cb29fac8f87b8bc539ddb6abbe0b01a49b4a2c009b3df671a889cf8e33",
+      "result_sha256": "f549e7cd7811cccd164d6adf3b7ef77410b239810a95940a9c7b1ad4d8ddc685",
+      "direct_ns": 21101,
+      "mcp_ns": 1047519,
+      "action_digest": "sha256:04b984c9e6e380ccfecfdb14d79f9615f80762116b0ec1176cbab6967354b945",
+      "ledger_head": "d065bfa4136ddc029dcfbc976a1e5a935ac20745973937f40c90069b171a7f18"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "7049a06b7f91661ee5378465724fc5e93becaab9b7a755ac497f18d40bc364bc",
+      "result_sha256": "9709449ce6281292ec39c528e09ee887f4c3c1745ec7043d7f07bc7e33c8bbff",
+      "direct_ns": 16790,
+      "mcp_ns": 1164024,
+      "action_digest": "sha256:ca680a2bd2ef716dd52c053ba7924dab4baa7a15be1b756c6575cb4134ef2c85",
+      "ledger_head": "5ec43d2729674581b7975a05a3968f489beb16dff92f4d6b54372cbfb09e4215"
+    },
+    {
+      "case_id": "baggage",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "08711b716e7cfc67027be5e8dd87e272eaad01017fe43321ec1109e428188c37",
+      "result_sha256": "a4fe869f9073c60bd9c9ea133ab611577deb19956cd77d9e4cbdbabf39c87447",
+      "direct_ns": 19001,
+      "mcp_ns": 853850,
+      "action_digest": "sha256:20990918e6e3a6ce479b5bb10af8e00ee106c629cd42b29ec338e794c32f12d2",
+      "ledger_head": "3b0da5196f8bc5b463c6ab67270f62d83e180ce20935b612b79d5a7a83e4f79e"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "27bb225d6592c407471c4bc5d3e930a045689bae89514fe70790c3588a803c77",
+      "result_sha256": "6b562d584a748ac5038312a0937f814b00973948dd139d6e262c804abbe63fe3",
+      "direct_ns": 50903,
+      "mcp_ns": 24369688,
+      "action_digest": "sha256:600e74816e5c8270303aa2b869036452e4d2ecadcca8e4609ac2dacbf22c904e",
+      "ledger_head": "7a7af1f84e176b7a15bbf990b6a4e3ee7d4fc0888cccf700b6020eb8bf485be1"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "0781f4bec94fcc39c023193f7f28886fdfbc63f052fdefee751ac95154320138",
+      "result_sha256": "646c1fd6b2003c7146c713871128f4dec584174acd3693b4aad4c64d19f446a1",
+      "direct_ns": 14830,
+      "mcp_ns": 1015828,
+      "action_digest": "sha256:d1613b63a33ca12e2e8d2420ae150ee7c88e2049c0b2db592a19abf3e3a24b73",
+      "ledger_head": "b652d97920ebb82ef68eaf3ed907d4cbf9b7e3e6e62b9fb9c8914a0c556b3a93"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "affa097c893916e346216025765a4873b72a18f95904eea02bc62f7d6c06b190",
+      "result_sha256": "c95d63e10413f03ca6ca7edbb1c3b3061cc3fc843a997db8b4881d3196ead99f",
+      "direct_ns": 13221,
+      "mcp_ns": 1228798,
+      "action_digest": "sha256:8e997600ef41aec85a9f02d33b18dd292a3c3aa6b29e9ba640bb1e6e058f2ded",
+      "ledger_head": "381a5493b7a5a109f139f26b6f69db56166e0a31237410b9e6c0e83b4d3f7155"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "adfca6add44a87c3eabf7aac62020cbec954bd34f5476b54dac56f785278e612",
+      "result_sha256": "9a45f566b2a3849a39d8b3e64d9de75bd873f002d756a82b2222e2e7b6683504",
+      "direct_ns": 13370,
+      "mcp_ns": 850740,
+      "action_digest": "sha256:2205d211ff964a1a7b6fdebebd3a3953e55757b4097aa66d05979e79079e9e84",
+      "ledger_head": "9737f93a23ea4ffa57496860fa26ac028b484337ac2b55eb8499165139130a28"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "55c367f32ac95e6785bf071ab853bd940e83796ca60afe4e0f0e743688be4d0a",
+      "result_sha256": "11ec12eb0372faab358d1984298d4c5715103ed097f6b6a2e7f6985ef48eb1b3",
+      "direct_ns": 56832,
+      "mcp_ns": 732985,
+      "action_digest": "sha256:d39aa3ee5b19314e08bb0ca9bd87361fc2e850f02db9d756b75b382b417516a8",
+      "ledger_head": "3812776b3f29de4d19c35c14ed8b913cab1f18da5479f7ffebac9803b05c41b2"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "a89c1699b286becb84d02b5c3e85dcbdd9002b0f308b403e1e81bb20fabd8b24",
+      "result_sha256": "e62d517c4cf43f9a91d99971433b301c06c4b0ecfa6b75eb331f11bd68e1e4f8",
+      "direct_ns": 10901,
+      "mcp_ns": 456151,
+      "action_digest": "sha256:67bf4194aa25da18d10ee064ec5c48b44ebbb16467be748f3fddba2b3c686531",
+      "ledger_head": "61625f030209f90c06122be3162bf81f29b7f86cf290b16aadd91d2488e22d84"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "0781f4bec94fcc39c023193f7f28886fdfbc63f052fdefee751ac95154320138",
+      "result_sha256": "646c1fd6b2003c7146c713871128f4dec584174acd3693b4aad4c64d19f446a1",
+      "direct_ns": 12891,
+      "mcp_ns": 845239,
+      "action_digest": "sha256:9abedab451db13512f0baa6636efd86090d22353f1a7c2edda6d98e58d044157",
+      "ledger_head": "b2d9a63f65a88f73ae85f5e359ec9879ac7d8d3d14e1055b5d06578b413d1a94"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "89b873b4832af3ea4e81c5d8113c2ca111b1767d0b795f38327f49242a1f6226",
+      "result_sha256": "4566a4bee63d2693232a2bbcbd1a293f446eb5388d112b336cb74c62e9823918",
+      "direct_ns": 10640,
+      "mcp_ns": 685282,
+      "action_digest": "sha256:531348f71724d6364d35a07b51900d7e0ddbc4820243a36c6046c7b0d98f5505",
+      "ledger_head": "2ac3539184de380abcf418d8ea8dca614cec52a7e3587b74f6f59eb9146f23b6"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "7715c422f31b38caa0737cb863d9d39179c6e302c98f61f7c12105aa618ade8b",
+      "result_sha256": "ecc70eea2f650b1671ca1e184fd8f8ab519dfe7f82669dfee262e99f3857bc5b",
+      "direct_ns": 52712,
+      "mcp_ns": 623619,
+      "action_digest": "sha256:17f0894f7528a070289010df1a5d5dbcc5abc68c476455d3a7d0021245653446",
+      "ledger_head": "d32813e46e81375870a087bb070bd1f0c2c54a1f599b91c466791adc05417d62"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "a90049f018c33d12df523ed66b16c5cdf2c03245f8445124fd53d9efbe31a968",
+      "result_sha256": "e83896692ee956c95097eff2a87a891f5d155eec2eeed00bd19b9efb2fe1ec52",
+      "direct_ns": 10331,
+      "mcp_ns": 511914,
+      "action_digest": "sha256:5f7a0d6026288386ff7cd4949c26ceadfaf4cd8815733ce9ceb41f6ed8d4c6a7",
+      "ledger_head": "d4f7f80af95ae10525d6e7bfc34073a265bd7564f3b2f5b5434e5447b69a6264"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "a89c1699b286becb84d02b5c3e85dcbdd9002b0f308b403e1e81bb20fabd8b24",
+      "result_sha256": "e62d517c4cf43f9a91d99971433b301c06c4b0ecfa6b75eb331f11bd68e1e4f8",
+      "direct_ns": 9460,
+      "mcp_ns": 457922,
+      "action_digest": "sha256:9345f35704fead42841fb009f2bdaddfa15f9fdbca5b5dde848d4eb5b0af0988",
+      "ledger_head": "f1c9e4c19e6d70b92d812bdfe46c74e550cfb49651eae54c866d168531ff0c04"
+    },
+    {
+      "case_id": "postmark",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "adfca6add44a87c3eabf7aac62020cbec954bd34f5476b54dac56f785278e612",
+      "result_sha256": "9a45f566b2a3849a39d8b3e64d9de75bd873f002d756a82b2222e2e7b6683504",
+      "direct_ns": 10330,
+      "mcp_ns": 513584,
+      "action_digest": "sha256:9dea201774589d1cad0a8a3df703f9627ebe51a7454bf9900b0c8d678faa4f18",
+      "ledger_head": "e5b34822e303c30162affcb3c58f7c4766584fd7187ab9f2d59a8e7bb7183d0e"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "4ea5c8a716b33f535680e03ca2c4a5a9665dc30744b4dee97b36935834f4bfca",
+      "result_sha256": "9666dcd85f9c9114241f26ff1914df351f36a0964c50eb18da36f6dc60c05a43",
+      "direct_ns": 54273,
+      "mcp_ns": 26218944,
+      "action_digest": "sha256:ad9c2a7fb51f6e0bd285710141486e19df4a39e57622d0e5a442e236ad2d85ff",
+      "ledger_head": "8dc323eebdd24ce77a2dcec28c216a3c7a231f2cfcc1384c693c911f1cc0dc64"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "40865c2df3cd77d5ac769cf5ede579a1779398a89bd00e7e157aa4d58071b87b",
+      "result_sha256": "445b83e1b7dc0996067653bd6fcc0b943d780a90d8fbe28f6b4898409f445108",
+      "direct_ns": 12451,
+      "mcp_ns": 1089592,
+      "action_digest": "sha256:7bc9f8ab6e60ba275489ae89cf2d3573039695188183b9a777ee9cceaeae2674",
+      "ledger_head": "72e1466a007aec8799db7b896f6674fc7ba6cfb72561b2ad29cf9a2da65282b3"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "e608d7ea0b4479772d40a087251a960d31ed6aea6907c4e2272c7e8fb367fc86",
+      "result_sha256": "52b4c338661861fb144b9ee9d11d19a01e3e9c65b816bd4a542a109b317995cc",
+      "direct_ns": 25241,
+      "mcp_ns": 948105,
+      "action_digest": "sha256:3acbfaf8518091d97d88fc49a86696865a1836c1d54510316600f7547fbbb5e8",
+      "ledger_head": "0b047734705cf39d48cdd51c1c988c2ed2417dc69208d8e18f0aec350b9f65fc"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "b7498c6fe589832562d2ae86dc4893fe1d45287fa4b40ff2570d00e34a98dd5a",
+      "result_sha256": "2ae2a40a53a28a705d59e191d11e8bc7e880778997883d929d7d42c7003656a4",
+      "direct_ns": 59223,
+      "mcp_ns": 850750,
+      "action_digest": "sha256:1d09ff7940c9c4c0115e221abddc404ac065ae093635c474b4e568c7fdd83b3c",
+      "ledger_head": "61bdf1317b0cbfd75653da54158b3f597540e47050bf610dee527111dc92573d"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "40865c2df3cd77d5ac769cf5ede579a1779398a89bd00e7e157aa4d58071b87b",
+      "result_sha256": "445b83e1b7dc0996067653bd6fcc0b943d780a90d8fbe28f6b4898409f445108",
+      "direct_ns": 11550,
+      "mcp_ns": 864380,
+      "action_digest": "sha256:705f8ad2b6327d945231dd5032a149c10a197ed61b00e03accaa30e884affb98",
+      "ledger_head": "6d887225552702968ea601d8cc634ad01d59eb836ca6588913b3e5e1273fba35"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "e608d7ea0b4479772d40a087251a960d31ed6aea6907c4e2272c7e8fb367fc86",
+      "result_sha256": "52b4c338661861fb144b9ee9d11d19a01e3e9c65b816bd4a542a109b317995cc",
+      "direct_ns": 15450,
+      "mcp_ns": 920503,
+      "action_digest": "sha256:2ff12833c25fb14414bb371ea5bd652f8e2b30b4115092906c0f42b4e201125c",
+      "ledger_head": "30aae231b13bfa1b8d5c39dff3386159334563d60a0983268eaea3003e2bd4d2"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "350c3c6116167ab4fb22196384510ea3351de566b9e9125d33adf4ec11cb6fb2",
+      "result_sha256": "1dfabfab63f0d11b6b290fab2679af06434cff054334c6dd1c3cff62789f01b7",
+      "direct_ns": 12390,
+      "mcp_ns": 944534,
+      "action_digest": "sha256:29808b690b1130c4984ee2cab1d71fc0f02883b89678932ffcf24972b9c8e63b",
+      "ledger_head": "a2a816dc0274634a62c6b75bca4b7803f4cf46db32379eab4eec4d591358c7aa"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "5cd1222f40f4704fed463d0eb340e0bebfea488fd79649b6471f1aa6b7820cce",
+      "result_sha256": "c8fd41fb5630a16b02c73394471feaa1ad2305a37dfd1d34988d7784a7f415a4",
+      "direct_ns": 55352,
+      "mcp_ns": 932404,
+      "action_digest": "sha256:ae719aba86b6811a7a347369329d1c75f101a2f94b50c40b50fd1a05889f01f3",
+      "ledger_head": "639ade0b9f6349ddef6ad2045bf39c7dd1adedfbf9348852ef49700daa3b2cdb"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "40865c2df3cd77d5ac769cf5ede579a1779398a89bd00e7e157aa4d58071b87b",
+      "result_sha256": "445b83e1b7dc0996067653bd6fcc0b943d780a90d8fbe28f6b4898409f445108",
+      "direct_ns": 20371,
+      "mcp_ns": 919923,
+      "action_digest": "sha256:9b4f35e86bfbafa1617e2158478ccada9fdec8f2ed8db794a936c84c03162d26",
+      "ledger_head": "49a5041371f0d891ab5876a38eac36b2e4245069243986d21b65299f98a114d6"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "e608d7ea0b4479772d40a087251a960d31ed6aea6907c4e2272c7e8fb367fc86",
+      "result_sha256": "52b4c338661861fb144b9ee9d11d19a01e3e9c65b816bd4a542a109b317995cc",
+      "direct_ns": 14131,
+      "mcp_ns": 901652,
+      "action_digest": "sha256:e0846331a245326ed0f8cb00a1f3e2e2bbfd9fcb25bd820bb6ae466eadf501ef",
+      "ledger_head": "efc90cadb906e4638c2d8eded95d41ef33ba0b1715066e17194f9e27946e56b1"
+    },
+    {
+      "case_id": "timesheet",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "10790731670a15d199fc3b395e6852ea466662d09bcfb4848d527000a2fcc39f",
+      "result_sha256": "87deeedf929016977cef5bad590c1cc6c877da0e5eff49d6430b3d59f1faf407",
+      "direct_ns": 15901,
+      "mcp_ns": 964026,
+      "action_digest": "sha256:dd6d9e02a671c12a3a42c3f60bb48348aa0122870c335d10595f8d304512f2d5",
+      "ledger_head": "8c121ff0001ccf929e0694e383ea4466d658cd7b3e2df3e9b90e09621ac1663d"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "836d13013265f16d6cc2071eae20d15ef6b9bdae34d2f815088efada6799f16e",
+      "result_sha256": "8fb7ea14ef556770982dc1234ff579faedb646253698643d25925ee5fdb9a087",
+      "direct_ns": 43022,
+      "mcp_ns": 23753408,
+      "action_digest": "sha256:8c8fc0cd7b61db465cc1440f729d381a8010cf78983d55c77b4be9c6df005afe",
+      "ledger_head": "807cbdbb2cf51ecbc775c47f165de0069948d56c548eed24547552183ed9f250"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "da2f1a1e736478c4fe33a515085ddb8a8c3c87b83e5299f9616602b69ff17678",
+      "result_sha256": "8fb7ea14ef556770982dc1234ff579faedb646253698643d25925ee5fdb9a087",
+      "direct_ns": 13270,
+      "mcp_ns": 902382,
+      "action_digest": "sha256:3d0b15742aaab0060b3b3d514f92d2e8f4037a8a46becde164d66db470ae9ed1",
+      "ledger_head": "b0134db572ea1842e8b2c17e45d2a0d22acf4840e0ed20b0f8a32a9ba1aa530a"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "7a046ad7fc75f5ef424e25caf32d8e10f2e4b5ce6f746a29a22db83912560c7b",
+      "result_sha256": "c5c3dea30baa253f86febf927ee65fd7001430c6c4dd068530421dc21221c015",
+      "direct_ns": 61453,
+      "mcp_ns": 759326,
+      "action_digest": "sha256:631d35da113a7ca58f54b725619bae299eee7ddfb3cb5c55a4c08ca949bb07e2",
+      "ledger_head": "55aefe4a9bf7588f16109fed8739dc12026616410becbe820ec369ad24641dca"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "c1af260429f6a8b1494944ac5d60a45f8c6ee6ca9cd4fe9b18a9773a5f1440a2",
+      "result_sha256": "6cb4855eead99489c212217cb30d28f7f3209ad3699ce5b301672aa93bf09ddb",
+      "direct_ns": 11421,
+      "mcp_ns": 673722,
+      "action_digest": "sha256:9f04803129d45f76ff54cfb664f8144418b80c804065b36cfa1b851d453ecd86",
+      "ledger_head": "e7b948e5623c78da0ff94879e720bbb5fdeadec482558db40d7c658a0c88b01b"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "8d7ae227a6ad0560f1d9bf6630401ae91e14e9358de46d31730c6170f6559e1a",
+      "result_sha256": "735d18a901d3ccbf3d8221095c33398d0446c72fcf4f7c84a009e33dd2a2aac0",
+      "direct_ns": 13810,
+      "mcp_ns": 638360,
+      "action_digest": "sha256:49c60596cb1584702e452625628a85d9de4f52c54b5027fcbca2828f5a862047",
+      "ledger_head": "ad8ea45ccd2d81832aa79c3b2ade60826d5a70893418b0d5092e6ce29fb56f24"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "da2f1a1e736478c4fe33a515085ddb8a8c3c87b83e5299f9616602b69ff17678",
+      "result_sha256": "8fb7ea14ef556770982dc1234ff579faedb646253698643d25925ee5fdb9a087",
+      "direct_ns": 13970,
+      "mcp_ns": 757905,
+      "action_digest": "sha256:ce5e93124245ccc6e13f0aacd008efa3da9b7aba348ff3481e39056cba0c748a",
+      "ledger_head": "374aea4df5ce4afd8358a6bcd2efbbdb294b157206bd7aef1470a327790e2b22"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "1d65c1afec2e7b6bf9e73e8aa680bdf50e399b5be4a62e10a0bc378b18b9a02f",
+      "result_sha256": "56221c1ff7a9336e1256ac483cf4cf0fb1db4a3eda500718a0f688de06087862",
+      "direct_ns": 50462,
+      "mcp_ns": 743365,
+      "action_digest": "sha256:fab1aa7556c7cdf719b6efce82c7a62fedf470644de47e045f5bf6327630fdb7",
+      "ledger_head": "d91e8415f88b821e58c05651273d09fc04fb66ed38f4cba1d4dbd8ecead4ee26"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "c1af260429f6a8b1494944ac5d60a45f8c6ee6ca9cd4fe9b18a9773a5f1440a2",
+      "result_sha256": "6cb4855eead99489c212217cb30d28f7f3209ad3699ce5b301672aa93bf09ddb",
+      "direct_ns": 11510,
+      "mcp_ns": 641340,
+      "action_digest": "sha256:0026ef6e87f821ffd812db78a465004e440828ded9dbf6ea3e1674007814d25b",
+      "ledger_head": "e0d77d43e6494013c162471a9350459e2eca6f95bac61c6deebbaa18ffaa8697"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "da2f1a1e736478c4fe33a515085ddb8a8c3c87b83e5299f9616602b69ff17678",
+      "result_sha256": "8fb7ea14ef556770982dc1234ff579faedb646253698643d25925ee5fdb9a087",
+      "direct_ns": 11251,
+      "mcp_ns": 651481,
+      "action_digest": "sha256:b5782d777e7208900274d3e7bfcabc53e8dfd54035311fb2f231b4d73db18590",
+      "ledger_head": "97bab2285f00129d6a152df770aa8b7e6691173fbb7270c4ba504be6a568b6cb"
+    },
+    {
+      "case_id": "yard",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "8d7ae227a6ad0560f1d9bf6630401ae91e14e9358de46d31730c6170f6559e1a",
+      "result_sha256": "735d18a901d3ccbf3d8221095c33398d0446c72fcf4f7c84a009e33dd2a2aac0",
+      "direct_ns": 11371,
+      "mcp_ns": 679472,
+      "action_digest": "sha256:5287e0067881515382391a25d5f756abf8e73fb53182c072e39ed48fa18c0fc5",
+      "ledger_head": "5624b38483052d9c92afae666763eb01922499d7741b91f82f031eb52994e56d"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "f92ca557b6df259d06b6b5ee165b89718a047e0131f96f288fe0ad8dd7d5306d",
+      "result_sha256": "76c765b1a526b9ed0820402caedfd97d86caac0e916d23c6df716fdb077c1460",
+      "direct_ns": 68523,
+      "mcp_ns": 24463192,
+      "action_digest": "sha256:54f8578d7457389621d8b9ef290a5e8c1f4a53c13417510d66a584fa22445afd",
+      "ledger_head": "33926751e5540ab6be32dbb1e039a41603ab26d9c9abc05ba590daa532aaead3"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "7a26a8ddf358d80f68b146abbcbec82fb1979a7c4f06552e767a4195aa5ed673",
+      "result_sha256": "c33dc692d55fdce40fda57484193237fe77b9a897368ab3b029798a35de90710",
+      "direct_ns": 14431,
+      "mcp_ns": 664632,
+      "action_digest": "sha256:2c15481dac2801fd4d7582831d3de3cf48af136e6e78b5f14b4f51c3f5f664eb",
+      "ledger_head": "1491836634389ff9b25b0b8e811ecca82218e3f391bf1ac7e710379eaa511266"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "5d9c68b1ccf9b5038ea2be1ed062844ad0ad62ef38db3f5a4d9d93df18d42dc3",
+      "result_sha256": "1707f60ca9aa9847305e5455e6e2cca6034b7c2dd947ddb9ad426038b1cdb184",
+      "direct_ns": 10281,
+      "mcp_ns": 743055,
+      "action_digest": "sha256:5dff4131fb8bee3e965a583cd792084ef49d4a8277a1af1564931f71d4ee13be",
+      "ledger_head": "6efbd6f2864067e2caef78e7a8e8493487a3a62538ecf7f8c0d677b9fb0e75e5"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "e543242bc39ac00aa9d11a56b65920a24e43fa402333192645f51592d8afd28b",
+      "result_sha256": "c7d1d03a9c85adfcabd5c04ea5f3cf5ee540f1839c7ba4c33138216a592cc3ce",
+      "direct_ns": 13371,
+      "mcp_ns": 857680,
+      "action_digest": "sha256:8e8c0a0f9bdf1cd62f0ac7669faf1268c4f4199b2a22e8166ddadaf3e3098de3",
+      "ledger_head": "534c43ee1fedb3ae5183c21abe23474cc3ab70af21f7edd158639fc1b4e6cc55"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "6ed1722a1a44decc3767c0fd50ccfacac68181d99a00878a52116de85a0e8dcd",
+      "result_sha256": "9d4a854700762e714567af74f075be1e1c71f0a28dbec16a91773b9b5e023aa7",
+      "direct_ns": 60793,
+      "mcp_ns": 1125903,
+      "action_digest": "sha256:d531ed2c890bcd137649ce43029308b855105675c90b3c5bd2e86eba39c08ad8",
+      "ledger_head": "5bd1d883c0720edc2ba1e931f2315c585038854fac04fd71eddb5eb9f3f25265"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "c50a34e69ce61ee31a832e7061be94974120561c31729138c74b271123d2b2d3",
+      "result_sha256": "dd145e088e6664740695ecbfe9b8998ab3affb44b0cfc9648aa9db6a81af0dd4",
+      "direct_ns": 22801,
+      "mcp_ns": 1027588,
+      "action_digest": "sha256:2ecaac9cec6aa40c3263d341f99ec4e66c3586daf22abec5f64a6258d9515835",
+      "ledger_head": "90699bfd5cae6cb81951f7e7946c676ec507b833236e60a65c580497b34e8c36"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "7a26a8ddf358d80f68b146abbcbec82fb1979a7c4f06552e767a4195aa5ed673",
+      "result_sha256": "c33dc692d55fdce40fda57484193237fe77b9a897368ab3b029798a35de90710",
+      "direct_ns": 13990,
+      "mcp_ns": 819779,
+      "action_digest": "sha256:e6bbadddecaedd71607f26987fc1d711f5a041150e8524dfc168918ef40a5954",
+      "ledger_head": "664554d91750f800f1798b0e50ec0af3597474a11ad96cf677ba6585390fdd5c"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "8b7e613913aeb0c6c3462629861e2028d25398f4bdf4ffaaa529cf4d76c122b1",
+      "result_sha256": "af1847579d366850d39f49f5861a25cfabd8ffd4d030dae3b6ea029e0b0cbaaf",
+      "direct_ns": 59943,
+      "mcp_ns": 954835,
+      "action_digest": "sha256:06afaa425277990e759fddf14864f1a769149ae4878849bb804da6f27ef8f0ae",
+      "ledger_head": "3a257d7ad912438a91dfad8daa9603fd655f6ede1d863dbca33d8fc0286b2904"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "c50a34e69ce61ee31a832e7061be94974120561c31729138c74b271123d2b2d3",
+      "result_sha256": "dd145e088e6664740695ecbfe9b8998ab3affb44b0cfc9648aa9db6a81af0dd4",
+      "direct_ns": 14920,
+      "mcp_ns": 1325663,
+      "action_digest": "sha256:85bfb28caa8ad353901f56789ba2f562eab75dd8a49c49638971a2edca06bea1",
+      "ledger_head": "387b0f3fbb72f44e4cbb771cecbf8f3e60e3d7b26f03100c50967a7ee5d90550"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "b6d71a8239e65fa7d604fc1b7c002d1913cf4f13c80b26ebaffed4365237c9da",
+      "result_sha256": "5b3e77cd8f106aeb230ea0fc2a2e6f2b709c30f8fb4c1884cf4e7f90325385ef",
+      "direct_ns": 13091,
+      "mcp_ns": 733954,
+      "action_digest": "sha256:6b2a78fc6ebafdb9ba47ead2dabf7ed4b1d84bf4388ba96aee50fd3609735847",
+      "ledger_head": "8a6c9b905e6582b401fd11735177a3ff795eb69c687eb51a6187c8c6c58aa673"
+    },
+    {
+      "case_id": "thumbnail",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "7a26a8ddf358d80f68b146abbcbec82fb1979a7c4f06552e767a4195aa5ed673",
+      "result_sha256": "c33dc692d55fdce40fda57484193237fe77b9a897368ab3b029798a35de90710",
+      "direct_ns": 11701,
+      "mcp_ns": 598268,
+      "action_digest": "sha256:1e56f9a783c67fcd0998f3e91883ee6f2d7611bc2383865aea232d06020b3a14",
+      "ledger_head": "338cb907cd257b7fef80a76eed54d731f783416bf14dd0d34b3a362c849c25c3"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "path",
+      "tool": "search",
+      "arguments_sha256": "8c73b89e11f6c3c80e8e2ad34d213e2fccbdc7e4eb576656da8fedd022744525",
+      "result_sha256": "09a6429964c4a663c3a0729e511bcc82b1b3500f254a8cb8ec6d46b32dd07ccb",
+      "direct_ns": 54542,
+      "mcp_ns": 25267549,
+      "action_digest": "sha256:149921f8e2af67d55c7b966b0752aa10092be18431b5f5a06c65d138fb3c7b8b",
+      "ledger_head": "5b29e432cafab254182ed97e1ec7cfd4218db33a36234097e6e7cdcc66e87e1a"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "path",
+      "tool": "read",
+      "arguments_sha256": "afa2cdcd47869b9649f0fa75db6f000659ca813cc2ac2cc749b85dc31b8bea42",
+      "result_sha256": "09a6429964c4a663c3a0729e511bcc82b1b3500f254a8cb8ec6d46b32dd07ccb",
+      "direct_ns": 12991,
+      "mcp_ns": 902623,
+      "action_digest": "sha256:e5c6f095d505dc63e76c8e008abcf1c16bf4016e7594e415d9fd8bf3c70f3b85",
+      "ledger_head": "7ed8c49f3b638a0f4cd7e8be1c34bde0101718c1b83e6a732e70c2fec110601b"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "symbol",
+      "tool": "search",
+      "arguments_sha256": "b5d61965cd02577563bc2b35d8b9cb8f7dd3dbf9b777e9489b7951fd0cdad59d",
+      "result_sha256": "d909a08399b92f321f19ba79cdd09fb9988e5d205f004025db7568eadc744d78",
+      "direct_ns": 48472,
+      "mcp_ns": 623039,
+      "action_digest": "sha256:a93eff4012b2b9a519a231d32e57550da0cc249b88b532ab22fea7caabf3101b",
+      "ledger_head": "a955f4f035972e16e8a925d8a93dc281660dd55edc6a291e85d994d28035d2bb"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "997cb00ad4c2ed2a144fd91c2106c04c4a5192d9cf93ca078a727d1e351a7502",
+      "result_sha256": "db13f78342a464467338fb9bcddadbd70c6113a16d71c596642d51d6d1451333",
+      "direct_ns": 10431,
+      "mcp_ns": 842849,
+      "action_digest": "sha256:4ae6c85b7defb6f3941a45a5ab8153c8e9a64d7094c2163e68450fd7b0025b45",
+      "ledger_head": "b43172e5e5f17cd1df440e9e19fbdec61d8cb8d1bed33974000bae259a1a4911"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "afa2cdcd47869b9649f0fa75db6f000659ca813cc2ac2cc749b85dc31b8bea42",
+      "result_sha256": "09a6429964c4a663c3a0729e511bcc82b1b3500f254a8cb8ec6d46b32dd07ccb",
+      "direct_ns": 12191,
+      "mcp_ns": 833589,
+      "action_digest": "sha256:76283710e84927a786ffa3d81d584b812b76fd0e3c7fc64c79f1b34b1ad7416f",
+      "ledger_head": "c71e93f8d13040d0697463b2a45c336f45bdc4652534ba73c557d1032f7a06eb"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "symbol",
+      "tool": "read",
+      "arguments_sha256": "1805f84792fbd9d1a51c8a23499370a983ffc9681370a68412311bfdab88b33b",
+      "result_sha256": "0291b53ed03d5d225176f6976e58dd4538a86ad23d94140b9978482f3d86fc96",
+      "direct_ns": 11551,
+      "mcp_ns": 682852,
+      "action_digest": "sha256:d61bd583f3dfbcb857bca585c97b7221610a4b151b334ff0fd3ba19b585f0da3",
+      "ledger_head": "9ad6dac6b1429dc97c1676a565e2ed47c079cd4fc6979e06d365a1481b4842e1"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "lexical",
+      "tool": "search",
+      "arguments_sha256": "74e34fc06a19e13850fcef9704c4e3fea99842e663e3fd30d949cc7082d2f1ce",
+      "result_sha256": "25bc2027c6a4be8f8da44e348c59df9b7fd2ff5eb5c96955eaa7ed3957bcc3b1",
+      "direct_ns": 54963,
+      "mcp_ns": 705894,
+      "action_digest": "sha256:b26cbb945090b1d7a6aa87e06bcec8b3bfd29785169924cd879b9444aa66b678",
+      "ledger_head": "052c61a5f1226c7e1551935fd58e5a7c9c78a951248dc8983462d0261fcb0138"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "1805f84792fbd9d1a51c8a23499370a983ffc9681370a68412311bfdab88b33b",
+      "result_sha256": "0291b53ed03d5d225176f6976e58dd4538a86ad23d94140b9978482f3d86fc96",
+      "direct_ns": 11531,
+      "mcp_ns": 1324622,
+      "action_digest": "sha256:eb7360510acb6907f5b301c8696a71d7b11f3c9e54902cd211645b12cf4bba09",
+      "ledger_head": "ebca9b6f17153bd49a8b919c7654beb751bf725e06a0d19cb3a88dee03be7b57"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "afa2cdcd47869b9649f0fa75db6f000659ca813cc2ac2cc749b85dc31b8bea42",
+      "result_sha256": "09a6429964c4a663c3a0729e511bcc82b1b3500f254a8cb8ec6d46b32dd07ccb",
+      "direct_ns": 19831,
+      "mcp_ns": 1021748,
+      "action_digest": "sha256:d0cb1fb3669c29143f3e377d47f7ccf064788e18cd9548d9f28e1c22d23cf3ce",
+      "ledger_head": "e602c292f42a0addb3585307ea5fe2ae19ef5c78a21c937b6b896e844a685bdd"
+    },
+    {
+      "case_id": "priority",
+      "strategy": "lexical",
+      "tool": "read",
+      "arguments_sha256": "997cb00ad4c2ed2a144fd91c2106c04c4a5192d9cf93ca078a727d1e351a7502",
+      "result_sha256": "db13f78342a464467338fb9bcddadbd70c6113a16d71c596642d51d6d1451333",
+      "direct_ns": 12570,
+      "mcp_ns": 1066450,
+      "action_digest": "sha256:4826c5b1595bd57993ea9ca972eec7801027817e6aedb68e1b5892358a555a72",
+      "ledger_head": "525cd81ea3e4f5ec46f4229d19e44d983600430d87732174d4c2eb010787dd8e"
+    }
+  ],
+  "startup_ns": [
+    1388757698,
+    1216923066,
+    1319636872,
+    1601359528,
+    1482331552,
+    1341436729,
+    1308954879,
+    1345798893,
+    1251357956,
+    1189399499
+  ],
+  "metrics": {
+    "budget": {
+      "bytes": 1200,
+      "k": 3
+    },
+    "rows": [
+      {
+        "case_id": "packing_a",
+        "strategy": "fixed",
+        "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 226,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "packing_a",
+        "strategy": "path",
+        "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5cdfb532b67de81e4b516341e9a264dcf970a8aa35d1699e7fc3d60993809cfd"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5cdfb532b67de81e4b516341e9a264dcf970a8aa35d1699e7fc3d60993809cfd"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1015,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "packing_a",
+        "strategy": "symbol",
+        "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+        "ranked": 2,
+        "ranked_citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5cdfb532b67de81e4b516341e9a264dcf970a8aa35d1699e7fc3d60993809cfd"
+          }
+        ],
+        "returned": 2,
+        "citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5cdfb532b67de81e4b516341e9a264dcf970a8aa35d1699e7fc3d60993809cfd"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 737,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.5,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "packing_a",
+        "strategy": "lexical",
+        "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "f0b13580d27c584c0a47e672e1c4cadeab82d67e4df17c755151efa10ba4bd94"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5cdfb532b67de81e4b516341e9a264dcf970a8aa35d1699e7fc3d60993809cfd"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "f0b13580d27c584c0a47e672e1c4cadeab82d67e4df17c755151efa10ba4bd94"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5cdfb532b67de81e4b516341e9a264dcf970a8aa35d1699e7fc3d60993809cfd"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7332324b5e3bec61d5dc455e84b54bda412a363b6a366cdefd5c915decdcb5a2",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 994,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "packing_b",
+        "strategy": "fixed",
+        "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 226,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "packing_b",
+        "strategy": "path",
+        "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "4f608a643fa0e23abfb35adaed12755d19925d97913bc1016edb8682b3322b61"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "4f608a643fa0e23abfb35adaed12755d19925d97913bc1016edb8682b3322b61"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1016,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "packing_b",
+        "strategy": "symbol",
+        "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+        "ranked": 2,
+        "ranked_citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "4f608a643fa0e23abfb35adaed12755d19925d97913bc1016edb8682b3322b61"
+          }
+        ],
+        "returned": 2,
+        "citations": [
+          {
+            "path": "src/export.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f5047bef91d9c4401df0d50aa85dde29208b9cc6a7a380332ad5567927ab1b3"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "4f608a643fa0e23abfb35adaed12755d19925d97913bc1016edb8682b3322b61"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 738,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.5,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "packing_b",
+        "strategy": "lexical",
+        "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "f0b13580d27c584c0a47e672e1c4cadeab82d67e4df17c755151efa10ba4bd94"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "4f608a643fa0e23abfb35adaed12755d19925d97913bc1016edb8682b3322b61"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 2,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "f0b13580d27c584c0a47e672e1c4cadeab82d67e4df17c755151efa10ba4bd94"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 1,
+            "end": 1,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "4f608a643fa0e23abfb35adaed12755d19925d97913bc1016edb8682b3322b61"
+          },
+          {
+            "path": "src/packing.py",
+            "start": 3,
+            "end": 4,
+            "revision": "7efdb394711261cf9a9924feb582cd95b90eba71f808cad79bf940ad89ce94ea",
+            "sha256": "5f91be0408fb29565cda988e62e856b2af209c96cd830f1edcc12a1001bed7e6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 995,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "renewal_a",
+        "strategy": "fixed",
+        "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 240,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "renewal_a",
+        "strategy": "path",
+        "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+        "ranked": 1,
+        "ranked_citations": [
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "returned": 1,
+        "citations": [
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 511,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": 0.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "renewal_a",
+        "strategy": "symbol",
+        "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "1603a7b33867464e96a79b401cca05cdbd4836519b56d30cd35c3012f03c2536"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          },
+          {
+            "path": "src/reminders.py",
+            "start": 1,
+            "end": 1,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "73c2a9723e06ea10461be7a704a0bac3063acd9d4eb3418fb3fe34bb7c6486c1"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "1603a7b33867464e96a79b401cca05cdbd4836519b56d30cd35c3012f03c2536"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          },
+          {
+            "path": "src/reminders.py",
+            "start": 1,
+            "end": 1,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "73c2a9723e06ea10461be7a704a0bac3063acd9d4eb3418fb3fe34bb7c6486c1"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 976,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "renewal_a",
+        "strategy": "lexical",
+        "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "1603a7b33867464e96a79b401cca05cdbd4836519b56d30cd35c3012f03c2536"
+          },
+          {
+            "path": "src/retention.py",
+            "start": 1,
+            "end": 1,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "417ead9b68d27b5644c43ee15b9be37a61e845244af6f9d645561819b619de78"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "1603a7b33867464e96a79b401cca05cdbd4836519b56d30cd35c3012f03c2536"
+          },
+          {
+            "path": "src/retention.py",
+            "start": 1,
+            "end": 1,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "417ead9b68d27b5644c43ee15b9be37a61e845244af6f9d645561819b619de78"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "0162a94695e5045d9892d63fb4418cdb7efab2bd0118bd7520ed558c55302518",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 982,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "renewal_b",
+        "strategy": "fixed",
+        "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 240,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "renewal_b",
+        "strategy": "path",
+        "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+        "ranked": 1,
+        "ranked_citations": [
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "returned": 1,
+        "citations": [
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 511,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": 0.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "renewal_b",
+        "strategy": "symbol",
+        "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "75aff62c2093ba76d72b8243cd2ff949e40a1a4a50e6f2e4caa5754c97310c6b"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          },
+          {
+            "path": "src/reminders.py",
+            "start": 1,
+            "end": 1,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "73c2a9723e06ea10461be7a704a0bac3063acd9d4eb3418fb3fe34bb7c6486c1"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "75aff62c2093ba76d72b8243cd2ff949e40a1a4a50e6f2e4caa5754c97310c6b"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          },
+          {
+            "path": "src/reminders.py",
+            "start": 1,
+            "end": 1,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "73c2a9723e06ea10461be7a704a0bac3063acd9d4eb3418fb3fe34bb7c6486c1"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 976,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "renewal_b",
+        "strategy": "lexical",
+        "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "75aff62c2093ba76d72b8243cd2ff949e40a1a4a50e6f2e4caa5754c97310c6b"
+          },
+          {
+            "path": "src/retention.py",
+            "start": 1,
+            "end": 1,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "417ead9b68d27b5644c43ee15b9be37a61e845244af6f9d645561819b619de78"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/terms.py",
+            "start": 2,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "75aff62c2093ba76d72b8243cd2ff949e40a1a4a50e6f2e4caa5754c97310c6b"
+          },
+          {
+            "path": "src/retention.py",
+            "start": 1,
+            "end": 1,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "417ead9b68d27b5644c43ee15b9be37a61e845244af6f9d645561819b619de78"
+          },
+          {
+            "path": "src/banner.py",
+            "start": 1,
+            "end": 2,
+            "revision": "903d646c51e2e5f87dac05cb80f8a1cb140a392232cfbee71e4cfc2121d20d3b",
+            "sha256": "4adc0528397829eb2a569b3e173ad5e53efe1f9f7dd4c16cffefd32cd2373010"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 982,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "baggage",
+        "strategy": "fixed",
+        "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 245,
+        "hits": 0,
+        "gold_count": 2,
+        "missed": [
+          {
+            "path": "src/allowance.py",
+            "start": 1,
+            "end": 1
+          },
+          {
+            "path": "src/fees.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "baggage",
+        "strategy": "path",
+        "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+        "ranked": 1,
+        "ranked_citations": [
+          {
+            "path": "src/allowance.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e437d9a318859350eb9791a997dfd62bcfad6b552c00103b2c9b4365f3e36984"
+          }
+        ],
+        "returned": 1,
+        "citations": [
+          {
+            "path": "src/allowance.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e437d9a318859350eb9791a997dfd62bcfad6b552c00103b2c9b4365f3e36984"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 513,
+        "hits": 1,
+        "gold_count": 2,
+        "missed": [
+          {
+            "path": "src/fees.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.5,
+        "recall_at_3": 0.5,
+        "precision": 1.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "baggage",
+        "strategy": "symbol",
+        "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/fees.py",
+            "start": 2,
+            "end": 2,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "3bd12743ec5358949b47e6906cbfd09ad7e7e46ec24d8783538f65052a3a321f"
+          },
+          {
+            "path": "src/fees.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e09577e06a5ed7e7374f44d08715e7101e8bce85839ac553c1f9c0846baeb785"
+          },
+          {
+            "path": "src/allowance.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e437d9a318859350eb9791a997dfd62bcfad6b552c00103b2c9b4365f3e36984"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/fees.py",
+            "start": 2,
+            "end": 2,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "3bd12743ec5358949b47e6906cbfd09ad7e7e46ec24d8783538f65052a3a321f"
+          },
+          {
+            "path": "src/fees.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e09577e06a5ed7e7374f44d08715e7101e8bce85839ac553c1f9c0846baeb785"
+          },
+          {
+            "path": "src/allowance.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e437d9a318859350eb9791a997dfd62bcfad6b552c00103b2c9b4365f3e36984"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 970,
+        "hits": 2,
+        "gold_count": 2,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.5,
+        "recall_at_3": 1.0,
+        "precision": 0.6666666666666666,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "baggage",
+        "strategy": "lexical",
+        "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/fees.py",
+            "start": 2,
+            "end": 2,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "3bd12743ec5358949b47e6906cbfd09ad7e7e46ec24d8783538f65052a3a321f"
+          },
+          {
+            "path": "src/receipts.py",
+            "start": 1,
+            "end": 2,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "297303bb7615ca5ae43c32055a29104be2e3947d9943ef5ab5e1588ccc0d5d11"
+          },
+          {
+            "path": "src/fees.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e09577e06a5ed7e7374f44d08715e7101e8bce85839ac553c1f9c0846baeb785"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/fees.py",
+            "start": 2,
+            "end": 2,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "3bd12743ec5358949b47e6906cbfd09ad7e7e46ec24d8783538f65052a3a321f"
+          },
+          {
+            "path": "src/receipts.py",
+            "start": 1,
+            "end": 2,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "297303bb7615ca5ae43c32055a29104be2e3947d9943ef5ab5e1588ccc0d5d11"
+          },
+          {
+            "path": "src/fees.py",
+            "start": 1,
+            "end": 1,
+            "revision": "1d35fb741f38058cf5c3358dc1f6d40e44da7ee4b3acd08e17b2757ce5d57027",
+            "sha256": "e09577e06a5ed7e7374f44d08715e7101e8bce85839ac553c1f9c0846baeb785"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 987,
+        "hits": 1,
+        "gold_count": 2,
+        "missed": [
+          {
+            "path": "src/allowance.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.5,
+        "recall_at_3": 0.5,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "postmark",
+        "strategy": "fixed",
+        "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 279,
+        "hits": 0,
+        "gold_count": 2,
+        "missed": [
+          {
+            "path": "src/carriers.py",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "path": "src/csv_format.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "postmark",
+        "strategy": "path",
+        "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/carriers.py",
+            "start": 1,
+            "end": 3,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "433af8483bec4e3dcb3ff19af1e0b5494b9a225a8649385e78ed288a3dce792a"
+          },
+          {
+            "path": "src/shipment.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "a191d6725204b2a80e2cdd1173120f8c5952405ca18286509606495eb2aa4e78"
+          },
+          {
+            "path": "src/tracking.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "5a1849664c5b9747e622daacbfd1220795fc7602c6415f29bc960154e96ce955"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/carriers.py",
+            "start": 1,
+            "end": 3,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "433af8483bec4e3dcb3ff19af1e0b5494b9a225a8649385e78ed288a3dce792a"
+          },
+          {
+            "path": "src/shipment.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "a191d6725204b2a80e2cdd1173120f8c5952405ca18286509606495eb2aa4e78"
+          },
+          {
+            "path": "src/tracking.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "5a1849664c5b9747e622daacbfd1220795fc7602c6415f29bc960154e96ce955"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1166,
+        "hits": 1,
+        "gold_count": 2,
+        "missed": [
+          {
+            "path": "src/csv_format.py",
+            "start": 2,
+            "end": 2
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.5,
+        "recall_at_3": 0.5,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "postmark",
+        "strategy": "symbol",
+        "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/csv_format.py",
+            "start": 2,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "eb6842e8b069dd0a21cd7ec4a309a33af051dc71b3db345654350878068b0078"
+          },
+          {
+            "path": "src/carriers.py",
+            "start": 1,
+            "end": 3,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "433af8483bec4e3dcb3ff19af1e0b5494b9a225a8649385e78ed288a3dce792a"
+          },
+          {
+            "path": "src/csv_format.py",
+            "start": 1,
+            "end": 1,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "ec940e4b94a8e1fc351c0eac277656254b8cf4b22eb752057d958f25cf7eaeb4"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/csv_format.py",
+            "start": 2,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "eb6842e8b069dd0a21cd7ec4a309a33af051dc71b3db345654350878068b0078"
+          },
+          {
+            "path": "src/carriers.py",
+            "start": 1,
+            "end": 3,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "433af8483bec4e3dcb3ff19af1e0b5494b9a225a8649385e78ed288a3dce792a"
+          },
+          {
+            "path": "src/csv_format.py",
+            "start": 1,
+            "end": 1,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "ec940e4b94a8e1fc351c0eac277656254b8cf4b22eb752057d958f25cf7eaeb4"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1083,
+        "hits": 2,
+        "gold_count": 2,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.5,
+        "recall_at_3": 1.0,
+        "precision": 0.6666666666666666,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "postmark",
+        "strategy": "lexical",
+        "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/labels.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "067b952b6e7405d9364bd925894cc2d98fc4ab78e21baa0bf06709e278c6d6e5"
+          },
+          {
+            "path": "src/csv_format.py",
+            "start": 2,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "eb6842e8b069dd0a21cd7ec4a309a33af051dc71b3db345654350878068b0078"
+          },
+          {
+            "path": "src/tracking.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "5a1849664c5b9747e622daacbfd1220795fc7602c6415f29bc960154e96ce955"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/labels.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "067b952b6e7405d9364bd925894cc2d98fc4ab78e21baa0bf06709e278c6d6e5"
+          },
+          {
+            "path": "src/csv_format.py",
+            "start": 2,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "eb6842e8b069dd0a21cd7ec4a309a33af051dc71b3db345654350878068b0078"
+          },
+          {
+            "path": "src/tracking.py",
+            "start": 1,
+            "end": 2,
+            "revision": "3ad61bdbe5bdffae0ab0a9980de77cfe0aa25a69ef1cbce6211bbe6ca090f3e3",
+            "sha256": "5a1849664c5b9747e622daacbfd1220795fc7602c6415f29bc960154e96ce955"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1068,
+        "hits": 1,
+        "gold_count": 2,
+        "missed": [
+          {
+            "path": "src/carriers.py",
+            "start": 1,
+            "end": 3
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "timesheet",
+        "strategy": "fixed",
+        "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 234,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "timesheet",
+        "strategy": "path",
+        "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+        "ranked": 2,
+        "ranked_citations": [
+          {
+            "path": "src/card.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "446416f56607aad21b92e1bee52b6ad5df823cf11fc399d4e3d7b3cad8a880cf"
+          },
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "ca0cb00ffa3e117de64aa87ab50942b3de59b9fcfe223fa08a3d454b3d1aca83"
+          }
+        ],
+        "returned": 2,
+        "citations": [
+          {
+            "path": "src/card.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "446416f56607aad21b92e1bee52b6ad5df823cf11fc399d4e3d7b3cad8a880cf"
+          },
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "ca0cb00ffa3e117de64aa87ab50942b3de59b9fcfe223fa08a3d454b3d1aca83"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 829,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.5,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "timesheet",
+        "strategy": "symbol",
+        "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/card.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "446416f56607aad21b92e1bee52b6ad5df823cf11fc399d4e3d7b3cad8a880cf"
+          },
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "ca0cb00ffa3e117de64aa87ab50942b3de59b9fcfe223fa08a3d454b3d1aca83"
+          },
+          {
+            "path": "src/schedule.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "54796eed12b16fc658dd7bab474d69810a2f5eb3743474fe12cd8f5e35807079"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/card.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "446416f56607aad21b92e1bee52b6ad5df823cf11fc399d4e3d7b3cad8a880cf"
+          },
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "ca0cb00ffa3e117de64aa87ab50942b3de59b9fcfe223fa08a3d454b3d1aca83"
+          },
+          {
+            "path": "src/schedule.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "54796eed12b16fc658dd7bab474d69810a2f5eb3743474fe12cd8f5e35807079"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1136,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "timesheet",
+        "strategy": "lexical",
+        "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/card.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "446416f56607aad21b92e1bee52b6ad5df823cf11fc399d4e3d7b3cad8a880cf"
+          },
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "ca0cb00ffa3e117de64aa87ab50942b3de59b9fcfe223fa08a3d454b3d1aca83"
+          },
+          {
+            "path": "src/times.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "beafef629b623c5505c46bb94f9c2ec36f6b4c0ede254b124d327ccdb1be1aa8"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/card.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "446416f56607aad21b92e1bee52b6ad5df823cf11fc399d4e3d7b3cad8a880cf"
+          },
+          {
+            "path": "src/payroll.py",
+            "start": 1,
+            "end": 3,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "ca0cb00ffa3e117de64aa87ab50942b3de59b9fcfe223fa08a3d454b3d1aca83"
+          },
+          {
+            "path": "src/times.py",
+            "start": 1,
+            "end": 2,
+            "revision": "feda9b13703e07331aa5be0e6ff9913042adf9d67a95455ba42757fc863d1eb7",
+            "sha256": "beafef629b623c5505c46bb94f9c2ec36f6b4c0ede254b124d327ccdb1be1aa8"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1120,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "yard",
+        "strategy": "fixed",
+        "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 233,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "yard",
+        "strategy": "path",
+        "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+        "ranked": 1,
+        "ranked_citations": [
+          {
+            "path": "src/queue_view.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6"
+          }
+        ],
+        "returned": 1,
+        "citations": [
+          {
+            "path": "src/queue_view.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 519,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": 0.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "yard",
+        "strategy": "symbol",
+        "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/arrivals.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "6bc8d0f9014847d589d99ae504345578c62d7351521347ee5ead949929a468ed"
+          },
+          {
+            "path": "src/drivers.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "06a542a732e48dbe92e9a4396b820399c0e041901374744bc4c284e5232ae272"
+          },
+          {
+            "path": "src/queue_view.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/arrivals.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "6bc8d0f9014847d589d99ae504345578c62d7351521347ee5ead949929a468ed"
+          },
+          {
+            "path": "src/drivers.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "06a542a732e48dbe92e9a4396b820399c0e041901374744bc4c284e5232ae272"
+          },
+          {
+            "path": "src/queue_view.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1095,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": 0.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "yard",
+        "strategy": "lexical",
+        "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/arrivals.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "6bc8d0f9014847d589d99ae504345578c62d7351521347ee5ead949929a468ed"
+          },
+          {
+            "path": "src/queue_view.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6"
+          },
+          {
+            "path": "src/drivers.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "06a542a732e48dbe92e9a4396b820399c0e041901374744bc4c284e5232ae272"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/arrivals.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "6bc8d0f9014847d589d99ae504345578c62d7351521347ee5ead949929a468ed"
+          },
+          {
+            "path": "src/queue_view.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "348937e1c53079060ceaafab4b4fcfb2064ac5f40d0568253acfd9c469f451c6"
+          },
+          {
+            "path": "src/drivers.py",
+            "start": 1,
+            "end": 2,
+            "revision": "fbeef1f416a2ed0eba34c672fd4dee870ad8bb306449890f901cf26815179fcd",
+            "sha256": "06a542a732e48dbe92e9a4396b820399c0e041901374744bc4c284e5232ae272"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1095,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/freight.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": 0.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "thumbnail",
+        "strategy": "fixed",
+        "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 261,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "thumbnail",
+        "strategy": "path",
+        "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "4e7068ca52843803f7b13ac062b5d40b953dcc0399235be94fe6b9de35d804b7"
+          },
+          {
+            "path": "src/media_limits.py",
+            "start": 2,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "a6ef7a44df1f54fa9fb7ff44c6ac440510086873b6c2320c1a72dac5d7de7dc1"
+          },
+          {
+            "path": "src/aspect.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "52c60655c690f8c626e7c76e661390e9e18f1dc1706e2ff5a04d7d73866a87cf"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "4e7068ca52843803f7b13ac062b5d40b953dcc0399235be94fe6b9de35d804b7"
+          },
+          {
+            "path": "src/media_limits.py",
+            "start": 2,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "a6ef7a44df1f54fa9fb7ff44c6ac440510086873b6c2320c1a72dac5d7de7dc1"
+          },
+          {
+            "path": "src/aspect.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "52c60655c690f8c626e7c76e661390e9e18f1dc1706e2ff5a04d7d73866a87cf"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1001,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "thumbnail",
+        "strategy": "symbol",
+        "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+        "ranked": 2,
+        "ranked_citations": [
+          {
+            "path": "src/cache.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "22690cd48b528041725a37ef95d8ae5c589a63ea8dd2e7b9153a087ff1a7d021"
+          },
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "4e7068ca52843803f7b13ac062b5d40b953dcc0399235be94fe6b9de35d804b7"
+          }
+        ],
+        "returned": 2,
+        "citations": [
+          {
+            "path": "src/cache.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "22690cd48b528041725a37ef95d8ae5c589a63ea8dd2e7b9153a087ff1a7d021"
+          },
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "4e7068ca52843803f7b13ac062b5d40b953dcc0399235be94fe6b9de35d804b7"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 774,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.5,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "thumbnail",
+        "strategy": "lexical",
+        "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/cache.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "22690cd48b528041725a37ef95d8ae5c589a63ea8dd2e7b9153a087ff1a7d021"
+          },
+          {
+            "path": "src/renderer.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "04a6d4f3a7ce1aacf1e44ce9027e95e82a37c8e75079c61d3e4adbf5fefdab27"
+          },
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "4e7068ca52843803f7b13ac062b5d40b953dcc0399235be94fe6b9de35d804b7"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/cache.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "22690cd48b528041725a37ef95d8ae5c589a63ea8dd2e7b9153a087ff1a7d021"
+          },
+          {
+            "path": "src/renderer.py",
+            "start": 1,
+            "end": 2,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "04a6d4f3a7ce1aacf1e44ce9027e95e82a37c8e75079c61d3e4adbf5fefdab27"
+          },
+          {
+            "path": "src/media_limits.py",
+            "start": 1,
+            "end": 1,
+            "revision": "94ec5fd8a2a10482cb2d88faef0d5fc27318deff72c37ac624c222fc5327f5aa",
+            "sha256": "4e7068ca52843803f7b13ac062b5d40b953dcc0399235be94fe6b9de35d804b7"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1045,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "priority",
+        "strategy": "fixed",
+        "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+        "ranked": 0,
+        "ranked_citations": [],
+        "returned": 0,
+        "citations": [],
+        "truncated": 0,
+        "context_bytes": 251,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/policy.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      {
+        "case_id": "priority",
+        "strategy": "path",
+        "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+        "ranked": 1,
+        "ranked_citations": [
+          {
+            "path": "src/dashboard.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "3a196cb4523a0430fac0624af31d0ac10cdecf6b00f2a1f8dbfb22c142609dd6"
+          }
+        ],
+        "returned": 1,
+        "citations": [
+          {
+            "path": "src/dashboard.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "3a196cb4523a0430fac0624af31d0ac10cdecf6b00f2a1f8dbfb22c142609dd6"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 544,
+        "hits": 0,
+        "gold_count": 1,
+        "missed": [
+          {
+            "path": "src/policy.py",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "full_coverage": false,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "precision": 0.0,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "priority",
+        "strategy": "symbol",
+        "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/policy.py",
+            "start": 1,
+            "end": 1,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "c7b1cba3f57d43364bd23ac284cccdec21f6683737486d99d2e5e3da7ea2a8cc"
+          },
+          {
+            "path": "src/dashboard.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "3a196cb4523a0430fac0624af31d0ac10cdecf6b00f2a1f8dbfb22c142609dd6"
+          },
+          {
+            "path": "src/filtering.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "1cda9ea512f38a05455a892bc6311fd96b7d5105f986a30ff4bc57654c7bd5a1"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/policy.py",
+            "start": 1,
+            "end": 1,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "c7b1cba3f57d43364bd23ac284cccdec21f6683737486d99d2e5e3da7ea2a8cc"
+          },
+          {
+            "path": "src/dashboard.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "3a196cb4523a0430fac0624af31d0ac10cdecf6b00f2a1f8dbfb22c142609dd6"
+          },
+          {
+            "path": "src/filtering.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "1cda9ea512f38a05455a892bc6311fd96b7d5105f986a30ff4bc57654c7bd5a1"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1125,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      },
+      {
+        "case_id": "priority",
+        "strategy": "lexical",
+        "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+        "ranked": 3,
+        "ranked_citations": [
+          {
+            "path": "src/filtering.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "1cda9ea512f38a05455a892bc6311fd96b7d5105f986a30ff4bc57654c7bd5a1"
+          },
+          {
+            "path": "src/dashboard.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "3a196cb4523a0430fac0624af31d0ac10cdecf6b00f2a1f8dbfb22c142609dd6"
+          },
+          {
+            "path": "src/policy.py",
+            "start": 1,
+            "end": 1,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "c7b1cba3f57d43364bd23ac284cccdec21f6683737486d99d2e5e3da7ea2a8cc"
+          }
+        ],
+        "returned": 3,
+        "citations": [
+          {
+            "path": "src/filtering.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "1cda9ea512f38a05455a892bc6311fd96b7d5105f986a30ff4bc57654c7bd5a1"
+          },
+          {
+            "path": "src/dashboard.py",
+            "start": 1,
+            "end": 2,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "3a196cb4523a0430fac0624af31d0ac10cdecf6b00f2a1f8dbfb22c142609dd6"
+          },
+          {
+            "path": "src/policy.py",
+            "start": 1,
+            "end": 1,
+            "revision": "8bf27dce30e563bdf6b2b0521463a985e1ca5107d06e497033a812e635975a97",
+            "sha256": "c7b1cba3f57d43364bd23ac284cccdec21f6683737486d99d2e5e3da7ea2a8cc"
+          }
+        ],
+        "truncated": 0,
+        "context_bytes": 1125,
+        "hits": 1,
+        "gold_count": 1,
+        "missed": [],
+        "full_coverage": true,
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision": 0.3333333333333333,
+        "source_validity": 1.0
+      }
+    ],
+    "summary": {
+      "fixed": {
+        "cases": 10,
+        "ranked": 0,
+        "returned": 0,
+        "truncated": 0,
+        "context_bytes": 2435,
+        "mean_bytes": 243.5,
+        "hits": 0,
+        "gold_count": 12,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "full_coverage": 0,
+        "coverage_rate": 0.0,
+        "precision": null,
+        "source_validity": null
+      },
+      "path": {
+        "cases": 10,
+        "ranked": 19,
+        "returned": 19,
+        "truncated": 0,
+        "context_bytes": 7625,
+        "mean_bytes": 762.5,
+        "hits": 6,
+        "gold_count": 12,
+        "recall_at_1": 0.2,
+        "recall_at_3": 0.5,
+        "full_coverage": 4,
+        "coverage_rate": 0.4,
+        "precision": 0.3157894736842105,
+        "source_validity": 1.0
+      },
+      "symbol": {
+        "cases": 10,
+        "ranked": 27,
+        "returned": 27,
+        "truncated": 0,
+        "context_bytes": 9610,
+        "mean_bytes": 961.0,
+        "hits": 11,
+        "gold_count": 12,
+        "recall_at_1": 0.4,
+        "recall_at_3": 0.9,
+        "full_coverage": 9,
+        "coverage_rate": 0.9,
+        "precision": 0.4074074074074074,
+        "source_validity": 1.0
+      },
+      "lexical": {
+        "cases": 10,
+        "ranked": 30,
+        "returned": 30,
+        "truncated": 0,
+        "context_bytes": 10393,
+        "mean_bytes": 1039.3,
+        "hits": 9,
+        "gold_count": 12,
+        "recall_at_1": 0.25,
+        "recall_at_3": 0.8,
+        "full_coverage": 7,
+        "coverage_rate": 0.7,
+        "precision": 0.3,
+        "source_validity": 1.0
+      }
+    }
+  },
+  "transport": {
+    "calls": 106,
+    "matched": 106,
+    "searches": 30,
+    "reads": 76,
+    "direct_us": {
+      "p50": 16.171,
+      "p95": 67.903
+    },
+    "mcp_us": {
+      "p50": 932.404,
+      "p95": 25267.549
+    },
+    "startup_us": {
+      "p50": 1319636.872,
+      "p95": 1601359.528
+    }
+  },
+  "sha256": "aac8aabcaae8030ae55136000ffabc08c4ab5edfb8aaf75f64287accdeb69d09"
+}

@@ -27,6 +27,22 @@ no model key, initialized submodule or Docker.
 python -I scripts/aetheros_release_checks.py
 ```
 
+## Cross-file retrieval and Hermes MCP
+
+[Phase 1.10 · 中文实测与失败分析](docs/evidence/phase1-10/README.md) ·
+[Interactive offline report](docs/evidence/phase1-10/report.html) ·
+[Reproduction guide](docs/PHASE_1_10_RETRIEVAL_MCP.md)
+
+Symbol search found all annotated evidence on 9 of 10 synthetic snapshots.
+Only 11 of its 27 citations matched annotations. Direct calls and the two
+read-only Hermes MCP tools agreed on all 106 paired results. This isolated
+experiment measures retrieval and transport overhead. Model tools remain
+disabled in the proposal workflow.
+
+```bash
+python -I scripts/aetheros_retrieval.py replay --input docs/evidence/phase1-10/comparison.json
+```
+
 ## Reproduce the offline evaluation
 
 [Phase 1.8 · 中文复现实验](docs/PHASE_1_8_BATCH_EVALUATION.md) ·
@@ -64,12 +80,10 @@ disposable copy and runs development tests in Docker. No API key is required.
 
 > Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
 
-> Planning update — 2026-12-11: prioritize an admitted real-model proposal path,
-> independent task evaluation, and an authenticated end-to-end task workspace;
-> then add governed MCP and measured repository retrieval. See the
-> [delivery plan](docs/DELIVERY_PLAN_2026_12.md) and [roadmap](ROADMAP.md).
-> Hermes remains the runtime. The upstream v1.0.2 release is a compatibility
-> assessment candidate, not an installed or validated upgrade;
+> The [delivery plan](docs/DELIVERY_PLAN_2026_12.md) and [roadmap](ROADMAP.md)
+> distinguish the offline workbench and retrieval experiments from pending
+> live-model evaluation. Hermes remains the runtime. Upstream v1.0.2 is a
+> compatibility assessment candidate. See the
 > [runtime decision](docs/adr/0006-evidence-led-runtime-evolution.md).
 
 The earlier live product [draft PR #15](https://github.com/volcano-code/AetherOS/pull/15)
@@ -284,8 +298,10 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.5: authenticated approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md)
 - [Phase 1.6: durable capability admission and session pins](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md)
 - [Phase 1.7a offline proposal admission](docs/PHASE_1_7A_MODEL_ADMISSION.md)
-- [Phase 1.8 batch evaluation and private split](docs/PHASE_1_8_BATCH_EVALUATION.md)
 - [Phase 1.7b offline repair and independent evaluation](docs/PHASE_1_7B_OFFLINE_REPAIR.md)
+- [Phase 1.8 batch evaluation and private split](docs/PHASE_1_8_BATCH_EVALUATION.md)
+- [Phase 1.9 offline Issue workbench](docs/PHASE_1_9_OFFLINE_WORKBENCH.md)
+- [Phase 1.10 cross-file retrieval and read-only Hermes MCP](docs/PHASE_1_10_RETRIEVAL_MCP.md)
 
 ## Cloud CI artifacts
 

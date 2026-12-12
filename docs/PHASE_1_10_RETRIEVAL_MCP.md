@@ -1,5 +1,7 @@
 # Phase 1.10 · 跨文件检索与只读 MCP
 
+[查看实测结果与逐题交互报告](evidence/phase1-10/README.md) · [下载原始对照记录](evidence/phase1-10/comparison.json)
+
 如何用一份源码回答两个结果不同的 Issue？在 `packing_a` 和 `packing_b` 中，题面和待改的 `src/solution.py` 完全相同。每箱容量来自只读文件 `src/packing.py`，分别是 8 件和 12 件。装 25 件货物应返回 4 箱和 3 箱。第二对 `renewal_a`、`renewal_b` 把续费宽限期由 24 小时改为 72 小时，过期 48 小时后的答案随之改变。
 
 本实验在工作台之外运行。原有提案进程继续禁用模型可见工具。没有调用外部模型，也没有让检索器访问任意 Git 项目、用户工作区或私有题库。
@@ -9,6 +11,7 @@
 从仓库根目录运行。只需 Python 3.12 或 3.13 和标准库，无需 Docker 或 Hermes 子模块。
 
 ```bash
+python -I scripts/aetheros_retrieval.py replay --input docs/evidence/phase1-10/comparison.json
 python -I scripts/aetheros_retrieval.py baseline > /tmp/aetheros-baseline.json
 python -m unittest discover -s tests -p 'test_retrieval*.py' -v
 ```
@@ -76,6 +79,6 @@ docker run --rm --pull=never --network=none --read-only --user=65532:65532 \
 
 ## 使用决策
 
-单机实验继续优先直接调用。MCP 保留为显式启用的兼容性探针。这里只使用同一索引和算法，协议路径增加进程隔离、调用和清理开销。计时从已建索引的直接调用或已握手的 RPC 开始，包含对应实现的计算和传输，排除审批与账本结算。另按快照统计容器准备至就绪的耗时。每个请求只测一次，固定策略顺序，分位数按最近秩计算。该实验无法证明真实业务中的时延或成本收益。
+单机实验继续优先直接调用。MCP 保留为显式启用的兼容性探针。这里只使用同一索引和算法，协议路径增加进程隔离、调用和清理开销。计时从已建索引的直接调用或已握手的 RPC 开始，包含对应实现的计算和传输，排除审批与账本结算。另按快照统计容器准备至就绪的耗时。每个计划项只测一次，固定策略顺序，分位数按最近秩计算。该实验无法证明真实业务中的时延或成本收益。
 
 三种策略都漏掉了 `yard` 的装卸位数量。可为这类术语差异另建未参与调参的样例，先比较词汇映射与当前基线，再决定是否引入向量检索。当前未启用 embedding、重排或向模型自动注入检索内容。

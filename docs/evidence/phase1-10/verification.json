@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "date_local": "2026-12-13",
+  "time_zone": "Asia/Shanghai",
+  "scope": "public synthetic cross-file retrieval, offline Hermes stdio",
+  "source": {
+    "commit": "ca91164e61106fdb2b3991e6a3146d23bba6c24d",
+    "dirty": false,
+    "hermes_gitlink": "f7e2898aaefc8f967dbf7345e3999a65672fe60e"
+  },
+  "image_id": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+  "unittest": [
+    {
+      "python": "3.12.15",
+      "scope": "full",
+      "passed": 964,
+      "seconds": 85.819
+    },
+    {
+      "python": "3.13.5",
+      "scope": "full",
+      "passed": 964,
+      "seconds": 86.893
+    },
+    {
+      "python": "3.14.9",
+      "scope": "retrieval only",
+      "passed": 45,
+      "seconds": 0.382
+    }
+  ],
+  "release_checks": 22,
+  "replay_python": "3.13.5",
+  "wheel": "offline build, isolated installation, retrieval and asset smoke passed",
+  "native_hermes": {
+    "control": 1,
+    "rejection_paths": 10,
+    "status": "passed"
+  },
+  "approval": "synthetic_host_per_call",
+  "local_ledger": {
+    "verified_hash_chains": 106,
+    "unique_actions": 106,
+    "verified_result_digests": 106,
+    "events": {
+      "effect.dispatch_started": 106,
+      "effect.intent_recorded": 106,
+      "effect.permit_issued": 106,
+      "effect.settled": 106
+    },
+    "published": false
+  },
+  "browser": {
+    "chrome": "144.0.7559.109",
+    "offline": true,
+    "views": {
+      "1440": {
+        "cases_checked": 40,
+        "filters_checked": 4,
+        "pair_switches": 2,
+        "overflow": false,
+        "page_errors": 0,
+        "external_requests": 0
+      },
+      "960": {
+        "cases_checked": 40,
+        "filters_checked": 4,
+        "pair_switches": 2,
+        "overflow": false,
+        "page_errors": 0,
+        "external_requests": 0
+      },
+      "390": {
+        "cases_checked": 40,
+        "filters_checked": 4,
+        "pair_switches": 2,
+        "overflow": false,
+        "page_errors": 0,
+        "external_requests": 0
+      },
+      "320": {
+        "cases_checked": 40,
+        "filters_checked": 4,
+        "pair_switches": 2,
+        "overflow": false,
+        "page_errors": 0,
+        "external_requests": 0
+      }
+    }
+  },
+  "nearest_rank_by_operation_us": {
+    "path": {
+      "count": 10,
+      "direct_us": {
+        "50": 54.273,
+        "95": 174.238
+      },
+      "mcp_us": {
+        "50": 25267.549,
+        "95": 29654.276
+      }
+    },
+    "symbol": {
+      "count": 10,
+      "direct_us": {
+        "50": 60.603,
+        "95": 77.204
+      },
+      "mcp_us": {
+        "50": 850.75,
+        "95": 1438.178
+      }
+    },
+    "lexical": {
+      "count": 10,
+      "direct_us": {
+        "50": 55.352,
+        "95": 65.563
+      },
+      "mcp_us": {
+        "50": 932.404,
+        "95": 1955.672
+      }
+    },
+    "all_reads": {
+      "count": 76,
+      "direct_us": {
+        "50": 14.131,
+        "95": 25.241
+      },
+      "mcp_us": {
+        "50": 902.623,
+        "95": 1340.163
+      }
+    }
+  },
+  "sha256": {
+    "comparison.json": "aa8d481c7c12a6fe37cfe6bbb0ef6d160c8f5c8633379119a124b66b5df6c077",
+    "preview.png": "885fda899531072308bcdcef95056734c75538499987b29b3ebe704309cb546b",
+    "report.html": "21d87104c5b1fa76691f067946c663a99a28b6b3a038092db8fd08876e375ffb"
+  }
+}
