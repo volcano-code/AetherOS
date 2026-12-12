@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "status": "passed",
+  "stage": "complete",
+  "checks": [
+    "browser_lists_only_ten_public_development_tasks",
+    "browser_submission_and_cancel_intent_without_worker",
+    "http_restart_and_reload_require_reauthentication_and_restore_selection",
+    "first_edit_approval_only_records_decision",
+    "worker_restart_five_distinct_decisions_two_tests_and_one_fixture_draft",
+    "terminal_trace_download_matches_ledger_after_restart",
+    "read_only_receipts_and_original_diff_after_delivery",
+    "queued_cancellation_never_dispatched",
+    "mobile_denial_without_followup_test_or_delivery",
+    "mobile_denial_trace_has_one_receipt_and_no_dispatch",
+    "pagination_first_round_passed_and_fixture_draft",
+    "both_git_drafts_match_parent_single_file_and_expected_source",
+    "timezone_two_failed_rounds_no_third_attempt_or_delivery",
+    "browser_loopback_only_no_credential_storage_or_script_errors"
+  ],
+  "screenshots": {
+    "round-1-review": "724a267cc17df1c27df4a27847c4ddecb110d6864e90e4ba8ca2059a5f3d435e",
+    "round-2-review": "dd4d41760011e285b3b80d4bb9128128460197b774d1bccb05632489fd856af7",
+    "published": "df884682ca6ac6111596dcfce3db1d5bb69e2c623f4ad8542614ef77e7522f2a",
+    "trace-published": "80e20aa9600e889e866db7024b9e1ce66a52a089f22c1d64c1e40011dd3264a8",
+    "mobile-review": "47be0c53237e53dd29d6b6866f305c31f127aef3840dcb5947cb2a51189f5a10",
+    "trace-denied": "337376ce677710836f28de4881384970b6b96aa1cec9477f0c1c7f2aef070d29",
+    "exhausted": "9695b55cf165c2d94e2aef1a270855f6f3ecb566bc8762fe4c30b3650a36376f"
+  },
+  "mode": "offline",
+  "provider": "simulated",
+  "github": "local_git_fixture",
+  "approval": "browser_fixture",
+  "live_gate": "not_run",
+  "commit": "8c920250fd8287b66fb09080bcad2612e0f39378",
+  "dirty": false,
+  "cases": {
+    "config": {
+      "issue_number": 13,
+      "status": "published",
+      "provider_attempts": 2,
+      "base_commit": "9046383a5e369651749e073cf6f27b0b513333c2",
+      "draft_commit": "7ba2c39a7a44a8d4d4051af69a1800a4ae686bed",
+      "rounds": [
+        {
+          "round": 1,
+          "test_status": "failed",
+          "outcome": "repairable",
+          "feedback_codes": [
+            "config_preserve_zero"
+          ],
+          "snapshot_digest": "870f1acda9247f87c08101e8d6978fdcb7b643cbed2cbdca6e6780643a4279b9",
+          "evidence_digest": "c47b56daf71d1e8f0fcba51d626a84bbfb1648296971293e4b866e4e040561c7"
+        },
+        {
+          "round": 2,
+          "test_status": "passed",
+          "outcome": "passed",
+          "feedback_codes": [],
+          "snapshot_digest": "073b3d837ae3a5fcc72aeef648a6fc7e6e6d0aad08deb497840aaadd53031d32",
+          "evidence_digest": "b3c98a44e2739d5e93c3078937b8d3ca247d86168c74263b6a0c3c23a086e091"
+        }
+      ],
+      "solution_sha256": "cfdd6cd83893179ce5bac37e171bee4ed5c67cf4ea2bb0ec9c3e29c6e3d27236"
+    },
+    "pagination": {
+      "issue_number": 14,
+      "status": "published",
+      "provider_attempts": 1,
+      "base_commit": "24a28c70aedc52e36e5cbf87451043a165159479",
+      "draft_commit": "42f90c274147d008bdc68c1db4272e4062ef1958",
+      "rounds": [
+        {
+          "round": 1,
+          "test_status": "passed",
+          "outcome": "passed",
+          "feedback_codes": [],
+          "snapshot_digest": "43fce03110ce2062d6fd5eb82d209223931b65fcfa0e0d97ad54f49e62d09062",
+          "evidence_digest": "68bd63e145fd123f178e8bf5c687b2181253cfe70a8e34d4f8aab90458f77e57"
+        }
+      ],
+      "solution_sha256": "a91c601ec0a89e88239b6523aac49158f75b5445ded6e836e539dc64680f8120"
+    },
+    "timezone": {
+      "issue_number": 15,
+      "status": "exhausted",
+      "provider_attempts": 2,
+      "base_commit": "574de4cad0af955b0f219edfc8f04b4609e2af72",
+      "draft_commit": null,
+      "rounds": [
+        {
+          "round": 1,
+          "test_status": "failed",
+          "outcome": "repairable",
+          "feedback_codes": [
+            "timezone_instant_order"
+          ],
+          "snapshot_digest": "1d73eff118088a52853ced491fb9360aae890ef15bb81218de4b502d411945ee",
+          "evidence_digest": "cd12aecfec2a36eccafb60bd3ff1f17d6c06c4dd840ba55b57fdb354bd8560e0"
+        },
+        {
+          "round": 2,
+          "test_status": "failed",
+          "outcome": "exhausted",
+          "feedback_codes": [
+            "timezone_instant_order"
+          ],
+          "snapshot_digest": "77c0c177b47d30b07e1af99403a6188b74ddaf8d9c639220d1f806698b2dbffd",
+          "evidence_digest": "c3b2d1d343916f6e0568b39d43d52ea8b6da7e44fcfdbf4f10747ef5931407a1"
+        }
+      ]
+    }
+  },
+  "offline_traces": {
+    "published": {
+      "version": 1,
+      "mode": "offline_fixture",
+      "status": "published",
+      "trace": "fb9e9f190a09f7e8fae9",
+      "rounds": [
+        {
+          "round": 1,
+          "task": "0b113d9ee8d09f86a20f",
+          "proposal": {
+            "execution": "ad80f343c1d59080a5b5",
+            "model_session": "a46ca74f8083a2952e8c",
+            "status": "accepted",
+            "elapsed_ms": 10890
+          },
+          "actions": [
+            {
+              "kind": "edit",
+              "execution": "810be17b6669df7403b1",
+              "worker_session": "b3e1d73d5f236da14a23",
+              "effect": "119efa30ee9e4c2393dd",
+              "receipt": "b891fadc6035714fd3ef",
+              "decision": "approved",
+              "review_ms": 2484,
+              "dispatched": true,
+              "effect_status": "succeeded",
+              "execution_ms": 441
+            },
+            {
+              "kind": "test",
+              "execution": "a35816039230c39ce388",
+              "worker_session": "b3e1d73d5f236da14a23",
+              "effect": "161b25d4ceee886a4fae",
+              "receipt": "e82ce4da8724b03b36e3",
+              "decision": "approved",
+              "review_ms": 1016,
+              "dispatched": true,
+              "effect_status": "failed",
+              "execution_ms": 1089
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "task": "86e7802155f4aa9457a0",
+          "proposal": {
+            "execution": "7cc36b70bc2409e2cb60",
+            "model_session": "4c207b2f879dbf7524e2",
+            "status": "accepted",
+            "elapsed_ms": 9394
+          },
+          "actions": [
+            {
+              "kind": "edit",
+              "execution": "133b32e963f5b9469cf2",
+              "worker_session": "8cde5fe546a5a1a91520",
+              "effect": "f123951c26c7c3948947",
+              "receipt": "144001410012a34b15c6",
+              "decision": "approved",
+              "review_ms": 2691,
+              "dispatched": true,
+              "effect_status": "succeeded",
+              "execution_ms": 385
+            },
+            {
+              "kind": "test",
+              "execution": "dd22737c637d58e0c765",
+              "worker_session": "8cde5fe546a5a1a91520",
+              "effect": "fdfb12eae4c7f71e2a7d",
+              "receipt": "b794115aff3fbfe2c5d8",
+              "decision": "approved",
+              "review_ms": 1169,
+              "dispatched": true,
+              "effect_status": "succeeded",
+              "execution_ms": 1195
+            },
+            {
+              "kind": "delivery",
+              "execution": "537b527d1ef4855c5064",
+              "worker_session": "8cde5fe546a5a1a91520",
+              "effect": "4d2fa147b9ccf5ddc5a3",
+              "receipt": "db85b311c928db7c8c23",
+              "decision": "approved",
+              "review_ms": 940,
+              "dispatched": true,
+              "effect_status": "succeeded",
+              "execution_ms": 151
+            }
+          ]
+        }
+      ],
+      "elapsed_ms": 34500,
+      "receipts": 5,
+      "dispatches": 5,
+      "total_tokens": null,
+      "billed_cost": null
+    },
+    "denied": {
+      "version": 1,
+      "mode": "offline_fixture",
+      "status": "denied",
+      "trace": "a6866bb1b549e634fbcc",
+      "rounds": [
+        {
+          "round": 1,
+          "task": "6d04417e365276c255cc",
+          "proposal": {
+            "execution": "b6b5b0ad7a8114859754",
+            "model_session": "43d594064047c6d65848",
+            "status": "accepted",
+            "elapsed_ms": 9308
+          },
+          "actions": [
+            {
+              "kind": "edit",
+              "execution": "c2b124c344b7e77d7728",
+              "worker_session": "cac6a6ff9c60aa5f5fe9",
+              "effect": "01e7a04fae821595b321",
+              "receipt": "1c5deb483f4bf3cdc610",
+              "decision": "denied",
+              "review_ms": 906,
+              "dispatched": false,
+              "effect_status": "intent_recorded",
+              "execution_ms": null
+            }
+          ]
+        }
+      ],
+      "elapsed_ms": 10898,
+      "receipts": 1,
+      "dispatches": 0,
+      "total_tokens": null,
+      "billed_cost": null
+    }
+  },
+  "browser_version": "144.0.7559.109",
+  "confirmed_decisions": 13,
+  "browser_posts": 19,
+  "server_restarts": 1,
+  "worker_restarts": 1,
+  "outcomes": [
+    "published",
+    "denied",
+    "cancelled",
+    "published",
+    "exhausted"
+  ],
+  "config_provider_attempts": 2
+}

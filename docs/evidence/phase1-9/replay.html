@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+<title>AetherOS · 代码修复回放</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142e39;--muted:#4c626d;--green:#08735e;--line:#d6dfdd;--red:#af4025;background:#f3f6f4;color:var(--ink);margin:0;font:15px/1.65 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+header{background:#102e38;color:white}main,.top,footer{max-width:1140px;margin:auto;padding:0 34px}.top{display:flex;align-items:center;min-height:66px;gap:13px}.top b{font-size:20px;letter-spacing:-.6px}.top span{color:#b6d4d6;font-size:13px}.top a{margin-left:auto;color:#a5efd7;white-space:nowrap;font:14px monospace;text-decoration:none}.top a:hover{text-decoration:underline}
+svg{width:30px;height:32px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;line-height:1.25;margin:16px 0 11px}p{color:var(--muted)}button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #429dca;outline-offset:3px}
+nav{display:flex;gap:22px;border-bottom:1px solid #c5d3d1;margin-top:26px}nav button{padding:6px 0 11px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}nav [aria-pressed=true]{border-color:var(--green);color:var(--green)}.lead{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:11px 0 24px}.stats{display:flex;gap:23px;flex-shrink:0}.stats div{display:grid;gap:2px}small{font-size:12px;color:var(--muted)}.stats b{font:600 27px/1.2 ui-monospace,monospace;letter-spacing:-1.3px}
+main>section{background:white;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:302px 1fr;overflow:hidden;box-shadow:0 8px 32px #12343d07}
+aside{border-right:1px solid var(--line);padding:24px 0 20px;background:#fdfefd}aside>strong{display:block;padding:0 20px 13px;font-size:13px;color:var(--muted)}
+#actions button{display:flex;gap:11px;align-items:center;text-align:left;padding:14px 18px;width:100%;position:relative;border-left:3px solid transparent}
+#actions button:hover{background:#f1f6f3}#actions [aria-pressed=true]{background:#e4f4ed;border-color:#0b9277}
+#actions button span{display:grid}#actions button em{background:#f1f4f3;border:1px solid #d5dfda;font:600 12px/29px monospace;width:31px;border-radius:50%;text-align:center;flex-shrink:0}
+#actions [aria-pressed=true] em{background:var(--green);color:#fff;border-color:var(--green)}
+#actions button i{margin-left:auto;font-size:13px;font-weight:600;font-style:normal}b.good,.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:#4c626d}
+article{min-width:0;padding:25px 30px 20px}article h2{font-size:23px;line-height:1.35;margin:10px 0}#intro{min-height:49px;font-size:14px}.kicker{font:600 12px/1.3 monospace;letter-spacing:1px;color:var(--green)}
+.code{border-radius:9px;background:#132d38;color:#e5ecf1;overflow:hidden;margin:17px 0 20px}.code>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c1d6da;border-bottom:1px solid #3a515b;font-size:12px;padding:9px 15px}
+#code{overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.75 ui-monospace,Consolas,monospace;padding:10px 0;min-height:106px}#code div{padding:1px 12px 1px 27px;text-indent:-15px}.del{background:#422e37;color:#ffc8ba}.add{background:#14463f;color:#a5f5d4}
+.meter{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}.meter b{color:var(--ink);font-variant-numeric:tabular-nums}.meter b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:#7593ad;margin-right:6px}.meter b:last-child::before{background:#079f81}.track{height:7px;border-radius:4px;background:#eef2f0;display:flex;overflow:hidden;margin-top:9px}#wait{background:#7593ad}#exec{background:#079f81}
+details{margin:17px 0 0;padding:13px 0;border-top:1px solid var(--line);font-size:13px}summary{cursor:pointer;color:var(--green);font-weight:600}dl{margin:10px 0 2px;display:grid;grid-template-columns:auto auto;gap:4px 13px;overflow-wrap:anywhere}dd{margin:0;text-align:right;font-family:monospace}
+.row{display:flex;gap:9px;align-items:center;border-top:1px solid var(--line);padding-top:16px}.row button{border:1px solid #c7d8d2;border-radius:7px;padding:7px 13px;font-size:14px}.row button:last-child{background:var(--green);color:white;border-color:var(--green)}.row small{margin-right:auto}.row button:disabled{cursor:default;opacity:.45}.row button:hover:not(:disabled){filter:brightness(.91)}
+footer{padding-top:20px;padding-bottom:36px;display:grid;gap:8px;font-size:13px}footer a{color:var(--green);font-weight:600;text-underline-offset:3px}
+@media(max-width:920px){main,.top,footer{padding-left:22px;padding-right:22px}main>section{grid-template-columns:245px 1fr}.lead{display:block}.stats{margin-top:20px}.stats div{display:flex;align-items:baseline;gap:7px}.stats b{font-size:19px}#actions button{padding:13px 10px;gap:7px}article{padding:21px}.meter{gap:9px}}
+@media(max-width:720px){main,.top,footer{padding-left:15px;padding-right:15px}.top{gap:8px;min-height:55px}.top b{font-size:17px}.top span{font-size:12px}.top a{font-size:12px}svg{width:24px}nav{margin-top:15px;gap:16px}nav button{font-size:13px}.lead{padding:3px 0 16px}.lead p{font-size:13px}.stats{margin-top:13px;gap:15px;flex-wrap:wrap}.stats div{display:grid;gap:4px}.stats b{font-size:20px}main>section{grid-template-columns:1fr}aside{border-bottom:1px solid var(--line);border-right:0;padding:10px}aside>strong{display:none}#actions{display:flex;gap:3px}#actions button{flex:1;flex-direction:column;padding:7px 0;gap:3px;border-radius:6px;border-left:none}#actions button i,#actions button small{display:none}#actions button b{font-size:12px}article{padding:16px}article h2{font-size:20px}#intro{font-size:13px;min-height:0}.meter{font-size:12px;gap:6px}#code{font-size:12px}.row button{padding:7px 9px;font-size:13px}.row small{font-size:11px}dd{font-size:11px}dl{grid-template-columns:auto 1fr}.top span{margin-right:auto}}
+</style></head><body>
+<header><div class="top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#8ee2ce" d="M2 30 16 4h5L7 30zm9 0 11-20 12 20h-6l-6-11-6 11z"/><circle cx="22" cy="28" r="2.7" fill="#fff"/></svg><b>AetherOS</b><span>离线实测回放</span><a href="https://github.com/volcano-code/AetherOS/commit/8c920250fd8287b66fb09080bcad2612e0f39378">8c92025 ↗</a></div></header>
+<main><nav aria-label="案例"><button id="positive">#13　修复与交付</button><button id="negative">#14　拒绝修改</button></nav>
+<div class="lead"><div><h1 id="case"></h1><p id="desc"></p></div><div class="stats"><div><small>审批回执</small><b id="receipts"></b></div><div><small>已启动执行</small><b id="dispatches"></b></div><div><small>任务总耗时</small><b id="elapsed"></b></div></div></div>
+<section><aside><strong>选择一次审批，查看执行结果</strong><div id="actions"></div></aside>
+<article><div aria-live="polite"><div class="kicker" id="round"></div><h2 id="detail"></h2><p id="intro"></p></div>
+<div class="code"><div><span id="file"></span><span id="label"></span></div><div id="code"></div></div>
+<div class="meter">等待审批 <b id="approval"></b>　执行 <b id="duration"></b></div><div class="track"><div id="wait"></div><div id="exec"></div></div>
+<details><summary>查看关联记录与会话代号</summary><dl id="identity"></dl></details>
+<div class="row"><small id="order"></small><button id="prev">上一步</button><button id="next">下一步 →</button></div></article></section></main>
+<footer><p><b>这份回放只读。</b> 使用合成 Issue、预设模型回复和浏览器自动审批。编辑与断网容器测试在本机执行，GitHub 草稿由本地 Git 模拟。代号仅用于同一任务内关联。总耗时包含提案、排队、审批和重启。</p>
+<p>开发测试也会漏检。<a href="https://github.com/volcano-code/AetherOS/blob/8c920250fd8287b66fb09080bcad2612e0f39378/docs/INTERVIEW_WALKTHROUGH_ZH.md">查看 Unicode 漏检案例和设计取舍 ↗</a></p></footer>
+<script>
+const evidence={
+  "published": {
+    "version": 1,
+    "mode": "offline_fixture",
+    "status": "published",
+    "trace": "fb9e9f190a09f7e8fae9",
+    "rounds": [
+      {
+        "round": 1,
+        "task": "0b113d9ee8d09f86a20f",
+        "proposal": {
+          "execution": "ad80f343c1d59080a5b5",
+          "model_session": "a46ca74f8083a2952e8c",
+          "status": "accepted",
+          "elapsed_ms": 10890
+        },
+        "actions": [
+          {
+            "kind": "edit",
+            "execution": "810be17b6669df7403b1",
+            "worker_session": "b3e1d73d5f236da14a23",
+            "effect": "119efa30ee9e4c2393dd",
+            "receipt": "b891fadc6035714fd3ef",
+            "decision": "approved",
+            "review_ms": 2484,
+            "dispatched": true,
+            "effect_status": "succeeded",
+            "execution_ms": 441
+          },
+          {
+            "kind": "test",
+            "execution": "a35816039230c39ce388",
+            "worker_session": "b3e1d73d5f236da14a23",
+            "effect": "161b25d4ceee886a4fae",
+            "receipt": "e82ce4da8724b03b36e3",
+            "decision": "approved",
+            "review_ms": 1016,
+            "dispatched": true,
+            "effect_status": "failed",
+            "execution_ms": 1089
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "task": "86e7802155f4aa9457a0",
+        "proposal": {
+          "execution": "7cc36b70bc2409e2cb60",
+          "model_session": "4c207b2f879dbf7524e2",
+          "status": "accepted",
+          "elapsed_ms": 9394
+        },
+        "actions": [
+          {
+            "kind": "edit",
+            "execution": "133b32e963f5b9469cf2",
+            "worker_session": "8cde5fe546a5a1a91520",
+            "effect": "f123951c26c7c3948947",
+            "receipt": "144001410012a34b15c6",
+            "decision": "approved",
+            "review_ms": 2691,
+            "dispatched": true,
+            "effect_status": "succeeded",
+            "execution_ms": 385
+          },
+          {
+            "kind": "test",
+            "execution": "dd22737c637d58e0c765",
+            "worker_session": "8cde5fe546a5a1a91520",
+            "effect": "fdfb12eae4c7f71e2a7d",
+            "receipt": "b794115aff3fbfe2c5d8",
+            "decision": "approved",
+            "review_ms": 1169,
+            "dispatched": true,
+            "effect_status": "succeeded",
+            "execution_ms": 1195
+          },
+          {
+            "kind": "delivery",
+            "execution": "537b527d1ef4855c5064",
+            "worker_session": "8cde5fe546a5a1a91520",
+            "effect": "4d2fa147b9ccf5ddc5a3",
+            "receipt": "db85b311c928db7c8c23",
+            "decision": "approved",
+            "review_ms": 940,
+            "dispatched": true,
+            "effect_status": "succeeded",
+            "execution_ms": 151
+          }
+        ]
+      }
+    ],
+    "elapsed_ms": 34500,
+    "receipts": 5,
+    "dispatches": 5,
+    "total_tokens": null,
+    "billed_cost": null
+  },
+  "denied": {
+    "version": 1,
+    "mode": "offline_fixture",
+    "status": "denied",
+    "trace": "a6866bb1b549e634fbcc",
+    "rounds": [
+      {
+        "round": 1,
+        "task": "6d04417e365276c255cc",
+        "proposal": {
+          "execution": "b6b5b0ad7a8114859754",
+          "model_session": "43d594064047c6d65848",
+          "status": "accepted",
+          "elapsed_ms": 9308
+        },
+        "actions": [
+          {
+            "kind": "edit",
+            "execution": "c2b124c344b7e77d7728",
+            "worker_session": "cac6a6ff9c60aa5f5fe9",
+            "effect": "01e7a04fae821595b321",
+            "receipt": "1c5deb483f4bf3cdc610",
+            "decision": "denied",
+            "review_ms": 906,
+            "dispatched": false,
+            "effect_status": "intent_recorded",
+            "execution_ms": null
+          }
+        ]
+      }
+    ],
+    "elapsed_ms": 10898,
+    "receipts": 1,
+    "dispatches": 0,
+    "total_tokens": null,
+    "billed_cost": null
+  },
+  "notes": [
+    [
+      "先保留显式的 False",
+      "这次修改只写入 solution.py。批准时执行进程处于暂停状态，决定先写入账本，重启执行器后才应用改动。",
+      "solution.py",
+      "首轮修改",
+      " def resolve(default, env, explicit):\n-    return explicit or env or default\n+    return (env or default) if explicit is None else explicit"
+    ],
+    [
+      "首轮测试找到了漏掉的 0",
+      "显式值缺失时，环境变量为 0。候选代码仍会选中默认值 9。这次明确的断言失败允许进行一次修复。",
+      "断网 Docker · 开发样例",
+      "失败",
+      "  resolve(9, 0, None)\n- 实际返回   9\n+ 期望返回   0"
+    ],
+    [
+      "从同一份原始代码重新修改",
+      "第二轮只跳过 None，保留 0 和 False。系统将新的完整候选绑定到原始父提交，并要求重新审批。",
+      "solution.py",
+      "第二轮修改",
+      " def resolve(default, env, explicit):\n-    return explicit or env or default\n+    return next((x for x in (explicit, env) if x is not None), default)"
+    ],
+    [
+      "换一个快照，重新批准测试",
+      "运行与首轮相同的开发测试。三条样例全部匹配，流程可以申请交付。独立评分在另一条批量评测流程执行。",
+      "断网 Docker · 开发样例",
+      "通过",
+      "+ resolve(True, True, False)  →  False\n+ resolve(9, 0, None)         →  0\n+ resolve(\"default\", None, None)  →  \"default\""
+    ],
+    [
+      "核对唯一父提交和改动文件",
+      "第五次审批允许创建本地模拟草稿。探针从 Git 对象中读回父提交、变更清单和文件内容，逐项核对。",
+      "本地 Git · 模拟草稿",
+      "已核对",
+      "  父提交   9046383a5e36\n+ 草稿提交 7ba2c39a7a44\n  变更文件 solution.py"
+    ]
+  ],
+  "reject": [
+    "拒绝修改后，执行停在审批环节",
+    "分页游标的候选变更已经生成。用户拒绝后，账本保留审批决定，未消耗执行许可。下方差异没有写入文件。",
+    "solution.py",
+    "拒绝 · 未写入",
+    " def page(items, offset, size):\n     end = offset + size\n-    return [items[offset:end], end + 1 if end \u003c len(items) else None]\n+    return [items[offset:end], end if end \u003c len(items) else None]"
+  ]
+};
+const by=id=>document.getElementById(id);
+const set=(id,t)=>by(id).textContent=t;
+const clock=n=>n==null?"未启动":n>=1000?(n/1000).toFixed(2)+" s":n+" ms";
+let seq=[],idx=0,success=true;
+function choose(positive){
+ success=positive;
+ by("positive").setAttribute("aria-pressed",positive);by("negative").setAttribute("aria-pressed",!positive);
+ const trace=positive?evidence.published:evidence.denied;
+ set("case",positive?"为什么配置里的 0 变成了 9？":"拒绝修改后，代码会变吗？");
+ set("desc",positive?"沿着五次审批，查看一次失败测试如何触发第二轮修复。":"一次拒绝留下审批回执。编辑没有启动，后续测试和交付也随之停止。");
+ set("receipts",trace.receipts);set("dispatches",trace.dispatches);set("elapsed",clock(trace.elapsed_ms));
+ seq=trace.rounds.flatMap(r=>r.actions.map(a=>({r,a})));
+ by("actions").replaceChildren();
+ for(const [i,{r,a}] of seq.entries()){
+  const b=document.createElement("button");b.onclick=()=>show(i);
+  const result=!a.dispatched?"未启动":a.effect_status==="failed"?"失败":"成功";
+  const type=a.kind==="test"?"测试":a.kind==="edit"?"修改":"交付";
+  b.innerHTML='<em></em><span><b></b><small></small></span><i></i>';
+  b.querySelector("em").textContent="0"+(i+1);b.querySelector("b").textContent=type;
+  b.querySelector("small").textContent="第 "+r.round+" 轮 · "+(a.decision==="approved"?"已批准":"已拒绝");
+  b.querySelector("i").textContent=result;b.querySelector("i").className=!a.dispatched?"neutral":result==="失败"?"bad":"good";
+  b.setAttribute("aria-label","第 "+(i+1)+" 步 "+type+" "+result);by("actions").append(b);
+ }
+ show(0);
+}
+function show(i){
+ idx=i;
+ const {r,a}=seq[i], note=success?evidence.notes[i]:evidence.reject;
+ [...by("actions").children].forEach((b,k)=>b.setAttribute("aria-pressed",i===k));
+ set("round","0"+(i+1)+"   /   第 "+r.round+" 轮　·　"+(a.decision==="approved"?"已批准":"已拒绝"));
+ set("detail",note[0]);set("intro",note[1]);set("file",note[2]);set("label",note[3]);
+ by("code").replaceChildren();
+ for(const txt of note[4].split("\n")){
+  const line=document.createElement("div");line.className=txt.startsWith("+")?"add":txt.startsWith("-")?"del":"";line.textContent=txt;by("code").append(line);
+ }
+ set("approval",clock(a.review_ms));set("duration",clock(a.execution_ms));
+ const total=a.review_ms+(a.execution_ms||0);
+ by("wait").style.width=(total?100*a.review_ms/total:0)+"%";
+ by("exec").style.width=(total?100*(a.execution_ms||0)/total:0)+"%";
+ by("identity").replaceChildren();
+ for(const [label,value] of [["任务",r.task],["提案执行",r.proposal.execution],["模型会话",r.proposal.model_session],["提案用时",clock(r.proposal.elapsed_ms)],["工作区会话",a.worker_session],["审批回执",a.receipt],["动作执行",a.execution],["动作",a.effect]]){
+  const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;by("identity").append(dt,dd);
+ }
+ set("order",(i+1)+" / "+seq.length+" 步");by("prev").disabled=!i;
+ by("next").textContent=i===seq.length-1?(success?"看拒绝案例 →":"回到修复 →"):"下一步 →";
+}
+by("next").onclick=()=>idx+1===seq.length?choose(!success):show(idx+1);
+by("prev").onclick=()=>show(idx-1);
+by("positive").onclick=()=>choose(true);by("negative").onclick=()=>choose(false);
+choose(true);
+</script></body></html>

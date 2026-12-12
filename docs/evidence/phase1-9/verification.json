@@ -1,0 +1,52 @@
+{
+  "browser": {
+    "playwright": "1.65.2",
+    "uvicorn": "0.54.0"
+  },
+  "cloud_ci": "not_run",
+  "distribution_checksums": {
+    "aetheros_control_plane-0.1.0-py3-none-any.whl": "2c26954b13f919072cb81b59e18403e159be8be31adb04deca9fdce649c963fa",
+    "aetheros_control_plane-0.1.0.tar.gz": "65fc9705d7c88c50edae4f072424eefde5d0633d9eae1d2fe8952449ddd9a5a8"
+  },
+  "evidence_sha256": {
+    "browser.json": "441550283968b4a27eabb6c66ea9809a2d885754e6f5e366d4d1e71630149749",
+    "preview.png": "493d26b434a999051f1cfb2afc04eedd1a397324770b22142b9a44e40b16019a",
+    "release312.json": "b714d61993a74496e9e7dd6e6637c02305ae03e62438002922906846d6192481",
+    "release313.json": "028e90f1cb03142be78baffb5afa0e07a392edaac374fb5a3dd9e33c73c4d4e4",
+    "replay.html": "df0b8cab9a635c0d00c1d46bfd2993c84402174c0049c68509eb2f9d4e2e16cc",
+    "trace-denied.png": "337376ce677710836f28de4881384970b6b96aa1cec9477f0c1c7f2aef070d29",
+    "trace-published.png": "80e20aa9600e889e866db7024b9e1ce66a52a089f22c1d64c1e40011dd3264a8"
+  },
+  "exported_workbench": {
+    "passed": 56,
+    "version": "3.14.9"
+  },
+  "full_suites": [
+    {
+      "elapsed_s": 114.408,
+      "passed": 919,
+      "version": "3.12.15"
+    },
+    {
+      "elapsed_s": 114.774,
+      "passed": 919,
+      "version": "3.13.5"
+    }
+  ],
+  "hermes": {
+    "gitlink": "f7e2898aaefc8f967dbf7345e3999a65672fe60e",
+    "registry_python": "3.14.9",
+    "registry_ruamel_yaml": "0.18.16",
+    "uv_lock_sha256": "3501084a326b186971ee09b03a202a6972019dff89dc127bf8506153d05c9b11"
+  },
+  "images": {
+    "model": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+    "test": "sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8"
+  },
+  "provider": "fixture",
+  "remote_delivery": "local_git_fixture",
+  "scope": "local_offline",
+  "sorted_test_ids_sha256": "5a28d256d064bb34df95e2d4351ef89c3654a82b95929417e5d4a237c0b1be22",
+  "source": "8c920250fd8287b66fb09080bcad2612e0f39378",
+  "version": 1
+}

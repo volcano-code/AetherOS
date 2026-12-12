@@ -1,0 +1,111 @@
+{
+  "batch": {
+    "commit": "1b6c0ce94678d8c2aa4524ac6274cd404d763ca1",
+    "development_misses": 1,
+    "final_passed": 8,
+    "first_passed": 1,
+    "sha256": "b6fbe17e66fd34666ee3e6ab89a327ef90059e92fa2154ffa554a05f7b14aeec",
+    "started": 10,
+    "status": "passed"
+  },
+  "checks": [
+    {
+      "id": "test_workbench_api.WorkbenchTests.test_concurrent_submission_replays_the_same_result_under_a_fresh_connection",
+      "status": "passed"
+    },
+    {
+      "id": "test_approval_service.ApprovalInboxTests.test_same_decision_returns_the_original_receipt_without_new_events",
+      "status": "passed"
+    },
+    {
+      "id": "test_approval_service.ApprovalInboxTests.test_competing_approve_and_deny_commit_exactly_one_original_and_one_receipt",
+      "status": "passed"
+    },
+    {
+      "id": "test_approval_service.ApprovalInboxTests.test_owner_is_checked_before_private_artifact_load",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_api.WorkbenchTests.test_revocation_during_projection_withholds_workflow_responses",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_competing_process_cannot_steal_inflight_test",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_revoked_edit_after_approval_blocks_with_only_the_original_intent",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_expired_dispatch_after_approval_does_not_stop_the_worker",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_restart_between_each_domain_commit_and_queue_ack_never_repeats",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_restart_after_test_settlement_releases_only_one_repair",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_cancel_during_test_preserves_its_settlement_and_skips_delivery",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_cleanup_unconfirmed_stays_unknown_across_restart",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_worker.WorkerTests.test_lost_draft_ack_is_never_replayed_or_reported_as_published",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_trace.TraceTests.test_only_owner_can_read_finished_workflows_and_export_has_no_raw_identifiers",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_trace.TraceTests.test_two_attempts_link_verified_receipts_to_real_permits_across_restart",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_trace.TraceTests.test_damaged_receipt_fails_closed_without_partial_export",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_trace.TraceTests.test_missing_authenticated_decision_cannot_turn_denial_into_no_decision",
+      "status": "passed"
+    },
+    {
+      "id": "test_workbench_trace.TraceTests.test_missing_effect_suffix_cannot_erase_a_completed_dispatch",
+      "status": "passed"
+    },
+    {
+      "id": "test_test_execution.TestExecutionWorkflowTests.test_changed_source_before_preparation_is_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "test_issue_linked_delivery.IssueLinkedDeliveryTests.test_issue_close_or_revision_change_before_claim_has_zero_writes",
+      "status": "passed"
+    },
+    {
+      "id": "test_github_delivery.GitHubDeliveryWorkflowTests.test_lost_ack_at_each_mutation_is_nonreplayable_unknown",
+      "status": "passed"
+    },
+    {
+      "id": "test_github_delivery.GitHubDeliveryWorkflowTests.test_lost_pr_ack_observation_matches_without_changing_original_unknown",
+      "status": "passed"
+    }
+  ],
+  "python": "3.12.15",
+  "scope": "offline_release_checks",
+  "source": {
+    "commit": "8c920250fd8287b66fb09080bcad2612e0f39378",
+    "dirty": false,
+    "hermes_gitlink": "f7e2898aaefc8f967dbf7345e3999a65672fe60e"
+  },
+  "source_stable": true,
+  "status": "passed",
+  "version": 1
+}
