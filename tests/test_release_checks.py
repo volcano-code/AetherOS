@@ -12,6 +12,9 @@ import unittest
 from unittest.mock import patch
 
 from scripts import aetheros_release_checks as cli
+from scripts import verify_retrieval_evidence as evidence
+
+EXTENDED = ("--include-retrieval",)
 
 
 class _Example(unittest.TestCase):
@@ -41,11 +44,11 @@ class ReleaseChecks(unittest.TestCase):
         self.source = {"commit": "a" * 40, "dirty": False, "hermes_gitlink": cli.EXPECTED_HERMES_SHA}
         self.identify = self.enterContext(patch.object(cli, "source", return_value=self.source))
 
-    def invoke(self, *names, expected=1):
+    def invoke(self, *names, expected=1, argv=()):
         ids = tuple(f"{__name__}._Example.{name}" for name in names)
         stream = StringIO()
         with patch.object(cli, "CASES", ids), redirect_stdout(stream), redirect_stderr(stream):
-            self.assertEqual(cli.main([]), expected)
+            self.assertEqual(cli.main(argv), expected)
         self.assertNotIn("PRIVATE", stream.getvalue())
         self.assertNotIn(str(cli.ROOT), stream.getvalue())
         result = json.loads(stream.getvalue())
@@ -105,3 +108,53 @@ raise SystemExit(cli.main([]))
             path.write_text(json.dumps(record))
             with patch.object(cli, "PUBLIC", path):
                 self.assertEqual(self.invoke("ok")["batch"], {"status": "failed"})
+
+    def test_v1_does_not_open_retrieval(self):
+        with patch.object(evidence, "verify_retrieval", side_effect=RuntimeError) as verify:
+            result = self.invoke("ok", expected=0)
+        verify.assert_not_called()
+        self.assertEqual(result["version"], 1)
+        self.assertEqual(result["scope"], "offline_release_checks")
+        self.assertEqual(set(result), {"version", "scope", "python", "source", "source_stable",
+                                      "checks", "batch", "status"})
+
+    def test_extended_report(self):
+        old = self.invoke("ok", expected=0)
+        result = self.invoke("ok", expected=0, argv=EXTENDED)
+        retrieval = result.pop("retrieval")
+        self.assertEqual(result, dict(old, version=2))
+        self.assertEqual(retrieval["matched"], 106)
+        self.assertEqual(retrieval["status"], "passed")
+        self.assertEqual(retrieval["commit"], "ca91164e61106fdb2b3991e6a3146d23bba6c24d")
+        self.assertNotEqual(retrieval["commit"], result["source"]["commit"])
+
+    def test_extended_failure_is_closed(self):
+        with tempfile.TemporaryDirectory() as empty, patch.object(evidence, "EVIDENCE", Path(empty)):
+            result = self.invoke("ok", argv=EXTENDED)
+            self.assertEqual(result["retrieval"], {"status": "failed"})
+            self.assertEqual(result["batch"]["status"], "passed")
+        for error in (RuntimeError, SystemExit):
+            with self.subTest(error=error), patch.object(
+                evidence, "verify_retrieval", side_effect=error("PRIVATE_CHECK")
+            ):
+                result = self.invoke("ok", argv=EXTENDED)
+                self.assertEqual(result["retrieval"], {"status": "failed"})
+
+        with patch.object(cli, "PUBLIC", cli.ROOT / "PRIVATE_MISSING"):
+            result = self.invoke("ok", argv=EXTENDED)
+            self.assertEqual(result["retrieval"]["status"], "passed")
+            self.assertEqual(result["batch"]["status"], "failed")
+        self.invoke("skip", argv=EXTENDED)
+        self.identify.return_value = dict(self.source, dirty=True)
+        self.invoke("ok", argv=EXTENDED)
+        self.identify.side_effect = [self.source, dict(self.source, commit="d" * 40)]
+        self.assertFalse(self.invoke("ok", argv=EXTENDED)["source_stable"])
+
+    def test_extended_verification_is_inside_output_and_source_fences(self):
+        def change_after_read(folder):
+            print("PRIVATE_UNTRUSTED_DATA")
+            self.identify.return_value = dict(self.source, dirty=True)
+            return {"status": "failed"}
+
+        with patch.object(evidence, "verify_retrieval", side_effect=change_after_read):
+            self.assertFalse(self.invoke("ok", argv=EXTENDED)["source_stable"])

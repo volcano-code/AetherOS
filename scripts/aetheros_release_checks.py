@@ -115,8 +115,20 @@ def verify_batch():
         return {"status": "failed"}
 
 
+def _retrieval():
+    # Keep v1 independent of the retrieval implementation and its data files.
+    try:
+        from scripts.verify_retrieval_evidence import EVIDENCE, verify_retrieval
+        return verify_retrieval(EVIDENCE)
+    except (Exception, SystemExit):
+        return {"status": "failed"}
+
+
 def main(argv=None):
-    argparse.ArgumentParser(description=__doc__).parse_args(argv)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--include-retrieval", action="store_true",
+                        help="also verify and replay the frozen Phase 1.10 artifacts (report v2)")
+    args = parser.parse_args(argv)
     # Child processes inherit file descriptors, not Python's stream redirects.
     with ExitStack() as stack:
         sink = stack.enter_context(open(os.devnull, "w"))
@@ -130,14 +142,19 @@ def main(argv=None):
         before = identify()
         checks = [{"id": name, "status": run_case(name)} for name in CASES]
         batch = verify_batch()
+        if args.include_retrieval:
+            retrieval = _retrieval()
         after = identify()
     stable = before is not None and before == after
     passed = (stable and not before["dirty"] and before["hermes_gitlink"] == EXPECTED_HERMES_SHA
               and len(set(CASES)) == len(CASES) > 0 and batch["status"] == "passed"
               and all(c["status"] == "passed" for c in checks))
     report = {"version": 1, "scope": "offline_release_checks", "python": platform.python_version(),
-              "source": before, "source_stable": stable, "checks": checks, "batch": batch,
-              "status": "passed" if passed else "failed"}
+              "source": before, "source_stable": stable, "checks": checks, "batch": batch}
+    if args.include_retrieval:
+        passed = passed and retrieval["status"] == "passed"
+        report.update(version=2, retrieval=retrieval)
+    report["status"] = "passed" if passed else "failed"
     print(json.dumps(report, sort_keys=True, indent=2))
     return int(not passed)
 
