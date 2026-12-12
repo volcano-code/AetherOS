@@ -1,8 +1,8 @@
 """Private, immutable inputs for isolated test execution.
 
-Only the host's explicit WorkspaceSpec allowlist is copied. The source lock is
-shared with the governed writer; snapshots are independent of later source
-changes. This is cooperative host-side integrity checking, not protection from
+Only explicitly listed editable files and read-only inputs are copied. The
+source lock is shared with the governed writer. Snapshots are independent of
+later source changes. This is cooperative host-side integrity checking, not protection from
 a hostile process with the service account's filesystem permissions.
 
 The container receives only ``snapshot.root``: a read-only tree containing no
@@ -424,13 +424,14 @@ class SnapshotStore:
     def _collect(
         workspace: WorkspaceSpec, descriptor: int,
     ) -> tuple[tuple[SnapshotFile, ...], dict[str, bytes]]:
-        if not 1 <= len(workspace.allowed_paths) <= MAX_SNAPSHOT_FILES:
+        paths = workspace.snapshot_paths
+        if not 1 <= len(paths) <= MAX_SNAPSHOT_FILES:
             raise SnapshotError("snapshot file count exceeds limit")
         content: dict[str, bytes] = {}
         fingerprints = {}
         files = []
         total = 0
-        for path in workspace.allowed_paths:
+        for path in paths:
             _relative_path(path)
             raw, info = _read_source(descriptor, path)
             total += len(raw)

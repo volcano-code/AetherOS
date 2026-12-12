@@ -152,6 +152,13 @@ jobs:
             --image-id "$(cat "$RUNNER_TEMP/model.id")" \
             --test-image-id "$(python -c 'import json; print(json.load(open("artifacts/isolation/runtime-provenance.json"))["image_id"])')" \
             --output artifacts/isolation/model-proposal.json
+      - name: Verify the independent development fixtures and bounded repair workflow
+        run: |
+          test_image="$(python -c 'import json; print(json.load(open("artifacts/isolation/runtime-provenance.json"))["image_id"])')"
+          python scripts/aetheros_evaluation_probe.py --image-id "$test_image" \
+            --output artifacts/isolation/development-oracle.json
+          python scripts/aetheros_repair_probe.py --image-id "$(cat "$RUNNER_TEMP/model.id")" \
+            --test-image-id "$test_image" --output artifacts/isolation/repair.json
       - name: Upload containment and exact-revision evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -270,6 +277,9 @@ jobs:
           from aetheros.tasks.workspace import WorkspaceTaskService
           from aetheros.tasks.model_proposal import ProposalContext
           from aetheros.tasks.proposal_run import propose
+          from aetheros.tasks.repair import RepairWorkflow
+          from aetheros.evaluation import TASKS, grade
+          assert callable(RepairWorkflow) and callable(grade) and len(TASKS) >= 3
           from aetheros.integrations.hermes.proposal_runtime import bridge_digest
           assert callable(propose) and callable(ProposalContext) and len(bridge_digest()) == 64
           from aetheros.tasks.workspace_review_store import WorkspaceReviewStore

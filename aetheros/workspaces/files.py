@@ -82,7 +82,9 @@ def _text_bytes(value: str) -> bytes:
     return data
 
 
-def _spec_fields(root: Path, allowed_paths, workspace_id: str) -> tuple[Path, tuple[str, ...]]:
+def _spec_fields(
+    root: Path, allowed_paths, workspace_id: str, read_only_paths,
+) -> tuple[Path, tuple[str, ...], tuple[str, ...]]:
     if type(workspace_id) is not str or not workspace_id.strip() or len(workspace_id) > 128:
         raise ValueError("workspace_id must be a bounded non-empty string")
     if any(ord(char) < 32 for char in workspace_id):
@@ -95,7 +97,18 @@ def _spec_fields(root: Path, allowed_paths, workspace_id: str) -> tuple[Path, tu
     if type(allowed_paths) not in (list, tuple) or not 1 <= len(allowed_paths) <= 128:
         raise ValueError("workspace requires 1 to 128 explicit file paths")
     paths = tuple(sorted({_relative_path(path) for path in allowed_paths}))
-    return root, paths
+    if type(read_only_paths) not in (list, tuple) or len(allowed_paths) + len(read_only_paths) > 128:
+        raise ValueError("workspace scopes require at most 128 explicit file paths in total")
+    if not read_only_paths:
+        return root, paths, ()
+    read_only = tuple(sorted(_relative_path(path) for path in read_only_paths))
+    # Reject ambiguous aliases even on case-insensitive POSIX volumes.
+    names = {path.lower() for path in paths + read_only}
+    if len(names) != len(allowed_paths) + len(read_only) or any(
+        str(parent) in names for name in names for parent in Path(name).parents
+    ):
+        raise ValueError("workspace files must be distinct and cannot be directory ancestors")
+    return root, paths, read_only
 
 
 def _open_absolute_directory(root: Path) -> int:
@@ -116,14 +129,23 @@ def _open_absolute_directory(root: Path) -> int:
 
 @dataclass(frozen=True, slots=True)
 class WorkspaceSpec:
+    """Only allowed_paths can be edited. Read-only inputs also enter test snapshots.
+
+    Adding any such inputs changes the descriptor and capability version. Empty
+    read-only scope preserves the serialized v1 identity of existing approvals.
+    """
+
     root: Path
     allowed_paths: tuple[str, ...]
     workspace_id: str
+    read_only_paths: tuple[str, ...] = ()
     root_device: int = field(init=False)
     root_inode: int = field(init=False)
 
     def __post_init__(self) -> None:
-        root, paths = _spec_fields(self.root, self.allowed_paths, self.workspace_id)
+        root, paths, read_only = _spec_fields(
+            self.root, self.allowed_paths, self.workspace_id, self.read_only_paths,
+        )
         try:
             descriptor = _open_absolute_directory(root)
         except OSError:
@@ -134,39 +156,60 @@ class WorkspaceSpec:
             os.close(descriptor)
         object.__setattr__(self, "root", root)
         object.__setattr__(self, "allowed_paths", paths)
+        object.__setattr__(self, "read_only_paths", read_only)
         object.__setattr__(self, "root_device", info.st_dev)
         object.__setattr__(self, "root_inode", info.st_ino)
 
+    @property
+    def snapshot_paths(self) -> tuple[str, ...]:
+        return tuple(sorted(self.allowed_paths + self.read_only_paths))
+
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "version": 1,
+        result = {
+            "version": 2 if self.read_only_paths else 1,
             "root": str(self.root),
             "allowed_paths": list(self.allowed_paths),
             "workspace_id": self.workspace_id,
             "root_device": self.root_device,
             "root_inode": self.root_inode,
         }
+        if self.read_only_paths:
+            result["read_only_paths"] = list(self.read_only_paths)
+        return result
 
     @classmethod
     def from_dict(cls, value: Mapping[str, Any]) -> "WorkspaceSpec":
         expected = {
             "version", "root", "allowed_paths", "workspace_id", "root_device", "root_inode",
         }
-        if not isinstance(value, Mapping) or set(value) != expected:
+        if not isinstance(value, Mapping) or type(value.get("version")) is not int:
             raise ValueError("invalid workspace descriptor")
-        if type(value["version"]) is not int or value["version"] != 1:
+        if value["version"] == 2:
+            expected.add("read_only_paths")
+        elif value["version"] != 1:
             raise ValueError("unsupported workspace descriptor version")
+        if set(value) != expected:
+            raise ValueError("invalid workspace descriptor")
         if type(value["root"]) is not str or not Path(value["root"]).is_absolute():
             raise ValueError("transport workspace root must be absolute")
         for key in ("root_device", "root_inode"):
             if type(value[key]) is not int or value[key] < (1 if key == "root_inode" else 0):
                 raise ValueError("invalid expected workspace identity")
-        root, paths = _spec_fields(value["root"], value["allowed_paths"], value["workspace_id"])
+        root, paths, read_only = _spec_fields(
+            value["root"], value["allowed_paths"], value["workspace_id"],
+            value.get("read_only_paths", ()),
+        )
+        if value["version"] == 2 and (
+            not read_only or tuple(value["allowed_paths"]) != paths
+            or tuple(value["read_only_paths"]) != read_only
+        ):
+            raise ValueError("noncanonical workspace scopes")
         # Deliberately bypass __post_init__: deserialization must not approve a
         # replacement directory by capturing its new identity at worker startup.
         result = object.__new__(cls)
         object.__setattr__(result, "root", root)
         object.__setattr__(result, "allowed_paths", paths)
+        object.__setattr__(result, "read_only_paths", read_only)
         object.__setattr__(result, "workspace_id", value["workspace_id"])
         object.__setattr__(result, "root_device", value["root_device"])
         object.__setattr__(result, "root_inode", value["root_inode"])
@@ -178,10 +221,10 @@ class WorkspaceSpec:
 
     @property
     def manifest(self) -> CapabilityManifest:
-        paths = tuple(str(self.root / path) for path in self.allowed_paths)
         return CapabilityManifest(
-            plugin_id="aetheros.workspace", version="1",
-            filesystem_read=paths, filesystem_write=paths,
+            plugin_id="aetheros.workspace", version="2" if self.read_only_paths else "1",
+            filesystem_read=tuple(str(self.root / path) for path in self.snapshot_paths),
+            filesystem_write=tuple(str(self.root / path) for path in self.allowed_paths),
         )
 
 

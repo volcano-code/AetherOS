@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import hashlib
+import re
 
 from aetheros.effects.gateway import content_digest
 from aetheros.integrations.github import GitHubBase, GitHubIssueSnapshot
@@ -34,6 +35,38 @@ class ProposalRejected(ValueError):
 
 
 @dataclass(frozen=True, slots=True)
+class RepairFeedback:
+    """Bounded data from a host-verified development failure, never raw logs."""
+
+    previous_replacement: str = field(repr=False)
+    evidence_digest: str
+    feedback_codes: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        from aetheros.evaluation import DEVELOPMENT_CODES
+
+        _text_bytes(self.previous_replacement)
+        if (
+            not self.previous_replacement.strip() or type(self.evidence_digest) is not str
+            or not re.fullmatch(r"[0-9a-f]{64}", self.evidence_digest)
+            or type(self.feedback_codes) is not tuple
+            or len(self.feedback_codes) > len(DEVELOPMENT_CODES)
+            or any(type(code) is not str or code not in DEVELOPMENT_CODES
+                   for code in self.feedback_codes)
+            or len(set(self.feedback_codes)) != len(self.feedback_codes)
+        ):
+            raise ValueError("invalid development failure feedback")
+
+    def to_dict(self) -> dict[str, str | list[str]]:
+        return {
+            "previous_replacement": self.previous_replacement,
+            "reason": "development_assertion_failed",
+            "evidence_digest": self.evidence_digest,
+            **({"feedback_codes": list(self.feedback_codes)} if self.feedback_codes else {}),
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class ProposalContext:
     """An immutable host snapshot. Pass the actual task_id for ledger tasks.
 
@@ -47,6 +80,7 @@ class ProposalContext:
     path: str
     source: str = field(repr=False)
     task_id: str | None = field(default=None, repr=False)
+    repair: RepairFeedback | None = field(default=None, repr=False)
     source_sha256: str = field(init=False)
     digest: str = field(init=False)
 
@@ -65,15 +99,21 @@ class ProposalContext:
         object.__setattr__(self, "source_sha256", source_sha256)
         # issue.digest covers repository name and ID, Issue ID, number,
         # timestamps, author, state and the exact title and body.
-        object.__setattr__(self, "digest", content_digest({
+        binding = {
             "version": "aetheros.proposal-context.v1", "task_id": self.task_id,
             "issue_digest": self.issue.digest, "revision": self.revision,
             "path": self.path, "source_sha256": source_sha256,
-        }))
+        }
+        if self.repair is not None:
+            if type(self.repair) is not RepairFeedback or self.repair.previous_replacement == self.source:
+                raise ValueError("repair requires a changed first candidate")
+            binding.update(version="aetheros.proposal-context.v2", repair=self.repair.to_dict())
+        object.__setattr__(self, "digest", content_digest(binding))
 
     @classmethod
     def from_base(
-        cls, issue: GitHubIssueSnapshot, base: GitHubBase, path: str, *, task_id: str | None = None,
+        cls, issue: GitHubIssueSnapshot, base: GitHubBase, path: str, *,
+        task_id: str | None = None, repair: RepairFeedback | None = None,
     ) -> ProposalContext:
         if (
             type(issue) is not GitHubIssueSnapshot or type(base) is not GitHubBase
@@ -84,7 +124,7 @@ class ProposalContext:
         _relative_path(path)
         for item in base.files:
             if item.path == path:
-                return cls(issue, base.commit_sha, path, item.content, task_id)
+                return cls(issue, base.commit_sha, path, item.content, task_id, repair)
         raise ValueError("target file is absent from the selected base")
 
     def prompt(self) -> str:
@@ -102,6 +142,7 @@ class ProposalContext:
                 "repository": self.issue.repository_full_name, "issue_number": self.issue.number,
                 "title": self.issue.title, "body": self.issue.body,
                 "revision": self.revision, "path": self.path, "source": self.source,
+                **({"repair": self.repair.to_dict()} if self.repair is not None else {}),
             },
             "reply": {
                 "version": 1, "context_digest": self.digest, "path": self.path,

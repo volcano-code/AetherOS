@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 1.7b — Offline repair and evaluation foundations
+
+- Bind up to two independently approved proposal, edit and test rounds to a single Issue and immutable Git parent. Restore settled candidates from private storage and keep unconfirmed attempts occupied.
+- Separate writable source from read-only tests. Require confirmed development failures for retry and bind one draft plan to the final verified round.
+- Add three public Python tasks and an independent behavior grader. [Run both offline probes](docs/PHASE_1_7B_OFFLINE_REPAIR.md). Live inference and live product publication remain unverified for this workflow.
+
 ### Phase 1.6 — Durable capability admission and session pins
 
 - Add an explicit owner-scoped `DurableCapabilityRegistry` with append-only trust, pin and operation histories. Persist complete manifests in private immutable artifacts and bounded references in the Ledger; validate schemas, identities and current grants on reads without an authority cache.

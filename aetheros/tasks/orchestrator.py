@@ -167,6 +167,11 @@ class TaskOrchestrator:
         task = self.get_task(task_id)
         if task is None:
             raise TaskNotFoundError(task_id)
+        from .repair_policy import child_stream
+
+        # Creation commits the child index atomically with task.created.
+        if self.store.verify_stream(child_stream(task_id)):
+            raise TaskExecutionError("managed repairs must use the reserved proposal slot")
         if task.harness_digest != harness.digest:
             raise TaskExecutionError("the supplied Harness does not match the task's pinned digest")
         if task.state is TaskState.CREATED:

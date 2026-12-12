@@ -10,19 +10,15 @@
 
 ## Delivery priority · 2026-12-12
 
-[Phase 1.7a](docs/PHASE_1_7A_MODEL_ADMISSION.md) now includes an offline
-proposal-to-review path, an isolated AIAgent and a four-input arithmetic
-oracle. The real-provider gate is open. Hermes stays pinned.
+[Phase 1.7b](docs/PHASE_1_7B_OFFLINE_REPAIR.md) exercises the offline two-round
+workflow and three public development tasks. The pinned AIAgent and registry
+worker, authenticated approvals, Docker runs and local Git objects are real.
+Replies and remote publication are fixtures. [Phase 1.7a](docs/PHASE_1_7A_MODEL_ADMISSION.md)
+still has an open provider gate. Keep the current Hermes pin.
 
-The implemented baseline is Phase 1.6 at
-[99f015d](https://github.com/volcano-code/AetherOS/commit/99f015db1c4123467de9ba28ce1df65f1f27f0f6),
-on draft PR #17. The 697 deterministic contracts and real runtime probes verify
-their stated execution boundaries; they do not measure model task success.
-
-The next product milestone is a real model-produced proposal that can complete
-the existing independently approved edit, test and draft-PR workflow. Evaluation
-fixtures and basic usage/latency records start with that work. A complete user
-journey follows before broad memory, delegation or self-improvement features.
+The next offline priorities are independent task intake, a task detail view,
+a larger development set and a sealed evaluation split. Real inference and
+live product delivery require separate authorization and evidence.
 
 | Order | Milestone | Evidence required before claiming completion |
 | --- | --- | --- |
@@ -33,10 +29,8 @@ journey follows before broad memory, delegation or self-improvement features.
 | 5 | Phase 1.10: governed MCP and repository retrieval | Governed read-only tool calls and a measured retrieval baseline with source/version references |
 | Later | Phases 2–8: wider Personal Agent capabilities | Each addition addresses an observed task failure or product need and passes an incremental evaluation |
 
-The following milestones describe target scope. Phase 1.7a is in progress. Evaluation and
-observability are cross-cutting from Phase 1.7, rather than work postponed until
-Phase 7. Phase numbers 0–1.6 preserve historical implementation/evidence, while
-2–8 retain the long-term capability backlog rather than a mandatory serial order.
+Evaluation and observability apply from Phase 1.7 onward. Phases 0–1.6 retain
+their historical evidence. Phases 2–8 describe the longer-term backlog.
 The [delivery plan](docs/DELIVERY_PLAN_2026_12.md) defines scope, acceptance
 artifacts, effort estimates and the immediate work queue. Runtime updates follow
 [ADR 0006](docs/adr/0006-evidence-led-runtime-evolution.md).
@@ -198,7 +192,7 @@ See [Phase 1.5 implementation, usage and evidence boundaries](docs/PHASE_1_5_AUT
 
 See [Phase 1.6 implementation, usage and evidence boundaries](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md).
 
-## Next delivery milestones — planned
+## Active and upcoming delivery milestones
 
 ### Phase 1.7a — Runtime admission and version assessment
 
@@ -210,14 +204,18 @@ See [Phase 1.6 implementation, usage and evidence boundaries](docs/PHASE_1_6_DUR
 
 ### Phase 1.7b — Bounded model-generated software proposals
 
-- [ ] Give Hermes a host-selected, revision-bound Issue/context bundle and require a closed structured proposal schema for one allowlisted existing text file.
-- [ ] Treat all model output as untrusted data; validate file identity, before-content digest, replacement limits and schema before preparing a review.
-- [ ] Reuse the existing workspace, Docker and GitHub services, with independent exact decisions for each action. Model output cannot grant authority.
-- [ ] Admit at most two proposal attempts by default: an initial proposal and one repair from bounded development-test feedback. Each changed action requires a fresh review.
-- [ ] Keep oracle tests outside the model's writable context. Invalid output, exhausted budget, stale source and uncertain effects stop their respective paths without silent retries.
+The checked items have offline verification using fixture completions.
+
+- [x] Give Hermes a host-selected, revision-bound Issue/context bundle and require a closed structured proposal schema for one allowlisted existing text file.
+- [x] Treat all model output as untrusted data; validate file identity, before-content digest, replacement limits and schema before preparing a review.
+- [x] Reuse the existing workspace, Docker and GitHub services, with independent exact decisions for each action. Model output cannot grant authority.
+- [x] Admit at most two proposal attempts by default: an initial proposal and one repair from bounded development-test feedback. Each changed action requires a fresh review.
+- [x] Keep oracle tests outside the model's writable context. Invalid output, exhausted budget, stale source and uncertain effects stop their respective paths without silent retries.
 - [ ] Record real model/session/route/context/Harness/usage identities from the first attempt. Complete a real-provider edit/test acceptance, then a separately approved live draft-PR acceptance.
 
 ### Phase 1.8 — Independent task evaluation
+
+- [x] Verify three public development tasks, each with separate developer and independent inputs, equivalent implementations and a failing original.
 
 - [ ] Freeze a small versioned task set and splits before tuning: initially 10 development tasks and 10 held-out tasks with independent oracle checks, all within the supported edit/test profile.
 - [ ] Separate deterministic infrastructure contracts, live model outcomes, retrieval quality and actual connector publication in reports.

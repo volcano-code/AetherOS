@@ -160,6 +160,14 @@ class GitHubIssueService:
         task ID, not infer absence or create an automatic replacement task.
         """
         task_id = str(uuid4()) if task_id is None else task_id
+        _, events, heads = self._stage_task(
+            issue_number, user_id=user_id, goal=goal, harness=harness, task_id=task_id,
+        )
+        self.tasks.store.append_batch(events, expected_heads=heads)
+        return self.read(task_id)
+
+    def _stage_task(self, issue_number, *, user_id, goal, harness, task_id):
+        """Stage the immutable source so a parent can join the creation transaction."""
         _identifier(task_id)
         _identifier(user_id)
         if (
@@ -193,15 +201,14 @@ class GitHubIssueService:
             task_id, user_id, harness.digest, goal_digest, client_digest,
             issue, artifact_id, artifact_digest,
         )
-        self.tasks.store.append_batch([
+        return issue, [
             EventAppend(
                 task_stream, "task.created", user_id,
                 {"task_id": task_id, "user_id": user_id, "goal": goal, "harness_digest": harness.digest},
                 event_id="task-created:" + task_id,
             ),
             EventAppend(source_stream, "github.issue_bound", self.tasks.actor_id, reference),
-        ], expected_heads={task_stream: GENESIS_HASH, source_stream: GENESIS_HASH})
-        return self.read(task_id)
+        ], {task_stream: GENESIS_HASH, source_stream: GENESIS_HASH}
 
     def read(self, task_id: str) -> GitHubIssueBinding:
         """Read and verify the original binding without contacting GitHub."""

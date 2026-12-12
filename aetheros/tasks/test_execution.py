@@ -275,11 +275,14 @@ class TestExecutionService:
         proposal = TestRunProposal(action, snapshot, descriptor)
         _decode_proposal(_proposal_payload(proposal))
         gateway = DispatchGateway(self.tasks.store, scope, clock=self._clock)
+        from .repair_policy import bind_test
+
+        parent, heads = bind_test(self.tasks.store, proposal)
         self.tasks.store.append_batch([
-            gateway.intent_event(action),
+            *parent, gateway.intent_event(action),
             self._event(run_id, "test.prepared", _proposal_payload(proposal)),
         ], expected_heads={
-            **self._source_heads(proposal), action.stream_id: GENESIS_HASH,
+            **heads, **self._source_heads(proposal), action.stream_id: GENESIS_HASH,
             self.stream_id(run_id): GENESIS_HASH,
         })
         return proposal

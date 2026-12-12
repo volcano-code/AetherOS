@@ -4,6 +4,11 @@
 
 AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
 
+> **Phase 1.7b · one bounded repair** · [Run the offline workflow / 中文复现与判题说明](docs/PHASE_1_7B_OFFLINE_REPAIR.md).
+> Three public Python defects exercise first-pass success, one repair and a failed second attempt.
+> Each edit and test requires a new authenticated decision. Docker evaluates frozen
+> candidates against independent examples. The provider and GitHub publication are simulated.
+
 > **Phase 1.7a · offline proposal demo** · [Run the three scenarios / 中文演示](docs/PHASE_1_7A_MODEL_ADMISSION.md).
 > A pinned Hermes AIAgent runs in a networkless container with a simulated provider.
 > The approved fixture edit is tested in a separate container. A wrong path is
@@ -231,6 +236,7 @@ Hermes is pinned as a Git submodule at vendor/hermes; clone with --recurse-submo
 - [Phase 1.5: authenticated approval workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md)
 - [Phase 1.6: durable capability admission and session pins](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md)
 - [Phase 1.7a offline proposal admission](docs/PHASE_1_7A_MODEL_ADMISSION.md)
+- [Phase 1.7b offline repair and independent evaluation](docs/PHASE_1_7B_OFFLINE_REPAIR.md)
 
 ## Cloud CI artifacts
 

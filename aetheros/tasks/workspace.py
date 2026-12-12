@@ -183,7 +183,7 @@ class WorkspaceTaskService:
 
     def prepare_candidate(
         self, context: ProposalContext, candidate: WorkspaceEdit, *,
-        harness: HarnessSpec, expires_at: datetime,
+        harness: HarnessSpec, expires_at: datetime, workflow=None,
     ) -> WorkspaceTaskProposal:
         """Stage the exact accepted model edit for an independent owner decision."""
         if (
@@ -194,7 +194,7 @@ class WorkspaceTaskService:
             raise TaskExecutionError("candidate differs from the selected source or has no change")
         return self._prepare(
             context.task_id, harness=harness, path=candidate.path, replacement=candidate.replacement,
-            expires_at=expires_at, context=context,
+            expires_at=expires_at, context=context, workflow=workflow,
         )
 
     def _candidate_source_heads(
@@ -236,7 +236,7 @@ class WorkspaceTaskService:
 
     def _prepare(
         self, task_id: str, *, harness: HarnessSpec, path: str, replacement: str,
-        expires_at: datetime, context: ProposalContext | None = None,
+        expires_at: datetime, context: ProposalContext | None = None, workflow=None,
     ) -> WorkspaceTaskProposal:
         events = self.tasks.store.verify_stream(self.tasks.stream_id(task_id))
         task = self.tasks._project_task(events)
@@ -251,7 +251,10 @@ class WorkspaceTaskService:
             raise TaskExecutionError("task already has an execution or proposal")
         admission = self._require_capability(task.user_id)
         preview = ScopedWorkspace(self.client.workspace).preview(path, replacement)
-        source_heads = (
+        from .repair_policy import edit_heads
+
+        source_heads = edit_heads(self.tasks.store, task_id, self.client.workspace, context, workflow)
+        source_heads.update(
             self._candidate_source_heads(task, context, preview) if context is not None else {}
         )
         execution_id = str(uuid4())

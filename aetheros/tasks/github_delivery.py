@@ -387,14 +387,17 @@ class GitHubDeliveryService:
         proposal = _decode(self.reviews.load(run_id, expected_digest=review_digest).payload, review_digest)
         test, heads = self._source_heads(proposal)
         self.tests.snapshots.validate(test.snapshot)
+        from .repair_policy import bind_delivery
+
+        parent, guards = bind_delivery(self.tasks.store, proposal)
         self.tasks.store.append_batch([
-            intent, self._event(run_id, "github.prepared", {
+            *parent, intent, self._event(run_id, "github.prepared", {
                 "version": 1, "run_id": run_id, "review_digest": review_digest,
                 "action_digest": action.action_digest, "plan_digest": plan.digest,
                 "test_run_id": test_run_id,
             }),
         ], expected_heads={
-            **heads, action.stream_id: GENESIS_HASH, self.stream_id(run_id): GENESIS_HASH,
+            **guards, **heads, action.stream_id: GENESIS_HASH, self.stream_id(run_id): GENESIS_HASH,
             self.steps_stream_id(run_id): GENESIS_HASH,
         })
         return proposal
