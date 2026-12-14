@@ -16,7 +16,9 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 
 On ten public single-file tasks, local Qwen3 passed all independent checks
 on **8/10 first attempts and 8/10 final attempts**. There were 8 valid pairs.
-Unconfirmed outcomes remain in the denominator. Generation ran offline
+A separately registered repeat went from **8/10 to 9/10** in 12 local calls
+(7,247 tokens). Two tasks triggered repair. One recovered.
+Unconfirmed outcomes remain in each denominator. Generation ran offline
 with automatic fixture approvals. Independent grading began only after
 the full batch was frozen. See the report for missing usage and failure cases.
 

@@ -66,3 +66,22 @@ class RealEvidence(unittest.TestCase):
         self.assertNotIn("def resolve(", page)
         self.assertNotIn("https://", page)
         self.assertIn("default-src 'none'", page)
+
+    def test_full_repeat_is_distinct_with_same_policy(self):
+        repeat = ROOT / "repeat"
+        report = score.read(repeat / "report.json")
+        sources = score.read(repeat / "candidates.json")
+        self.assertEqual(sha256((repeat / "report.json").read_bytes()).hexdigest(), "6e3974e6895dfaa289d5cd16c2b60d39b1e382efa8bc821b100f229fcdaaa3dd")
+        summary = score.replay(report, sources)
+        self.assertEqual(summary["first_passed"], 8)
+        self.assertEqual(summary["final_passed"], 9)
+        self.assertEqual(summary["planned"], 10)
+        self.assertEqual(summary["valid_pairs"] + summary["unpaired"], 10)
+        page = render(self.report, self.sources, comparison=(report, sources))
+        self.assertIn(report["plan"]["commit"][:7], page)
+        self.assertIn(self.report["plan"]["commit"][:7], page)
+        with self.assertRaises(ValueError):
+            render(self.report, self.sources, comparison=(self.report, self.sources))
+        report["plan"]["budget"]["output_tokens"] += 1
+        with self.assertRaises(ValueError):
+            render(self.report, self.sources, comparison=(report, sources))

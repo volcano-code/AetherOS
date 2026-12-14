@@ -41,6 +41,9 @@ button.listrow[aria-pressed=true]{background:#e4f5f1;box-shadow:inset 3px 0 #067
 dl{display:grid;grid-template-columns:repeat(2,auto);gap:5px 14px;font-size:14px;margin:10px 0}
 dd{margin:0;text-align:right;overflow-wrap:anywhere}
 #detail{overflow-wrap:anywhere}
+#batches{display:flex;flex-wrap:wrap;gap:10px}
+#batches button{padding:7px 15px;border:1px solid #bacfda;border-radius:8px;background:white;color:#14405a}
+#batches button[aria-pressed=true]{background:#12455e;color:white;border-color:#12455e}
 footer{margin:20px auto 32px;font-size:14px}
 @media(max-width:1050px){.layout{grid-template-columns:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.bar{gap:4px}.metrics,.layout{gap:9px}.metrics div,article,aside{padding:13px 11px}.metrics b{font-size:23px}.listrow,button.listrow{font-size:12px;padding:10px 5px;gap:4px;grid-template-columns:1.2fr .59fr .59fr .69fr .74fr}.listrow small{font-size:11px}small{font-size:12px}}
@@ -49,6 +52,7 @@ footer{margin:20px auto 32px;font-size:14px}
 <main>
 <h1>十道开发任务，修复前后表现如何？</h1>
 <p>公开合成题 · Qwen3 8B Q4_K_M · 单次生成，无检索 · 自动审批与本地 Git 模拟交付</p>
+<nav id="batches" aria-label="选择独立批次"></nav>
 <div class="metrics" id="metrics"></div>
 <div class="layout">
 <article><div class="between"><h2>独立判题结果</h2><button id="sort">按模型耗时排序</button></div>
@@ -63,7 +67,8 @@ footer{margin:20px auto 32px;font-size:14px}
 <footer>所有候选冻结后再独立判题。无有效结果的任务计入总题数，缺失用量不补零。模型耗时已包含容器启动、推理和清理，不能再叠加图内分项。审批等待来自自动化程序。<br>本页为本地历史记录，不执行模型或补丁。</footer>
 </main>
 <script>
-const {trials,summary:s,commit}=/*VERIFIED_REPORT*/;
+const batches=/*VERIFIED_REPORT*/;
+let trials,s,selected,sorted=false;
 const $=id=>document.getElementById(id);
 function add(parent,tag,text,cls){const el=document.createElement(tag);el.textContent=text??"";if(cls)el.className=cls;parent.append(el);return el}
 const num=n=>n==null?"—":n.toLocaleString("zh-CN",{maximumFractionDigits:2});
@@ -72,29 +77,43 @@ const grade=g=>!g?"无结果":g.matched==null?"不可判":g.matched+"/"+g.total;
 function metric(label,value,hint){
  const el=add($("metrics"),"div");add(el,"small",label);add(el,"b",value);add(el,"small",hint);
 }
-$("version").textContent="R3 · 05　/　离线实测　/　"+commit;
-metric("首轮独立通过",s.first_passed+" / "+s.planned,"有效配对 "+s.valid_pairs+" 题");
-metric("最终独立通过",s.final_passed+" / "+s.planned,"挽回 "+s.recovered+" 题 · 退化 "+s.regressed+" 题");
-metric("已确认模型调用",num(s.confirmed_calls)+" 次","二次提案 "+num(s.repair_calls)+" 次 · 未结算 "+s.unconfirmed_reservations+" 笔");
-metric(s.usage?"Token 总量":"已观测 token 小计",num(s.observed_tokens.total_tokens),"已取到 "+s.metered_calls+" 笔用量 · 共预留 "+s.reservations+" 笔");
-$("note").textContent="开发漏检 "+s.development_misses+" 次 · 无有效配对 "+s.unpaired+" 题 · 审批回执 "+s.receipts+" 份。";
 const stat=(el,k,v)=>{add(el,"dt",k);add(el,"dd",v)};
-for(const [k,label] of Object.entries({provider_ms:"单次模型调用",load_duration_ms:"模型加载",prompt_eval_duration_ms:"输入处理",eval_duration_ms:"生成",development_container_ms:"开发测试",independent_container_ms:"独立判题",review_ms:"审批等待"})){
- const d=s.timings[k];stat($("latency"),label+" · n="+d.n,"中位 "+sec(d.median)+" / 最大 "+sec(d.max));
+function load(index){
+  const commit=batches[index].commit;
+  trials=batches[index].trials;s=batches[index].summary;
+  selected=trials.find(t=>t.issue===selected?.issue)||trials[0];
+  $("metrics").replaceChildren();$("latency").replaceChildren();
+  [...$("batches").children].forEach((b,i)=>b.setAttribute("aria-pressed",index===i));
+  $("version").textContent="R3 · 05　/　离线实测　/　"+commit;
+  metric("首轮独立通过",s.first_passed+" / "+s.planned,"有效配对 "+s.valid_pairs+" 题");
+  metric("最终独立通过",s.final_passed+" / "+s.planned,"挽回 "+s.recovered+" 题 · 退化 "+s.regressed+" 题");
+  metric("已确认模型调用",num(s.confirmed_calls)+" 次","二次提案 "+num(s.repair_calls)+" 次 · 未结算 "+s.unconfirmed_reservations+" 笔");
+  metric(s.usage?"Token 总量":"已观测 token 小计",num(s.observed_tokens.total_tokens),"已取到 "+s.metered_calls+" 笔用量 · 共预留 "+s.reservations+" 笔");
+  $("note").textContent="开发漏检 "+s.development_misses+" 次 · 无有效配对 "+s.unpaired+" 题 · 审批回执 "+s.receipts+" 份。";
+
+  for(const [k,label] of Object.entries({provider_ms:"单次模型调用",load_duration_ms:"模型加载",prompt_eval_duration_ms:"输入处理",eval_duration_ms:"生成",development_container_ms:"开发测试",independent_container_ms:"独立判题",review_ms:"审批等待"})){
+   const d=s.timings[k];stat($("latency"),label+" · n="+d.n,"中位 "+sec(d.median)+" / 最大 "+sec(d.max));
+  }
+  display();
 }
-let sorted=false,selected=trials[0];
+
 function inspect(t){
  const panel=$("detail");panel.replaceChildren();
  add(panel,"small","轨迹 "+t.trace.trace);add(panel,"h2","#"+t.issue+"　"+t.title);
  const status={published:"本地模拟交付完成",exhausted:"修复次数耗尽",unknown:"执行结果未确认",blocked:"提案被阻止",failed:"执行失败"};
- add(panel,"p",(status[t.trace.status]||t.trace.status)+(t.reason?" · "+t.reason:""));
+ add(panel,"p",(status[t.trace.status]||t.trace.status)+(t.reason?" · "+({provider_failure:"模型调用未正常返回",unconfirmed:"缺少完成回执"}[t.reason]||t.reason):""));
  const facts=add(panel,"dl");
  stat(facts,"批次排队",sec(t.trace.queue_ms));stat(facts,"领取至结束",sec(t.trace.active_ms));
  stat(facts,"其中审批等待",sec(t.trace.totals.review_ms));stat(facts,"已执行 / 审批",t.trace.dispatches+" / "+t.trace.receipts);
  for(const r of t.trace.rounds){
   const row=add(panel,"div",null,"round");add(row,"h3","第 "+r.round+" 轮");
   add(row,"span","开发检查 "+grade(r.development)+"　·　独立检查 "+grade(r.independent));
-  if(r.proposal?.calls===null)add(row,"p","请求已预留，未收到结算。调用数和用量未知。","bad");
+  if(r.outcome==="repairable")add(row,"p","开发断言不符，进入第二轮修复。","bad");
+  if(r.outcome==="exhausted")add(row,"p","已达到修复上限，未交付。","bad");
+  if(r.proposal?.calls===null){
+   add(row,"p","请求已预留，未收到结算。调用数和用量未知。","bad");
+   add(row,"small","该任务的领取至结束时长包含中断和恢复等待。");
+  }
   for(const c of r.proposal?.calls||[]){
    const box=add(row,"div",null,"call");add(box,"b","模型调用 "+c.ordinal+"　"+sec(c.provider_ms));add(box,"br");
    add(box,"small","输入 "+num(c.usage?.prompt_tokens)+"　输出 "+num(c.usage?.completion_tokens)+" token");
@@ -109,9 +128,9 @@ function inspect(t){
   }
   const acts=add(row,"dl");
   for(const a of r.actions){
-   stat(acts,({edit:"编辑",test:"开发测试",delivery:"本地交付"})[a.kind],sec(a.execution_ms)+" · "+a.effect_status);
+   stat(acts,({edit:"编辑",test:"开发测试",delivery:"本地交付"})[a.kind],sec(a.execution_ms)+" · "+({succeeded:"成功",failed:"失败"}[a.effect_status]||a.effect_status));
   }
-  if(r.independent)stat(acts,"独立判题",sec(r.independent.duration_ms)+" · "+r.independent.status);
+  if(r.independent)stat(acts,"独立判题",sec(r.independent.duration_ms)+" · "+({passed:"通过",failed:"失败"}[r.independent.status]||"不可判"));
   if(r.source_sha256)add(row,"small","候选 SHA-256　"+r.source_sha256.slice(0,16)+"…");
  }
 }
@@ -130,5 +149,11 @@ function display(){
  inspect(selected);
 }
 $("sort").onclick=()=>{sorted=!sorted;$("sort").textContent=sorted?"按题号排序":"按模型耗时排序";display()};
-display();
+if(batches.length>1){
+ batches.forEach((batch,index)=>{
+  const b=add($("batches"),"button",(index?"整批复测":"首次运行")+"　"+batch.summary.final_passed+" / 10");
+  b.onclick=()=>load(index);
+ });
+}
+load(0);
 </script></html>
