@@ -58,6 +58,22 @@ disabled in the proposal workflow.
 python -I scripts/aetheros_retrieval.py replay --input docs/evidence/phase1-10/comparison.json
 ```
 
+### Local BGE-M3 and hybrid retrieval · 第二轮 03A / 03B
+
+[五种检索方法与两处退化](docs/evidence/r2-03/README.md) ·
+[离线交互报告](docs/evidence/r2-03/report.html) ·
+[Reproducible public run](docs/evidence/r2-03/comparison.json)
+
+On the 24 public development queries, budgeted macro recall was 52.1% for
+BGE-M3 alone, 39.6% for three-way reciprocal rank fusion and 35.4% for
+symbol search. Each snapshot has only five candidates. The report separates
+ranking losses from context truncation. Replay all 120 results with the
+standard library and recorded vectors.
+
+```bash
+python -IB scripts/aetheros_retrieval_v2.py replay --input docs/evidence/r2-03/comparison.json
+```
+
 ### Paired retrieval questions · 第二轮 02A / 02B
 
 [数据与标注说明](docs/evidence/r2-02/README.md) ·

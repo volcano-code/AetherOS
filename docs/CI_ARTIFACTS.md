@@ -53,6 +53,10 @@ The cloud CI workflow retains the following artifacts per workflow run:
   both questions per family, evidence budgets and the [frozen commitment](../evals/retrieval/v2/holdout.lock.json).
   CI runs only `check`. Its `holdout_verified` is false and `scores` is null.
   Only the isolated local host can validate private file contents.
+- **Local vector replay** — `paired-retrieval.json` summarizes the five public
+  development strategies [measured offline](evidence/r2-03/README.md).
+  CI recomputes rankings, scores and timing percentiles from the frozen record.
+  The recorded local CPU timings belong to the original experiment.
 - **Retrieval baseline** — the same contracts artifact includes `retrieval.json`.
   It contains 40 public context comparisons scored without a model, Docker or MCP.
   [Hermes stdio verification](PHASE_1_10_RETRIEVAL_MCP.md) remains a separate

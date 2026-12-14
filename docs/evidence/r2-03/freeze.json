@@ -1,0 +1,57 @@
+{
+  "commit": "81620607e04e810e82d9151d289f855dc45afd57",
+  "runtime": {
+    "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "worker_sha256": "5074aacb9d95fe4a3e1cebe7baacf7ef5f18a4009fa15520d6832366ee2cc749",
+    "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+    "libraries": {
+      "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+      "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+      "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+      "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+      "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+      "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+      "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+      "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+    }
+  },
+  "profile": {
+    "split": "development",
+    "lock_sha256": "82adb5757bb820c39fc35a9da5730f1e17700afba8807520167f563d881b3b50",
+    "candidate_limit": 5,
+    "k": 3,
+    "bytes": 1200,
+    "rrf_constant": 60,
+    "warm_rounds": 5,
+    "input": "raw issue and complete statement text",
+    "cache": "documents per snapshot only",
+    "embedding": {
+      "name": "bge-m3:latest",
+      "artifacts": {
+        "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+        "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+        "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+      },
+      "options": {
+        "num_thread": 8,
+        "num_gpu": 0,
+        "num_ctx": 2048
+      },
+      "probe": [
+        "A subtitle should match the viewer's language.",
+        "An audio stream carries sound."
+      ],
+      "dimension": 1024,
+      "truncate": false,
+      "vectors": "base64 little-endian float32 keyed by SHA-256 of UTF-8 input",
+      "request_timeout_s": 30
+    },
+    "timeout_s": 300,
+    "cpu_quota": 8,
+    "memory_bytes": 6442450944,
+    "network": "none",
+    "generation_calls": 0
+  },
+  "cpu": "AMD Ryzen 9 9950X 16-Core Processor"
+}

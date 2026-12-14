@@ -34,6 +34,8 @@ jobs:
         run: python -IB scripts/aetheros_retrieval_split.py check > "$RUNNER_TEMP/retrieval-split.json"
       - name: Score public cross-file retrieval without Docker or a model
         run: python -I scripts/aetheros_retrieval.py baseline > "$RUNNER_TEMP/retrieval.json"
+      - name: Recompute public vector rankings and stage metrics without inference
+        run: python -IB scripts/aetheros_retrieval_v2.py replay --input docs/evidence/r2-03/comparison.json > "$RUNNER_TEMP/paired-retrieval.json"
       - name: Run deterministic contracts
         run: bash scripts/ci/run_contracts.sh
       - name: Check offline recovery and replay the public batch
@@ -46,6 +48,7 @@ jobs:
           path: |
             ${{ runner.temp }}/release.json
             ${{ runner.temp }}/retrieval.json
+            ${{ runner.temp }}/paired-retrieval.json
             ${{ runner.temp }}/retrieval-split.json
           if-no-files-found: warn
           retention-days: 14

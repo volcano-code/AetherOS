@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Local vector search and reciprocal rank fusion
+
+- Compare symbol, BM25, two-way fusion, local BGE-M3 and three-way fusion in a networkless container. Verify all returned citations and score each stage of context selection.
+- [Replay public results](docs/evidence/r2-03/README.md) with recorded vectors, without a model server or a Docker daemon.
+
 ### Paired retrieval data and validation
 
 - Publish [12 development families](evals/retrieval/v2/development.json) and a single commitment for 12 separate held-out families. Each family has two queries against one snapshot.
