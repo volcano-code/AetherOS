@@ -2,6 +2,9 @@
 """Run the ten public tasks once, serially. No oracle, remote provider or user repository."""
 
 import argparse
+import fcntl
+import json
+import re
 import os
 from pathlib import Path
 import subprocess
@@ -81,20 +84,30 @@ def approve(host, principal, job):
         **{k: view[k] for k in ("request_id", "action_digest", "review_digest")},
     )
     require(receipt["status"] == "approved")
-    return view["details"]["replacement"] if view["kind"] == "workspace" else None
+
+
+def terminal_row(host, principal, job):
+    candidates = {}
+    for n, stage, _, key in job["reviews"]:
+        if stage == "awaiting_edit":
+            view = host.inbox.get_review(principal, key)
+            require(view["status"] == "approved" and str(n) not in candidates)
+            candidates[str(n)] = view["details"]["replacement"]
+    return {"case": job["case_id"], "status": job["status"], "head": job["head"],
+            "candidates": candidates}
 
 
 def drive(host, worker, principal, identifier):
-    candidates = {}
     for _ in range(32):
         job = host.queue.read(identifier)
         if job["status"] in TERMINAL:
-            return job, candidates
+            return job
         if job["status"].startswith("awaiting_"):
-            source = approve(host, principal, job)
-            if source is not None:
-                require(job["round"] not in candidates)
-                candidates[job["round"]] = source
+            view = host.inbox.get_review(principal, job["review_id"])
+            if view["status"] == "pending":
+                approve(host, principal, job)
+            else:
+                require(view["status"] == "approved")
         require(worker.step(identifier))
     raise ValueError("no terminal state")
 
@@ -104,36 +117,84 @@ def generate(args):
     verify_hermes_checkout(HERMES)
     root = args.output.resolve()
     require(not root.is_relative_to(ROOT))
-    require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    policy = plan(commit, args.image_id, args.test_image_id)
-    root.mkdir(mode=0o700)
-    save(root / "plan.json", policy)
+    if args.resume:
+        require((root / "state/ledger.sqlite").is_file() and not (root / "freeze.json").exists())
+        saved = json.loads((root / "plan.json").read_bytes())
+        commit = saved["commit"]
+        require(re.fullmatch("[a-f0-9]{40}", commit))
+        # The recovery driver and telemetry projections may evolve. Model,
+        # task, worker, Git, grading and transport code must still match.
+        subprocess.run(["git", "diff", "--quiet", commit, "--", "aetheros", "scripts/ci",
+                        "evals/v1", ":(exclude)aetheros/workbench/trace.py",
+                        ":(exclude)aetheros/workbench/telemetry.py",
+                        ":(exclude)aetheros/evaluation/real_metrics.py",
+                        ":(exclude)aetheros/approvals/static/*"], cwd=ROOT, check=True)
+        policy = plan(commit, args.image_id, args.test_image_id)
+        require(canonical_json(saved) == canonical_json(policy))
+    else:
+        require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        policy = plan(commit, args.image_id, args.test_image_id)
+        root.mkdir(mode=0o700)
+    with (root / "batch.lock").open("ab") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if not args.resume:
+            save(root / "plan.json", policy)
+        run_registered(root, policy, args)
+
+
+def run_registered(root, policy, args):
     state = root / "state"
     store, credentials = open_credentials(state)
     with store:
-        initialize(credentials, image_id=args.image_id, test_image_id=args.test_image_id,
-                   hermes_python=args.hermes_python, local_model=True)
+        if not args.resume:
+            initialize(credentials, image_id=args.image_id, test_image_id=args.test_image_id,
+                       hermes_python=args.hermes_python, local_model=True)
         host = Workbench(state, credentials)
         worker = Worker(host, GitHubFixture)
         require(host.local_model and not host.agent and worker.harness == LOCAL)
+        require(host.config["image_id"] == policy["hermes_image"]
+                and host.backend.digest == policy["backend_digest"]
+                and host.config["hermes_python"] == str(args.hermes_python.expanduser().absolute()))
+        if args.resume:
+            registered, = store.verify_stream(STREAM)
+            ids = registered.payload["jobs"]
+            jobs = host.queue.list_jobs()
+            require(registered.actor_id == OWNER and registered.event_type == "batch.planned"
+                    and registered.payload["plan"] == content_digest(policy)
+                    and ids == tuple(job["id"] for job in jobs))
+            for slot, job in zip(policy["slots"], jobs, strict=True):
+                require(job["owner_id"] == OWNER and job["case_id"] == slot["case"]
+                        and job["issue_number"] == slot["issue"])
         grant = credentials.issue(OWNER)
         try:
             principal = credentials.authenticate(grant.token)
-            ids = [host.queue.submit(principal, {
-                "repository": "fixture/issue-export", "issue_number": slot["issue"],
-                "request_id": str(uuid4()),
-            })["id"] for slot in policy["slots"]]
-            registered = store.append(
-                stream_id=STREAM, actor_id=OWNER, event_type="batch.planned",
-                payload={"plan": content_digest(policy), "jobs": ids},
-                expected_previous_hash=GENESIS_HASH)
-            print("planned", len(ids), content_digest(policy), flush=True)
+            if not args.resume:
+                ids = [host.queue.submit(principal, {
+                    "repository": "fixture/issue-export", "issue_number": slot["issue"],
+                    "request_id": str(uuid4()),
+                })["id"] for slot in policy["slots"]]
+                registered = store.append(
+                    stream_id=STREAM, actor_id=OWNER, event_type="batch.planned",
+                    payload={"plan": content_digest(policy), "jobs": ids},
+                    expected_previous_hash=GENESIS_HASH)
+                print("planned", len(ids), content_digest(policy), flush=True)
+            processed = 0
             frozen = []
             for slot, identifier in zip(policy["slots"], ids, strict=True):
-                job, candidates = drive(host, worker, principal, identifier)
-                row = {"case": job["case_id"], "status": job["status"], "head": job["head"],
-                       "candidates": {str(n): text for n, text in candidates.items()}}
+                path = root / (slot["case"] + ".json")
+                if args.resume and path.exists():
+                    row = json.loads(path.read_bytes())
+                    job = host.queue.read(identifier)
+                    require(job["status"] in TERMINAL and row == terminal_row(host, principal, job))
+                    frozen.append(content_digest(row))
+                    continue
+                if processed == args.limit:
+                    print("paused", len(frozen), flush=True)
+                    return
+                job = drive(host, worker, principal, identifier)
+                processed += 1
+                row = terminal_row(host, principal, job)
                 require(row["case"] == slot["case"])
                 save(root / (slot["case"] + ".json"), row)
                 frozen.append(content_digest(row))
@@ -153,6 +214,9 @@ def main():
     parser.add_argument("--test-image-id", required=True)
     parser.add_argument("--hermes-python", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--resume", action="store_true", help="continue the same registered batch")
+    parser.add_argument("--limit", type=int, choices=range(1, 11), default=10,
+                        help="pause after this many newly settled tasks")
     args = parser.parse_args()
     try:
         generate(args)
