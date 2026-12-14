@@ -78,9 +78,9 @@ class AgentTests(unittest.TestCase):
         prompt = self.chat.call_args.args[0]["messages"][-1]["content"]
         data = json.loads(prompt)["issue"]
         self.assertEqual(data["revision"], job["base_commit"])
-        self.assertEqual(data["repair"]["previous_replacement"], task.first)
+        self.assertEqual(data["source"], task.first)
         self.assertEqual(data["repair"]["feedback_codes"], job["rounds"][0]["feedback_codes"])
-        self.assertEqual(data["repair"]["evidence_digest"], job["rounds"][0]["evidence_digest"])
+        self.assertNotIn(job["rounds"][0]["evidence_digest"], prompt)
         self.assertNotIn("stdout", prompt)
         self.assertNotIn(task.independent.inputs, prompt)
         w.decide()
