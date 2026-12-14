@@ -29,6 +29,13 @@
     reopens_cycles: "多次重开统计不正确", query_space: "空格未编码为 %20",
     query_separators: "查询参数中的分隔符未正确转义", workload_balance: "剩余分钟分配不均",
     workload_exact: "可整除的工时未均分", blockers_transitive: "遗漏间接依赖",
+    refund_before_payment: "应拒绝早于支付的退款", refund_local_midnight: "本地午夜边界错误",
+    refund_deadline: "截止日包含关系错误", refund_same_hour: "未正确处理同一时刻的申请",
+    missing_evidence: "缺少商户退款政策。请补充时区和截止日约定后新建任务。",
+    evidence_changed: "证据与当前版本不一致。请从干净版本重新取证。",
+    conflict: "规则冲突，请明确适用版本。", unsupported: "当前能力不足，请人工核查。",
+    budget: "本轮预算不足", step_limit: "已达到动作次数上限", repeat_action: "重复读取已被阻止",
+    invalid_action: "模型返回了未获准的动作", invalid_rank: "引用不在搜索结果中",
     blockers_exclude_root: "循环依赖中未排除起点"
   };
   const guidance = {
@@ -348,6 +355,23 @@
     }
     return pre;
   }
+  function agentView(t) {
+    const box = el("section", "agent-evidence");
+    const row = t.agent_rounds.at(-1);
+    const actions = row.steps.map(s => s.action === "search" ? "search · " + s.count + " 条"
+      : s.action === "read" ? "read · #" + s.rank : s.action || "未确认");
+    box.append(el("h3", "", "Qwen3  ·  第 " + row.round + " 轮"),
+      el("strong", "actions", actions.join("  →  ")));
+    for (const hit of row.citations) {
+      box.append(el("h3", "citation", "BM25  ·  " + hit.path + "  L" + hit.start + "–" + hit.end),
+        el("pre", "source", hit.text),
+        el("small", "", "只读版本 " + hit.revision.slice(0, 12) + "  ·  内容 " + hit.sha256.slice(0, 12)));
+    }
+    const test = t.rounds.find(r => r.round === row.round)?.test_status;
+    box.append(el("p", "", "开发测试　" + (test ? title(test) : "未执行")),
+      fold("核对完整版本与动作回执", el("pre", "json", JSON.stringify(row, null, 2))));
+    return box;
+  }
   function approval(t, review) {
     const box = el("section", "review");
     box.id = "review-detail";
@@ -356,6 +380,7 @@
     const action = {workspace:"修改代码", test:"运行测试", github:"模拟交付"}[kind];
     const heading = {workspace:"审核代码修改", test:"审核开发测试", github:"审核模拟交付"}[kind];
     box.append(el("h2", "", heading || "审核操作"));
+    if (review.reason) box.append(el("p", "error", title(review.reason)));
     if (kind === "workspace") {
       box.append(el("p", "", "批准后，执行进程将写入本轮本地副本。开发测试需另行审批。"));
     } else if (kind === "test") {
@@ -370,7 +395,12 @@
         fields({"仓库":plan.base.repository_full_name, "父提交":plan.base.commit_sha,
           "新分支":details.head_branch, "PR 标题":plan.title, "PR 正文":plan.body}));
     }
-    if (details.diff) box.append(diff(details.diff));
+    if (t.agent_rounds?.length) {
+      const pair = el("div", "agent-review");
+      pair.append(agentView(t));
+      if (details.diff) pair.append(diff(details.diff));
+      box.append(pair);
+    } else if (details.diff) box.append(diff(details.diff));
     box.append(fold("完整审批内容与核验摘要", el("pre", "json", JSON.stringify(review,null,2))));
     const bar = el("div", "decisions");
     const expired = !(new Date(review.expires_at).getTime() > Date.now());
@@ -407,6 +437,7 @@
         localModel && t.status === "proposing" ? "Hermes 正在等待本地 Qwen3 生成提案。写入前需要你确认。" :
         guidance[t.status] || "等待本地执行进程更新任务。"));
       if (t.reason && t.reason !== t.status) summary.append(el("p", "error", title(t.reason)));
+      if (t.agent_rounds?.length) summary.append(agentView(t));
       if (t.draft_commit) summary.append(fields({"本地提交":t.draft_commit}));
       if (localModel && t.status === "published") {
         summary.append(button("download-patch", "", "下载已测试的补丁与回执 · JSON", async () => {
@@ -470,8 +501,8 @@
       if (id !== refreshId) return;
       workflows = data.workflows;
       if (initial || !issues.length) {
-        localModel = data.mode === "local_qwen";
-        document.querySelector(".mode").textContent = localModel ? "本地 Qwen3" : "离线演示";
+        localModel = ["local_qwen", "local_agent"].includes(data.mode);
+        document.querySelector(".mode").textContent = data.mode === "local_agent" ? "本地 Agent" : localModel ? "本地 Qwen3" : "离线演示";
         document.querySelector(".scope").textContent = (localModel
           ? "合成 Issue 由 Qwen3 8B 在断网容器中生成修复建议。"
           : "使用合成 Issue 和预设模型回复。") + "编辑与测试在本机执行，GitHub 交付仅作模拟。";

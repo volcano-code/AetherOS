@@ -33,12 +33,16 @@ from scripts.aetheros_repair_probe import HARNESS  # noqa: E402
 DATA = ROOT / "evals" / "v1"
 MANIFEST = DATA / "development.json"
 SEAL = DATA / "holdout.lock.json"
-RUNTIME = DATA / "runtime-r3.json"
+PREVIOUS = DATA / "runtime-r3.json"
+RUNTIME = DATA / "runtime-r3-agent.json"
 SEAL_SHA = "c661e40160adfea5754f474a6638db6c64b204ed7274e4f11e5361d312705ba8"
 FROZEN_SHA = "151c7eb582fc129bbab041227c85595aba0e24069cbe744139b8c60235ae0971"
-RUNTIME_SHA = "ea508c771859ea90b50e8d3f718bddb3839842d95c3e607397b9174c92c291aa"
-SHARED = ("aetheros/tasks/repair.py", "aetheros/integrations/hermes/completion.py")
-ADDITIONAL = ("aetheros/tasks/proposal_run.py", "aetheros/integrations/hermes/proposal_runtime.py",
+RUNTIME_SHA = "cc5d173f633409e17a6fa8bc18c9ea08e1448e72f861741b51caae41359e9b1f"
+PREVIOUS_SHA = "ea508c771859ea90b50e8d3f718bddb3839842d95c3e607397b9174c92c291aa"
+SHARED = ("aetheros/evaluation/oracle.py", "aetheros/tasks/model_proposal.py",
+          "aetheros/tasks/repair.py", "aetheros/integrations/hermes/completion.py")
+ADDITIONAL = ("aetheros/tasks/agent_turn.py", "aetheros/evaluation/agent_cases.py",
+              "aetheros/evaluation/__init__.py", "aetheros/tasks/proposal_run.py", "aetheros/integrations/hermes/proposal_runtime.py",
               "aetheros/integrations/hermes/local_qwen.py", "aetheros/integrations/hermes/qwen_worker.py")
 
 
@@ -83,17 +87,18 @@ def development_manifest():
 
 
 def _manifest_digest():
-    # Preserve the exact bytes used to seal v1. Only the two shared code
+    # Preserve the exact bytes used to seal v1. Only the listed shared code
     # paths may differ, and their current bytes must match the new lock.
     raw, runtime = MANIFEST.read_bytes(), RUNTIME.read_bytes()
-    if _sha(raw) != FROZEN_SHA or _sha(runtime) != RUNTIME_SHA:
+    if (_sha(raw) != FROZEN_SHA or _sha(runtime) != RUNTIME_SHA
+            or _sha(PREVIOUS.read_bytes()) != PREVIOUS_SHA):
         raise ValueError("unrecognized development profile")
     expected = parse_protocol_json(raw)
     actual = development_manifest()
     code = actual["protocol"]["code_sha256"]
     changes = {name: code[name] for name in SHARED}
     changes.update({name: _sha((ROOT / name).read_bytes()) for name in ADDITIONAL})
-    current = {"version": 2, "base_manifest_sha256": FROZEN_SHA,
+    current = {"version": 3, "previous_runtime_sha256": PREVIOUS_SHA, "base_manifest_sha256": FROZEN_SHA,
                "route": "offline-fixture-v1", "code_sha256": changes}
     if runtime != _document(current):
         raise ValueError("runtime profile drift")

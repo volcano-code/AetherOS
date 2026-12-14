@@ -18,6 +18,8 @@ from aetheros.approvals.service import ApprovalInbox
 from aetheros.capabilities import CapabilityAdmissionError
 from aetheros.effects.gateway import DispatchDenied, DispatchOutcomeUnknown
 from aetheros.evaluation import TASKS
+from aetheros.evaluation.agent_cases import PUBLIC
+from aetheros.tasks import agent_turn
 from aetheros.harness import HarnessSpec
 from aetheros.integrations.hermes.completion import AdmissionError, MODEL, ProposalBudget, Provider
 from aetheros.integrations.hermes.local_qwen import LocalQwen
@@ -32,6 +34,7 @@ from aetheros.tasks.workspace_recovery import WorkspaceReviewRecovery
 
 from .host import REPOSITORY_ID, Workbench, sources
 from .queue import TERMINAL
+from .agent_evidence import before_edit, evidence
 
 HARNESS = HarnessSpec("workbench", "Propose one complete fix.", model_route="offline-fixture-v1")
 LOCAL = HarnessSpec("workbench", "Produce a correct Python 3 fix using straightforward if statements. Preserve the function signature. "
@@ -92,7 +95,7 @@ def _progress(flow, tests):
 class Worker:
     def __init__(self, host: Workbench, fixture_factory, *, runtime=None):
         self.host = host
-        self.harness = LOCAL if host.local_model else HARNESS
+        self.harness = agent_turn.HARNESS if host.agent else LOCAL if host.local_model else HARNESS
         self.queue = host.queue
         self.store = host.store
         self.runtime = runtime or DockerProposalRuntime(host.config["image_id"])
@@ -112,7 +115,7 @@ class Worker:
         number = job["issue_number"]
         issue = fixture.issues.pop(13)
         issue.update(number=number, id=90000 + number, title=job["title"],
-                     body=TASKS[job["case_id"]].issue)
+                     body=PUBLIC[job["case_id"]].issue)
         for key in ("url", "html_url"):
             issue[key] = issue[key].rsplit("/", 1)[0] + "/" + str(number)
         fixture.issues[number] = issue
@@ -145,7 +148,11 @@ class Worker:
                 return self._finish(job, "blocked", reason="dispatch_denied")
             except CandidateStoreError:
                 return self._finish(job, "blocked", reason="candidate_unavailable")
-            except (TaskExecutionError, ApprovalError):
+            except ApprovalError as error:
+                if error.code == "evidence_changed":
+                    return self._finish(job, "blocked", reason="evidence_changed")
+                return self._finish(job, "blocked", reason="review_unavailable")
+            except TaskExecutionError:
                 return self._finish(job, "blocked", reason="review_unavailable")
             except LedgerIntegrityError:
                 # Loss of the ledger invalidates the scheduler itself.
@@ -226,21 +233,26 @@ class Worker:
             if not run:
                 if self.queue.read(job["id"])["cancel_requested"]:
                     return finish("cancelled", reason="cancel_requested")
-                provider = LocalQwen() if self.host.local_model else _provider(job)
+                if self.host.agent:
+                    provider = agent_turn.AgentProvider(lambda: self.queue.read(job["id"])["cancel_requested"])
+                else:
+                    provider = LocalQwen() if self.host.local_model else _provider(job)
                 asyncio.run(flow.submit(self.runtime, provider))
                 run = self.store.verify_stream(stream)
             if len(run) != 2:
                 return finish("unknown", reason="unconfirmed")
+            if self.queue.read(job["id"])["cancel_requested"]:
+                return finish("cancelled", reason="cancel_requested")
             if run[-1].payload["status"] != "accepted":
                 if self.store.verify_stream(flow.stream)[-1].event_type == "repair.opened":
                     flow.settle(tests)
                 state = "unknown" if run[-1].payload["status"] == "unknown" else "blocked"
                 return finish(state, reason=run[-1].payload["reason"])
-            if self.queue.read(job["id"])["cancel_requested"]:
-                return finish("cancelled", reason="cancel_requested")
             flow.prepare_edit(editor, expires_at=_expiry())
             return await_review("edit", task_id)
 
+        if self.host.agent:
+            evidence(self.store, job)
         if stage == "editing":
             state = self.host.tasks.get_task(ref).state
             if state is TaskState.WAITING_APPROVAL:
@@ -248,6 +260,8 @@ class Worker:
                     return finish("cancelled", reason="cancel_requested")
                 try:
                     original = WorkspaceReviewRecovery(editor).restore(ref)
+                    if self.host.agent and original.approval.status == "approved":
+                        before_edit(self.store, job, tests, ref)
                     state = editor.execute(original.proposal, original.approval).task.state
                 except CapabilityAdmissionError:
                     # A revoked pin prevents the claim. After a claim the editor

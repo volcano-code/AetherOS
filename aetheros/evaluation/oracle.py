@@ -16,7 +16,8 @@ from aetheros.testing.backend import BackendUnavailable, DockerTestBackend, Test
 from aetheros.testing.snapshot import SnapshotError, SnapshotStore
 from aetheros.workspaces.files import WorkspaceSpec, _text_bytes
 
-from .catalog import TASKS, Task, _sha, driver
+from .agent_cases import PUBLIC, readonly, references
+from .catalog import Task, _sha, driver
 from .private_driver import private_driver
 
 
@@ -40,14 +41,14 @@ class Grade:
 
 
 def _validate(task, suite):
-    if type(task) is not Task or TASKS.get(task.slug) is not task:
+    if type(task) is not Task or PUBLIC.get(task.slug) is not task:
         raise ValueError("unknown task version")
     if suite not in ("development", "independent"):
         raise ValueError("unknown evaluation suite")
 
 
 def _driver(task: Task, suite: str) -> str:
-    if TASKS.get(task.slug) is task:
+    if PUBLIC.get(task.slug) is task:
         return driver(task, suite)
     return private_driver(task, suite)
 
@@ -130,9 +131,12 @@ def _grade_snapshot(task: Task, source: str, backend: DockerTestBackend, suite: 
             (root / task.path).write_bytes(raw)
             (root / "tests/__init__.py").write_bytes(b"")
             (root / "tests/test_contract.py").write_text(_driver(task, suite), encoding="utf-8")
+            for path, text in references(task).items():
+                (root / path).parent.mkdir(exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
             workspace = WorkspaceSpec(
                 root, (task.path,), "evaluation-" + task.slug,
-                read_only_paths=("tests/__init__.py", "tests/test_contract.py"),
+                read_only_paths=readonly(task),
             )
             store = SnapshotStore(Path(directory) / "snapshots")
             snapshot = store.capture(

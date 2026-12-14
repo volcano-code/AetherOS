@@ -5,7 +5,7 @@ from hashlib import sha256
 
 from aetheros.approvals import ApprovalError
 from aetheros.effects.gateway import content_digest
-from aetheros.evaluation import TASKS
+from aetheros.evaluation.agent_cases import PUBLIC
 from aetheros.integrations.hermes.qwen_worker import MODEL, PIN
 from aetheros.tasks.proposal_run import proposal_stream_id
 from aetheros.workspaces.files import WorkspaceEdit
@@ -34,7 +34,7 @@ def export(host, job):
         _, stage, ref, _ = job["reviews"][-1]
         proposal, _ = service._read(ref)
         plan = proposal.plan
-        task = TASKS[job["case_id"]]
+        task = PUBLIC[job["case_id"]]
         source = proposal.action.arguments["source"]
         report = host.store.verify_stream(proposal_stream_id(proposal.action.scope.task_id))[-1].payload
         tested = job["rounds"][-1]

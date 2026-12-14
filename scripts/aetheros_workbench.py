@@ -27,7 +27,8 @@ from aetheros.workbench.queue import TERMINAL  # noqa: E402
 
 def provision(args, token_file, *, resume=False):
     verify_hermes_checkout(HERMES)
-    local_model = getattr(args, "local_qwen", False)
+    agent = getattr(args, "agent", False)
+    local_model = agent or getattr(args, "local_qwen", False)
     existing = resume and args.data_dir.is_dir()
     if not existing:
         args.data_dir.mkdir(mode=0o700)
@@ -35,12 +36,12 @@ def provision(args, token_file, *, resume=False):
     with store:
         if existing:
             profile = Workbench(args.data_dir, credentials).config
-            if (local_model != ("local_model" in profile) or args.image_id != profile["image_id"] or args.test_image_id != profile["test_image_id"]
+            if (agent != ("agent" in profile) or local_model != ("local_model" in profile) or args.image_id != profile["image_id"] or args.test_image_id != profile["test_image_id"]
                     or str(args.hermes_python.expanduser().absolute()) != profile["hermes_python"]):
                 raise ValueError("profile changed")
         else:
             initialize(credentials, image_id=args.image_id, test_image_id=args.test_image_id,
-                       hermes_python=args.hermes_python, local_model=local_model)
+                       hermes_python=args.hermes_python, local_model=local_model, agent=agent)
         grant = credentials.issue("demo:operator", ttl_seconds=3600)
         try:
             write_private_token(token_file, grant.token)
@@ -147,6 +148,7 @@ def main(argv=None):
     init.add_argument("--token-file", type=Path, required=True)
     local = commands.add_parser("demo", help="Initialize or resume and run both local processes")
     for command in (init, local):
+        command.add_argument("--agent", action="store_true", help="isolated Qwen with read-only MCP")
         command.add_argument("--local-qwen", action="store_true",
                              help="pin local CPU Qwen3 for this new workbench, with no cloud fallback")
         command.add_argument("--image-id", required=True)

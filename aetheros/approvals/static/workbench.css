@@ -189,3 +189,12 @@ summary:hover {color:var(--blue)}
 .acceptance{margin:20px 0 4px;padding-top:12px;border-top:1px solid #cedce9}
 .acceptance h3{margin:0}
 .acceptance select{max-width:100%;margin:6px 10px 6px 0}
+
+.agent-review {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:12px;align-items:start}
+.agent-review > * {min-width:0}
+.agent-evidence {border-left:3px solid var(--blue);background:#f1f6fc;padding:12px 14px;margin:14px 0;overflow-wrap:anywhere}
+.agent-evidence h3 {font-size:14px;margin:4px 0 8px}
+.agent-evidence .actions {color:var(--blue);font-size:14px}
+.agent-evidence .citation {margin-top:16px}
+.agent-evidence .source {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:white;color:#15304a;padding:10px;margin:6px 0}
+.agent-evidence small {color:var(--muted);font-size:12px}

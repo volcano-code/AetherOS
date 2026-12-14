@@ -13,7 +13,7 @@ from uuid import UUID, uuid4
 
 from aetheros.approvals import ApprovalError
 from aetheros.approvals.credentials import ApprovalCredentials
-from aetheros.evaluation import DEVELOPMENT_CODES
+from aetheros.evaluation import FEEDBACK_CODES
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, LedgerDeadlineError
 from aetheros.ledger.models import canonical_json
 
@@ -36,6 +36,12 @@ _ISSUES = {
     20: ("query", "修复查询参数编码", "保留参数顺序、重复项和空值，按 UTF-8 百分号编码，空格写成 %20。"),
     21: ("workload", "均分工时并分配余数", "按整分钟均分工时，剩余分钟按顺序每人多分一分钟，保留零工时成员。"),
     22: ("blockers", "补全间接依赖", "返回全部可达依赖，去重后按字典序排列。即使存在循环也要排除起点。"),
+}
+_AGENT_ISSUES = {
+    **_ISSUES,
+    23: ("refund_east", "退款截止日 · 东区商户", "按商户本地日历判断退款资格，核对时区与截止日边界。"),
+    24: ("refund_west", "退款截止日 · 西区商户", "同一缺陷，商户政策版本不同。以当前只读文件为准。"),
+    25: ("refund_missing", "退款截止日 · 政策缺失", "找不到政策时，请停止并要求补充商户规则。"),
 }
 TERMINAL = frozenset({"published", "exhausted", "denied", "cancelled", "unknown", "failed", "blocked"})
 _NEXT = {
@@ -60,7 +66,7 @@ _ROUND_FIELDS = _ROUND_CODES | _ROUND_HASHES | {"round", "feedback_codes", "elap
 
 
 def _issue(number):
-    case_id, title, description = _ISSUES[number]
+    case_id, title, description = _AGENT_ISSUES[number]
     return {"case_id": case_id, "title": title, "description": description,
             "issue_number": number, "repository": _REPOSITORY}
 
@@ -97,12 +103,12 @@ def _validate_rounds(rows, current_round):
                 or not _count(row.get("elapsed_ms"))):
             raise ValueError("invalid round progress")
         codes = row.get("feedback_codes", ())
-        if (type(codes) not in (list, tuple) or len(codes) > len(DEVELOPMENT_CODES)
-                or any(type(c) is not str or c not in DEVELOPMENT_CODES for c in codes)):
+        if (type(codes) not in (list, tuple) or len(codes) > len(FEEDBACK_CODES)
+                or any(type(c) is not str or c not in FEEDBACK_CODES for c in codes)):
             raise ValueError("invalid development feedback")
 
 
-def _transition(job, status, fields):
+def _transition(job, status, fields, *, agent=False):
     old = job["status"]
     if (old in TERMINAL or (status not in _NEXT[old]
                             and status not in {"blocked", "failed", "unknown", "cancelled"})
@@ -127,7 +133,7 @@ def _transition(job, status, fields):
             or status.startswith("awaiting_") and (not _uuid(review_id) or ref is None)
             or not status.startswith("awaiting_") and review_id is not None):
         raise ValueError("invalid workflow progress")
-    if fields.get("provider_attempts") is not None and fields["provider_attempts"] > number:
+    if fields.get("provider_attempts") is not None and fields["provider_attempts"] > number * (4 if agent else 1):
         raise ValueError("attempts exceed current round")
     if "rounds" in fields:
         _validate_rounds(fields["rounds"], number)
@@ -140,6 +146,7 @@ class WorkQueue:
 
     def __init__(self, credentials: ApprovalCredentials):
         self.local_model = False
+        self.agent = False
         self.patch_export = None
         self.credentials = credentials
         self.store = credentials.store
@@ -188,7 +195,7 @@ class WorkQueue:
                 job["cancel_requested"] = True
             elif event.event_type == "workflow.progress" and event.actor_id == "workbench-worker":
                 updates = json.loads(canonical_json(event.payload))
-                _transition(job, updates.pop("status"), updates)
+                _transition(job, updates.pop("status"), updates, agent=self.agent)
                 if job["review_id"]:
                     # Keep the private link even if cancellation wins before scheduling.
                     job["reviews"].append((job["round"], job["status"], job["ref"], job["review_id"]))
@@ -227,8 +234,8 @@ class WorkQueue:
         self.credentials.guard(principal)
         entries, _ = self._catalog()
         result = {
-            **({"mode": "local_qwen"} if self.local_model else {}),
-            "issues": [_issue(i) for i in _ISSUES],
+            **({"mode": "local_agent" if self.agent else "local_qwen"} if self.local_model else {}),
+            "issues": [_issue(i) for i in (_AGENT_ISSUES if self.agent else _ISSUES)],
             "workflows": [self._public(self._project(entry), brief=True)
                           for entry in reversed(entries.values())
                           if entry["owner_id"] == principal.owner_id],
@@ -240,6 +247,10 @@ class WorkQueue:
         # Revocation during projection or after a command committed must still
         # withhold the response, including on idempotent retries.
         result = self._public(job)
+        if self.agent:
+            from .agent_evidence import evidence
+            rows, _ = evidence(self.store, job)
+            result["agent_rounds"] = json.loads(canonical_json(rows))
         if self.local_model and job["status"] == "published":
             result["feedback"] = self._feedback(job)
         self.credentials.guard(principal)
@@ -296,7 +307,7 @@ class WorkQueue:
         job = self._owned(principal, workflow_id)
         if job["status"] not in TERMINAL:
             raise ApprovalError("workflow_in_progress", 409)
-        result = project(self.store, job, local_model=self.local_model)
+        result = project(self.store, job, local_model=self.local_model, agent=self.agent)
         self.credentials.guard(principal)
         return result
 
@@ -316,7 +327,8 @@ class WorkQueue:
     def submit(self, principal, body):
         if (type(body) is not dict or set(body) != {"request_id", "repository", "issue_number"}
                 or not _uuid(body["request_id"]) or body["repository"] != _REPOSITORY
-                or type(body["issue_number"]) is not int or body["issue_number"] not in _ISSUES):
+                or type(body["issue_number"]) is not int or body["issue_number"] not in (
+                    _AGENT_ISSUES if self.agent else _ISSUES)):
             raise ApprovalError("invalid_workflow", 400)
         self.credentials.guard(principal)
         workflow_id = str(uuid4())
@@ -383,7 +395,7 @@ class WorkQueue:
         current = self.read(job["id"])
         if current["head"] != job["head"]:
             raise ConcurrentAppendError("workflow changed since worker read")
-        _transition(current, status, fields)
+        _transition(current, status, fields, agent=self.agent)
         stream = self.stream_id(job["id"])
         self.store.append_batch([
             EventAppend(stream, "workflow.progress", "workbench-worker",

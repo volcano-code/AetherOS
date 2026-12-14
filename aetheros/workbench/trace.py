@@ -11,6 +11,7 @@ from aetheros.approvals.service import ApprovalInbox
 from aetheros.effects.coordinator import _snapshot_from_events
 from aetheros.effects.gateway import content_digest
 from aetheros.integrations.hermes.local_qwen import LocalQwen, profile, q
+from aetheros.tasks import agent_turn
 from aetheros.tasks.github_delivery import GitHubDeliveryService
 from aetheros.tasks.proposal_run import proposal_stream_id
 from aetheros.tasks.test_execution import TestExecutionService
@@ -39,13 +40,13 @@ def _elapsed(start, end):
     return int(delta.total_seconds() * 1000) if delta.total_seconds() >= 0 else None
 
 
-def _proposal(store, job, opened, local_model):
+def _proposal(store, job, opened, local_model, agent):
     run = store.verify_stream(proposal_stream_id(opened["task_id"]))
     if not run:
         return None, None
     first = run[0].payload
     if local_model:
-        _require(first["route"] == opened["route"] == LocalQwen.route
+        _require(first["route"] == opened["route"] == (agent_turn.ROUTE if agent else LocalQwen.route)
                  and first["endpoint"] == LocalQwen.endpoint and first["model"] == q.MODEL
                  and first["inference_profile"] == profile())
     else:
@@ -65,6 +66,7 @@ def _proposal(store, job, opened, local_model):
         "model_session": _alias(job, "model", report.get("runtime", {}).get("session_sha256")),
         "status": report.get("status", "unconfirmed"),
         "elapsed_ms": report.get("elapsed_ms"),
+        **({"tool_choices": [s.get("action") for s in report.get("agent_steps", ())]} if agent else {}),
     }, report.get("candidate_digest")
 
 
@@ -142,9 +144,12 @@ def _action(store, job, opened, candidate, stage, ref, review_id, parent_events)
     }
 
 
-def project(store, job, *, local_model=False):
+def project(store, job, *, local_model=False, agent=False):
     """Export only the terminal workflow's own rounds and registered reviews."""
     try:
+        if agent:
+            from .agent_evidence import evidence
+            evidence(store, job)
         owner = job["owner_id"]
         parent = "repair:" + content_digest([owner, job["id"]])
         history = store.verify_stream(parent)
@@ -154,7 +159,7 @@ def project(store, job, *, local_model=False):
         for number, row in enumerate(opened, 1):
             _require(row["parent"] == parent and row["owner_digest"] == content_digest(owner)
                      and row["round"] == number and row["case_id"] == job["case_id"])
-            proposal, candidate = _proposal(store, job, row, local_model)
+            proposal, candidate = _proposal(store, job, row, local_model, agent)
             actions = []
             for n, stage, ref, review in job["reviews"]:
                 if n == number:
@@ -170,7 +175,7 @@ def project(store, job, *, local_model=False):
         if job["status"] == "denied":
             _require(all_actions and all_actions[-1]["decision"] == "denied")
         return {
-            "version": 1, "mode": "local_qwen" if local_model else "offline_fixture",
+            "version": 1, "mode": "local_agent" if agent else "local_qwen" if local_model else "offline_fixture",
             "status": job["status"],
             "trace": _alias(job, "workflow", job["id"]), "rounds": rounds,
             "elapsed_ms": _elapsed(job["created_at"], job["updated_at"]),

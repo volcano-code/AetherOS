@@ -13,7 +13,8 @@ from aetheros.approvals.adapters import (
 from aetheros.approvals.service import ApprovalInbox
 from aetheros.capabilities import DurableCapabilityRegistry
 from aetheros.delivery import DeliveryArtifactStore
-from aetheros.evaluation import TASKS
+from aetheros.evaluation import agent_cases
+from aetheros.tasks import agent_turn
 from aetheros.integrations.github import GitHubConnector, GitHubIssueClient
 from aetheros.integrations.hermes.local_qwen import profile
 from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime
@@ -31,6 +32,7 @@ from aetheros.testing.evidence import TestEvidenceStore
 from aetheros.testing.snapshot import SnapshotStore
 from aetheros.workspaces.files import ScopedWorkspace, WorkspaceSpec
 
+from .agent_evidence import before_edit, evidence
 from .queue import WorkQueue
 from .patch import export
 
@@ -40,7 +42,7 @@ HERMES = Path(__file__).resolve().parents[2] / "vendor" / "hermes"
 
 
 def initialize(credentials, *, image_id: str, test_image_id: str, hermes_python: Path,
-               local_model=False) -> None:
+               local_model=False, agent=False) -> None:
     """Only the local operator authorizes the fixed disposable workspace profile."""
     DockerProposalRuntime(image_id)
     DockerTestBackend(test_image_id)
@@ -51,14 +53,14 @@ def initialize(credentials, *, image_id: str, test_image_id: str, hermes_python:
         stream_id=CONFIG, event_type="workbench.configured", actor_id="offline-host",
         payload={"image_id": image_id, "test_image_id": test_image_id,
                  "hermes_python": str(interpreter),
-                 **({"local_model": profile()} if local_model else {})},
+                 **({"local_model": profile()} if local_model or agent else {}),
+                 **({"agent": agent_turn.profile()} if agent else {})},
         expected_previous_hash=GENESIS_HASH,
     )
 
 
 def sources(job):
-    case = TASKS[job["case_id"]]
-    return {case.path: case.before, "tests/__init__.py": "", "tests/test_contract.py": case.dev_tests}
+    return agent_cases.sources(agent_cases.PUBLIC[job["case_id"]])
 
 
 class _ReviewTransport:
@@ -79,19 +81,26 @@ class _ReviewClient:
 class _JobInbox(ApprovalInbox):
     """Join the cancellation/version guard to the original decision transaction."""
 
-    def __init__(self, queue, job, artifacts, adapters):
+    def __init__(self, queue, job, artifacts, adapters, tests):
         super().__init__(queue.store, queue.credentials, artifacts, adapters)
         self.queue = queue
         self.workflow_id = job["id"]
+        self.tests = tests
 
     def _snapshot(self, entry, envelope):
         job = self.queue.read(self.workflow_id)
         if (job["cancel_requested"] or job["review_id"] != entry["review_id"]
                 or job["ref"] != entry["reference"] or job["owner_id"] != entry["owner_id"]):
             raise ApprovalError("workflow_changed", 409)
+        guards = {}
+        if self.queue.agent:
+            if job["status"] == "awaiting_edit":
+                guards = before_edit(self.queue.store, job, self.tests, job["ref"])
+            else:
+                _, guards = evidence(self.queue.store, job)
         adapter, snapshot = super()._snapshot(entry, envelope)
         return adapter, replace(snapshot, expected_heads={
-            **snapshot.expected_heads, self.queue.stream_id(job["id"]): job["head"],
+            **snapshot.expected_heads, **guards, self.queue.stream_id(job["id"]): job["head"],
         })
 
 
@@ -166,6 +175,10 @@ class Workbench:
         self.local_model = "local_model" in self.config
         if self.local_model and self.config["local_model"] != profile():
             raise ValueError("local inference profile changed")
+        self.agent = "agent" in self.config
+        if self.agent and (not self.local_model or self.config["agent"] != agent_turn.profile()):
+            raise ValueError("agent configuration changed")
+        self.queue.agent = self.agent
         self.queue.local_model = self.local_model
         self.queue.patch_export = lambda job: export(self, job)
         self.tasks = TaskOrchestrator(self.store)
@@ -201,10 +214,11 @@ class Workbench:
         folder.mkdir(mode=0o700)
         (folder / "tests").mkdir(mode=0o700)
         for path, text in sources(job).items():
+            (folder / path).parent.mkdir(mode=0o700, exist_ok=True)
             with (folder / path).open("x", encoding="utf-8") as handle:
                 handle.write(text)
         scope = WorkspaceSpec(folder, ("solution.py",), key,
-                              read_only_paths=("tests/__init__.py", "tests/test_contract.py"))
+                              read_only_paths=agent_cases.readonly(agent_cases.PUBLIC[job["case_id"]]))
         session = "registry-worker:" + str(uuid4())
         digest = "sha256:" + scope.manifest.digest
         owner = job["owner_id"]
@@ -248,5 +262,5 @@ class Workbench:
         inbox = _JobInbox(self.queue, job, self.artifacts, {
             "edit": WorkspaceApprovalAdapter(editor), "test": TestApprovalAdapter(tests),
             "github": GitHubApprovalAdapter(delivery),
-        })
+        }, tests)
         return Services(editor, tests, delivery, inbox)

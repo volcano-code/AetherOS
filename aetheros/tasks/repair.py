@@ -12,7 +12,9 @@ from datetime import datetime
 from uuid import uuid4
 
 from aetheros.effects.gateway import content_digest
-from aetheros.evaluation import TASKS, check_development
+from aetheros.evaluation import check_development
+from aetheros.evaluation.agent_cases import PUBLIC, DEMOS, readonly, sources
+from . import agent_turn
 from aetheros.harness import HarnessSpec
 from aetheros.integrations.github import GitHubBase
 from aetheros.integrations.hermes.completion import AdmissionError, ProposalBudget, Provider
@@ -51,12 +53,12 @@ class RepairWorkflow:
         _identifier(self.request_id)
         if (type(self.max_requests) is not int or self.max_requests not in (1, 2)
                 or type(self.budget) is not ProposalBudget
-                or self.harness.model_route not in ("offline-fixture-v1", q.ROUTE)):
+                or self.harness.model_route not in ("offline-fixture-v1", q.ROUTE, agent_turn.ROUTE)):
             raise ValueError("only one or two offline proposal slots are admitted")
-        case = TASKS[self.case_id]
-        if {item.path: item.content for item in self.base.files} != {
-            case.path: case.before, "tests/__init__.py": "", "tests/test_contract.py": case.dev_tests,
-        }:
+        case = PUBLIC[self.case_id]
+        if self.case_id in DEMOS and self.harness.model_route != agent_turn.ROUTE:
+            raise TaskExecutionError("demo requires the agent profile")
+        if {item.path: item.content for item in self.base.files} != sources(case):
             raise TaskExecutionError("base does not match the selected development profile")
 
     @property
@@ -68,7 +70,11 @@ class RepairWorkflow:
         return "repair:" + content_digest([self.owner, self.request_id])
 
     def _policy(self):
-        per_round = self.budget.descriptor()
+        per_round = (agent_turn.limits(self.budget) if self.harness.model_route == agent_turn.ROUTE
+                     else self.budget.descriptor())
+        totals = {k: v * self.max_requests for k, v in per_round.items() if k != "version"}
+        if self.harness.model_route == agent_turn.ROUTE:
+            totals["wall_seconds"] = per_round["wall_seconds"]
         # Reserve the full slot ceiling even if usage is unavailable. Unused
         # capacity never authorizes a third request or a larger second turn.
         return {
@@ -77,10 +83,10 @@ class RepairWorkflow:
             "issue_number": self.issue_number, "issue_client": self.issues.client.digest,
             "base_digest": content_digest(self.base.to_dict()), "base_commit": self.base.commit_sha,
             "harness_digest": self.harness.digest, "route": self.harness.model_route,
-            "case_id": self.case_id, "path": TASKS[self.case_id].path,
-            "profile_digest": content_digest(TASKS[self.case_id].manifest()),
+            "case_id": self.case_id, "path": PUBLIC[self.case_id].path,
+            "profile_digest": content_digest(PUBLIC[self.case_id].manifest()),
             "image_id": self.image_id, "budget": per_round,
-            "limits": {k: v * self.max_requests for k, v in per_round.items() if k != "version"},
+            "limits": totals,
         }
 
     def _history(self):
@@ -139,8 +145,8 @@ class RepairWorkflow:
         history = self._history()
         workspace = tests.workspace
         if (tests.tasks.store.database != self.store.database
-                or workspace.allowed_paths != (TASKS[self.case_id].path,)
-                or workspace.read_only_paths != ("tests/__init__.py", "tests/test_contract.py")
+                or workspace.allowed_paths != (PUBLIC[self.case_id].path,)
+                or workspace.read_only_paths != readonly(PUBLIC[self.case_id])
                 or self.candidates.root.is_relative_to(workspace.root)
                 or self.issues.artifacts.root.is_relative_to(workspace.root)):
             raise TaskExecutionError("incorrect ledger or workspace scope")
@@ -181,7 +187,7 @@ class RepairWorkflow:
         if repair and issue.digest != history[0].payload["issue_digest"]:
             raise TaskExecutionError("Issue changed during repair intake")
         context = ProposalContext.from_base(
-            issue, self.base, TASKS[self.case_id].path, task_id=task_id, repair=feedback,
+            issue, self.base, PUBLIC[self.case_id].path, task_id=task_id, repair=feedback,
         )
         data = {
             **self._policy(), "task_id": task_id, "round": number, "issue_digest": issue.digest,
@@ -279,7 +285,7 @@ class RepairWorkflow:
             if outcome in {"passed", "failed"}:
                 tests.snapshots.validate(test.snapshot)
                 observed = TestBackendResult.from_dict(result.report["result"])
-                assessment = check_development(TASKS[self.case_id], observed)
+                assessment = check_development(PUBLIC[self.case_id], observed)
                 feedback_codes = assessment.feedback_codes
                 outcome = assessment.status
                 if outcome == "failed":

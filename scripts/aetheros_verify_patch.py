@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from aetheros.effects.gateway import content_digest  # noqa: E402
-from aetheros.evaluation import TASKS, grade  # noqa: E402
+from aetheros.evaluation.agent_cases import PUBLIC  # noqa: E402
+from aetheros.evaluation import grade  # noqa: E402
 from aetheros.integrations.hermes.workspace_client import parse_protocol_json  # noqa: E402
 from aetheros.testing.backend import DockerTestBackend  # noqa: E402
 from aetheros.workbench.host import REPOSITORY_ID, sources  # noqa: E402
@@ -32,7 +33,7 @@ def restore(bundle):
     require(type(bundle["issue"]) is int)
     issue = _issue(bundle["issue"])
     require(issue["case_id"] == bundle["case"])
-    task = TASKS[issue["case_id"]]
+    task = PUBLIC[issue["case_id"]]
     patch = bundle["patch"]
     require(len(patch.encode()) <= 131072 and digest(patch) == bundle["patch_sha256"])
     require(patch.startswith("--- a/solution.py\n+++ b/solution.py\n@@ "))

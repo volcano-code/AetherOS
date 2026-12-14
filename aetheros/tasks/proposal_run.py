@@ -19,6 +19,7 @@ from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime,
 from aetheros.integrations.hermes.source import EXPECTED_HERMES_SHA
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, SQLiteEventStore
 from aetheros.workspaces.files import WorkspaceEdit
+from . import agent_turn
 from .github_issue import GitHubIssueService
 from .model_proposal import ProposalContext, ProposalRejected
 from .models import TaskState
@@ -92,11 +93,16 @@ async def propose(
     if harness.model_route != provider.route:
         raise AdmissionError("route_mismatch")
     goal = context.prompt()
-    broker = OneCompletion(provider, budget, goal, harness.system_prompt)
+    agent = type(provider) is agent_turn.AgentProvider
+    if agent != (provider.route == agent_turn.ROUTE) or agent and workflow is None:
+        raise AdmissionError("route_mismatch")
+    broker = (agent_turn.AgentTurn(provider, workflow, context, budget, goal, harness.system_prompt)
+              if agent else OneCompletion(provider, budget, goal, harness.system_prompt))
     execution_id = str(uuid4())
     descriptor = {
         "version": 1, "execution_id": execution_id, "context_digest": context.digest,
-        "harness_digest": harness.digest, "budget": budget.descriptor(),
+        "harness_digest": harness.digest, "budget": agent_turn.limits(budget) if agent else budget.descriptor(),
+        **({"agent_profile": agent_turn.profile()} if agent else {}),
         "route": provider.route,
         "endpoint": provider.endpoint if broker.local else LIVE_ENDPOINT if provider.live else "fixture",
         **({"inference_profile": profile()} if broker.local else {}),
@@ -117,11 +123,19 @@ async def propose(
     started = time.monotonic()
     status, code, candidate = "unknown", "runtime_failure", None
     try:
-        async with asyncio.timeout(budget.wall_seconds):
+        remaining = descriptor["budget"]["wall_seconds"]
+        if agent and context.repair is not None:
+            first = workflow.summary()["rounds"][0]
+            remaining -= first["elapsed_ms"] / 1000
+            if remaining <= 0:
+                raise TimeoutError
+        async with asyncio.timeout(remaining):
             await runtime.run(request, broker, evidence)
         if (broker.calls != 1 or broker.content is None or evidence.get("requests") != 1
                 or not evidence.get("termination_confirmed") or not evidence.get("cleanup_confirmed")):
             raise AdmissionError("unconfirmed_turn")
+        if agent and broker.stop:
+            raise ProposalRejected(broker.stop)
         parsed = context.parse(broker.content)
         if candidate_store is not None:
             artifact_digest = candidate_store.save(reservation, task_origin, issue_head, parsed)

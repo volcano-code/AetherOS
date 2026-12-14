@@ -43,15 +43,15 @@ class RepairFeedback:
     feedback_codes: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        from aetheros.evaluation import DEVELOPMENT_CODES
+        from aetheros.evaluation import FEEDBACK_CODES
 
         _text_bytes(self.previous_replacement)
         if (
             not self.previous_replacement.strip() or type(self.evidence_digest) is not str
             or not re.fullmatch(r"[0-9a-f]{64}", self.evidence_digest)
             or type(self.feedback_codes) is not tuple
-            or len(self.feedback_codes) > len(DEVELOPMENT_CODES)
-            or any(type(code) is not str or code not in DEVELOPMENT_CODES
+            or len(self.feedback_codes) > len(FEEDBACK_CODES)
+            or any(type(code) is not str or code not in FEEDBACK_CODES
                    for code in self.feedback_codes)
             or len(set(self.feedback_codes)) != len(self.feedback_codes)
         ):

@@ -164,7 +164,7 @@ def exercise(args, root, token, peer, browser, report):
     def export_trace(path, job, count, dispatched):
         trace = get(path + "/trace")
         raw = json.dumps(trace)
-        require(trace["mode"] == ("local_qwen" if args.local_qwen else "offline_fixture") and trace["status"] == job["status"]
+        require(trace["mode"] == ("local_agent" if args.agent else "local_qwen" if args.local_qwen else "offline_fixture") and trace["status"] == job["status"]
                 and (trace["receipts"], trace["dispatches"]) == (count, dispatched)
                 and all(r["proposal"]["model_session"] for r in trace["rounds"])
                 and all(v not in raw for v in (job["id"], token, "solution.py",
@@ -219,7 +219,16 @@ def exercise(args, root, token, peer, browser, report):
         selector = f'#task-detail[data-workflow-id="{path.split("/")[-1]}"][data-status="{expected}"]'
         if number is not None:
             selector += f'[data-round="{number}"]'
-        page.locator(selector).wait_for(timeout=150_000)
+        if args.agent:
+            terminal = ",".join(f'#task-detail[data-workflow-id="{path.split("/")[-1]}"][data-status="{state}"]'
+                                for state in ("blocked", "unknown", "failed", "exhausted"))
+            page.locator(selector + "," + terminal).first.wait_for(timeout=330_000)
+            if not page.locator(selector).count():
+                row = get(path)
+                report["unexpected"] = {k: row[k] for k in ("status", "reason", "rounds", "agent_rounds")}
+                raise ProbeFailure("unexpected_terminal_state")
+        else:
+            page.locator(selector).wait_for(timeout=150_000)
         job = get(path)
         require(job["status"] == expected and (number is None or job["round"] == number),
                 "ui_http_state_mismatch")
@@ -239,7 +248,16 @@ def exercise(args, root, token, peer, browser, report):
             diff.wait_for()
             rendered = diff.text_content()
             require(rendered and rendered == view["details"]["diff"], "review_diff_incomplete")
-            if deny or job["issue_number"] == 13:
+            if args.agent and job["issue_number"] in (23, 24):
+                path_label = page.locator(".citation").inner_text()
+                row = job["agent_rounds"][-1]
+                require("src/refunds.py" in path_label and "L1–4" in path_label
+                        and [s["action"] for s in row["steps"]] == ["search", "read", "propose"]
+                        and row["citations"][0]["revision"] == row["revision"]
+                        and row["citations"][0]["text"] == page.locator(".source").inner_text(),
+                        "unconfirmed_citation")
+                report.setdefault("agent_reviews", []).append(row)
+            if deny or job["issue_number"] == 13 or args.agent:
                 name = "mobile-review" if deny else f"round-{number}-review"
                 screenshots[name] = capture(page, token, args.screenshots, name)
         elif expected == "test":
@@ -295,19 +313,36 @@ def exercise(args, root, token, peer, browser, report):
         require(peer.request("GET", "/api/workflows")[0] == 401, "anonymous_queue_access")
         page.goto(peer.origin)
         login()
-        if args.local_qwen:
+        if args.local_qwen or args.agent:
             from scripts.aetheros_verify_patch import restore, verify
-            require(page.locator(".mode").inner_text() == "本地 Qwen3", "wrong_provider")
+            require(page.locator(".mode").inner_text() == ("本地 Agent" if args.agent else "本地 Qwen3"), "wrong_provider")
             with running(worker, token):
-                main = create(13)
+                main = create(23 if args.agent else 13)
                 edit = review(main, "edit", 1)
                 review(main, "test", 1)
-                delivery = review(main, "delivery", 1)
-                job = status(main, "published", 1)
-                require(job["provider_attempts"] == 1 and job["total_tokens"] > 0
+                number = 1
+                if args.agent:
+                    report["diffs"] = [edit["diff"]]
+                    page.wait_for_function("""() => ["awaiting_delivery","awaiting_edit","blocked",
+                        "unknown","failed","exhausted"].includes(document.querySelector(
+                        '#task-detail')?.dataset.status)""", timeout=330_000)
+                    progress = get(main)
+                    report["development"] = progress["rounds"]
+                    require(progress["status"].startswith("awaiting_"), "no_review_after_development")
+                    if progress["status"] == "awaiting_edit":
+                        number = 2
+                        require(progress["rounds"][0]["outcome"] == "repairable", "invalid_repair")
+                        edit = review(main, "edit", number)
+                        report["diffs"].append(edit["diff"])
+                        review(main, "test", number)
+                delivery = review(main, "delivery", number)
+                job = status(main, "published", number)
+                if args.agent:
+                    report["development"] = job["rounds"]
+                require(job["provider_attempts"] == (3 * number if args.agent else 1) and job["total_tokens"] > 0
                         and job["estimated_micro_usd"] is None, "incorrect_usage")
                 require(delivery["commit_sha"] == job["draft_commit"]
-                        and delivery["source"]["test_evidence_digest"] == job["rounds"][0]["evidence_digest"],
+                        and delivery["source"]["test_evidence_digest"] == job["rounds"][-1]["evidence_digest"],
                         "delivery_mismatch")
                 with page.expect_download() as pending:
                     page.locator("#download-patch").click()
@@ -317,10 +352,12 @@ def exercise(args, root, token, peer, browser, report):
                         and artifact == get(main + "/patch"), "invalid_patch_download")
                 report["artifact"] = artifact
                 require(artifact["draft_commit"] == job["draft_commit"]
-                        and artifact["generation"]["usage"]["total_tokens"] == job["total_tokens"]
-                        and artifact["snapshot_digest"] == snapshots[main, 1], "artifact_mismatch")
+                        and artifact["generation"]["usage"]["total_tokens"] == (
+                            sum(s["usage"]["total_tokens"] for s in job["agent_rounds"][-1]["steps"])
+                            if args.agent else job["total_tokens"])
+                        and artifact["snapshot_digest"] == snapshots[main, number], "artifact_mismatch")
                 task, replacement = restore(artifact)
-                require(task.slug == "config" and edit["diff"] and verify_git(
+                require(task.slug == ("refund_east" if args.agent else "config") and edit["diff"] and verify_git(
                     root, job, replacement) == artifact["source_sha256"], "clean_index_mismatch")
                 report["stage"] = "clean_index_dev_recheck"
                 from aetheros.evaluation import grade
@@ -335,10 +372,10 @@ def exercise(args, root, token, peer, browser, report):
                 page.locator(".acceptance p", has_text="接受补丁").wait_for()
                 report["acceptance"] = "accepted_by_browser_fixture"
                 screenshots["published"] = capture(page, token, args.screenshots, "published")
-                export_trace(main, job, 3, 3)
+                export_trace(main, job, 2 * number + 1, 2 * number + 1)
                 checks.append("model_edit_test_delivery_verified")
                 page.set_viewport_size({"width": 390, "height": 844})
-                reject = create(14)
+                reject = create(24 if args.agent else 14)
                 review(reject, "edit", 1, deny=True)
                 denied = status(reject, "denied")
                 require(not denied["draft_commit"] and not denied["rounds"][0]["test_status"]
@@ -346,10 +383,31 @@ def exercise(args, root, token, peer, browser, report):
                         "delivery_after_denial")
                 export_trace(reject, denied, 1, 0)
                 checks.append("denied_no_effects")
-                require(len(writes) == 7 and writes.count("/api/workflows") == 2,
+                if args.agent:
+                    east, west = report["agent_reviews"][-2:]
+                    require(east["revision"] != west["revision"], "revision_not_changed")
+                    missing = create(25)
+                    stopped = status(missing, "blocked")
+                    row = stopped["agent_rounds"][0]
+                    require(stopped["reason"] == "missing_evidence" and not stopped["review_id"]
+                            and [s["action"] for s in row["steps"]] == ["search", "stop"]
+                            and row["steps"][0]["count"] == 0, "missing_policy_not_stopped")
+                    report["missing_policy"] = row
+                    screenshots["missing"] = capture(page, token, args.screenshots, "missing")
+                    page.set_viewport_size({"width": 1440, "height": 1000})
+                    direct = create(13)
+                    ready = status(direct, "awaiting_edit", 1)
+                    row = ready["agent_rounds"][0]
+                    require([s["action"] for s in row["steps"]] == ["propose"], "not_direct")
+                    report["direct"] = row
+                    post("#deny-button", "/api/reviews/" + ready["review_id"] + "/decision")
+                    status(direct, "denied")
+                    checks.extend(["two_policy_revisions", "zero_hits_model_stop", "direct_proposal"])
+                require(len(writes) == (8 + 2 * number if args.agent else 7)
+                        and writes.count("/api/workflows") == (4 if args.agent else 2),
                         "unexpected_browser_write")
-                require(not violations and len(set(decisions)) == 4, "browser_boundary_violation")
-                report.update(browser_version=browser.version, confirmed_decisions=4,
+                require(not violations and len(set(decisions)) == 2 * number + 2, "browser_boundary_violation")
+                report.update(browser_version=browser.version, confirmed_decisions=2 * number + 3 if args.agent else 4,
                               browser_posts=len(writes), stage="independent_recheck")
             report["recheck"] = verify(artifact, args.test_image_id)
             require(all(report["recheck"][s]["status"] == "passed"
@@ -461,7 +519,7 @@ def run(args, report):
             [sys.executable, str(APP), "init", "--data-dir", root, "--token-file", secret,
              "--image-id", args.image_id, "--test-image-id", args.test_image_id,
              "--hermes-python", args.hermes_python.absolute(),
-             *(["--local-qwen"] if args.local_qwen else [])],
+             *(["--agent"] if args.agent else ["--local-qwen"] if args.local_qwen else [])],
             cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, timeout=60,
         )
         require(init.returncode == 0, "initialization_failed")
@@ -485,6 +543,7 @@ def run(args, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--agent", action="store_true")
     parser.add_argument("--local-qwen", action="store_true")
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--test-image-id", required=True)
@@ -495,7 +554,7 @@ def main():
     args = parser.parse_args()
     report = {
         "version": 1, "status": "failed", "stage": "init", "checks": [], "screenshots": {},
-        "mode": "offline", "provider": "local_qwen" if args.local_qwen else "simulated", "github": "local_git_fixture",
+        "mode": "offline", "provider": "local_agent" if args.agent else "local_qwen" if args.local_qwen else "simulated", "github": "local_git_fixture",
         "approval": "browser_fixture", "live_gate": "not_run",
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "dirty": bool(subprocess.check_output(
