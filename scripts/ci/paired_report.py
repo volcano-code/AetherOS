@@ -1,5 +1,6 @@
 """Host side only: recover candidate orders, validate citations and score frozen pairs."""
 
+from collections import defaultdict
 from hashlib import sha256
 import json
 import re
@@ -42,14 +43,21 @@ def _check_trial(raw, families, dense, strategies):
             and re.fullmatch(r"\w+", raw["machine"]))
     require(type(raw["indices"]) is list and len(raw["indices"]) == len(families))
     for row in raw["indices"]:
-        require(set(row) == ({"lexical", "dense"} if dense else {"lexical"})
-                and all(map(_positive, row.values())))
+        fields = {"lexical", "dense"} if dense else {"lexical"}
+        if "failure" in row:
+            require(dense and row["failure"] in ("timeout", "error"))
+            fields.add("failure")
+        require(set(row) == fields and all(_positive(row[k]) for k in fields - {"failure"}))
     require(type(raw["slots"]) is list and len(raw["slots"]) == len(families) * len(VARIANTS))
     query_calls = 0
-    for row in raw["slots"]:
+    for i, row in enumerate(raw["slots"]):
+        failure = raw["indices"][i // len(VARIANTS)].get("failure")
         require(set(row) == set(strategies))
         for method, slot in row.items():
             require(set(slot) == {"status", "ns", "digest"})
+            if failure and method in ("D", "H"):
+                require(slot == {"status": failure, "ns": [], "digest": None})
+                continue
             ns = slot["ns"]
             require(type(ns) is list and 0 < len(ns) <= worker.WARM_ROUNDS + 1 and all(map(_positive, ns)))
             if slot["status"] == "ok":
@@ -74,6 +82,19 @@ def _check_trial(raw, families, dense, strategies):
     require(a != b)
 
 
+def compare_families(rows, method):
+    """Each family has exactly two phrasings. Compare sums to avoid extra rounding."""
+    gains = defaultdict(float)
+    for row in rows:
+        if row["strategy"] == method:
+            gains[row["family_id"]] += row["recall"]
+        if row["strategy"] == "S":
+            gains[row["family_id"]] -= row["recall"]
+    return {"wins": sum(d > 0 for d in gains.values()), "ties": sum(d == 0 for d in gains.values()),
+            "losses": sum(d < 0 for d in gains.values()),
+            "regressions": [family for family, delta in gains.items() if delta < 0]}
+
+
 def evaluate(raw, *, dense, scoring_ns=None):
     """Recreate every ranking from observed vectors and compare the isolated worker's hash."""
     families = development()
@@ -87,7 +108,8 @@ def evaluate(raw, *, dense, scoring_ns=None):
 
     rows, costs = [], []
     for index, family in enumerate(families):
-        ranker = Ranker(family["files"], family["target"], recover if dense else None)
+        encoded = dense and "failure" not in raw["indices"][index]
+        ranker = Ranker(family["files"], family["target"], recover if encoded else None)
         for variant_index, kind in enumerate(VARIANTS):
             slots = raw["slots"][index * len(VARIANTS) + variant_index]
             query = family["queries"][kind]
@@ -111,10 +133,12 @@ def evaluate(raw, *, dense, scoring_ns=None):
     for method in strategies:
         subset = [row for row in rows if row["strategy"] == method]
         summary[method] = summarize(subset)
+        summary[method]["vs_symbol"] = compare_families(rows, method)
         elapsed = [s[method]["ns"] for s in raw["slots"] if s[method]["status"] == "ok"]
         key = "dense" if method in ("D", "H") else "lexical"
         timing[method] = {
-            "index_us": percentiles(row[key] for row in raw["indices"]),
+            "index_us": percentiles(row[key] for row in raw["indices"]
+                                    if key == "lexical" or "failure" not in row),
             "first_us": percentiles(series[0] for series in elapsed),
             "warm_us": percentiles(t for series in elapsed for t in series[1:]),
             "score_us": percentiles(t for row, t in zip(rows, costs, strict=True)

@@ -3,7 +3,7 @@
 from base64 import b64decode, b64encode
 from contextlib import contextmanager
 from hashlib import file_digest, sha256
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException
 import json
 import math
 from pathlib import Path
@@ -59,11 +59,15 @@ def rpc(path, payload=None):
         if reply.status != 200 or len(raw) > MAX_RESPONSE:
             raise ValueError("encoder request failed")
         return json.loads(raw, object_pairs_hook=_unique, parse_constant=_invalid)
+    except (HTTPException, RecursionError) as exc:
+        raise ValueError("malformed embedding response") from exc
     finally:
         conn.close()
 
 
 def vectors(reply, count):
+    if type(reply) is not dict:
+        raise ValueError("invalid embedding envelope")
     data = reply.get("embeddings")
     if reply.get("model") != MODEL or type(data) is not list or not data or len(data) != count:
         raise ValueError("unexpected encoder response")

@@ -75,12 +75,21 @@ def measure(projected: list, embed):
         rankers = dict.fromkeys("SLF", basic)
         if embed:
             start = perf_counter_ns()
-            full = Ranker(files, target, embed)
+            try:
+                full = Ranker(files, target, embed)
+                rankers.update(D=full, H=full)
+            except TimeoutError:
+                build["failure"] = "timeout"
+            except (ValueError, OSError, ArithmeticError):
+                build["failure"] = "error"
             build["dense"] = perf_counter_ns() - start
-            rankers.update(D=full, H=full)
         indices.append(build)
         for request in (first, second):
-            slots.append(_query(rankers, request["query"], len(slots)))
+            row = _query(rankers, request["query"], len(slots))
+            if "failure" in build:
+                for method in ("D", "H"):
+                    row[method] = {"status": build["failure"], "ns": [], "digest": None}
+            slots.append(row)
     return {"indices": indices, "slots": slots}
 
 

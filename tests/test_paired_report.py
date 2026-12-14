@@ -13,12 +13,14 @@ def fake(texts):
     return [[float(i == sha256(t.encode()).digest()[0]) for i in range(1024)] for t in texts]
 
 
-def trial(dense=True):
+def trial(dense=True, fail_index=False):
     families = reports.development()
     payload = reports.payload(families)
     encoder = bge.Encoder() if dense else None
 
     def stub(path, request):
+        if fail_index and len(request["input"]) > 2:
+            raise TimeoutError
         return {"model": bge.MODEL, "embeddings": fake(request["input"])}
 
     with patch.object(bge, "rpc", side_effect=stub):
@@ -94,3 +96,25 @@ class PairedReportTests(unittest.TestCase):
     def test_percentiles_by_nearest_rank(self):
         self.assertEqual(reports.percentiles([5000, 9000, 1000, 4000]),
                          {"p50": 4., "p95": 9., "count": 4})
+
+    def test_failed_dense_indices_preserve_every_slot_and_lexical_results(self):
+        raw = trial(fail_index=True)
+        result = reports.evaluate(raw, dense=True)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(len(result["rows"]), 120)
+        self.assertEqual(result["summary"]["D"]["timeout"], 24)
+        self.assertEqual(result["summary"]["H"]["timeout"], 24)
+        self.assertEqual(result["timing"]["H"]["warm_us"]["count"], 0)
+        self.assertEqual(result["timing"]["L"]["warm_us"]["count"], 120)
+        self.assertEqual(raw["model"]["calls"], 13)
+
+    def test_family_comparison_uses_both_phrasings_and_tracks_regressions(self):
+        sample = [(name, strategy, recall)
+                  for name, baseline, method in [
+                      ("alpha", (1, 0), (0, 1)), ("bravo", (1, 1), (1, .5)),
+                      ("delta", (0, .5), (1, .5))]
+                  for strategy, values in (("S", baseline), ("F", method))
+                  for recall in values]
+        rows = [dict(family_id=f, strategy=s, recall=r) for f, s, r in sample]
+        self.assertEqual(reports.compare_families(rows, "F"),
+                         {"wins": 1, "ties": 1, "losses": 1, "regressions": ["bravo"]})

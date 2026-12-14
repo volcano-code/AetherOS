@@ -135,8 +135,16 @@ def main(argv=None):
         out = {k: report[k] for k in ("status", "mode", "commit", "summary", "timing", "sha256")}
         print(json.dumps(out, sort_keys=True, indent=2))
         return int(report["status"] != "passed")
-    except (Exception, KeyboardInterrupt):
-        print('{"status":"blocked"}')
+    except (Exception, KeyboardInterrupt) as error:
+        if isinstance(error, TimeoutError):
+            reason = "timeout"
+        elif isinstance(error, (InterruptedError, KeyboardInterrupt)):
+            reason = "cancelled"
+        elif isinstance(error, FileNotFoundError):
+            reason = "missing_local_file"
+        else:
+            reason = "invalid_evidence" if args.command == "replay" else "offline_run_failed"
+        print(json.dumps({"status": "blocked", "reason": reason}))
         return 1
 
 

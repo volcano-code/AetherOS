@@ -66,3 +66,12 @@ class Reproducibility(unittest.TestCase):
             path.write_bytes(b" " * (cli.LIMIT + 1))
             with self.assertRaises(ValueError):
                 cli.read(path)
+
+    def test_runtime_failure_has_a_bounded_reason_without_disclosing_inputs(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        out = StringIO()
+        with patch.object(cli, "measure", side_effect=TimeoutError("PRIVATE")):
+            with patch.object(cli.signal, "signal"), redirect_stdout(out):
+                self.assertEqual(cli.main(["compare", "--output", "example.json"]), 1)
+        self.assertEqual(json.loads(out.getvalue()), {"status": "blocked", "reason": "timeout"})

@@ -1,6 +1,7 @@
 """The encoder must use the locally selected weights and never follow another service."""
 
 from hashlib import sha256
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import tempfile
@@ -75,3 +76,11 @@ class EncoderTests(unittest.TestCase):
                 self.assertEqual(create.call_args.args, ("127.0.0.1", 11434))
                 self.assertEqual(create.return_value.request.call_count, 1)
                 self.assertIn("x", json.loads(create.return_value.request.call_args.args[2])["input"])
+
+    def test_non_object_and_broken_http_are_rejected_as_encoder_errors(self):
+        with self.assertRaises(ValueError):
+            bge.vectors([], 1)
+        with patch.object(bge, "HTTPConnection") as create:
+            create.return_value.getresponse.return_value.read.side_effect = IncompleteRead(b"abc")
+            with self.assertRaises(ValueError):
+                bge.rpc("/api/embed", {"input": ["x"]})
