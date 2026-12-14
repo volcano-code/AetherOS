@@ -164,7 +164,7 @@ def exercise(args, root, token, peer, browser, report):
     def export_trace(path, job, count, dispatched):
         trace = get(path + "/trace")
         raw = json.dumps(trace)
-        require(trace["mode"] == "offline_fixture" and trace["status"] == job["status"]
+        require(trace["mode"] == ("local_qwen" if args.local_qwen else "offline_fixture") and trace["status"] == job["status"]
                 and (trace["receipts"], trace["dispatches"]) == (count, dispatched)
                 and all(r["proposal"]["model_session"] for r in trace["rounds"])
                 and all(v not in raw for v in (job["id"], token, "solution.py",
@@ -219,7 +219,7 @@ def exercise(args, root, token, peer, browser, report):
         selector = f'#task-detail[data-workflow-id="{path.split("/")[-1]}"][data-status="{expected}"]'
         if number is not None:
             selector += f'[data-round="{number}"]'
-        page.locator(selector).wait_for(timeout=110_000)
+        page.locator(selector).wait_for(timeout=150_000)
         job = get(path)
         require(job["status"] == expected and (number is None or job["round"] == number),
                 "ui_http_state_mismatch")
@@ -295,6 +295,54 @@ def exercise(args, root, token, peer, browser, report):
         require(peer.request("GET", "/api/workflows")[0] == 401, "anonymous_queue_access")
         page.goto(peer.origin)
         login()
+        if args.local_qwen:
+            from scripts.aetheros_verify_patch import restore, verify
+            require(page.locator(".mode").inner_text() == "本地 Qwen3", "wrong_provider")
+            with running(worker, token):
+                main = create(13)
+                edit = review(main, "edit", 1)
+                review(main, "test", 1)
+                delivery = review(main, "delivery", 1)
+                job = status(main, "published", 1)
+                require(job["provider_attempts"] == 1 and job["total_tokens"] > 0
+                        and job["estimated_micro_usd"] is None, "incorrect_usage")
+                require(delivery["commit_sha"] == job["draft_commit"]
+                        and delivery["source"]["test_evidence_digest"] == job["rounds"][0]["evidence_digest"],
+                        "delivery_mismatch")
+                with page.expect_download() as pending:
+                    page.locator("#download-patch").click()
+                download = pending.value
+                artifact = json.loads(download.path().read_bytes())
+                require(download.suggested_filename == "aetheros-patch.json"
+                        and artifact == get(main + "/patch"), "invalid_patch_download")
+                report["artifact"] = artifact
+                require(artifact["draft_commit"] == job["draft_commit"]
+                        and artifact["generation"]["usage"]["total_tokens"] == job["total_tokens"]
+                        and artifact["snapshot_digest"] == snapshots[main, 1], "artifact_mismatch")
+                task, replacement = restore(artifact)
+                require(task.slug == "config" and edit["diff"] and verify_git(
+                    root, job, replacement) == artifact["source_sha256"], "clean_index_mismatch")
+                screenshots["published"] = capture(page, token, args.screenshots, "published")
+                export_trace(main, job, 3, 3)
+                checks.append("model_edit_test_delivery_verified")
+                page.set_viewport_size({"width": 390, "height": 844})
+                reject = create(14)
+                review(reject, "edit", 1, deny=True)
+                denied = status(reject, "denied")
+                require(not denied["draft_commit"] and not denied["rounds"][0]["test_status"]
+                        and peer.request("GET", reject + "/patch", token=token)[0] == 409,
+                        "delivery_after_denial")
+                export_trace(reject, denied, 1, 0)
+                checks.append("denied_no_effects")
+                require(not violations and len(set(decisions)) == 4, "browser_boundary_violation")
+                report.update(browser_version=browser.version, confirmed_decisions=4,
+                              browser_posts=len(writes), stage="independent_recheck")
+            report["recheck"] = verify(artifact, args.test_image_id)
+            require(all(report["recheck"][s]["status"] == "passed"
+                        for s in ("development", "independent")), "recheck_failed")
+            checks.append("clean_git_index_and_two_offline_grades")
+            context.close()
+            return
         issues = get("/api/workflows")["issues"]
         options = page.locator("#issue option").evaluate_all(
             "items => items.map(item => [item.value, item.textContent.replace(/ +/g, ' ')])"
@@ -398,7 +446,8 @@ def run(args, report):
         init = subprocess.run(
             [sys.executable, str(APP), "init", "--data-dir", root, "--token-file", secret,
              "--image-id", args.image_id, "--test-image-id", args.test_image_id,
-             "--hermes-python", args.hermes_python.absolute()],
+             "--hermes-python", args.hermes_python.absolute(),
+             *(["--local-qwen"] if args.local_qwen else [])],
             cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, timeout=60,
         )
         require(init.returncode == 0, "initialization_failed")
@@ -422,6 +471,7 @@ def run(args, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-qwen", action="store_true")
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--test-image-id", required=True)
     parser.add_argument("--hermes-python", type=Path, default=Path(sys.executable))
@@ -431,7 +481,7 @@ def main():
     args = parser.parse_args()
     report = {
         "version": 1, "status": "failed", "stage": "init", "checks": [], "screenshots": {},
-        "mode": "offline", "provider": "simulated", "github": "local_git_fixture",
+        "mode": "offline", "provider": "local_qwen" if args.local_qwen else "simulated", "github": "local_git_fixture",
         "approval": "browser_fixture", "live_gate": "not_run",
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "dirty": bool(subprocess.check_output(

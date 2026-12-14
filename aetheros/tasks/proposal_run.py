@@ -12,8 +12,9 @@ from uuid import uuid4
 from aetheros.effects.gateway import content_digest
 from aetheros.harness import HarnessSpec
 from aetheros.integrations.hermes.completion import (
-    AdmissionError, LIVE_ENDPOINT, MODEL, OneCompletion, ProposalBudget, Provider,
+    AdmissionError, LIVE_ENDPOINT, OneCompletion, ProposalBudget, Provider,
 )
+from aetheros.integrations.hermes.local_qwen import LocalQwen, profile
 from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime, LOCK, bridge_digest
 from aetheros.integrations.hermes.source import EXPECTED_HERMES_SHA
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, SQLiteEventStore
@@ -77,7 +78,7 @@ def _reserve(store, context, harness, descriptor, expected_heads, candidate_stor
 
 async def propose(
     store: SQLiteEventStore, context: ProposalContext, *, harness: HarnessSpec,
-    runtime: DockerProposalRuntime, provider: Provider, budget: ProposalBudget,
+    runtime: DockerProposalRuntime, provider: Provider | LocalQwen, budget: ProposalBudget,
     candidate_store: CandidateStore | None = None, expected_heads: Mapping[str, str] | None = None,
     workflow=None,
 ) -> ProposalResult:
@@ -96,8 +97,10 @@ async def propose(
     descriptor = {
         "version": 1, "execution_id": execution_id, "context_digest": context.digest,
         "harness_digest": harness.digest, "budget": budget.descriptor(),
-        "route": provider.route, "endpoint": LIVE_ENDPOINT if provider.live else "fixture",
-        "model": MODEL, "image_id": runtime.image_id, "hermes_commit": EXPECTED_HERMES_SHA,
+        "route": provider.route,
+        "endpoint": provider.endpoint if broker.local else LIVE_ENDPOINT if provider.live else "fixture",
+        **({"inference_profile": profile()} if broker.local else {}),
+        "model": broker.model, "image_id": runtime.image_id, "hermes_commit": EXPECTED_HERMES_SHA,
         "lock_sha256": LOCK, "bridge_sha256": bridge_digest(),
         "request_sha256": hashlib.sha256(broker.body).hexdigest(), "request_bytes": len(broker.body),
     }
@@ -105,7 +108,7 @@ async def propose(
         store, context, harness, descriptor, dict(expected_heads or {}), candidate_store, workflow,
     )
     request = {
-        "provider": "custom", "model": MODEL, "goal": goal, "system_prompt": harness.system_prompt,
+        "provider": "custom", "model": broker.model, "goal": goal, "system_prompt": harness.system_prompt,
         "execution_id": execution_id, "user_id": "proposal", "max_iterations": 1,
         "max_tokens": budget.output_tokens,
     }

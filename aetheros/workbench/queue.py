@@ -138,6 +138,8 @@ class WorkQueue:
     """Web and worker processes can reopen the same private ledger independently."""
 
     def __init__(self, credentials: ApprovalCredentials):
+        self.local_model = False
+        self.patch_export = None
         self.credentials = credentials
         self.store = credentials.store
 
@@ -224,6 +226,7 @@ class WorkQueue:
         self.credentials.guard(principal)
         entries, _ = self._catalog()
         result = {
+            **({"mode": "local_qwen"} if self.local_model else {}),
             "issues": [_issue(i) for i in _ISSUES],
             "workflows": [self._public(self._project(entry), brief=True)
                           for entry in reversed(entries.values())
@@ -242,13 +245,22 @@ class WorkQueue:
     def get_workflow(self, principal, workflow_id):
         return self._detail(principal, self._owned(principal, workflow_id))
 
+    def patch(self, principal, workflow_id):
+        job = self._owned(principal, workflow_id)
+        if not self.local_model or job["status"] != "published" or self.patch_export is None:
+            raise ApprovalError("patch_unavailable", 409)
+        self.trace(principal, workflow_id)
+        result = self.patch_export(job)
+        self.credentials.guard(principal)
+        return result
+
     def trace(self, principal, workflow_id):
         from .trace import project
 
         job = self._owned(principal, workflow_id)
         if job["status"] not in TERMINAL:
             raise ApprovalError("workflow_in_progress", 409)
-        result = project(self.store, job)
+        result = project(self.store, job, local_model=self.local_model)
         self.credentials.guard(principal)
         return result
 

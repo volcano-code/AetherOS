@@ -15,6 +15,7 @@ from aetheros.capabilities import DurableCapabilityRegistry
 from aetheros.delivery import DeliveryArtifactStore
 from aetheros.evaluation import TASKS
 from aetheros.integrations.github import GitHubConnector, GitHubIssueClient
+from aetheros.integrations.hermes.local_qwen import profile
 from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime
 from aetheros.integrations.hermes.workspace_client import WorkspaceWorkerClient, WorkspaceWorkerConfig
 from aetheros.ledger import GENESIS_HASH
@@ -31,13 +32,15 @@ from aetheros.testing.snapshot import SnapshotStore
 from aetheros.workspaces.files import ScopedWorkspace, WorkspaceSpec
 
 from .queue import WorkQueue
+from .patch import export
 
 CONFIG = "workbench:offline-profile:v1"
 REPOSITORY_ID = 4242
 HERMES = Path(__file__).resolve().parents[2] / "vendor" / "hermes"
 
 
-def initialize(credentials, *, image_id: str, test_image_id: str, hermes_python: Path) -> None:
+def initialize(credentials, *, image_id: str, test_image_id: str, hermes_python: Path,
+               local_model=False) -> None:
     """Only the local operator authorizes the fixed disposable workspace profile."""
     DockerProposalRuntime(image_id)
     DockerTestBackend(test_image_id)
@@ -47,7 +50,9 @@ def initialize(credentials, *, image_id: str, test_image_id: str, hermes_python:
     credentials.store.append(
         stream_id=CONFIG, event_type="workbench.configured", actor_id="offline-host",
         payload={"image_id": image_id, "test_image_id": test_image_id,
-                 "hermes_python": str(interpreter)}, expected_previous_hash=GENESIS_HASH,
+                 "hermes_python": str(interpreter),
+                 **({"local_model": profile()} if local_model else {})},
+        expected_previous_hash=GENESIS_HASH,
     )
 
 
@@ -158,6 +163,11 @@ class Workbench:
                 or credentials.artifacts.root.parent != self.root):
             raise ValueError("initialize this private workbench first")
         self.config = config[0].payload
+        self.local_model = "local_model" in self.config
+        if self.local_model and self.config["local_model"] != profile():
+            raise ValueError("local inference profile changed")
+        self.queue.local_model = self.local_model
+        self.queue.patch_export = lambda job: export(self, job)
         self.tasks = TaskOrchestrator(self.store)
         self.inbox = _ReviewRouter(self)
         self.backend = DockerTestBackend(self.config["test_image_id"])

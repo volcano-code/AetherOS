@@ -16,6 +16,7 @@ from aetheros.evaluation import TASKS, check_development
 from aetheros.harness import HarnessSpec
 from aetheros.integrations.github import GitHubBase
 from aetheros.integrations.hermes.completion import AdmissionError, ProposalBudget, Provider
+from aetheros.integrations.hermes.local_qwen import LocalQwen, q
 from aetheros.ledger import EventAppend, GENESIS_HASH
 from aetheros.testing.backend import TestBackendResult
 from aetheros.testing.snapshot import SnapshotFile, _revision
@@ -50,7 +51,7 @@ class RepairWorkflow:
         _identifier(self.request_id)
         if (type(self.max_requests) is not int or self.max_requests not in (1, 2)
                 or type(self.budget) is not ProposalBudget
-                or self.harness.model_route != "offline-fixture-v1"):
+                or self.harness.model_route not in ("offline-fixture-v1", q.ROUTE)):
             raise ValueError("only one or two offline proposal slots are admitted")
         case = TASKS[self.case_id]
         if {item.path: item.content for item in self.base.files} != {
@@ -198,9 +199,9 @@ class RepairWorkflow:
         })
         return task_id
 
-    async def submit(self, runtime, provider: Provider):
+    async def submit(self, runtime, provider: Provider | LocalQwen):
         context, _, heads = self._active()
-        if provider.live or provider.route != "offline-fixture-v1" or runtime.image_id != self.image_id:
+        if provider.live or provider.route != self.harness.model_route or runtime.image_id != self.image_id:
             raise TaskExecutionError("this workflow requires its original offline runtime")
         try:
             return await propose(

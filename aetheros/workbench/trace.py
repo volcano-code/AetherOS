@@ -10,6 +10,7 @@ from aetheros.approvals import ApprovalError
 from aetheros.approvals.service import ApprovalInbox
 from aetheros.effects.coordinator import _snapshot_from_events
 from aetheros.effects.gateway import content_digest
+from aetheros.integrations.hermes.local_qwen import LocalQwen, profile, q
 from aetheros.tasks.github_delivery import GitHubDeliveryService
 from aetheros.tasks.proposal_run import proposal_stream_id
 from aetheros.tasks.test_execution import TestExecutionService
@@ -38,13 +39,18 @@ def _elapsed(start, end):
     return int(delta.total_seconds() * 1000) if delta.total_seconds() >= 0 else None
 
 
-def _proposal(store, job, opened):
+def _proposal(store, job, opened, local_model):
     run = store.verify_stream(proposal_stream_id(opened["task_id"]))
     if not run:
         return None, None
     first = run[0].payload
+    if local_model:
+        _require(first["route"] == opened["route"] == LocalQwen.route
+                 and first["endpoint"] == LocalQwen.endpoint and first["model"] == q.MODEL
+                 and first["inference_profile"] == profile())
+    else:
+        _require(first["route"] == "offline-fixture-v1" and first["endpoint"] == "fixture")
     _require(len(run) <= 2 and run[0].event_type == "model.proposal_reserved"
-             and first["route"] == "offline-fixture-v1" and first["endpoint"] == "fixture"
              and first["context_digest"] == opened["context_digest"]
              and first["harness_digest"] == opened["harness_digest"])
     report = {}
@@ -136,7 +142,7 @@ def _action(store, job, opened, candidate, stage, ref, review_id, parent_events)
     }
 
 
-def project(store, job):
+def project(store, job, *, local_model=False):
     """Export only the terminal workflow's own rounds and registered reviews."""
     try:
         owner = job["owner_id"]
@@ -148,7 +154,7 @@ def project(store, job):
         for number, row in enumerate(opened, 1):
             _require(row["parent"] == parent and row["owner_digest"] == content_digest(owner)
                      and row["round"] == number and row["case_id"] == job["case_id"])
-            proposal, candidate = _proposal(store, job, row)
+            proposal, candidate = _proposal(store, job, row, local_model)
             actions = []
             for n, stage, ref, review in job["reviews"]:
                 if n == number:
@@ -164,7 +170,8 @@ def project(store, job):
         if job["status"] == "denied":
             _require(all_actions and all_actions[-1]["decision"] == "denied")
         return {
-            "version": 1, "mode": "offline_fixture", "status": job["status"],
+            "version": 1, "mode": "local_qwen" if local_model else "offline_fixture",
+            "status": job["status"],
             "trace": _alias(job, "workflow", job["id"]), "rounds": rounds,
             "elapsed_ms": _elapsed(job["created_at"], job["updated_at"]),
             "receipts": sum(a["receipt"] is not None for a in all_actions),

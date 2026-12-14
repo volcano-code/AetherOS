@@ -66,13 +66,18 @@ class Provider:
 
 class OneCompletion:
     def __init__(self, provider: Provider, budget: ProposalBudget, goal: str, system_prompt: str):
+        from . import local_qwen
+        self.local = type(provider) is local_qwen.LocalQwen
+        if provider.route == local_qwen.q.ROUTE and not self.local:
+            raise AdmissionError("route_mismatch")
+        self.model = local_qwen.q.MODEL if self.local else MODEL
         self.provider = provider
         self.budget = budget
         self.prompt_sha256 = hashlib.sha256(goal.encode()).hexdigest()
-        self.body = canonical_json({
-            "model": MODEL,
-            "messages": [{"role": "system", "content": system_prompt},
-                         {"role": "user", "content": goal}],
+        messages = [{"role": "system", "content": system_prompt},
+                    {"role": "user", "content": goal}]
+        self.body = canonical_json(local_qwen.payload(messages, budget.output_tokens) if self.local else {
+            "model": MODEL, "messages": messages,
             "stream": False, "thinking": {"type": "disabled"},
             "response_format": {"type": "json_object"},
             "max_tokens": budget.output_tokens,
@@ -93,7 +98,7 @@ class OneCompletion:
 
     async def exchange(self, event: dict) -> dict:
         if self.calls or event != {
-            "type": "completion_request", "model": MODEL, "prompt_sha256": self.prompt_sha256,
+            "type": "completion_request", "model": self.model, "prompt_sha256": self.prompt_sha256,
         }:
             raise AdmissionError("unapproved_request")
         self.calls = 1  # consume before awaiting, even on cancellation or bad JSON
@@ -108,7 +113,7 @@ class OneCompletion:
             raise AdmissionError("provider_response_limit")
         try:
             data = parse_protocol_json(raw)
-            if data["model"] != MODEL:
+            if data["model"] != self.model:
                 raise AdmissionError("model_mismatch")
             usage = data.get("usage")
             if usage is not None:
@@ -123,7 +128,7 @@ class OneCompletion:
                     self.estimated_micro_usd = peak_micro_usd(inputs, outputs)
                 if inputs > self.budget.input_tokens or outputs > self.budget.output_tokens:
                     raise AdmissionError("token_budget")
-            elif self.provider.live:
+            elif self.provider.live or self.local:
                 raise AdmissionError("missing_usage")
             choices = data["choices"]
             if type(choices) is not list or len(choices) != 1:
@@ -143,7 +148,7 @@ class OneCompletion:
         # No remote metadata, function calls or auxiliary fields reach Hermes.
         return {
             "id": "chatcmpl-aetheros", "object": "chat.completion", "created": 1,
-            "model": MODEL, "usage": dict(self.usage) if self.usage else None,
+            "model": self.model, "usage": dict(self.usage) if self.usage else None,
             "choices": [{"index": 0, "finish_reason": "stop",
                          "message": {"role": "assistant", "content": content}}],
         }
@@ -154,7 +159,8 @@ class OneCompletion:
             "live_attempts": self.calls if self.provider.live else 0,
             "provider_ms": self.duration_ms, "usage": dict(self.usage) if self.usage else None,
             "usage_source": ("unavailable" if self.usage is None else
-                             "provider" if self.provider.live else "fixture"),
+                             "ollama" if self.local else "provider" if self.provider.live else "fixture"),
+            **({"local_inference": self.provider.observation} if self.local else {}),
             "estimated_micro_usd": self.estimated_micro_usd,
             "price_basis": "deepseek-flash-peak-2026-12-12" if self.provider.live else None,
             "billed_cost": None,

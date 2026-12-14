@@ -96,6 +96,7 @@
   }
 
   let token = "", session = 0, refreshId = 0, busy = false, polling = false;
+  let localModel = false;
   let workflows = [], issues = [], selected = "", rendered = "", listKey = "";
   let intakeRequest = null;
   const requests = new Set();
@@ -109,6 +110,9 @@
     token = selected = rendered = listKey = "";
     busy = polling = false;
     intakeRequest = null;
+    localModel = false;
+    document.querySelector(".mode").textContent = "离线演示";
+    document.querySelector(".scope").textContent = "登录后查看合成 Issue 和当前模型来源。";
     issues = [];
     workflows = [];
     $("token-input").value = "";
@@ -248,12 +252,12 @@
     }
     return wrap;
   }
-  function downloadTrace(report) {
+  function downloadTrace(report, filename = "aetheros-trace.json") {
     const data = new Blob([JSON.stringify(report, null, 2) + "\n"], {type:"application/json"});
     const link = el("a");
     const url = URL.createObjectURL(data);
     link.href = url;
-    link.download = "aetheros-trace.json";
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -318,7 +322,8 @@
   function rail(t) {
     const panel = el("section", "rail");
     panel.append(el("h2", "", "执行明细"), fields({
-      "修复轮次": (t.round || 0) + " / 2", "模拟请求": fmt(t.provider_attempts),
+      "修复轮次": (t.round || 0) + " / 2", [localModel ? "本地模型请求" : "模拟请求"]: fmt(t.provider_attempts),
+      "提案来源": localModel ? "Qwen3 8B · 本地 CPU" : "预设回复",
       "Token 用量": fmt(t.total_tokens), "预估费用": fmt(t.estimated_micro_usd, " 微美元"),
       "更新时间": date(t.updated_at)
     }));
@@ -399,9 +404,21 @@
       const summary = el("section", "summary");
       summary.append(el("h2", "", state(t)), el("p", "", cancelling(t) ?
         "取消请求已记录。已启动的操作仍需核实结果，请等待最终状态。" :
+        localModel && t.status === "proposing" ? "Hermes 正在等待本地 Qwen3 生成提案。写入前需要你确认。" :
         guidance[t.status] || "等待本地执行进程更新任务。"));
       if (t.reason && t.reason !== t.status) summary.append(el("p", "error", title(t.reason)));
-      if (t.draft_commit) summary.append(fields({"模拟提交":t.draft_commit}));
+      if (t.draft_commit) summary.append(fields({"本地提交":t.draft_commit}));
+      if (localModel && t.status === "published") {
+        summary.append(button("download-patch", "", "下载已测试的补丁与回执 · JSON", async () => {
+          const identity = session;
+          try {
+            const artifact = await api("workflows/" + t.id + "/patch");
+            if (identity === session && selected === t.id) downloadTrace(artifact, "aetheros-patch.json");
+          } catch (error) {
+            if (identity === session) notice("无法核对交付记录，请重新登录并检查任务。", true);
+          }
+        }));
+      }
       if (terminal.has(t.status)) summary.append(traceView(t));
       article.append(summary);
     }
@@ -429,6 +446,11 @@
       if (id !== refreshId) return;
       workflows = data.workflows;
       if (initial || !issues.length) {
+        localModel = data.mode === "local_qwen";
+        document.querySelector(".mode").textContent = localModel ? "本地 Qwen3" : "离线演示";
+        document.querySelector(".scope").textContent = (localModel
+          ? "合成 Issue 由 Qwen3 8B 在断网容器中生成修复建议。"
+          : "使用合成 Issue 和预设模型回复。") + "编辑与测试在本机执行，GitHub 交付仅作模拟。";
         issues = data.issues;
         $("issue").replaceChildren(...issues.map(i => new Option("#" + i.issue_number + "  " + i.title, i.issue_number)));
         updateIssue();

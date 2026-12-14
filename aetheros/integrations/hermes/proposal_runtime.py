@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from aetheros.ledger.models import canonical_json
 
-from .completion import AdmissionError, MODEL, OneCompletion
+from .completion import AdmissionError, OneCompletion
 from .source import EXPECTED_HERMES_SHA
 from .worker import SESSION_PATTERN
 from .workspace_client import parse_protocol_json
@@ -109,7 +109,7 @@ async def _exchange(proc, request, broker, evidence):
         set(result) == {"type", "session_id", "final_response", "failed", "interrupted",
                         "provider", "model", "base_url", "requests", "python", "denied_metadata",
                         "plugins", "plugin_digest"}
-        and result.get("session_id") == session and result.get("model") == MODEL
+        and result.get("session_id") == session and result.get("model") == request["model"]
         and result.get("provider") == "custom" and result.get("python") == "3.14.9"
         and type(result.get("base_url")) is str
         and re.fullmatch(r"http://127\.0\.0\.1:[1-9][0-9]{0,4}/v1", result.get("base_url", ""))

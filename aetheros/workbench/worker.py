@@ -19,7 +19,8 @@ from aetheros.capabilities import CapabilityAdmissionError
 from aetheros.effects.gateway import DispatchDenied, DispatchOutcomeUnknown
 from aetheros.evaluation import TASKS
 from aetheros.harness import HarnessSpec
-from aetheros.integrations.hermes.completion import AdmissionError, MODEL, Provider
+from aetheros.integrations.hermes.completion import AdmissionError, MODEL, ProposalBudget, Provider
+from aetheros.integrations.hermes.local_qwen import LocalQwen
 from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime
 from aetheros.ledger import ConcurrentAppendError, LedgerIntegrityError
 from aetheros.ledger.models import canonical_json
@@ -33,6 +34,8 @@ from .host import REPOSITORY_ID, Workbench, sources
 from .queue import TERMINAL
 
 HARNESS = HarnessSpec("workbench", "Propose one complete fix.", model_route="offline-fixture-v1")
+LOCAL = HarnessSpec("workbench", "Produce a correct Python 3 fix using straightforward if statements. Preserve the function signature. "
+                    "Check edge cases and syntax before responding. Use no Markdown. Give one short explanation and the complete file in the requested JSON.", model_route=LocalQwen.route)
 _ACTIONS = {"awaiting_edit": "editing", "awaiting_test": "testing", "awaiting_delivery": "delivering"}
 
 
@@ -89,6 +92,7 @@ def _progress(flow, tests):
 class Worker:
     def __init__(self, host: Workbench, fixture_factory, *, runtime=None):
         self.host = host
+        self.harness = LOCAL if host.local_model else HARNESS
         self.queue = host.queue
         self.store = host.store
         self.runtime = runtime or DockerProposalRuntime(host.config["image_id"])
@@ -200,8 +204,9 @@ class Worker:
         connector = services.delivery.connector
         base = connector.read_base("main", tuple(sources(job)))
         flow = RepairWorkflow(
-            services.delivery.issues, self.candidates, base, HARNESS, job["owner_id"], job["id"],
+            services.delivery.issues, self.candidates, base, self.harness, job["owner_id"], job["id"],
             job["issue_number"], job["case_id"], self.host.config["image_id"],
+            budget=ProposalBudget(wall_seconds=120 if self.host.local_model else 60),
         )
         tests, editor, delivery = services.tests, services.editor, services.delivery
 
@@ -221,7 +226,8 @@ class Worker:
             if not run:
                 if self.queue.read(job["id"])["cancel_requested"]:
                     return finish("cancelled", reason="cancel_requested")
-                asyncio.run(flow.submit(self.runtime, _provider(job)))
+                provider = LocalQwen() if self.host.local_model else _provider(job)
+                asyncio.run(flow.submit(self.runtime, provider))
                 run = self.store.verify_stream(stream)
             if len(run) != 2:
                 return finish("unknown", reason="unconfirmed")
@@ -261,7 +267,7 @@ class Worker:
             if latest.event_type == "repair.testing":
                 test = tests.restore(latest.payload["run_id"])
             else:
-                test = tests.prepare(ref, harness=HARNESS, expires_at=_expiry())
+                test = tests.prepare(ref, harness=self.harness, expires_at=_expiry())
             return await_review("test", test.run_id)
 
         if stage == "testing":
@@ -289,7 +295,7 @@ class Worker:
                 plan = delivery.restore(latest.payload["run_id"])
             else:
                 plan = delivery.prepare(
-                    ref, harness=HARNESS, base_branch="main", title=job["title"],
+                    ref, harness=self.harness, base_branch="main", title=job["title"],
                     body="Reviewed offline repair with development test evidence.",
                     commit_message="fix: " + job["case_id"], author_name="AetherOS Fixture",
                     author_email="fixture@example.invalid", expires_at=_expiry(),
