@@ -40,11 +40,11 @@ REQUEST_SECONDS = 90
 CHECKS = {
     "refund_before_payment": "Reject requests before payment even on the same local date.",
     "refund_local_midnight": "Elapsed UTC hours do not determine the merchant calendar date.",
-    "refund_deadline": "The deadline is a local calendar day. Preserve the check that requested "
-                       "is not before paid using the original hours, even on the same day. "
-                       "Both inputs are already HOURS, never seconds. Use 24 hours per day. "
-                       "Apply the merchant offset in hours to each input before floor division "
-                       "by 24. Compare the difference of local day numbers to the policy.",
+    "refund_deadline": "First use an early return: if the request is before the payment, "
+                       "return False. This guard must precede date conversion. Then compute "
+                       "each local day by adding the policy offset in hours and floor dividing "
+                       "by 24. Inputs are HOURS, never seconds. Compare the difference of the "
+                       "two day numbers to the policy. Do not copy policy prose into code.",
     "refund_same_hour": "A request at the instant of payment is eligible.",
 }
 
@@ -140,15 +140,22 @@ class AgentTurn:
                 allowed.insert(0, "search")
             elif len(self.reads) < min(2, len(self.hits)):
                 allowed.insert(0, "read")
-        state = {"issue": self.prompt["input"], "steps_left": STEPS - len(self.steps)}
-        if "repair" in state["issue"]:
-            codes = state["issue"]["repair"].get("feedback_codes", ())
-            state["failed_checks"] = [CHECKS[k] for k in codes if k in CHECKS]
+        issue = dict(self.prompt["input"])
+        system = HARNESS.system_prompt
+        if "repair" in issue:
+            # The previous candidate is the repair input. Never suggest reverting
+            # its working parts by presenting the original bug as current code.
+            issue["source"] = issue["repair"]["previous_replacement"]
+            if self.reads:
+                for code in issue["repair"].get("feedback_codes", ()):
+                    if code in CHECKS:
+                        system += " Developer check: " + CHECKS[code]
+        state = {"issue": issue, "steps_left": STEPS - len(self.steps)}
         if self.hits is not None:
             state["matches"] = [{"rank": rank, "path": hit["path"]}
                                 for rank, hit in enumerate(self.hits, 1)]
             state["evidence"] = list(self.reads.values())
-        return local.payload([{"role": "system", "content": HARNESS.system_prompt},
+        return local.payload([{"role": "system", "content": system},
                               {"role": "user", "content": canonical_json(state)}],
                              min(1024, self.budget.output_tokens), tools=[TOOLS[k] for k in allowed])
 

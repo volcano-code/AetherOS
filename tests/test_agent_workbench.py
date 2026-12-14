@@ -176,3 +176,86 @@ class AgentTests(unittest.TestCase):
         w.submit(23)
         self.assertEqual(w.reach("unknown")["reason"], "deadline")
         self.assertEqual(1, self.chat.await_count)
+
+    def test_failed_then_corrected_refund_keeps_parent_and_records_two_consents(self):
+        from dataclasses import replace
+        from scripts.aetheros_verify_patch import restore
+        from aetheros.ledger.models import canonical_json
+
+        w = self.worker
+        case = PUBLIC["refund_east"]
+        self.chat.side_effect = refund()[:2] + [propose(case.first)] + refund()
+        w.submit(23)
+        first = w.reach("awaiting_edit")
+        for number, passed in enumerate((False, True), 1):
+            job = w.reach("awaiting_edit")
+            self.assertEqual(job["round"], number)
+            self.assertEqual(job["base_commit"], first["base_commit"])
+            self.assertIn("src/refunds.py", w.host.services(job).tests.workspace.read_only_paths)
+            self.assertEqual(self.detail()["agent_rounds"][-1]["round"], number)
+            w.decide()
+            w.reach("awaiting_test")
+            values = [False, False, passed, True]
+            stdout = canonical_json({"case": "refund_east:development:1", "values": values}) + "\n"
+            w.backend.status = "passed" if passed else "failed"
+            w.backend.override = lambda r: replace(r, stdout=stdout)
+            w.decide()
+            w.restart()
+        job = w.reach("awaiting_delivery")
+        self.assertEqual(job["rounds"][0]["feedback_codes"], ["refund_deadline"])
+        self.assertEqual(job["provider_attempts"], 6)
+        self.assertEqual(job["total_tokens"], 6 * 121)
+        for request in self.chat.await_args_list[3:]:
+            prompt = request.args[0]["messages"][-1]["content"]
+            issue = json.loads(prompt)["issue"]
+            self.assertEqual(issue["repair"]["feedback_codes"], ["refund_deadline"])
+            self.assertNotIn(case.independent.inputs, prompt)
+            self.assertNotIn(case.reference, prompt)
+            self.assertNotIn("test_contract", prompt)
+        w.decide()
+        w.reach("published")
+        bundle = w.queue.patch(w.principal, w.identifier)
+        self.assertEqual(restore(bundle), (case, case.reference))
+        self.assertEqual(w.queue.trace(w.principal, w.identifier)["receipts"], 5)
+
+    def test_stop_on_repair_and_check_cancellation_between_native_choices(self):
+        w = self.worker
+        self.chat.side_effect = [propose(TASKS["config"].first), reply("stop", reason="unsupported")]
+        w.submit()
+        w.reach("awaiting_edit")
+        w.decide()
+        w.development(good=False)
+        w.reach("awaiting_test")
+        w.decide()
+        self.assertEqual(w.reach("blocked")["reason"], "unsupported")
+        self.assertEqual(2, self.chat.await_count)
+        self.assertEqual(2, len(w.job()["reviews"]))
+
+        def cancel(_):
+            w.queue.cancel(w.principal, w.identifier)
+            return reply("search")
+
+        self.chat.side_effect = cancel
+        w.submit(23)
+        self.assertEqual(w.reach("cancelled")["provider_attempts"], 1)
+        self.assertFalse(w.job()["reviews"])
+        self.assertEqual(self.chat.await_count, 3)
+
+    def test_drift_in_read_receipt_breaks_evidence_link(self):
+        from aetheros.workbench.agent_evidence import evidence
+        from aetheros.tasks.proposal_run import proposal_stream_id
+
+        w = self.worker
+        self.chat.side_effect = refund()
+        w.submit(23)
+        job = w.reach("awaiting_edit")
+        run = w.host.store.verify_stream(proposal_stream_id(job["ref"]))
+        step = run[-1].payload["agent_steps"][1]
+        stream = "effect:" + step["effect_id"]
+        read = w.host.store.verify_stream
+        with patch.object(w.host.store, "verify_stream",
+                          side_effect=lambda key: read(key)[:-1] if key == stream else read(key)):
+            with self.assertRaisesRegex(ApprovalError, "evidence_changed"):
+                evidence(w.host.store, job)
+            self.assertEqual(w.inbox.get_review(w.principal, job["review_id"])["status"], "unavailable")
+        self.assertEqual(w.inbox.get_review(w.principal, job["review_id"])["status"], "pending")

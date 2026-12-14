@@ -78,3 +78,12 @@ class HostCommands(unittest.TestCase):
         self.assertFalse(self.state.exists())
         with self.assertRaises(SystemExit):
             self.invoke("serve", "--data-dir", str(self.state), "--host", "0.0.0.0")
+
+    def test_agent_profile_cannot_change_to_single_completion_or_fixture(self):
+        with patch.object(cli, "supervise") as start, patch.object(
+                cli.socket, "socket", autospec=True):
+            self.invoke("demo", *self.args, "--agent")
+            self.invoke("demo", *self.args, "--local-qwen", expected=1)
+            self.invoke("demo", *self.args, expected=1)
+            self.invoke("demo", *self.args, "--agent")
+            self.assertEqual(start.call_count, 2)
