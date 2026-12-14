@@ -34,10 +34,12 @@ DATA = ROOT / "evals" / "v1"
 MANIFEST = DATA / "development.json"
 SEAL = DATA / "holdout.lock.json"
 PREVIOUS = DATA / "runtime-r3.json"
-RUNTIME = DATA / "runtime-r3-agent.json"
+AGENT_RUNTIME = DATA / "runtime-r3-agent.json"
+RUNTIME = DATA / "runtime-r3-metrics.json"
 SEAL_SHA = "c661e40160adfea5754f474a6638db6c64b204ed7274e4f11e5361d312705ba8"
 FROZEN_SHA = "151c7eb582fc129bbab041227c85595aba0e24069cbe744139b8c60235ae0971"
-RUNTIME_SHA = "159997ca12353f8af80253005558e62a5050c9e722c98e279ab98e7f61980c27"
+RUNTIME_SHA = "901c669d9f16cdc0a2f8e7b6bddb045a38c3facbf915bd033e15090fca5b4710"
+AGENT_SHA = "159997ca12353f8af80253005558e62a5050c9e722c98e279ab98e7f61980c27"
 PREVIOUS_SHA = "ea508c771859ea90b50e8d3f718bddb3839842d95c3e607397b9174c92c291aa"
 SHARED = ("aetheros/evaluation/oracle.py", "aetheros/tasks/model_proposal.py",
           "aetheros/tasks/repair.py", "aetheros/integrations/hermes/completion.py")
@@ -91,6 +93,7 @@ def _manifest_digest():
     # paths may differ, and their current bytes must match the new lock.
     raw, runtime = MANIFEST.read_bytes(), RUNTIME.read_bytes()
     if (_sha(raw) != FROZEN_SHA or _sha(runtime) != RUNTIME_SHA
+            or _sha(AGENT_RUNTIME.read_bytes()) != AGENT_SHA
             or _sha(PREVIOUS.read_bytes()) != PREVIOUS_SHA):
         raise ValueError("unrecognized development profile")
     expected = parse_protocol_json(raw)
@@ -98,7 +101,7 @@ def _manifest_digest():
     code = actual["protocol"]["code_sha256"]
     changes = {name: code[name] for name in SHARED}
     changes.update({name: _sha((ROOT / name).read_bytes()) for name in ADDITIONAL})
-    current = {"version": 3, "previous_runtime_sha256": PREVIOUS_SHA, "base_manifest_sha256": FROZEN_SHA,
+    current = {"version": 4, "previous_runtime_sha256": AGENT_SHA, "base_manifest_sha256": FROZEN_SHA,
                "route": "offline-fixture-v1", "code_sha256": changes}
     if runtime != _document(current):
         raise ValueError("runtime profile drift")

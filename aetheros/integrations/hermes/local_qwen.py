@@ -147,6 +147,17 @@ def result(raw):
     return msg, usage
 
 
+def timings(raw):
+    """Ollama nanoseconds within a cold /api/chat. Missing measurements stay unknown."""
+    def read(key):
+        value = raw["response"].get(key)
+        return value if type(value) is int and 0 <= value < 2**53 else None
+
+    return {key: read(key) for key in (
+        "total_duration", "load_duration", "prompt_eval_duration", "eval_duration",
+    )}
+
+
 def profile():
     return {"image_id": q.IMAGE, "model": q.MODEL, "manifest_sha256": q.PIN,
             "ollama_sha256": OLLAMA_SHA, "worker_sha256": q.sha(WORKER),
@@ -172,7 +183,7 @@ class LocalQwen:
         if msg.get("tool_calls") or msg.get("function_call") or msg.get("refusal"):
             raise ValueError("unexpected local action")
         answer = msg["content"]
-        self.observation = {"ollama_version": raw["version"], "elapsed_ns": raw["elapsed_ns"],
+        self.observation = {"timings_ns": timings(raw), "ollama_version": raw["version"], "elapsed_ns": raw["elapsed_ns"],
                             "response_sha256": sha256(answer.encode()).hexdigest()}
         return canonical_json({"model": q.MODEL, "usage": usage,
                                "choices": [{"finish_reason": "stop", "message": msg}]}).encode()

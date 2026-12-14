@@ -237,7 +237,8 @@ class AgentTurn:
             finally:
                 step["provider_ms"] = int((monotonic() - started) * 1000)
             message, usage = local.result(raw)
-            step.update(usage=usage, ollama_version=raw["version"], elapsed_ns=raw["elapsed_ns"],
+            step.update(usage=usage, timings_ns=local.timings(raw),
+                        ollama_version=raw["version"], elapsed_ns=raw["elapsed_ns"],
                         output_digest=content_digest(message))
             if (usage["completion_tokens"] > request["options"]["num_predict"]
                     or usage["prompt_tokens"] > self.budget.input_tokens):

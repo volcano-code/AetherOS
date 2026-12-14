@@ -20,7 +20,7 @@ from aetheros.integrations.hermes.proposal_runtime import DOCKER_ENV, _command  
 from aetheros.integrations.hermes.source import verify_hermes_checkout  # noqa: E402
 from aetheros.integrations.hermes.workspace_client import parse_protocol_json  # noqa: E402
 from aetheros.testing.backend import DockerTestBackend  # noqa: E402
-from scripts.aetheros_eval_split import PREVIOUS_SHA, RUNTIME_SHA, check_public  # noqa: E402
+from scripts.aetheros_eval_split import AGENT_SHA, PREVIOUS_SHA, RUNTIME_SHA, check_public  # noqa: E402
 from scripts.ci.evaluation_trial import HERMES, run_trial  # noqa: E402
 
 
@@ -81,7 +81,7 @@ def main(argv=None):
             if len(raw) > 1024 * 1024:
                 raise ValueError
             report = parse_protocol_json(raw)
-            if report["context"]["manifest_sha256"] not in (manifest, PREVIOUS_SHA, RUNTIME_SHA):
+            if report["context"]["manifest_sha256"] not in (manifest, PREVIOUS_SHA, AGENT_SHA, RUNTIME_SHA):
                 raise ValueError
         summary = replay(report)
         print(json.dumps({"operation": args.command, "status": report["status"],

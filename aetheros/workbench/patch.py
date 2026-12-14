@@ -2,6 +2,9 @@
 
 from difflib import unified_diff
 from hashlib import sha256
+import json
+
+from aetheros.ledger import canonical_json
 
 from aetheros.approvals import ApprovalError
 from aetheros.effects.gateway import content_digest
@@ -60,7 +63,7 @@ def export(host, job):
             "source_sha256": digest(plan.replacement),
             "snapshot_digest": tested["snapshot_digest"], "test_evidence_digest": tested["evidence_digest"],
             "patch": patch, "patch_sha256": digest(patch),
-            "generation": {k: dict(report[k]) if k in ("usage", "local_inference") else report[k]
+            "generation": {k: json.loads(canonical_json(report[k]))
                            for k in ("request_sha256", "response_sha256", "candidate_digest",
                                      "provider_ms", "usage", "local_inference")},
         }
