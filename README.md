@@ -8,6 +8,16 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
+## Historical repair · ComfyUI 文件时间异常
+
+[问题、提案、审批与干净检出复验](docs/evidence/r3-06/README.md) ·
+[历史回执](docs/evidence/r3-06/report.json)
+
+A local Hermes / Qwen3 turn proposed two timestamp expressions in a host-selected
+function. The pinned parent matched 0/2 regression cases. The unedited patch
+matched 2/2 plus 5/5 independent checks on a fresh checkout. This scoped replay
+used assistant approvals and is scored separately from the ten-task batch.
+
 ## Local Qwen3 evaluation · 十题实测与调用链追踪
 
 [逐题成绩和复算方法](docs/evidence/r3-05/README.md) ·

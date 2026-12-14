@@ -1,0 +1,442 @@
+{
+  "clean": [
+    {
+      "backend_digest": "ff86c1a43610d2698902340c25455d8c9ec72d30d31c653cfc5302a8eaace5b9",
+      "duration_ms": 1603,
+      "matched": 2,
+      "observed_sha256": "dd2a01fe9561e480315a4ae27ceaa78c396e61b6454fb0acc6e6f031903b396e",
+      "revision": "d73a2dd1cca81eb7dd53407090cfb295ba3752d6fb6d82cee2fa00b0db26939f",
+      "run_id": "c23a8ca2-b9b9-483a-a7dc-95d601348393",
+      "suite": "regression",
+      "total": 2
+    },
+    {
+      "backend_digest": "ff86c1a43610d2698902340c25455d8c9ec72d30d31c653cfc5302a8eaace5b9",
+      "duration_ms": 1348,
+      "matched": 5,
+      "observed_sha256": "f93ece769aef25eddb7009eef34bb051ff67c8ffb8fc5b8d1d4663d44e3837cd",
+      "revision": "a0d68c1837e842ae341c552941f255c6a2dc1b7ded5e4880b013c0ae5e7922ae",
+      "run_id": "f68ec373-d3e6-436d-8c94-af4ae1130ad4",
+      "suite": "independent",
+      "total": 5
+    }
+  ],
+  "events": [
+    {
+      "actor_id": "operator",
+      "event_hash": "8f3098caf8cecd61d84fbffe0e783ffd2644e51936eaffd092563c6f48b1f301",
+      "event_id": "c0ac1f9a-9f18-4ef7-9854-bb17d097c6eb",
+      "event_type": "clarify",
+      "occurred_at": "2026-12-14T14:01:23.363995Z",
+      "payload": {
+        "manifest": {
+          "blob": "e18afb71b24c83a7be6245dd87cca081cea8e9b4",
+          "inference": {
+            "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+            "budget": {
+              "attempts": 1,
+              "input_tokens": 10000,
+              "iterations": 1,
+              "max_estimated_micro_usd": 5000,
+              "output_tokens": 192,
+              "request_bytes": 8192,
+              "requests": 1,
+              "response_bytes": 131072,
+              "version": 1,
+              "wall_seconds": 120
+            },
+            "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+            "local": {
+              "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+              "libraries": {
+                "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+                "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+                "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+                "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+                "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+                "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+                "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+                "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+              },
+              "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "model": "qwen3:8b-q4_K_M",
+              "network": "none",
+              "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+              "options": {
+                "num_ctx": 8192,
+                "num_gpu": 0,
+                "num_thread": 8,
+                "seed": 42,
+                "temperature": 0
+              },
+              "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071"
+            },
+            "system_sha256": "01b97ac06194172f71728b60d16337a361d6e4a7abcc5fc335f53ac4fb703f1f"
+          },
+          "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "parent": "160b95f75c9cf60b04fbbf4ec0b8f35f474ffb2a",
+          "repository": "Comfy-Org/ComfyUI",
+          "source_sha256": "65b2fa13c31950f123e514820e2552aa6cfe556ed6b4840c27ce57c2e2603bdc",
+          "suites": {
+            "independent": "d9746a64f31a606862bd3fd1b4644b6a33e8e2b046bffaf692c14b576e4ccafb",
+            "regression": "fc1507b5eea154fb8be7a83c2132aaeca6444244b10f428d5944f9e8ddf50989"
+          },
+          "target": "app/user_manager.py",
+          "test_image": "sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8",
+          "tree": "b0ffe46be23c2cb5c048895629455fad19ad8781",
+          "version": 1
+        },
+        "questions": [
+          "是否覆盖 modified？",
+          "是否覆盖 created？",
+          "是否按毫秒返回？",
+          "返回类型是否为整数？",
+          "不足一毫秒部分如何截断？"
+        ],
+        "request": {
+          "acceptance": "",
+          "problem": "ComfyUI 文件列表里 get_file_info 返回的 modified 和 created 时间在前端显示为 1970 年附近，文件本身的时间是正确的。"
+        },
+        "version": 1
+      },
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sequence": 1,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "operator",
+      "event_hash": "81b4f42824e2a16c3022cad02bb2833237f8ced21106b7931c6253f3d7cec6b9",
+      "event_id": "c0de9449-0253-4438-a7ab-9c309abf070c",
+      "event_type": "ready",
+      "occurred_at": "2026-12-14T14:01:28.795948Z",
+      "payload": {
+        "manifest": {
+          "blob": "e18afb71b24c83a7be6245dd87cca081cea8e9b4",
+          "inference": {
+            "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+            "budget": {
+              "attempts": 1,
+              "input_tokens": 10000,
+              "iterations": 1,
+              "max_estimated_micro_usd": 5000,
+              "output_tokens": 192,
+              "request_bytes": 8192,
+              "requests": 1,
+              "response_bytes": 131072,
+              "version": 1,
+              "wall_seconds": 120
+            },
+            "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+            "local": {
+              "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+              "libraries": {
+                "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+                "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+                "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+                "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+                "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+                "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+                "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+                "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+              },
+              "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "model": "qwen3:8b-q4_K_M",
+              "network": "none",
+              "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+              "options": {
+                "num_ctx": 8192,
+                "num_gpu": 0,
+                "num_thread": 8,
+                "seed": 42,
+                "temperature": 0
+              },
+              "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071"
+            },
+            "system_sha256": "01b97ac06194172f71728b60d16337a361d6e4a7abcc5fc335f53ac4fb703f1f"
+          },
+          "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "parent": "160b95f75c9cf60b04fbbf4ec0b8f35f474ffb2a",
+          "repository": "Comfy-Org/ComfyUI",
+          "source_sha256": "65b2fa13c31950f123e514820e2552aa6cfe556ed6b4840c27ce57c2e2603bdc",
+          "suites": {
+            "independent": "d9746a64f31a606862bd3fd1b4644b6a33e8e2b046bffaf692c14b576e4ccafb",
+            "regression": "fc1507b5eea154fb8be7a83c2132aaeca6444244b10f428d5944f9e8ddf50989"
+          },
+          "target": "app/user_manager.py",
+          "test_image": "sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8",
+          "tree": "b0ffe46be23c2cb5c048895629455fad19ad8781",
+          "version": 1
+        },
+        "questions": [],
+        "request": {
+          "acceptance": "modified 和 created 分别保留原有时间来源，均返回整数毫秒，不足一毫秒部分直接截断，保持 path 和 size 不变。",
+          "problem": "ComfyUI 文件列表里 get_file_info 返回的 modified 和 created 时间在前端显示为 1970 年附近，文件本身的时间是正确的。"
+        },
+        "version": 2
+      },
+      "previous_hash": "8f3098caf8cecd61d84fbffe0e783ffd2644e51936eaffd092563c6f48b1f301",
+      "sequence": 2,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "assistant",
+      "event_hash": "d767084b289ca80b1d8813b1f9cba696a52adcb94db8b7860f031237b44ec694",
+      "event_id": "a9d7f557-48c2-429a-b9fe-5c0a185804fb",
+      "event_type": "approved",
+      "occurred_at": "2026-12-14T14:01:36.081235Z",
+      "payload": {
+        "action": "reproduce",
+        "reviewed": "81b4f42824e2a16c3022cad02bb2833237f8ced21106b7931c6253f3d7cec6b9"
+      },
+      "previous_hash": "81b4f42824e2a16c3022cad02bb2833237f8ced21106b7931c6253f3d7cec6b9",
+      "sequence": 3,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "host",
+      "event_hash": "a9871a1131400731382c724dbedef3dc783647bb4338e0772a5750dfe8c62e3b",
+      "event_id": "ff6b8cf3-fe6c-4e67-973c-2ceb5a97c815",
+      "event_type": "reproduced",
+      "occurred_at": "2026-12-14T14:01:37.696158Z",
+      "payload": {
+        "backend_digest": "ff86c1a43610d2698902340c25455d8c9ec72d30d31c653cfc5302a8eaace5b9",
+        "duration_ms": 1550,
+        "matched": 0,
+        "observed_sha256": "f75be60871e02db93a7c3b43530dfd62f1d25a637dd7cac09213a4b768d1757a",
+        "revision": "94f89c8c844a3f9fa43ef0fa90d67124e24f67626a3259c04ba4145e10a466b1",
+        "run_id": "7b3c4720-c2f7-4917-b611-453181f2f5df",
+        "suite": "regression",
+        "total": 2
+      },
+      "previous_hash": "d767084b289ca80b1d8813b1f9cba696a52adcb94db8b7860f031237b44ec694",
+      "sequence": 4,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "assistant",
+      "event_hash": "21470ec9fdca552480451c65ee2b0a9153cbab338e121a85f8291ea1c8abfc1c",
+      "event_id": "160ea7a3-cc54-4966-b1a7-4932b9d586de",
+      "event_type": "approved",
+      "occurred_at": "2026-12-14T14:01:41.160877Z",
+      "payload": {
+        "action": "propose",
+        "reviewed": "a9871a1131400731382c724dbedef3dc783647bb4338e0772a5750dfe8c62e3b"
+      },
+      "previous_hash": "a9871a1131400731382c724dbedef3dc783647bb4338e0772a5750dfe8c62e3b",
+      "sequence": 5,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "hermes",
+      "event_hash": "ac94bbe05b6d64e9463618f3e0c4f688d69bf29634ff951111b78765c225bc8d",
+      "event_id": "9310f2be-1869-48f2-a3ae-73c5d9c2aa3b",
+      "event_type": "generated",
+      "occurred_at": "2026-12-14T14:02:21.917421Z",
+      "payload": {
+        "metrics": {
+          "billed_cost": null,
+          "estimated_micro_usd": null,
+          "live_attempts": 0,
+          "local_inference": {
+            "elapsed_ns": 20240822689,
+            "ollama_version": "0.13.4",
+            "response_sha256": "9752569299924fdf25a090921db32b1d4ae7def93bb8137d6661beb51109e52c",
+            "timings_ns": {
+              "eval_duration": 9803954576,
+              "load_duration": 2504533173,
+              "prompt_eval_duration": 7712878731,
+              "total_duration": 20238802769
+            }
+          },
+          "price_basis": null,
+          "provider_attempts": 1,
+          "provider_ms": 28660,
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 250,
+            "total_tokens": 288
+          },
+          "usage_source": "ollama"
+        },
+        "prompt_sha256": "86c518e4ca0a2edc497098f22dbc2f97d0a92a2ab6ee6bf6b0e552e3e19559a7",
+        "response": "{\"created\": \"int(os.path.getctime(path) * 1000)\", \"modified\": \"int(os.path.getmtime(path) * 1000)\"}",
+        "runtime": {
+          "cleanup_confirmed": true,
+          "denied_metadata": 7,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "plugins": 78,
+          "python": "3.14.9",
+          "requests": 1,
+          "session_sha256": "77f85b28ba825f6eb6a236defc8cefa46fcd9b02fcddc221b9513387603dd0a9",
+          "stderr_bytes": 0,
+          "stdout_bytes": 654,
+          "termination_confirmed": true
+        }
+      },
+      "previous_hash": "21470ec9fdca552480451c65ee2b0a9153cbab338e121a85f8291ea1c8abfc1c",
+      "sequence": 6,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "host",
+      "event_hash": "5f8087e28f4caad6b692bb50194b77df0db57c534036add4c64396a0ef346ecb",
+      "event_id": "84d45b10-dfc3-4f63-b228-d1264c142822",
+      "event_type": "proposed",
+      "occurred_at": "2026-12-14T14:02:21.922281Z",
+      "payload": {
+        "candidate_sha256": "8092a01cc3a12b1baa6d0815dae91db51c0fd966fe4162615e3503df61e01adc",
+        "metrics": {
+          "billed_cost": null,
+          "estimated_micro_usd": null,
+          "live_attempts": 0,
+          "local_inference": {
+            "elapsed_ns": 20240822689,
+            "ollama_version": "0.13.4",
+            "response_sha256": "9752569299924fdf25a090921db32b1d4ae7def93bb8137d6661beb51109e52c",
+            "timings_ns": {
+              "eval_duration": 9803954576,
+              "load_duration": 2504533173,
+              "prompt_eval_duration": 7712878731,
+              "total_duration": 20238802769
+            }
+          },
+          "price_basis": null,
+          "provider_attempts": 1,
+          "provider_ms": 28660,
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 250,
+            "total_tokens": 288
+          },
+          "usage_source": "ollama"
+        },
+        "patch_sha256": "ae3e3336a9b157794e733f4d6e88ffb55ce2d4ff2de8f794f341bc6f8ad729e7"
+      },
+      "previous_hash": "ac94bbe05b6d64e9463618f3e0c4f688d69bf29634ff951111b78765c225bc8d",
+      "sequence": 7,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "assistant",
+      "event_hash": "53556bbf0074718897d7a3326e8a48c51bc6c5afb24e70db6304abe6d0cfcf5b",
+      "event_id": "b4094c09-17f0-49fd-853d-290e301b0312",
+      "event_type": "approved",
+      "occurred_at": "2026-12-14T14:02:35.536752Z",
+      "payload": {
+        "action": "apply",
+        "reviewed": "5f8087e28f4caad6b692bb50194b77df0db57c534036add4c64396a0ef346ecb"
+      },
+      "previous_hash": "5f8087e28f4caad6b692bb50194b77df0db57c534036add4c64396a0ef346ecb",
+      "sequence": 8,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "host",
+      "event_hash": "9092e23cb7e28de1dcc581c42542f364809fbe3f489ccc7766ad875858ec42f5",
+      "event_id": "d0f2e45d-f3cd-4d99-8021-9b24218fe705",
+      "event_type": "failed",
+      "occurred_at": "2026-12-14T14:02:35.640668Z",
+      "payload": {
+        "action": "apply",
+        "reason": "CalledProcessError"
+      },
+      "previous_hash": "53556bbf0074718897d7a3326e8a48c51bc6c5afb24e70db6304abe6d0cfcf5b",
+      "sequence": 9,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "assistant",
+      "event_hash": "203159f8b98d02e4814b7a8c770badd3ad97610a1c088d28352bb6090e8c1613",
+      "event_id": "aefec462-1b37-4be2-bdcf-851b12bcaabc",
+      "event_type": "approved",
+      "occurred_at": "2026-12-14T14:03:01.999851Z",
+      "payload": {
+        "action": "apply",
+        "reviewed": "9092e23cb7e28de1dcc581c42542f364809fbe3f489ccc7766ad875858ec42f5"
+      },
+      "previous_hash": "9092e23cb7e28de1dcc581c42542f364809fbe3f489ccc7766ad875858ec42f5",
+      "sequence": 10,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "host",
+      "event_hash": "f593adcf57ed17bc255bbfe3860eb45afe2ffe2e8eff8180b33bdc3fcad86233",
+      "event_id": "c4c2d52b-2a1b-40f1-ac4f-d313fad8086a",
+      "event_type": "applied",
+      "occurred_at": "2026-12-14T14:03:02.057925Z",
+      "payload": {
+        "candidate_sha256": "8092a01cc3a12b1baa6d0815dae91db51c0fd966fe4162615e3503df61e01adc",
+        "suites": {
+          "independent": "d9746a64f31a606862bd3fd1b4644b6a33e8e2b046bffaf692c14b576e4ccafb",
+          "regression": "fc1507b5eea154fb8be7a83c2132aaeca6444244b10f428d5944f9e8ddf50989"
+        }
+      },
+      "previous_hash": "203159f8b98d02e4814b7a8c770badd3ad97610a1c088d28352bb6090e8c1613",
+      "sequence": 11,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "assistant",
+      "event_hash": "8961f47790af9d21c7aee9882dbf4617e4b5e0256cfc978badfc387bf479acbd",
+      "event_id": "c0267719-be3e-4ba7-aae8-18b8aee76630",
+      "event_type": "approved",
+      "occurred_at": "2026-12-14T14:03:05.154930Z",
+      "payload": {
+        "action": "test",
+        "reviewed": "f593adcf57ed17bc255bbfe3860eb45afe2ffe2e8eff8180b33bdc3fcad86233"
+      },
+      "previous_hash": "f593adcf57ed17bc255bbfe3860eb45afe2ffe2e8eff8180b33bdc3fcad86233",
+      "sequence": 12,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "host",
+      "event_hash": "6e10ec8cdecaa2f1dcf544650c17d30c71b65307c9972e9a4ffd2379776b6d6e",
+      "event_id": "e0334ee0-0309-4ba3-81eb-26040c97130c",
+      "event_type": "tested",
+      "occurred_at": "2026-12-14T14:03:08.589896Z",
+      "payload": {
+        "grades": [
+          {
+            "backend_digest": "ff86c1a43610d2698902340c25455d8c9ec72d30d31c653cfc5302a8eaace5b9",
+            "duration_ms": 1774,
+            "matched": 2,
+            "observed_sha256": "dd2a01fe9561e480315a4ae27ceaa78c396e61b6454fb0acc6e6f031903b396e",
+            "revision": "d73a2dd1cca81eb7dd53407090cfb295ba3752d6fb6d82cee2fa00b0db26939f",
+            "run_id": "e28de596-70ea-4c6d-92f2-b09be95feb4c",
+            "suite": "regression",
+            "total": 2
+          },
+          {
+            "backend_digest": "ff86c1a43610d2698902340c25455d8c9ec72d30d31c653cfc5302a8eaace5b9",
+            "duration_ms": 1518,
+            "matched": 5,
+            "observed_sha256": "f93ece769aef25eddb7009eef34bb051ff67c8ffb8fc5b8d1d4663d44e3837cd",
+            "revision": "a0d68c1837e842ae341c552941f255c6a2dc1b7ded5e4880b013c0ae5e7922ae",
+            "run_id": "23b4b791-5b70-4043-8dba-59c2a608435b",
+            "suite": "independent",
+            "total": 5
+          }
+        ],
+        "patch_sha256": "ae3e3336a9b157794e733f4d6e88ffb55ce2d4ff2de8f794f341bc6f8ad729e7"
+      },
+      "previous_hash": "8961f47790af9d21c7aee9882dbf4617e4b5e0256cfc978badfc387bf479acbd",
+      "sequence": 13,
+      "stream_id": "history"
+    },
+    {
+      "actor_id": "assistant",
+      "event_hash": "60dbf33f1fec6529e217e7fbabb316950ab400cc11354837e043c4da60a97bda",
+      "event_id": "be7b8022-fa66-44d0-82a0-3215c71464c0",
+      "event_type": "approved",
+      "occurred_at": "2026-12-14T14:03:13.970938Z",
+      "payload": {
+        "action": "export",
+        "reviewed": "6e10ec8cdecaa2f1dcf544650c17d30c71b65307c9972e9a4ffd2379776b6d6e"
+      },
+      "previous_hash": "6e10ec8cdecaa2f1dcf544650c17d30c71b65307c9972e9a4ffd2379776b6d6e",
+      "sequence": 14,
+      "stream_id": "history"
+    }
+  ]
+}
