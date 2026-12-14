@@ -40,9 +40,11 @@ REQUEST_SECONDS = 90
 CHECKS = {
     "refund_before_payment": "Reject requests before payment even on the same local date.",
     "refund_local_midnight": "Elapsed UTC hours do not determine the merchant calendar date.",
-    "refund_deadline": "The deadline is a local calendar day, not a duration in hours. "
-                       "Apply the policy offset to each timestamp before converting each "
-                       "to its day number, then check the day difference and endpoint.",
+    "refund_deadline": "The deadline is a local calendar day. Preserve the check that requested "
+                       "is not before paid using the original hours, even on the same day. "
+                       "Both inputs are already HOURS, never seconds. Use 24 hours per day. "
+                       "Apply the merchant offset in hours to each input before floor division "
+                       "by 24. Compare the difference of local day numbers to the policy.",
     "refund_same_hour": "A request at the instant of payment is eligible.",
 }
 

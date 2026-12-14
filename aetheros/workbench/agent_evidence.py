@@ -8,7 +8,7 @@ from aetheros.effects.gateway import content_digest
 from aetheros.evaluation.agent_cases import PUBLIC, DEMOS, RULE, sources
 from aetheros.tasks import agent_turn
 from aetheros.tasks.proposal_run import proposal_stream_id
-from aetheros.testing.snapshot import SnapshotFile, _revision
+from aetheros.testing.snapshot import SnapshotError, SnapshotFile, _revision
 
 
 def require(valid):
@@ -92,8 +92,13 @@ def before_edit(store, job, tests, task):
     expected = sources(PUBLIC[job["case_id"]])
     files = tuple(SnapshotFile(p, len(v.encode()), sha256(v.encode()).hexdigest())
                   for p, v in sorted(expected.items()))
-    if (len(rows) != job["round"] or not rows[-1]["candidate_digest"]
-            or proposal_stream_id(task) not in guards
-            or tests.snapshots.revision_for(tests.workspace) != _revision(files)):
+    try:
+        actual = tests.snapshots.revision_for(tests.workspace)
+    except SnapshotError:
+        raise ApprovalError("evidence_changed", 409) from None
+    history = store.verify_stream("repair:" + content_digest([job["owner_id"], job["id"]]))
+    if (not rows or len(rows) != job["round"] or not rows[-1]["candidate_digest"]
+            or history[-1].event_type != "repair.opened" or history[-1].payload["task_id"] != task
+            or proposal_stream_id(task) not in guards or actual != _revision(files)):
         raise ApprovalError("evidence_changed", 409)
     return guards

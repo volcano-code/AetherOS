@@ -183,6 +183,8 @@ class Worker:
         if not events or events[0].payload["reference"] != job["ref"]:
             raise TaskExecutionError("missing review")
         if len(events) == 1:
+            if self.host.agent and job["status"] == "awaiting_edit":
+                before_edit(self.store, job, self.host.services(job).tests, job["ref"])
             if self.queue.credentials.now() >= datetime.fromisoformat(events[0].payload["expires_at"]):
                 return self._finish(job, "blocked", reason="review_expired")
             return False

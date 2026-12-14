@@ -119,6 +119,7 @@ class AgentTests(unittest.TestCase):
         (source / agent.RULE).write_text(references(PUBLIC["refund_west"])[agent.RULE])
         view = w.inbox.get_review(w.principal, job["review_id"])
         self.assertEqual(view["reason"], "evidence_changed")
+        self.assertEqual(w.reach("blocked")["reason"], "evidence_changed")
         self.assertEqual((source / "solution.py").read_text(), PUBLIC["refund_east"].before)
 
     def test_drift_after_approval_cannot_write(self):
