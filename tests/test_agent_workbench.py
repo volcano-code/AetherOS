@@ -80,7 +80,8 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(data["revision"], job["base_commit"])
         self.assertEqual(json.loads(prompt)["indexed_reference_files"], 0)
         initial = self.chat.await_args_list[0].args[0]
-        self.assertEqual({tool["function"]["name"] for tool in initial["tools"]}, set(agent.TOOLS))
+        self.assertEqual({tool["function"]["name"] for tool in initial["tools"]},
+                         {"search", "propose", "stop"})
         self.assertEqual(data["source"], task.first)
         self.assertEqual(data["repair"]["feedback_codes"], job["rounds"][0]["feedback_codes"])
         self.assertNotIn(job["rounds"][0]["evidence_digest"], prompt)

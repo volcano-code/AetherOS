@@ -317,6 +317,20 @@ def exercise(args, root, token, peer, browser, report):
             from scripts.aetheros_verify_patch import restore, verify
             require(page.locator(".mode").inner_text() == ("本地 Agent" if args.agent else "本地 Qwen3"), "wrong_provider")
             with running(worker, token):
+                if args.agent_path == "direct":
+                    direct = create(13)
+                    row = status(direct, "awaiting_edit", 1)["agent_rounds"][0]
+                    report["direct"] = row
+                    require([s["action"] for s in row["steps"]] == ["propose"], "not_direct")
+                    review(direct, "edit", 1, deny=True)
+                    denied = status(direct, "denied")
+                    require(not denied["draft_commit"] and not violations and len(writes) == 2
+                            and len(decisions) == 1, "browser_boundary_violation")
+                    checks.append("direct_proposal")
+                    report.update(browser_version=browser.version, confirmed_decisions=1,
+                                  browser_posts=len(writes))
+                    context.close()
+                    return
                 delivery_path = args.agent_path != "controls"
                 controls = args.agent_path != "delivery"
                 if delivery_path:
@@ -552,7 +566,7 @@ def run(args, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--agent-path", choices=("all", "delivery", "controls"), default="all")
+    parser.add_argument("--agent-path", choices=("all", "delivery", "controls", "direct"), default="all")
     parser.add_argument("--agent", action="store_true")
     parser.add_argument("--local-qwen", action="store_true")
     parser.add_argument("--image-id", required=True)
