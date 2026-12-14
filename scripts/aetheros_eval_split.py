@@ -33,6 +33,13 @@ from scripts.aetheros_repair_probe import HARNESS  # noqa: E402
 DATA = ROOT / "evals" / "v1"
 MANIFEST = DATA / "development.json"
 SEAL = DATA / "holdout.lock.json"
+RUNTIME = DATA / "runtime-r3.json"
+SEAL_SHA = "c661e40160adfea5754f474a6638db6c64b204ed7274e4f11e5361d312705ba8"
+FROZEN_SHA = "151c7eb582fc129bbab041227c85595aba0e24069cbe744139b8c60235ae0971"
+RUNTIME_SHA = "ea508c771859ea90b50e8d3f718bddb3839842d95c3e607397b9174c92c291aa"
+SHARED = ("aetheros/tasks/repair.py", "aetheros/integrations/hermes/completion.py")
+ADDITIONAL = ("aetheros/tasks/proposal_run.py", "aetheros/integrations/hermes/proposal_runtime.py",
+              "aetheros/integrations/hermes/local_qwen.py", "aetheros/integrations/hermes/qwen_worker.py")
 
 
 def _sha(data):
@@ -76,14 +83,31 @@ def development_manifest():
 
 
 def _manifest_digest():
-    raw = MANIFEST.read_bytes()
-    if raw != _document(development_manifest()):
+    # Preserve the exact bytes used to seal v1. Only the two shared code
+    # paths may differ, and their current bytes must match the new lock.
+    raw, runtime = MANIFEST.read_bytes(), RUNTIME.read_bytes()
+    if _sha(raw) != FROZEN_SHA or _sha(runtime) != RUNTIME_SHA:
+        raise ValueError("unrecognized development profile")
+    expected = parse_protocol_json(raw)
+    actual = development_manifest()
+    code = actual["protocol"]["code_sha256"]
+    changes = {name: code[name] for name in SHARED}
+    changes.update({name: _sha((ROOT / name).read_bytes()) for name in ADDITIONAL})
+    current = {"version": 2, "base_manifest_sha256": FROZEN_SHA,
+               "route": "offline-fixture-v1", "code_sha256": changes}
+    if runtime != _document(current):
+        raise ValueError("runtime profile drift")
+    expected["protocol"]["code_sha256"].update({name: code[name] for name in SHARED})
+    if _document(expected) != _document(actual):
         raise ValueError("development profile drift")
-    return _sha(raw)
+    return FROZEN_SHA
 
 
 def check_public():
-    lock = parse_protocol_json(SEAL.read_bytes())
+    raw = SEAL.read_bytes()
+    if _sha(raw) != SEAL_SHA:
+        raise ValueError("unexpected historical seal")
+    lock = parse_protocol_json(raw)
     expected = {"version": 1, "split": "holdout", "count": 10, "screen_version": 1,
                 "sha256": lock.get("sha256"), "development_manifest_sha256": _manifest_digest()}
     if (not re.fullmatch("[a-f0-9]{64}", str(lock.get("sha256")))
@@ -125,7 +149,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="Verify only the public manifest and commitment")
-    seal = commands.add_parser("seal", help="Create the v1 manifests once from the private file")
+    seal = commands.add_parser("seal", help="Restore only the original missing lock against the frozen public v1 manifest")
     verify = commands.add_parser("verify", help="Run sealed fixture controls, no inference")
     for command in (seal, verify):
         command.add_argument("--private-file", required=True, type=Path)
@@ -136,13 +160,12 @@ def main(argv=None):
         with warnings.catch_warnings():
             warnings.simplefilter("error", SyntaxWarning)
             if args.command == "seal":
-                manifest = _document(development_manifest())
-                lock = commitment(_private(args.private_file), _sha(manifest))
-                DATA.mkdir(exist_ok=True, parents=True)
+                # Restore only the original commitment against the frozen manifest.
                 if SEAL.exists():
                     raise ValueError("commitment already exists")
-                with MANIFEST.open("xb") as file:
-                    file.write(manifest)
+                lock = commitment(_private(args.private_file), _manifest_digest())
+                if _sha(_document(lock)) != SEAL_SHA:
+                    raise ValueError("commitment mismatch")
                 with SEAL.open("xb") as file:
                     file.write(_document(lock))
             elif args.command == "verify":

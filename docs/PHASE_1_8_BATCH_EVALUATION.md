@@ -10,6 +10,10 @@
 python scripts/aetheros_eval_batch.py replay --input docs/evidence/phase1-8/development-batch.json
 ```
 
+### R3 兼容说明
+
+原开发集清单与保留集承诺保持原始字节。R3 更改了两个共享模块，新增[模拟批次运行时清单](../evals/v1/runtime-r3.json)，绑定原清单摘要、两处更新和四个额外的运行文件。新运行用新清单的 SHA-256 标记上下文，回放接受上述两种已知标识，仍需通过源码、语料和报告内容校验。新旧十题批次均为预设回复。本地模型案例单独见 [R3 工作台](evidence/r3-02/README.md)。旧版 seal 命令只允许从原始开发清单恢复缺失的同一承诺。
+
 ## 先看一条漏检
 
 在[修复工作台](PHASE_1_9_OFFLINE_WORKBENCH.md)选择 #17。首轮实现用 `lower()` 合并标签，能够通过两条开发输入。独立判题加入 Unicode 大小写折叠的差异，五条输入只通过三条。开发测试已经通过，程序不允许使用独立判题的失败申请第二轮。这条漏检会在批次报告里保留。

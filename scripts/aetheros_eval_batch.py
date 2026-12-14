@@ -20,7 +20,7 @@ from aetheros.integrations.hermes.proposal_runtime import DOCKER_ENV, _command  
 from aetheros.integrations.hermes.source import verify_hermes_checkout  # noqa: E402
 from aetheros.integrations.hermes.workspace_client import parse_protocol_json  # noqa: E402
 from aetheros.testing.backend import DockerTestBackend  # noqa: E402
-from scripts.aetheros_eval_split import check_public  # noqa: E402
+from scripts.aetheros_eval_split import RUNTIME_SHA, check_public  # noqa: E402
 from scripts.ci.evaluation_trial import HERMES, run_trial  # noqa: E402
 
 
@@ -71,7 +71,7 @@ def main(argv=None):
             commit, dirty = revision()
             backend = DockerTestBackend(args.test_image_id)
             context = {"model_image_id": args.image_id, "commit": commit, "dirty": dirty,
-                       "manifest_sha256": manifest}
+                       "manifest_sha256": RUNTIME_SHA}
             trial = partial(run_trial, image_id=args.image_id, test_image_id=args.test_image_id,
                             hermes_python=args.hermes_python.absolute())
             report = collect(args.output, context, backend, trial, preflight=lambda: preflight(args))
@@ -81,7 +81,7 @@ def main(argv=None):
             if len(raw) > 1024 * 1024:
                 raise ValueError
             report = parse_protocol_json(raw)
-            if report["context"]["manifest_sha256"] != manifest:
+            if report["context"]["manifest_sha256"] not in (manifest, RUNTIME_SHA):
                 raise ValueError
         summary = replay(report)
         print(json.dumps({"operation": args.command, "status": report["status"],

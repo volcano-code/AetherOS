@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts import aetheros_eval_batch as cli
+from scripts import aetheros_eval_batch as cli, aetheros_eval_split as split
 
 
 class BatchCommandTests(unittest.TestCase):
@@ -25,11 +25,27 @@ class BatchCommandTests(unittest.TestCase):
             self.assertEqual(cli.main(args), status)
         return buf.getvalue()
 
+    def test_both_code_pins_and_frozen_cases_are_checked_before_replay(self):
+        self.assertNotEqual(split.FROZEN_SHA, split.RUNTIME_SHA)
+        self.assertEqual(split.check_public()["development_manifest_sha256"], split.FROZEN_SHA)
+        for name in ("MANIFEST", "SEAL", "RUNTIME"):
+            with self.subTest(name=name), patch.object(split, name) as source:
+                source.read_bytes.return_value = b"{}"
+                with self.assertRaises(ValueError):
+                    split.check_public()
+        for name in ("aetheros/tasks/repair.py", "aetheros/evaluation/oracle.py"):
+            generated = split.development_manifest()
+            generated["protocol"]["code_sha256"][name] = "a"*64
+            with patch.object(split, "development_manifest", return_value=generated):
+                with self.assertRaises(ValueError):
+                    split.check_public()
+
     def test_missing_runtime_keeps_durable_plan_and_replay_needs_no_docker(self):
         with patch.object(cli, "preflight", side_effect=OSError("PRIVATE")), patch.object(cli, "run_trial") as run:
             log = self.invoke(self.args, 1)
             run.assert_not_called()
         raw = self.output.read_text()
+        self.assertEqual(json.loads(raw)["context"]["manifest_sha256"], split.RUNTIME_SHA)
         self.assertNotIn("PRIVATE", log + raw)
         report = json.loads(raw)
         self.assertEqual(report["summary"]["statuses"], {"blocked": 10})
