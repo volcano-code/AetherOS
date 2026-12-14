@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>检索策略的取舍 · AetherOS 04</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6f4;--ink:#102e35;--muted:#526874;--teal:#006f5a;--mint:#a6f0d2;--ice:#e2f6ed;--slate:#546578;--line:#dce5e2;--rust:#934014;--sand:#fce9db;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;--pad:clamp(15px,2vw,25px)}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button,a{font:inherit;cursor:pointer;color:inherit;border:0;text-decoration:none}
+button{background:transparent;padding:6px 10px;border-radius:6px;font-size:14px}
+button:hover{background:#e3eeec}button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #1584d6;outline-offset:2px}
+summary{cursor:pointer;font-size:14px;font-weight:620;color:var(--teal)}
+small,footer,.note,p{color:var(--muted);font-size:14px}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2,h3{line-height:1.35}h1{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.6px}
+h2{font-size:clamp(20px,2vw,24px)}h3{font-size:17px}
+code,.mono{font:13px/1.5 var(--mono)}
+.wrap{width:min(1160px,94%);margin:auto}
+nav{border-bottom:1px solid var(--line);background:#fff}
+nav .wrap,nav a,.line,.inline,.sectionhead,.pairline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inline{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+nav .wrap{min-height:56px}
+nav a{color:var(--muted);font-size:14px;font-weight:550;padding:13px 6px}
+nav a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+nav b{font-size:20px;letter-spacing:-.7px}
+nav span{font:600 13px var(--mono);border-left:1px solid var(--line);padding-left:12px;margin-left:5px;color:var(--muted)}
+main{padding:22px 0}
+section{scroll-margin-top:14px}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.hero{background:var(--ink);color:#fff;padding:var(--pad);display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center}
+.hero p{color:#ccdfdf;line-height:1.7}
+.kicker,.pill,.test{font-size:13px;font-weight:600}
+.kicker{color:var(--mint);letter-spacing:.15px}
+h1{margin:9px 0}
+.pairs{padding:3px 0}.pairs strong{font-size:23px;font-weight:650;margin-right:4px}
+.pairline{font-size:14px;margin:10px 0 6px;color:white;gap:5px;justify-content:flex-start}
+.pairline>span{min-width:22%}
+.pairline>span:first-child{color:var(--mint)}.pairline>span:last-child{color:#ffc493}
+.pairbar{height:10px;background:#8faaaa;border-radius:5px;overflow:hidden;display:flex;margin:5px 0 12px}
+.pairbar i{background:var(--mint)}.pairbar i:last-child{margin-left:auto;background:#ffc493}
+.pairs small{color:#c0d6d7;font-size:13px}
+.measurements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.measure{padding:16px var(--pad);border-right:1px solid var(--line)}
+.measure:nth-child(4){border:0}
+.measure>div{display:flex;gap:10px;align-items:baseline}
+.measure strong{font-size:27px;letter-spacing:-.8px}
+.measure strong span{color:var(--muted);font-size:17px}
+.measure small{font-size:13px}
+.pill,.test{display:inline-block;background:#eaf0f3;color:#445866;border-radius:6px;padding:2px 7px;width:max-content;max-width:100%;font-style:normal}
+.good{background:var(--ice);color:var(--teal)}.bad{background:var(--sand);color:var(--rust)}
+details{padding:13px var(--pad);border-top:1px solid var(--line)}
+details[open] summary{margin-bottom:12px}
+.require{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;padding:0;margin:0 0 16px;list-style:none;font-size:14px}
+.require li{display:flex;align-items:baseline;gap:8px}
+.test{flex:none}
+.sectionhead{margin:26px 0 12px;align-items:flex-end}
+.sectionhead p{margin-top:4px}
+.choices{padding:4px;background:#e1e9e8;border-radius:9px;display:flex;gap:3px;flex-wrap:wrap}
+.tablebox{overflow:auto;scrollbar-color:#afc4c3 transparent}
+table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap;text-align:right}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:500}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead th{background:#f6f8f7;font-size:13px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:640}
+tbody tr.active{background:#edfaf5}
+tbody tr:hover{background:#f5faf9}
+abbr{font-size:13px;border:1px solid #d1dcdb;border-radius:5px;padding:2px 5px;display:inline-block;margin-right:9px;min-width:25px;text-align:center;text-decoration:none}
+.active abbr{background:var(--teal);color:white;border-color:var(--teal)}
+td.chart{min-width:110px;width:25%;padding-right:0}
+.track{background:#e6eceb;display:block;height:8px;overflow:hidden;border-radius:3px;width:100%}
+.track i{display:block;height:100%;background:#85a5ad;border-radius:3px}
+.active .track i{background:#058467}
+.focus{font-weight:700;color:var(--teal)}
+.memo{padding:14px var(--pad);border-top:1px solid var(--line);font-size:14px}
+.memo strong{color:var(--teal)}
+.headrow{padding:var(--pad);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.headrow .choices{flex-shrink:0}
+#choices button{padding-inline:8px}
+#choices{max-width:100%}
+.explore{display:grid;grid-template-columns:1fr .97fr;gap:32px;padding:0 var(--pad) var(--pad)}
+.matches{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;list-style:none;padding:0}
+.matcher{display:grid;grid-template-columns:minmax(0,1fr) 32px 32px;gap:4px;font-size:13px;align-items:center;text-align:left;padding:4px 6px;border:1px solid transparent}
+.matcher[aria-pressed=true]{background:#edf8f3;border-color:#3e9e83;color:var(--ink)}
+.matcher b,.legend em{font:600 13px/1.9 var(--mono);display:inline-block;border-radius:4px;text-align:center;min-width:26px}
+.same{background:#e9eff0;color:#536775}
+.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.legend small{font-size:12px}
+#spot{background:#f5f8f7;border-radius:9px;padding:17px}
+#spot h3{margin:12px 0 4px}
+#spot table{font-size:13px}
+#spot th,#spot td{padding:7px 4px}
+#spot p{font-size:13px}
+#contrast{margin-bottom:8px}
+#spot .pill{margin-right:7px}
+.note{line-height:1.75}
+.rule{padding:14px var(--pad);border-top:1px solid var(--line)}
+#sample{margin-top:12px}
+footer{padding:0 0 30px;line-height:1.75}
+footer code{font-size:12px}
+#performance td,#performance th{padding:10px 12px}
+.tablebox:focus-visible{outline-offset:-3px}
+@media(max-width:1000px){
+.explore{grid-template-columns:1fr;gap:14px}.matches{grid-template-columns:repeat(3,1fr)}
+.matcher{grid-template-columns:minmax(0,1fr) 26px 26px}
+.headrow,.sectionhead{flex-wrap:wrap;align-items:flex-start}
+.measure>div{align-items:flex-start;gap:2px;flex-direction:column}
+#spot table{max-width:580px}
+}
+@media(max-width:740px){
+body{font-size:14px}.wrap{width:94%}
+nav span{display:none}nav .inline{gap:4px}nav a{font-size:13px;padding:12px 3px}nav b{font-size:18px}
+.hero{grid-template-columns:1fr;gap:12px}
+.pairs{border-top:1px solid #416068;padding-top:9px}
+.pairline{margin:0}.pairline>span{min-width:25%}.pairbar{margin-bottom:5px}
+.measurements{grid-template-columns:1fr 1fr}
+.measure{padding:12px var(--pad)}.measure:nth-child(2){border-right:0}
+.measure:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.measure strong{font-size:24px}
+.require{grid-template-columns:1fr}
+.matches{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.headrow .choices{flex-shrink:1}
+#spot{padding:12px}
+th,td{padding:9px}
+td.chart{display:none}
+#methods thead th:nth-child(2){display:none}
+#methods th:first-child,#performance th:first-child{position:sticky;left:0;background:#f7faf9}
+#methods .active th:first-child,#performance .active th:first-child{background:#edfaf5}
+#methods abbr{margin-right:6px}
+#spot table{white-space:normal}
+#spot abbr{margin-right:0}
+#spot th,#spot td{text-align:center;padding:7px 2px}
+}
+@media(max-width:465px){
+main{padding-top:12px}
+.choices{gap:2px}.choices button{padding:6px 7px;font-size:13px}
+.matcher{font-size:13px;padding:4px;grid-template-columns:1fr 25px 25px}
+.matcher b{min-width:22px}
+.sectionhead{margin-top:20px}
+#performance td,#performance th{padding:9px}
+}
+@media(max-width:395px){
+.matches{grid-template-columns:1fr}.matcher{grid-template-columns:1fr 35px 35px}
+nav .inline{gap:2px}nav b{font-size:16px}nav svg{width:20px}
+nav a{font-size:12px;padding-inline:2px}
+}
+@media print{
+.wrap{width:100%}.hero,.pairbar,.matcher,.pill,.test,.track,.measurements{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.tablebox{overflow:visible}th,td,#performance td,#performance th{padding:6px 5px;font-size:11px}
+nav a,.choices{display:none}.panel{overflow:visible}tr,.hero,.measurements,.explore{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<div class="inline"><svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="32" fill="none"><path d="M3 26 15 5h2l12 21H3Z" stroke="#066b5b" stroke-width="3.2" stroke-linejoin="round"/><path d="m6 20 10-5 10 5" stroke="#066b5b" stroke-width="3.2" stroke-linejoin="round"/></svg><b>AetherOS</b><span>R2 / 04</span></div>
+<div class="inline"><a href="#decision">保留集</a><a href="#ablation">消融</a><a href="#compare">逐题对照</a><a href="#cost">耗时</a></div>
+</div></nav>
+<main class="wrap">
+<noscript>此报告使用本地脚本绘制图表，请启用 JavaScript。</noscript>
+<section id="decision" class="panel" aria-labelledby="result">
+<div class="hero">
+<div>
+<div class="kicker">04B　独立保留集　/　仅一次配对</div>
+<h1 id="result"></h1>
+<p id="reason"></p>
+</div>
+<div class="pairs">
+<p id="paircaption"></p>
+<div class="pairline" id="pairlabels"></div><div class="pairbar" aria-hidden="true" id="pairbar"></div>
+<small id="regressions"></small>
+</div>
+</div>
+<div class="measurements" id="metrics"></div>
+<details id="rule">
+<summary>查看采纳条件、失败计数与冻结摘要</summary>
+<ul class="require" id="checks"></ul>
+<div class="tablebox" tabindex="0" role="region" aria-label="保留集汇总">
+<table><thead><tr><th>保留集</th><th>候选召回</th><th>前三召回</th><th>命中 / 保留</th><th>平均字节</th><th>空结果</th><th>超时</th><th>错误</th></tr></thead>
+<tbody id="heldRows"></tbody></table></div>
+<p id="sample">同族两问先平均，再对 12 个题族等权平均。精确率按命中总数除以保留总数计算，分母为零时不能达标。空结果、超时和异常的召回率均计零。</p>
+<p>先锁定两组排名，再向独立评分端提供标注。保留集只公布汇总，无法从本页还原逐题结果。</p>
+<p>冻结记录 SHA-256　<code id="freeze"></code></p>
+<p>两组排名 SHA-256　<code id="digest"></code></p>
+</details>
+</section>
+<section id="ablation" aria-labelledby="titleA">
+<div class="sectionhead">
+<div><h2 id="titleA">04A　哪种方法进入保留集？</h2><p>公开开发集 · 12 个题族 · 24 问 × 7 种方法 · 1,200 字节上限</p></div>
+<div class="choices" id="mode" role="group" aria-label="切换开发集主指标">
+<button data-mode="macro_recall">预算内召回</button><button data-mode="precision">微精确率</button><button data-mode="p95">预热 P95</button>
+</div>
+</div>
+<div class="panel">
+<div class="tablebox" tabindex="0" role="region" aria-label="开发集消融表">
+<table id="methods"><thead><tr><th>策略</th><th aria-hidden="true"></th><th id="focus"></th><th>候选召回</th><th>前三召回</th><th>找全问题</th><th>找全题族</th><th>预热 P95</th><th>准入</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="memo" id="why"></p>
+<details><summary>消融方法与冻结规则</summary>
+<div class="note">
+S 按符号查找，L 用 BM25。F 按倒数排名融合 S 与 L。D 用 BGE-M3 计算精确余弦相似度。H 将 S、L、D 等权融合，同一片段累加各路的 1 / (60 + 名次)。<br>
+P 即 H′，保留第一条，再按归一化融合分减去 0.2 倍与已选片段的最大词集合 Jaccard 相似度排序。E 在 P 上增加提前停止，首条后遇到归一化融合分低于 0.5 时结束。<br>
+每路最多取 5 条，最终只看前三。每个开发快照恰好有 5 条可检索语句，向量通道在此深度必然覆盖全部证据。题面、目标路径、源码及整段引用合计最多 1,200 个 UTF-8 字节，遇到第一条放不下的引用就停止。<br>
+开发集使用与保留集相同的质量条件，按是否达标、找全题族数、找全问题数、宏召回、微精确率与较低开销依次排序。只锁定一名挑战者，之后不再调参。
+</div></details>
+</div>
+</section>
+<section id="compare" aria-labelledby="titleC">
+<div class="sectionhead"><div><h2 id="titleC">去冗余改变了哪些结果？</h2>
+<p>以下对照仅使用公开开发集。选择一个题族，查看两种问法的召回和上下文开销。</p></div></div>
+<div class="panel">
+<div class="headrow">
+<div><h3 id="contrast"></h3><p id="impact" aria-live="polite"></p></div>
+<div class="choices" id="choices" role="group" aria-label="选择逐题对照"></div>
+</div>
+<div class="explore">
+<div>
+<div id="grid" class="matches" role="group" aria-label="选择一个公开题族"></div>
+<div class="legend"><small>左侧原句 · 右侧改写</small><em class="good">+</em><small>召回提高</small><em class="same">=</em><small>持平</small><em class="bad">−</em><small>降低</small></div>
+</div>
+<div id="spot" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<section id="cost" class="panel" style="margin-top:20px">
+<details>
+<summary id="titleT">开发集耗时与资源 · 毫秒</summary>
+<p>每格依次显示 P50 / P95。每问先测一次，再轮换顺序测 5 轮。保留集只检索一次，不测重复延迟。</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="各方法耗时与成本">
+<table id="performance"><thead><tr><th>方法</th><th>建索引</th><th>首次查询</th><th>预热查询</th><th>独立评分</th><th>预热样本</th><th>平均字节</th><th>空 / 超时 / 错误</th></tr></thead><tbody></tbody></table>
+</div>
+<p id="runtime"></p>
+</details>
+</section>
+</main>
+<footer class="wrap">离线实测 · 本地 BGE-M3 · 无付费模型请求。开发集与保留集各为 12 个独立合成题族。结果无法说明真实代码修复率、生产环境延迟或统计显著性。</footer>
+<script type="application/json" id="dataset">{"peak":1521758208,"selected":"L","decision":"L","rank":["L","D","F","H","E","P"],"passed":["L"],"pair":[6,4,2,3],"hold":{"S":{"candidate_macro_recall":0.4375,"top3_macro_recall":0.3958333333333333,"macro_recall":0.3541666666666667,"precision":0.3611111111111111,"hits":13,"kept":36,"full_queries":7,"full_families":3,"mean_bytes":872.1666666666666,"empty":3,"timeout":0,"error":0},"L":{"candidate_macro_recall":1.0,"top3_macro_recall":0.8958333333333334,"macro_recall":0.7083333333333334,"precision":0.5116279069767442,"hits":22,"kept":43,"full_queries":16,"full_families":6,"mean_bytes":1018.5416666666666,"empty":0,"timeout":0,"error":0}},"public":{"S":{"candidate_macro_recall":0.4166666666666667,"top3_macro_recall":0.375,"macro_recall":0.3541666666666667,"precision":0.34285714285714286,"hits":12,"kept":35,"full_queries":8,"full_families":2,"mean_bytes":860.0416666666666,"empty":2,"timeout":0,"error":0},"L":{"candidate_macro_recall":0.75,"top3_macro_recall":0.625,"macro_recall":0.4375,"precision":0.38461538461538464,"hits":15,"kept":39,"full_queries":9,"full_families":4,"mean_bytes":957.625,"empty":1,"timeout":0,"error":0},"F":{"candidate_macro_recall":0.75,"top3_macro_recall":0.5,"macro_recall":0.3958333333333333,"precision":0.35,"hits":14,"kept":40,"full_queries":8,"full_families":2,"mean_bytes":929.6666666666666,"empty":1,"timeout":0,"error":0},"D":{"candidate_macro_recall":1.0,"top3_macro_recall":0.7708333333333334,"macro_recall":0.5208333333333334,"precision":0.38636363636363635,"hits":17,"kept":44,"full_queries":11,"full_families":5,"mean_bytes":1013.8333333333334,"empty":0,"timeout":0,"error":0},"H":{"candidate_macro_recall":1.0,"top3_macro_recall":0.6041666666666666,"macro_recall":0.3958333333333333,"precision":0.3111111111111111,"hits":14,"kept":45,"full_queries":8,"full_families":2,"mean_bytes":986.9166666666666,"empty":0,"timeout":0,"error":0},"P":{"candidate_macro_recall":1.0,"top3_macro_recall":0.5833333333333334,"macro_recall":0.375,"precision":0.2826086956521739,"hits":13,"kept":46,"full_queries":7,"full_families":1,"mean_bytes":994.7083333333334,"empty":0,"timeout":0,"error":0},"E":{"candidate_macro_recall":0.7916666666666666,"top3_macro_recall":0.5833333333333334,"macro_recall":0.375,"precision":0.30952380952380953,"hits":13,"kept":42,"full_queries":7,"full_families":1,"mean_bytes":949.6666666666666,"empty":0,"timeout":0,"error":0}},"costs":{"S":{"index_us":[12,245.764,778.031],"first_us":[24,44.842,78.294],"warm_us":[120,42.322,65.253],"score_us":[24,205.421,462.035]},"L":{"index_us":[12,245.764,778.031],"first_us":[24,38.132,79.094],"warm_us":[120,37.112,63.733],"score_us":[24,185.359,606.432]},"F":{"index_us":[12,245.764,778.031],"first_us":[24,89.395,155.858],"warm_us":[120,69.883,139.208],"score_us":[24,173.819,377.85]},"D":{"index_us":[12,327032.836,1177790.619],"first_us":[24,101419.247,268592.555],"warm_us":[120,102953.676,246093.362],"score_us":[24,207.0,368.359]},"H":{"index_us":[12,327032.836,1177790.619],"first_us":[24,104072.997,179796.396],"warm_us":[120,101641.61,199710.474],"score_us":[24,232.822,496.456]},"P":{"index_us":[12,327032.836,1177790.619],"first_us":[24,101980.436,464612.008],"warm_us":[120,101347.229,216035.341],"score_us":[24,223.292,382.69]},"E":{"index_us":[12,327032.836,1177790.619],"first_us":[24,102598.412,221291.673],"warm_us":[120,102636.87,213963.33],"score_us":[24,255.993,461.984]}},"titles":["买家取消订单","讨论重回待办","跨设备访客去重","心愿单同步冲突","视频默认字幕","结账重试计数","订阅评论摘要","相册方向键","跨日销售归周","商品默认规格","传感器断点","同名标题跳转"],"rows":{"S":[[1.0,1.0,1.0,802,"ok"],[0.0,0.0,0.0,544,"ok"],[0.0,0.0,0.0,647,"ok"],[0.0,0.0,0.0,934,"ok"],[0.0,0.0,0.0,276,"ok"],[0.0,0.0,0.0,285,"ok"],[1.0,0.0,0.0,989,"ok"],[0.0,0.0,0.0,944,"ok"],[0.0,0.0,0.0,1033,"ok"],[0.0,0.0,0.0,948,"ok"],[0.0,0.0,0.0,926,"ok"],[0.0,0.0,0.0,934,"ok"],[1.0,1.0,0.5,999,"ok"],[0.0,0.0,0.0,660,"ok"],[1.0,1.0,1.0,967,"ok"],[0.0,0.0,0.0,618,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,1.0,943,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[0.0,0.0,0.0,962,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[0.0,0.0,0.0,686,"ok"]],"L":[[1.0,0.0,0.0,1114,"ok"],[0.0,0.0,0.0,544,"ok"],[0.0,0.0,0.0,935,"ok"],[0.0,0.0,0.0,934,"ok"],[0.0,0.0,0.0,558,"ok"],[0.0,0.0,0.0,285,"ok"],[1.0,1.0,0.0,974,"ok"],[1.0,1.0,0.0,974,"ok"],[1.0,1.0,0.0,1057,"ok"],[1.0,0.0,0.0,1046,"ok"],[1.0,0.0,0.0,926,"ok"],[1.0,1.0,0.0,934,"ok"],[1.0,1.0,0.5,999,"ok"],[0.5,0.5,0.5,1002,"ok"],[1.0,1.0,1.0,967,"ok"],[0.5,0.5,0.5,946,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,1.0,943,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[1.0,1.0,1.0,1148,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[1.0,1.0,1.0,1153,"ok"]],"F":[[1.0,1.0,1.0,1081,"ok"],[0.0,0.0,0.0,544,"ok"],[0.0,0.0,0.0,935,"ok"],[0.0,0.0,0.0,934,"ok"],[0.0,0.0,0.0,558,"ok"],[0.0,0.0,0.0,285,"ok"],[1.0,0.0,0.0,989,"ok"],[1.0,0.0,0.0,974,"ok"],[1.0,0.0,0.0,1057,"ok"],[1.0,0.0,0.0,1046,"ok"],[1.0,0.0,0.0,926,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,1.0,0.5,999,"ok"],[0.5,0.5,0.5,1002,"ok"],[1.0,1.0,1.0,967,"ok"],[0.5,0.5,0.5,946,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,1.0,943,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[1.0,1.0,0.0,962,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[1.0,1.0,0.0,686,"ok"]],"D":[[1.0,1.0,1.0,1081,"ok"],[1.0,1.0,1.0,1079,"ok"],[1.0,0.0,0.0,936,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,1.0,0.0,844,"ok"],[1.0,1.0,0.0,853,"ok"],[1.0,0.0,0.0,974,"ok"],[1.0,1.0,0.0,979,"ok"],[1.0,1.0,0.0,1043,"ok"],[1.0,0.0,0.0,1046,"ok"],[1.0,0.0,0.0,926,"ok"],[1.0,1.0,0.0,934,"ok"],[1.0,0.5,0.5,999,"ok"],[1.0,1.0,0.5,1003,"ok"],[1.0,1.0,1.0,967,"ok"],[1.0,1.0,0.5,946,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,1.0,943,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[1.0,1.0,1.0,1148,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[1.0,1.0,1.0,1153,"ok"]],"H":[[1.0,1.0,1.0,1081,"ok"],[1.0,0.0,0.0,1072,"ok"],[1.0,0.0,0.0,956,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,1.0,0.0,844,"ok"],[1.0,1.0,0.0,853,"ok"],[1.0,0.0,0.0,974,"ok"],[1.0,0.0,0.0,974,"ok"],[1.0,0.0,0.0,1043,"ok"],[1.0,0.0,0.0,1046,"ok"],[1.0,0.0,0.0,926,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,1.0,0.5,999,"ok"],[1.0,0.5,0.5,1002,"ok"],[1.0,1.0,1.0,967,"ok"],[1.0,1.0,0.5,946,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,1.0,943,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[1.0,1.0,0.0,962,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[1.0,1.0,0.0,686,"ok"]],"P":[[1.0,1.0,1.0,1081,"ok"],[1.0,0.0,0.0,1072,"ok"],[1.0,0.0,0.0,956,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,0.0,0.0,1111,"ok"],[1.0,1.0,0.0,853,"ok"],[1.0,1.0,0.0,974,"ok"],[1.0,0.0,0.0,974,"ok"],[1.0,0.0,0.0,1033,"ok"],[1.0,0.0,0.0,1036,"ok"],[1.0,0.0,0.0,926,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,1.0,0.5,999,"ok"],[1.0,0.5,0.5,1002,"ok"],[1.0,1.0,1.0,967,"ok"],[1.0,0.5,0.5,946,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,0.5,883,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[1.0,1.0,0.0,962,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[1.0,1.0,0.0,686,"ok"]],"E":[[1.0,1.0,1.0,1081,"ok"],[0.0,0.0,0.0,544,"ok"],[0.0,0.0,0.0,956,"ok"],[0.0,0.0,0.0,934,"ok"],[0.0,0.0,0.0,558,"ok"],[1.0,1.0,0.0,853,"ok"],[1.0,1.0,0.0,974,"ok"],[1.0,0.0,0.0,974,"ok"],[1.0,0.0,0.0,1033,"ok"],[1.0,0.0,0.0,1036,"ok"],[1.0,0.0,0.0,926,"ok"],[1.0,0.0,0.0,934,"ok"],[1.0,1.0,0.5,999,"ok"],[0.5,0.5,0.5,1002,"ok"],[1.0,1.0,1.0,967,"ok"],[0.5,0.5,0.5,946,"ok"],[1.0,1.0,1.0,941,"ok"],[1.0,1.0,0.5,883,"ok"],[1.0,1.0,1.0,1154,"ok"],[1.0,1.0,1.0,1156,"ok"],[1.0,1.0,0.0,962,"ok"],[1.0,1.0,1.0,1149,"ok"],[1.0,1.0,1.0,1144,"ok"],[1.0,1.0,0.0,686,"ok"]]},"freeze":"6920f6d525b43ce9bee83fe68911f290f8af300891d2cd87cc7eac76be4530e9","ranking_digest":"9bdcd015078d864a7b8fce0dc17692a87bdf1bd8992d068911157c22fa6b3e07","gates":[true,true,true,true,true]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const d = JSON.parse($("dataset").textContent);
+const names = {S:"符号",L:"BM25",F:"双路融合",D:"BGE-M3",H:"三路融合",P:"去冗余",E:"提前停止"};
+const c = d.selected, s0 = d.hold.S, s1 = d.hold[c], best = d.rank[1], dev = d.public;
+const pct = n => n===null ? "—" : (100*n).toFixed(1)+"%";
+const ms = n => n===null ? "—" : (n/1000).toFixed(n<1000?3:2);
+const signed = (n, places=0) => (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(places);
+const pp = (a,b) => a===null||b===null ? "—" : signed((b-a)*100,1)+" 个百分点";
+const badge = m => "<abbr>"+m+"</abbr>";
+const cells = a => a.map(x=>"<td>"+x+"</td>").join("");
+const row = (m,a) => '<tr class="'+(m===c?"active":"")+'"><th scope="row">'+badge(m)+names[m]+"</th>"+cells(a)+"</tr>";
+const verdict = d.decision===c;
+const [w,t,l,reg] = d.pair;
+const tests = ["开发集预热 P95 ≤ 200 毫秒，实测 "+ms(d.costs[c].warm_us[2])+" 毫秒","预算内宏召回不下降","找全问题数不减少","两问都找全的题族数不减少","精确率提高至少 5 个百分点，或宏召回提高至少 5 个百分点且精确率不下降"];
+$("result").textContent = verdict ? "建议采用 "+names[c] : "继续使用符号检索";
+const failed = ["延迟上限","宏召回","找全问题数","找全题族数","精确率与召回率增益"].filter((_,i)=>!d.gates[i]);
+$("reason").textContent = "候选 "+c+"（"+names[c]+"）与符号检索完成 24 对查询。"+(verdict?"通过全部预定条件，工作台设置保持原样。":
+  failed.join("、")+"未达标。");
+$("paircaption").textContent = "按题族比较预算内召回 · "+c+" 对 S";
+$("pairlabels").innerHTML = [w,t,l].map((v,i)=>"<span><strong>"+v+"</strong>"+["胜","平","负"][i]+"</span>").join("");
+$("pairbar").innerHTML = '<i style="width:'+w/12*100+'%"></i><i style="width:'+l/12*100+'%"></i>';
+$("regressions").textContent = "12 个独立题族 · 单问召回下降 "+reg+" / 24";
+$("metrics").innerHTML = [
+ ["预算内宏召回","macro_recall"],["微精确率","precision"],["找全问题","full_queries",24],["两问都找全","full_families",12]
+].map(([label,key,n])=>{
+ const a=s0[key],b=s1[key],style=a===null||b===null||a===b?"":a<b?"good":"bad";
+ return '<div class="measure"><small>'+c+' · '+label+'</small><div><strong>'+(n?b+'<span> / '+n+'</span>':pct(b))+'</strong><em class="pill '+style+'">'+(n?signed(b-a)+(n===24?" 问":" 族"):pp(a,b))+'</em></div><small>基线 S　'+(n?a+" / "+n:pct(a))+'</small></div>';
+}).join("");
+$("checks").innerHTML = d.gates.map((ok,i)=>'<li><span class="test '+(ok?"good":"bad")+'">'+(ok?"满足":"未过")+'</span>'+tests[i]+'</li>').join("");
+$("freeze").textContent = d.freeze;
+$("digest").textContent = d.ranking_digest;
+$("heldRows").innerHTML = ["S",c].map(m=>{
+ const r=d.hold[m];return row(m,[pct(r.candidate_macro_recall),pct(r.top3_macro_recall),r.hits+" / "+r.kept,r.mean_bytes.toFixed(1),r.empty,r.timeout,r.error]);
+}).join("");
+const p95=m=>d.costs[m].warm_us[2];
+const modes={macro_recall:"预算内召回",precision:"微精确率",p95:"预热 P95"};
+function draw(mode){
+ const max=mode==="p95"?Math.max(200000,...Object.keys(names).map(p95)):1;
+ $("focus").textContent=modes[mode];
+ $("focus").parentElement.children[7].textContent=mode==="p95"?"预算内召回":"预热 P95";
+ document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ $("methods").tBodies[0].innerHTML=Object.keys(names).map(m=>{
+  const r=dev[m],v=mode==="p95"?p95(m):r[mode],ok=d.passed.includes(m);
+  const tag=m==="S"?"基线":m===c?"已冻结":ok?"达标":"未过";
+  const accent=m==="S"?"":ok?"good":"bad";
+  return '<tr data-m="'+m+'" class="'+(m===c?"active":"")+'"><th scope="row">'+badge(m)+names[m]+'</th><td class="chart"><span class="track"><i style="width:'+(v*100/max)+'%"></i></span></td><td class="focus">'+(mode==="p95"?ms(v)+" ms":pct(v))+'</td>'+
+  cells([pct(r.candidate_macro_recall),pct(r.top3_macro_recall),r.full_queries+"/24",r.full_families+"/12",mode==="p95"?pct(r.macro_recall):ms(p95(m))+" ms",'<span class="pill '+accent+'">'+tag+'</span>'])+'</tr>';
+ }).join("");
+}
+$("mode").addEventListener("click",e=>{if(e.target.dataset.mode)draw(e.target.dataset.mode);});
+draw("macro_recall");
+$("why").innerHTML="<strong>冻结 "+c+" · "+names[c]+"</strong>　相对 S，预算内宏召回变化 "+pp(dev.S.macro_recall,dev[c].macro_recall)+"。对照排名第二的 "+best+"（"+names[best]+"），两问都找全的题族数为 "+dev[c].full_families+" 对 "+dev[best].full_families+"，预热 P95 为 "+ms(p95(c))+" 对 "+ms(p95(best))+" 毫秒。";
+const presets=[["H","P"],["P","E"],["S","L"],["L","F"],["F","H"],["D","H"],["S",c],[best,c]];
+const comparisons=[...new Set(presets.map(x=>x.join("")))];
+$("choices").innerHTML=comparisons.map(k=>'<button data-pair="'+k+'">'+k[0]+" → "+k[1]+"</button>").join("");
+let code;
+function explain(i){
+ document.querySelectorAll(".matcher").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+ const scores=[];
+ for(let j=0;j<2;j++){
+  for(const m of code){
+   const r=d.rows[m][2*i+j];
+   scores.push('<tr data-q="'+(2*i+j)+'" data-m="'+m+'"><th scope="row">'+(j?"改写":"原句")+'　'+m+'</th>'+cells([pct(r[0]),pct(r[1]),'<b>'+pct(r[2])+'</b>',r[4]==="ok"?r[3]:r[4]])+'</tr>');
+  }
+ }
+ const why=[];
+ for(let j=0;j<2;j++){
+  const x=d.rows[code[0]][2*i+j],y=d.rows[code[1]][2*i+j],label=j?"改写":"原句";
+  if(x[4]!=="ok"||y[4]!=="ok"){why.push(label+"包含失败，按零召回计。");continue;}
+  const k=[0,1,2].find(k=>x[k]!==y[k]);
+  if(k!==undefined)why.push(label+"在"+["候选池","前三条","预算截断"][k]+"阶段首次出现召回差异。");
+ }
+ $("spot").innerHTML='<p>公开题族 '+(i+1)+' / 12　'+["术语差异","强干扰","双证据","预算压力"][Math.floor(i/3)]+'</p><h3>'+d.titles[i]+'</h3><table><thead><tr><th>问法</th><th>候选</th><th>前三</th><th>预算内</th><th>字节</th></tr></thead><tbody>'+scores.join("")+'</tbody></table><p style="margin-top:9px">'+(why.join("")||"两种问法在三个阶段的召回率均相同。")+'</p>';
+}
+function select(k){
+ code=k;
+ const [a,b]=k,x=dev[a],y=dev[b];
+ $("contrast").textContent=names[a]+" → "+names[b];
+ $("impact").textContent="宏召回 "+pp(x.macro_recall,y.macro_recall)+" · 微精确率 "+pp(x.precision,y.precision)+" · 上下文平均变化 "+signed(y.mean_bytes-x.mean_bytes,1)+" 字节";
+ document.querySelectorAll("#choices button").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.pair===k));
+ let first=-1,secondary=-1;
+ $("grid").innerHTML=d.titles.map((name,i)=>{
+  const tags=[0,1].map(j=>{
+   const u=d.rows[a][i*2+j],v=d.rows[b][i*2+j],gap=v[2]-u[2];
+   if(first<0&&gap)first=i;
+   if(secondary<0&&u.some((z,h)=>z!==v[h]))secondary=i;
+   const cls=gap>0?"good":gap<0?"bad":"same";
+   return '<b class="'+cls+'" aria-label="'+(j?"改写":"原句")+(gap>0?"提高":gap<0?"下降":"持平")+'">'+(gap>0?"+":gap<0?"−":"=")+'</b>';
+  }).join("");
+  return '<button class="matcher" data-i="'+i+'"><span>'+name+'</span>'+tags+'</button>';
+ }).join("");
+ explain(first>=0?first:Math.max(secondary,0));
+}
+$("choices").addEventListener("click",e=>{if(e.target.dataset.pair)select(e.target.dataset.pair);});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(b)explain(+b.dataset.i);});
+select("HP");
+$("performance").tBodies[0].innerHTML=Object.keys(names).map(m=>{
+ const r=dev[m],t=d.costs[m],values=["index_us","first_us","warm_us","score_us"].map(k=>ms(t[k][1])+" / "+ms(t[k][2]));
+ return row(m,[...values,t.warm_us[0],r.mean_bytes.toFixed(1),[r.empty,r.timeout,r.error].join(" / ")]);
+}).join("");
+$("runtime").textContent="本地 CPU · 8 个线程 · 每个快照缓存文档向量，每次查询重新编码。延迟按最近秩统计，评分独立计时。"+(d.peak?"容器峰值内存 "+(d.peak/1048576).toFixed(1)+" MiB，包含文件缓存。":"");
+</script>
+</body>
+</html>

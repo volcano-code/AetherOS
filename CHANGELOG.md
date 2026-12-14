@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Paired retrieval decision
+
+- Add a redundancy penalty and early stopping to the [seven-way public comparison](docs/evidence/r2-04/README.md).
+- Freeze BM25 before the one-pass comparison with symbol search. Persist both rankings before an independent scoring process can consume the labels. Publish only the paired aggregate for the held-out split.
+- Rebuild development rankings and check the resulting decision offline. Leave the workbench default unchanged.
+
 ### Local vector search and reciprocal rank fusion
 
 - Compare symbol, BM25, two-way fusion, local BGE-M3 and three-way fusion in a networkless container. Verify all returned citations and score each stage of context selection.

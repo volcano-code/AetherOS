@@ -58,6 +58,25 @@ disabled in the proposal workflow.
 python -I scripts/aetheros_retrieval.py replay --input docs/evidence/phase1-10/comparison.json
 ```
 
+### Retrieval ablation and held-out decision · 第二轮 04A / 04B
+
+[消融与采纳决策](docs/evidence/r2-04/README.md) ·
+[离线交互报告](docs/evidence/r2-04/report.html) ·
+[冻结清单](docs/evidence/r2-04/freeze.json) ·
+[保留集汇总](docs/evidence/r2-04/aggregate.json)
+
+BM25 was the only challenger that qualified in the seven-way development
+trial. BGE-M3 led on recall but exceeded the 200 ms warm P95 limit in that
+batch. On a separate synthetic split, BM25 improved budgeted macro recall
+from 35.4% to 70.8% against symbol search. Across 12 paired families it won
+6, tied 4 and lost 2. Three of 24 queries regressed. The application default
+is unchanged. Recompute the public experiment and verify the aggregate
+decision offline with the standard library.
+
+```bash
+python -IB scripts/aetheros_retrieval_ablation.py verify
+```
+
 ### Local BGE-M3 and hybrid retrieval · 第二轮 03A / 03B
 
 [五种检索方法与两处退化](docs/evidence/r2-03/README.md) ·

@@ -57,6 +57,10 @@ The cloud CI workflow retains the following artifacts per workflow run:
   development strategies [measured offline](evidence/r2-03/README.md).
   CI recomputes rankings, scores and timing percentiles from the frozen record.
   The recorded local CPU timings belong to the original experiment.
+- **Ablation and paired decision** — `retrieval-decision.json` records the
+  [two-arm aggregate](evidence/r2-04/aggregate.json) after recomputing the
+  seven public arms and checking the frozen selection and adoption conditions.
+  CI has no private input. It cannot reconstruct the held-out rankings.
 - **Retrieval baseline** — the same contracts artifact includes `retrieval.json`.
   It contains 40 public context comparisons scored without a model, Docker or MCP.
   [Hermes stdio verification](PHASE_1_10_RETRIEVAL_MCP.md) remains a separate

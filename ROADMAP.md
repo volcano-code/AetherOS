@@ -245,7 +245,8 @@ The checked items have offline verification using fixture completions.
 - [x] Establish revision-bound file/symbol/lexical retrieval with citations and compare it with the fixed-context baseline on independent tasks.
 - [x] Freeze [paired development and held-out families](docs/evidence/r2-02/README.md) for retrieval v2, with budget checks and an offline host-only split validator.
 - [x] Run [S/L/F/D/H on the public pairs](docs/evidence/r2-03/README.md) with local BGE-M3, stage-wise recall, CPU measurements and replay from recorded vectors.
-- [ ] Evaluate redundancy penalties and early stopping. Freeze one challenger before a single paired held-out comparison.
+- [x] Complete the [seven-way ablation and single held-out comparison](docs/evidence/r2-04/README.md). BM25 passed both gates. Keep the application default unchanged.
+- [ ] Bind retrieved public citations to an immutable proposal revision and show their evidence in the approval workbench.
 - [x] Test cross-owner isolation, instructions embedded in source as inert data and malformed MCP replies.
 - [ ] Measure retrieval effects on actual model proposals with separately approved usage. A general repository connector remains out of scope.
 
