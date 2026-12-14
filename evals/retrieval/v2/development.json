@@ -1,0 +1,617 @@
+{
+  "version": 2,
+  "split": "development",
+  "families": [
+    {
+      "id": "withdrawn_orders",
+      "rule": "buyer_initiated_cancellation",
+      "category": "terminology",
+      "queries": {
+        "original": "Which order IDs belong in the report of purchases called off at the request of the shopper? Our reason filter misses some.",
+        "paraphrase": "The export of orders that customers asked to cancel is incomplete. How should it pick the IDs from the recorded reasons?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def shopper_reversals(orders):\n    return [row[\"id\"] for row in orders if row[\"reason\"] == \"customer\"]\n",
+        "src/disputes.py": "CHARGEBACK_REASONS = {\"P02\", \"P11\"}\n\ndef dispute_total(claims):\n    return sum(item[\"amount\"] for item in claims)\n",
+        "src/voids.py": "MERCHANT_REQUEST_CODES = {\"M21\", \"M22\"}\nBUYER_REQUEST_CODES = {\"B03\", \"B17\", \"B20\"}\n",
+        "src/exports.py": "def purchase_reference(order_id):\n    return f\"Sale #{order_id:08d}\"\n"
+      },
+      "gold": [
+        {
+          "path": "src/voids.py",
+          "start": 2,
+          "end": 2,
+          "why": "These are the recorded void reasons that attribute the decision to the buyer, which is the inclusion criterion for each order ID."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/disputes.py",
+          "start": 1,
+          "end": 1,
+          "why": "The payment processor flags contested charges separately from voluntary order withdrawals."
+        },
+        {
+          "path": "src/disputes.py",
+          "start": 3,
+          "end": 4,
+          "why": "Adding the value of disputes cannot identify who asked to void a sale."
+        },
+        {
+          "path": "src/voids.py",
+          "start": 1,
+          "end": 1,
+          "why": "The seller initiated these voids, so their codes describe the opposite party."
+        },
+        {
+          "path": "src/exports.py",
+          "start": 1,
+          "end": 2,
+          "why": "This adds a printable prefix and padding to an ID after the report has selected the orders."
+        }
+      ]
+    },
+    {
+      "id": "completed_discussions",
+      "rule": "invalidate_thread_resolution",
+      "category": "terminology",
+      "queries": {
+        "original": "A finished conversation in the editor keeps coming back to my to-do list. Which later actions should make it unfinished again?",
+        "paraphrase": "Too many discussions marked done go back to the work queue. Which new activity on a document should reactivate a discussion?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def still_done(activity):\n    for event in activity:\n        if event[\"kind\"] != \"view\":\n            return False\n    return True\n",
+        "src/inbox.py": "def unread_count(messages, last_seen):\n    return sum(item[\"time\"] > last_seen for item in messages)\n",
+        "src/annotations.py": "def invalidates_resolution(event):\n    return event[\"kind\"] == \"reopen\" or (\n        event[\"kind\"] == \"reply\" and event[\"actor_type\"] == \"person\"\n    )\n\ndef orphaned(anchor, blocks):\n    return anchor[\"block_id\"] not in blocks\n",
+        "src/mentions.py": "def should_notify(event, user):\n    return user in event.get(\"mentions\", ()) and event[\"actor\"] != user\n",
+        "src/history.py": "ACTIVITY_ICONS = {\"view\": \"eye\", \"edit\": \"pencil\", \"reply\": \"bubble\"}\n"
+      },
+      "gold": [
+        {
+          "path": "src/annotations.py",
+          "start": 1,
+          "end": 4,
+          "why": "The resolution is invalidated only by an explicit reopening or a human reply. This predicate distinguishes those events from incidental activity."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/inbox.py",
+          "start": 1,
+          "end": 2,
+          "why": "Unread messages reflect a particular reader’s last visit and can accumulate even on completed conversations."
+        },
+        {
+          "path": "src/annotations.py",
+          "start": 6,
+          "end": 7,
+          "why": "A missing text anchor determines where a thread can be displayed, regardless of whether its work is finished."
+        },
+        {
+          "path": "src/mentions.py",
+          "start": 1,
+          "end": 2,
+          "why": "Mention alerts are personal notifications and do not change the shared completion state."
+        },
+        {
+          "path": "src/history.py",
+          "start": 1,
+          "end": 1,
+          "why": "The activity log assigns artwork to events without prescribing their effects on a discussion."
+        }
+      ]
+    },
+    {
+      "id": "daily_audience",
+      "rule": "cross_device_visitor_identity",
+      "category": "terminology",
+      "queries": {
+        "original": "Our daily reach chart treats each browser as a different person. How should it count distinct signed-in visitors and guests?",
+        "paraphrase": "People using multiple browsers inflate the daily audience figure. What identifies a unique visitor for members and anonymous traffic?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def audience_size(visits):\n    return len({visit[\"browser\"] for visit in visits})\n",
+        "src/sessions.py": "def session_key(hit):\n    return hit[\"browser\"], hit[\"session_start\"]\n",
+        "src/profiles.py": "def display_name(profile):\n    return profile.get(\"nickname\") or \"Guest\"\n\ndef has_avatar(profile):\n    return bool(profile.get(\"photo\"))\n",
+        "src/deduplication.py": "def viewer_key(hit):\n    if hit.get(\"account_id\") is not None:\n        return (\"account\", hit[\"account_id\"])\n    return (\"device\", hit[\"device_id\"])\n",
+        "src/pages.py": "def canonical_route(url):\n    return url.partition(\"?\")[0]\n"
+      },
+      "gold": [
+        {
+          "path": "src/deduplication.py",
+          "start": 1,
+          "end": 4,
+          "why": "The two tagged identifiers merge a member’s activity across browsers while keeping anonymous devices distinct from accounts with the same numeric ID."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/sessions.py",
+          "start": 1,
+          "end": 2,
+          "why": "A session splits the same person across visits and therefore measures a different unit of traffic."
+        },
+        {
+          "path": "src/profiles.py",
+          "start": 1,
+          "end": 2,
+          "why": "A public nickname may be shared by unrelated accounts, and the fallback groups every guest under one label."
+        },
+        {
+          "path": "src/profiles.py",
+          "start": 4,
+          "end": 5,
+          "why": "A picture is optional profile decoration and carries no rule for matching visits."
+        },
+        {
+          "path": "src/pages.py",
+          "start": 1,
+          "end": 2,
+          "why": "Removing query strings combines views of the same page, independent of who viewed it."
+        }
+      ]
+    },
+    {
+      "id": "wishlist_sync",
+      "rule": "favorite_item_conflict_resolution",
+      "category": "distractor",
+      "queries": {
+        "original": "Wishlist sync duplicates products after offline edits. How should we merge the saved and local wishlist items, including conflicts?",
+        "paraphrase": "After reconnecting, the same product can appear twice on my wishlist. How should local changes and saved versions combine into one list?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def sync_wishlist(saved, local):\n    combined = list(saved)\n    combined.extend(local)\n    return combined\n",
+        "src/wishlist_sync.py": "def merge_wishlist_tags(saved, local):\n    \"\"\"Combine wishlist tags after offline edits.\"\"\"\n    return sorted(set(saved) | set(local))\n\ndef wishlist_sync_status(local_edits):\n    return \"Pending\" if local_edits else \"Up to date\"\n",
+        "src/favorites.py": "def reconcile_products(saved, local):\n    winners = {}\n    for item in [*saved, *local]:\n        sku = item[\"sku\"]\n        if sku not in winners or item[\"modified\"] >= winners[sku][\"modified\"]:\n            winners[sku] = item\n    return list(winners.values())\n",
+        "src/wishlist_items.py": "def wishlist_item_title(product):\n    return product[\"name\"].strip() or product[\"sku\"]\n",
+        "src/offline.py": "def local_wishlist_edits(records, last_sync):\n    return [item for item in records if item[\"modified\"] > last_sync]\n"
+      },
+      "gold": [
+        {
+          "path": "src/favorites.py",
+          "start": 1,
+          "end": 7,
+          "why": "The product merge uses SKU as identity, retains the most recent edit and gives local changes the tie. Dictionary order preserves first appearance."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/wishlist_sync.py",
+          "start": 1,
+          "end": 3,
+          "why": "The tag union compares entire hashable values and has no rule for choosing among product records with the same SKU."
+        },
+        {
+          "path": "src/wishlist_sync.py",
+          "start": 5,
+          "end": 6,
+          "why": "The status widget checks for unsent edits without comparing saved and local product records."
+        },
+        {
+          "path": "src/wishlist_items.py",
+          "start": 1,
+          "end": 2,
+          "why": "Formatting an individual item’s title cannot determine which copy of that item survives a conflict."
+        },
+        {
+          "path": "src/offline.py",
+          "start": 1,
+          "end": 2,
+          "why": "Selecting a batch for upload compares against the last sync time. The target already receives both batches and must resolve competing items."
+        }
+      ]
+    },
+    {
+      "id": "player_captions",
+      "rule": "startup_subtitle_selection",
+      "category": "distractor",
+      "queries": {
+        "original": "The web video player opens with the wrong caption track. How should it choose the initial track ID for the viewer’s locale?",
+        "paraphrase": "When a video starts on the web, which caption track ID should the player pick from the available tracks for my language setting?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def initial_caption(locale, tracks):\n    if not tracks:\n        return None\n    return tracks[0][\"id\"]\n",
+        "src/video_player.py": "def initial_audio_track_id(locale, tracks):\n    \"\"\"Choose the web video player's initial audio track.\"\"\"\n    return next((t[\"id\"] for t in tracks if t[\"locale\"] == locale), tracks[0][\"id\"])\n",
+        "src/captions.py": "def caption_track_label(track):\n    return track[\"language_name\"] + (\" (CC)\" if track[\"cc\"] else \"\")\n\ndef caption_track_menu_ids(tracks):\n    return [t[\"id\"] for t in sorted(tracks, key=lambda t: t[\"language_name\"])]\n",
+        "src/subtitles.py": "def preferred_subtitle(locale, tracks):\n    for wanted in (locale, locale.split(\"-\")[0]):\n        for track in tracks:\n            if track[\"locale\"] == wanted:\n                return track[\"id\"]\n    return next((t[\"id\"] for t in tracks if t.get(\"default\")), None)\n",
+        "src/telemetry.py": "def video_caption_change(video_id, track_id):\n    return {\"video\": video_id, \"caption_track\": track_id, \"event\": \"changed\"}\n"
+      },
+      "gold": [
+        {
+          "path": "src/subtitles.py",
+          "start": 1,
+          "end": 6,
+          "why": "This selector tries the full locale and then its base language, with the designated default or no selection if both lookups fail."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/video_player.py",
+          "start": 1,
+          "end": 3,
+          "why": "The player selects spoken audio independently. Its first-track fallback can turn on captions in the wrong language."
+        },
+        {
+          "path": "src/captions.py",
+          "start": 1,
+          "end": 2,
+          "why": "The caption label decorates a language name with an accessibility marker after the track has been chosen."
+        },
+        {
+          "path": "src/captions.py",
+          "start": 4,
+          "end": 5,
+          "why": "Alphabetical menu order controls browsing of all caption tracks and cannot choose the startup track for a locale."
+        },
+        {
+          "path": "src/telemetry.py",
+          "start": 1,
+          "end": 2,
+          "why": "The tracking payload records a user’s later caption change and takes an already selected ID as input."
+        }
+      ]
+    },
+    {
+      "id": "funnel_entries",
+      "rule": "first_checkout_attempt_event",
+      "category": "distractor",
+      "queries": {
+        "original": "The checkout funnel chart overcounts entries when people retry. Which event rows qualify as an entry to the checkout funnel?",
+        "paraphrase": "Repeated attempts inflate the entry count in our checkout funnel report. What makes a row a valid start of checkout for this metric?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def count_entries(events):\n    return sum(row[\"event\"] == \"checkout\" for row in events)\n",
+        "src/checkout_funnel.py": "def checkout_funnel_entry_label(count):\n    return f\"Checkout funnel entries ({count})\"\n\ndef checkout_funnel_retry_count(rows):\n    return sum(r[\"event\"] == \"checkout\" and r[\"attempt\"] > 1 for r in rows)\n",
+        "src/journeys.py": "def begins_conversion(row):\n    return (row[\"event\"] == \"checkout\" and row[\"step\"] == \"address\"\n            and row[\"attempt\"] == 1 and row[\"mode\"] == \"live\")\n",
+        "src/entry_pages.py": "def checkout_entry_page(visit):\n    return visit[\"landing_url\"].startswith(\"/checkout/\")\n",
+        "src/reports.py": "def checkout_funnel_completion_rate(entries, purchases):\n    return purchases / entries if entries else None\n"
+      },
+      "gold": [
+        {
+          "path": "src/journeys.py",
+          "start": 1,
+          "end": 3,
+          "why": "This predicate identifies the live address step of the initial checkout attempt. It supplies all conditions for counting a funnel start."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/checkout_funnel.py",
+          "start": 1,
+          "end": 2,
+          "why": "The chart label interpolates a finished count and does not test any event row."
+        },
+        {
+          "path": "src/checkout_funnel.py",
+          "start": 4,
+          "end": 5,
+          "why": "The retry metric includes every repeated checkout step. Its complement would include unrelated events and later steps of the first attempt."
+        },
+        {
+          "path": "src/entry_pages.py",
+          "start": 1,
+          "end": 2,
+          "why": "Landing directly on a checkout URL describes acquisition traffic, which can enter the site midway through a purchase."
+        },
+        {
+          "path": "src/reports.py",
+          "start": 1,
+          "end": 2,
+          "why": "The conversion rate consumes an existing denominator and cannot decide which events belong in that denominator."
+        }
+      ]
+    },
+    {
+      "id": "comment_digest",
+      "rule": "subscriber_comment_excerpt",
+      "category": "dual",
+      "queries": {
+        "original": "The document digest includes irrelevant comments and shows raw text. Which comments belong in a subscriber’s list and how should each excerpt read?",
+        "paraphrase": "Fix the list of comments in each reader’s document digest. It picks the wrong comments for that reader and formats the individual excerpts incorrectly."
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def digest(notes, user):\n    lines = []\n    for note in notes:\n        if note[\"author\"] != user:\n            lines.append(note[\"body\"])\n    return lines\n",
+        "src/subscriptions.py": "def includes_comment(note, user):\n    return user in note[\"mentions\"] and note[\"author\"] != user and not note[\"resolved\"]\n",
+        "src/mail.py": "def digest_subject(document):\n    return f\"New activity in {document}\"\n\ndef unsubscribe_footer(name):\n    return f\"Manage updates for {name} in settings.\"\n",
+        "src/snippets.py": "def comment_excerpt(note):\n    text = \" \".join(note[\"body\"].split())\n    return text if len(text) <= 80 else text[:79] + \"…\"\n",
+        "src/editor.py": "def comment_link(note):\n    return \"#comment-\" + str(note[\"id\"])\n"
+      },
+      "gold": [
+        {
+          "path": "src/subscriptions.py",
+          "start": 1,
+          "end": 2,
+          "why": "Only unresolved mentions from someone else qualify for the recipient. Formatting the body alone would still include unwanted comments."
+        },
+        {
+          "path": "src/snippets.py",
+          "start": 1,
+          "end": 3,
+          "why": "The per-comment renderer collapses whitespace and caps the excerpt with an ellipsis. Recipient selection leaves the text unchanged."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/mail.py",
+          "start": 1,
+          "end": 2,
+          "why": "The subject names the document once per message, outside the list of individual comments."
+        },
+        {
+          "path": "src/mail.py",
+          "start": 4,
+          "end": 5,
+          "why": "The unsubscribe text belongs at the end of the email and never appears in the excerpts."
+        },
+        {
+          "path": "src/editor.py",
+          "start": 1,
+          "end": 2,
+          "why": "The editor uses the fragment to scroll to a comment. The digest function returns only the text excerpts."
+        }
+      ]
+    },
+    {
+      "id": "gallery_arrows",
+      "rule": "directional_gallery_boundary",
+      "category": "dual",
+      "queries": {
+        "original": "The gallery cursor moves the wrong way with horizontal arrow keys in some reading directions and mishandles the ends. How should the index change?",
+        "paraphrase": "How should Left and Right move the selected photo in both left-to-right and right-to-left galleries, including at either edge?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def advance(index, key, count, rtl):\n    delta = 1 if key == \"ArrowRight\" else -1\n    return min(count - 1, max(0, index + delta))\n",
+        "src/gestures.py": "def swipe_distance(start, end):\n    return end[\"x\"] - start[\"x\"]\n",
+        "src/carousel.py": "def gallery_index(position, count):\n    return position % count if count else None\n\ndef page_count(count, per_page):\n    return (count + per_page - 1) // per_page\n",
+        "src/keymap.py": "def horizontal_step(key, rtl):\n    step = {\"ArrowRight\": 1, \"ArrowLeft\": -1}[key]\n    return -step if rtl else step\n",
+        "src/labels.py": "def selected_photo_text(index, count):\n    return f\"Photo {index + 1} of {count}\"\n"
+      },
+      "gold": [
+        {
+          "path": "src/carousel.py",
+          "start": 1,
+          "end": 2,
+          "why": "The carousel wraps candidate positions at each boundary and defines the empty result independently of which direction the arrow represents."
+        },
+        {
+          "path": "src/keymap.py",
+          "start": 1,
+          "end": 3,
+          "why": "The key mapping reverses movement for right-to-left reading. A boundary function alone cannot map either physical key to a signed step."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/gestures.py",
+          "start": 1,
+          "end": 2,
+          "why": "A touch gesture supplies pixel coordinates, whereas the keyboard handler receives a discrete arrow key."
+        },
+        {
+          "path": "src/carousel.py",
+          "start": 4,
+          "end": 5,
+          "why": "The number of pages depends on layout capacity and does not constrain a single photo index."
+        },
+        {
+          "path": "src/labels.py",
+          "start": 1,
+          "end": 2,
+          "why": "The one-based announcement describes an existing selection for screen readers without moving it."
+        }
+      ]
+    },
+    {
+      "id": "retail_weeks",
+      "rule": "local_sales_week_start",
+      "category": "dual",
+      "queries": {
+        "original": "Sales near midnight appear in the wrong weekly bucket. For a purchase timestamp in UTC, which business clock and week boundary set the bucket date?",
+        "paraphrase": "How should weekly sales reports get the start date of the retail week from a UTC purchase time? Check both the local time rule and the first weekday."
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def reporting_week(stamp):\n    from datetime import timedelta\n    day = stamp.date()\n    return day - timedelta(days=day.weekday())\n",
+        "src/calendar.py": "SALES_WEEK_START = 5  # datetime.weekday() convention\n\ndef quarter(month):\n    return (month - 1) // 3 + 1\n",
+        "src/business_clock.py": "def trading_date(utc):\n    from datetime import timedelta\n    return (utc + timedelta(hours=5, minutes=30)).date()\n",
+        "src/reports.py": "def week_caption(start):\n    return start.strftime(\"Week of %d %b\")\n",
+        "src/receipts.py": "def receipt_time(utc):\n    return utc.strftime(\"%H:%M UTC\")\n"
+      },
+      "gold": [
+        {
+          "path": "src/calendar.py",
+          "start": 1,
+          "end": 1,
+          "why": "The weekday number establishes Saturday as the start of the sales week. Converting to the local day does not specify where the week begins."
+        },
+        {
+          "path": "src/business_clock.py",
+          "start": 1,
+          "end": 3,
+          "why": "The retailer uses a fixed five-and-a-half-hour offset before extracting the date. UTC and trading dates can land on opposite sides of the weekly boundary."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/calendar.py",
+          "start": 3,
+          "end": 4,
+          "why": "Quarter numbers divide the year into groups of months and leave weekly boundaries unspecified."
+        },
+        {
+          "path": "src/reports.py",
+          "start": 1,
+          "end": 2,
+          "why": "The caption expects a week start date that has already been calculated."
+        },
+        {
+          "path": "src/receipts.py",
+          "start": 1,
+          "end": 2,
+          "why": "A receipt displays the original timestamp to the buyer and never assigns the sale to an accounting period."
+        }
+      ]
+    },
+    {
+      "id": "product_options",
+      "rule": "initial_storefront_variant",
+      "category": "budget",
+      "queries": {
+        "original": "The product page sometimes opens on an option that cannot be bought. Which variant ID should it select by default, even if none can be ordered?",
+        "paraphrase": "How should a product page choose the initial variant ID from its options? Account for unavailable items and products with no purchasable variant."
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def first_option(variants):\n    return next((v[\"id\"] for v in variants if v[\"visible\"]), None)\n",
+        "src/badges.py": "def variant_badge(variant):\n    if not variant[\"visible\"]:\n        return \"Unlisted\"\n    if variant[\"on_hand\"] > 0:\n        return \"Available\"\n    return \"Check delivery options\"\n",
+        "src/storefront.py": "def default_variant_id(variants):\n    \"\"\"Select the initial product option without changing catalog order.\"\"\"\n    ready = []\n    advance = []\n    for variant in variants:\n        if not variant[\"visible\"] or variant[\"retired\"]:\n            continue\n        if variant[\"on_hand\"] > variant[\"reserved\"]:\n            ready.append(variant)\n        elif variant[\"preorder\"]:\n            advance.append(variant)\n    choices = ready or advance\n    if not choices:\n        return None\n    for option in choices:\n        if option[\"featured\"]:\n            return option[\"id\"]\n    return choices[0][\"id\"]\n",
+        "src/catalog.py": "def option_labels(variants):\n    return {v[\"id\"]: v[\"name\"].strip() for v in variants}\n\ndef variant_url(product, variant):\n    return f\"/products/{product}?variant={variant}\"\n",
+        "src/analytics.py": "def record_option_view(product_id, variant_id, source):\n    return {\n        \"event\": \"product_option_view\",\n        \"product\": product_id,\n        \"variant\": variant_id,\n        \"origin\": source,\n    }\n"
+      },
+      "gold": [
+        {
+          "path": "src/storefront.py",
+          "start": 1,
+          "end": 18,
+          "why": "The storefront selector defines eligibility, the preference for immediately available options, featured choices within a group and the fallback when neither group has a candidate."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/badges.py",
+          "start": 1,
+          "end": 6,
+          "why": "A status badge describes one listing to a shopper. It cannot compare candidate variants or decide which one to preselect."
+        },
+        {
+          "path": "src/catalog.py",
+          "start": 1,
+          "end": 2,
+          "why": "Display names are looked up by variant ID and remain available for options a buyer cannot order."
+        },
+        {
+          "path": "src/catalog.py",
+          "start": 4,
+          "end": 5,
+          "why": "The product link builder takes the selected ID as an argument and never chooses a default."
+        },
+        {
+          "path": "src/analytics.py",
+          "start": 1,
+          "end": 7,
+          "why": "Analytics records an impression once the page has selected an option. The payload has no access to competing variants."
+        }
+      ]
+    },
+    {
+      "id": "sensor_gaps",
+      "rule": "daily_series_interpolation",
+      "category": "budget",
+      "queries": {
+        "original": "The sensor chart plots missing days as zero. How should it handle gaps of one or more days?",
+        "paraphrase": "What should the daily sensor graph plot for short and long gaps? It currently drops to zero."
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def plot_values(readings):\n    return [0 if value is None else value for value in readings]\n",
+        "src/quality.py": "def missing_fraction(readings):\n    if not readings:\n        return None\n    return sum(value is None for value in readings) / len(readings)\n\ndef outlier_days(readings, low, high):\n    return [i for i, value in enumerate(readings)\n            if value is not None and not low <= value <= high]\n",
+        "src/plotting.py": "def daily_line_samples(readings):\n    \"\"\"Bridge short interior gaps while leaving outages visible.\"\"\"\n    values = list(readings)\n    cursor = 0\n    while cursor < len(values):\n        if values[cursor] is not None:\n            cursor += 1\n            continue\n        start = cursor\n        while cursor < len(values) and values[cursor] is None:\n            cursor += 1\n        gap = cursor - start\n        if start == 0 or cursor == len(values) or gap > 2:\n            continue\n        left = values[start - 1]\n        step = (values[cursor] - left) / (gap + 1)\n        for n in range(gap):\n            values[start + n] = left + step * (n + 1)\n    return values\n",
+        "src/tooltips.py": "def reading_text(value, unit):\n    if value is None:\n        return \"No observation\"\n    return f\"{value:.2f} {unit}\"\n",
+        "src/rollups.py": "def daily_average(samples):\n    valid = [x for x in samples if x is not None]\n    return sum(valid) / len(valid) if valid else None\n"
+      },
+      "gold": [
+        {
+          "path": "src/plotting.py",
+          "start": 1,
+          "end": 19,
+          "why": "The chart interpolates only short gaps bounded by observations on both sides. This implementation specifies the maximum run, intermediate values and treatment of unbounded gaps."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/quality.py",
+          "start": 1,
+          "end": 4,
+          "why": "A fraction measures overall data completeness and loses the positions of consecutive missing days."
+        },
+        {
+          "path": "src/quality.py",
+          "start": 6,
+          "end": 8,
+          "why": "This flags measurements outside configured bounds and explicitly skips the missing values in question."
+        },
+        {
+          "path": "src/tooltips.py",
+          "start": 1,
+          "end": 4,
+          "why": "Tooltip strings explain a point under the pointer. They cannot be plotted in place of numeric samples."
+        },
+        {
+          "path": "src/rollups.py",
+          "start": 1,
+          "end": 3,
+          "why": "Averaging raw samples computes a single daily observation upstream. The target receives the already aggregated sequence."
+        }
+      ]
+    },
+    {
+      "id": "section_links",
+      "rule": "document_heading_anchor_allocation",
+      "category": "budget",
+      "queries": {
+        "original": "The table of contents jumps to the wrong section when heading text repeats. How should the editor assign anchors to the ordered headings?",
+        "paraphrase": "Repeated headings in a document break links from the contents list. What anchor IDs should the editor generate for the headings in document order?"
+      },
+      "target": "src/solution.py",
+      "files": {
+        "src/solution.py": "def section_ids(headings):\n    ids = []\n    for title in headings:\n        ids.append(title.lower().replace(\" \", \"-\"))\n    return ids\n",
+        "src/outline.py": "def visible_headings(blocks, depth):\n    return [b for b in blocks if b[\"type\"] == \"heading\" and b[\"level\"] <= depth]\n\ndef heading_indent(level):\n    return max(0, level - 1) * 16\n",
+        "src/links.py": "def section_link(document_id, anchor):\n    return f\"/docs/{document_id}#{anchor}\"\n",
+        "src/editor.py": "def heading_anchors(headings):\n    \"\"\"Allocate stable fragment IDs for sections in reading order.\"\"\"\n    import re\n    import unicodedata\n\n    used = set()\n    anchors = []\n    for title in headings:\n        text = unicodedata.normalize(\"NFKC\", title).casefold()\n        stem = re.sub(r\"[^\\w]+\", \"-\", text).strip(\"-\") or \"section\"\n        candidate = stem\n        suffix = 2\n        while candidate in used:\n            candidate = f\"{stem}-{suffix}\"\n            suffix += 1\n        used.add(candidate)\n        anchors.append(candidate)\n    return anchors\n",
+        "src/navigation.py": "def current_section(offsets, scroll_y):\n    current = None\n    for anchor, top in offsets:\n        if top > scroll_y:\n            break\n        current = anchor\n    return current\n"
+      },
+      "gold": [
+        {
+          "path": "src/editor.py",
+          "start": 1,
+          "end": 18,
+          "why": "The editor normalizes each title, supplies a stem for empty results and probes for a free suffix across all earlier IDs, including those formed from literal numbered headings."
+        }
+      ],
+      "excluded": [
+        {
+          "path": "src/outline.py",
+          "start": 1,
+          "end": 2,
+          "why": "Outline filtering chooses which blocks to show before a list of heading strings is passed to the ID generator."
+        },
+        {
+          "path": "src/outline.py",
+          "start": 4,
+          "end": 5,
+          "why": "Indentation sets horizontal spacing in the contents panel and cannot distinguish two equal heading strings."
+        },
+        {
+          "path": "src/links.py",
+          "start": 1,
+          "end": 2,
+          "why": "URL assembly needs an anchor that is already unique within the document. It has no information about earlier headings."
+        },
+        {
+          "path": "src/navigation.py",
+          "start": 1,
+          "end": 7,
+          "why": "The scroll spy highlights a section by its measured position and assumes the editor has already allocated distinct anchor IDs."
+        }
+      ]
+    }
+  ]
+}

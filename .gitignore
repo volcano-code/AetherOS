@@ -18,3 +18,5 @@ runs/*.sqlite-wal
 # Private evaluation fixtures must live outside this checkout.
 evals/private/
 *.holdout.json
+evals/retrieval/**/holdout.json
+evals/retrieval/**/private/

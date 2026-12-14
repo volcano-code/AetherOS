@@ -30,6 +30,8 @@ jobs:
         run: bash scripts/verify_upstream_pin.sh
       - name: Verify the public development manifest and holdout commitment
         run: python scripts/aetheros_eval_split.py check
+      - name: Validate paired retrieval data and the v2 public commitment
+        run: python -IB scripts/aetheros_retrieval_split.py check > "$RUNNER_TEMP/retrieval-split.json"
       - name: Score public cross-file retrieval without Docker or a model
         run: python -I scripts/aetheros_retrieval.py baseline > "$RUNNER_TEMP/retrieval.json"
       - name: Run deterministic contracts
@@ -44,6 +46,7 @@ jobs:
           path: |
             ${{ runner.temp }}/release.json
             ${{ runner.temp }}/retrieval.json
+            ${{ runner.temp }}/retrieval-split.json
           if-no-files-found: warn
           retention-days: 14
 

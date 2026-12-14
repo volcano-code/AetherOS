@@ -49,6 +49,10 @@ The cloud CI workflow retains the following artifacts per workflow run:
   Hermes gitlink, individual results for 22 named regressions and a replay of
   the published development batch. It omits test diagnostics and requires a
   clean checkout. Downloading an artifact does not imply its checks passed.
+- **Retrieval split v2** — `retrieval-split.json` covers the 12 public families,
+  both questions per family, evidence budgets and the [frozen commitment](../evals/retrieval/v2/holdout.lock.json).
+  CI runs only `check`. Its `holdout_verified` is false and `scores` is null.
+  Only the isolated local host can validate private file contents.
 - **Retrieval baseline** — the same contracts artifact includes `retrieval.json`.
   It contains 40 public context comparisons scored without a model, Docker or MCP.
   [Hermes stdio verification](PHASE_1_10_RETRIEVAL_MCP.md) remains a separate
