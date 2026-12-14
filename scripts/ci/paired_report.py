@@ -55,7 +55,7 @@ def _check_trial(raw, families, dense, strategies):
         require(set(row) == set(strategies))
         for method, slot in row.items():
             require(set(slot) == {"status", "ns", "digest"})
-            if failure and method in ("D", "H"):
+            if failure and method in ("D", "H", "P", "E"):
                 require(slot == {"status": failure, "ns": [], "digest": None})
                 continue
             ns = slot["ns"]
@@ -64,7 +64,7 @@ def _check_trial(raw, families, dense, strategies):
                 require(len(ns) == worker.WARM_ROUNDS + 1)
             else:
                 require(slot["status"] in ("error", "timeout") and slot["digest"] is None)
-            if method in ("D", "H"):
+            if method in ("D", "H", "P", "E"):
                 query_calls += len(ns)
 
     model, vectors = raw["model"], raw["vectors"]
@@ -95,10 +95,15 @@ def compare_families(rows, method):
             "regressions": [family for family, delta in gains.items() if delta < 0]}
 
 
-def evaluate(raw, *, dense, scoring_ns=None):
+def evaluate(raw, *, dense, scoring_ns=None, ablation=False):
     """Recreate every ranking from observed vectors and compare the isolated worker's hash."""
     families = development()
     strategies = "SLFDH" if dense else "SLF"
+    ranker_class = Ranker
+    if ablation:
+        from scripts.ci.ablation_worker import ALL, AblationRanker
+        require(dense)
+        strategies, ranker_class = ALL, AblationRanker
     _check_trial(raw, families, dense, strategies)
     expected = set(map(bge.key, bge.PROBE)) if dense else set()
 
@@ -109,7 +114,7 @@ def evaluate(raw, *, dense, scoring_ns=None):
     rows, costs = [], []
     for index, family in enumerate(families):
         encoded = dense and "failure" not in raw["indices"][index]
-        ranker = Ranker(family["files"], family["target"], recover if encoded else None)
+        ranker = ranker_class(family["files"], family["target"], recover if encoded else None)
         for variant_index, kind in enumerate(VARIANTS):
             slots = raw["slots"][index * len(VARIANTS) + variant_index]
             query = family["queries"][kind]
@@ -119,7 +124,7 @@ def evaluate(raw, *, dense, scoring_ns=None):
                 if slot["status"] == "ok":
                     candidates = ranker.search(query, method)
                     require(worker.digest(candidates) == slot["digest"])
-                elif method in ("D", "H") and bge.key(query) in raw["vectors"]:
+                elif method in ("D", "H", "P", "E") and bge.key(query) in raw["vectors"]:
                     recover([query])
                 start = perf_counter_ns()
                 rows.append(score(family, kind, method, candidates, status=slot["status"]))
@@ -135,7 +140,7 @@ def evaluate(raw, *, dense, scoring_ns=None):
         summary[method] = summarize(subset)
         summary[method]["vs_symbol"] = compare_families(rows, method)
         elapsed = [s[method]["ns"] for s in raw["slots"] if s[method]["status"] == "ok"]
-        key = "dense" if method in ("D", "H") else "lexical"
+        key = "dense" if method in ("D", "H", "P", "E") else "lexical"
         timing[method] = {
             "index_us": percentiles(row[key] for row in raw["indices"]
                                     if key == "lexical" or "failure" not in row),

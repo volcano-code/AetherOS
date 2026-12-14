@@ -18,6 +18,7 @@ from scripts.ci.paired_bge import MODEL_FILES
 ROOT = Path(__file__).resolve().parents[2]
 WORKERS = ("scripts/ci/paired_worker.py", "scripts/ci/paired_bge.py",
            "aetheros/retrieval/index.py", "aetheros/retrieval/v2/rank.py")
+ABLATION = WORKERS + ("scripts/ci/ablation_worker.py", "aetheros/retrieval/v2/diversify.py")
 TMPFS = "rw,nosuid,noexec,nodev,size=256m,mode=1777"
 TIMEOUT = 300
 MAX_OUTPUT = 6 * 1024**2
@@ -32,10 +33,10 @@ def _file(path):
     return path
 
 
-def worker_digest() -> str:
+def worker_digest(workers=WORKERS) -> str:
     """Hash sorted repository-relative name NUL content NUL records."""
     digest = sha256()
-    for name in sorted(WORKERS):
+    for name in sorted(workers):
         digest.update(name.encode() + b"\0" + _file(ROOT / name).read_bytes() + b"\0")
     return digest.hexdigest()
 
@@ -45,9 +46,10 @@ def _digest(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def _mounts(image_id, dense, models, ollama):
-    mounts = {"/opt/runner/" + name.removeprefix("scripts/ci/"): ROOT / name for name in WORKERS}
-    meta = {"image_id": image_id, "worker_sha256": worker_digest(),
+def _mounts(image_id, dense, models, ollama, workers=WORKERS):
+    prefix = "scripts/ci/" if workers == WORKERS else ""
+    mounts = {"/opt/runner/" + name.removeprefix(prefix): ROOT / name for name in workers}
+    meta = {"image_id": image_id, "worker_sha256": worker_digest(workers),
             "ollama_sha256": None, "libraries": {}}
     if dense:
         for name, digest in MODEL_FILES.items():
@@ -131,13 +133,21 @@ def _exchange(profile, cid, payload):
                 proc.kill()
 
 
-def run(payload: bytes, *, dense: bool, image_id: str, models: Path, ollama: Path) -> tuple[bytes, dict]:
+def run(payload: bytes, *, dense: bool, image_id: str, models: Path, ollama: Path,
+        plan: str | None = None) -> tuple[bytes, dict]:
     if (type(payload) is not bytes or not payload or type(dense) is not bool
             or type(image_id) is not str or not re.fullmatch("sha256:[0-9a-f]{64}", image_id)):
         raise ValueError("expected a batch and immutable local image ID")
-    mounts, meta = _mounts(image_id, dense, models, ollama)
+    workers = WORKERS
+    if plan is not None:
+        from scripts.ci.ablation_worker import validate
+        validate(plan, dense)
+        workers = ABLATION
+    mounts, meta = _mounts(image_id, dense, models, ollama, workers)
     binds = [f"--mount=type=bind,src={src},dst={dst},readonly" for dst, src in mounts.items()]
     cmd = ["-IB", "/opt/runner/paired_worker.py"] + (["--dense"] if dense else [])
+    if plan is not None:
+        cmd = ["-IB", "/opt/runner/scripts/ci/ablation_worker.py", plan]
     name = "aetheros-paired-" + uuid4().hex
     label = "io.aetheros.run=" + name
     with TemporaryDirectory() as profile:
@@ -166,7 +176,7 @@ def run(payload: bytes, *, dense: bool, image_id: str, models: Path, ollama: Pat
             item, = parse_protocol_json(docker._control(profile, "container", "inspect", cid))
             state = item["State"]
             if (state["Status"] != "exited" or state["ExitCode"] or state["OOMKilled"]
-                    or item["RestartCount"] or meta["worker_sha256"] != worker_digest()):
+                    or item["RestartCount"] or meta["worker_sha256"] != worker_digest(workers)):
                 raise ValueError("unconfirmed paired run")
             return result, meta
         finally:

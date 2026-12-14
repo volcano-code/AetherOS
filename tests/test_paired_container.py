@@ -93,6 +93,22 @@ class PairedContainerTests(unittest.TestCase):
         self.assertEqual([cmd[0] for cmd in self.calls],
                          ["create", "container", "container", "rm", "ps"])
 
+    def test_two_arm_plan_mounts_only_ranker_modules_never_labels_or_judge(self):
+        for name in set(runner.ABLATION) - set(runner.WORKERS):
+            self.write(name, b"pass\n")
+        for plan in ("DS", "SD", "SDH", "S", "SS", "SLFDHPE"):
+            with self.assertRaises(ValueError):
+                runner.run(b"[]", dense=False, plan=plan, **self.options)
+        self.assertFalse(self.calls)
+        _, meta = runner.run(b"[]", dense=False, plan="SL", **self.options)
+        self.assertEqual(self.cmd, ["-IB", "/opt/runner/scripts/ci/ablation_worker.py", "SL"])
+        self.assertEqual(meta["worker_sha256"], runner.worker_digest(runner.ABLATION))
+        self.assertNotEqual(meta["worker_sha256"], runner.worker_digest())
+        self.assertEqual({m["Destination"] for m in self.mounts}, {
+            "/opt/runner/" + name for name in (*runner.WORKERS,
+                "scripts/ci/ablation_worker.py", "aetheros/retrieval/v2/diversify.py")
+        })
+
     def test_dense_mounts_exact_files_and_checks_each_digest(self):
         self.write("bin/ollama", b"binary")
         base = self.write("lib/ollama/libggml-base.so.0.0.0", b"base")

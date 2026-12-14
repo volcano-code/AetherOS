@@ -8,7 +8,7 @@ from aetheros.retrieval.index import Index
 from .corpus import VARIANTS
 
 
-_LIMITS = {"S": 5, "L": 5, "D": 5, "F": 10, "H": 15}
+_LIMITS = {"S": 5, "L": 5, "D": 5, "F": 10, "H": 15, "P": 15, "E": 15}
 _STATUSES = ("ok", "timeout", "error")
 
 
