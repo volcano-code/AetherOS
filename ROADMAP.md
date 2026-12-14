@@ -243,6 +243,7 @@ The checked items have offline verification using fixture completions.
 - [x] Exercise two read-only snapshot tools through the pinned Hermes MCP client. Verify server identity, transport, schema, result size, timeout, cancellation and exact dispatch.
 - [x] Reject sampling, elicitation, manifest drift and write tools in this profile. Keep the model tool registry empty.
 - [x] Establish revision-bound file/symbol/lexical retrieval with citations and compare it with the fixed-context baseline on independent tasks.
+- [x] Freeze [paired development and held-out families](docs/evidence/r2-02/README.md) for retrieval v2, with budget checks and an offline host-only split validator.
 - [ ] Evaluate embedding/hybrid retrieval and reranking only after a concrete retrieval failure or context-cost need is measured; record actual quality/cost tradeoffs.
 - [x] Test cross-owner isolation, instructions embedded in source as inert data and malformed MCP replies.
 - [ ] Measure retrieval effects on actual model proposals with separately approved usage. A general repository connector remains out of scope.

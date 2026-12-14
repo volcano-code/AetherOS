@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>公开题族浏览器 · AetherOS 跨文件检索</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f39;--deep:#103f40;--sub:#516975;--teal:#057565;--mint:#a9f1d0;--pale:#e4f6ec;--line:#d9e4e1;--base:#f2f6f5;--clay:#8c421e;--peach:#ffbd87;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.58 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;text-align:left;padding:0}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1192b8;outline-offset:2px}
+h1,h2,h3,h4,p,pre,figure{margin:0}h1,h2,h3{line-height:1.4}h1{font-size:clamp(25px,2.6vw,32px);letter-spacing:-.8px}h2{font-size:clamp(20px,1.95vw,25px);letter-spacing:-.4px;text-wrap:pretty}h3{font-size:17px}p{color:var(--sub)}small{font-size:13px}
+code,pre{font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.wrap{margin:auto;width:min(1216px,94%)}.row,.brand,.choices{display:flex;align-items:center;gap:12px}.row{justify-content:space-between}
+header{color:white;background:var(--ink)}header .row{height:58px}header small{color:#cff7e7}.brand b{font-size:20px;letter-spacing:-.6px}.brand svg{width:29px}.brand span{border-left:1px solid #53737a;padding-left:13px;color:#c4dfdf;font-size:14px}
+.intro{margin:23px auto 21px;align-items:flex-end}.intro p{font-size:14px;margin-top:5px}.choices{gap:4px;border-radius:9px;background:#e2ece9;padding:4px;flex-shrink:0}
+.choices button{border-radius:6px;padding:6px 13px;line-height:1.45;font-size:14px;font-weight:560;color:#3b5b64}
+.choices button:hover{box-shadow:inset 0 0 0 1px #6aa999}.choices button[aria-pressed=true]{color:white;background:var(--teal)}
+.layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:16px;align-items:start}
+.catalog,article{background:white;border:1px solid var(--line);border-radius:14px;min-width:0}
+.catalog{padding:14px 10px}.group+.group{margin-top:13px;padding-top:13px;border-top:1px solid #e6eeea}.group h3{font-size:13px;color:var(--sub);font-weight:550;margin:0 10px 5px}
+.group button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 11px;font-size:14px;border-radius:7px;font-weight:500}
+.group button:before{content:"";width:6px;height:6px;border-radius:50%;background:#c6d5d4}
+.group button:hover{background:#f2f7f5}.group button[aria-pressed=true]{color:#065f53;background:var(--pale);font-weight:650}
+.group button[aria-pressed=true]:before{background:var(--teal);box-shadow:0 0 0 3px #baebd6}
+.pick{display:none}#familyPick{font-size:15px;color:var(--ink);font-weight:600;border:1px solid #bbd6cf;border-radius:8px;padding:7px;background:#fff;max-width:100%;flex:1}
+.question{padding:21px 25px 20px}.question .choices{background:#eef3f1}.type{color:var(--teal);font-weight:600;font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:10px}.type code{font-size:12px;color:var(--sub);font-weight:400}
+#query{font-size:16px;color:#36505b;line-height:1.55;max-width:86ch;margin-top:11px;text-wrap:pretty}
+.spread{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.16fr) minmax(366px,1fr)}
+.evidence,.experiment{min-width:0;padding:22px 24px}
+.experiment{border-left:1px solid var(--line)}.count{font-size:13px;color:var(--sub)}
+summary{color:var(--teal);font-size:13px;font-weight:570;width:fit-content}summary:hover{text-decoration:underline;text-underline-offset:3px}
+.ref{min-width:0;margin-top:13px}.ref+.ref{margin-top:21px}.reason,.note{font-size:14px;line-height:1.7}.note{color:#244752}.reason{margin:6px 0}.ref details{margin-top:9px}
+.sourcebox{border:1px solid #d9e8e2;border-radius:8px;overflow:hidden;margin-top:10px;background:#f6f9f8}
+.filename{padding:7px 11px;display:flex;align-items:center;gap:7px;color:#185d56;background:#e6f5ed}.filename:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--teal);flex:none}
+.excerpt{padding:12px;line-height:1.66;color:#173e46}.ln{display:block;position:relative;padding-left:25px;min-height:1.66em}
+.ln:before{content:attr(data-line);position:absolute;left:-4px;color:#647e83;text-align:right;width:19px;user-select:none}
+.kw{color:#6f4398}.str{color:#905427}.hash{color:var(--sub);display:block;line-height:1.55;font-size:12px;margin:5px 0}
+#target{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}#target h3{font-size:15px}#target .filename{color:#3f5f6e;background:#e6eff2}#target .filename:before{background:#577b88}
+#target p{margin-top:7px;font-size:13px}
+.budget{background:var(--deep);color:white;border-radius:11px;padding:16px 19px}.budget h3{font-size:15px;color:#d3f5eb}.budget .row{gap:4px}
+.total{margin:5px 0 12px;font-size:14px;color:#cae5df;line-height:1.2}
+#used{font-size:34px;color:white;font-weight:610;letter-spacing:-.5px}
+#balance{color:var(--mint);font-size:15px;font-weight:630}#balance.over{color:var(--peach)}
+.bar{height:16px;background:#386464;border-radius:4px;position:relative;display:flex}
+.bar i{height:100%;position:relative}.base{background:#8ac6d6}.gold{background:var(--mint)}.add{background:var(--peach)}
+.bar .base{border-radius:4px 0 0 4px}.bar .gold{border-left:2px solid var(--deep)}.bar .add{border-radius:0 4px 4px 0}
+#cap{position:absolute;top:-4px;height:24px;width:2px;background:white;box-shadow:0 0 0 1px #14363660;transform:translateX(-1px)}
+#overrun{position:absolute;top:0;height:100%;background:repeating-linear-gradient(-50deg,#813d1e77 0 3px,transparent 3px 6px);border-radius:0 4px 4px 0}
+.key{display:flex;justify-content:space-between;color:#eefaf5;gap:4px;font-size:13px;flex-wrap:wrap;margin-top:10px}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:8px;height:8px;border-radius:2px}
+.budget p{font-size:13px;color:#d0e8e2;border-top:1px solid #39605f;margin-top:11px;padding-top:10px}
+.budget b{font-weight:600;color:white}
+.try{margin:20px auto 10px}.try button{font-weight:550;color:var(--teal);font-size:13px;padding:3px 0}.try button:hover{text-decoration:underline}
+#extras{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#extras button{font-size:13.5px;line-height:1.45;background:white;border:1px solid var(--line);border-radius:8px;padding:9px 8px 8px 30px;position:relative;font-weight:580}
+#extras button:before{content:"";position:absolute;left:10px;top:13px;width:10px;height:10px;border-radius:50%;border:1px solid #98b1b4;background:white}
+#extras small{color:var(--sub);font-size:12px;display:block;font-weight:450;padding-top:2px}
+#extras button:hover{border-color:#bd855c}#extras button[aria-pressed=true]{background:#fff3e7;border-color:#df9a65;color:var(--clay)}
+#extras button[aria-pressed=true] small{color:var(--clay)}#extras button[aria-pressed=true]:before{background:#ad5523;border-color:#ad5523;box-shadow:inset 0 0 0 2px #fff}
+#extraRef .filename{background:#fff0df;color:#804018}#extraRef .filename:before{background:#c47a39}
+#extraRef .sourcebox{border-color:#efe1cf}#extraRef .note strong{color:var(--clay)}
+.method{border-top:1px solid var(--line);padding:15px 24px;font-size:13px}.method p{margin-top:9px}.method code{color:#385a64}
+footer{padding:16px 2px 24px;color:var(--sub);font-size:13px}
+@media(max-width:1130px){
+ .layout{grid-template-columns:179px minmax(0,1fr);gap:12px}.evidence,.experiment{padding:19px 17px}
+ .intro{align-items:flex-start;flex-direction:column;gap:13px}.question{padding:19px 18px}.choices button{padding:6px 11px}
+ .spread{grid-template-columns:minmax(0,1.1fr) minmax(335px,1fr)}.budget{padding:15px}
+}
+@media(max-width:899px){
+ .layout{display:block}.catalog{display:none}.pick{display:flex;align-items:center;gap:12px;margin-bottom:13px;color:var(--sub);font-size:14px}
+ .intro{margin:18px auto 14px}.intro p{margin-top:4px}.intro .choices{width:100%;justify-content:space-between}
+ .intro .choices button{flex:1;text-align:center;white-space:nowrap}.wrap{width:min(95%,800px)}
+ .spread{grid-template-columns:minmax(0,1fr) minmax(320px,1fr)}.choices button{padding:8px}.evidence,.experiment{padding:16px 14px}
+}
+@media(max-width:699px){
+ header .row{height:49px}.brand{gap:8px}.brand svg{width:23px}.brand b{font-size:18px}.brand span{font-size:12px;padding-left:8px}header small{font-size:12px}
+ .wrap{width:94%}.intro .choices{gap:0;padding:3px}.intro .choices button{font-size:13px;padding:9px 2px}.intro p{font-size:13px;line-height:1.6}
+ .question{padding:15px}.question .row{flex-direction:column;align-items:flex-start;gap:10px}.question .choices{align-self:stretch}.question .choices button{flex:1;text-align:center}
+ .type{font-size:12px}.question h2{font-size:21px}#query{font-size:15px}.spread{display:flex;flex-direction:column}
+ .experiment{order:-1;border:0;border-bottom:1px solid var(--line)}.evidence,.experiment,.method{padding:15px}
+ .try{margin-top:13px}.try button,summary{min-height:32px;line-height:32px}.budget{padding:14px}
+ .excerpt{font-size:12.5px;padding:10px}.ln{padding-left:23px}.method summary{line-height:1.7}
+}
+@media(max-width:365px){
+ .intro .choices button{font-size:12px}.wrap{width:95%}.experiment,.evidence,.question{padding:12px}.budget{padding:12px}
+ .key{font-size:12px}.key span{gap:3px}#used{font-size:28px}.total,#balance{font-size:13px}
+ #extras button{font-size:13px;padding-left:24px}#extras button:before{left:6px}.brand span{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 28 14 4h5L6 28zm9 0 10-18 3 5-7 13Z" fill="#97e8c6"/><circle cx="25" cy="24" r="3.5" fill="#fff"/></svg><b>AetherOS</b><span>跨文件检索</span></div>
+    <small>公开开发集 v2</small>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro row">
+    <div>
+      <h1>公开题族浏览器</h1>
+      <p>12 个题族，每族两种问法。这里核对证据标注和字节预算，不展示检索排名。</p>
+    </div>
+    <div class="choices" role="group" aria-label="按题型筛选" id="filters">
+      <button data-filter="all">全部</button>
+      <button data-filter="terminology">术语差异</button>
+      <button data-filter="distractor">强干扰</button>
+      <button data-filter="dual">双证据</button>
+      <button data-filter="budget">预算压力</button>
+    </div>
+  </div>
+  <div class="layout">
+    <nav class="catalog" id="catalog" aria-label="选择题族"></nav>
+    <label class="pick">选择题族<select id="familyPick"></select></label>
+    <article aria-labelledby="familyTitle">
+      <section class="question">
+        <div class="row">
+          <div>
+            <div class="type"><span id="category"></span><code id="familyId"></code></div>
+            <h2 id="familyTitle" aria-live="polite"></h2>
+          </div>
+          <div class="choices" id="variants" role="group" aria-label="选择问法">
+            <button data-kind="original">原句</button>
+            <button data-kind="paraphrase">改写</button>
+          </div>
+        </div>
+        <p id="query" lang="en" aria-live="polite"></p>
+      </section>
+      <div class="spread">
+        <section class="evidence" aria-labelledby="goldTitle">
+          <div class="row"><h3 id="goldTitle">必要证据</h3><span class="count" id="count"></span></div>
+          <div id="goldRefs"></div>
+          <section id="target">
+            <h3>待修复的代码</h3>
+            <div id="targetSource"></div>
+            <p>目标文件随问题一起提供，计入基础开销。</p>
+          </section>
+        </section>
+        <section class="experiment" aria-label="模拟预算压力">
+          <div class="budget">
+            <h3>上下文预算</h3>
+            <div class="row total" aria-live="polite" aria-atomic="true">
+              <span><strong id="used"></strong> / <span id="limit"></span> 字节</span>
+              <span id="balance"></span>
+            </div>
+            <div class="bar" aria-hidden="true">
+              <i class="base"></i><i class="gold"></i><i class="add"></i>
+              <span id="overrun"></span><span id="cap"></span>
+            </div>
+            <div class="key">
+              <span><i class="base"></i>基础 <span id="base"></span></span>
+              <span><i class="gold"></i>必要 +<span id="delta"></span></span>
+              <span><i class="add"></i>干扰 +<span id="cost"></span></span>
+            </div>
+            <p>只加必要证据共 <b id="needed"></b> 字节，还能用 <b id="left"></b> 字节。</p>
+          </div>
+          <div class="row try"><h3>模拟加入一条干扰项</h3><button id="clear">移除干扰</button></div>
+          <div id="extras" role="group" aria-label="切换干扰项"></div>
+          <div id="extraRef" class="ref" aria-live="polite"></div>
+        </section>
+      </div>
+      <details class="method">
+        <summary>查看预算算法和数据来源</summary>
+        <p>基础开销包含当前英文问题、目标路径、目标源码和空引用列表。先放入全部必要证据，再尝试追加一条干扰项。白线表示预算上限，斜线表示超出的部分。切换问法时，代码快照和标注保持不变。</p>
+        <p>按 v1 的紧凑 JSON 格式计 UTF-8 字节，包含引用路径、起止行、源码和校验信息。中文解读和标注理由不计入预算。超限时仍展示尝试加入后的总量，方便比较。这里没有运行检索器或模型。</p>
+        <p>公开题集 <code>evals/retrieval/v2/development.json</code></p>
+        <code class="hash" id="digest"></code>
+        <p>当前代码快照</p>
+        <code class="hash" id="revision"></code>
+      </details>
+    </article>
+  </div>
+  <footer>点击引用下方的“标注原文与校验值”可核对英文理由。文件行号从 1 开始，包含首尾两行。</footer>
+</main>
+<script type="application/json" id="dataset">{"limit":1200,"sha256":"8459be647a27d56c1f31ee331dc1a2b453611dd3b359cf958e9bbb1ad4376520","families":[{"id":"withdrawn_orders","category":"terminology","short":"买家取消订单","title":"怎样找全买家主动取消的订单？","queries":{"original":"Which order IDs belong in the report of purchases called off at the request of the shopper? Our reason filter misses some.","paraphrase":"The export of orders that customers asked to cancel is incomplete. How should it pick the IDs from the recorded reasons?"},"target":"src/solution.py","source":"def shopper_reversals(orders):\n    return [row[\"id\"] for row in orders if row[\"reason\"] == \"customer\"]\n","revision":"ecbbba61008f7fb0d63a3798d7b0f7bf8500fd6dd898c8321650b0ff305f73dd","gold":[{"path":"src/voids.py","start":2,"end":2,"revision":"ecbbba61008f7fb0d63a3798d7b0f7bf8500fd6dd898c8321650b0ff305f73dd","sha256":"8f00c9e9dbba65a1ef21fdff7404942592cc2b55290724c08db153671ac9c759","text":"BUYER_REQUEST_CODES = {\"B03\", \"B17\", \"B20\"}","label":"买家取消原因","detail":"订单里记录的是原因代码。B03、B17 和 B20 都表示买家要求取消，应按这组代码筛选订单。","why":"These are the recorded void reasons that attribute the decision to the buyer, which is the inclusion criterion for each order ID."}],"excluded":[{"path":"src/disputes.py","start":1,"end":1,"revision":"ecbbba61008f7fb0d63a3798d7b0f7bf8500fd6dd898c8321650b0ff305f73dd","sha256":"7fb9946a02fba21eefe20396587f6d791f648f0c0f3f9e891c86cb7c853bd81a","text":"CHARGEBACK_REASONS = {\"P02\", \"P11\"}","label":"支付争议","detail":"支付机构标记的争议扣款和买家主动取消订单是两类事件。","why":"The payment processor flags contested charges separately from voluntary order withdrawals."},{"path":"src/disputes.py","start":3,"end":4,"revision":"ecbbba61008f7fb0d63a3798d7b0f7bf8500fd6dd898c8321650b0ff305f73dd","sha256":"d3a12eb3b22f250e65152579ae6fe9558c0102b5386d038493152b7ce381ae2f","text":"def dispute_total(claims):\n    return sum(item[\"amount\"] for item in claims)","label":"争议金额","detail":"汇总争议金额无法判断是谁取消了订单。","why":"Adding the value of disputes cannot identify who asked to void a sale."},{"path":"src/voids.py","start":1,"end":1,"revision":"ecbbba61008f7fb0d63a3798d7b0f7bf8500fd6dd898c8321650b0ff305f73dd","sha256":"7e728ce382dd52ab9ee554e6bba0a84220c402d36b61d7db77b8bc94143a1b79","text":"MERCHANT_REQUEST_CODES = {\"M21\", \"M22\"}","label":"商家取消原因","detail":"这组代码也对应取消订单，但发起方是商家。","why":"The seller initiated these voids, so their codes describe the opposite party."},{"path":"src/exports.py","start":1,"end":2,"revision":"ecbbba61008f7fb0d63a3798d7b0f7bf8500fd6dd898c8321650b0ff305f73dd","sha256":"5b542d92e5f6457247bacce7f106316d7b4e741608d1f998595fc44ca266666b","text":"def purchase_reference(order_id):\n    return f\"Sale #{order_id:08d}\"","label":"订单编号格式","detail":"订单入选后才需要补零和加前缀，这里没有筛选条件。","why":"This adds a printable prefix and padding to an ID after the report has selected the orders."}],"contexts":{"original":{"base_bytes":299,"gold_bytes":553,"overflow_pairs":0,"pairs":[801,841,802,832]},"paraphrase":{"base_bytes":297,"gold_bytes":551,"overflow_pairs":0,"pairs":[799,839,800,830]}}},{"id":"completed_discussions","category":"terminology","short":"讨论重回待办","title":"哪些操作会让已完成的讨论重回待办？","queries":{"original":"A finished conversation in the editor keeps coming back to my to-do list. Which later actions should make it unfinished again?","paraphrase":"Too many discussions marked done go back to the work queue. Which new activity on a document should reactivate a discussion?"},"target":"src/solution.py","source":"def still_done(activity):\n    for event in activity:\n        if event[\"kind\"] != \"view\":\n            return False\n    return True\n","revision":"56eea403be50cc42b93effac808060b34f5e65a425878f6baba21fb3618a45c3","gold":[{"path":"src/annotations.py","start":1,"end":4,"revision":"56eea403be50cc42b93effac808060b34f5e65a425878f6baba21fb3618a45c3","sha256":"27464afa315b8c442db705351ab3f7d32dcfe6135751095b26ea99974d5d98cd","text":"def invalidates_resolution(event):\n    return event[\"kind\"] == \"reopen\" or (\n        event[\"kind\"] == \"reply\" and event[\"actor_type\"] == \"person\"\n    )","label":"取消完成状态","detail":"只有明确重开讨论或真人回复才会撤销完成状态。仅凭文档发生过变化就重开，会误判其他活动。","why":"The resolution is invalidated only by an explicit reopening or a human reply. This predicate distinguishes those events from incidental activity."}],"excluded":[{"path":"src/inbox.py","start":1,"end":2,"revision":"56eea403be50cc42b93effac808060b34f5e65a425878f6baba21fb3618a45c3","sha256":"ccc9e13df0e4cd7176e041415ba36d6e3f12a7745a7fb22e34ba80776c7b9a58","text":"def unread_count(messages, last_seen):\n    return sum(item[\"time\"] > last_seen for item in messages)","label":"未读计数","detail":"每位读者的上次访问时间不同。讨论完成后，也可能还有人没读过消息。","why":"Unread messages reflect a particular reader’s last visit and can accumulate even on completed conversations."},{"path":"src/annotations.py","start":6,"end":7,"revision":"56eea403be50cc42b93effac808060b34f5e65a425878f6baba21fb3618a45c3","sha256":"ac5a541fce41d7fc50080417903146d0cc8075e728cbb344ebc3a8b8529065d6","text":"def orphaned(anchor, blocks):\n    return anchor[\"block_id\"] not in blocks","label":"文本定位","detail":"锚点丢失会影响讨论显示在哪里，无法说明讨论是否完成。","why":"A missing text anchor determines where a thread can be displayed, regardless of whether its work is finished."},{"path":"src/mentions.py","start":1,"end":2,"revision":"56eea403be50cc42b93effac808060b34f5e65a425878f6baba21fb3618a45c3","sha256":"142f84298f8c4321cf8a1e0fd7fe47d7239c23222f6939779827e910d241c8ec","text":"def should_notify(event, user):\n    return user in event.get(\"mentions\", ()) and event[\"actor\"] != user","label":"提及提醒","detail":"提及提醒面向个人，讨论是否完成则是所有人共享的状态。","why":"Mention alerts are personal notifications and do not change the shared completion state."},{"path":"src/history.py","start":1,"end":1,"revision":"56eea403be50cc42b93effac808060b34f5e65a425878f6baba21fb3618a45c3","sha256":"015231b55c4d1aebc6fe0e4e22ad5b5c5ca70b399e0573d18ec15a8954b9a3d7","text":"ACTIVITY_ICONS = {\"view\": \"eye\", \"edit\": \"pencil\", \"reply\": \"bubble\"}","label":"活动图标","detail":"图标表只决定事件的显示样式，没有定义事件对讨论的影响。","why":"The activity log assigns artwork to events without prescribing their effects on a discussion."}],"contexts":{"original":{"base_bytes":331,"gold_bytes":708,"overflow_pairs":0,"pairs":[1017,996,1025,997]},"paraphrase":{"base_bytes":329,"gold_bytes":706,"overflow_pairs":0,"pairs":[1015,994,1023,995]}}},{"id":"daily_audience","category":"terminology","short":"跨设备访客去重","title":"同一人换浏览器，日访客数该怎么算？","queries":{"original":"Our daily reach chart treats each browser as a different person. How should it count distinct signed-in visitors and guests?","paraphrase":"People using multiple browsers inflate the daily audience figure. What identifies a unique visitor for members and anonymous traffic?"},"target":"src/solution.py","source":"def audience_size(visits):\n    return len({visit[\"browser\"] for visit in visits})\n","revision":"d70e6978c5fa8f5f82bebcbc4cf2e64145dc54be464cd19e1a033cf0359f171b","gold":[{"path":"src/deduplication.py","start":1,"end":4,"revision":"d70e6978c5fa8f5f82bebcbc4cf2e64145dc54be464cd19e1a033cf0359f171b","sha256":"80acc1ffadd60f3eab1c06b198a10323936468d87aac65a5bae413d647d2ef5e","text":"def viewer_key(hit):\n    if hit.get(\"account_id\") is not None:\n        return (\"account\", hit[\"account_id\"])\n    return (\"device\", hit[\"device_id\"])","label":"访客去重键","detail":"登录用户按账号去重，访客按设备去重。键中保留类型，账号和设备即使编号相同也不会被合并。","why":"The two tagged identifiers merge a member’s activity across browsers while keeping anonymous devices distinct from accounts with the same numeric ID."}],"excluded":[{"path":"src/sessions.py","start":1,"end":2,"revision":"d70e6978c5fa8f5f82bebcbc4cf2e64145dc54be464cd19e1a033cf0359f171b","sha256":"3601a8ed1ca4ae9cb992d8e7168c0b69c8df0e246ead7bec48743193f75c5048","text":"def session_key(hit):\n    return hit[\"browser\"], hit[\"session_start\"]","label":"会话标识","detail":"一个人可以发起多次会话，按会话统计会重复计数。","why":"A session splits the same person across visits and therefore measures a different unit of traffic."},{"path":"src/profiles.py","start":1,"end":2,"revision":"d70e6978c5fa8f5f82bebcbc4cf2e64145dc54be464cd19e1a033cf0359f171b","sha256":"20e7aa10fde34297e9e512b990403885bb02818055ad326ae09cd11a128cfac1","text":"def display_name(profile):\n    return profile.get(\"nickname\") or \"Guest\"","label":"访客昵称","detail":"不同账号的昵称可能相同，未登录的访客还会共用一个默认名称。","why":"A public nickname may be shared by unrelated accounts, and the fallback groups every guest under one label."},{"path":"src/profiles.py","start":4,"end":5,"revision":"d70e6978c5fa8f5f82bebcbc4cf2e64145dc54be464cd19e1a033cf0359f171b","sha256":"99b4a0bc4dd46669cdc2b257f094c4754c2fe6cfdf66c417db0be9f8beda9dc1","text":"def has_avatar(profile):\n    return bool(profile.get(\"photo\"))","label":"头像状态","detail":"有没有头像无法判断两次访问是否来自同一人。","why":"A picture is optional profile decoration and carries no rule for matching visits."},{"path":"src/pages.py","start":1,"end":2,"revision":"d70e6978c5fa8f5f82bebcbc4cf2e64145dc54be464cd19e1a033cf0359f171b","sha256":"020d54bfbd351b847d638cea987f5a7b8fcfb7546b249a0e5c4e31c24024cdc1","text":"def canonical_route(url):\n    return url.partition(\"?\")[0]","label":"页面地址","detail":"去掉查询参数只能合并同一页面的访问地址，仍然不知道谁访问了页面。","why":"Removing query strings combines views of the same page, independent of who viewed it."}],"contexts":{"original":{"base_bytes":276,"gold_bytes":650,"overflow_pairs":0,"pairs":[933,936,924,917]},"paraphrase":{"base_bytes":285,"gold_bytes":659,"overflow_pairs":0,"pairs":[942,945,933,926]}}},{"id":"wishlist_sync","category":"distractor","short":"心愿单同步冲突","title":"心愿单离线编辑后，同一件商品保留哪版？","queries":{"original":"Wishlist sync duplicates products after offline edits. How should we merge the saved and local wishlist items, including conflicts?","paraphrase":"After reconnecting, the same product can appear twice on my wishlist. How should local changes and saved versions combine into one list?"},"target":"src/solution.py","source":"def sync_wishlist(saved, local):\n    combined = list(saved)\n    combined.extend(local)\n    return combined\n","revision":"97f98b4513e6e4695c6b88e93e573536b72f78166d0e66fa7de4e938aa9af43d","gold":[{"path":"src/favorites.py","start":1,"end":7,"revision":"97f98b4513e6e4695c6b88e93e573536b72f78166d0e66fa7de4e938aa9af43d","sha256":"a7c94626780eeda0afb2672276b9e235f8bd84d35e5113203f22f43b33b1befc","text":"def reconcile_products(saved, local):\n    winners = {}\n    for item in [*saved, *local]:\n        sku = item[\"sku\"]\n        if sku not in winners or item[\"modified\"] >= winners[sku][\"modified\"]:\n            winners[sku] = item\n    return list(winners.values())","label":"按商品合并","detail":"每个 SKU 保留最近修改的版本，时间相同则本地版本优先。字典维持商品第一次出现的顺序。","why":"The product merge uses SKU as identity, retains the most recent edit and gives local changes the tie. Dictionary order preserves first appearance."}],"excluded":[{"path":"src/wishlist_sync.py","start":1,"end":3,"revision":"97f98b4513e6e4695c6b88e93e573536b72f78166d0e66fa7de4e938aa9af43d","sha256":"70a6a577b0227b58c0d7dab124cea41daebd3accf04c2732cb3edf50f718b1a5","text":"def merge_wishlist_tags(saved, local):\n    \"\"\"Combine wishlist tags after offline edits.\"\"\"\n    return sorted(set(saved) | set(local))","label":"合并标签","detail":"集合并集适合标签字符串，无法比较同一商品的多个版本及其修改时间。","why":"The tag union compares entire hashable values and has no rule for choosing among product records with the same SKU."},{"path":"src/wishlist_sync.py","start":5,"end":6,"revision":"97f98b4513e6e4695c6b88e93e573536b72f78166d0e66fa7de4e938aa9af43d","sha256":"cfa3c3a55bc90eb8c716c933403542f6decebfc0299d9a288cdfb93bcf2df25a","text":"def wishlist_sync_status(local_edits):\n    return \"Pending\" if local_edits else \"Up to date\"","label":"同步状态","detail":"状态提示只看是否有待上传的修改，未比较本地和已保存的商品。","why":"The status widget checks for unsent edits without comparing saved and local product records."},{"path":"src/wishlist_items.py","start":1,"end":2,"revision":"97f98b4513e6e4695c6b88e93e573536b72f78166d0e66fa7de4e938aa9af43d","sha256":"7ab1fb8dea998a758fff4d9d40b2eb226b5928d3d9dbb5a74816e25e5510dd11","text":"def wishlist_item_title(product):\n    return product[\"name\"].strip() or product[\"sku\"]","label":"商品标题","detail":"格式化标题只涉及一条商品记录，无法裁定冲突。","why":"Formatting an individual item’s title cannot determine which copy of that item survives a conflict."},{"path":"src/offline.py","start":1,"end":2,"revision":"97f98b4513e6e4695c6b88e93e573536b72f78166d0e66fa7de4e938aa9af43d","sha256":"c7ac4b701b03508fd056d69643c4f2d58877b15dd11eb90077a246ec05a41e1c","text":"def local_wishlist_edits(records, last_sync):\n    return [item for item in records if item[\"modified\"] > last_sync]","label":"待上传的修改","detail":"这段代码按上次同步时间选出要上传的记录。目标函数已经拿到两批记录，还需要合并。","why":"Selecting a batch for upload compares against the last sync time. The target already receives both batches and must resolve competing items."}],"contexts":{"original":{"base_bytes":308,"gold_bytes":788,"overflow_pairs":0,"pairs":[1144,1099,1094,1114]},"paraphrase":{"base_bytes":313,"gold_bytes":793,"overflow_pairs":0,"pairs":[1149,1104,1099,1119]}}},{"id":"player_captions","category":"distractor","short":"视频默认字幕","title":"视频开始播放时，该选哪条字幕？","queries":{"original":"The web video player opens with the wrong caption track. How should it choose the initial track ID for the viewer’s locale?","paraphrase":"When a video starts on the web, which caption track ID should the player pick from the available tracks for my language setting?"},"target":"src/solution.py","source":"def initial_caption(locale, tracks):\n    if not tracks:\n        return None\n    return tracks[0][\"id\"]\n","revision":"c57d15a1aaed270a2082b21ef9bf1fedf0d346d2c1849353329aeb11c836b139","gold":[{"path":"src/subtitles.py","start":1,"end":6,"revision":"c57d15a1aaed270a2082b21ef9bf1fedf0d346d2c1849353329aeb11c836b139","sha256":"267a744314b5cd449de792bca6207cfc6b51ca6ec4d898782d588dfd32ff59f1","text":"def preferred_subtitle(locale, tracks):\n    for wanted in (locale, locale.split(\"-\")[0]):\n        for track in tracks:\n            if track[\"locale\"] == wanted:\n                return track[\"id\"]\n    return next((t[\"id\"] for t in tracks if t.get(\"default\")), None)","label":"字幕选择顺序","detail":"先匹配完整的语言地区代码，再匹配基础语言。两次都没有命中时，选默认字幕轨。若没有默认轨，就不选字幕。","why":"This selector tries the full locale and then its base language, with the designated default or no selection if both lookups fail."}],"excluded":[{"path":"src/video_player.py","start":1,"end":3,"revision":"c57d15a1aaed270a2082b21ef9bf1fedf0d346d2c1849353329aeb11c836b139","sha256":"da108582808ce7c81a78ac607c293136815e307f582c3848497e35f7e1872d7f","text":"def initial_audio_track_id(locale, tracks):\n    \"\"\"Choose the web video player's initial audio track.\"\"\"\n    return next((t[\"id\"] for t in tracks if t[\"locale\"] == locale), tracks[0][\"id\"])","label":"选择初始音轨","detail":"这段代码选择的是音轨。把它的兜底规则用在字幕上，可能直接选中第一条字幕，显示错误的语言。","why":"The player selects spoken audio independently. Its first-track fallback can turn on captions in the wrong language."},{"path":"src/captions.py","start":1,"end":2,"revision":"c57d15a1aaed270a2082b21ef9bf1fedf0d346d2c1849353329aeb11c836b139","sha256":"2c24e8728f686a13fe4fbc4dd4edcca77c47b6035c17cf7a509621f4b1150c82","text":"def caption_track_label(track):\n    return track[\"language_name\"] + (\" (CC)\" if track[\"cc\"] else \"\")","label":"生成字幕标签","detail":"这里给已选字幕的语言名称加上辅助功能标记，未判断该选哪个轨道。","why":"The caption label decorates a language name with an accessibility marker after the track has been chosen."},{"path":"src/captions.py","start":4,"end":5,"revision":"c57d15a1aaed270a2082b21ef9bf1fedf0d346d2c1849353329aeb11c836b139","sha256":"67d25a526da9ce6eedef9dfb0e30c8149f1cbaf91daab93c363b6b68fd22a03b","text":"def caption_track_menu_ids(tracks):\n    return [t[\"id\"] for t in sorted(tracks, key=lambda t: t[\"language_name\"])]","label":"排序字幕菜单","detail":"按语言名称排列菜单方便浏览，却无法按用户的语言设置选择初始字幕。","why":"Alphabetical menu order controls browsing of all caption tracks and cannot choose the startup track for a locale."},{"path":"src/telemetry.py","start":1,"end":2,"revision":"c57d15a1aaed270a2082b21ef9bf1fedf0d346d2c1849353329aeb11c836b139","sha256":"c975933228a66ce70dd8df7245aff44dcb2f1ab468ebaeacc3e2d228131f34ef","text":"def video_caption_change(video_id, track_id):\n    return {\"video\": video_id, \"caption_track\": track_id, \"event\": \"changed\"}","label":"记录字幕切换","detail":"统计事件发生在用户切换字幕之后。函数接收已选轨道的 ID，不负责选择。","why":"The tracking payload records a user’s later caption change and takes an already selected ID as input."}],"contexts":{"original":{"base_bytes":300,"gold_bytes":788,"overflow_pairs":1,"pairs":[1204,1106,1116,1130]},"paraphrase":{"base_bytes":303,"gold_bytes":791,"overflow_pairs":1,"pairs":[1207,1109,1119,1133]}}},{"id":"funnel_entries","category":"distractor","short":"结账重试计数","title":"顾客反复结账，哪条事件算首次进入？","queries":{"original":"The checkout funnel chart overcounts entries when people retry. Which event rows qualify as an entry to the checkout funnel?","paraphrase":"Repeated attempts inflate the entry count in our checkout funnel report. What makes a row a valid start of checkout for this metric?"},"target":"src/solution.py","source":"def count_entries(events):\n    return sum(row[\"event\"] == \"checkout\" for row in events)\n","revision":"bef0178584d682561cbf12f957a5eebef8d7f48a602167ff4aa6e6785112622a","gold":[{"path":"src/journeys.py","start":1,"end":3,"revision":"bef0178584d682561cbf12f957a5eebef8d7f48a602167ff4aa6e6785112622a","sha256":"559d2102534388bb0464f5a22658f9cba74e35f5b6a02771028fb7d6a65554f5","text":"def begins_conversion(row):\n    return (row[\"event\"] == \"checkout\" and row[\"step\"] == \"address\"\n            and row[\"attempt\"] == 1 and row[\"mode\"] == \"live\")","label":"首次结账入口","detail":"只统计正式环境中第一次尝试结账时的地址步骤。事件、步骤、尝试次数和环境四个条件缺一不可。","why":"This predicate identifies the live address step of the initial checkout attempt. It supplies all conditions for counting a funnel start."}],"excluded":[{"path":"src/checkout_funnel.py","start":1,"end":2,"revision":"bef0178584d682561cbf12f957a5eebef8d7f48a602167ff4aa6e6785112622a","sha256":"5b7599bfb2444d5602641d9beff219e7018116f2cc377836f9770fb92f476793","text":"def checkout_funnel_entry_label(count):\n    return f\"Checkout funnel entries ({count})\"","label":"漏斗图表标签","detail":"标签直接展示已算好的次数，未判断哪条事件应当计入。","why":"The chart label interpolates a finished count and does not test any event row."},{"path":"src/checkout_funnel.py","start":4,"end":5,"revision":"bef0178584d682561cbf12f957a5eebef8d7f48a602167ff4aa6e6785112622a","sha256":"50995e0d3d79d6821eaa78867f162ae275f41ce61f83d1513cb48aa0a2e6fbbf","text":"def checkout_funnel_retry_count(rows):\n    return sum(r[\"event\"] == \"checkout\" and r[\"attempt\"] > 1 for r in rows)","label":"统计重试","detail":"排除重试后仍会留下无关事件和首次尝试中的其他步骤。","why":"The retry metric includes every repeated checkout step. Its complement would include unrelated events and later steps of the first attempt."},{"path":"src/entry_pages.py","start":1,"end":2,"revision":"bef0178584d682561cbf12f957a5eebef8d7f48a602167ff4aa6e6785112622a","sha256":"a1541e00bfe0853e637a2a49003ed9ab3127095448853fc0f9207d5566d1843a","text":"def checkout_entry_page(visit):\n    return visit[\"landing_url\"].startswith(\"/checkout/\")","label":"落地页识别","detail":"从结账网址进入站点描述的是访问来源，用户也可能从购买流程中途进入。","why":"Landing directly on a checkout URL describes acquisition traffic, which can enter the site midway through a purchase."},{"path":"src/reports.py","start":1,"end":2,"revision":"bef0178584d682561cbf12f957a5eebef8d7f48a602167ff4aa6e6785112622a","sha256":"ba364add2fed826183c566c47e63c94b563b718e295a942f157ae090be60cc32","text":"def checkout_funnel_completion_rate(entries, purchases):\n    return purchases / entries if entries else None","label":"计算转化率","detail":"计算转化率时已经知道分母，无法用它反推哪些事件应该进入分母。","why":"The conversion rate consumes an existing denominator and cannot decide which events belong in that denominator."}],"contexts":{"original":{"base_bytes":284,"gold_bytes":666,"overflow_pairs":0,"pairs":[972,1003,971,983]},"paraphrase":{"base_bytes":292,"gold_bytes":674,"overflow_pairs":0,"pairs":[980,1011,979,991]}}},{"id":"comment_digest","category":"dual","short":"订阅评论摘要","title":"订阅摘要该选哪些评论，又该怎样截取？","queries":{"original":"The document digest includes irrelevant comments and shows raw text. Which comments belong in a subscriber’s list and how should each excerpt read?","paraphrase":"Fix the list of comments in each reader’s document digest. It picks the wrong comments for that reader and formats the individual excerpts incorrectly."},"target":"src/solution.py","source":"def digest(notes, user):\n    lines = []\n    for note in notes:\n        if note[\"author\"] != user:\n            lines.append(note[\"body\"])\n    return lines\n","revision":"9721ae4410ed0f7ef265b7f88d0a9880b28e6c196c739e63f01aa588d155cc0b","gold":[{"path":"src/subscriptions.py","start":1,"end":2,"revision":"9721ae4410ed0f7ef265b7f88d0a9880b28e6c196c739e63f01aa588d155cc0b","sha256":"51670b4ea128e01235026120010013ceb9dbec3fb41876eef1df9f9994660aeb","text":"def includes_comment(note, user):\n    return user in note[\"mentions\"] and note[\"author\"] != user and not note[\"resolved\"]","label":"筛选评论","detail":"只选他人发出、提到收件人且尚未解决的评论。仅调整格式仍会混入无关评论。","why":"Only unresolved mentions from someone else qualify for the recipient. Formatting the body alone would still include unwanted comments."},{"path":"src/snippets.py","start":1,"end":3,"revision":"9721ae4410ed0f7ef265b7f88d0a9880b28e6c196c739e63f01aa588d155cc0b","sha256":"a27d935eb9aace178d33c714005a7412c9eec5c2f234af5fe6a44437451a6705","text":"def comment_excerpt(note):\n    text = \" \".join(note[\"body\"].split())\n    return text if len(text) \u003c= 80 else text[:79] + \"…\"","label":"生成摘录","detail":"把连续空白合并为空格。超过 80 个字符时，保留前 79 个字符并加省略号。筛选收件人无法替代这一步。","why":"The per-comment renderer collapses whitespace and caps the excerpt with an ellipsis. Recipient selection leaves the text unchanged."}],"excluded":[{"path":"src/mail.py","start":1,"end":2,"revision":"9721ae4410ed0f7ef265b7f88d0a9880b28e6c196c739e63f01aa588d155cc0b","sha256":"526aa353025bd378ac8ed042c002e8ac703d0f676d5dfc77e54ad75abe4745a1","text":"def digest_subject(document):\n    return f\"New activity in {document}\"","label":"邮件主题","detail":"文档名在邮件主题里只出现一次，和各条评论的摘录无关。","why":"The subject names the document once per message, outside the list of individual comments."},{"path":"src/mail.py","start":4,"end":5,"revision":"9721ae4410ed0f7ef265b7f88d0a9880b28e6c196c739e63f01aa588d155cc0b","sha256":"724ad0f75802dc28ac778bd66c51c68634602b06647fd2803f2d67e3ccbb14a7","text":"def unsubscribe_footer(name):\n    return f\"Manage updates for {name} in settings.\"","label":"退订页脚","detail":"退订说明放在邮件末尾，不属于任何一条评论。","why":"The unsubscribe text belongs at the end of the email and never appears in the excerpts."},{"path":"src/editor.py","start":1,"end":2,"revision":"9721ae4410ed0f7ef265b7f88d0a9880b28e6c196c739e63f01aa588d155cc0b","sha256":"0da97a69c58cfe53ad156f7fd9ea48d9a9008c116c56b767fcaecbd7ddc61647","text":"def comment_link(note):\n    return \"#comment-\" + str(note[\"id\"])","label":"评论定位链接","detail":"编辑器用链接滚动到评论位置，摘要只需要文本摘录。","why":"The editor uses the fragment to scroll to a comment. The digest function returns only the text excerpts."}],"contexts":{"original":{"base_bytes":379,"gold_bytes":1063,"overflow_pairs":3,"pairs":[1341,1353,1339]},"paraphrase":{"base_bytes":383,"gold_bytes":1067,"overflow_pairs":3,"pairs":[1345,1357,1343]}}},{"id":"gallery_arrows","category":"dual","short":"相册方向键","title":"相册方向键怎样兼顾阅读方向和首尾边界？","queries":{"original":"The gallery cursor moves the wrong way with horizontal arrow keys in some reading directions and mishandles the ends. How should the index change?","paraphrase":"How should Left and Right move the selected photo in both left-to-right and right-to-left galleries, including at either edge?"},"target":"src/solution.py","source":"def advance(index, key, count, rtl):\n    delta = 1 if key == \"ArrowRight\" else -1\n    return min(count - 1, max(0, index + delta))\n","revision":"2894a3668bfa9b0a38bc263055212cd1917bcae9b4cb2bf0b98f5289af2d7aa4","gold":[{"path":"src/carousel.py","start":1,"end":2,"revision":"2894a3668bfa9b0a38bc263055212cd1917bcae9b4cb2bf0b98f5289af2d7aa4","sha256":"59eeb707c9c307434cfe3d22439461559ba12ba3c58178c49298ea625569d92d","text":"def gallery_index(position, count):\n    return position % count if count else None","label":"处理边界","detail":"超出首尾时循环到另一端，空相册返回空值。这一步需要先知道候选位置。","why":"The carousel wraps candidate positions at each boundary and defines the empty result independently of which direction the arrow represents."},{"path":"src/keymap.py","start":1,"end":3,"revision":"2894a3668bfa9b0a38bc263055212cd1917bcae9b4cb2bf0b98f5289af2d7aa4","sha256":"7e0f0989c65468c08825104e58d50885f236415275b3148dee7e5351f3c80eaf","text":"def horizontal_step(key, rtl):\n    step = {\"ArrowRight\": 1, \"ArrowLeft\": -1}[key]\n    return -step if rtl else step","label":"转换方向","detail":"在从右向左阅读的相册中，左右键对应的步长要反转。处理边界的函数本身没有按键信息。","why":"The key mapping reverses movement for right-to-left reading. A boundary function alone cannot map either physical key to a signed step."}],"excluded":[{"path":"src/gestures.py","start":1,"end":2,"revision":"2894a3668bfa9b0a38bc263055212cd1917bcae9b4cb2bf0b98f5289af2d7aa4","sha256":"d7dca505757fb66f39cf62da3ceeba1f1442b61c772b51b665e4eb6c0bfb8b35","text":"def swipe_distance(start, end):\n    return end[\"x\"] - start[\"x\"]","label":"触摸滑动距离","detail":"滑动距离来自触摸坐标，键盘处理函数接收的是离散的方向键。","why":"A touch gesture supplies pixel coordinates, whereas the keyboard handler receives a discrete arrow key."},{"path":"src/carousel.py","start":4,"end":5,"revision":"2894a3668bfa9b0a38bc263055212cd1917bcae9b4cb2bf0b98f5289af2d7aa4","sha256":"dc2b58c473aeac55da21894bf4e562f67c40e1e61f15efb85a72b581d293eac1","text":"def page_count(count, per_page):\n    return (count + per_page - 1) // per_page","label":"计算页数","detail":"页数取决于每页放几张照片，无法决定当前照片的索引。","why":"The number of pages depends on layout capacity and does not constrain a single photo index."},{"path":"src/labels.py","start":1,"end":2,"revision":"2894a3668bfa9b0a38bc263055212cd1917bcae9b4cb2bf0b98f5289af2d7aa4","sha256":"1152769570a495b6f08699a5e391a8d00c42c625f629ed8692a85fbee7b68356","text":"def selected_photo_text(index, count):\n    return f\"Photo {index + 1} of {count}\"","label":"朗读选中位置","detail":"屏幕阅读器朗读的是已经选中的位置，这段代码不会切换照片。","why":"The one-based announcement describes an existing selection for screen readers without moving it."}],"contexts":{"original":{"base_bytes":348,"gold_bytes":967,"overflow_pairs":3,"pairs":[1245,1255,1258]},"paraphrase":{"base_bytes":328,"gold_bytes":947,"overflow_pairs":3,"pairs":[1225,1235,1238]}}},{"id":"retail_weeks","category":"dual","short":"跨日销售归周","title":"接近午夜的销售额该记入哪一周？","queries":{"original":"Sales near midnight appear in the wrong weekly bucket. For a purchase timestamp in UTC, which business clock and week boundary set the bucket date?","paraphrase":"How should weekly sales reports get the start date of the retail week from a UTC purchase time? Check both the local time rule and the first weekday."},"target":"src/solution.py","source":"def reporting_week(stamp):\n    from datetime import timedelta\n    day = stamp.date()\n    return day - timedelta(days=day.weekday())\n","revision":"e1088c832fa5ec0e8a160c147b2ac171884950f9e8e35e58513af1e428805165","gold":[{"path":"src/calendar.py","start":1,"end":1,"revision":"e1088c832fa5ec0e8a160c147b2ac171884950f9e8e35e58513af1e428805165","sha256":"5b56ae777decdeb0ad96f067996106cc4d184f7247a377087688025aa67709ec","text":"SALES_WEEK_START = 5  # datetime.weekday() convention","label":"确定每周首日","detail":"按 Python 的星期编号，5 代表星期六。拿到营业日期后，还要用这个起点才能确定销售周。","why":"The weekday number establishes Saturday as the start of the sales week. Converting to the local day does not specify where the week begins."},{"path":"src/business_clock.py","start":1,"end":3,"revision":"e1088c832fa5ec0e8a160c147b2ac171884950f9e8e35e58513af1e428805165","sha256":"8a316de1b2f78a6a901a36485879ef0e4f9cda58222a38d650f3b428cfa90256","text":"def trading_date(utc):\n    from datetime import timedelta\n    return (utc + timedelta(hours=5, minutes=30)).date()","label":"换算营业日期","detail":"先给 UTC 时间加上固定的 5 小时 30 分钟，再取本地日期。跨午夜的交易可能因此归到另一周。","why":"The retailer uses a fixed five-and-a-half-hour offset before extracting the date. UTC and trading dates can land on opposite sides of the weekly boundary."}],"excluded":[{"path":"src/calendar.py","start":3,"end":4,"revision":"e1088c832fa5ec0e8a160c147b2ac171884950f9e8e35e58513af1e428805165","sha256":"15c1f486b2d702973ba2e067bc88ad279b3ed00c132e68a890e508a2cc433086","text":"def quarter(month):\n    return (month - 1) // 3 + 1","label":"季度划分","detail":"按月份计算季度无法确定每周从哪天开始。","why":"Quarter numbers divide the year into groups of months and leave weekly boundaries unspecified."},{"path":"src/reports.py","start":1,"end":2,"revision":"e1088c832fa5ec0e8a160c147b2ac171884950f9e8e35e58513af1e428805165","sha256":"5bf778679b100fd76de81dfe2e2ee9950240a90f368bbdeea9ac8b29334b1492","text":"def week_caption(start):\n    return start.strftime(\"Week of %d %b\")","label":"周报标题","detail":"生成标题前必须先知道销售周的起始日期。","why":"The caption expects a week start date that has already been calculated."},{"path":"src/receipts.py","start":1,"end":2,"revision":"e1088c832fa5ec0e8a160c147b2ac171884950f9e8e35e58513af1e428805165","sha256":"22779e15d61a5dba753625114cd42f653aaf9db83673c25d44e19fd9cc363c58","text":"def receipt_time(utc):\n    return utc.strftime(\"%H:%M UTC\")","label":"收据时间","detail":"收据向买家展示原始交易时间，未把销售额分配到会计周期。","why":"A receipt displays the original timestamp to the buyer and never assigns the sale to an accounting period."}],"contexts":{"original":{"base_bytes":349,"gold_bytes":941,"overflow_pairs":3,"pairs":[1202,1219,1212]},"paraphrase":{"base_bytes":351,"gold_bytes":943,"overflow_pairs":3,"pairs":[1204,1221,1214]}}},{"id":"product_options","category":"budget","short":"商品默认规格","title":"商品页该默认选中哪个可购买的规格？","queries":{"original":"The product page sometimes opens on an option that cannot be bought. Which variant ID should it select by default, even if none can be ordered?","paraphrase":"How should a product page choose the initial variant ID from its options? Account for unavailable items and products with no purchasable variant."},"target":"src/solution.py","source":"def first_option(variants):\n    return next((v[\"id\"] for v in variants if v[\"visible\"]), None)\n","revision":"ab2e471d7212c09659e42178ca27dc9e20e4012dff1fa9bbacb7a20ee504c35c","gold":[{"path":"src/storefront.py","start":1,"end":18,"revision":"ab2e471d7212c09659e42178ca27dc9e20e4012dff1fa9bbacb7a20ee504c35c","sha256":"7eca90c680b80bc478badf1ca5a9d49a253652dfa213b93968e04291806b13c7","text":"def default_variant_id(variants):\n    \"\"\"Select the initial product option without changing catalog order.\"\"\"\n    ready = []\n    advance = []\n    for variant in variants:\n        if not variant[\"visible\"] or variant[\"retired\"]:\n            continue\n        if variant[\"on_hand\"] > variant[\"reserved\"]:\n            ready.append(variant)\n        elif variant[\"preorder\"]:\n            advance.append(variant)\n    choices = ready or advance\n    if not choices:\n        return None\n    for option in choices:\n        if option[\"featured\"]:\n            return option[\"id\"]\n    return choices[0][\"id\"]","label":"选择可售规格","detail":"排除隐藏和停售规格，优先选还有现货的规格，其次才考虑预订。同一组内先选推荐项，再按目录顺序选择。两组都为空时返回空值。","why":"The storefront selector defines eligibility, the preference for immediately available options, featured choices within a group and the fallback when neither group has a candidate."}],"excluded":[{"path":"src/badges.py","start":1,"end":6,"revision":"ab2e471d7212c09659e42178ca27dc9e20e4012dff1fa9bbacb7a20ee504c35c","sha256":"8b89a6b1097b89b48696265bf08c6b005ec55dfec0ed41cff8499812cd85a8d7","text":"def variant_badge(variant):\n    if not variant[\"visible\"]:\n        return \"Unlisted\"\n    if variant[\"on_hand\"] > 0:\n        return \"Available\"\n    return \"Check delivery options\"","label":"库存状态标签","detail":"标签只描述单个规格。它没有比较多个候选规格，无法决定默认选中哪一个。","why":"A status badge describes one listing to a shopper. It cannot compare candidate variants or decide which one to preselect."},{"path":"src/catalog.py","start":1,"end":2,"revision":"ab2e471d7212c09659e42178ca27dc9e20e4012dff1fa9bbacb7a20ee504c35c","sha256":"65e677f39d0b74f2ae7435e576ab58c3792db10bfb6f446485835d988e80bb33","text":"def option_labels(variants):\n    return {v[\"id\"]: v[\"name\"].strip() for v in variants}","label":"规格名称","detail":"名称表按 ID 查找展示名称，不能购买的规格也可能有名称。","why":"Display names are looked up by variant ID and remain available for options a buyer cannot order."},{"path":"src/catalog.py","start":4,"end":5,"revision":"ab2e471d7212c09659e42178ca27dc9e20e4012dff1fa9bbacb7a20ee504c35c","sha256":"b61abe3c6a75d8d0e1bf63743b9d99b60232ea221815de3b50de6df2536821e7","text":"def variant_url(product, variant):\n    return f\"/products/{product}?variant={variant}\"","label":"商品详情链接","detail":"链接生成器拿到的已经是选好的规格，无法决定默认值。","why":"The product link builder takes the selected ID as an argument and never chooses a default."},{"path":"src/analytics.py","start":1,"end":7,"revision":"ab2e471d7212c09659e42178ca27dc9e20e4012dff1fa9bbacb7a20ee504c35c","sha256":"846b6297a7c9c3df3cb5ab695e4e1170ce8d0d5a3be12b9d8c91fde6b6d2e601","text":"def record_option_view(product_id, variant_id, source):\n    return {\n        \"event\": \"product_option_view\",\n        \"product\": product_id,\n        \"variant\": variant_id,\n        \"origin\": source,\n    }","label":"记录规格曝光","detail":"记录曝光时，页面已经选好了规格，统计函数看不到其他候选项。","why":"Analytics records an impression once the page has selected an option. The payload has no access to competing variants."}],"contexts":{"original":{"base_bytes":310,"gold_bytes":1154,"overflow_pairs":4,"pairs":[1554,1453,1451,1582]},"paraphrase":{"base_bytes":312,"gold_bytes":1156,"overflow_pairs":4,"pairs":[1556,1455,1453,1584]}}},{"id":"sensor_gaps","category":"budget","short":"传感器断点","title":"传感器连续几天没数据，折线图该怎么画？","queries":{"original":"The sensor chart plots missing days as zero. How should it handle gaps of one or more days?","paraphrase":"What should the daily sensor graph plot for short and long gaps? It currently drops to zero."},"target":"src/solution.py","source":"def plot_values(readings):\n    return [0 if value is None else value for value in readings]\n","revision":"cf4ef5ab047c626aa22ba9e29f862d664e6c488cfb70faee408466dd76b66cdd","gold":[{"path":"src/plotting.py","start":1,"end":19,"revision":"cf4ef5ab047c626aa22ba9e29f862d664e6c488cfb70faee408466dd76b66cdd","sha256":"82ae854fec5fae4de0f797027e8c3becbb7de9a42867ce981a1501640bcf3cfe","text":"def daily_line_samples(readings):\n    \"\"\"Bridge short interior gaps while leaving outages visible.\"\"\"\n    values = list(readings)\n    cursor = 0\n    while cursor \u003c len(values):\n        if values[cursor] is not None:\n            cursor += 1\n            continue\n        start = cursor\n        while cursor \u003c len(values) and values[cursor] is None:\n            cursor += 1\n        gap = cursor - start\n        if start == 0 or cursor == len(values) or gap > 2:\n            continue\n        left = values[start - 1]\n        step = (values[cursor] - left) / (gap + 1)\n        for n in range(gap):\n            values[start + n] = left + step * (n + 1)\n    return values","label":"补齐短缺口","detail":"只有两端都有读数且连续缺失不超过两天时，才在两端之间做线性插值。更长的缺口和首尾缺口保留为空。","why":"The chart interpolates only short gaps bounded by observations on both sides. This implementation specifies the maximum run, intermediate values and treatment of unbounded gaps."}],"excluded":[{"path":"src/quality.py","start":1,"end":4,"revision":"cf4ef5ab047c626aa22ba9e29f862d664e6c488cfb70faee408466dd76b66cdd","sha256":"1dcf7d609ca945b7c94dcacb75d0897e655d1ecad48ec7b549fe2ee103df6013","text":"def missing_fraction(readings):\n    if not readings:\n        return None\n    return sum(value is None for value in readings) / len(readings)","label":"缺失比例","detail":"整体比例没有保留连续缺了几天、缺在哪些位置等信息。","why":"A fraction measures overall data completeness and loses the positions of consecutive missing days."},{"path":"src/quality.py","start":6,"end":8,"revision":"cf4ef5ab047c626aa22ba9e29f862d664e6c488cfb70faee408466dd76b66cdd","sha256":"6469fa5dece74f4382e74ad636bc8a2c79f07069349d5837e6efbe228103331c","text":"def outlier_days(readings, low, high):\n    return [i for i, value in enumerate(readings)\n            if value is not None and not low \u003c= value \u003c= high]","label":"异常读数","detail":"异常检测直接跳过缺失值，只检查已有读数是否越界。","why":"This flags measurements outside configured bounds and explicitly skips the missing values in question."},{"path":"src/tooltips.py","start":1,"end":4,"revision":"cf4ef5ab047c626aa22ba9e29f862d664e6c488cfb70faee408466dd76b66cdd","sha256":"295056e58d43384957f17523832e74c392c349aa16b74b720ef124444cbfbbbb","text":"def reading_text(value, unit):\n    if value is None:\n        return \"No observation\"\n    return f\"{value:.2f} {unit}\"","label":"悬停提示","detail":"提示文字可以解释一个点，却无法代替用于绘图的数值。","why":"Tooltip strings explain a point under the pointer. They cannot be plotted in place of numeric samples."},{"path":"src/rollups.py","start":1,"end":3,"revision":"cf4ef5ab047c626aa22ba9e29f862d664e6c488cfb70faee408466dd76b66cdd","sha256":"a6cfe826adf809d539869dc12fe595b8dbe1f112d494e7c3153894e4bfdfdeb9","text":"def daily_average(samples):\n    valid = [x for x in samples if x is not None]\n    return sum(valid) / len(valid) if valid else None","label":"计算日均值","detail":"上游已把原始样本汇总成逐日读数。目标函数要处理的是日与日之间的缺口。","why":"Averaging raw samples computes a single daily observation upstream. The target receives the already aggregated sequence."}],"contexts":{"original":{"base_bytes":251,"gold_bytes":1148,"overflow_pairs":4,"pairs":[1499,1509,1481,1489]},"paraphrase":{"base_bytes":252,"gold_bytes":1149,"overflow_pairs":4,"pairs":[1500,1510,1482,1490]}}},{"id":"section_links","category":"budget","short":"同名标题跳转","title":"标题重复时，目录怎样跳到正确的章节？","queries":{"original":"The table of contents jumps to the wrong section when heading text repeats. How should the editor assign anchors to the ordered headings?","paraphrase":"Repeated headings in a document break links from the contents list. What anchor IDs should the editor generate for the headings in document order?"},"target":"src/solution.py","source":"def section_ids(headings):\n    ids = []\n    for title in headings:\n        ids.append(title.lower().replace(\" \", \"-\"))\n    return ids\n","revision":"52c667a2fac28546dbbcd39baff2c9f21f1250c4f878330ecc4041c07d49e3a5","gold":[{"path":"src/editor.py","start":1,"end":18,"revision":"52c667a2fac28546dbbcd39baff2c9f21f1250c4f878330ecc4041c07d49e3a5","sha256":"edcbc543a3b38308cd15682a80f7ade95447ccf599bb4c84b88e7d342e3c2483","text":"def heading_anchors(headings):\n    \"\"\"Allocate stable fragment IDs for sections in reading order.\"\"\"\n    import re\n    import unicodedata\n\n    used = set()\n    anchors = []\n    for title in headings:\n        text = unicodedata.normalize(\"NFKC\", title).casefold()\n        stem = re.sub(r\"[^\\w]+\", \"-\", text).strip(\"-\") or \"section\"\n        candidate = stem\n        suffix = 2\n        while candidate in used:\n            candidate = f\"{stem}-{suffix}\"\n            suffix += 1\n        used.add(candidate)\n        anchors.append(candidate)\n    return anchors","label":"分配唯一锚点","detail":"按文档顺序规范化标题，空结果用 section。逐个尝试数字后缀，避开所有已分配的 ID，包括标题本身就带编号的情况。","why":"The editor normalizes each title, supplies a stem for empty results and probes for a free suffix across all earlier IDs, including those formed from literal numbered headings."}],"excluded":[{"path":"src/outline.py","start":1,"end":2,"revision":"52c667a2fac28546dbbcd39baff2c9f21f1250c4f878330ecc4041c07d49e3a5","sha256":"a0199e52fa5551746d1be063ffa88e42207f799f81614642ad5f8cd19fff0335","text":"def visible_headings(blocks, depth):\n    return [b for b in blocks if b[\"type\"] == \"heading\" and b[\"level\"] \u003c= depth]","label":"筛选大纲","detail":"大纲先决定显示哪些标题，传给目标函数的已经是标题列表。","why":"Outline filtering chooses which blocks to show before a list of heading strings is passed to the ID generator."},{"path":"src/outline.py","start":4,"end":5,"revision":"52c667a2fac28546dbbcd39baff2c9f21f1250c4f878330ecc4041c07d49e3a5","sha256":"6f09bc6dd2d2b031c4473745e9d990a9b1d6195579d94337bd8e3d3aa40efed4","text":"def heading_indent(level):\n    return max(0, level - 1) * 16","label":"设置缩进","detail":"缩进只改变目录中的横向间距，无法区分标题相同的两个章节。","why":"Indentation sets horizontal spacing in the contents panel and cannot distinguish two equal heading strings."},{"path":"src/links.py","start":1,"end":2,"revision":"52c667a2fac28546dbbcd39baff2c9f21f1250c4f878330ecc4041c07d49e3a5","sha256":"024e45f8294f66aaa33bc98abf2911a1ab3cb0e1e512ec4e6dea2b15dc82b755","text":"def section_link(document_id, anchor):\n    return f\"/docs/{document_id}#{anchor}\"","label":"拼接链接","detail":"生成链接时需要已经唯一的锚点。这个函数没有前面各章的标题信息。","why":"URL assembly needs an anchor that is already unique within the document. It has no information about earlier headings."},{"path":"src/navigation.py","start":1,"end":7,"revision":"52c667a2fac28546dbbcd39baff2c9f21f1250c4f878330ecc4041c07d49e3a5","sha256":"9b5198249a6604c02ee8a03e2f55de55caede9afce1e7279d5450cb755f1be14","text":"def current_section(offsets, scroll_y):\n    current = None\n    for anchor, top in offsets:\n        if top > scroll_y:\n            break\n        current = anchor\n    return current","label":"滚动定位","detail":"滚动时按位置高亮章节，前提是编辑器已分配不同的锚点。","why":"The scroll spy highlights a section by its measured position and assumes the editor has already allocated distinct anchor IDs."}],"contexts":{"original":{"base_bytes":346,"gold_bytes":1144,"overflow_pairs":4,"pairs":[1476,1413,1434,1540]},"paraphrase":{"base_bytes":355,"gold_bytes":1153,"overflow_pairs":4,"pairs":[1485,1422,1443,1549]}}}]}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const put = (id, value) => { byId(id).textContent = value; };
+const {families, limit, sha256} = JSON.parse(byId("dataset").textContent);
+const types = [...document.querySelectorAll("#filters button")];
+const labels = new Map(types.map(button => [button.dataset.filter, button.textContent]));
+let current = families.find(family => family.id === "player_captions") || families[0];
+let kind = "original", filter = "all", extra = 0, lastChoice = 0;
+
+function node(tag, value, cls) {
+  const el = document.createElement(tag);
+  if (value !== undefined) el.textContent = value;
+  if (cls) el.className = cls;
+  return el;
+}
+function state(id, key, selected) {
+  for (const button of byId(id).querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset[key] === String(selected)));
+  }
+}
+function source(ref) {
+  const panel = node("div", undefined, "sourcebox");
+  let label = ref.path;
+  if (ref.end) label += " L" + ref.start + (ref.end === ref.start ? "" : "–" + ref.end);
+  const code = node("pre", undefined, "excerpt");
+  const lines = ref.text.split("\n");
+  if (lines.at(-1) === "") lines.pop();
+  lines.forEach((line, i) => {
+    const span = node("span", undefined, "ln");
+    span.dataset.line = String((ref.start || 1) + i);
+    const tokens = line.split(/("[^"]*"|'[^']*'|#[^"']*$|\b(?:if|else|elif|return|def|for|while|not|in|is|and|or|import|from|as|True|False|None|continue|break)\b)/g);
+    tokens.forEach((token, t) => {
+      if (t % 2 === 0) span.append(token);
+      else span.append(node("span", token, /^["'#]/.test(token) ? "str" : "kw"));
+    });
+    if (i + 1 < lines.length || ref.text.endsWith("\n")) span.append("\n");
+    code.append(span);
+  });
+  panel.append(node("code", label, "filename"), code);
+  return panel;
+}
+function reference(box, ref, excluded) {
+  const reading = node("p", undefined, "note");
+  if (excluded) reading.append(node("strong", "排除理由　"));
+  else if (current.gold.length > 1) reading.append(node("strong", ref.label + "　"));
+  reading.append(ref.detail);
+  const original = node("details");
+  const reason = node("p", ref.why, "reason");
+  reason.lang = "en";
+  original.append(node("summary", "标注原文与校验值"), reason, node("code", "SHA-256 " + ref.sha256, "hash"));
+  box.replaceChildren(reading, source(ref), original);
+}
+function simulate(index) {
+  extra = index;
+  if (extra >= 0) lastChoice = extra;
+  const ctx = current.contexts[kind];
+  const base = ctx.base_bytes, needed = ctx.gold_bytes;
+  const used = extra < 0 ? needed : ctx.pairs[extra];
+  const scale = Math.max(limit, ...Object.values(current.contexts).flatMap(row => row.pairs));
+  const percent = size => (size / scale * 100) + "%";
+  put("base", base);
+  put("needed", needed);
+  put("used", used);
+  put("left", limit - needed);
+  put("delta", needed - base);
+  put("cost", used - needed);
+  put("balance", (used > limit ? "超出 " : "剩余 ") + Math.abs(limit - used) + " 字节");
+  byId("balance").classList.toggle("over", used > limit);
+  document.querySelector(".bar .base").style.width = percent(base);
+  document.querySelector(".bar .gold").style.width = percent(needed - base);
+  document.querySelector(".bar .add").style.width = percent(used - needed);
+  byId("cap").style.left = percent(limit);
+  byId("overrun").style.left = percent(limit);
+  byId("overrun").style.width = percent(Math.max(0, used - limit));
+  byId("clear").textContent = extra < 0 ? "恢复干扰" : "移除干扰";
+  state("extras", "extra", extra);
+  if (extra < 0) put("extraRef", "当前只计入必要证据。选择上方任一项，可查看排除理由并比较字节数。");
+  else reference(byId("extraRef"), current.excluded[extra], true);
+}
+function changeKind(value) {
+  kind = value;
+  state("variants", "kind", kind);
+  put("query", current.queries[kind]);
+  simulate(extra);
+}
+function selectFamily(id) {
+  current = families.find(family => family.id === id);
+  state("catalog", "family", id);
+  byId("familyPick").value = id;
+  put("category", labels.get(current.category));
+  put("familyId", id);
+  put("familyTitle", current.title);
+  put("count", current.gold.length + " 段引用");
+  put("revision", "SHA-256 " + current.revision);
+  byId("goldRefs").replaceChildren(...current.gold.map(ref => {
+    const box = node("div", undefined, "ref gold-ref");
+    reference(box, ref, false);
+    return box;
+  }));
+  byId("targetSource").replaceChildren(source({path:current.target, text:current.source}));
+  const ctx = current.contexts[kind];
+  byId("extras").replaceChildren(...current.excluded.map((ref, idx) => {
+    const button = node("button", ref.label);
+    button.dataset.extra = idx;
+    button.append(node("small", "+" + (ctx.pairs[idx] - ctx.gold_bytes) + " 字节"));
+    button.addEventListener("click", () => simulate(idx));
+    return button;
+  }));
+  extra = 0;
+  changeKind(kind);
+}
+function chooseFilter(value) {
+  filter = value;
+  state("filters", "filter", filter);
+  const visible = families.filter(f => filter === "all" || filter === f.category);
+  byId("catalog").replaceChildren();
+  byId("familyPick").replaceChildren();
+  for (const type of new Set(visible.map(f => f.category))) {
+    const group = node("section", undefined, "group");
+    group.append(node("h3", labels.get(type)));
+    const options = node("optgroup");
+    options.label = labels.get(type);
+    for (const family of visible.filter(f => f.category === type)) {
+      const button = node("button", family.short);
+      button.dataset.family = family.id;
+      button.addEventListener("click", () => selectFamily(family.id));
+      group.append(button);
+      options.append(new Option(family.short, family.id));
+    }
+    byId("catalog").append(group);
+    byId("familyPick").append(options);
+  }
+  if (visible.includes(current) && byId("familyTitle").textContent) {
+    state("catalog", "family", current.id);
+    byId("familyPick").value = current.id;
+  } else selectFamily(visible.includes(current) ? current.id : visible[0].id);
+}
+for (const button of types) button.addEventListener("click", () => chooseFilter(button.dataset.filter));
+for (const button of byId("variants").children) button.addEventListener("click", () => changeKind(button.dataset.kind));
+byId("familyPick").addEventListener("change", event => selectFamily(event.target.value));
+byId("clear").addEventListener("click", () => simulate(extra < 0 ? lastChoice : -1));
+put("digest", "SHA-256 " + sha256);
+put("limit", limit);
+chooseFilter("all");
+</script>
+</body>
+</html>

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Paired retrieval data and validation
+
+- Publish [12 development families](evals/retrieval/v2/development.json) and a single commitment for 12 separate held-out families. Each family has two queries against one snapshot.
+- Check statement annotations, input fields, overlap and byte limits offline. Explore the [public examples](docs/evidence/r2-02/README.md) before running retrieval experiments.
+
 ### Phase 1.10 — Cross-file retrieval and a read-only MCP experiment
 
 - Compare fixed context, paths, symbols and BM25 over ten [independent public snapshots](evals/retrieval/v1.json). Verify each cited revision, line range, text and digest under one byte budget.

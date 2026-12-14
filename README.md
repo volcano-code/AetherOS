@@ -58,6 +58,20 @@ disabled in the proposal workflow.
 python -I scripts/aetheros_retrieval.py replay --input docs/evidence/phase1-10/comparison.json
 ```
 
+### Paired retrieval questions · 第二轮 02A / 02B
+
+[数据与标注说明](docs/evidence/r2-02/README.md) ·
+[离线题族浏览器](docs/evidence/r2-02/families.html) ·
+[Evaluation protocol](evals/retrieval/v2/PROTOCOL.md)
+
+The next retrieval study pairs two phrasings of each question across
+12 public and 12 held-out families. Check the public data, evidence spans,
+1,200-byte budgets and commitment without running a ranker or reading private files.
+
+```bash
+python -IB scripts/aetheros_retrieval_split.py check
+```
+
 ## Reproduce the offline evaluation
 
 [Phase 1.8 · 中文复现实验](docs/PHASE_1_8_BATCH_EVALUATION.md) ·
