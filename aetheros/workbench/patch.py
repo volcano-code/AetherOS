@@ -4,12 +4,11 @@ from difflib import unified_diff
 from hashlib import sha256
 import json
 
-from aetheros.ledger import canonical_json
-
 from aetheros.approvals import ApprovalError
 from aetheros.effects.gateway import content_digest
 from aetheros.evaluation.agent_cases import PUBLIC
 from aetheros.integrations.hermes.qwen_worker import MODEL, PIN
+from aetheros.ledger import canonical_json
 from aetheros.tasks.proposal_run import proposal_stream_id
 from aetheros.workspaces.files import WorkspaceEdit
 

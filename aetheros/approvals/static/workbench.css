@@ -181,9 +181,9 @@ summary:hover {color:var(--blue)}
 .trace-metrics {display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:16px}
 .trace-metrics strong {display:block; font-size:17px}
 .trace h3 {display:flex; align-items:center; gap:8px; font-size:14px; margin:18px 0 4px}
-.trace-action {display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 6px; border-top:1px solid var(--line); padding:8px 0; font-size:13px}
-.trace-action strong:last-of-type {text-align:right}
-.trace-action small {grid-column:1/-1; font-variant-numeric:tabular-nums}
+.trace-model,.trace-action {display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 6px; border-top:1px solid var(--line); padding:8px 0; font-size:13px}
+.trace-model strong:last-of-type,.trace-action strong:last-of-type {text-align:right}
+.trace-model small,.trace-action small {grid-column:1/-1; font-variant-numeric:tabular-nums}
 .trace p {margin:10px 0}
 
 .acceptance{margin:20px 0 4px;padding-top:12px;border-top:1px solid #cedce9}

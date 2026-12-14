@@ -8,7 +8,21 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
-## Start here · Qwen3 自主取证与两轮修复
+## Local Qwen3 evaluation · 十题实测与调用链追踪
+
+[逐题成绩和复算方法](docs/evidence/r3-05/README.md) ·
+[用量、延迟与回执](docs/evidence/r3-05/report.json) ·
+[冻结的模型候选](docs/evidence/r3-05/candidates.json)
+
+On ten public single-file tasks, local Qwen3 passed all independent checks
+on **8/10 first attempts and 8/10 final attempts**. There were 8 valid pairs.
+Unconfirmed outcomes remain in the denominator. Generation ran offline
+with automatic fixture approvals. Independent grading began only after
+the full batch was frozen. See the report for missing usage and failure cases.
+
+[![Per-task independent results and timing breakdown](docs/evidence/r3-05/dashboard.png)](docs/evidence/r3-05/README.md)
+
+## Tool loop · Qwen3 自主取证与两轮修复
 
 [中文案例与离线复现](docs/evidence/r3-04/README.md) · [架构图](docs/evidence/r3-04/architecture.png) · [公开回执](docs/evidence/r3-04/workbench.json) · [失败记录](docs/evidence/r3-04/failed.json)
 

@@ -292,11 +292,37 @@
           metric.append(el("small", "", key), el("strong", "", value));
           metrics.append(metric);
         }
+        if (report.totals) {
+          const counts = report.totals;
+          for (const [key, value] of [
+            ["排队", fmt(report.queue_ms, " ms")], ["审批等待", fmt(counts.review_ms, " ms")],
+            ["模型调用", fmt(counts.model_calls)], ["已核验取证", fmt(counts.verified_reads)],
+            ["输入 token", fmt(counts.usage?.prompt_tokens)], ["输出 token", fmt(counts.usage?.completion_tokens)],
+            ["模型总耗时", fmt(counts.provider_ms, " ms")], ["开发测试", fmt(counts.test_ms, " ms")]
+          ]) {
+            const metric = el("div");
+            metric.append(el("small", "", key), el("strong", "", value));
+            metrics.append(metric);
+          }
+        }
         body.replaceChildren(metrics);
         for (const round of report.rounds) {
           const heading = el("h3", "", "第 " + round.round + " 轮");
           heading.append(el("small", "", "提案耗时 " + fmt(round.proposal?.elapsed_ms, " ms")));
           body.append(heading);
+          for (const call of round.proposal?.calls || []) {
+            const line = el("div", "trace-model");
+            const ms = ns => ns == null ? "未提供" : Math.round(ns / 1e6) + " ms";
+            line.append(el("strong", "", "模型 #" + call.ordinal), el("span", "", call.action || "单次生成"),
+              el("strong", "", fmt(call.provider_ms, " ms")),
+              el("small", "", "输入 " + fmt(call.usage?.prompt_tokens) + "　输出 " +
+                 fmt(call.usage?.completion_tokens) + " token　·　" + call.call),
+              el("small", "", "加载 " + ms(call.timings_ns.load_duration) + "　预填充 " +
+                 ms(call.timings_ns.prompt_eval_duration) + "　生成 " + ms(call.timings_ns.eval_duration)));
+            if (call.tool) line.append(el("small", "", "MCP · " + call.tool.kind + "　" +
+              ms(call.tool.mcp_ns) + "　" + call.tool.hits + " 条"));
+            body.append(line);
+          }
           for (const action of round.actions) {
             const name = {edit:"修改", test:"开发测试", delivery:"模拟交付"}[action.kind];
             const state = !action.dispatched ? "未启动" : ({

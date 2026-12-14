@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>AetherOS · 十题真实生成评测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142e49;background:#f3f6f9;font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102d47;color:white}
+main,.bar{max-width:1420px;margin:auto;padding:0 4vw}
+.bar,.between{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.bar{padding-block:15px;font-size:14px;color:#ace4dc}
+.bar b{color:white;font-size:21px;letter-spacing:.02em}
+h1{margin:28px 0 4px;font-size:clamp(24px,2.6vw,36px);line-height:1.35}
+h2{margin:0;font-size:19px}
+p{margin:6px 0 15px}
+p,small,dt{color:#50687c}
+small{font-size:13px}
+.metrics,.layout{display:grid;gap:16px;margin-top:18px}
+.metrics{grid-template-columns:repeat(4,1fr)}
+.metrics div,article,aside{padding:18px 21px;border:1px solid #d6e0e8;border-radius:12px;background:white;min-width:0}
+.metrics b{display:block;font:600 30px/1.4 system-ui;color:#115e60;letter-spacing:-.02em}
+.layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+button{cursor:pointer;color:inherit;font:inherit;border:0;background:none}
+button:focus-visible{outline:3px solid #2572cc}
+#sort{border:1px solid #bacfda;border-radius:7px;color:#125d7d;padding:4px 10px;font-size:13px}
+.listrow{display:grid;grid-template-columns:minmax(0,1.45fr) .54fr .54fr .7fr .72fr;gap:8px;width:100%;text-align:left;padding:13px 9px;align-items:center}
+button.listrow{border-top:1px solid #e5edf1;font-size:14px}
+button.listrow:hover{background:#f3f7fa}
+button.listrow[aria-pressed=true]{background:#e4f5f1;box-shadow:inset 3px 0 #06776d}
+.listrow span:nth-child(n+2){text-align:right}
+.good{color:#007562}.bad{color:#ab411c}.muted{color:#597284}
+.call{border:1px solid #dce6ec;border-radius:8px;padding:12px;margin:10px 0}
+.call b{color:#145b70}
+.track{display:flex;height:12px;background:#e6eef4;border-radius:4px;overflow:hidden;margin:12px 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend small:before{content:"";display:inline-block;width:9px;height:9px;background:var(--tone);border-radius:2px;margin-right:4px}
+.round{border-top:1px solid #dde6ec;padding-top:13px;margin-top:14px}
+.round h3{margin:0 0 4px;font-size:16px}
+dl{display:grid;grid-template-columns:repeat(2,auto);gap:5px 14px;font-size:14px;margin:10px 0}
+dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#detail{overflow-wrap:anywhere}
+footer{margin:20px auto 32px;font-size:14px}
+@media(max-width:1050px){.layout{grid-template-columns:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar{gap:4px}.metrics,.layout{gap:9px}.metrics div,article,aside{padding:13px 11px}.metrics b{font-size:23px}.listrow,button.listrow{font-size:12px;padding:10px 5px;gap:4px;grid-template-columns:1.2fr .59fr .59fr .69fr .74fr}.listrow small{font-size:11px}small{font-size:12px}}
+</style>
+<header><div class="bar"><b>AetherOS　/　模型评测</b><span id="version"></span></div></header>
+<main>
+<h1>十道开发任务，修复前后表现如何？</h1>
+<p>公开合成题 · Qwen3 8B Q4_K_M · 单次生成，无检索 · 自动审批与本地 Git 模拟交付</p>
+<div class="metrics" id="metrics"></div>
+<div class="layout">
+<article><div class="between"><h2>独立判题结果</h2><button id="sort">按模型耗时排序</button></div>
+<p><small>选择任意一行查看调用明细。首轮和最终均按整题是否全部通过计分。</small></p>
+<div class="listrow muted"><span>任务</span><span>首轮</span><span>最终</span><span>Token</span><span>模型耗时</span></div>
+<div id="list"></div>
+<p id="note"></p>
+<details><summary>查看延迟统计</summary><dl id="latency"></dl></details>
+</article>
+<aside id="detail" aria-live="polite"></aside>
+</div>
+<footer>所有候选冻结后再独立判题。无有效结果的任务计入总题数，缺失用量不补零。模型耗时已包含容器启动、推理和清理，不能再叠加图内分项。审批等待来自自动化程序。<br>本页为本地历史记录，不执行模型或补丁。</footer>
+</main>
+<script>
+const {trials,summary:s,commit}=/*VERIFIED_REPORT*/;
+const $=id=>document.getElementById(id);
+function add(parent,tag,text,cls){const el=document.createElement(tag);el.textContent=text??"";if(cls)el.className=cls;parent.append(el);return el}
+const num=n=>n==null?"—":n.toLocaleString("zh-CN",{maximumFractionDigits:2});
+const sec=n=>n==null?"—":num(n/1000)+" 秒";
+const grade=g=>!g?"无结果":g.matched==null?"不可判":g.matched+"/"+g.total;
+function metric(label,value,hint){
+ const el=add($("metrics"),"div");add(el,"small",label);add(el,"b",value);add(el,"small",hint);
+}
+$("version").textContent="R3 · 05　/　离线实测　/　"+commit;
+metric("首轮独立通过",s.first_passed+" / "+s.planned,"有效配对 "+s.valid_pairs+" 题");
+metric("最终独立通过",s.final_passed+" / "+s.planned,"挽回 "+s.recovered+" 题 · 退化 "+s.regressed+" 题");
+metric("已确认模型调用",num(s.confirmed_calls)+" 次","二次提案 "+num(s.repair_calls)+" 次 · 未结算 "+s.unconfirmed_reservations+" 笔");
+metric(s.usage?"Token 总量":"已观测 token 小计",num(s.observed_tokens.total_tokens),"已取到 "+s.metered_calls+" 笔用量 · 共预留 "+s.reservations+" 笔");
+$("note").textContent="开发漏检 "+s.development_misses+" 次 · 无有效配对 "+s.unpaired+" 题 · 审批回执 "+s.receipts+" 份。";
+const stat=(el,k,v)=>{add(el,"dt",k);add(el,"dd",v)};
+for(const [k,label] of Object.entries({provider_ms:"单次模型调用",load_duration_ms:"模型加载",prompt_eval_duration_ms:"输入处理",eval_duration_ms:"生成",development_container_ms:"开发测试",independent_container_ms:"独立判题",review_ms:"审批等待"})){
+ const d=s.timings[k];stat($("latency"),label+" · n="+d.n,"中位 "+sec(d.median)+" / 最大 "+sec(d.max));
+}
+let sorted=false,selected=trials[0];
+function inspect(t){
+ const panel=$("detail");panel.replaceChildren();
+ add(panel,"small","轨迹 "+t.trace.trace);add(panel,"h2","#"+t.issue+"　"+t.title);
+ const status={published:"本地模拟交付完成",exhausted:"修复次数耗尽",unknown:"执行结果未确认",blocked:"提案被阻止",failed:"执行失败"};
+ add(panel,"p",(status[t.trace.status]||t.trace.status)+(t.reason?" · "+t.reason:""));
+ const facts=add(panel,"dl");
+ stat(facts,"批次排队",sec(t.trace.queue_ms));stat(facts,"领取至结束",sec(t.trace.active_ms));
+ stat(facts,"其中审批等待",sec(t.trace.totals.review_ms));stat(facts,"已执行 / 审批",t.trace.dispatches+" / "+t.trace.receipts);
+ for(const r of t.trace.rounds){
+  const row=add(panel,"div",null,"round");add(row,"h3","第 "+r.round+" 轮");
+  add(row,"span","开发检查 "+grade(r.development)+"　·　独立检查 "+grade(r.independent));
+  if(r.proposal?.calls===null)add(row,"p","请求已预留，未收到结算。调用数和用量未知。","bad");
+  for(const c of r.proposal?.calls||[]){
+   const box=add(row,"div",null,"call");add(box,"b","模型调用 "+c.ordinal+"　"+sec(c.provider_ms));add(box,"br");
+   add(box,"small","输入 "+num(c.usage?.prompt_tokens)+"　输出 "+num(c.usage?.completion_tokens)+" token");
+   const bar=add(box,"div",null,"track"),legend=add(box,"div",null,"legend");
+   for(const [key,label,color] of [["load_duration","加载","#e6a451"],["prompt_eval_duration","输入","#4984c0"],["eval_duration","生成","#128b7a"]]){
+    const ns=c.timings_ns[key];if(ns==null)continue;
+    const block=add(bar,"i");block.style.width=(ns/1e4/c.provider_ms)+"%";block.style.background=color;
+    add(legend,"small",label+" "+sec(ns/1e6)).style.setProperty("--tone",color);
+   }
+   if(!c.usage)add(box,"p","模型端没有返回可核验的用量。","bad");
+   add(box,"small","调用代号 "+c.call);
+  }
+  const acts=add(row,"dl");
+  for(const a of r.actions){
+   stat(acts,({edit:"编辑",test:"开发测试",delivery:"本地交付"})[a.kind],sec(a.execution_ms)+" · "+a.effect_status);
+  }
+  if(r.independent)stat(acts,"独立判题",sec(r.independent.duration_ms)+" · "+r.independent.status);
+  if(r.source_sha256)add(row,"small","候选 SHA-256　"+r.source_sha256.slice(0,16)+"…");
+ }
+}
+function display(){
+ const list=$("list");list.replaceChildren();
+ const data=sorted?[...trials].sort((a,b)=>b.trace.totals.provider_ms-a.trace.totals.provider_ms):trials;
+ for(const t of data){
+  const b=add(list,"button",null,"listrow");b.setAttribute("aria-pressed",t===selected);
+  add(b,"span","#"+t.issue+" "+t.case);
+  for(const r of [t.trace.rounds[0],t.trace.rounds.at(-1)]){
+   const v=r?.independent?.status;add(b,"span",v==="passed"?"通过":v==="failed"?"失败":"不可判",v==="passed"?"good":"bad");
+  }
+  add(b,"span",num(t.trace.total_tokens));add(b,"span",sec(t.trace.totals.provider_ms));
+  b.onclick=()=>{selected=t;for(const x of list.children)x.setAttribute("aria-pressed",x===b);inspect(t);if(innerWidth<=1050)$("detail").scrollIntoView()};
+ }
+ inspect(selected);
+}
+$("sort").onclick=()=>{sorted=!sorted;$("sort").textContent=sorted?"按题号排序":"按模型耗时排序";display()};
+display();
+</script></html>

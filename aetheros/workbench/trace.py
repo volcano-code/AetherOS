@@ -15,6 +15,7 @@ from aetheros.tasks import agent_turn
 from aetheros.tasks.github_delivery import GitHubDeliveryService
 from aetheros.tasks.proposal_run import proposal_stream_id
 from aetheros.tasks.test_execution import TestExecutionService
+from . import telemetry
 
 _KINDS = {
     "awaiting_edit": ("edit", "workspace"),
@@ -61,8 +62,13 @@ def _proposal(store, job, opened, local_model, agent):
                  and all(report[k] == value for k, value in first.items())
                  and report["status"] in {"accepted", "rejected", "unknown"}
                  and type(report["elapsed_ms"]) is int and 0 <= report["elapsed_ms"] < 2**53)
+    execution = _alias(job, "proposal", first["execution_id"])
     return {
-        "execution": _alias(job, "proposal", first["execution_id"]),
+        "execution": execution,
+        **({"calls": telemetry.spans(report, execution, agent),
+            "reason": report.get("reason"), "model": first["model"],
+            "candidate_digest": report.get("candidate_digest"),
+            "budget": dict(first["budget"])} if local_model else {}),
         "model_session": _alias(job, "model", report.get("runtime", {}).get("session_sha256")),
         "status": report.get("status", "unconfirmed"),
         "elapsed_ms": report.get("elapsed_ms"),
@@ -164,8 +170,19 @@ def project(store, job, *, local_model=False, agent=False):
             for n, stage, ref, review in job["reviews"]:
                 if n == number:
                     actions.append(_action(store, job, row, candidate, stage, ref, review, history))
-            rounds.append({"round": number, "task": _alias(job, "task", row["task_id"]),
-                           "proposal": proposal, "actions": actions})
+            record = {"round": number, "task": _alias(job, "task", row["task_id"]),
+                      "proposal": proposal, "actions": actions}
+            if local_model:
+                closed = [e.payload for e in history if e.event_type == "repair.closed"
+                          and e.payload["task_id"] == row["task_id"]]
+                _require(len(closed) <= 1)
+                evidence_digest = closed[0].get("evidence_digest") if closed else None
+                if evidence_digest:
+                    _require(number <= len(job["rounds"])
+                             and job["rounds"][number-1]["evidence_digest"] == evidence_digest)
+                record["test_evidence_digest"] = evidence_digest
+                record["outcome"] = closed[0]["outcome"] if closed else None
+            rounds.append(record)
         all_actions = [a for r in rounds for a in r["actions"]]
         _require(len({a["effect"] for a in all_actions}) == len(job["reviews"]))
         if job["status"] == "published":
@@ -174,8 +191,16 @@ def project(store, job, *, local_model=False, agent=False):
                      and all(a["decision"] == "approved" and a["dispatched"] for a in all_actions))
         if job["status"] == "denied":
             _require(all_actions and all_actions[-1]["decision"] == "denied")
+        metrics = {}
+        if local_model:
+            started = next((e["at"] for e in job["events"] if e["status"] == "proposing"), None)
+            metrics = {"totals": telemetry.totals(rounds),
+                       "queue_ms": _elapsed(job["created_at"], started),
+                       "active_ms": _elapsed(started, job["updated_at"])}
+            if job["total_tokens"] is not None:
+                _require((metrics["totals"]["usage"] or {}).get("total_tokens") == job["total_tokens"])
         return {
-            "version": 1, "mode": "local_agent" if agent else "local_qwen" if local_model else "offline_fixture",
+            **metrics, "version": 2 if local_model else 1, "mode": "local_agent" if agent else "local_qwen" if local_model else "offline_fixture",
             "status": job["status"],
             "trace": _alias(job, "workflow", job["id"]), "rounds": rounds,
             "elapsed_ms": _elapsed(job["created_at"], job["updated_at"]),
