@@ -218,7 +218,8 @@ The checked items have offline verification using fixture completions.
 - [x] Reuse the existing workspace, Docker and GitHub services, with independent exact decisions for each action. Model output cannot grant authority.
 - [x] Admit at most two proposal attempts by default: an initial proposal and one repair from bounded development-test feedback. Each changed action requires a fresh review.
 - [x] Keep oracle tests outside the model's writable context. Invalid output, exhausted budget, stale source and uncertain effects stop their respective paths without silent retries.
-- [ ] Record real model/session/route/context/Harness/usage identities from the first attempt. Complete a real-provider edit/test acceptance, then a separately approved live draft-PR acceptance.
+- [x] Complete a [local Qwen3 proposal, browser approval, isolated test and patch reconstruction](docs/evidence/r3-02/README.md). Measure token usage and keep a rejected case.
+- [ ] Validate any separately authorized external model path and live draft publication in one trace.
 
 ### Phase 1.8 — Independent task evaluation
 
@@ -229,6 +230,9 @@ The checked items have offline verification using fixture completions.
 - [ ] Freeze an approved real inference route and its budget before measuring model performance. No held-out agent attempt has been made.
 
 ### Phase 1.9 — Task application and operational visibility
+
+- [x] Export an owner-only patch after tested local delivery and record an immutable acceptance or return reason.
+- [ ] Measure model-driven correction after an actual development failure. Add a bounded cross-file application case.
 
 - [x] Accept authenticated tasks from a host-defined offline Issue catalogue. Bind the owner to the credential and the workspace and image policies to the local host.
 - [x] Show the proposed diff, per-round development results, historical receipts and simulated delivery commit. Require separate edit, test and delivery decisions.

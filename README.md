@@ -2,13 +2,28 @@
 
 **Governed Agent execution, with a software-engineering workflow as the first product**
 
-AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; model-generated proposals, broader orchestration and measured Playbook improvement are staged work.
+AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; broader orchestration and measured Playbook improvement are staged work.
 
 **[90 秒复盘两次漏检](docs/RETRIEVAL_DIAGNOSIS_ZH.md)** ·
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
-## Start here · 代码修复的五次审批
+## Start here · 本地 Qwen3 经 Hermes 修复代码
+
+[真实补丁、首个失败案例与复验方法](docs/evidence/r3-02/README.md) ·
+[Browser evidence](docs/evidence/r3-02/workbench.json) ·
+[Local model probes](docs/evidence/r3-02/probes.json)
+
+The opt-in `--local-qwen` workbench runs Qwen3 8B without network access.
+On public Issue #13 the approved patch passed 3 development and 5 independent
+inputs after clean Git reconstruction. The browser fixture rejected #14
+before any edit. The Issues are synthetic, approvals are automated in this
+test and draft delivery stays local. These two examples do not estimate a
+model success rate.
+
+[![Review a Qwen3 candidate before editing](docs/evidence/r3-02/review.png)](docs/evidence/r3-02/README.md)
+
+### Earlier scripted example · 代码修复的五次审批
 
 **[三分钟看懂项目与实测结果](docs/evidence/phase1-9/README.md)** ·
 [下载离线交互回放](docs/evidence/phase1-9/replay.html) ·
@@ -127,7 +142,7 @@ Live inference and model quality on the held-out split remain unmeasured.
 
 Choose one of ten public Issues, inspect the full diff, approve an edit and its isolated
 tests separately, then review a simulated draft PR. The browser records decisions.
-A separate worker runs the pinned Hermes agent with scripted replies, edits a
+By default the worker runs pinned Hermes with scripted replies, edits a
 disposable copy and runs development tests in Docker. No API key is required.
 
 ![Round two highlights the replacement for solution.py and retains the first failed test](docs/evidence/phase1-9-round-2.png)
@@ -142,7 +157,7 @@ disposable copy and runs development tests in Docker. No API key is required.
 > The approved fixture edit is tested in a separate container. A wrong path is
 > rejected and a timed-out turn remains UNKNOWN. Live model quality is unmeasured.
 
-> Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Model-generated proposals, full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
+> Phase 1.6 adds **durable capability admission and session pins** to the existing workspace and narrow Hermes registry paths. Restart reads the original owner-scoped authority; revocation and explicit migration are persisted, and old actions cannot regain authority through a later identical-manifest grant. Admission guards share the original execution transactions. [Implementation and scope](docs/PHASE_1_6_DURABLE_CAPABILITY_ADMISSION.md). The [Phase 1.5 authenticated workbench](docs/PHASE_1_5_AUTHENTICATED_APPROVALS.md) remains the decision interface for edit → tests → draft-PR reviews. Full-runtime tool admission, artifact encryption and lifecycle retention remain pending.
 
 > The [delivery plan](docs/DELIVERY_PLAN_2026_12.md) and [roadmap](ROADMAP.md)
 > distinguish the offline workbench and retrieval experiments from pending

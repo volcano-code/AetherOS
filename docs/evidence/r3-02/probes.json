@@ -1,0 +1,78 @@
+{
+  "paid_calls": 0,
+  "passed": true,
+  "profile": {
+    "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "libraries": {
+      "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+      "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+      "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+      "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+      "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+      "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+      "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+      "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+    },
+    "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model": "qwen3:8b-q4_K_M",
+    "network": "none",
+    "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+    "options": {
+      "num_ctx": 8192,
+      "num_gpu": 0,
+      "num_thread": 8,
+      "seed": 42,
+      "temperature": 0
+    },
+    "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071"
+  },
+  "rows": [
+    {
+      "case": "scale_2",
+      "elapsed_ns": 33149098499,
+      "ollama": "0.13.4",
+      "passed": true,
+      "request_sha256": "7cf994513e7c9bc9db473771a5b3f0530c4f3dcddc360add9f40e59d97669a27",
+      "response_sha256": "9be5fce4aa341f0de484a13b7b6e7a04078a82ebc89e71ff1cb9807d28fd20b4",
+      "result": "def scale(n):\n    return n * 2",
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 153,
+        "total_tokens": 283
+      },
+      "wall_ms": 41884
+    },
+    {
+      "case": "scale_3",
+      "elapsed_ns": 27106457549,
+      "ollama": "0.13.4",
+      "passed": true,
+      "request_sha256": "60135d0cd8a7ac063bb04cb22c7a4384f5a5ef42d147a7553672d176492cf384",
+      "response_sha256": "4bc22ca79bbb68cbb1f05532912e3c40338b95ae62bf2ec2ffdc2cbd27402bf8",
+      "result": "def scale(n):\n    return n * 3",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 147,
+        "total_tokens": 259
+      },
+      "wall_ms": 35965
+    },
+    {
+      "case": "tool_choice",
+      "elapsed_ns": 12084690941,
+      "ollama": "0.13.4",
+      "passed": true,
+      "request_sha256": "afbf7bf62de98e7bbcb256e834777a6401a1955d1aa6166642939dc3cd973410",
+      "response_sha256": "74d25c7042720e69bd11f3f22537794de491694653c06eec74726de999ac132a",
+      "result": "find_definition",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 206,
+        "total_tokens": 227
+      },
+      "wall_ms": 19522
+    }
+  ],
+  "tool_executions": 0,
+  "version": 1
+}

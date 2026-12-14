@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Local Qwen3 workbench
+
+- Add an opt-in, networkless CPU provider to the existing one-turn Hermes bridge. Preserve scripted replies as the default and pin each workbench to its original profile.
+- Allow owners to download a tested patch and record acceptance or return. Rebuild the commit from a clean Git index and run both suites in Docker.
+- [Inspect one accepted example and one denied edit](docs/evidence/r3-02/README.md).
+
 ### Paired retrieval decision
 
 - Add a redundancy penalty and early stopping to the [seven-way public comparison](docs/evidence/r2-04/README.md).

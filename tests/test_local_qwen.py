@@ -186,3 +186,56 @@ class LocalWorkflows(unittest.TestCase):
         self.calls.assert_awaited_once()
         self.assertEqual(w.job()["provider_attempts"], 1)
         self.fetch(409)
+
+
+class OfflineContainerTests(unittest.IsolatedAsyncioTestCase):
+    async def test_container_without_child_fails_closed_and_removes_it(self):
+        calls = []
+        cid = "c"*64
+
+        def docker(profile, *args):
+            calls.append(args)
+            if args[0] == "create":
+                return cid.encode()
+            if args[0] == "container":
+                return b'[{}]'
+            if args[0] == "rm":
+                return cid.encode()
+            return b""
+
+        with patch.object(local, "_control", side_effect=docker), patch.object(
+                local, "_mounts", return_value={}), patch.object(
+                local.asyncio, "create_subprocess_exec", side_effect=AssertionError) as start:
+            with self.assertRaises(KeyError):
+                await local._chat(probe.example(2))
+            start.assert_not_called()
+        self.assertIn("--network=none", calls[0])
+        self.assertIn("--pull=never", calls[0])
+        self.assertNotIn("scale", str(calls[0]))
+        self.assertEqual(calls[-2], ("rm", "-f", cid))
+
+    def test_model_mounts_network_and_credentials_must_match(self):
+        host = dict(Binds=None, NetworkMode="none", ReadonlyRootfs=True, Privileged=False,
+                    IpcMode="private", PidMode="", CapAdd=None, CapDrop=["ALL"],
+                    SecurityOpt=["no-new-privileges"], PidsLimit=192,
+                    Memory=12*1024**3, MemorySwap=12*1024**3, NanoCpus=8000000000,
+                    LogConfig={"Type": "none"}, Tmpfs={"/tmp": local.TMPFS},
+                    RestartPolicy={"Name": "no"})
+        item = dict(Id="abc", Image=local.q.IMAGE, State={"Status": "created"},
+                    Config=dict(Entrypoint=[local.PYTHON], Cmd=local.CMD, User="65532:65532",
+                                WorkingDir="/tmp", Env=["LANG=C.UTF-8"]),
+                    HostConfig=host,
+                    Mounts=[dict(Type="bind", RW=False, Destination="/models/a", Source="/a",
+                                 Propagation="rprivate")])
+        paths = {"/models/a": Path("/a")}
+        local._check(item, "abc", paths)
+        for section, key, value in (("Config", "Env", ["CLOUD_KEY=bad"]),
+                                    ("HostConfig", "NetworkMode", "bridge"),
+                                    ("HostConfig", "DeviceRequests", [{"gpu": 1}]),
+                                    ("HostConfig", "ReadonlyRootfs", False),
+                                    ("Mounts", "RW", True), ("Mounts", "Source", "/different")):
+            change = deepcopy(item)
+            target = change[section] if section != "Mounts" else change["Mounts"][0]
+            target[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                local._check(change, "abc", paths)

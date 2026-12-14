@@ -1,0 +1,196 @@
+{
+  "acceptance": "accepted_by_browser_fixture",
+  "approval": "browser_fixture",
+  "browser_posts": 7,
+  "browser_version": "144.0.7559.109",
+  "checks": [
+    "model_edit_test_delivery_verified",
+    "denied_no_effects",
+    "clean_git_index_and_two_offline_grades"
+  ],
+  "commit": "ed9e284ef3288c00035def7e0b2035515afe3d16",
+  "confirmed_decisions": 4,
+  "dirty": false,
+  "earlier_pilot": {
+    "grade_scope": "reconstructed from the reviewed diff, offline development suite",
+    "reason": "missing_or_invalid_observations",
+    "source": "def resolve(default, env, explicit):\n    return next((explicit, env, default), None)\n",
+    "source_sha256": "39b689ff30fbc46ad76e312e51d001f889e3b6381e9de7f7389a1544305e7fb6",
+    "status": "invalid",
+    "system_prompt": "Propose a minimal Python fix. Preserve the function signature. Return the specified JSON only.",
+    "usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 348,
+      "total_tokens": 527
+    }
+  },
+  "github": "local_git_fixture",
+  "hermes_image": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+  "inference_timeout_seconds": 120,
+  "live_gate": "not_run",
+  "mode": "offline",
+  "offline_traces": {
+    "denied": {
+      "billed_cost": null,
+      "dispatches": 0,
+      "elapsed_ms": 60380,
+      "mode": "local_qwen",
+      "receipts": 1,
+      "rounds": [
+        {
+          "actions": [
+            {
+              "decision": "denied",
+              "dispatched": false,
+              "effect": "fef133dcefaf631b1c32",
+              "effect_status": "intent_recorded",
+              "execution": "356daca7847fd9e54144",
+              "execution_ms": null,
+              "kind": "edit",
+              "receipt": "b2d3fea3c25ff1069d3b",
+              "review_ms": 478,
+              "worker_session": "0e7fd9ab43cc7a1f16d9"
+            }
+          ],
+          "proposal": {
+            "elapsed_ms": 59204,
+            "execution": "76821cf101eb1f34cd3e",
+            "model_session": "b9677d765cc7093f1774",
+            "status": "accepted"
+          },
+          "round": 1,
+          "task": "41bbd5a9f2106acef963"
+        }
+      ],
+      "status": "denied",
+      "total_tokens": 559,
+      "trace": "f466bcc6ec6b45a1de51",
+      "version": 1
+    },
+    "published": {
+      "billed_cost": null,
+      "dispatches": 3,
+      "elapsed_ms": 66266,
+      "mode": "local_qwen",
+      "receipts": 3,
+      "rounds": [
+        {
+          "actions": [
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "33d9d64d138697903829",
+              "effect_status": "succeeded",
+              "execution": "952aca08cdabb0fc7828",
+              "execution_ms": 250,
+              "kind": "edit",
+              "receipt": "8deb8e17a7bdc6e88eb1",
+              "review_ms": 507,
+              "worker_session": "15734a2f0d2cfdd18173"
+            },
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "3f04c8311db4f5c02888",
+              "effect_status": "succeeded",
+              "execution": "02d2b293e45c821a16f8",
+              "execution_ms": 1078,
+              "kind": "test",
+              "receipt": "77da49333bd16e288e94",
+              "review_ms": 1671,
+              "worker_session": "15734a2f0d2cfdd18173"
+            },
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "18c08bcd636c7e10cc2e",
+              "effect_status": "succeeded",
+              "execution": "142ebdf3f62539f07ca4",
+              "execution_ms": 136,
+              "kind": "delivery",
+              "receipt": "018a2c683baba96ebc4b",
+              "review_ms": 355,
+              "worker_session": "15734a2f0d2cfdd18173"
+            }
+          ],
+          "proposal": {
+            "elapsed_ms": 61022,
+            "execution": "e7b877ea94a173157660",
+            "model_session": "397cb45dfcca2b960e9c",
+            "status": "accepted"
+          },
+          "round": 1,
+          "task": "07254ec4f500b0e76922"
+        }
+      ],
+      "status": "published",
+      "total_tokens": 550,
+      "trace": "fa5b55f2ec6b3fb05a50",
+      "version": 1
+    }
+  },
+  "provider": "local_qwen",
+  "recheck": {
+    "clean_index": true,
+    "development": {
+      "duration_ms": 569,
+      "matched": 3,
+      "reason": "all_matched",
+      "status": "passed",
+      "suite_sha256": "f55908f48068599339a3354a663d6fc00865cbcd2f999cb313872bcce4792cbd",
+      "total": 3
+    },
+    "image": "sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8",
+    "independent": {
+      "duration_ms": 1072,
+      "matched": 5,
+      "reason": "all_matched",
+      "status": "passed",
+      "suite_sha256": "b5ae24c556b45786ce4e61e7db403acd129a2b44a3f9a0af0505cd019eba2adf",
+      "total": 5
+    },
+    "source_sha256": "b6ec54e2d9743db6de0100c6e580bd73d90de86d883e5338dd7208fa8614475e"
+  },
+  "redacted_artifact": {
+    "base_commit": "9046383a5e369651749e073cf6f27b0b513333c2",
+    "case": "config",
+    "draft_commit": "79fa976fd9138a60c9a23432148e260daa64a99f",
+    "generation": {
+      "candidate_digest": "02cb2c1b8d2aa3e43b322fede9674a6de3ef5f6bdf0772b87728d68673c31137",
+      "local_inference": {
+        "elapsed_ns": 40356601243,
+        "ollama_version": "0.13.4",
+        "response_sha256": "c5bdb06f214be6c6da13d4cf0686d743d24d157b2f5ccfd842092cea19bca58d"
+      },
+      "provider_ms": 53724,
+      "request_sha256": "720964eb6a56caad279576b08e9fa8833032c63e5814ff8a08363a51955656df",
+      "response_sha256": "c5bdb06f214be6c6da13d4cf0686d743d24d157b2f5ccfd842092cea19bca58d",
+      "usage": {
+        "completion_tokens": 178,
+        "prompt_tokens": 372,
+        "total_tokens": 550
+      }
+    },
+    "issue": 13,
+    "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model": "qwen3:8b-q4_K_M",
+    "patch": "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,6 @@\n def resolve(default, env, explicit):\n-    return explicit or env or default\n+    if explicit is not None:\n+        return explicit\n+    if env is not None:\n+        return env\n+    return default\n",
+    "patch_sha256": "0b8dd74905a2085cbea9884e830fa00569f8c3c1200dce3c24385b1f35132eb0",
+    "snapshot_digest": "186507d7d2c8d71c78e9e1e69911c5936896296b5b555f4f90811a8dfc3533a0",
+    "source_sha256": "b6ec54e2d9743db6de0100c6e580bd73d90de86d883e5338dd7208fa8614475e",
+    "test_evidence_digest": "f02506190900bd6fee687470e34ca5bc6eb8a3b865b522dcf3edb063a1750aa1",
+    "tree": "39b7cfd2a61d77fb45133db2354f4ae22625e2fe",
+    "version": 1
+  },
+  "screenshots": {
+    "mobile-review": "f2f33af8628a15edfd15e663a99eda3776733b34b63f36ac0bc1030da7a96205",
+    "published": "572299ea8e2eec1d425f5354047374dab8f6484853014099bcf0ce66c8db3f52",
+    "round-1-review": "2cfc88f838e4c0af4aabae78beb59003ecc42753390fb9e530bac47b44db1279",
+    "trace-denied": "de7fd17bff7b221d32ed42f1f86fba8ceceda20810cc68f0d2f0147ad0d130fa",
+    "trace-published": "95672e24cdb02a734fa52b1e03810cfdada275bfdb4b20b6f5ca16e5ce4b1ad3"
+  },
+  "stage": "complete",
+  "status": "passed",
+  "system_prompt": "Produce a correct Python 3 fix using straightforward if statements. Preserve the function signature. Check edge cases and syntax before responding. Use no Markdown. Give one short explanation and the complete file in the requested JSON.",
+  "version": 1
+}
