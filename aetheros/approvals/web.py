@@ -202,10 +202,15 @@ class ApprovalWebApp:
                 return await asyncio.to_thread(self.workflows.list_workflows, principal)
             data = await self._json_body(headers, receive)
             return await asyncio.to_thread(self.workflows.submit, principal, data)
-        match = re.fullmatch(r"/api/workflows/([^/]+)(/events|/cancel|/trace|/patch)?", path)
+        match = re.fullmatch(r"/api/workflows/([^/]+)(/events|/cancel|/trace|/patch|/feedback)?", path)
         if match is None or not _canonical_uuid(match.group(1)):
             raise ApprovalError("not_found", 404)
         workflow_id, operation = match.groups()
+        if operation == "/feedback":
+            if method != "POST":
+                raise ApprovalError("method_not_allowed", 405)
+            data = await self._json_body(headers, receive)
+            return await asyncio.to_thread(self.workflows.feedback, principal, workflow_id, data)
         if operation == "/cancel" and method == "POST":
             if await self._json_body(headers, receive) != {}:
                 raise ApprovalError("invalid_cancel", 400)

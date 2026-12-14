@@ -56,12 +56,13 @@ def export(host, job):
         return {
             "version": 1, "case": task.slug, "issue": job["issue_number"], "model": MODEL,
             "manifest_sha256": PIN, "base_commit": plan.base.commit_sha, "draft_commit": plan.commit_sha,
-            "tree": plan.tree_sha, "source_sha256": digest(plan.replacement),
+            "delivery_id": plan.run_id, "committed_at": plan.committed_at, "tree": plan.tree_sha,
+            "source_sha256": digest(plan.replacement),
             "snapshot_digest": tested["snapshot_digest"], "test_evidence_digest": tested["evidence_digest"],
             "patch": patch, "patch_sha256": digest(patch),
             "generation": {k: dict(report[k]) if k in ("usage", "local_inference") else report[k]
                            for k in ("request_sha256", "response_sha256", "candidate_digest",
-                                                   "provider_ms", "usage", "local_inference")},
+                                     "provider_ms", "usage", "local_inference")},
         }
     except Exception:
         raise ApprovalError("patch_integrity_error", 409) from None

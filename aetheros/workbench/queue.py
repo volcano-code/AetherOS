@@ -1,6 +1,6 @@
 """Durable workbench commands and an owner-scoped, read-only progress view.
 
-Web handlers may only submit and request cancellation. The separate worker
+Web handlers may submit, cancel and record a post-delivery verdict. The separate worker
 uses the verified job head to claim each step *before* touching an executor.
 The task and approval services still own permits, decisions and evidence.
 """
@@ -22,6 +22,7 @@ _CATALOG = "workbench:catalog:v1"
 # bounded by the existing 1,000-entry inbox and avoid unbounded list responses.
 _MAX_JOBS = 200
 _MAX_EVENTS = 50
+_FEEDBACK = ("accepted", "incorrect", "not_reproducible", "needs_review")
 _REPOSITORY = "fixture/issue-export"
 # Ledger records and browser requests use these permanent public issue numbers.
 _ISSUES = {
@@ -239,11 +240,46 @@ class WorkQueue:
         # Revocation during projection or after a command committed must still
         # withhold the response, including on idempotent retries.
         result = self._public(job)
+        if self.local_model and job["status"] == "published":
+            result["feedback"] = self._feedback(job)
         self.credentials.guard(principal)
         return result
 
     def get_workflow(self, principal, workflow_id):
         return self._detail(principal, self._owned(principal, workflow_id))
+
+    def _feedback(self, job):
+        stream = "workbench:acceptance:" + job["id"]
+        events = self.store.verify_stream(stream)
+        if not events:
+            return None
+        event = events[0]
+        if (len(events) != 1 or event.actor_id != job["owner_id"]
+                or event.event_type != "delivery.reviewed"
+                or event.payload.get("draft_commit") != job["draft_commit"]
+                or event.payload.get("reason") not in _FEEDBACK):
+            raise ApprovalError("acceptance_history_invalid", 409)
+        return {"reason": event.payload["reason"], "at": event.occurred_at}
+
+    def feedback(self, principal, workflow_id, data):
+        job = self._owned(principal, workflow_id)
+        if (type(data) is not dict or set(data) != {"draft_commit", "reason"}
+                or data["reason"] not in _FEEDBACK):
+            raise ApprovalError("invalid_acceptance", 400)
+        if not self.local_model or job["status"] != "published" or data["draft_commit"] != job["draft_commit"]:
+            raise ApprovalError("acceptance_unavailable", 409)
+        bundle = self.patch(principal, workflow_id)
+        stream = "workbench:acceptance:" + workflow_id
+        try:
+            self._command(principal, [
+                EventAppend(stream, "delivery.reviewed", job["owner_id"],
+                            {**data, "patch_sha256": bundle["patch_sha256"]}),
+            ], {stream: GENESIS_HASH, self.stream_id(workflow_id): job["head"]})
+        except ConcurrentAppendError:
+            previous = self._feedback(job)
+            if not previous or previous["reason"] != data["reason"]:
+                raise ApprovalError("acceptance_changed", 409) from None
+        return self._detail(principal, job)
 
     def patch(self, principal, workflow_id):
         job = self._owned(principal, workflow_id)

@@ -17,7 +17,7 @@ from aetheros.integrations.hermes.workspace_client import parse_protocol_json  #
 from aetheros.testing.backend import DockerTestBackend  # noqa: E402
 from aetheros.workbench.host import REPOSITORY_ID, sources  # noqa: E402
 from aetheros.workbench.patch import MODEL, PIN, digest, patch_text  # noqa: E402
-from aetheros.workbench.queue import _issue  # noqa: E402
+from aetheros.workbench.queue import _issue, _uuid  # noqa: E402
 from aetheros.workspaces.files import WorkspaceEdit  # noqa: E402
 from scripts.ci.github_fixture import GitHubFixture  # noqa: E402
 
@@ -53,7 +53,19 @@ def restore(bundle):
         require(all(re.fullmatch("[0-9a-f]{64}", key) for key in (
             generation["response_sha256"], generation["request_sha256"], bundle["test_evidence_digest"],
             bundle["snapshot_digest"])))
-        require(re.fullmatch("[0-9a-f]{40}", bundle["draft_commit"]))
+        require(re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", bundle["committed_at"]))
+        require(_uuid(bundle["delivery_id"]))
+        identity = {"name": "AetherOS Fixture", "email": "fixture@example.invalid",
+                    "date": bundle["committed_at"]}
+        commit = repo._write_commit({"tree": bundle["tree"], "parents": [repo.base_sha],
+                                     "author": identity, "committer": identity,
+                                     "message": "fix: " + task.slug + "\n\nAetherOS-Delivery: " + bundle["delivery_id"]})
+        require(commit == bundle["draft_commit"])
+        usage = generation["usage"]
+        require(all(type(usage[k]) is int and usage[k] > 0 for k in (
+            "prompt_tokens", "completion_tokens", "total_tokens"))
+                and usage["completion_tokens"] <= 1024 and usage["total_tokens"] <= 8192
+                and usage["prompt_tokens"] + usage["completion_tokens"] == usage["total_tokens"])
         return task, source
 
 

@@ -63,6 +63,15 @@ class HostCommands(unittest.TestCase):
         self.assertEqual(len(observed), 2)
         self.assertNotEqual(observed[0][0], observed[1][0])
 
+    def test_local_model_is_explicit_and_cannot_change_on_resume(self):
+        with patch.object(cli, "supervise") as start, patch.object(
+                cli.socket, "socket", autospec=True):
+            self.invoke("demo", *self.args, "--local-qwen")
+            self.invoke("demo", *self.args, expected=1)
+            self.assertEqual(start.call_count, 1)
+            self.invoke("demo", *self.args, "--local-qwen")
+            self.assertEqual(start.call_count, 2)
+
     def test_no_implicit_profile_creation_or_external_bind(self):
         for command in ("worker", "serve"):
             self.invoke(command, "--data-dir", str(self.state), expected=1)

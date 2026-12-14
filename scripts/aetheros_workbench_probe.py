@@ -3,7 +3,7 @@
 
 Only the test browser records consent. The probe never supplies an owner,
 worker route, command, review or decision directly to the queue. The local
-worker uses the pinned Hermes runtime and fixture completions. No model
+worker uses pinned Hermes and fixture completions or opt-in local Qwen. No model
 credential, production repository or GitHub transport is required.
 """
 
@@ -322,6 +322,18 @@ def exercise(args, root, token, peer, browser, report):
                 task, replacement = restore(artifact)
                 require(task.slug == "config" and edit["diff"] and verify_git(
                     root, job, replacement) == artifact["source_sha256"], "clean_index_mismatch")
+                report["stage"] = "clean_index_dev_recheck"
+                from aetheros.evaluation import grade
+                from aetheros.testing.backend import DockerTestBackend
+                observed = grade(task, replacement, DockerTestBackend(args.test_image_id),
+                                 suite="development")
+                require(observed.status == "passed", "clean_development_failed")
+                page.select_option("#acceptance-reason", "accepted")
+                verdict = post("#save-acceptance", main + "/feedback")
+                require(verdict["feedback"]["reason"] == "accepted"
+                        and get(main)["feedback"] == verdict["feedback"], "missing_feedback")
+                page.locator(".acceptance p", has_text="接受补丁").wait_for()
+                report["acceptance"] = "accepted_by_browser_fixture"
                 screenshots["published"] = capture(page, token, args.screenshots, "published")
                 export_trace(main, job, 3, 3)
                 checks.append("model_edit_test_delivery_verified")
@@ -334,6 +346,8 @@ def exercise(args, root, token, peer, browser, report):
                         "delivery_after_denial")
                 export_trace(reject, denied, 1, 0)
                 checks.append("denied_no_effects")
+                require(len(writes) == 7 and writes.count("/api/workflows") == 2,
+                        "unexpected_browser_write")
                 require(not violations and len(set(decisions)) == 4, "browser_boundary_violation")
                 report.update(browser_version=browser.version, confirmed_decisions=4,
                               browser_posts=len(writes), stage="independent_recheck")

@@ -418,6 +418,30 @@
             if (identity === session) notice("无法核对交付记录，请重新登录并检查任务。", true);
           }
         }));
+        const reasons = {
+          accepted: "接受补丁",
+          incorrect: "退回 · 行为与需求不符",
+          not_reproducible: "退回 · 未能复现",
+          needs_review: "退回 · 需要补充说明"
+        };
+        const panel = el("div", "acceptance");
+        panel.append(el("h3", "", "补丁验收"));
+        if (t.feedback) {
+          panel.append(el("p", "", reasons[t.feedback.reason] + "　" + date(t.feedback.at)));
+        } else {
+          panel.append(el("p", "", "请在复验后记录结论。提交后仅留档，不触发执行或发布。"));
+          const choice = el("select");
+          choice.id = "acceptance-reason";
+          choice.setAttribute("aria-label", "验收结论");
+          choice.append(new Option("选择验收结论", ""));
+          for (const [key, value] of Object.entries(reasons)) choice.append(new Option(value, key));
+          panel.append(choice, button("save-acceptance", "", "记录验收", () => {
+            if (!choice.value) return notice("请先选择验收结论。", true);
+            if (t.id === selected) write("workflows/" + t.id + "/feedback",
+              {draft_commit:t.draft_commit, reason:choice.value});
+          }));
+        }
+        summary.append(panel);
       }
       if (terminal.has(t.status)) summary.append(traceView(t));
       article.append(summary);
@@ -491,7 +515,7 @@
         selectTask(result.id);
       }
       notice(review ? "决定已记录，由执行进程继续处理。" : path === "workflows" ?
-        "任务已提交。" : "取消请求已记录，等待执行进程确认。");
+        "任务已提交。" : path.endsWith("/feedback") ? "验收结论已记录。" : "取消请求已记录，等待执行进程确认。");
     } catch (error) {
       if (identity === session) errorMessage(error, true);
     } finally {
