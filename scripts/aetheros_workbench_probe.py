@@ -403,8 +403,8 @@ def exercise(args, root, token, peer, browser, report):
                         direct = create(13)
                         ready = status(direct, "awaiting_edit", 1)
                         row = ready["agent_rounds"][0]
-                        require([s["action"] for s in row["steps"]] == ["propose"], "not_direct")
                         report["direct"] = row
+                        require([s["action"] for s in row["steps"]] == ["propose"], "not_direct")
                         post("#deny-button", "/api/reviews/" + ready["review_id"] + "/decision")
                         status(direct, "denied")
                         checks.extend(["policy_denial", "zero_hits_model_stop", "direct_proposal"])

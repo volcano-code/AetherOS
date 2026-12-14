@@ -37,7 +37,7 @@ PREVIOUS = DATA / "runtime-r3.json"
 RUNTIME = DATA / "runtime-r3-agent.json"
 SEAL_SHA = "c661e40160adfea5754f474a6638db6c64b204ed7274e4f11e5361d312705ba8"
 FROZEN_SHA = "151c7eb582fc129bbab041227c85595aba0e24069cbe744139b8c60235ae0971"
-RUNTIME_SHA = "057cb1884741a950eb8d21fdd1426be2efe1d458685770821131367a63ba5553"
+RUNTIME_SHA = "76c2c6e5fa918000ed997349829e8a86cc0042d173ed0adb96f3ff51a960873f"
 PREVIOUS_SHA = "ea508c771859ea90b50e8d3f718bddb3839842d95c3e607397b9174c92c291aa"
 SHARED = ("aetheros/evaluation/oracle.py", "aetheros/tasks/model_proposal.py",
           "aetheros/tasks/repair.py", "aetheros/integrations/hermes/completion.py")

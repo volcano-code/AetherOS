@@ -167,6 +167,11 @@ class AgentTurn:
                                      min(1024, self.budget.output_tokens),
                                      tools=[TOOLS["propose"], TOOLS["stop"]])
         state = {"issue": issue, "steps_left": STEPS - len(self.steps)}
+        if len(self.files) == 1:
+            # Make an empty corpus visible without removing the model's choice.
+            state["indexed_reference_files"] = 0
+            system += (" There are no other files. Search cannot add context. "
+                       "Use the issue and source to propose a fix now if sufficient.")
         if self.hits is not None:
             state["matches"] = [{"rank": rank, "path": hit["path"]}
                                 for rank, hit in enumerate(self.hits, 1)]
