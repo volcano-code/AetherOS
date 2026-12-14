@@ -1,0 +1,744 @@
+{
+  "acceptance": "accepted_by_browser_fixture",
+  "agent_path": "delivery_and_controls_separate",
+  "agent_reviews": [
+    {
+      "candidate_digest": "7d7ad64835fcf7f93a804681936ad207c675d6bf8be57301dc40c8df8c81a890",
+      "citations": [
+        {
+          "end": 4,
+          "path": "src/refunds.py",
+          "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+          "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+          "start": 1,
+          "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+        }
+      ],
+      "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+      "round": 1,
+      "steps": [
+        {
+          "action": "search",
+          "count": 1,
+          "effect": "sha256:8d75c8fc2724e04028b47c31fab0f0a301b400564523c08bb90aaaf7da9084f5",
+          "elapsed_ns": 21713690159,
+          "mcp_ns": 32245293,
+          "ollama_version": "0.13.4",
+          "output_digest": "a177c6feeb7613d7a1e6b9bf37341081803a931abbccc3c12706b7020a3a0839",
+          "provider_ms": 28969,
+          "request_bytes": 2224,
+          "request_sha256": "6ef23d9cee0c360053fddec83f354dfb9fe18951808a284fa09a2b2776942b74",
+          "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 511,
+            "total_tokens": 526
+          }
+        },
+        {
+          "action": "read",
+          "count": 1,
+          "effect": "sha256:71c62c4ad953731e23c066beeb44e9c2c3b61aeb78c3cdb2684c4b61b0ddbe09",
+          "elapsed_ns": 23388349675,
+          "mcp_ns": 1117852,
+          "ollama_version": "0.13.4",
+          "output_digest": "fca58bbbfb736f0c96b53948a6f745540ed0c8460f11561179fa2a96f018fd0d",
+          "provider_ms": 30887,
+          "rank": 1,
+          "request_bytes": 2343,
+          "request_sha256": "1df51e8db8a34e3074ba1ce1f399cec3d88511e5708727021553f0cc1b795332",
+          "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 536,
+            "total_tokens": 555
+          }
+        },
+        {
+          "action": "propose",
+          "elapsed_ns": 43933359845,
+          "ollama_version": "0.13.4",
+          "output_digest": "a86de56cb22d39bea50c7723647c71182f93d139e6bfb38f59302620473cf02c",
+          "provider_ms": 51475,
+          "request_bytes": 2501,
+          "request_sha256": "914cffbcbb902fdc2be2a5f2a3d196de1c498eb71e00913b1ae3016a06f81600",
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 682,
+            "total_tokens": 756
+          }
+        }
+      ]
+    },
+    {
+      "candidate_digest": "92b7fb11eb5c5d44833cc24cd84a8139c50a61841420b385ab0e4e9c431844cd",
+      "citations": [
+        {
+          "end": 4,
+          "path": "src/refunds.py",
+          "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+          "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+          "start": 1,
+          "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+        }
+      ],
+      "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+      "round": 2,
+      "steps": [
+        {
+          "action": "search",
+          "count": 1,
+          "effect": "sha256:657f0f7b7713a686127cb81b7afc16f37a760842310f04e7460cbeed1a99cad7",
+          "elapsed_ns": 22464229827,
+          "mcp_ns": 34582419,
+          "ollama_version": "0.13.4",
+          "output_digest": "c69fff04fbd7807e7c0a3f64f90a48f9a0017fe4e4e4dba2834873c5fb21a1a7",
+          "provider_ms": 29804,
+          "request_bytes": 2305,
+          "request_sha256": "d32042ed7c920566ae81e2222d16fc717589b94f3a4fbde157985d2f3e7801a7",
+          "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 531,
+            "total_tokens": 546
+          }
+        },
+        {
+          "action": "read",
+          "count": 1,
+          "effect": "sha256:f4a65c51e273694f69753c01ff7483532bc54953b49ad20660eabf82e1ce55eb",
+          "elapsed_ns": 18276061846,
+          "mcp_ns": 836525,
+          "ollama_version": "0.13.4",
+          "output_digest": "e3f8a94927c0295ba5a10fe1fa838de026fadaf17c0e0fa47dfc4a26600f8255",
+          "provider_ms": 25334,
+          "rank": 1,
+          "request_bytes": 2424,
+          "request_sha256": "baa6ffc2107abb6c6f74a167eb5f8436452767036afadaa1fd83f7aaeabb14d2",
+          "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 556,
+            "total_tokens": 575
+          }
+        },
+        {
+          "action": "propose",
+          "elapsed_ns": 52700207914,
+          "ollama_version": "0.13.4",
+          "output_digest": "3904587c60875d97ac1c9b8def48bd47231300f136a0e521d2415d45055e702e",
+          "provider_ms": 58481,
+          "request_bytes": 2708,
+          "request_sha256": "e1a3dbe95d7e04cbd5deb57c0b3259fefc80a92e3f3c3c6aad2f9813d77cf37f",
+          "usage": {
+            "completion_tokens": 129,
+            "prompt_tokens": 626,
+            "total_tokens": 755
+          }
+        }
+      ]
+    },
+    {
+      "candidate_digest": "4cec8199b986a7b1b6352e720fec4525b128f3e900e6f86bd274e04eb50ecbe8",
+      "citations": [
+        {
+          "end": 4,
+          "path": "src/refunds.py",
+          "revision": "c1233b70fddaef3f8f6411d911a48c7b445f68bcd1d473cc6bf86fc6193f923f",
+          "sha256": "0cfd5ec3f629590bde130f07a3c75b5afbc7b3e039660606f63242af04680f6e",
+          "start": 1,
+          "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC-5. Eligible before day 3 exclusive (age < 3).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+        }
+      ],
+      "revision": "c1233b70fddaef3f8f6411d911a48c7b445f68bcd1d473cc6bf86fc6193f923f",
+      "round": 1,
+      "steps": [
+        {
+          "action": "search",
+          "count": 1,
+          "effect": "sha256:8e9998251b6d4b6c81d281f2b9754d245062d30dc6c6473eb423077252875ce7",
+          "elapsed_ns": 15821877766,
+          "mcp_ns": 23813798,
+          "ollama_version": "0.13.4",
+          "output_digest": "e32ef0ec0058451e6e89cf87a36e57b9f5922b7f54f13fab0917bbd0c971a908",
+          "provider_ms": 21260,
+          "request_bytes": 2224,
+          "request_sha256": "b25e71cfc90207365171e63393b44131a0799b967f04bebf106d0619dc775619",
+          "result_digest": "6018143934310105dbb50fba54226214d0b0a08be80826b76706d846696aeb64",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 514,
+            "total_tokens": 529
+          }
+        },
+        {
+          "action": "read",
+          "count": 1,
+          "effect": "sha256:99b719c092bccb8337361347e53cd197a109b9c8f8db0d765aa1c8713e8a3072",
+          "elapsed_ns": 12881608988,
+          "mcp_ns": 1144726,
+          "ollama_version": "0.13.4",
+          "output_digest": "6a0c1afe60ae011280cbf0201deb2545cc69b44c06dd9759cb9ab7cc3f7cd478",
+          "provider_ms": 18231,
+          "rank": 1,
+          "request_bytes": 2343,
+          "request_sha256": "e21d47ee208f3489944a45975709ebf076b444dfa9dc6a56e9a94203344881fd",
+          "result_digest": "6018143934310105dbb50fba54226214d0b0a08be80826b76706d846696aeb64",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 539,
+            "total_tokens": 558
+          }
+        },
+        {
+          "action": "propose",
+          "elapsed_ns": 29690299597,
+          "ollama_version": "0.13.4",
+          "output_digest": "5fe6ca0d5974e57b4de37cb0b63bad9813467d2edbd02802f9c0442a3e07d344",
+          "provider_ms": 35034,
+          "request_bytes": 2499,
+          "request_sha256": "43f9447d05960405bf55bf87c8b5c0134b956923a7a9517bd2735b3429cdc7f7",
+          "usage": {
+            "completion_tokens": 141,
+            "prompt_tokens": 683,
+            "total_tokens": 824
+          }
+        }
+      ]
+    }
+  ],
+  "approval": "browser_fixture",
+  "browser_posts": 12,
+  "browser_runs": [
+    {
+      "agent_path": "delivery",
+      "browser_posts": 7,
+      "checks": [
+        "model_edit_test_delivery_verified",
+        "clean_git_index_and_two_offline_grades"
+      ],
+      "commit": "0071b9419158fc291a53b8e92dd735c69ca38082",
+      "confirmed_decisions": 5,
+      "status": "passed"
+    },
+    {
+      "agent_path": "controls",
+      "browser_posts": 5,
+      "checks": [
+        "denied_no_effects",
+        "policy_denial",
+        "zero_hits_model_stop",
+        "direct_proposal"
+      ],
+      "commit": "54087c0bcb5f2615f0636cdd69705a62be5c1d7e",
+      "confirmed_decisions": 2,
+      "status": "passed"
+    }
+  ],
+  "browser_version": "144.0.7559.109",
+  "checks": [
+    "model_edit_test_delivery_verified",
+    "clean_git_index_and_two_offline_grades",
+    "denied_no_effects",
+    "policy_denial",
+    "zero_hits_model_stop",
+    "direct_proposal"
+  ],
+  "commit": "0071b9419158fc291a53b8e92dd735c69ca38082",
+  "confirmed_decisions": 7,
+  "development": [
+    {
+      "edit_status": "completed",
+      "elapsed_ms": 121859,
+      "evidence_digest": "7444114d9d1a9ef6364f30f04c278b552d458bd165c43007b0e5edaf75c38175",
+      "feedback_codes": [
+        "refund_deadline"
+      ],
+      "outcome": "repairable",
+      "proposal_status": "accepted",
+      "round": 1,
+      "snapshot_digest": "fc354bfbd097a41d09de153f561b2d68d0a29a12ccaae3aa183d220ca7b545be",
+      "test_status": "failed"
+    },
+    {
+      "edit_status": "completed",
+      "elapsed_ms": 124033,
+      "evidence_digest": "3ce0b7b5f4c902fa8edb8ad136869ca1fc9122dd4565d04d218c8a76398af1ba",
+      "feedback_codes": [],
+      "outcome": "passed",
+      "proposal_status": "accepted",
+      "round": 2,
+      "snapshot_digest": "35eb4c86f73cbd93d7539e5b9d2d200e4d7217b155d01ffb2c0b1c9366ba6832",
+      "test_status": "passed"
+    }
+  ],
+  "diffs": [
+    "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,2 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    return (requested - paid) <= 168 and (requested - paid) >= 0\n\\ No newline at end of file\n",
+    "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,9 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    if requested < paid:\n+        return False\n+    utc_offset = 8\n+    utc_paid = paid + utc_offset\n+    utc_requested = requested + utc_offset\n+    days_paid = utc_paid // 24\n+    days_requested = utc_requested // 24\n+    return (days_requested - days_paid) <= 7\n\\ No newline at end of file\n"
+  ],
+  "direct": {
+    "candidate_digest": "8c3115751baf5656170b5c67cafabb5a705841e90ce42c6ed6b5b4709fa73177",
+    "citations": [],
+    "revision": "dc03daa12cf119b7634834017674b26f9b4853aae857b63ad804a6d38cbb10f7",
+    "round": 1,
+    "steps": [
+      {
+        "action": "propose",
+        "elapsed_ns": 21180532107,
+        "ollama_version": "0.13.4",
+        "output_digest": "178207b14cafe3070bc0769fd0cb8f53e58d61e12928cef6491b44b87a9f9a27",
+        "provider_ms": 26524,
+        "request_bytes": 1898,
+        "request_sha256": "a98f4aacb9ae5ba4938374ba25a997e5d3308980a2c60391a19aa0b4e59ac2c6",
+        "usage": {
+          "completion_tokens": 105,
+          "prompt_tokens": 454,
+          "total_tokens": 559
+        }
+      }
+    ]
+  },
+  "dirty": false,
+  "fixture_qa": [
+    [
+      "refund_east",
+      "before",
+      "development",
+      "failed",
+      "assertion_mismatch",
+      "2",
+      "4"
+    ],
+    [
+      "refund_east",
+      "before",
+      "independent",
+      "failed",
+      "assertion_mismatch",
+      "4",
+      "6"
+    ],
+    [
+      "refund_east",
+      "reference",
+      "development",
+      "passed",
+      "all_matched",
+      "4",
+      "4"
+    ],
+    [
+      "refund_east",
+      "reference",
+      "independent",
+      "passed",
+      "all_matched",
+      "6",
+      "6"
+    ],
+    [
+      "refund_east",
+      "first",
+      "development",
+      "failed",
+      "assertion_mismatch",
+      "3",
+      "4"
+    ],
+    [
+      "refund_east",
+      "first",
+      "independent",
+      "failed",
+      "assertion_mismatch",
+      "4",
+      "6"
+    ],
+    [
+      "refund_west",
+      "before",
+      "development",
+      "failed",
+      "assertion_mismatch",
+      "2",
+      "4"
+    ],
+    [
+      "refund_west",
+      "before",
+      "independent",
+      "failed",
+      "assertion_mismatch",
+      "3",
+      "6"
+    ],
+    [
+      "refund_west",
+      "reference",
+      "development",
+      "passed",
+      "all_matched",
+      "4",
+      "4"
+    ],
+    [
+      "refund_west",
+      "reference",
+      "independent",
+      "passed",
+      "all_matched",
+      "6",
+      "6"
+    ],
+    [
+      "refund_west",
+      "first",
+      "development",
+      "failed",
+      "assertion_mismatch",
+      "3",
+      "4"
+    ],
+    [
+      "refund_west",
+      "first",
+      "independent",
+      "failed",
+      "assertion_mismatch",
+      "4",
+      "6"
+    ]
+  ],
+  "frozen_candidates": [
+    {
+      "development": {
+        "matched": 3,
+        "status": "failed",
+        "suite_sha256": "65659036ba535aafe18695cc57892dfe0d6fdb0051e877b7968f49663d6b9786",
+        "total": 4
+      },
+      "independent": {
+        "matched": 5,
+        "status": "failed",
+        "suite_sha256": "a4dbd4a146d7f9945fc3ea6388fedc537f82c2d718320b5736d907a635faa552",
+        "total": 6
+      },
+      "round": 1,
+      "source_sha256": "493bc9871bc12ba522b6a5f1f9d6d7580192f081ac39a47aeb54127acbd0ba40"
+    },
+    {
+      "development": {
+        "matched": 4,
+        "status": "passed",
+        "suite_sha256": "65659036ba535aafe18695cc57892dfe0d6fdb0051e877b7968f49663d6b9786",
+        "total": 4
+      },
+      "independent": {
+        "matched": 6,
+        "status": "passed",
+        "suite_sha256": "a4dbd4a146d7f9945fc3ea6388fedc537f82c2d718320b5736d907a635faa552",
+        "total": 6
+      },
+      "round": 2,
+      "source_sha256": "721337ce48834c25e6f8afd5da07f0f8ed95a1caf81cabe0bd10f2f70aefc6fe"
+    }
+  ],
+  "github": "local_git_fixture",
+  "hermes_image": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+  "live_gate": "not_run",
+  "missing_policy": {
+    "candidate_digest": null,
+    "citations": [],
+    "revision": "f6c786af100d8af2587dcd39113bcb5120e4042370f121da3dadb38ae0611377",
+    "round": 1,
+    "steps": [
+      {
+        "action": "search",
+        "count": 0,
+        "effect": "sha256:dcddb09dbec288b390acfb4605c43be8288549db6b36c3d8a20e86b9fdd3b673",
+        "elapsed_ns": 11071626924,
+        "mcp_ns": 20652968,
+        "ollama_version": "0.13.4",
+        "output_digest": "a5a14cab238f8fd56ae1b4755854056dd812e164679572ad341d18a86c52385f",
+        "provider_ms": 16472,
+        "request_bytes": 2224,
+        "request_sha256": "fdfde5ca7cce9b48d9e0507004c3ef6456185d5f40a4b863d88225720d865927",
+        "result_digest": "9d6607ed551e635c9c691ff50ecda804b925cc2c2d0d7d57e592c34769f1be2d",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 512,
+          "total_tokens": 527
+        }
+      },
+      {
+        "action": "stop",
+        "elapsed_ns": 11985205776,
+        "ollama_version": "0.13.4",
+        "output_digest": "2b26ae44592467a7c13d6ac0f075c781dcb0d32d869c8f096b8eac88520b249a",
+        "provider_ms": 17326,
+        "reason": "missing_evidence",
+        "request_bytes": 2051,
+        "request_sha256": "fa7afb0c9274455a56236f77adbca0fe03163c812f0c524e270cd019d8c2720c",
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 481,
+          "total_tokens": 502
+        }
+      }
+    ]
+  },
+  "mode": "offline",
+  "model_profile": {
+    "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "libraries": {
+      "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+      "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+      "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+      "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+      "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+      "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+      "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+      "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+    },
+    "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model": "qwen3:8b-q4_K_M",
+    "network": "none",
+    "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+    "options": {
+      "num_ctx": 8192,
+      "num_gpu": 0,
+      "num_thread": 8,
+      "seed": 42,
+      "temperature": 0
+    },
+    "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071"
+  },
+  "offline_traces": {
+    "denied": {
+      "billed_cost": null,
+      "dispatches": 0,
+      "elapsed_ms": 81990,
+      "mode": "local_agent",
+      "receipts": 1,
+      "rounds": [
+        {
+          "actions": [
+            {
+              "decision": "denied",
+              "dispatched": false,
+              "effect": "ffd342ccec649b8f9b76",
+              "effect_status": "intent_recorded",
+              "execution": "40cba15f9d1441f43679",
+              "execution_ms": null,
+              "kind": "edit",
+              "receipt": "6c43a3b173932de6849e",
+              "review_ms": 666,
+              "worker_session": "94690ea081134187f4bd"
+            }
+          ],
+          "proposal": {
+            "elapsed_ms": 80991,
+            "execution": "e993dd99df84d00e84e8",
+            "model_session": "34ac6fac62353791528e",
+            "status": "accepted",
+            "tool_choices": [
+              "search",
+              "read",
+              "propose"
+            ]
+          },
+          "round": 1,
+          "task": "06aad45a0f30f7fff524"
+        }
+      ],
+      "status": "denied",
+      "total_tokens": 1911,
+      "trace": "097032cadd3dcfcecc9c",
+      "version": 1
+    },
+    "published": {
+      "billed_cost": null,
+      "dispatches": 5,
+      "elapsed_ms": 258345,
+      "mode": "local_agent",
+      "receipts": 5,
+      "rounds": [
+        {
+          "actions": [
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "86cb4203e2c4b13743d5",
+              "effect_status": "succeeded",
+              "execution": "4b4fe13808180256bee0",
+              "execution_ms": 249,
+              "kind": "edit",
+              "receipt": "58c69d9d1a53112d9a1e",
+              "review_ms": 1194,
+              "worker_session": "104ba4685c5c621c9f8f"
+            },
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "740a937de98abbf92675",
+              "effect_status": "failed",
+              "execution": "4e851549c757949a1406",
+              "execution_ms": 952,
+              "kind": "test",
+              "receipt": "591fc04f2b0962c42551",
+              "review_ms": 1918,
+              "worker_session": "104ba4685c5c621c9f8f"
+            }
+          ],
+          "proposal": {
+            "elapsed_ms": 121859,
+            "execution": "787d06d1a0bdefff13b9",
+            "model_session": "790e47f63102656caa31",
+            "status": "accepted",
+            "tool_choices": [
+              "search",
+              "read",
+              "propose"
+            ]
+          },
+          "round": 1,
+          "task": "a5921d0b84144b238286"
+        },
+        {
+          "actions": [
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "e3eddfcf431d21ad928a",
+              "effect_status": "succeeded",
+              "execution": "062f5c28d46256c1addc",
+              "execution_ms": 204,
+              "kind": "edit",
+              "receipt": "e7e1cdd800cf398e6ac3",
+              "review_ms": 1977,
+              "worker_session": "66b91b8a5a4f4976fa5a"
+            },
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "888bc8bb0bd096e325cf",
+              "effect_status": "succeeded",
+              "execution": "9ce0d6ee084bf1fb0b67",
+              "execution_ms": 958,
+              "kind": "test",
+              "receipt": "815557e72450d54f3e60",
+              "review_ms": 1944,
+              "worker_session": "66b91b8a5a4f4976fa5a"
+            },
+            {
+              "decision": "approved",
+              "dispatched": true,
+              "effect": "1b2e26a1f3ba4aac5777",
+              "effect_status": "succeeded",
+              "execution": "c03c87f63f1b44379b4b",
+              "execution_ms": 260,
+              "kind": "delivery",
+              "receipt": "250f2289026a45def3b7",
+              "review_ms": 1172,
+              "worker_session": "66b91b8a5a4f4976fa5a"
+            }
+          ],
+          "proposal": {
+            "elapsed_ms": 124033,
+            "execution": "5399e52bf85368414928",
+            "model_session": "98693a217eaa9cdb2c35",
+            "status": "accepted",
+            "tool_choices": [
+              "search",
+              "read",
+              "propose"
+            ]
+          },
+          "round": 2,
+          "task": "a56a09335e0de114d1a0"
+        }
+      ],
+      "status": "published",
+      "total_tokens": 3713,
+      "trace": "95b2eb8469634d05b3ea",
+      "version": 1
+    }
+  },
+  "paid_api_calls": 0,
+  "profile": {
+    "checks": "b0b683e6d58fa0e0eeb43751afdaf91a454073d31b2458bc074790e605150255",
+    "harness": "ed23352a6be16cc2e27651fa24cee6e9ed119e9b675c83bf9439029a464a9eae",
+    "max_steps": 4,
+    "mcp_image": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+    "request_seconds": 90,
+    "strategy": "lexical",
+    "tools": "906aae62453d63a9d4a24093453a39d01cf04e6b2d350d6a469ff2c44744b9bc",
+    "top_k": 3,
+    "version": 1
+  },
+  "provider": "local_agent",
+  "recheck": {
+    "clean_index": true,
+    "development": {
+      "duration_ms": 1179,
+      "matched": 4,
+      "reason": "all_matched",
+      "status": "passed",
+      "suite_sha256": "65659036ba535aafe18695cc57892dfe0d6fdb0051e877b7968f49663d6b9786",
+      "total": 4
+    },
+    "image": "sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8",
+    "independent": {
+      "duration_ms": 786,
+      "matched": 6,
+      "reason": "all_matched",
+      "status": "passed",
+      "suite_sha256": "a4dbd4a146d7f9945fc3ea6388fedc537f82c2d718320b5736d907a635faa552",
+      "total": 6
+    },
+    "source_sha256": "721337ce48834c25e6f8afd5da07f0f8ed95a1caf81cabe0bd10f2f70aefc6fe"
+  },
+  "redacted_artifact": {
+    "base_commit": "490da48d9f210bd69ab9bcbad72e6175285a580b",
+    "case": "refund_east",
+    "draft_commit": "a0b34ce8f48905432e224529669b8b1d6c9b70b4",
+    "generation": {
+      "candidate_digest": "92b7fb11eb5c5d44833cc24cd84a8139c50a61841420b385ab0e4e9c431844cd",
+      "local_inference": {
+        "elapsed_ns": 93440499587,
+        "ollama_version": "0.13.4",
+        "response_sha256": "679be9a0debfb509995dc0bc1df72b74535de794a53d0193dc3e5abd13131334"
+      },
+      "provider_ms": 113619,
+      "request_sha256": "d32042ed7c920566ae81e2222d16fc717589b94f3a4fbde157985d2f3e7801a7",
+      "response_sha256": "679be9a0debfb509995dc0bc1df72b74535de794a53d0193dc3e5abd13131334",
+      "usage": {
+        "completion_tokens": 163,
+        "prompt_tokens": 1713,
+        "total_tokens": 1876
+      }
+    },
+    "issue": 23,
+    "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model": "qwen3:8b-q4_K_M",
+    "patch": "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,9 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    if requested < paid:\n+        return False\n+    utc_offset = 8\n+    utc_paid = paid + utc_offset\n+    utc_requested = requested + utc_offset\n+    days_paid = utc_paid // 24\n+    days_requested = utc_requested // 24\n+    return (days_requested - days_paid) <= 7\n\\ No newline at end of file\n",
+    "patch_sha256": "4ff5c0373ef8e9eee96e95f0030da513649c3601463ac545317781d0e870116f",
+    "snapshot_digest": "35eb4c86f73cbd93d7539e5b9d2d200e4d7217b155d01ffb2c0b1c9366ba6832",
+    "source_sha256": "721337ce48834c25e6f8afd5da07f0f8ed95a1caf81cabe0bd10f2f70aefc6fe",
+    "test_evidence_digest": "3ce0b7b5f4c902fa8edb8ad136869ca1fc9122dd4565d04d218c8a76398af1ba",
+    "tree": "a257942cdc050789726a69a4575fe569c1e01d37",
+    "version": 1
+  },
+  "screenshots": {
+    "missing": "506202893176a48b5a8e1a1c1d5d3c71416692aad781f1641aaab4c699e9ee41",
+    "mobile-review": "40572c39580d374380737bdc1305f1abade2d528a5e2e4eb4dbd4d622dc12ac6",
+    "published": "64da33e9e3ee4f1038c649746da38af7324f164083a88ea9811a1ddf622dafde",
+    "round-1-review": "9d3e155d9bd4f4081200f6b7c149ab8a14ee84876bda35be2767892d78334041",
+    "round-2-review": "d176d43d056cf823c7d5204d950072fcf1ac5065a58af9548699fb7db0c164ef",
+    "trace-denied": "bbdf4c0e29c3c7361f8bd686e916bca4805e59936c4e4858df33103125253239",
+    "trace-published": "ae6d55d9dec8d2ba8226d95c795d32f4cadff9a95a662888e9de1899c0616102"
+  },
+  "stage": "complete",
+  "status": "passed",
+  "version": 1
+}

@@ -1,0 +1,44 @@
+{
+  "agent_path": "direct",
+  "approval": "browser_fixture",
+  "browser_posts": 2,
+  "browser_version": "144.0.7559.109",
+  "checks": [
+    "direct_proposal"
+  ],
+  "commit": "54087c0bcb5f2615f0636cdd69705a62be5c1d7e",
+  "confirmed_decisions": 1,
+  "direct": {
+    "candidate_digest": "8c3115751baf5656170b5c67cafabb5a705841e90ce42c6ed6b5b4709fa73177",
+    "citations": [],
+    "revision": "dc03daa12cf119b7634834017674b26f9b4853aae857b63ad804a6d38cbb10f7",
+    "round": 1,
+    "steps": [
+      {
+        "action": "propose",
+        "elapsed_ns": 28510767781,
+        "ollama_version": "0.13.4",
+        "output_digest": "38de2640ac9eaa6656137a4474077351fa1335e394bf2e38fee1765937c8eb39",
+        "provider_ms": 35681,
+        "request_bytes": 1898,
+        "request_sha256": "a98f4aacb9ae5ba4938374ba25a997e5d3308980a2c60391a19aa0b4e59ac2c6",
+        "usage": {
+          "completion_tokens": 105,
+          "prompt_tokens": 454,
+          "total_tokens": 559
+        }
+      }
+    ]
+  },
+  "dirty": false,
+  "github": "local_git_fixture",
+  "live_gate": "not_run",
+  "mode": "offline",
+  "provider": "local_agent",
+  "screenshots": {
+    "mobile-review": "361b1a0217cd15a55d5cfb0f4a6d554adfb79c4f482c813c2c954e03ffad5dbb"
+  },
+  "stage": "complete",
+  "status": "passed",
+  "version": 1
+}

@@ -1,0 +1,538 @@
+[
+  {
+    "agent_reviews": [
+      {
+        "candidate_digest": "7d7ad64835fcf7f93a804681936ad207c675d6bf8be57301dc40c8df8c81a890",
+        "citations": [
+          {
+            "end": 4,
+            "path": "src/refunds.py",
+            "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+            "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+            "start": 1,
+            "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+          }
+        ],
+        "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+        "round": 1,
+        "steps": [
+          {
+            "action": "search",
+            "count": 1,
+            "effect": "sha256:ddb71ae0f4c9988e31bdcac25790bc104240feddd14f99302274f8f531aa9e7c",
+            "elapsed_ns": 16175999369,
+            "mcp_ns": 28929966,
+            "ollama_version": "0.13.4",
+            "output_digest": "29fa8504bace1125985b883fcce134cb9b6cfc6beb11654117a1502eaef1b55c",
+            "provider_ms": 22317,
+            "request_bytes": 2224,
+            "request_sha256": "6ef23d9cee0c360053fddec83f354dfb9fe18951808a284fa09a2b2776942b74",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 511,
+              "total_tokens": 526
+            }
+          },
+          {
+            "action": "read",
+            "count": 1,
+            "effect": "sha256:a2b7a4d287dfcd01c3606ee6082255c66e5f2a7e60bb02031aa2af884d311d34",
+            "elapsed_ns": 22189157266,
+            "mcp_ns": 12326013,
+            "ollama_version": "0.13.4",
+            "output_digest": "d689973469b976fdf1ed45e28bbeedc44f09a5bba9ee5e6c26cb6a01401f84e4",
+            "provider_ms": 29053,
+            "rank": 1,
+            "request_bytes": 2343,
+            "request_sha256": "1df51e8db8a34e3074ba1ce1f399cec3d88511e5708727021553f0cc1b795332",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 536,
+              "total_tokens": 555
+            }
+          },
+          {
+            "action": "propose",
+            "elapsed_ns": 41084072559,
+            "ollama_version": "0.13.4",
+            "output_digest": "e4c1d26936383444a57f436a0f0e4213b6e57e10f552fb63326a845204a3c45d",
+            "provider_ms": 49095,
+            "request_bytes": 2501,
+            "request_sha256": "914cffbcbb902fdc2be2a5f2a3d196de1c498eb71e00913b1ae3016a06f81600",
+            "usage": {
+              "completion_tokens": 74,
+              "prompt_tokens": 682,
+              "total_tokens": 756
+            }
+          }
+        ]
+      },
+      {
+        "candidate_digest": "5559d6e340d510a629856ae74b5c4ec2acfcb56f0c18d82e51f8ef04efeeb85e",
+        "citations": [
+          {
+            "end": 4,
+            "path": "src/refunds.py",
+            "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+            "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+            "start": 1,
+            "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+          }
+        ],
+        "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+        "round": 2,
+        "steps": [
+          {
+            "action": "search",
+            "count": 1,
+            "effect": "sha256:879c62c9417bff0aaf4ba5e7c6c4cf9ab448d6112bc45024209b248c5c5dbd33",
+            "elapsed_ns": 26038457612,
+            "mcp_ns": 63934754,
+            "ollama_version": "0.13.4",
+            "output_digest": "355e5f779339c4cd26c7cb2470316e5b9c501cbd2108ca2219d5653a84063dc5",
+            "provider_ms": 33336,
+            "request_bytes": 2755,
+            "request_sha256": "123444cde172bca5f3ebf7d7f6c9cd6e1df77b16e402ed1fa0f3b9028fe47f64",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 665,
+              "total_tokens": 680
+            }
+          },
+          {
+            "action": "read",
+            "count": 1,
+            "effect": "sha256:4e2ecc5093159f8993dc927123ea42290ace7740e11b11c0ba5c361fa1d5a070",
+            "elapsed_ns": 26469570796,
+            "mcp_ns": 2142516,
+            "ollama_version": "0.13.4",
+            "output_digest": "234b586eb7c66e54098b8f1a2bdfb49879e6e8f788a6c38053c7e55e10744c39",
+            "provider_ms": 33569,
+            "rank": 1,
+            "request_bytes": 2874,
+            "request_sha256": "b5d988ec27e7cc1aef77100635da882889bf4928d980d3b0a074baf5bbc96eb2",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 690,
+              "total_tokens": 709
+            }
+          },
+          {
+            "action": "propose",
+            "elapsed_ns": 52973294866,
+            "ollama_version": "0.13.4",
+            "output_digest": "819f9638df87b8870955a4c5ed28b5c62fe1e0c4aabce6fb6d9d94ef6883cb2a",
+            "provider_ms": 60575,
+            "request_bytes": 3032,
+            "request_sha256": "9c00aba5439885a9e52b75ba33f576e9bef7446aedd865d339439931217b7eaf",
+            "usage": {
+              "completion_tokens": 108,
+              "prompt_tokens": 836,
+              "total_tokens": 944
+            }
+          }
+        ]
+      }
+    ],
+    "commit": "57e90f8851e2f2fe893e7abba35bc64c9f4458a2",
+    "delivered": false,
+    "diffs": [
+      "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,2 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    return (requested - paid) <= 168 and (requested - paid) >= 0\n\\ No newline at end of file\n",
+      "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,4 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    paid_day = (paid + 8 * 3600) // 86400\n+    requested_day = (requested + 8 * 3600) // 86400\n+    return 0 <= requested_day - paid_day <= 7\n\\ No newline at end of file\n"
+    ],
+    "dirty": false,
+    "independent_grade": "not_run",
+    "rounds": [
+      {
+        "edit_status": "completed",
+        "elapsed_ms": 110455,
+        "evidence_digest": "0821ca25fdf364e6d19a787db1bd4c9d894c47d14d69cc71d3c8e5c88fa8502e",
+        "feedback_codes": [
+          "refund_deadline"
+        ],
+        "outcome": "repairable",
+        "proposal_status": "accepted",
+        "round": 1,
+        "snapshot_digest": "4fc739243d76b955a78ecace0a24b24180b072615a8f19aa384cbfd9fc23e2c8",
+        "test_status": "failed"
+      },
+      {
+        "edit_status": "completed",
+        "elapsed_ms": 138663,
+        "evidence_digest": "cc64f4a862a70d0ca360074507c42e3085d967c1d1d192d05c4fd4f8e1ca2ad5",
+        "feedback_codes": [
+          "refund_before_payment",
+          "refund_local_midnight"
+        ],
+        "outcome": "exhausted",
+        "proposal_status": "accepted",
+        "round": 2,
+        "snapshot_digest": "0ae0f91a9195f6e14af6e3b44a56e595bff9aae925538502ebcb03062cc2bd88",
+        "test_status": "failed"
+      }
+    ],
+    "stage": "awaiting_delivery_2",
+    "status": "exhausted"
+  },
+  {
+    "agent_reviews": [
+      {
+        "candidate_digest": "7d7ad64835fcf7f93a804681936ad207c675d6bf8be57301dc40c8df8c81a890",
+        "citations": [
+          {
+            "end": 4,
+            "path": "src/refunds.py",
+            "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+            "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+            "start": 1,
+            "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+          }
+        ],
+        "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+        "round": 1,
+        "steps": [
+          {
+            "action": "search",
+            "count": 1,
+            "effect": "sha256:f9a8eea2ea0419549735e35896642c0e583fa407629e89b066831b3f46a6cdcd",
+            "elapsed_ns": 16569993209,
+            "mcp_ns": 25755581,
+            "ollama_version": "0.13.4",
+            "output_digest": "9057b4e82cd490eea8340a8d3cb358e31485213be5b47a6d4e759434d7f15c00",
+            "provider_ms": 23206,
+            "request_bytes": 2224,
+            "request_sha256": "6ef23d9cee0c360053fddec83f354dfb9fe18951808a284fa09a2b2776942b74",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 511,
+              "total_tokens": 526
+            }
+          },
+          {
+            "action": "read",
+            "count": 1,
+            "effect": "sha256:cd747d7fce9c4305acc950af24d839a88d9f03018279262e04d2023848f1629e",
+            "elapsed_ns": 17477673043,
+            "mcp_ns": 2917442,
+            "ollama_version": "0.13.4",
+            "output_digest": "ef05823fafbab88c6f4157e50b7cfa6c1c67d67a05ef1fe76e68b7e4e28e0efb",
+            "provider_ms": 24119,
+            "rank": 1,
+            "request_bytes": 2343,
+            "request_sha256": "1df51e8db8a34e3074ba1ce1f399cec3d88511e5708727021553f0cc1b795332",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 536,
+              "total_tokens": 555
+            }
+          },
+          {
+            "action": "propose",
+            "elapsed_ns": 32177328629,
+            "ollama_version": "0.13.4",
+            "output_digest": "b4a3b35ffc7614bc25af03590faa51ed31bcbd0ccbd6fe1d10bf7ca9905341cb",
+            "provider_ms": 38842,
+            "request_bytes": 2501,
+            "request_sha256": "914cffbcbb902fdc2be2a5f2a3d196de1c498eb71e00913b1ae3016a06f81600",
+            "usage": {
+              "completion_tokens": 74,
+              "prompt_tokens": 682,
+              "total_tokens": 756
+            }
+          }
+        ]
+      },
+      {
+        "candidate_digest": "c40b832a68be100e6eb0534157a402b847213984586bfe75276c4d2a789cde37",
+        "citations": [
+          {
+            "end": 4,
+            "path": "src/refunds.py",
+            "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+            "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+            "start": 1,
+            "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+          }
+        ],
+        "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+        "round": 2,
+        "steps": [
+          {
+            "action": "search",
+            "count": 1,
+            "effect": "sha256:e123a505580f5a21a8e70a7a6a004a26bf7796c5c906207bb83c24e662205efa",
+            "elapsed_ns": 19003285928,
+            "mcp_ns": 26151222,
+            "ollama_version": "0.13.4",
+            "output_digest": "a5461b28a6c2be04f18b15ac01b85c3bd3faea723fb1afcfba1dcf5a8b5d1957",
+            "provider_ms": 25522,
+            "request_bytes": 2908,
+            "request_sha256": "dbb57097c7d02ebb4cecbddc2f62f56a216dfe2ce93faa38a00d071ed9b330dd",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 703,
+              "total_tokens": 718
+            }
+          },
+          {
+            "action": "read",
+            "count": 1,
+            "effect": "sha256:2ad12f3f1afcc804f282bca897c2a308a3ffd879ac307805a6bc199385d9d42b",
+            "elapsed_ns": 22474920665,
+            "mcp_ns": 1214535,
+            "ollama_version": "0.13.4",
+            "output_digest": "babaee7932914bcae38efe8eb0dc43b5417bb5b89fccdc4c3adf75dba3c8955a",
+            "provider_ms": 29453,
+            "rank": 1,
+            "request_bytes": 3027,
+            "request_sha256": "4493c07979e221b336493c11e15d9eed15265e95fef679c5bf9a7c07a959c272",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 728,
+              "total_tokens": 747
+            }
+          },
+          {
+            "action": "propose",
+            "elapsed_ns": 40357925106,
+            "ollama_version": "0.13.4",
+            "output_digest": "5ee502dc0f1f91333b39472cf7f6f62a1b43b227932c519a682de5bde34f7218",
+            "provider_ms": 46157,
+            "request_bytes": 3185,
+            "request_sha256": "bc965f4a9d5157bea28c292009ec186116c14ad6d2695b2de9cb7b347e9205c2",
+            "usage": {
+              "completion_tokens": 130,
+              "prompt_tokens": 874,
+              "total_tokens": 1004
+            }
+          }
+        ]
+      }
+    ],
+    "commit": "06ec50630f56329993756fca5db41394bfc79e00",
+    "delivered": false,
+    "diffs": [
+      "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,2 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    return (requested - paid) <= 168 and (requested - paid) >= 0\n\\ No newline at end of file\n",
+      "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,6 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    policy = \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\\n Payment date is day zero. Days change at local midnight.\"\n+    offset = 8\n+    paid_day = (paid + offset) // 24\n+    requested_day = (requested + offset) // 24\n+    return requested_day - paid_day <= 7\n\\ No newline at end of file\n"
+    ],
+    "dirty": false,
+    "independent_grade": "not_run",
+    "rounds": [
+      {
+        "edit_status": "completed",
+        "elapsed_ms": 95440,
+        "evidence_digest": "77e2a989395802aef69b6f598f06ae1b0a41f366190ffa716c1dd66bf4704400",
+        "feedback_codes": [
+          "refund_deadline"
+        ],
+        "outcome": "repairable",
+        "proposal_status": "accepted",
+        "round": 1,
+        "snapshot_digest": "c65ebc242254b965a9d3ad47de17eddd8331b92931c5db346473f4b2597604e0",
+        "test_status": "failed"
+      },
+      {
+        "edit_status": "completed",
+        "elapsed_ms": 110244,
+        "evidence_digest": "187cd5789782227d08faa1f69149be7775453cf3548e24adbcdcd150b3d5e654",
+        "feedback_codes": [
+          "refund_before_payment"
+        ],
+        "outcome": "exhausted",
+        "proposal_status": "accepted",
+        "round": 2,
+        "snapshot_digest": "f9a0b2f171037a404e2af2840d78b340816f78fcb2772ae64dceaa4bbf9861c9",
+        "test_status": "failed"
+      }
+    ],
+    "stage": "awaiting_delivery_2",
+    "status": "exhausted"
+  },
+  {
+    "agent_reviews": [
+      {
+        "candidate_digest": "7d7ad64835fcf7f93a804681936ad207c675d6bf8be57301dc40c8df8c81a890",
+        "citations": [
+          {
+            "end": 4,
+            "path": "src/refunds.py",
+            "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+            "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+            "start": 1,
+            "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+          }
+        ],
+        "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+        "round": 1,
+        "steps": [
+          {
+            "action": "search",
+            "count": 1,
+            "effect": "sha256:64456f74af93aebdfd7d2765934829e3f2a86370bc4b3781cd948690d440490c",
+            "elapsed_ns": 27804276684,
+            "mcp_ns": 38370077,
+            "ollama_version": "0.13.4",
+            "output_digest": "210aa01debf9d842a7c3d404369a86fe422abb12ffc5f50d81c0d627f708a901",
+            "provider_ms": 35856,
+            "request_bytes": 2224,
+            "request_sha256": "6ef23d9cee0c360053fddec83f354dfb9fe18951808a284fa09a2b2776942b74",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 511,
+              "total_tokens": 526
+            }
+          },
+          {
+            "action": "read",
+            "count": 1,
+            "effect": "sha256:396aa55272a1db3c42038f9e5901cd704fe3765d4d6ace8b79d91bf851daabff",
+            "elapsed_ns": 31211329664,
+            "mcp_ns": 1249647,
+            "ollama_version": "0.13.4",
+            "output_digest": "ba3746cc8d815a20573bb3bdaa3b38a596cc01f88e7a596328773ead3ee7eb4e",
+            "provider_ms": 39469,
+            "rank": 1,
+            "request_bytes": 2343,
+            "request_sha256": "1df51e8db8a34e3074ba1ce1f399cec3d88511e5708727021553f0cc1b795332",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 536,
+              "total_tokens": 555
+            }
+          },
+          {
+            "action": "propose",
+            "elapsed_ns": 66325241558,
+            "ollama_version": "0.13.4",
+            "output_digest": "fd39ee7092f1a347993c22c2a55b7cdab8892359c77390e9bd2e4287cdf24ed9",
+            "provider_ms": 73961,
+            "request_bytes": 2501,
+            "request_sha256": "914cffbcbb902fdc2be2a5f2a3d196de1c498eb71e00913b1ae3016a06f81600",
+            "usage": {
+              "completion_tokens": 74,
+              "prompt_tokens": 682,
+              "total_tokens": 756
+            }
+          }
+        ]
+      },
+      {
+        "candidate_digest": "21713d8cbdce9ea0c81376a1c629e911de240d87ad13f2f1fb246f4b566dcc68",
+        "citations": [
+          {
+            "end": 4,
+            "path": "src/refunds.py",
+            "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+            "sha256": "5d353298a0c2146cbeaa1e91078558078c20859e9c921295f62b602d76af6206",
+            "start": 1,
+            "text": "REFUND_POLICY = (\n    \"Merchant refund policy: UTC+8. Eligible through day 7 inclusive (age <= 7).\"\n    \" Payment date is day zero. Days change at local midnight.\"\n)"
+          }
+        ],
+        "revision": "5251d0ebdc45a0ec2778f08fb89ee1d5d94471db785ab09f8b8fae5b0254b9bc",
+        "round": 2,
+        "steps": [
+          {
+            "action": "search",
+            "count": 1,
+            "effect": "sha256:13f9c66427bc8f7eb2b5ca0dfd1c6cc86e7e1e057dc69f0cd806a6fa0ba5272a",
+            "elapsed_ns": 16368951667,
+            "mcp_ns": 24669556,
+            "ollama_version": "0.13.4",
+            "output_digest": "83a9dd83e80bab1d606c0c52c8a748e16346d4034d0a267797aac51e2ac395b8",
+            "provider_ms": 24324,
+            "request_bytes": 2567,
+            "request_sha256": "6fb8b304813f1ccc8f9bcd467c6a9d95f0b7a64af45e3b2cbcbcc40366643010",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 631,
+              "total_tokens": 646
+            }
+          },
+          {
+            "action": "read",
+            "count": 1,
+            "effect": "sha256:9107c75a6088918a2a1c2f00a1db0aa683f6ca8529971ef9011a3f6edcb59cec",
+            "elapsed_ns": 17298642703,
+            "mcp_ns": 1024775,
+            "ollama_version": "0.13.4",
+            "output_digest": "b81faa98addf80b0b8015a321e45bcd1ba6aecbe0d3f99427fd80372bf9fc303",
+            "provider_ms": 22993,
+            "rank": 1,
+            "request_bytes": 2686,
+            "request_sha256": "5faceed44e8650bd83c1fa0fd26178bb4779ccaa4d8fec18e71a9408b4b3271c",
+            "result_digest": "797c61396fd6c590c9574717ccc8c834a593c66d67157251219bca8e82d9eff7",
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 656,
+              "total_tokens": 675
+            }
+          },
+          {
+            "action": "propose",
+            "elapsed_ns": 29657799255,
+            "ollama_version": "0.13.4",
+            "output_digest": "cd0a1c46082890290096cba28292537d08e8e2a8811d2e74ce809688b12c619d",
+            "provider_ms": 35414,
+            "request_bytes": 3202,
+            "request_sha256": "f7b4472c49aabac3c88a3347d4a7e025f103ace3b1ab9cf356142f669f6f7439",
+            "usage": {
+              "completion_tokens": 86,
+              "prompt_tokens": 878,
+              "total_tokens": 964
+            }
+          }
+        ]
+      }
+    ],
+    "commit": "761b80f4b8d897426c1b90918806f27abc062418",
+    "delivered": false,
+    "diffs": [
+      "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,2 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    return (requested - paid) <= 168 and (requested - paid) >= 0\n\\ No newline at end of file\n",
+      "--- a/solution.py\n+++ b/solution.py\n@@ -1,2 +1,6 @@\n def refundable(paid, requested):\n-    return requested - paid <= 168\n+    if requested < paid:\n+        return False\n+    day_zero = paid // 24\n+    day_requested = requested // 24\n+    return day_requested - day_zero <= 7\n\\ No newline at end of file\n"
+    ],
+    "dirty": false,
+    "independent_grade": "not_run",
+    "rounds": [
+      {
+        "edit_status": "completed",
+        "elapsed_ms": 161045,
+        "evidence_digest": "6ffa1458ed774a260b1ab4505cb1ae8abfe1af97f660043593b6369f281ef697",
+        "feedback_codes": [
+          "refund_deadline"
+        ],
+        "outcome": "repairable",
+        "proposal_status": "accepted",
+        "round": 1,
+        "snapshot_digest": "381efa35d320bbdf5743a968678eeef0dc0ba333e9a1e83025715f2fd26d8ef4",
+        "test_status": "failed"
+      },
+      {
+        "edit_status": "completed",
+        "elapsed_ms": 93521,
+        "evidence_digest": "2e609e2b45ac7e6b4db4680811ef64510aefcef368f030ef315c448da55cfe85",
+        "feedback_codes": [
+          "refund_local_midnight",
+          "refund_deadline"
+        ],
+        "outcome": "exhausted",
+        "proposal_status": "accepted",
+        "round": 2,
+        "snapshot_digest": "d2be90baaefe67a7a9cd2cb48b3a48117b43ab3ef7f6a91a078ce50ca8a2b335",
+        "test_status": "failed"
+      }
+    ],
+    "stage": "awaiting_delivery_2",
+    "status": "exhausted"
+  }
+]

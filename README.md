@@ -8,7 +8,21 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
-## Start here · 本地 Qwen3 经 Hermes 修复代码
+## Start here · Qwen3 自主取证与两轮修复
+
+[中文案例与离线复现](docs/evidence/r3-04/README.md) · [架构图](docs/evidence/r3-04/architecture.png) · [公开回执](docs/evidence/r3-04/workbench.json) · [失败记录](docs/evidence/r3-04/failed.json)
+
+In the opt-in `--agent` workbench, local Qwen3 chooses native tools.
+On a synthetic refund issue it searched via read-only MCP, read the merchant
+policy and proposed a patch. A confirmed development failure triggered one
+reviewed repair. The final patch passed four development checks and six
+independent checks after clean Git reconstruction. A separate no-policy
+case stopped without a patch. These are public demonstrations with browser
+fixture approvals and local Git delivery. No paid API was used.
+
+[![Review policy evidence beside the proposed fix](docs/evidence/r3-04/round-2-review.png)](docs/evidence/r3-04/README.md)
+
+### Earlier single completion · 本地 Qwen3 经 Hermes 修复代码
 
 [真实补丁、首个失败案例与复验方法](docs/evidence/r3-02/README.md) ·
 [Browser evidence](docs/evidence/r3-02/workbench.json) ·

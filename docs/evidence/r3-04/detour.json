@@ -1,0 +1,48 @@
+{
+  "agent_path": "controls",
+  "commit": "3e22afb47f56565c12fc3843753cd3266143d118",
+  "direct": {
+    "candidate_digest": "8c3115751baf5656170b5c67cafabb5a705841e90ce42c6ed6b5b4709fa73177",
+    "citations": [],
+    "revision": "dc03daa12cf119b7634834017674b26f9b4853aae857b63ad804a6d38cbb10f7",
+    "round": 1,
+    "steps": [
+      {
+        "action": "search",
+        "count": 0,
+        "effect": "sha256:c5247bd25475d426c3525d2d58fefbb8d82b8fe7c9f86af49c240e1e73d1a759",
+        "elapsed_ns": 22580514811,
+        "mcp_ns": 24614909,
+        "ollama_version": "0.13.4",
+        "output_digest": "8ee62cdbf4d9d5cd277690042e9cca9c1be1827f2345187ba54056e782c89b2a",
+        "provider_ms": 29809,
+        "request_bytes": 2167,
+        "request_sha256": "c1d1b625c2e5fbd912b4d833ba0683314c78540a3c13caa4ae2676af83be92e6",
+        "result_digest": "9d6607ed551e635c9c691ff50ecda804b925cc2c2d0d7d57e592c34769f1be2d",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 507,
+          "total_tokens": 522
+        }
+      },
+      {
+        "action": "propose",
+        "elapsed_ns": 43221711746,
+        "ollama_version": "0.13.4",
+        "output_digest": "1084e50b37761b384187842170758635fc1aeb5644228b1cfaeccb21da092589",
+        "provider_ms": 50511,
+        "request_bytes": 1994,
+        "request_sha256": "22d0f72f25530fb21a14ce058a5b6e83127bf8c4ce5a63744fb2d598e6610aff",
+        "usage": {
+          "completion_tokens": 88,
+          "prompt_tokens": 476,
+          "total_tokens": 564
+        }
+      }
+    ]
+  },
+  "dirty": false,
+  "error": "not_direct",
+  "stage": "awaiting_edit_1",
+  "status": "failed"
+}
