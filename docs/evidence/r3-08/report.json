@@ -1,0 +1,784 @@
+{
+  "arms": {
+    "A": {
+      "calls": 8,
+      "denominator": 8,
+      "dev_misses": 0,
+      "invalid_slots": [],
+      "latency_ms": {
+        "cold_load": {
+          "count": 8,
+          "max": 2492.101,
+          "median": 1931.5135
+        },
+        "context": {
+          "count": 8,
+          "max": 5.861,
+          "median": 0.008
+        },
+        "decode": {
+          "count": 8,
+          "max": 16077.132,
+          "median": 7680.6895
+        },
+        "development": {
+          "count": 8,
+          "max": 3838,
+          "median": 1713.5
+        },
+        "independent": {
+          "count": 8,
+          "max": 2432,
+          "median": 1683.0
+        },
+        "prefill": {
+          "count": 8,
+          "max": 6058.375,
+          "median": 5131.8655
+        },
+        "provider": {
+          "count": 8,
+          "max": 42341,
+          "median": 29144.5
+        },
+        "retrieval_context": {
+          "count": 0,
+          "max": null,
+          "median": null
+        },
+        "turn": {
+          "count": 8,
+          "max": 56821.28,
+          "median": 40319.09
+        }
+      },
+      "metered_slots": 8,
+      "passed": 0,
+      "tokens_per_success": null,
+      "usage": {
+        "completion_tokens": 281,
+        "prompt_tokens": 1351,
+        "total_tokens": 1632
+      }
+    },
+    "B": {
+      "calls": 8,
+      "denominator": 8,
+      "dev_misses": 0,
+      "invalid_slots": [],
+      "latency_ms": {
+        "cold_load": {
+          "count": 8,
+          "max": 5685.186,
+          "median": 1775.7645
+        },
+        "context": {
+          "count": 8,
+          "max": 8.717,
+          "median": 3.3034999999999997
+        },
+        "decode": {
+          "count": 8,
+          "max": 32185.225,
+          "median": 11869.6085
+        },
+        "development": {
+          "count": 8,
+          "max": 3218,
+          "median": 1575.0
+        },
+        "independent": {
+          "count": 8,
+          "max": 2407,
+          "median": 1684.0
+        },
+        "prefill": {
+          "count": 8,
+          "max": 16855.453,
+          "median": 15673.394499999999
+        },
+        "provider": {
+          "count": 8,
+          "max": 62850,
+          "median": 42194.5
+        },
+        "retrieval_context": {
+          "count": 8,
+          "max": 8.717,
+          "median": 3.3034999999999997
+        },
+        "turn": {
+          "count": 8,
+          "max": 73040.976,
+          "median": 54610.655
+        }
+      },
+      "metered_slots": 8,
+      "passed": 5,
+      "tokens_per_success": 949.6,
+      "usage": {
+        "completion_tokens": 361,
+        "prompt_tokens": 4387,
+        "total_tokens": 4748
+      }
+    }
+  },
+  "automatic_evidence": true,
+  "decision": "trial_candidate",
+  "fixed_grid": {
+    "both": 0,
+    "neither": 3,
+    "only_A": 0,
+    "only_B": 5
+  },
+  "gain": 5,
+  "manual_edits": 0,
+  "model_tool_calls": 0,
+  "paid_calls": 0,
+  "pairs": [
+    {
+      "A": 1,
+      "B": 2,
+      "cell": "neither",
+      "task": "announcer",
+      "valid": true
+    },
+    {
+      "A": 4,
+      "B": 3,
+      "cell": "neither",
+      "task": "probe_degrees",
+      "valid": true
+    },
+    {
+      "A": 5,
+      "B": 6,
+      "cell": "only_B",
+      "task": "beacon_lit",
+      "valid": true
+    },
+    {
+      "A": 8,
+      "B": 7,
+      "cell": "only_B",
+      "task": "vent_open",
+      "valid": true
+    },
+    {
+      "A": 9,
+      "B": 10,
+      "cell": "only_B",
+      "task": "frame_offset",
+      "valid": true
+    },
+    {
+      "A": 12,
+      "B": 11,
+      "cell": "only_B",
+      "task": "ink_mask",
+      "valid": true
+    },
+    {
+      "A": 13,
+      "B": 14,
+      "cell": "only_B",
+      "task": "tile_face",
+      "valid": true
+    },
+    {
+      "A": 16,
+      "B": 15,
+      "cell": "neither",
+      "task": "staffed_minutes",
+      "valid": true
+    }
+  ],
+  "percentage_points": 62.5,
+  "slots": [
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "priority",
+      "citations": 0,
+      "context_bytes": 316,
+      "coverage": null,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 1,
+      "ms": {
+        "cold_load": 1152.058,
+        "context": 0.005,
+        "decode": 5236.196,
+        "development": 3838,
+        "independent": 2294,
+        "prefill": 3414.488,
+        "provider": 17539,
+        "retrieval_context": null,
+        "turn": 24899.311
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1059,
+      "slot": 1,
+      "task": "announcer",
+      "total": 6,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 167,
+        "total_tokens": 204
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "priority",
+      "citations": 3,
+      "context_bytes": 1170,
+      "coverage": true,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 4,
+      "ms": {
+        "cold_load": 1433.079,
+        "context": 0.28,
+        "decode": 10347.731,
+        "development": 1333,
+        "independent": 1283,
+        "prefill": 15192.212,
+        "provider": 32718,
+        "retrieval_context": 0.28,
+        "turn": 39153.708
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1985,
+      "slot": 2,
+      "task": "announcer",
+      "total": 6,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 645,
+        "total_tokens": 688
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "units",
+      "citations": 3,
+      "context_bytes": 1188,
+      "coverage": true,
+      "dev_matched": 0,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 0,
+      "ms": {
+        "cold_load": 1526.648,
+        "context": 1.018,
+        "decode": 5142.173,
+        "development": 1742,
+        "independent": 2229,
+        "prefill": 15600.942,
+        "provider": 29203,
+        "retrieval_context": 1.018,
+        "turn": 38755.302
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 2004,
+      "slot": 3,
+      "task": "probe_degrees",
+      "total": 6,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 657,
+        "total_tokens": 685
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "units",
+      "citations": 0,
+      "context_bytes": 300,
+      "coverage": null,
+      "dev_matched": 0,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 0,
+      "ms": {
+        "cold_load": 1997.521,
+        "context": 0.004,
+        "decode": 6429.437,
+        "development": 1439,
+        "independent": 1459,
+        "prefill": 3931.427,
+        "provider": 18904,
+        "retrieval_context": null,
+        "turn": 27121.676
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1044,
+      "slot": 4,
+      "task": "probe_degrees",
+      "total": 6,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 162,
+        "total_tokens": 193
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "time",
+      "citations": 0,
+      "context_bytes": 323,
+      "coverage": null,
+      "dev_matched": 0,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 3,
+      "ms": {
+        "cold_load": 2492.101,
+        "context": 0.598,
+        "decode": 5655.936,
+        "development": 1571,
+        "independent": 1704,
+        "prefill": 4591.32,
+        "provider": 24315,
+        "retrieval_context": null,
+        "turn": 35376.106
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1067,
+      "slot": 5,
+      "task": "beacon_lit",
+      "total": 7,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 164,
+        "total_tokens": 191
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "time",
+      "citations": 2,
+      "context_bytes": 965,
+      "coverage": true,
+      "dev_matched": 2,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 7,
+      "ms": {
+        "cold_load": 1701.395,
+        "context": 5.409,
+        "decode": 6776.386,
+        "development": 3218,
+        "independent": 2407,
+        "prefill": 14350.123,
+        "provider": 30143,
+        "retrieval_context": 5.409,
+        "turn": 40221.477
+      },
+      "outcome": "passed",
+      "passed": true,
+      "request_bytes": 1757,
+      "slot": 6,
+      "task": "beacon_lit",
+      "total": 7,
+      "truncated": 1,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 505,
+        "total_tokens": 534
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "state",
+      "citations": 2,
+      "context_bytes": 959,
+      "coverage": true,
+      "dev_matched": 3,
+      "dev_miss": false,
+      "dev_total": 3,
+      "matched": 7,
+      "ms": {
+        "cold_load": 1674.031,
+        "context": 1.198,
+        "decode": 12692.449,
+        "development": 1329,
+        "independent": 1512,
+        "prefill": 14465.876,
+        "provider": 37277,
+        "retrieval_context": 1.198,
+        "turn": 49013.447
+      },
+      "outcome": "passed",
+      "passed": true,
+      "request_bytes": 1752,
+      "slot": 7,
+      "task": "vent_open",
+      "total": 7,
+      "truncated": 1,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 505,
+        "total_tokens": 548
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "state",
+      "citations": 0,
+      "context_bytes": 326,
+      "coverage": null,
+      "dev_matched": 2,
+      "dev_miss": false,
+      "dev_total": 3,
+      "matched": 6,
+      "ms": {
+        "cold_load": 1927.003,
+        "context": 0.009,
+        "decode": 6686.083,
+        "development": 1747,
+        "independent": 1619,
+        "prefill": 4932.03,
+        "provider": 28597,
+        "retrieval_context": null,
+        "turn": 40029.793
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1071,
+      "slot": 8,
+      "task": "vent_open",
+      "total": 7,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 165,
+        "total_tokens": 196
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "units",
+      "citations": 0,
+      "context_bytes": 338,
+      "coverage": null,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 1,
+      "ms": {
+        "cold_load": 1494.985,
+        "context": 0.008,
+        "decode": 8675.296,
+        "development": 1680,
+        "independent": 2145,
+        "prefill": 6058.375,
+        "provider": 29692,
+        "retrieval_context": null,
+        "turn": 40608.387
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1082,
+      "slot": 9,
+      "task": "frame_offset",
+      "total": 6,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 165,
+        "total_tokens": 196
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "units",
+      "citations": 2,
+      "context_bytes": 953,
+      "coverage": true,
+      "dev_matched": 2,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 6,
+      "ms": {
+        "cold_load": 1850.134,
+        "context": 8.631,
+        "decode": 12119.302,
+        "development": 1884,
+        "independent": 1462,
+        "prefill": 16074.739,
+        "provider": 50912,
+        "retrieval_context": 8.631,
+        "turn": 61481.993
+      },
+      "outcome": "passed",
+      "passed": true,
+      "request_bytes": 1745,
+      "slot": 10,
+      "task": "frame_offset",
+      "total": 6,
+      "truncated": 1,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 495,
+        "total_tokens": 526
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "priority",
+      "citations": 2,
+      "context_bytes": 965,
+      "coverage": true,
+      "dev_matched": 2,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 6,
+      "ms": {
+        "cold_load": 4667.964,
+        "context": 8.717,
+        "decode": 21109.047,
+        "development": 1731,
+        "independent": 1892,
+        "prefill": 16855.453,
+        "provider": 60428,
+        "retrieval_context": 8.717,
+        "turn": 71414.252
+      },
+      "outcome": "passed",
+      "passed": true,
+      "request_bytes": 1757,
+      "slot": 11,
+      "task": "ink_mask",
+      "total": 6,
+      "truncated": 1,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 512,
+        "total_tokens": 555
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "priority",
+      "citations": 0,
+      "context_bytes": 326,
+      "coverage": null,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 4,
+      "ms": {
+        "cold_load": 1401.425,
+        "context": 0.006,
+        "decode": 16077.132,
+        "development": 1392,
+        "independent": 1662,
+        "prefill": 5992.936,
+        "provider": 41813,
+        "retrieval_context": null,
+        "turn": 52919.45
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1070,
+      "slot": 12,
+      "task": "ink_mask",
+      "total": 6,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 171,
+        "total_tokens": 213
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "state",
+      "citations": 0,
+      "context_bytes": 361,
+      "coverage": null,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 3,
+      "ms": {
+        "cold_load": 1936.024,
+        "context": 0.008,
+        "decode": 9664.787,
+        "development": 2017,
+        "independent": 1479,
+        "prefill": 5331.701,
+        "provider": 39752,
+        "retrieval_context": null,
+        "turn": 51703.468
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1105,
+      "slot": 13,
+      "task": "tile_face",
+      "total": 7,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 182,
+        "total_tokens": 224
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "state",
+      "citations": 2,
+      "context_bytes": 998,
+      "coverage": true,
+      "dev_matched": 2,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 7,
+      "ms": {
+        "cold_load": 1911.4,
+        "context": 5.99,
+        "decode": 32185.225,
+        "development": 1313,
+        "independent": 1856,
+        "prefill": 15745.847,
+        "provider": 62850,
+        "retrieval_context": 5.99,
+        "turn": 73040.976
+      },
+      "outcome": "passed",
+      "passed": true,
+      "request_bytes": 1790,
+      "slot": 14,
+      "task": "tile_face",
+      "total": 7,
+      "truncated": 1,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 525,
+        "total_tokens": 629
+      },
+      "valid": true
+    },
+    {
+      "arm": "B",
+      "calls": 1,
+      "category": "time",
+      "citations": 2,
+      "context_bytes": 971,
+      "coverage": true,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 4,
+      "ms": {
+        "cold_load": 5685.186,
+        "context": 0.754,
+        "decode": 11619.915,
+        "development": 1419,
+        "independent": 1464,
+        "prefill": 16333.426,
+        "provider": 47112,
+        "retrieval_context": 0.754,
+        "turn": 60207.863
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1762,
+      "slot": 15,
+      "task": "staffed_minutes",
+      "total": 8,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 543,
+        "total_tokens": 583
+      },
+      "valid": true
+    },
+    {
+      "arm": "A",
+      "calls": 1,
+      "category": "time",
+      "citations": 0,
+      "context_bytes": 317,
+      "coverage": null,
+      "dev_matched": 1,
+      "dev_miss": false,
+      "dev_total": 2,
+      "matched": 4,
+      "ms": {
+        "cold_load": 2020.725,
+        "context": 5.861,
+        "decode": 13826.853,
+        "development": 2869,
+        "independent": 2432,
+        "prefill": 5943.281,
+        "provider": 42341,
+        "retrieval_context": null,
+        "turn": 56821.28
+      },
+      "outcome": "behavior_mismatch",
+      "passed": false,
+      "request_bytes": 1060,
+      "slot": 16,
+      "task": "staffed_minutes",
+      "total": 8,
+      "truncated": 0,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 175,
+        "total_tokens": 215
+      },
+      "valid": true
+    }
+  ],
+  "valid_grid": {
+    "both": 0,
+    "neither": 3,
+    "only_A": 0,
+    "only_B": 5
+  },
+  "valid_pairs": 8,
+  "version": 1,
+  "within_wall_budget": true
+}

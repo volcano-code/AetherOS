@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>检索与修复 · AetherOS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d36;--gray:#49626d;--line:#d3dedf;--a:#5d53aa;--b:#007561}
+body{margin:0;color:var(--ink);background:#f6f8f7;font:15px/1.65 system-ui,sans-serif}
+main{width:min(1150px,93%);margin:auto;padding:26px 0 60px}
+header,footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#305b59;font:600 13px/2 monospace;padding:6px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0 0 8px}h1{margin-top:28px;font-size:clamp(26px,4vw,40px);line-height:1.35;letter-spacing:-1px}
+h2{font-size:21px}h3{font-size:16px}p,small{color:var(--gray)}small{font-size:13px}
+#cards,.split,.compare{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+#cards{grid-template-columns:repeat(4,1fr);margin:22px 0 14px}
+article,aside,section{background:white;padding:20px;border-radius:12px;border:1px solid var(--line);min-width:0}
+article b{display:block;font:600 30px/1.5 monospace;letter-spacing:-1px}
+.a{color:var(--a)}.b{color:var(--b)}.pass{color:var(--b)}.miss{color:#974629}
+#note{background:#e6f3ee;padding:14px 18px;border-radius:8px;line-height:1.75}
+.split{grid-template-columns:minmax(300px,32%) 1fr;margin-top:22px;align-items:start}
+nav{display:grid;gap:6px;margin:14px -6px}button{color:var(--ink);font:inherit;cursor:pointer;text-align:left;border:1px solid transparent;border-radius:8px;padding:12px 10px;display:flex;justify-content:space-between;align-items:center;background:#f5f8f8}
+button:hover{background:#ebf2f1}button[aria-pressed=true]{border-color:#007561;background:#e6f3ee}button strong{font-size:15px}button small{display:block;font-size:12px}
+code,pre{font:13px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{background:#122b37;color:#e4f4f3;padding:13px;border-radius:8px;margin:6px 0 10px}
+.compare>div{min-width:0}.compare{margin-top:16px}.compare pre{min-height:112px}
+details{padding:10px 0;border-top:1px solid var(--line);margin-top:9px}
+summary{font-weight:600;cursor:pointer}.ref{background:#edf6f3;color:#174d48}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;border-bottom:1px solid #e3e9e9;text-align:right}td:first-child,th:first-child{text-align:left}
+#grid{padding:8px 0;margin:16px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
+#grid b{display:block;font:600 21px/1.3 monospace}
+#contrast{margin-top:18px;padding:16px;background:#f4f6fa;border-radius:8px}
+#expense{margin-top:14px}
+footer{margin-top:22px;border-top:1px solid var(--line);border-bottom:none}
+@media(max-width:850px){.split,.compare{grid-template-columns:1fr}nav,#cards{grid-template-columns:1fr 1fr}nav button{display:block}#grid{grid-template-columns:repeat(4,1fr)}article,section,aside{padding:14px}}
+@media(max-width:480px){article b{font-size:23px}td,th{font-size:12px}#grid{grid-template-columns:1fr 1fr}button strong{font-size:14px}#cards{gap:7px}}
+</style>
+<main>
+<header><span>AETHEROS　/　R3 • 08</span><span>QWEN3 8B　·　CPU　·　OFFLINE</span></header>
+<h1>加上检索证据，修复结果如何变化？</h1>
+<p>同一模型、题面、源码、模板和预算。A 的证据栏为空，B 自动填入 BM25 片段。每题每组只生成一次。</p>
+<div id="cards"></div><div id="note"></div>
+<div class="split">
+<aside><h2>逐题比较</h2><small>点击任务查看代码和引用。分数为独立用例通过数。</small><nav id="nav"></nav>
+<div id="grid"></div><small>四格包含全部 8 对，缺测计入未通过。有效配对要求两组都有可信的开发和独立结果。</small></aside>
+<section aria-live="polite"><h2 id="name"></h2><p id="issue" lang="en"></p>
+<details><summary>共同的原始代码</summary><pre id="source"></pre></details>
+<details open><summary id="why"></summary><div id="refs"></div></details>
+<div class="compare" id="compare"></div>
+<details open><summary>逐项复验 · 独立用例</summary><div style="overflow:auto"><table id="checks"></table></div></details>
+<div id="contrast"><h3>本题开销</h3><table id="cost"></table></div></section>
+</div>
+<section id="expense"><h2>整批成本</h2><p>每成功一题的 token 开销包含同组失败任务。每个槽都独立冷启动。各阶段有包含关系，不能直接相加。</p><table id="batch"></table></section>
+<footer><span>合成开发样例 · 未打开原保留集</span><span>单次配对实验 · 无手改 · 无付费调用</span></footer>
+</main>
+<script type="application/json" id="payload">__PAIR_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {report:r, cases} = JSON.parse($("payload").textContent);
+const names = {announcer:"播音台混音",probe_degrees:"探头温度",beacon_lit:"信标闪烁",vent_open:"温室通风",ink_mask:"印刷掩码",frame_offset:"录音帧偏移",staffed_minutes:"服务台工时",tile_face:"拼图翻面"};
+const categories = {priority:"优先级",units:"单位",time:"时间",state:"状态"};
+const labels = {passed:"全过",behavior_mismatch:"行为不符",missing_evidence:"证据不足",invalid_observation:"观测无效",timeout:"超时",interrupted:"已中断",runtime_error:"运行受阻",invalid_candidate:"候选无效"};
+const el = (tag, text, cls="") => {
+  const n = document.createElement(tag);
+  n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const fmt = n => n == null ? "—" : n.toLocaleString("zh-CN",{maximumFractionDigits:2});
+const frac = (n,d) => n == null ? "—" : n + "/" + d;
+const mark = x => frac(x.matched,x.total);
+const slot = n => r.slots[n-1];
+const [A,B] = [r.arms.A,r.arms.B];
+for (const [label,value,cls] of [
+  ["A　基础上下文",A.passed+" / 8","a"],["B　自动取证",B.passed+" / 8","b"],
+  ["B − A · 百分点",(r.gain>0?"+":"")+r.percentage_points,""],["有效配对",r.valid_pairs+" / 8",""]
+]) {
+  const card = el("article");
+  card.append(el("small",label),el("b",value,cls));
+  $("cards").append(card);
+}
+$("note").textContent = ({
+  trial_candidate:"本批次支持把自动注入列为下一轮试用候选。",
+  investigate:"存在缺测或预算异常，需先排查阻塞。",
+  keep_on_demand:"本批次没有观察到净增益，保留按需检索。"
+})[r.decision] + " 八题均为合成任务，这里的结果无法说明自主选工具的效果。";
+for(const [k,label] of [["both","两组全过"],["only_A","仅 A 全过"],["only_B","仅 B 全过"],["neither","均未全过"]]){
+  const block = el("div",label);
+  block.append(el("b",r.fixed_grid[k]));
+  $("grid").append(block);
+}
+function table(id, a, b, items) {
+  const t=$(id);
+  t.replaceChildren();
+  for (const [label,read] of [["指标",null],...items]) {
+    const tag=read?"td":"th";
+    const tr=el("tr");
+    tr.append(el(tag,label),el(tag,read?read(a):"A","a"),el(tag,read?read(b):"B","b"));
+    t.append(tr);
+  }
+}
+const tokenRows = [["输入 token",x=>fmt(x.usage?.prompt_tokens)],["输出 token",x=>fmt(x.usage?.completion_tokens)],["总 token",x=>fmt(x.usage?.total_tokens)]];
+function choose(pair) {
+  const a=slot(pair.A), b=slot(pair.B), c=cases[pair.task];
+  for(const btn of $("nav").children) btn.setAttribute("aria-pressed", String(btn.id===pair.task));
+  $("name").textContent=names[pair.task]+" · "+categories[a.category];
+  $("issue").textContent=c.issue;
+  $("source").textContent=c.source;
+  $("why").textContent="B 组实际引用 "+b.citations+" 条 · 预算裁去 "+b.truncated+" 条";
+  $("refs").replaceChildren();
+  for(const ref of c.citations) {
+    $("refs").append(el("small",ref.path+" · L"+ref.start+"–"+ref.end+" · "+ref.revision.slice(0,10)),
+      el("pre",ref.text,"ref"));
+  }
+  $("compare").replaceChildren();
+  for(const x of [a,b]) {
+    const box=el("div");
+    box.append(el("h3",x.arm+"　"+labels[x.outcome],x.passed?"pass":"miss"),
+      el("small","开发 "+frac(x.dev_matched,x.dev_total)+"　独立 "+mark(x)+"　第 "+x.slot+" 槽"),
+      el("pre",x.candidate || "没有可评分的代码"));
+    if (x.dev_miss) box.append(el("small","开发检查通过，独立用例发现错误。","miss"));
+    $("compare").append(box);
+  }
+  const checks=$("checks");
+  checks.replaceChildren();
+  const head=el("tr");
+  for(const k of ["参数","期望","A","B"])head.append(el("th",k));
+  checks.append(head);
+  const casesForTask=a.checks.length?a.checks:b.checks;
+  casesForTask.forEach(([args,expected],index)=>{
+    const tr=el("tr");
+    tr.append(el("td",args),el("td",expected));
+    for(const row of [a,b]){
+      const actual=row.checks[index]?.[2] ?? "—";
+      tr.append(el("td",actual,actual===expected?"pass":"miss"));
+    }
+    checks.append(tr);
+  });
+  table("cost",a,b,[...tokenRows,["上下文 / 字节",x=>fmt(x.context_bytes)],
+    ["取证与装配 / ms",x=>fmt(x.ms.retrieval_context)],["冷加载 / ms",x=>fmt(x.ms.cold_load)],
+    ["预填充 / ms",x=>fmt(x.ms.prefill)],["解码 / ms",x=>fmt(x.ms.decode)],
+    ["整轮耗时 / ms",x=>fmt(x.ms.turn)],["独立测试 / ms",x=>fmt(x.ms.independent)]]);
+}
+for (const pair of r.pairs) {
+  const a=slot(pair.A), b=slot(pair.B);
+  const btn=el("button"), body=el("div");
+  btn.id=pair.task;
+  body.append(el("strong",names[pair.task]),el("small",categories[a.category]+" · "+(pair.A<pair.B?"先 A":"先 B")));
+  const scores=el("div");
+  scores.append(el("span","A "+mark(a),"a"),el("span","　B "+mark(b),"b"));
+  btn.append(body,scores);
+  btn.onclick=()=>choose(pair);
+  $("nav").append(btn);
+}
+table("batch",A,B,[...tokenRows,["每成功一题 token",x=>fmt(x.tokens_per_success)],
+  ["开发漏检 / 题",x=>x.dev_misses],["无效 / 槽",x=>x.invalid_slots.length],
+  ["整轮中位数 / ms",x=>fmt(x.latency_ms.turn.median)],["整轮最大值 / ms",x=>fmt(x.latency_ms.turn.max)]]);
+choose(r.pairs.find(p=>p.cell==="only_B" || p.cell==="only_A") || r.pairs[0]);
+</script>
+</html>

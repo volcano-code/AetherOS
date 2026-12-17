@@ -8,6 +8,19 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
+## Paired repair study · 检索证据能否改善修复
+
+[八对任务与失败分析](docs/evidence/r3-08/README.md) ·
+[预登记协议](evals/pairs/v1/PROTOCOL.md) ·
+[原始回复与事件链](docs/evidence/r3-08/frozen.json)
+
+On eight synthetic policy-dependent repairs, the same local Qwen3 model passed
+all independent checks on **0/8** with the issue and source alone and **5/8**
+with fixed BM25 citations. All 16 slots ran once. Total tokens rose from
+1,632 to 4,748. Three candidates still failed despite receiving the applicable
+rule. This measures automatic evidence injection on this set. Tool choice was
+disabled. Run `python -IB scripts/aetheros_pairs.py replay` to verify the report offline.
+
 ## Resumable workbench · 断线续传与故障演练
 
 [浏览器录屏](docs/evidence/r3-07/browser.mp4) ·
