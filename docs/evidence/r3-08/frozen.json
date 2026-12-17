@@ -1,0 +1,1137 @@
+[
+  {
+    "actor_id": "paired-host",
+    "event_hash": "00811dc2c2d386d9ea46bdf4630e2842ba1f0b2df542dcdfde29ad36db2173e3",
+    "event_id": "8ff0b26f-a88c-48f7-99ef-1b808a47789f",
+    "event_type": "registered",
+    "occurred_at": "2026-12-17T12:14:40.581351Z",
+    "payload": {
+      "commit": "514612ea6248a84a285fff86fa2e312b8c72818a",
+      "plan_sha256": "2e0f47745b051c5f08b05fae54a38b415885d603d0bde73d331ed47b1e4292e1",
+      "slots": 16
+    },
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sequence": 1,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "cc5e36bbc5d8d79cf4a8358c11839c4c59c6d65b4ea6af11dccd494d160a597b",
+    "event_id": "bd5e8398-87d7-45f5-a478-b463924b65e8",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:14:40.585007Z",
+    "payload": {
+      "execution_id": "9cecc2f8-62b4-452b-8294-39207fdaacb0",
+      "request_sha256": "b1ad58052a45baded60ea16ec4fb7c890a9ec676fc529140bebe08409eb54236",
+      "slot": 1
+    },
+    "previous_hash": "00811dc2c2d386d9ea46bdf4630e2842ba1f0b2df542dcdfde29ad36db2173e3",
+    "sequence": 2,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "d306cf44e48690bb5d21fb7e066fb582241fb5f5a514f63533218079efb53802",
+    "event_id": "5300acec-d498-4b49-9930-54b474fc7208",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:15:05.489132Z",
+    "payload": {
+      "candidate_sha256": "c93d4e535a16ba53f57e99426909762dbe10aede434f4b8abe6733b8c443bc3d",
+      "context_ns": 5021,
+      "elapsed_ns": 24899310665,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 9916693373,
+          "ollama_version": "0.13.4",
+          "response_sha256": "233c22fd8267e034e0ff43ccff575d86adcc223777d5eb03c5639658dcca9d9c",
+          "timings_ns": {
+            "eval_duration": 5236196149,
+            "load_duration": 1152057819,
+            "prompt_eval_duration": 3414487726,
+            "total_duration": 9915630601
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 17539,
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 167,
+          "total_tokens": 204
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def announcer(feeds):\\n    for feed in feeds:\\n        if feed == 'studio':\\n            return feed\\n    return 'mute'\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "503f35c2f9d220d0be365c2fb2613ac850b46a5827130db5de56f43f4f4f0a75",
+        "stderr_bytes": 0,
+        "stdout_bytes": 692,
+        "termination_confirmed": true
+      },
+      "slot": 1,
+      "status": "frozen"
+    },
+    "previous_hash": "cc5e36bbc5d8d79cf4a8358c11839c4c59c6d65b4ea6af11dccd494d160a597b",
+    "sequence": 3,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "0f6050f4eb53f6a67ff97bf719a4a17b750e18d33e901953d54055312a6b242d",
+    "event_id": "da464027-89ba-49ac-8470-d631c20bd0cb",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:15:05.493137Z",
+    "payload": {
+      "execution_id": "bb50b775-3868-4d42-a53c-b0d56116ef90",
+      "request_sha256": "78e623a595cce10ba5c6d2061539a5d6a4fdf4e9a0753c43e23be1bf3fba9b67",
+      "slot": 2
+    },
+    "previous_hash": "d306cf44e48690bb5d21fb7e066fb582241fb5f5a514f63533218079efb53802",
+    "sequence": 4,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "042c9058502f2a4e6ce906231919f11f2e391bc661464f4cb2f741d3fde2b52d",
+    "event_id": "54559c71-f4d1-4b2c-9cbc-a353142c5a74",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:15:44.651022Z",
+    "payload": {
+      "candidate_sha256": "5c84956aeeef7c03dff133af3366ae80e56651fa93b875257cceea965ad765f9",
+      "context_ns": 279878,
+      "elapsed_ns": 39153707903,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 27081926162,
+          "ollama_version": "0.13.4",
+          "response_sha256": "a91f012fc81786e841c7ebd1aa0839db92d5215208b5dde58798fbe2c9e90d8c",
+          "timings_ns": {
+            "eval_duration": 10347731454,
+            "load_duration": 1433078648,
+            "prompt_eval_duration": 15192212449,
+            "total_duration": 27081042801
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 32718,
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 645,
+          "total_tokens": 688
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def announcer(feeds):\\n    for feed in feeds:\\n        if feed in ('interpreter', 'host', 'music'):\\n            return feed\\n    return 'mute'\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "7918b732983544968f37b01e7116602179e1c14b8f37833039ed925063fbb643",
+        "stderr_bytes": 0,
+        "stdout_bytes": 716,
+        "termination_confirmed": true
+      },
+      "slot": 2,
+      "status": "frozen"
+    },
+    "previous_hash": "0f6050f4eb53f6a67ff97bf719a4a17b750e18d33e901953d54055312a6b242d",
+    "sequence": 5,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "21248fb48715aa0de271bbcc863e71ae0b5a752683d24ca5185454244aa8a179",
+    "event_id": "6a68a47f-db0d-4d27-b80f-47842a3311f6",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:15:44.654788Z",
+    "payload": {
+      "execution_id": "cddad93a-ecc4-4909-8955-2f0bbf3f0910",
+      "request_sha256": "8fe1bf45d194a58e94f78afa058333c657679816ccfacc7f5be5256873f67853",
+      "slot": 3
+    },
+    "previous_hash": "042c9058502f2a4e6ce906231919f11f2e391bc661464f4cb2f741d3fde2b52d",
+    "sequence": 6,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "2707f62c363d7686e45a181417565a8b60e0663111becf21db85aa624d46da14",
+    "event_id": "c688cd8f-732b-465d-abb4-97826a1db9b0",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:16:23.417573Z",
+    "payload": {
+      "candidate_sha256": "fd9b3b75700fbfea86bb27d5cb50a0ccd696de5297941ce701e8b40a7f003c3d",
+      "context_ns": 1017614,
+      "elapsed_ns": 38755302398,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 22408592999,
+          "ollama_version": "0.13.4",
+          "response_sha256": "d31ac5484b55f098cd4a5be16d063e455edefa58e28d783b12691703cc79e195",
+          "timings_ns": {
+            "eval_duration": 5142172857,
+            "load_duration": 1526647580,
+            "prompt_eval_duration": 15600942042,
+            "total_duration": 22407020455
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 29203,
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 657,
+          "total_tokens": 685
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def probe_degrees(raw):\\n    degrees = raw / 4\\n    return degrees - 12\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "c096561e1c9575733028c7cc4a7229266ff05b325b630f48dbdb17d051ee833f",
+        "stderr_bytes": 0,
+        "stdout_bytes": 645,
+        "termination_confirmed": true
+      },
+      "slot": 3,
+      "status": "frozen"
+    },
+    "previous_hash": "21248fb48715aa0de271bbcc863e71ae0b5a752683d24ca5185454244aa8a179",
+    "sequence": 7,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "330178be3ed57dea43985647417d8da4acf186319159d018ad9c62a92a5e259c",
+    "event_id": "0a9908f7-278f-454b-8e6d-dee609e5d8b3",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:16:23.421835Z",
+    "payload": {
+      "execution_id": "42ab8432-3218-4c3c-92a7-02c6d62bd6de",
+      "request_sha256": "a69706966a25b6720d82afec82e2401d6a650f366d79e3878a8c70ac88f87a51",
+      "slot": 4
+    },
+    "previous_hash": "2707f62c363d7686e45a181417565a8b60e0663111becf21db85aa624d46da14",
+    "sequence": 8,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "50e42c6f28f791dc11d87bda0d80012b6c4ed037c23ad4d623aee485db6e2edb",
+    "event_id": "e4105222-4c1c-4811-ad7f-0bd7b0717b00",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:16:50.572975Z",
+    "payload": {
+      "candidate_sha256": "4310fb5c249549cd86ffeacbe3367d108fc11e1a47b4cbfa86f9024606189299",
+      "context_ns": 4061,
+      "elapsed_ns": 27121676228,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 12611853754,
+          "ollama_version": "0.13.4",
+          "response_sha256": "1050def39cd3f1e360e15155f16649886fc4d093e40d1c6c2a68062f6ef6aff4",
+          "timings_ns": {
+            "eval_duration": 6429436803,
+            "load_duration": 1997521112,
+            "prompt_eval_duration": 3931426803,
+            "total_duration": 12609704844
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 18904,
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 162,
+          "total_tokens": 193
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def probe_degrees(raw):\\n    degrees = raw / 4\\n    return float(degrees - 12)\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "887688d332752a2674c9e8c779335a531c0044e5847c7891b44a254a50b0da48",
+        "stderr_bytes": 0,
+        "stdout_bytes": 652,
+        "termination_confirmed": true
+      },
+      "slot": 4,
+      "status": "frozen"
+    },
+    "previous_hash": "330178be3ed57dea43985647417d8da4acf186319159d018ad9c62a92a5e259c",
+    "sequence": 9,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "a82429c7ac9f80210e318c9808fb5be7beb3e4f6f8bd5ea3f7de73e4aa41ec57",
+    "event_id": "e9729deb-9c69-4654-b935-fa32d63a52e9",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:16:50.580199Z",
+    "payload": {
+      "execution_id": "406aa56a-2e2c-49a6-ab07-a48e416f3305",
+      "request_sha256": "9065d15277b3e0abe9d03afac0f298ca56e43d3a152baecb032a935d44af2266",
+      "slot": 5
+    },
+    "previous_hash": "50e42c6f28f791dc11d87bda0d80012b6c4ed037c23ad4d623aee485db6e2edb",
+    "sequence": 10,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "a5df4342438f784817c87e9816d3815fd8e7cbe1643e55bbbbe81f02cad2fb49",
+    "event_id": "61ee6619-da04-4cf9-a058-492da7b371c4",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:17:25.973365Z",
+    "payload": {
+      "candidate_sha256": "06165e4a7a096b96ed5233f1dc828cf9eff34041415ce42257d749c513fe9484",
+      "context_ns": 597949,
+      "elapsed_ns": 35376106002,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 12924633073,
+          "ollama_version": "0.13.4",
+          "response_sha256": "c6bd764e6e1ee61456209bd48bc3448641ace4ca8e24a848ce714416a5eb8300",
+          "timings_ns": {
+            "eval_duration": 5655935607,
+            "load_duration": 2492101251,
+            "prompt_eval_duration": 4591319673,
+            "total_duration": 12922946323
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 24315,
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 164,
+          "total_tokens": 191
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def beacon_lit(second):\\n    phase = second % 13\\n    return phase < 3\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "5e96566b5d5869cb82380035095c4f488da879f7e5e5d49bd3d4265dc3344557",
+        "stderr_bytes": 0,
+        "stdout_bytes": 644,
+        "termination_confirmed": true
+      },
+      "slot": 5,
+      "status": "frozen"
+    },
+    "previous_hash": "a82429c7ac9f80210e318c9808fb5be7beb3e4f6f8bd5ea3f7de73e4aa41ec57",
+    "sequence": 11,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "9fe659a0dca5f1954414d7bcc61b448265015eeb67c22fbd3fa53f5c7a0c69af",
+    "event_id": "0cf9b4d2-3a08-45a8-9a4b-02eece694c27",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:17:26.094800Z",
+    "payload": {
+      "execution_id": "01e4a908-9fd6-4212-8dce-5948e4b47b38",
+      "request_sha256": "3873c1a4924e08b596191336dadb17d5a8450a160da5d0b9d9c9e72edbce768a",
+      "slot": 6
+    },
+    "previous_hash": "a5df4342438f784817c87e9816d3815fd8e7cbe1643e55bbbbe81f02cad2fb49",
+    "sequence": 12,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "5be0d117becc91e7a513e1978e2c45a41693d42467edd0bf1d65760202567ffc",
+    "event_id": "1683484a-5bed-4a3f-8c6f-e2087720ccc9",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:18:06.319486Z",
+    "payload": {
+      "candidate_sha256": "28ac99b050fef2c1eb0c064b4a924e271f228e764a6ddf6937e96adfb6b3786f",
+      "context_ns": 5409066,
+      "elapsed_ns": 40221477434,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 23065342258,
+          "ollama_version": "0.13.4",
+          "response_sha256": "5e825cede27642f0c3769a4bd0e5eab0dee1bd8420bf59902a5ceadf779838c5",
+          "timings_ns": {
+            "eval_duration": 6776386101,
+            "load_duration": 1701395012,
+            "prompt_eval_duration": 14350122882,
+            "total_duration": 23064074164
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 30143,
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 505,
+          "total_tokens": 534
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def beacon_lit(second):\\n    phase = second % 13\\n    return 4 <= phase < 7\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "1fe1fcbb3e9cc6ab2f7236ffa103ab4edef1eace03dc6db854c6f5b126150329",
+        "stderr_bytes": 0,
+        "stdout_bytes": 646,
+        "termination_confirmed": true
+      },
+      "slot": 6,
+      "status": "frozen"
+    },
+    "previous_hash": "9fe659a0dca5f1954414d7bcc61b448265015eeb67c22fbd3fa53f5c7a0c69af",
+    "sequence": 13,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "4d7c3c9de5a9da0bf94d97c0ed4e8964921d03c026d1e13bbdd311a331913a61",
+    "event_id": "f1e78212-53b8-464a-b404-971156d74200",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:18:06.323215Z",
+    "payload": {
+      "execution_id": "3a259ef5-435b-4629-9931-ad9d294b13f8",
+      "request_sha256": "481e899be161acd721dc1db880a3eb734b9b6a83fa388298ea03fd0f1fc33b30",
+      "slot": 7
+    },
+    "previous_hash": "5be0d117becc91e7a513e1978e2c45a41693d42467edd0bf1d65760202567ffc",
+    "sequence": 14,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "ba9ea7e12467565f96aaa643b382b4d694aee2cbadbcae17fce0dde41d1df916",
+    "event_id": "c932dbde-40c0-4aa6-b877-e6399f1b2f4b",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:18:55.342925Z",
+    "payload": {
+      "candidate_sha256": "4187977d9df9efe1c31847e5da25b3b459faf503640baa21eadf3d4f0bb05f84",
+      "context_ns": 1197831,
+      "elapsed_ns": 49013447442,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 29039408103,
+          "ollama_version": "0.13.4",
+          "response_sha256": "b72ca94b81279154469976fa7e69cffd0380d24cb512bc160e2f993c90cf3112",
+          "timings_ns": {
+            "eval_duration": 12692448694,
+            "load_duration": 1674031252,
+            "prompt_eval_duration": 14465876273,
+            "total_duration": 29028525796
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 37277,
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 505,
+          "total_tokens": 548
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def vent_open(opened, humidity):\\n    if humidity >= 76:\\n        return True\\n    elif humidity <= 61:\\n        return False\\n    return opened\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "3c3f92f93315ead8876f41c2e045c94e9e2720c47d6f725df62f4c9f2f405c24",
+        "stderr_bytes": 0,
+        "stdout_bytes": 718,
+        "termination_confirmed": true
+      },
+      "slot": 7,
+      "status": "frozen"
+    },
+    "previous_hash": "4d7c3c9de5a9da0bf94d97c0ed4e8964921d03c026d1e13bbdd311a331913a61",
+    "sequence": 15,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "198aebbdefdf297bb0637305a8f46ab5b67ec7c48628f42b3fca98e221d96c03",
+    "event_id": "9f522669-da88-40c1-a31a-afe795f7b661",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:18:55.349052Z",
+    "payload": {
+      "execution_id": "4baa0f92-fc55-4153-a29b-192c03df1281",
+      "request_sha256": "2609d4b8c32ceb7d2fb6cf3e435dd5eaa7daaafc547fefd74eb19dda74f6aa56",
+      "slot": 8
+    },
+    "previous_hash": "ba9ea7e12467565f96aaa643b382b4d694aee2cbadbcae17fce0dde41d1df916",
+    "sequence": 16,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "dfba59cd5975d161ecbdd98ca4b845f90e4de2e75ac05038273e2dcda097a229",
+    "event_id": "9e2796ee-dd34-464c-8bac-2df63e0f07dc",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:19:35.384594Z",
+    "payload": {
+      "candidate_sha256": "889220204fc8f85b2a2b6c1e5ed7f0bf61f38bf7941185c19f3cdc1eb8b7e690",
+      "context_ns": 8551,
+      "elapsed_ns": 40029792829,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 13774869191,
+          "ollama_version": "0.13.4",
+          "response_sha256": "5d1455212fd6f1515df2a51ab7efcf90081f6ffc60449f61cdd4b6a19cf4005b",
+          "timings_ns": {
+            "eval_duration": 6686083323,
+            "load_duration": 1927003481,
+            "prompt_eval_duration": 4932029949,
+            "total_duration": 13773934012
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 28597,
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 165,
+          "total_tokens": 196
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def vent_open(opened, humidity):\\n    if humidity >= 76:\\n        return True\\n    return False\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "b3087bdf3486275a929fb490c4644285aeae3663be161a78d43bcae24783ce30",
+        "stderr_bytes": 0,
+        "stdout_bytes": 670,
+        "termination_confirmed": true
+      },
+      "slot": 8,
+      "status": "frozen"
+    },
+    "previous_hash": "198aebbdefdf297bb0637305a8f46ab5b67ec7c48628f42b3fca98e221d96c03",
+    "sequence": 17,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "f03ca0d1b8def3136169f8704b35124e9d5f7be61f3f9da6e61d907c02f51259",
+    "event_id": "f9e8d74d-2a39-4ea6-9d9a-efec1a91a253",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:19:35.389256Z",
+    "payload": {
+      "execution_id": "b1aadbb6-e12b-486c-9eb2-3c2d89c11c8e",
+      "request_sha256": "59fca0507b582f0dc742537938f5aa73a12c22e6e5a07458b719ad77ba0faf51",
+      "slot": 9
+    },
+    "previous_hash": "dfba59cd5975d161ecbdd98ca4b845f90e4de2e75ac05038273e2dcda097a229",
+    "sequence": 18,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "bc598c4c8e41c87625ca404e85359d8a9b08ceb4b5f09413e78924d63efeb882",
+    "event_id": "ae33dfe9-bede-4bf3-b0cc-3e8010507033",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:20:16.004673Z",
+    "payload": {
+      "candidate_sha256": "a346ee788da9feb5430a26e156ff1184837cc398bc0ee41b0a58a8a4e3510413",
+      "context_ns": 7541,
+      "elapsed_ns": 40608387377,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 16503249696,
+          "ollama_version": "0.13.4",
+          "response_sha256": "52ed293a131941d4ff2c88cd8f2e7ed149ab6e3058950b2524a1c9741a8b48cb",
+          "timings_ns": {
+            "eval_duration": 8675296276,
+            "load_duration": 1494985359,
+            "prompt_eval_duration": 6058374900,
+            "total_duration": 16502246944
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 29692,
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 165,
+          "total_tokens": 196
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def frame_offset(frame, channels):\\n    sample = frame * channels\\n    return 48 + sample * 4\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "17804a5426773ed0a42a778c2293a68c518969636ba04ca25f7b815775fa37ad",
+        "stderr_bytes": 0,
+        "stdout_bytes": 667,
+        "termination_confirmed": true
+      },
+      "slot": 9,
+      "status": "frozen"
+    },
+    "previous_hash": "f03ca0d1b8def3136169f8704b35124e9d5f7be61f3f9da6e61d907c02f51259",
+    "sequence": 19,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "b83059ce3460e5e5775098b77b6250f28fa77b59950c38b5cc438cc9417aff69",
+    "event_id": "27b79885-cfe2-4dce-8138-bc27ce9ab9fe",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:20:16.011946Z",
+    "payload": {
+      "execution_id": "709066e5-50aa-4e1d-84cf-022e751a46eb",
+      "request_sha256": "2cc368f57c07b872e75f01ae93e6fffa790dc7ca6f3adfca2ce26508dfa1f8ef",
+      "slot": 10
+    },
+    "previous_hash": "bc598c4c8e41c87625ca404e85359d8a9b08ceb4b5f09413e78924d63efeb882",
+    "sequence": 20,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "22ade4ba427c0dd0a9c61d967d5481bd5c93548cea3bbf640c87e8cb019197ce",
+    "event_id": "ff25e100-d227-41e1-99bf-543eb417df03",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:21:17.505704Z",
+    "payload": {
+      "candidate_sha256": "340cabf1607a68b70e31276e69712832d2866930c45ac6dd900ea6e21c8fe9a4",
+      "context_ns": 8630839,
+      "elapsed_ns": 61481992706,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 30238460670,
+          "ollama_version": "0.13.4",
+          "response_sha256": "72bee45b0fb6f3eba099b92436485b5e7d5bd4bc7f1700a88a3a98011349e894",
+          "timings_ns": {
+            "eval_duration": 12119302477,
+            "load_duration": 1850134351,
+            "prompt_eval_duration": 16074739387,
+            "total_duration": 30236862001
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 50912,
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 495,
+          "total_tokens": 526
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def frame_offset(frame, channels):\\n    sample = frame * channels\\n    return 48 + sample * 3\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "e0341b3ad8e24bf54ceab7957cb931d74773126b339a1afcb64aa29c8d3f9e26",
+        "stderr_bytes": 0,
+        "stdout_bytes": 667,
+        "termination_confirmed": true
+      },
+      "slot": 10,
+      "status": "frozen"
+    },
+    "previous_hash": "b83059ce3460e5e5775098b77b6250f28fa77b59950c38b5cc438cc9417aff69",
+    "sequence": 21,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "37c7fd18cc1c37f1935937ce4e584cb1b86ce7f739373326230433c98bfea6bd",
+    "event_id": "67cb8cc6-90fd-495f-a6b8-7b4ac52a799f",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:21:17.513930Z",
+    "payload": {
+      "execution_id": "ebc2f063-1f6c-4ff0-ab97-3ac7adc617c5",
+      "request_sha256": "21fed5b639d6b856bebfe5e0216162fe9ee4e9b9435486dcf643a07c2327bf08",
+      "slot": 11
+    },
+    "previous_hash": "22ade4ba427c0dd0a9c61d967d5481bd5c93548cea3bbf640c87e8cb019197ce",
+    "sequence": 22,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "4f1010d62c37c1858c4d4a771e381fcb5ea1e6f057889bb4e488c03e4576ec0a",
+    "event_id": "9a2ae362-e431-4427-82d7-324118bf7f31",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:22:29.018817Z",
+    "payload": {
+      "candidate_sha256": "6dfab7e4b1e80edb15406a12986087fa0446751959b44002bc5605a23749518d",
+      "context_ns": 8716599,
+      "elapsed_ns": 71414251629,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 42857882528,
+          "ollama_version": "0.13.4",
+          "response_sha256": "94e1609124d611225749003a0cabe7a296fcb985139a4cbb1898bb72b400d749",
+          "timings_ns": {
+            "eval_duration": 21109047263,
+            "load_duration": 4667964075,
+            "prompt_eval_duration": 16855452563,
+            "total_duration": 42853868190
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 60428,
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 512,
+          "total_tokens": 555
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def ink_mask(foil, reverse, proof):\\n    mask = 8 * foil + 2 * reverse\\n    if proof:\\n        mask = 1\\n    return mask\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "dedd5e0a3db35403aa996d21890fe7c7cff8e22a8e0d00fe7b06c1c813e05e47",
+        "stderr_bytes": 0,
+        "stdout_bytes": 693,
+        "termination_confirmed": true
+      },
+      "slot": 11,
+      "status": "frozen"
+    },
+    "previous_hash": "37c7fd18cc1c37f1935937ce4e584cb1b86ce7f739373326230433c98bfea6bd",
+    "sequence": 23,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "954892b5d243126bb6caead5e118a6a8800fa75f2959aa4ac144868bed5d9016",
+    "event_id": "4d992970-6c5b-4c29-ad14-d1df79dbf24a",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:22:29.024942Z",
+    "payload": {
+      "execution_id": "8ce4ada8-14f3-400f-a2b2-7db0d084bf26",
+      "request_sha256": "74b5ad60c3291cb586f197927189165768ba8fd785e6f641c29a8f64a6b3a49a",
+      "slot": 12
+    },
+    "previous_hash": "4f1010d62c37c1858c4d4a771e381fcb5ea1e6f057889bb4e488c03e4576ec0a",
+    "sequence": 24,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "3f5790b1fecb5ffd2a20f0815590c7a7e156e4224ccc7f213e063911a254bf65",
+    "event_id": "0c647b7a-bb55-4b66-80dc-e456fec8915d",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:23:21.954072Z",
+    "payload": {
+      "candidate_sha256": "15cd2728cd3f1ef6d558d5197c3ffb4ea94899d929d7e579e1e922be8b54ed93",
+      "context_ns": 5861,
+      "elapsed_ns": 52919450164,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 23665012867,
+          "ollama_version": "0.13.4",
+          "response_sha256": "3a9de17c0dd326a0dd93020e3d567704204f12cd35f52a6c6601b66bcda96aea",
+          "timings_ns": {
+            "eval_duration": 16077132025,
+            "load_duration": 1401425047,
+            "prompt_eval_duration": 5992935554,
+            "total_duration": 23664005830
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 41813,
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 171,
+          "total_tokens": 213
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def ink_mask(foil, reverse, proof):\\n    mask = 8 * foil + 2 * reverse\\n    return mask | (1 if proof else 0)\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "b98b9213e892eb84ba5cee53e1c9116917672b018eb1fb4fba139d3b8a32528b",
+        "stderr_bytes": 0,
+        "stdout_bytes": 683,
+        "termination_confirmed": true
+      },
+      "slot": 12,
+      "status": "frozen"
+    },
+    "previous_hash": "954892b5d243126bb6caead5e118a6a8800fa75f2959aa4ac144868bed5d9016",
+    "sequence": 25,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "6483a8aa90a998417b24eb86cce8fe34a9b41babcf02a44a748f08841d5adeb9",
+    "event_id": "c122a109-717b-4dcf-9c74-03a724c72606",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:23:21.961672Z",
+    "payload": {
+      "execution_id": "282e9266-177c-4f43-a665-91c9d5da733d",
+      "request_sha256": "436231df8b1b04feddf88df32510e8bdf3b3081751e1bb33eccbfd2f72dab841",
+      "slot": 13
+    },
+    "previous_hash": "3f5790b1fecb5ffd2a20f0815590c7a7e156e4224ccc7f213e063911a254bf65",
+    "sequence": 26,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "b19fc21d8574ff85b352b9129c3ef0c729f38d38a0dbe3dc954cc4a6655ed6a1",
+    "event_id": "abe702f9-b13c-45d3-842d-740e5ba10785",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:24:13.670616Z",
+    "payload": {
+      "candidate_sha256": "00f754483c5743bd72cc33e0e5aa235e9bb3e11363b9496eac438c3b828189fc",
+      "context_ns": 8360,
+      "elapsed_ns": 51703468260,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 17178038472,
+          "ollama_version": "0.13.4",
+          "response_sha256": "86c9e62c5ad21a0d8ba77328af59ab8d1cd75ab6f4a2ba41bdd5f484fd964db2",
+          "timings_ns": {
+            "eval_duration": 9664787192,
+            "load_duration": 1936023994,
+            "prompt_eval_duration": 5331701165,
+            "total_duration": 17174841913
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 39752,
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 182,
+          "total_tokens": 224
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def tile_face(face, moves):\\n    faces = ['sun','rain','snow']\\n    return faces[(faces.index(face) + len(moves)) % 3]\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "5c7d6d37cc417319a13f467aa901c6528c1cf25db21804988f2b90491fd1b397",
+        "stderr_bytes": 0,
+        "stdout_bytes": 689,
+        "termination_confirmed": true
+      },
+      "slot": 13,
+      "status": "frozen"
+    },
+    "previous_hash": "6483a8aa90a998417b24eb86cce8fe34a9b41babcf02a44a748f08841d5adeb9",
+    "sequence": 27,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "371c1d7a3d111df2f2ea191ee593a0c5b1f19f54d0c89cdf01a7ab6b23c4d67b",
+    "event_id": "ff81d5cc-712b-4422-8318-d90f2cc46f86",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:24:13.680630Z",
+    "payload": {
+      "execution_id": "ab4a8f86-bd9b-4474-9509-668db040a18a",
+      "request_sha256": "adc957accabf47a68d666d8fab5c6aa4de97ddb4f5a4c4158260905db598a07f",
+      "slot": 14
+    },
+    "previous_hash": "b19fc21d8574ff85b352b9129c3ef0c729f38d38a0dbe3dc954cc4a6655ed6a1",
+    "sequence": 28,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "f7c4f0e750469a9e4b1fd52c8f1c62f52fcc2968fcd6985924499ebb78f94547",
+    "event_id": "858f69a1-435c-4c18-8152-aa68c2623344",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:25:26.729879Z",
+    "payload": {
+      "candidate_sha256": "e3493bf6c26038d856507f6c184ee7f069afe66b4a8fb3c75962262aace7cdec",
+      "context_ns": 5989728,
+      "elapsed_ns": 73040975651,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 50134341750,
+          "ollama_version": "0.13.4",
+          "response_sha256": "54fdbd64bb30fedc355a6018733572ef0b76555ef137515e1e9a3ccb524d905d",
+          "timings_ns": {
+            "eval_duration": 32185225443,
+            "load_duration": 1911400320,
+            "prompt_eval_duration": 15745846673,
+            "total_duration": 50120361233
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 62850,
+        "usage": {
+          "completion_tokens": 104,
+          "prompt_tokens": 525,
+          "total_tokens": 629
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def tile_face(face, moves):\\n    faces = ['sun','rain','snow']\\n    index = faces.index(face)\\n    for move in moves:\\n        if move == 'R':\\n            index = (index + 1) % 3\\n        elif move == 'L':\\n            index = (index - 1) % 3\\n        elif move == 'X':\\n            index = 1\\n    return faces[index]\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "df4b2ef4e592cb6f58229a46af32a8a91502a56572445c74c9066dd8c77268f9",
+        "stderr_bytes": 0,
+        "stdout_bytes": 897,
+        "termination_confirmed": true
+      },
+      "slot": 14,
+      "status": "frozen"
+    },
+    "previous_hash": "371c1d7a3d111df2f2ea191ee593a0c5b1f19f54d0c89cdf01a7ab6b23c4d67b",
+    "sequence": 29,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "9cc6c7d03620752d952ddb6989f50664b03707f28225bfdb0e95adf2109e876d",
+    "event_id": "095e7717-5a7c-4935-aa60-b2f1d180cca0",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:25:26.736832Z",
+    "payload": {
+      "execution_id": "17489395-9b0d-4677-8e60-47e1b25ee6d1",
+      "request_sha256": "e1db45312b160e185826a584428a02693e1016ac7207c258ab7717fb96b27529",
+      "slot": 15
+    },
+    "previous_hash": "f7c4f0e750469a9e4b1fd52c8f1c62f52fcc2968fcd6985924499ebb78f94547",
+    "sequence": 30,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "9178d2617b581926e5c6ef8b6d001a240e3e868a7b74cd42da60eb36cfaca144",
+    "event_id": "29491c47-1a26-4737-9104-31fcae3a7132",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:26:27.022801Z",
+    "payload": {
+      "candidate_sha256": "bccfbf07cc2b2840d435af3879dcff8f9436a83e1c3267a248ccadceeb88a45b",
+      "context_ns": 754344,
+      "elapsed_ns": 60207862777,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 34636098475,
+          "ollama_version": "0.13.4",
+          "response_sha256": "1ac8fd84d3ee9de823395a18227f9ccf9fe9e226e0ecfbe410700f51bba735e2",
+          "timings_ns": {
+            "eval_duration": 11619914938,
+            "load_duration": 5685186154,
+            "prompt_eval_duration": 16333426160,
+            "total_duration": 34633374965
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 47112,
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 543,
+          "total_tokens": 583
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def staffed_minutes(start, end):\\n    return max(0, min(end, 1005) - max(start, 555))\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "1e19fb59d86f3849e7260f6321ccde2e98ac44d37efdc99445070568312a94c2",
+        "stderr_bytes": 0,
+        "stdout_bytes": 658,
+        "termination_confirmed": true
+      },
+      "slot": 15,
+      "status": "frozen"
+    },
+    "previous_hash": "9cc6c7d03620752d952ddb6989f50664b03707f28225bfdb0e95adf2109e876d",
+    "sequence": 31,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "414f3cd2c60f88a9617e2238be8d37633bcf23fb2efec722d1e590247aa54456",
+    "event_id": "5755ff93-fb14-4eb8-8a25-08ce9adbff05",
+    "event_type": "reserved",
+    "occurred_at": "2026-12-17T12:26:27.074083Z",
+    "payload": {
+      "execution_id": "568494aa-16c2-4ae0-84d2-445b02ac38e9",
+      "request_sha256": "dcc48c8d691ba64981801220a64caab825615b6c6f34eb39dafbbc717d289fe9",
+      "slot": 16
+    },
+    "previous_hash": "9178d2617b581926e5c6ef8b6d001a240e3e868a7b74cd42da60eb36cfaca144",
+    "sequence": 32,
+    "stream_id": "pairs:one-shot:v1"
+  },
+  {
+    "actor_id": "paired-host",
+    "event_hash": "05bcbbcc941ff490886c4e018f5f47ee17e80f0e7c668bc82ec801885210753a",
+    "event_id": "5d39d557-e356-42be-b160-0b5773dc5be3",
+    "event_type": "settled",
+    "occurred_at": "2026-12-17T12:27:24.015664Z",
+    "payload": {
+      "candidate_sha256": "bccfbf07cc2b2840d435af3879dcff8f9436a83e1c3267a248ccadceeb88a45b",
+      "context_ns": 5860738,
+      "elapsed_ns": 56821280039,
+      "metrics": {
+        "billed_cost": null,
+        "estimated_micro_usd": null,
+        "live_attempts": 0,
+        "local_inference": {
+          "elapsed_ns": 22095994127,
+          "ollama_version": "0.13.4",
+          "response_sha256": "1ac8fd84d3ee9de823395a18227f9ccf9fe9e226e0ecfbe410700f51bba735e2",
+          "timings_ns": {
+            "eval_duration": 13826853382,
+            "load_duration": 2020724874,
+            "prompt_eval_duration": 5943281203,
+            "total_duration": 22092393314
+          }
+        },
+        "price_basis": null,
+        "provider_attempts": 1,
+        "provider_ms": 42341,
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 175,
+          "total_tokens": 215
+        },
+        "usage_source": "ollama"
+      },
+      "response": "{\"replacement\":\"def staffed_minutes(start, end):\\n    return max(0, min(end, 1005) - max(start, 555))\\n\"}",
+      "runtime": {
+        "cleanup_confirmed": true,
+        "denied_metadata": 7,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "plugins": 78,
+        "python": "3.14.9",
+        "requests": 1,
+        "session_sha256": "76a6df3f38390b7fda8b56e4a34bcf00cd96b323c4a942831929e56d63b06d1e",
+        "stderr_bytes": 0,
+        "stdout_bytes": 658,
+        "termination_confirmed": true
+      },
+      "slot": 16,
+      "status": "frozen"
+    },
+    "previous_hash": "414f3cd2c60f88a9617e2238be8d37633bcf23fb2efec722d1e590247aa54456",
+    "sequence": 33,
+    "stream_id": "pairs:one-shot:v1"
+  }
+]
