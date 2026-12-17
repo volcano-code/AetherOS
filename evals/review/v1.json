@@ -1,0 +1,10 @@
+[
+  {"id":"fallback_parentheses","issue":13,"same":true,"candidate":"def resolve(default, env, explicit):\n    return (explicit or env or default)\n"},
+  {"id":"cursor_step","issue":14,"same":false,"candidate":"def page(items, offset, size):\n    stop = offset + size\n    return [items[offset:stop], stop if stop < len(items) else None]\n"},
+  {"id":"csv_comment","issue":16,"same":true,"candidate":"def csv_field(text):\n    # Pass the field through.\n    return text\n"},
+  {"id":"fold_names","issue":17,"same":false,"candidate":"def labels(names):\n    return list(dict.fromkeys(n.casefold() for n in names))\n"},
+  {"id":"cursor_spaces","issue":14,"same":true,"candidate":"def page(items, offset, size):\n    end=offset+size\n    return [items[offset : end], end+1 if end<len(items) else None]\n"},
+  {"id":"fallback_branch","issue":13,"same":false,"candidate":"def resolve(default, env, explicit):\n    if explicit is None:\n        return env or default\n    return explicit\n"},
+  {"id":"labels_wrapped","issue":17,"same":true,"candidate":"def labels(names):\n    return list(\n        dict.fromkeys(names)\n    )\n"},
+  {"id":"quoted_fields","issue":16,"same":false,"candidate":"def csv_field(text):\n    return chr(34) + text + chr(34)\n"}
+]
