@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 from . import ApprovalError
+from .stream import MEDIA, ProgressStream
 
 
 MAX_BODY_BYTES = 4096
@@ -221,6 +222,10 @@ class ApprovalWebApp:
             return await asyncio.to_thread(self.workflows.patch, principal, workflow_id)
         if operation == "/trace":
             return await asyncio.to_thread(self.workflows.trace, principal, workflow_id)
+        if operation == "/events" and headers.get("accept", "").lower() == "text/event-stream":
+            stream = ProgressStream(self.workflows, principal, workflow_id, headers)
+            await stream.read()  # Reject a missing owner or impossible cursor before HTTP 200.
+            return stream
         value = await asyncio.to_thread(self.workflows.get_workflow, principal, workflow_id)
         if operation == "/events":
             after = headers.get("x-events-after", "0")
@@ -254,6 +259,8 @@ class ApprovalWebApp:
             }
         elif self.workflows is not None and path.startswith("/api/workflows"):
             value = await self._workflow(principal, method, path, headers, receive)
+            if isinstance(value, ProgressStream):
+                return 200, value, MEDIA
         elif path == "/api/reviews" and method == "GET":
             value = {"reviews": await asyncio.to_thread(self.inbox.list_reviews, principal)}
         else:
@@ -300,7 +307,8 @@ class ApprovalWebApp:
             body = b'{"error":{"code":"internal_error"}}'
         response_headers = [
             (b"content-type", content_type.encode("ascii")),
-            (b"content-length", str(len(body)).encode("ascii")),
+            ((b"x-accel-buffering", b"no") if isinstance(body, ProgressStream)
+             else (b"content-length", str(len(body)).encode("ascii"))),
             (b"cache-control", b"private, no-store"),
             (b"content-security-policy", _CSP.encode("ascii")),
             (b"x-content-type-options", b"nosniff"),
@@ -313,4 +321,7 @@ class ApprovalWebApp:
         if status == 401:
             response_headers.append((b"www-authenticate", b'Bearer realm="AetherOS"'))
         await send({"type": "http.response.start", "status": status, "headers": response_headers})
-        await send({"type": "http.response.body", "body": body})
+        if isinstance(body, ProgressStream):
+            await body.send(receive, send)
+        else:
+            await send({"type": "http.response.body", "body": body})

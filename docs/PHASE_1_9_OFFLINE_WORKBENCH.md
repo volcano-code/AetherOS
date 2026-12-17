@@ -82,7 +82,7 @@ python -m aetheros.approvals.cli issue --data-dir "$home/manual" \
 | `GET /api/workflows` | 获准样例及本人的任务列表 |
 | `POST /api/workflows` | 提交 `request_id`、`repository` 和 `issue_number` |
 | `GET /api/workflows/{id}` | 读取状态、轮次、失败原因、用量和历史 |
-| `GET /api/workflows/{id}/events` | 按时间顺序读取有界事件。可用 `X-Events-After` 跳过已读条数，取值 0 到 50 |
+| `GET /api/workflows/{id}/events` | 按序读取有界事件。JSON 使用 `X-Events-After`，取值 0 到 50。另支持[认证 SSE 续传](evidence/r3-07/README.md) |
 | `POST /api/workflows/{id}/cancel` | 用空 JSON 对象提交取消请求 |
 | `GET /api/reviews/{id}` | 读取当前审批或历史回执对应的实际差异 |
 | `POST /api/reviews/{id}/decision` | 绑定当前请求与两个摘要，记录批准或拒绝。此接口不执行动作 |

@@ -193,6 +193,14 @@ class WorkQueue:
                         or event.actor_id != job["owner_id"] or event.payload):
                     raise ApprovalError("workflow_history_invalid", 409)
                 job["cancel_requested"] = True
+            elif event.event_type == "workflow.retrieval":
+                action = event.payload.get("action")
+                if (event.actor_id != "workbench-worker" or set(event.payload) != {"action"}
+                        or not self._valid_read(job, action)):
+                    raise ApprovalError("workflow_history_invalid", 409)
+                job["events"].append({"status": action, "round": job["round"],
+                                      "at": event.occurred_at, "reason": None})
+                continue
             elif event.event_type == "workflow.progress" and event.actor_id == "workbench-worker":
                 updates = json.loads(canonical_json(event.payload))
                 _transition(job, updates.pop("status"), updates, agent=self.agent)
@@ -255,6 +263,13 @@ class WorkQueue:
             result["feedback"] = self._feedback(job)
         self.credentials.guard(principal)
         return result
+
+    def progress(self, principal, workflow_id):
+        """One immutable prefix, excluding decision identifiers, reasons and evidence."""
+        job = self._owned(principal, workflow_id)
+        events = [{k: e[k] for k in ("status", "round", "at")} for e in job["events"]]
+        self.credentials.guard(principal)
+        return events, job["status"] in TERMINAL
 
     def get_workflow(self, principal, workflow_id):
         return self._detail(principal, self._owned(principal, workflow_id))
@@ -390,6 +405,22 @@ class WorkQueue:
         if workflow_id not in entries:
             raise ApprovalError("workflow_not_found", 404)
         return self._project(entries[workflow_id])
+
+    def _valid_read(self, job, action):
+        previous = [e["status"] for e in job["events"] if e["round"] == job["round"]
+                    and e["status"] in ("search", "read")]
+        return (self.agent and job["status"] == "proposing" and not job["cancel_requested"]
+                and len(previous) < 3 and action == ("read" if previous else "search"))
+
+    def record_read(self, job, action):
+        """Called after a verified MCP result. Do not change the scheduler stage."""
+        if not self._valid_read(job, action):
+            raise ValueError("unexpected retrieval observation")
+        stream = self.stream_id(job["id"])
+        self.store.append_batch([
+            EventAppend(stream, "workflow.retrieval", "workbench-worker", {"action": action}),
+        ], expected_heads={stream: job["head"]})
+        return self.read(job["id"])
 
     def advance(self, job, status, **fields):
         current = self.read(job["id"])

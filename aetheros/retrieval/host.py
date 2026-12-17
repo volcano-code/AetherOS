@@ -1,5 +1,7 @@
 """Host-owned offline read session. Never install tools in a model registry."""
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
 from time import perf_counter_ns
 from uuid import uuid4
@@ -8,6 +10,19 @@ from aetheros.effects.gateway import (
     DispatchDenied, DispatchGateway, DispatchScope, Outcome, ToolIdentity, content_digest,
 )
 from .protocol import MAX_CALLS, MAX_RESULT, PROTOCOL, SERVER_INFO, TOOLS, invoke, pack
+
+
+_observer = ContextVar("verified_read_observer", default=None)
+
+
+@contextmanager
+def observe_reads(callback):
+    """Limit progress notifications to the enclosing offline agent turn."""
+    token = _observer.set(callback)
+    try:
+        yield
+    finally:
+        _observer.reset(token)
 
 
 def _range(hit):
@@ -92,4 +107,7 @@ class ReadSession:
             raise
         if name == "search":
             self._ranges.update(pack(_range(hit)) for hit in result["citations"])
+        observer = _observer.get()
+        if observer is not None:
+            observer(name)
         return result

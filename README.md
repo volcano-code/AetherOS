@@ -8,6 +8,18 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
+## Resumable workbench · 断线续传与故障演练
+
+[浏览器录屏](docs/evidence/r3-07/browser.mp4) ·
+[事件协议与恢复步骤](docs/evidence/r3-07/README.md) ·
+[六条故障轨迹](docs/evidence/r3-07/faults.json)
+
+A browser can resume an authenticated progress stream from the last rendered
+snapshot. In a local Qwen3 run, the operator cut the stream, restarted the
+worker at approval and denied the change. The task recorded one decision and
+zero write dispatches. A separate fault matrix covers concurrent submissions,
+cancellation, lost acknowledgements and owner isolation.
+
 ## Historical repair · ComfyUI 文件时间异常
 
 [问题、提案、审批与干净检出复验](docs/evidence/r3-06/README.md) ·

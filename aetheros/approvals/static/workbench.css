@@ -198,3 +198,10 @@ summary:hover {color:var(--blue)}
 .agent-evidence .citation {margin-top:16px}
 .agent-evidence .source {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:white;color:#15304a;padding:10px;margin:6px 0}
 .agent-evidence small {color:var(--muted);font-size:12px}
+
+#stream-state {font-size:13px; margin-bottom:10px; font-variant-numeric:tabular-nums}
+#stream-state::before {content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; margin-right:8px}
+#stream-state[data-mode="live"] {color:var(--green)}
+#stream-state[data-mode="fallback"] {color:#935007}
+.reconcile {margin:16px 0; padding:16px; background:#fff7e8; border-left:3px solid #aa6112}
+.reconcile code {font-size:13px; overflow-wrap:anywhere}

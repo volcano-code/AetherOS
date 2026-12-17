@@ -161,7 +161,7 @@ class ApprovalInbox:
             "summary": snapshot.summary, "details": snapshot.details,
         }
 
-    def register(self, adapter_key, reference):
+    def register(self, adapter_key, reference, *, expected_heads=None):
         """Register an existing unclaimed review; called only by the trusted host."""
         if type(adapter_key) is not str or adapter_key not in self.adapters:
             raise ApprovalError("unknown_review_adapter", 400)
@@ -196,7 +196,7 @@ class ApprovalInbox:
             self.store.append_batch([
                 EventAppend(CATALOG_STREAM, _REGISTERED, adapter.actor_id, metadata),
                 EventAppend(self.stream_id(review_id), _REGISTERED, adapter.actor_id, metadata),
-            ], expected_heads=_merge_heads(snapshot.expected_heads, {
+            ], expected_heads=_merge_heads(snapshot.expected_heads, expected_heads or {}, {
                 CATALOG_STREAM: catalog_head, self.stream_id(review_id): GENESIS_HASH,
             }))
             return review_id

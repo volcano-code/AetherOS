@@ -3,7 +3,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const labels = {
-    cancel_requested: "已申请取消", queued: "等待执行", proposing: "正在生成提案", awaiting_edit: "待审批修改", editing: "正在修改",
+    search: "检索完成", read: "已读取匹配内容", cancel_requested: "已申请取消", queued: "等待执行", proposing: "正在生成提案", awaiting_edit: "待审批修改", editing: "正在修改",
     preparing_test: "准备测试审批", awaiting_test: "待审批测试", testing: "开发测试中",
     repairing: "正在重新提案", preparing_delivery: "准备交付审批", awaiting_delivery: "待审批交付",
     delivering: "正在模拟交付", published: "模拟交付完成", exhausted: "已用完修复次数",
@@ -108,7 +108,102 @@
   let intakeRequest = null;
   const requests = new Set();
   const sent = new Set();
+  // The rendered, owner-checked snapshot is the only acknowledgement. Losing a
+  // frame or a fetch can therefore cause a re-read, never a replay of a POST.
+  let watch = null, lastRead = 0;
+  function signalStatus(mode, count) {
+    const banner = $("stream-state");
+    banner.hidden = !mode;
+    banner.dataset.mode = mode;
+    banner.textContent = mode ? ({
+      live:"实时更新", connecting:"正在连接", fallback:"连接中断，轮询同步中", done:"记录已归档"
+    })[mode] + " · 已同步 " + count + " 条" : "";
+  }
+  function stopWatch() {
+    if (watch) {
+      clearTimeout(watch.retry);
+      watch.controller?.abort();
+      watch = null;
+    }
+    signalStatus("", 0);
+  }
+  function follow(task) {
+    lastRead = Date.now();
+    const count = task.events.length;
+    if (terminal.has(task.status)) {
+      stopWatch();
+      signalStatus("done", count);
+      return;
+    }
+    if (!watch) {
+      watch = {id:task.id, applied:count, received:count, mode:"connecting", failures:0};
+      listen(watch);
+    }
+    watch.applied = count;
+    signalStatus(watch.mode, count);
+  }
+  async function listen(w) {
+    const controller = w.controller = new AbortController();
+    let timeout, buffer = "", seq = w.applied, planned = false;
+    const arm = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => controller.abort(), 15000);
+    };
+    try {
+      arm();
+      const response = await fetch("/api/workflows/" + w.id + "/events", {
+        headers:{Authorization:"Bearer " + token, Accept:"text/event-stream", "Last-Event-ID":String(seq)},
+        signal:controller.signal, credentials:"omit", redirect:"error", cache:"no-store"
+      });
+      if (w !== watch) return;
+      if (response.status === 401) return errorMessage({status:401});
+      if (!response.ok || !response.headers.get("Content-Type")?.startsWith("text/event-stream")) {
+        throw new Error();
+      }
+      const reader = response.body.getReader(), decoder = new TextDecoder("utf-8", {fatal:true});
+      while (w === watch) {
+        const {value, done} = await reader.read();
+        if (done || w !== watch) break;
+        arm();
+        buffer += decoder.decode(value, {stream:true});
+        if (buffer.length > 32768) throw new Error();
+        let split;
+        while ((split = buffer.indexOf("\n\n")) !== -1) {
+          const frame = buffer.slice(0, split);
+          buffer = buffer.slice(split + 2);
+          if (frame.startsWith("event: unauthorized\n")) return errorMessage({status:401});
+          if (frame.startsWith("event: renew\n") || frame.startsWith("event: end\n")) {
+            planned = true;
+            break;
+          }
+          if (frame.startsWith(":")) continue;
+          const match = /^id: ([1-9]\d?)\nevent: progress\ndata: (.+)$/.exec(frame);
+          if (!match || Number(match[1]) !== seq + 1 || seq >= 50) throw new Error();
+          JSON.parse(match[2]);
+          w.received = ++seq;
+        }
+        w.mode = "live";
+        w.failures = 0;
+        signalStatus(w.mode, w.applied);
+        if (w.received > w.applied && !busy && !polling) refresh();
+      }
+    } catch {
+      // Timeouts, proxies and unsupported streaming all keep the JSON path usable.
+    } finally {
+      clearTimeout(timeout);
+      controller.abort();
+      if (w === watch) {
+        w.mode = planned ? "connecting" : "fallback";
+        signalStatus(w.mode, w.applied);
+        if (!busy && !polling) refresh();
+        w.retry = setTimeout(() => { if (watch === w) listen(w); },
+          planned ? 250 : Math.min(15000, 1200 * 2 ** Math.min(w.failures++, 4)));
+      }
+    }
+  }
+
   function reset() {
+    stopWatch();
     session++;
     refreshId++;
     for (const c of requests) c.abort();
@@ -170,6 +265,7 @@
     for (const key of ["workflowId", "status", "round"]) delete target.dataset[key];
   }
   function selectTask(id) {
+    stopWatch();
     selected = id;
     rendered = "";
     history.replaceState(null, "", id ? "#task-" + id : location.pathname);
@@ -361,9 +457,10 @@
       "更新时间": date(t.updated_at)
     }));
     const log = el("ol", "timeline");
+    const decisions = {editing:"处理修改决定", testing:"处理测试决定", delivering:"处理交付决定"};
     for (const event of [...(t.events || [])].reverse()) {
       const li = el("li");
-      li.append(el("span", "", (event.round ? "第 " + event.round + " 轮　" : "") + title(event.status)),
+      li.append(el("span", "", (event.round ? "第 " + event.round + " 轮　" : "") + (decisions[event.status] || title(event.status))),
         el("time", "", date(event.at).slice(-8)));
       if (event.reason) li.append(el("small", "", title(event.reason)));
       log.append(li);
@@ -500,6 +597,21 @@
         }
         summary.append(panel);
       }
+      if (t.status === "unknown") {
+        const previous = [...t.events].reverse().find(e =>
+          ["proposing", "editing", "testing", "delivering"].includes(e.status));
+        const check = {
+          proposing:"核对提案预留与模型结算，确认调用是否完成。",
+          editing:"核对修改回执、文件摘要和工作区租约。",
+          testing:"核对测试快照、容器退出状态与清理记录。",
+          delivering:"核对本地 Git 对象、分支及模拟草稿记录。"
+        }[previous?.status] || "核对最后一项操作的执行回执。";
+        const panel = el("div", "reconcile");
+        panel.append(el("h3", "", "需要维护者核对"),
+          el("p", "", check + " 展开下方执行记录，保存任务编号。任务已冻结，不会自动重试。"),
+          el("code", "", t.id));
+        summary.append(panel);
+      }
       if (terminal.has(t.status)) summary.append(traceView(t));
       article.append(summary);
     }
@@ -547,7 +659,9 @@
       const review = task.review_id && pending(task) && !cancelling(task) ?
         await api("reviews/" + task.review_id) : null;
       if (id === refreshId && task.id === selected && (!review || review.review_id === task.review_id)) {
+        if (watch && task.events.length < watch.applied) return;
         renderTask(task, review);
+        follow(task);
       }
     } catch (error) {
       if (id === refreshId) errorMessage(error);
@@ -636,6 +750,9 @@
   $("refresh-button").onclick = () => {notice(""); refresh();};
   window.addEventListener("pagehide", reset);
   setInterval(() => {
-    if (token && !busy && !polling && !document.hidden && !$("app-shell").hidden) refresh();
+    if (!token || busy || polling || document.hidden || $("app-shell").hidden) return;
+    // Reconcile changes outside the task stream (e.g. another tab's approval).
+    if (!watch || watch.mode !== "live" || watch.received > watch.applied ||
+        Date.now() - lastRead > 15000) refresh();
   }, 2200);
 })();

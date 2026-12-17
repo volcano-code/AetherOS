@@ -1,0 +1,109 @@
+{
+  "mode": "offline_fixtures",
+  "cases": {
+    "cancel_at_registration_commit": {
+      "events": [
+        "queued",
+        "proposing",
+        "cancel_requested",
+        "cancelled"
+      ],
+      "receipts": 0,
+      "dispatches": 0,
+      "unauthorized": 0,
+      "local_drafts": 0,
+      "proposal_sessions": 1,
+      "review_registrations": 0
+    },
+    "cancel_during_generation": {
+      "events": [
+        "queued",
+        "proposing",
+        "cancel_requested",
+        "cancelled"
+      ],
+      "receipts": 0,
+      "dispatches": 0,
+      "unauthorized": 0,
+      "local_drafts": 0,
+      "proposal_sessions": 1,
+      "model_calls": 1,
+      "review_registrations": 0
+    },
+    "delivery_ack_lost": {
+      "events": [
+        "queued",
+        "proposing",
+        "awaiting_edit",
+        "editing",
+        "preparing_test",
+        "awaiting_test",
+        "testing",
+        "preparing_delivery",
+        "awaiting_delivery",
+        "delivering",
+        "unknown"
+      ],
+      "receipts": 3,
+      "dispatches": 3,
+      "unauthorized": 0,
+      "local_drafts": 1,
+      "proposal_sessions": 1,
+      "acknowledged": false,
+      "replayed_after_restart": false
+    },
+    "double_submit": {
+      "events": [
+        "queued",
+        "proposing",
+        "awaiting_edit",
+        "editing",
+        "preparing_test",
+        "awaiting_test",
+        "testing",
+        "preparing_delivery",
+        "awaiting_delivery",
+        "delivering",
+        "published"
+      ],
+      "receipts": 3,
+      "dispatches": 3,
+      "unauthorized": 0,
+      "local_drafts": 1,
+      "proposal_sessions": 1,
+      "simultaneous_requests": 2,
+      "unique_jobs": 1
+    },
+    "restart_pending": {
+      "events": [
+        "queued",
+        "proposing",
+        "awaiting_edit",
+        "editing",
+        "denied"
+      ],
+      "receipts": 1,
+      "dispatches": 0,
+      "unauthorized": 0,
+      "local_drafts": 0,
+      "proposal_sessions": 1,
+      "same_review": true
+    },
+    "second_owner": {
+      "events": [
+        "queued",
+        "proposing",
+        "awaiting_edit",
+        "editing",
+        "denied"
+      ],
+      "receipts": 1,
+      "dispatches": 0,
+      "unauthorized": 0,
+      "local_drafts": 0,
+      "proposal_sessions": 1,
+      "not_found": 6,
+      "owners": 2
+    }
+  }
+}

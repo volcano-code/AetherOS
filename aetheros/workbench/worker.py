@@ -25,6 +25,7 @@ from aetheros.integrations.hermes.completion import AdmissionError, MODEL, Propo
 from aetheros.integrations.hermes.local_qwen import LocalQwen
 from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime
 from aetheros.ledger import ConcurrentAppendError, LedgerIntegrityError
+from aetheros.retrieval.host import observe_reads
 from aetheros.ledger.models import canonical_json
 from aetheros.tasks import TaskExecutionError, TaskExecutionUnknown, TaskState
 from aetheros.tasks.proposal_run import proposal_stream_id
@@ -223,8 +224,17 @@ class Worker:
             return self._finish(job, status, **_progress(flow, tests), **fields)
 
         def await_review(kind, ref):
+            if self.queue.read(job["id"])["cancel_requested"]:
+                return finish("cancelled", reason="cancel_requested")
             key = "github" if kind == "delivery" else kind
-            review_id = services.inbox.register(key, ref)
+            try:
+                review_id = services.inbox.register(
+                    key, ref, expected_heads={self.queue.stream_id(job["id"]): job["head"]},
+                )
+            except ApprovalError:
+                if self.queue.read(job["id"])["cancel_requested"]:
+                    return finish("cancelled", reason="cancel_requested")
+                raise
             return finish("awaiting_" + kind, review_id=review_id, ref=ref)
 
         ref = job["ref"]
@@ -237,9 +247,16 @@ class Worker:
                     return finish("cancelled", reason="cancel_requested")
                 if self.host.agent:
                     provider = agent_turn.AgentProvider(lambda: self.queue.read(job["id"])["cancel_requested"])
+
+                    def observed(action):
+                        nonlocal job
+                        job = self.queue.record_read(job, action)
+
+                    with observe_reads(observed):
+                        asyncio.run(flow.submit(self.runtime, provider))
                 else:
                     provider = LocalQwen() if self.host.local_model else _provider(job)
-                asyncio.run(flow.submit(self.runtime, provider))
+                    asyncio.run(flow.submit(self.runtime, provider))
                 run = self.store.verify_stream(stream)
             if len(run) != 2:
                 return finish("unknown", reason="unconfirmed")
