@@ -8,6 +8,19 @@ AetherOS is an Agent control plane built around Hermes Agent as its sole executi
 [检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
 [完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
+## Review walkthrough · 审核自测与失败复盘
+
+[走查记录与截图](docs/evidence/r3-09/README.md) ·
+[十分钟故障复盘](docs/evidence/r3-09/incident.md) ·
+[匿名观察模板](docs/evidence/r3-09/observer.md)
+
+The workbench flags pending edits that change text while preserving the
+Python syntax tree. Scripted browser checks flagged 4/4 such controls, with
+0/4 false alerts on changed trees. All 16 pre/post denials stopped execution.
+Two local Qwen3 walkthroughs separately verified the downloaded patch.
+No human participants were involved. Replay with
+`python -IB scripts/aetheros_review_report.py`.
+
 ## Paired repair study · 检索证据能否改善修复
 
 [八对任务与失败分析](docs/evidence/r3-08/README.md) ·
