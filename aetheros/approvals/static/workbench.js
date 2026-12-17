@@ -505,6 +505,13 @@
     box.append(el("h2", "", heading || "审核操作"));
     if (review.reason) box.append(el("p", "error", title(review.reason)));
     if (kind === "workspace") {
+      if (review.status === "pending" && review.review_hint === "same_python_ast") {
+        const warning = el("div", "unchanged-warning");
+        warning.setAttribute("role", "note");
+        warning.append(el("strong", "", "请核对这次修改是否修复了问题"),
+          el("p", "", "候选与原文件的 Python 语法树相同。差异可能只涉及格式或注释。若要修改运行逻辑，建议先拒绝这份候选。"));
+        box.append(warning);
+      }
       box.append(el("p", "", "批准后，执行进程将写入本轮本地副本。开发测试需另行审批。"));
     } else if (kind === "test") {
       const backend = details.backend;
@@ -543,7 +550,7 @@
     return box;
   }
   function renderTask(t, review) {
-    const key = JSON.stringify([t, review?.review_digest, review?.status, sent.has(t.review_id),
+    const key = JSON.stringify([t, review?.review_digest, review?.status, review?.review_hint, sent.has(t.review_id),
       Date.parse(review?.expires_at) <= Date.now()]);
     if (rendered === key) return;
     if (terminal.has(t.status) && !$("status-message").classList.contains("error")) notice("");

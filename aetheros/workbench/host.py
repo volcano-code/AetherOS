@@ -34,6 +34,7 @@ from aetheros.workspaces.files import ScopedWorkspace, WorkspaceSpec
 
 from .agent_evidence import before_edit, evidence
 from .queue import WorkQueue
+from .review import review_hint
 from .patch import export
 
 CONFIG = "workbench:offline-profile:v1"
@@ -134,6 +135,11 @@ class _ReviewRouter:
         for key in ("workspace", "snapshot"):
             if key in details:
                 details[key].pop("root", None)
+        # Derived display annotation, outside the original artifact and decision payload.
+        if view["kind"] == "workspace" and view["status"] == "pending":
+            hint = review_hint(details)
+            if hint:
+                view["review_hint"] = hint
         return view
 
     def get_review(self, principal, review_id):

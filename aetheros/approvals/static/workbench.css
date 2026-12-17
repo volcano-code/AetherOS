@@ -205,3 +205,9 @@ summary:hover {color:var(--blue)}
 #stream-state[data-mode="fallback"] {color:#935007}
 .reconcile {margin:16px 0; padding:16px; background:#fff7e8; border-left:3px solid #aa6112}
 .reconcile code {font-size:13px; overflow-wrap:anywhere}
+
+.unchanged-warning {
+  margin:14px 0 10px; padding:12px 15px; border-left:4px solid #b46c12;
+  border-radius:4px; background:#fff5df; color:#744008;
+}
+.review .unchanged-warning p {margin-top:3px; color:#633c12}
