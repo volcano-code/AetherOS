@@ -1,5 +1,11 @@
 # Changelog
 
+## R3.0.0 replay kit · 2026-12-18
+
+- [Download the offline kit and verify its checksum](releases/README.md). Recompute eight paired outcomes from public counts with the Python standard library.
+- Compare the [application](docs/evidence/r3-10/application.md) and [agent](docs/evidence/r3-10/agent.md) walkthroughs. Each has a 90-second video, interview script and failure review.
+- Record one new offline Qwen3 delivery check, with automated approval, a local Git fixture and an independent patch recheck. The Python library version remains 0.1.0.
+
 ## Unreleased
 
 ### Local Qwen3 workbench

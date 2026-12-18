@@ -1,12 +1,23 @@
 # AetherOS
 
-**Governed Agent execution, with a software-engineering workflow as the first product**
+**面向 Python 项目维护者的本地代码修复工作台** · Hermes + Qwen3 8B + 只读 MCP
 
-AetherOS is an Agent control plane built around Hermes Agent as its sole execution runtime. Its implemented foundation is an auditable, recoverable workflow for separately reviewed code edits, isolated tests and GitHub draft-PR delivery. The long-term vision remains a Personal Super Agent; broader orchestration and measured Playbook improvement are staged work.
+维护者提交一笔被拒的退款工单。模型查询政策、读取原文、提交候选。工作台展示引用与差异，维护者可拒绝，也可依次批准编辑、断网测试和交付。东区样例第一轮仍按 168 小时判断，第二轮改按当地日期计算。冻结后独立检查从 5/6 到 6/6。审批由脚本模拟，补丁交付到本地 Git。真人试用 0 人。
 
-**[90 秒复盘两次漏检](docs/RETRIEVAL_DIAGNOSIS_ZH.md)** ·
-[检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
-[完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
+**[下载 R3.0.0 离线包](https://github.com/volcano-code/AetherOS/raw/e46adeb61de26dd978b41add9d51623ed0c97a63/releases/AetherOS-R3.0.0.zip)** ·
+[校验文件](releases/AetherOS-R3.0.0.zip.sha256) ·
+[发布演练与回滚](releases/README.md) ·
+[实测源码 6f506a7](https://github.com/volcano-code/AetherOS/tree/6f506a75785e986740b7932d586428fc8c363d8f) ·
+[本轮下载复验回执](docs/evidence/r3-10/delivery.json)
+
+| 方向 | 90 秒实测回放 | 简历、现场讲解、失败复盘与追问 |
+| --- | --- | --- |
+| AI 应用开发 | [从工单到验收](docs/evidence/r3-10/application.mp4) | [为什么改了文本却没有修好](docs/evidence/r3-10/application.md) · [PDF](docs/evidence/r3-10/application.pdf) |
+| Agent 开发 | [动作选择与预算](docs/evidence/r3-10/agent.mp4) | [为什么第二轮还算错金额](docs/evidence/r3-10/agent.md) · [PDF](docs/evidence/r3-10/agent.pdf) |
+
+解压后打开 `index.html`，或在解压目录运行 `python -IB replay.py`（Python 3.12/3.13 标准库）。8 对合成任务关闭自主工具选择，固定注入 BM25 引用后独立全过从 0/8 到 5/8，仍有 3 题失败。此命令复算历史计数，不发起模型调用。[复算口径](docs/evidence/r3-10/README.md)
+
+AetherOS uses Hermes as its sole agent runtime. The workbench separates proposals from authorized edits, isolated tests and delivery. The release kit replays recorded local runs and synthetic controls offline.
 
 ## Review walkthrough · 审核自测与失败复盘
 
@@ -136,6 +147,10 @@ still missed a loading bay limit. Both commands replay public evidence
 without running a model or launching a new MCP session.
 
 ## Cross-file retrieval and Hermes MCP
+
+[90 秒复盘两次漏检](docs/RETRIEVAL_DIAGNOSIS_ZH.md) ·
+[检索交互演示](docs/evidence/r2-01/walkthrough.html) ·
+[完整演示与复算版本 5d5f94f](https://github.com/volcano-code/AetherOS/tree/5d5f94fdd4d54829211076b8abbdb05a955a9ab5)
 
 [Phase 1.10 · 中文实测与失败分析](docs/evidence/phase1-10/README.md) ·
 [Interactive offline report](docs/evidence/phase1-10/report.html) ·

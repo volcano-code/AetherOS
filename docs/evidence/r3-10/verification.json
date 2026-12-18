@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-18",
+  "mode": "offline",
+  "paid_model_calls": 0,
+  "human_participants": 0,
+  "kit_sha256": "92a0772066a0e6e9a423e4c4d497f75c7702ca368f03de4f3e5656cb4bfc6fc8",
+  "runs": [
+    {
+      "checkout": "6f506a75785e986740b7932d586428fc8c363d8f",
+      "python": "3.12.15",
+      "tests_passed": 1174,
+      "seconds": 150.084,
+      "offline_release_checks": 22,
+      "retrieval_receipts": 106
+    },
+    {
+      "checkout": "6f506a75785e986740b7932d586428fc8c363d8f",
+      "python": "3.13.5",
+      "tests_passed": 1174,
+      "seconds": 143.011,
+      "offline_release_checks": 22,
+      "retrieval_receipts": 106
+    },
+    {
+      "checkout": "e46adeb61de26dd978b41add9d51623ed0c97a63",
+      "python": "3.12.15",
+      "tests_passed": 1179,
+      "seconds": 109.585,
+      "offline_release_checks": 22,
+      "retrieval_receipts": 106,
+      "identical_rebuild": true,
+      "fault_fixtures_reproduced": 6,
+      "standalone_replay": {
+        "A": 0,
+        "B": 5,
+        "both": 0,
+        "delta_pp": 62.5,
+        "neither": 3,
+        "only_A": 0,
+        "only_B": 5,
+        "pairs": 8,
+        "tokens_A": 1632,
+        "tokens_B": 4748
+      }
+    },
+    {
+      "checkout": "e46adeb61de26dd978b41add9d51623ed0c97a63",
+      "python": "3.13.5",
+      "tests_passed": 1179,
+      "seconds": 110.419,
+      "offline_release_checks": 22,
+      "retrieval_receipts": 106,
+      "identical_rebuild": true,
+      "fault_fixtures_reproduced": 6,
+      "standalone_replay": {
+        "A": 0,
+        "B": 5,
+        "both": 0,
+        "delta_pp": 62.5,
+        "neither": 3,
+        "only_A": 0,
+        "only_B": 5,
+        "pairs": 8,
+        "tokens_A": 1632,
+        "tokens_B": 4748
+      }
+    }
+  ],
+  "comfyui_recheck": {
+    "patch_sha256": "ae3e3336a9b157794e733f4d6e88ffb55ce2d4ff2de8f794f341bc6f8ad729e7",
+    "checks": [
+      {
+        "suite": "regression",
+        "matched": 0,
+        "total": 2
+      },
+      {
+        "suite": "regression",
+        "matched": 2,
+        "total": 2
+      },
+      {
+        "suite": "independent",
+        "matched": 5,
+        "total": 5
+      }
+    ]
+  },
+  "engineering_build": {
+    "source": "6f506a75785e986740b7932d586428fc8c363d8f",
+    "artifacts_sha256": {
+      "aetheros_control_plane-0.1.0-py3-none-any.whl": "e8f4bc1ebc0daf9b02f28539889514aded14e0566cdb4bd69f6293288d4e7062",
+      "aetheros_control_plane-0.1.0.tar.gz": "1edc1a583964141bf78910293f9af97a7c0688bbe0503405b6035c2eacdd44c7"
+    },
+    "wheel_import_and_static_resources": [
+      "3.12.15",
+      "3.13.5"
+    ],
+    "uvicorn_pinned": "0.55.0",
+    "uvicorn_tested": "0.54.0"
+  }
+}
