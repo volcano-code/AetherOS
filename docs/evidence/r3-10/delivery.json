@@ -1,0 +1,69 @@
+{
+  "mode": "delivery",
+  "kind": "browser_self_check",
+  "human": {
+    "participants": 0,
+    "misclicks": null,
+    "help_requests": null,
+    "wait_ms": null,
+    "completion_ms": null
+  },
+  "commit": "6f506a75785e986740b7932d586428fc8c363d8f",
+  "issue": 13,
+  "state": "published",
+  "delivery": "local_git_fixture",
+  "verdict": "scripted_accept",
+  "script_ms": {
+    "to_review": 85845,
+    "to_download": 94234,
+    "verify": 3969,
+    "to_feedback_and_trace": 98848
+  },
+  "ledger": {
+    "reservations": 1,
+    "model_calls": 1,
+    "usage": {
+      "prompt_tokens": 454,
+      "completion_tokens": 105,
+      "total_tokens": 559
+    },
+    "metered_calls": 1,
+    "provider_ms": 74184,
+    "proposal_ms": 84412,
+    "verified_reads": 0,
+    "mcp_ns": 0,
+    "review_ms": 4230,
+    "edit_ms": 839,
+    "test_ms": 1741,
+    "delivery_ms": 389
+  },
+  "receipts": 3,
+  "dispatches": 3,
+  "checks": {
+    "source_sha256": "a9ffaa1fff861cca67cf0c2cc8a146e034d16e087e29d32d4681e5fdaedac5d4",
+    "clean_index": true,
+    "image": "sha256:5c801d7062c6effeeeb24f12f1865568c059304864377eabd9b786212a4588f8",
+    "development": {
+      "status": "passed",
+      "reason": "all_matched",
+      "matched": 3,
+      "total": 3,
+      "suite_sha256": "f55908f48068599339a3354a663d6fc00865cbcd2f999cb313872bcce4792cbd",
+      "duration_ms": 2062
+    },
+    "independent": {
+      "status": "passed",
+      "reason": "all_matched",
+      "matched": 5,
+      "total": 5,
+      "suite_sha256": "b5ae24c556b45786ce4e61e7db403acd129a2b44a3f9a0af0505cd019eba2adf",
+      "duration_ms": 1718
+    }
+  },
+  "patch_sha256": "20fc68055b348e5e064f9ef54bce3ebe6bf3934806851b273f36b74e8e8c8d6a",
+  "screenshots": {
+    "edit": "8917d69812d582a6e3e1fdfcfd97240c2086cc3750fccbf83bdaf85a204476ce",
+    "accepted": "177a4d2b6428837c0a98cfb821a5ae6d6c4d597709067963a3a41a788cbe8a5f"
+  },
+  "browser": "144.0.7559.109"
+}

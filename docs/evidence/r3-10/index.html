@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
+<title>AetherOS · R3.0.0 离线演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1c30;color:#f4f8ff;font:17px/1.75 system-ui,sans-serif}
+main{margin:auto;max-width:1120px;padding:4vh 5vw 40px}header,footer{color:#acbfd6;font-size:15px}
+h1{font-size:clamp(32px,4.4vw,56px);line-height:1.25;margin:26px 0 15px}h2{font-size:24px;margin:6px 0}
+p{margin:6px 0 17px;color:#cbd9ed}section{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));margin:25px 0}
+article{--accent:#75f0be;padding:26px;background:#152d49;border-radius:16px;border-top:4px solid var(--accent)}
+article+article{--accent:#91cbff}a{color:var(--accent,#91cbff);text-underline-offset:5px}article a{display:inline-block;padding:6px 0;margin-right:18px}
+article a:first-of-type{background:var(--accent);color:#0c1c30;padding:8px 14px;font-weight:700;border-radius:7px;text-decoration:none}
+code{display:inline-block;font-size:17px;padding:4px 10px;background:#234267;color:white;border-radius:5px}footer{border-top:1px solid #385372;padding-top:18px}
+</style>
+<main><header>AETHEROS　 /　 R3.0.0　 ·　 离线回放　 /　 2026.12.18</header>
+<h1>模型提出修改，维护者如何验收？</h1>
+<p>一笔退款过去了 191 小时。旧函数判定已超期，商户却允许退款。沿着工单查看模型如何找到政策、第一次改错在哪里，以及为什么第二轮必须重新授权。</p>
+<section><article><h2>AI 应用开发</h2><p>从审批、断线恢复到下载复验。复盘一对括号如何让没改变逻辑的提案看起来像修复。</p>
+<a href="application.mp4">看 90 秒验收流程</a><a href="application.pdf">简历与面试稿 ↗</a></article>
+<article><h2>Agent 开发</h2><p>对照直接提案、取证与缺证停止。复盘开发反馈为什么没能纠正金额换算。</p>
+<a href="agent.mp4">看 90 秒工具选择</a><a href="agent.pdf">简历与面试稿 ↗</a></article></section>
+<h2>现场复算 · 固定检索证据有帮助吗？</h2>
+<p>在解压目录运行 <code>python -IB replay.py</code>，用标准库汇总 8 对历史记录。<br>独立检查全过从 0/8 到 5/8，总用量从 1,632 到 4,748 token。该实验关闭自主工具选择。</p>
+<footer>视频为本地实测回放，脚本审批，本地 Git 模拟交付，真人参与者 0 人。<br>两份 PDF 均含 3 分钟现场脚本、10 分钟复盘及追问。<a href="README.md">查看运行条件和证据索引</a></footer></main></html>
