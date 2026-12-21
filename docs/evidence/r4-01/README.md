@@ -84,4 +84,4 @@ python -IB scripts/aetheros_live_model_smoke.py \
   --allow-one-paid-request
 ```
 
-[OpenAI 适配器](../../../aetheros/tasks/openai_smoke.py) 在断网容器内使用固定名称 `aetheros-openai-smoke-v1`，以兼容 Hermes 的消息角色检查。宿主端固定使用 [GPT-5.4 nano](https://developers.openai.com/api/docs/models/gpt-5.4-nano) 的 `gpt-5.4-nano-2026-03-17` 快照和 [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)，设置 `store=false`，最多生成 1,024 个 token。按每百万输入 0.20 美元、输出 1.25 美元估算，默认预算预检为 3,280 微美元。估算仅用于本地准入，实际费用以服务商账单为准。此处仅做了离线模拟验证。
+[OpenAI 适配器](../../../aetheros/tasks/openai_smoke.py) 在断网容器内使用固定名称 `aetheros-openai-smoke-v1`，以兼容 Hermes 的消息角色检查。宿主端固定使用 [GPT-5.4 nano](https://developers.openai.com/api/docs/models/gpt-5.4-nano) 的 `gpt-5.4-nano-2026-03-17` 快照和 [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)，设置 `store=false`，最多生成 1,024 个 token。按每百万输入 0.20 美元、输出 1.25 美元估算，默认预算预检为 3,280 微美元。估算仅用于本地准入，实际费用以服务商账单为准。后续已使用同一合成任务完成[真实接口复验](../r4-openai/README.md)。

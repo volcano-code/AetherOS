@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "mode": "offline",
+  "model_responses": "scripted",
+  "live_attempts": 0,
+  "cases": [
+    {
+      "case": "refund_east",
+      "actions": [
+        "search",
+        "read",
+        "propose"
+      ],
+      "proposal": "accepted",
+      "reason": "valid_candidate",
+      "provider_attempts": 3,
+      "live_attempts": 0,
+      "edit_dispatches": 1,
+      "test_dispatches": 1,
+      "status": "passed",
+      "approval": "fixture",
+      "snapshot_digest": "dadf9febaf86d6c812b644003a1fbae0f3c07a078ff8baedc5b81d9010ab1828",
+      "cleanup_confirmed": true,
+      "development_cases": 4
+    },
+    {
+      "case": "refund_west",
+      "actions": [
+        "search",
+        "read",
+        "propose"
+      ],
+      "proposal": "accepted",
+      "reason": "valid_candidate",
+      "provider_attempts": 3,
+      "live_attempts": 0,
+      "edit_dispatches": 1,
+      "test_dispatches": 1,
+      "status": "passed",
+      "approval": "fixture",
+      "snapshot_digest": "c9934115ae7dcf0c32574ff0bf9eae528bc34a3a55fff9c004aa53316a4f0ade",
+      "cleanup_confirmed": true,
+      "development_cases": 4
+    },
+    {
+      "case": "refund_missing",
+      "actions": [
+        "search",
+        "stop"
+      ],
+      "proposal": "rejected",
+      "reason": "missing_evidence",
+      "provider_attempts": 2,
+      "live_attempts": 0,
+      "edit_dispatches": 0,
+      "test_dispatches": 0,
+      "status": "stopped"
+    }
+  ]
+}
