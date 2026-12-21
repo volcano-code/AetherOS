@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, patch
 from aetheros.integrations.hermes.completion import AdmissionError, ProposalBudget
 from aetheros.tasks.openai_smoke import OpenAICompletion, OpenAIProvider
 from scripts import aetheros_live_model_smoke as smoke
-from scripts.aetheros_model_probe import AFTER
+from scripts.aetheros_model_probe import AFTER, context_for
 
 
 class OpenAISmokeTests(unittest.TestCase):
@@ -66,14 +66,15 @@ class OpenAISmokeTests(unittest.TestCase):
         send = AsyncMock()
         provider = OpenAIProvider(send)
         with self.assertRaisesRegex(AdmissionError, "price_budget"):
-            OpenAICompletion(provider, ProposalBudget(max_estimated_micro_usd=3279), "goal", "JSON")
+            OpenAICompletion(provider, ProposalBudget(max_estimated_micro_usd=3279),
+                             context_for("fixture"), "JSON")
         send.assert_not_called()
 
     def test_wrong_model_and_provider_errors_consume_attempt_without_echoing_details(self):
         for failure, code in ((RuntimeError("private-error"), "provider_failure"),
                               (b'{"model":"another"}', "model_mismatch")):
             send = AsyncMock(side_effect=[failure])
-            broker = OpenAICompletion(OpenAIProvider(send), ProposalBudget(), "goal", "JSON")
+            broker = OpenAICompletion(OpenAIProvider(send), ProposalBudget(), context_for("fixture"), "JSON")
             event = {"type": "completion_request", "model": broker.bridge_model,
                      "prompt_sha256": broker.prompt_sha256}
             with self.assertRaisesRegex(AdmissionError, "unapproved_request"):
@@ -86,7 +87,7 @@ class OpenAISmokeTests(unittest.TestCase):
             send.assert_awaited_once()
             self.assertNotIn("private-error", json.dumps(broker.metrics()))
 
-    def test_private_key_single_attempt_and_sanitized_evidence(self):
+    def attempt(self, transform):
         secret = "offline-fixture-only"
         self.args.key_file.write_text(f'api_key = "{secret}"')
         self.args.key_file.chmod(0o600)
@@ -106,7 +107,7 @@ class OpenAISmokeTests(unittest.TestCase):
             return json.dumps({
                 "model": data["model"],
                 "choices": [{"finish_reason": "stop", "message": {
-                    "role": "assistant", "content": json.dumps(edit),
+                    "role": "assistant", "content": json.dumps(transform(edit)),
                 }}],
                 "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150},
             }).encode()
@@ -123,11 +124,20 @@ class OpenAISmokeTests(unittest.TestCase):
         data = json.loads(body)
         self.assertEqual(data["model"], "gpt-5.4-nano-2026-03-17")
         self.assertEqual(data["max_completion_tokens"], 1024)
-        self.assertEqual(data["response_format"], {"type": "json_object"})
+        fmt = data["response_format"]
+        self.assertEqual(fmt["type"], "json_schema")
+        self.assertIs(fmt["json_schema"]["strict"], True)
+        schema = fmt["json_schema"]["schema"]
+        self.assertIs(schema["additionalProperties"], False)
+        expected = json.loads(data["messages"][-1]["content"])["reply"]
+        self.assertEqual(set(schema["required"]), set(expected))
+        self.assertEqual(set(schema["properties"]), set(expected))
+        for name in ("context_digest", "version", "path"):
+            self.assertEqual(schema["properties"][name]["enum"], [expected[name]])
+        self.assertEqual(schema["properties"]["version"]["type"], "integer")
         self.assertIs(data["store"], False)
         self.assertNotIn("thinking", data)
         self.assertNotIn("max_tokens", data)
-        self.assertEqual(report["status"], "accepted")
         self.assertEqual(report["endpoint"], "https://api.openai.com/v1/chat/completions")
         self.assertEqual(report["estimated_micro_usd"], 83)
         self.assertEqual(report["route"], "openai-gpt-5.4-nano-v1")
@@ -135,3 +145,16 @@ class OpenAISmokeTests(unittest.TestCase):
         self.assertEqual(report["model"], data["model"])
         self.assertNotIn(secret.encode(), body + self.args.ledger.read_bytes())
         self.assertNotIn(secret, json.dumps(report))
+        return report
+
+    def test_private_key_single_attempt_and_sanitized_evidence(self):
+        self.assertEqual(self.attempt(lambda edit: edit)["status"], "accepted")
+
+    def test_wrapped_reply_is_still_rejected_without_retry(self):
+        result = self.attempt(lambda edit: {"reply": edit})
+        self.assertEqual((result["status"], result["reason"]), ("rejected", "invalid_schema"))
+        self.assertIsNone(result["candidate_digest"])
+
+    def test_wrong_binding_is_never_corrected_by_the_host(self):
+        result = self.attempt(lambda edit: dict(edit, context_digest="0" * 64))
+        self.assertEqual((result["status"], result["reason"]), ("rejected", "context_mismatch"))

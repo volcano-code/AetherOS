@@ -12,7 +12,7 @@ from aetheros.integrations.hermes.completion import AdmissionError, OneCompletio
 from aetheros.integrations.hermes.proposal_runtime import LOCK, bridge_digest
 from aetheros.integrations.hermes.source import EXPECTED_HERMES_SHA
 from aetheros.ledger.models import canonical_json
-from .model_proposal import ProposalRejected
+from .model_proposal import ProposalContext, ProposalRejected
 from .proposal_run import ProposalResult, _reserve
 
 
@@ -29,6 +29,22 @@ def micro_usd(inputs: int, outputs: int) -> int:
     return (20 * inputs + 125 * outputs + 99) // 100
 
 
+def proposal_format(context: ProposalContext) -> dict:
+    """Constrain generation to the exact reply shape still verified by context.parse."""
+    fields = {
+        "version": {"type": "integer", "enum": [1]},
+        "context_digest": {"type": "string", "enum": [context.digest]},
+        "path": {"type": "string", "enum": [context.path]},
+        "replacement": {"type": "string", "description": "Complete corrected Python source."},
+        "explanation": {"type": "string", "description": "One short line explaining the fix."},
+    }
+    return {"type": "json_schema", "json_schema": {
+        "name": "aetheros_proposal_v1", "strict": True,
+        "schema": {"type": "object", "properties": fields, "required": list(fields),
+                   "additionalProperties": False},
+    }}
+
+
 class OpenAICompletion(OneCompletion):
     """Reuse the locked single-use exchange and response checks with OpenAI pricing."""
 
@@ -38,7 +54,9 @@ class OpenAICompletion(OneCompletion):
     bridge_model = "aetheros-openai-smoke-v1"
     local = False
 
-    def __init__(self, provider: OpenAIProvider, budget: ProposalBudget, goal: str, system_prompt: str):
+    def __init__(self, provider: OpenAIProvider, budget: ProposalBudget,
+                 context: ProposalContext, system_prompt: str):
+        goal = context.prompt()
         self.provider = provider
         self.budget = budget
         self.prompt_sha256 = hashlib.sha256(goal.encode()).hexdigest()
@@ -46,7 +64,7 @@ class OpenAICompletion(OneCompletion):
             "model": self.model, "stream": False, "store": False,
             "messages": [{"role": "system", "content": system_prompt},
                          {"role": "user", "content": goal}],
-            "response_format": {"type": "json_object"},
+            "response_format": proposal_format(context),
             "max_completion_tokens": budget.output_tokens,
         }).encode()
         if len(self.body) > budget.request_bytes or len(self.body) + 256 > budget.input_tokens:
@@ -78,7 +96,7 @@ async def propose_openai(store, context, *, harness, runtime, provider, budget):
     if type(provider) is not OpenAIProvider or harness.model_route != provider.route:
         raise AdmissionError("route_mismatch")
     goal = context.prompt()
-    broker = OpenAICompletion(provider, budget, goal, harness.system_prompt)
+    broker = OpenAICompletion(provider, budget, context, harness.system_prompt)
     descriptor = {
         "version": 1, "execution_id": str(uuid4()), "context_digest": context.digest,
         "harness_digest": harness.digest, "budget": budget.descriptor(), "route": provider.route,
