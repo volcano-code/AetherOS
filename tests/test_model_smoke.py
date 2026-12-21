@@ -13,6 +13,7 @@ class SmokeTests(unittest.TestCase):
     def test_missing_opt_in_or_ci_does_not_open_transport_or_ledger(self):
         with tempfile.TemporaryDirectory() as root:
             args = dict(
+                provider="deepseek",
                 allow_one_paid_request=True, authorized_commit="a" * 40,
                 ledger=Path(root) / "attempt.sqlite", image_id="sha256:" + "b" * 64,
                 max_estimated_micro_usd=5000,

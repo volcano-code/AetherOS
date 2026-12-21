@@ -64,4 +64,24 @@ python -B -m unittest discover -s tests -p 'test_r4_pilot.py'
 
 ### 可选的独立付费入口
 
-本阶段所有命令都不需要外部模型密钥。[单次算术探针](../../../scripts/aetheros_live_model_smoke.py) 可通过 --key-file 读取仓库外的 TOML 文件，仅允许当前用户拥有的私有普通文件，唯一字段是 api_key。指定文件无效时不会切换到环境凭证。该入口仍要求显式付费开关、干净提交、单次预算与账本，未做在线调用验证。请勿将密钥写入源码、命令行参数值、截图、试用表或公开包。
+上述离线复验均不需要密钥。[单次算术探针](../../../scripts/aetheros_live_model_smoke.py) 可以单独验证 OpenAI 接入。只发送合成加法任务，不发送试用记录或 humanize 仓库内容，不执行模型生成的代码。
+
+在仓库外的私有目录创建 `openai.local.toml`，权限设为 `0600`，仅在本机编辑下方双引号里的值。不要把密钥放入命令行、聊天、源码、截图或公开包。
+
+```toml
+api_key = ""
+```
+
+默认使用 OpenAI。文件须由本人拥有，不能是链接。缺少文件、文件名与服务商不匹配、权限过宽或内容不合规时会停止。OpenAI 路径不从环境变量读取密钥。旧版 DeepSeek 路径需要显式指定 `--provider deepseek`，如使用文件须命名为 `deepseek.local.toml`。
+
+只有明确同意付费后才运行以下命令。将变量分别指向本机的私有目录、已验证的 Hermes 镜像 ID 和已审核的干净提交。相同账本和提交只允许一次尝试。
+
+```bash
+python -IB scripts/aetheros_live_model_smoke.py \
+  --provider openai --key-file "$PRIVATE_DIR/openai.local.toml" \
+  --authorized-commit "$REVIEWED_COMMIT" --image-id "$IMAGE_ID" \
+  --ledger "$PRIVATE_DIR/openai.sqlite" --max-estimated-micro-usd 5000 \
+  --allow-one-paid-request
+```
+
+[OpenAI 适配器](../../../aetheros/tasks/openai_smoke.py) 在断网容器内使用固定名称 `aetheros-openai-smoke-v1`，以兼容 Hermes 的消息角色检查。宿主端固定使用 [GPT-5.4 nano](https://developers.openai.com/api/docs/models/gpt-5.4-nano) 的 `gpt-5.4-nano-2026-03-17` 快照和 [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)，设置 `store=false`，最多生成 1,024 个 token。按每百万输入 0.20 美元、输出 1.25 美元估算，默认预算预检为 3,280 微美元。估算仅用于本地准入，实际费用以服务商账单为准。此处仅做了离线模拟验证。

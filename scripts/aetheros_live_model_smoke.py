@@ -14,28 +14,32 @@ import stat
 import subprocess
 import sys
 import tomllib
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from aetheros.harness import HarnessSpec  # noqa: E402
 from aetheros.integrations.hermes.completion import (  # noqa: E402
-    MAX_PROVIDER_BYTES, ProposalBudget, Provider,
+    LIVE_ENDPOINT, MAX_PROVIDER_BYTES, ProposalBudget, Provider,
 )
 from aetheros.integrations.hermes.proposal_runtime import DockerProposalRuntime  # noqa: E402
 from aetheros.ledger import SQLiteEventStore  # noqa: E402
 from aetheros.tasks import TaskOrchestrator  # noqa: E402
+from aetheros.tasks.openai_smoke import OpenAIProvider, propose_openai  # noqa: E402
 from aetheros.tasks.proposal_run import propose  # noqa: E402
 from scripts.aetheros_model_probe import context_for  # noqa: E402
 
 KEY_NAME = "AETHEROS_LIVE_DEEPSEEK_KEY"
+ENDPOINTS = {"openai": OpenAIProvider.endpoint, "deepseek": LIVE_ENDPOINT}
 
 
-def _post(body, key):
+def _post(body, key, *, service="deepseek"):
     # Fixed HTTPS origin. No redirect following, HTTP proxy from env or retries.
-    connection = HTTPSConnection("api.deepseek.com", timeout=20)
+    target = urlsplit(ENDPOINTS[service])
+    connection = HTTPSConnection(target.hostname, timeout=20)
     try:
-        connection.request("POST", "/chat/completions", body, {
+        connection.request("POST", target.path, body, {
             "Content-Type": "application/json", "Authorization": "Bearer " + key,
         })
         response = connection.getresponse()
@@ -69,18 +73,18 @@ def _read_key(path):
     return None
 
 
-async def _one_post(body, *, key):
+async def _one_post(body, *, key, service):
     # Separate host client so the wall deadline also covers DNS and slow reads.
     # Only the fixed transport receives the secret. Never put it on argv.
     client = await asyncio.create_subprocess_exec(
         sys.executable, "-IB", "-c",
         "import runpy,sys,json; f=runpy.run_path(sys.argv[1])['_post']; "
-        "b,k=json.load(sys.stdin); sys.stdout.buffer.write(f(b.encode(),k))",
+        "b,k,s=json.load(sys.stdin); sys.stdout.buffer.write(f(b.encode(),k,service=s))",
         str(Path(__file__).resolve()), env={"LANG": "C.UTF-8", "PATH": os.defpath},
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
     )
     try:
-        data = json.dumps([body.decode(), key]).encode()
+        data = json.dumps([body.decode(), key, service]).encode()
         output, _ = await client.communicate(data)
         if client.returncode:
             raise RuntimeError("live transport failure")
@@ -103,12 +107,22 @@ def run(args):
         or subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)
     ):
         return {"status": "blocked", "reason": "requires_authorized_clean_local_run", "commit": sha}
-    key = _read_key(getattr(args, "key_file", None))
+    service = getattr(args, "provider", "openai")
+    path = getattr(args, "key_file", None)
+    # A file for one service must never be sent to another service.
+    if (service not in ENDPOINTS or (path is None and service == "openai")
+            or (path is not None and path.name != f"{service}.local.toml")):
+        return {"status": "blocked", "reason": "provider_key_file_mismatch", "commit": sha}
+    key = _read_key(path)
     if not key:
         return {"status": "blocked", "reason": "local_key_unavailable", "commit": sha}
     budget = ProposalBudget(max_estimated_micro_usd=args.max_estimated_micro_usd)
     runtime = DockerProposalRuntime(args.image_id)
-    provider = Provider(partial(_one_post, key=key), live=True)
+    send = partial(_one_post, key=key, service=service)
+    if service == "openai":
+        provider, attempt = OpenAIProvider(send), propose_openai
+    else:
+        provider, attempt = Provider(send, live=True), propose
     harness = HarnessSpec("proposal-smoke", "Return one JSON object only.", model_route=provider.route)
     task_id = "live-proposal-" + sha
     with SQLiteEventStore(args.ledger) as store:
@@ -116,7 +130,7 @@ def run(args):
         if tasks.get_task(task_id):
             return {"status": "blocked", "reason": "existing_attempt", "commit": sha}
         tasks.create_task(task_id=task_id, user_id="smoke", goal="Fix addition", harness=harness)
-        result = asyncio.run(propose(
+        result = asyncio.run(attempt(
             store, context_for(task_id), harness=harness, runtime=runtime, provider=provider,
             budget=budget,
         ))
@@ -126,8 +140,10 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-one-paid-request", action="store_true")
+    parser.add_argument("--provider", choices=tuple(ENDPOINTS), default="openai",
+                        help="Use --provider openai with --key-file /private/path/openai.local.toml")
     parser.add_argument("--key-file", type=Path,
-                        help="Private TOML outside this checkout containing only api_key")
+                        help="Private <provider>.local.toml outside this checkout, containing only api_key")
     parser.add_argument("--authorized-commit")
     parser.add_argument("--image-id")
     parser.add_argument("--ledger", type=Path)
