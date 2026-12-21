@@ -1,4 +1,4 @@
-"""One OpenAI smoke turn, isolated from the frozen offline evaluation routes."""
+"""Strict OpenAI smoke request and shared, single-use OpenAI turn settlement."""
 
 import asyncio
 from collections.abc import Awaitable, Callable
@@ -14,6 +14,7 @@ from aetheros.integrations.hermes.source import EXPECTED_HERMES_SHA
 from aetheros.ledger.models import canonical_json
 from .model_proposal import ProposalContext, ProposalRejected
 from .proposal_run import ProposalResult, _reserve
+from .proposal_store import CandidateStoreError
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,17 +96,27 @@ async def propose_openai(store, context, *, harness, runtime, provider, budget):
     """Reserve before transport. No retries, edit dispatch, or storage of response text."""
     if type(provider) is not OpenAIProvider or harness.model_route != provider.route:
         raise AdmissionError("route_mismatch")
-    goal = context.prompt()
     broker = OpenAICompletion(provider, budget, context, harness.system_prompt)
+    return await _execute_turn(store, context, harness, runtime, provider, broker,
+                               budget, budget.descriptor())
+
+
+async def _execute_turn(store, context, harness, runtime, provider, broker, budget,
+                        limits, candidates=None):
+    """Reserve a whole turn before model access. Persist only validated candidate data."""
+    goal = context.prompt()
     descriptor = {
         "version": 1, "execution_id": str(uuid4()), "context_digest": context.digest,
-        "harness_digest": harness.digest, "budget": budget.descriptor(), "route": provider.route,
+        "harness_digest": harness.digest, "budget": limits, "route": provider.route,
+        "mode": "live" if provider.live else "offline",
         "endpoint": provider.endpoint, "model": broker.model, "bridge_model": broker.bridge_model,
         "image_id": runtime.image_id,
         "hermes_commit": EXPECTED_HERMES_SHA, "lock_sha256": LOCK, "bridge_sha256": bridge_digest(),
         "request_sha256": hashlib.sha256(broker.body).hexdigest(), "request_bytes": len(broker.body),
     }
-    reservation, _, _ = _reserve(store, context, harness, descriptor, {}, None, None)
+    reservation, origin, issue_head = _reserve(
+        store, context, harness, descriptor, {}, candidates, None,
+    )
     request = {
         "provider": "custom", "model": broker.bridge_model, "goal": goal,
         "system_prompt": harness.system_prompt,
@@ -114,15 +125,23 @@ async def propose_openai(store, context, *, harness, runtime, provider, budget):
     }
     evidence = {}
     start = time.monotonic()
-    status, reason, digest = "unknown", "runtime_failure", None
+    status, reason = "unknown", "runtime_failure"
+    candidate = artifact = None
     try:
         async with asyncio.timeout(budget.wall_seconds):
             await runtime.run(request, broker, evidence)
         if (broker.calls != 1 or broker.content is None or evidence.get("requests") != 1
                 or not evidence.get("termination_confirmed") or not evidence.get("cleanup_confirmed")):
             raise AdmissionError("unconfirmed_turn")
-        digest = content_digest(context.parse(broker.content).to_dict())
+        if getattr(broker, "stop", None):
+            raise ProposalRejected(broker.stop)
+        parsed = context.parse(broker.content)
+        if candidates is not None:
+            artifact = candidates.save(reservation, origin, issue_head, parsed)
+        candidate = parsed
         status, reason = "accepted", "valid_candidate"
+    except CandidateStoreError:
+        reason = "candidate_store_failure"
     except ProposalRejected as exc:
         status, reason = "rejected", exc.code
     except AdmissionError as exc:
@@ -138,9 +157,11 @@ async def propose_openai(store, context, *, harness, runtime, provider, budget):
     finally:
         report = {
             **descriptor, **broker.metrics(), "runtime": evidence, "status": status, "reason": reason,
-            "elapsed_ms": int((time.monotonic() - start) * 1000), "candidate_digest": digest,
+            "elapsed_ms": int((time.monotonic() - start) * 1000),
+            "candidate_digest": content_digest(candidate.to_dict()) if candidate else None,
+            **({"candidate_artifact_digest": artifact} if candidates is not None else {}),
             "response_sha256": hashlib.sha256(broker.content.encode()).hexdigest() if broker.content else None,
         }
         store.append(stream_id=reservation.stream_id, event_type="model.proposal_settled",
                      actor_id="proposal-host", payload=report, expected_previous_hash=reservation.event_hash)
-    return ProposalResult(report)
+    return ProposalResult(report, candidate if candidates is not None else None)
