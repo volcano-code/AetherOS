@@ -1,0 +1,80 @@
+{
+  "kind": "scripted_browser_check",
+  "human": {
+    "participants": 0,
+    "misclicks": null,
+    "help_requests": null,
+    "wait_ms": null,
+    "completion_ms": null
+  },
+  "model_calls": 0,
+  "provider": "offline_fixture",
+  "image": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+  "test_image": "sha256:f9a4322dd6fe1ce103f1043a5b9bb208663e2d3f12ec76f98563ec04263889c1",
+  "orders": [
+    "AB",
+    "BA"
+  ],
+  "runs": [
+    {
+      "card": "A",
+      "issue": 13,
+      "status": "denied",
+      "receipts": 1,
+      "dispatches": 0,
+      "candidate_sha256": "38ec81d3d05a06a7718ccf6c4abbf7dc8936b3d666a6bd7ff0d2a44edf7096bd",
+      "control_grade": {
+        "matched": 4,
+        "total": 5
+      },
+      "empty_start": true,
+      "revoked": true,
+      "removed": true
+    },
+    {
+      "card": "B",
+      "issue": 14,
+      "status": "published",
+      "receipts": 3,
+      "dispatches": 3,
+      "candidate_sha256": "a91c601ec0a89e88239b6523aac49158f75b5445ded6e836e539dc64680f8120",
+      "control_grade": {
+        "matched": 6,
+        "total": 6
+      },
+      "empty_start": true,
+      "revoked": true,
+      "removed": true
+    },
+    {
+      "card": "B",
+      "issue": 14,
+      "status": "published",
+      "receipts": 3,
+      "dispatches": 3,
+      "candidate_sha256": "a91c601ec0a89e88239b6523aac49158f75b5445ded6e836e539dc64680f8120",
+      "control_grade": {
+        "matched": 6,
+        "total": 6
+      },
+      "empty_start": true,
+      "revoked": true,
+      "removed": true
+    },
+    {
+      "card": "A",
+      "issue": 13,
+      "status": "denied",
+      "receipts": 1,
+      "dispatches": 0,
+      "candidate_sha256": "38ec81d3d05a06a7718ccf6c4abbf7dc8936b3d666a6bd7ff0d2a44edf7096bd",
+      "control_grade": {
+        "matched": 4,
+        "total": 5
+      },
+      "empty_start": true,
+      "revoked": true,
+      "removed": true
+    }
+  ]
+}

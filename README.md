@@ -19,6 +19,15 @@
 
 AetherOS uses Hermes as its sole agent runtime. The workbench separates proposals from authorized edits, isolated tests and delivery. The release kit replays recorded local runs and synthetic controls offline.
 
+## R4 · 真人试用准备与真实仓库接入
+
+[试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
+[humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
+
+四次预设候选浏览器走查和一次本地 Qwen3 交付自测均从空历史开始。真人参与者 0 人。
+humanize 负带分数缺陷在两次新快照对照中均从 18/20 到 20/20。
+这里复验的是上游修复，未计入 Agent 生成成绩。
+
 ## Review walkthrough · 审核自测与失败复盘
 
 [走查记录与截图](docs/evidence/r3-09/README.md) ·

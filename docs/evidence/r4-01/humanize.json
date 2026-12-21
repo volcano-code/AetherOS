@@ -1,0 +1,126 @@
+{
+  "pilot": "P0",
+  "source": "https://github.com/python-humanize/humanize/pull/320",
+  "mode": "upstream_regression",
+  "status": "verified",
+  "network": "none",
+  "model_calls": 0,
+  "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+  "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+  "licence_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+  "test_sha256": "33872cdca19d319c1eaa7e8845e14ccbfbe386352354f3f7d40e405ebff56050",
+  "inputs": [
+    -1.3,
+    -2.5,
+    -0.5,
+    -3.75,
+    -1.125,
+    -2,
+    1.5,
+    0.25
+  ],
+  "runs": [
+    {
+      "commit": "976484a655df046aa6849f440a4f0cd44fc4918c",
+      "tree": "361b0323c6ba2ae2569ff3bec87bd0e015ef9435",
+      "module_sha256": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+      "run_id": "9208e111-59b0-467d-a4fe-d7327a23011e",
+      "revision": "162e78059ac7f67caae1924d43a72f2524f6af8fc9b62b0da8143e0f04ae297c",
+      "duration_ms": 827,
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "passed": 18,
+      "total": 20,
+      "failed_nodeids": [
+        "upstream.py::test_fractional[-1.3--1 3/10]",
+        "upstream.py::test_fractional[-2.5--2 1/2]"
+      ],
+      "observed": [
+        "-1 -3/10",
+        "-2 -1/2",
+        "-1/2",
+        "-3 -3/4",
+        "-1 -1/8",
+        "-2",
+        "1 1/2",
+        "1/4"
+      ],
+      "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+    },
+    {
+      "commit": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "tree": "442a206b59e4175e05da66ea629105f7f8c78dc4",
+      "module_sha256": "cabd55fe8961bb32ff5d99fa54682ddc874ccf75e7512a327525db5cc5dd9083",
+      "run_id": "a957d8c0-c05f-43d8-b36e-1d5d5932243f",
+      "revision": "f7602d780d9cd8c665a6906afbf474f1699d04da8de92d5691ea2765659a8a60",
+      "duration_ms": 892,
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "passed": 20,
+      "total": 20,
+      "failed_nodeids": [],
+      "observed": [
+        "-1 3/10",
+        "-2 1/2",
+        "-1/2",
+        "-3 3/4",
+        "-1 1/8",
+        "-2",
+        "1 1/2",
+        "1/4"
+      ],
+      "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+    },
+    {
+      "commit": "976484a655df046aa6849f440a4f0cd44fc4918c",
+      "tree": "361b0323c6ba2ae2569ff3bec87bd0e015ef9435",
+      "module_sha256": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+      "run_id": "23748f31-07a2-4619-aa94-0a9059903a4d",
+      "revision": "162e78059ac7f67caae1924d43a72f2524f6af8fc9b62b0da8143e0f04ae297c",
+      "duration_ms": 1158,
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "passed": 18,
+      "total": 20,
+      "failed_nodeids": [
+        "upstream.py::test_fractional[-1.3--1 3/10]",
+        "upstream.py::test_fractional[-2.5--2 1/2]"
+      ],
+      "observed": [
+        "-1 -3/10",
+        "-2 -1/2",
+        "-1/2",
+        "-3 -3/4",
+        "-1 -1/8",
+        "-2",
+        "1 1/2",
+        "1/4"
+      ],
+      "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+    },
+    {
+      "commit": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "tree": "442a206b59e4175e05da66ea629105f7f8c78dc4",
+      "module_sha256": "cabd55fe8961bb32ff5d99fa54682ddc874ccf75e7512a327525db5cc5dd9083",
+      "run_id": "870150ae-f08d-4c9c-8e7e-cc2fc11bb775",
+      "revision": "f7602d780d9cd8c665a6906afbf474f1699d04da8de92d5691ea2765659a8a60",
+      "duration_ms": 1069,
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "passed": 20,
+      "total": 20,
+      "failed_nodeids": [],
+      "observed": [
+        "-1 3/10",
+        "-2 1/2",
+        "-1/2",
+        "-3 3/4",
+        "-1 1/8",
+        "-2",
+        "1 1/2",
+        "1/4"
+      ],
+      "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+    }
+  ]
+}
