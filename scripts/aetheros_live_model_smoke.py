@@ -5,12 +5,15 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from functools import partial
 from http.client import HTTPSConnection
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -43,7 +46,30 @@ def _post(body, key):
         connection.close()
 
 
-async def _one_post(body):
+def _read_key(path):
+    """Explicit local TOML overrides the environment, including on failure."""
+    if path is None:
+        return os.environ.get(KEY_NAME)
+    try:
+        if path.is_symlink() or path.resolve().is_relative_to(ROOT):
+            return None
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(path, flags), "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                    or info.st_mode & 0o077 or info.st_nlink != 1 or info.st_size > 4096):
+                return None
+            config = tomllib.loads(stream.read(4097).decode("utf-8"))
+        key = config.get("api_key")
+        if (set(config) == {"api_key"} and isinstance(key, str) and 1 <= len(key) <= 512
+                and key.isascii() and key.isprintable() and not any(c.isspace() for c in key)):
+            return key
+    except (OSError, ValueError, RuntimeError):
+        pass
+    return None
+
+
+async def _one_post(body, *, key):
     # Separate host client so the wall deadline also covers DNS and slow reads.
     # Only the fixed transport receives the secret. Never put it on argv.
     client = await asyncio.create_subprocess_exec(
@@ -54,7 +80,7 @@ async def _one_post(body):
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
     )
     try:
-        data = json.dumps([body.decode(), os.environ[KEY_NAME]]).encode()
+        data = json.dumps([body.decode(), key]).encode()
         output, _ = await client.communicate(data)
         if client.returncode:
             raise RuntimeError("live transport failure")
@@ -74,13 +100,15 @@ def run(args):
         not args.allow_one_paid_request or args.authorized_commit != sha
         or args.max_estimated_micro_usd is None or not args.image_id or not args.ledger
         or os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS")
-        or not os.environ.get(KEY_NAME)
         or subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)
     ):
         return {"status": "blocked", "reason": "requires_authorized_clean_local_run", "commit": sha}
+    key = _read_key(getattr(args, "key_file", None))
+    if not key:
+        return {"status": "blocked", "reason": "local_key_unavailable", "commit": sha}
     budget = ProposalBudget(max_estimated_micro_usd=args.max_estimated_micro_usd)
     runtime = DockerProposalRuntime(args.image_id)
-    provider = Provider(_one_post, live=True)
+    provider = Provider(partial(_one_post, key=key), live=True)
     harness = HarnessSpec("proposal-smoke", "Return one JSON object only.", model_route=provider.route)
     task_id = "live-proposal-" + sha
     with SQLiteEventStore(args.ledger) as store:
@@ -98,6 +126,8 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-one-paid-request", action="store_true")
+    parser.add_argument("--key-file", type=Path,
+                        help="Private TOML outside this checkout containing only api_key")
     parser.add_argument("--authorized-commit")
     parser.add_argument("--image-id")
     parser.add_argument("--ledger", type=Path)

@@ -55,3 +55,33 @@ class SmokeTests(unittest.TestCase):
             response.status = 200
             smoke._post(b"{}", "fixture")
             response.read.assert_called_once_with(smoke.MAX_PROVIDER_BYTES + 1)
+
+    def test_private_file_never_falls_back_to_environment(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+            smoke.os.environ, {smoke.KEY_NAME: "other"}
+        ):
+            path = Path(tmp) / "fixture.toml"
+            self.assertEqual(smoke._read_key(None), "other")
+            self.assertIsNone(smoke._read_key(path))
+            path.write_text('api_key = "fixture"')
+            path.chmod(0o600)
+            self.assertEqual(smoke._read_key(path), "fixture")
+            with patch.object(smoke, "ROOT", Path(tmp)):
+                self.assertIsNone(smoke._read_key(path))
+            link = path.with_suffix(".link")
+            link.symlink_to(path)
+            self.assertIsNone(smoke._read_key(link))
+            path.chmod(0o644)
+            self.assertIsNone(smoke._read_key(path))
+            path.chmod(0o600)
+            for invalid in ('api_key = ""', 'api_key = "a b"', 'api_key = [', 'other = "x"'):
+                path.write_text(invalid)
+                self.assertIsNone(smoke._read_key(path))
+
+    def test_missing_opt_in_does_not_open_file(self):
+        with patch.object(smoke, "_read_key") as read, patch.object(
+            smoke.subprocess, "check_output", return_value="a" * 40
+        ):
+            result = smoke.run(Namespace(allow_one_paid_request=False, key_file=Path("unused")))
+        read.assert_not_called()
+        self.assertEqual(result["status"], "blocked")
