@@ -1,0 +1,440 @@
+{
+  "protocol": {
+    "version": "R4-08.1",
+    "repository": "Comfy-Org/ComfyUI",
+    "schedule": [
+      {
+        "id": "P1-A",
+        "case": "P1",
+        "arm": "A"
+      },
+      {
+        "id": "P1-B",
+        "case": "P1",
+        "arm": "B"
+      },
+      {
+        "id": "P2-B",
+        "case": "P2",
+        "arm": "B"
+      },
+      {
+        "id": "P2-A",
+        "case": "P2",
+        "arm": "A"
+      },
+      {
+        "id": "P3-A",
+        "case": "P3",
+        "arm": "A"
+      },
+      {
+        "id": "P3-B",
+        "case": "P3",
+        "arm": "B"
+      }
+    ],
+    "source_sha256": {
+      "aetheros/history/admission.py": "1d82e22570c6907b6a8262ca0d72c5f709f1a750a8877d9ed25e63ec65c84162",
+      "aetheros/history/admit_catalog.py": "72f2aa5090b04acbad87bc57099f485babd8b3d7c1ff5a2ffdc3ec3ca7367b54",
+      "aetheros/history/admit_click.py": "6d8a62b6f1835dc45514e1e65de0d9dc8312c5ff399d506378e985cf6dd43b56",
+      "aetheros/history/admit_dotenv.py": "51490db08236126d001ddaec9f136520df9bf40b289be1d5e46184d591e59d52",
+      "aetheros/history/admit_humanize.py": "d1cc16d479c664213aa6a2c832715fc75f310ac48eb8d05a6b23e80b9f03b141",
+      "aetheros/history/admit_runner.py": "25463ea6f74029469fda7d246feb36fae952d3c8efce9e403575b3b65c171d38",
+      "aetheros/history/blind_checks.py": "ca3877d9552b5ce1833211f4027236d8e874a46fa784815ce76dafe136c6fc4a",
+      "aetheros/history/checks_v3.py": "b3590b44cf704ed3088198dc71175c1ecd7a245c4957a18c4314d2f468645950",
+      "aetheros/history/edit_turn.py": "5bbc8d9f90a4d89837c05f7947d453e2d36edb469c52d4e1b00e7e6428f50fc7",
+      "aetheros/history/entry_guard.py": "342851b4cf1d8b57fcfa5130d49c76a9293f329a22f6bc8398e684380f9b2115",
+      "aetheros/history/evidence_read.py": "7dc51ca8ea17cfb33bc2c41cb8a0490f8260ba52f566490838d2f3ad5c9793f5",
+      "aetheros/history/function_search.py": "fd566de4d03efb5f1a61ed7ba140e2e639aeabc035afc8a9dd8860a334779e4e",
+      "aetheros/history/holdout.py": "8881e8cfba38438f6f7ad6b975b64f35d9e65e19cbb427c87b6ca641a10f8d43",
+      "aetheros/history/holdout_checks.py": "adb400f9b93ac40b5c4a43088efcede99f15b08e2038d0ae3bc178f607e4c62b",
+      "aetheros/history/holdout_v3.py": "3cc99ea291dbf68330337d2a02b67dba03eb90773b46092b3ff4222beb0adc6e",
+      "aetheros/history/humanize_contract.py": "72474ea3d6e968391c237941708f138aa1262ae94fb9556fcd631dd42c7c1970",
+      "aetheros/history/locator.py": "a3b47a4c55421b62f687a419e4e65a496fa5aec52185c979328a3abd4ebbdf1f",
+      "aetheros/history/pair_agent.py": "44c9200d960c517d1551874027195d511728278f2530da8335cde9ad120e475c",
+      "aetheros/history/pair_batch.py": "e8f39d7c64613ac241f2a559f39ed088d9c2e901d00e96cebae039c448a97a45",
+      "aetheros/history/pair_edit.py": "0abc4b0e17565a58161ec76ce06358f7f6a3445d0bf42e19ff3cc47b17b235a4",
+      "aetheros/history/pair_judge.py": "d4b1d78f8040d653a42132cb3aafaf4f3b57e5c0c3204a4b1f4dbb6be7d6046a",
+      "aetheros/history/pair_protocol.py": "12944c506661f024ce0c7c4a7ebe46b0d2beeeab923cfd815c6e733a00492f02",
+      "aetheros/history/pair_rejection.py": "089219f083e7a99fd620c5f7f1147be9abadaf9fbc05752c1a49f186571c488c",
+      "aetheros/history/pair_score.py": "07d045fe15f74c2f5bab5a3abc4cbb9c1a8806a3ae09b19778c0ce60d49f4845",
+      "aetheros/history/patch_v2.py": "bf32ae99eb4ae1e37f5c8f4d0830dc81db99375141abe162355ddad101d4e718",
+      "aetheros/history/patch_v3.py": "b682618eb666130e48b2ef86f459821004a7614ab4ca6cc51a01ed3da92c4cbe",
+      "aetheros/history/pilot.py": "5b17fc3c880e1cbb373e0f2f87ac5cef3e5ae53f893e99f96f1441d4d5b78847",
+      "aetheros/history/pilot_batch.py": "cb61bf4e345d1ddce21e9cca4db483cf8a6e1fdd41897ab52a02a0f3ca1dcaea",
+      "aetheros/history/pilot_files.py": "009f944dcb9400265bda5e216b67a3f36d561092ef081c61204abe743adc270a",
+      "aetheros/history/pilot_review.py": "c8e1cb125b746085a6b915c4061bf93fa7f040d74f028e73b6145b457be6dcba",
+      "aetheros/history/proposal.py": "f21dc6c3d1455f59a21651b8e8157b58347101ad11d271fbc7a14c402f53c42f",
+      "aetheros/history/receipt_v2.py": "1ead216cd6d48a647fed0aaa828244871cad7d7b2aa14bab6716d0f50b86d5ac",
+      "aetheros/history/recursive_edit.py": "51f6850f9dc5ebe01e8338378188dca2b2401250fa658e704cfa38772cac8894",
+      "aetheros/history/repair_v2.py": "64a6e3cfb7c84954863d8db863b89b84d4197e504f5283a9717523985bb1cc5f",
+      "aetheros/history/repair_v3.py": "642b36fb1ef153e894a1fdb3e90cbb7a96731c0333e308e9ad9810d5dfeddfa5",
+      "aetheros/history/repository.py": "d35aeb9faca298f17bdc8ad7027c63f4d0cf22527dbd4832a429491c36a593e0",
+      "aetheros/history/search_v3.py": "109d9cdc9581a606224588ce81ddea9a0bfc1eef4eee1184a75355a82b845720",
+      "aetheros/history/snapshot.py": "ad57993cc015f797159ec18217361a8d7701fe50912479bef0f8f85a78b805eb",
+      "aetheros/history/study_v2.py": "2c50d3bd537a252c9ff00c560a3baf737beb4d42fa905438c23f10c0da889863",
+      "aetheros/history/study_v3.py": "79c38e773f80937dd4e9896c5a22c5c780cb75678c7f50b76fd9c02975011924",
+      "aetheros/integrations/hermes/completion.py": "d8d661ce41396952a3ba3a224884a8d2f180214cc6c7560f9d27d1b4a207a1bd",
+      "aetheros/integrations/hermes/local_qwen.py": "fcb115e49d6eb112cf25cf7c39bf84876f6e69d2b539a8d2487bcc14af163f1e",
+      "aetheros/integrations/hermes/proposal_runtime.py": "42264fd4e07f58d61f9f2edd4a0bb2fc17bb04649faa4cae4e02783cf2556d6d",
+      "aetheros/integrations/hermes/qwen_worker.py": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+      "aetheros/integrations/hermes/workspace_client.py": "03bd7bb09a89821fbfb6b6289a5826173e4491b4669f0ad43591e87e7f711a44",
+      "aetheros/retrieval/host.py": "9cfa5641ca77e8ecbecff2e6ab63f0be2dbdf8effd6ec30395a3c155b18572b1",
+      "aetheros/retrieval/index.py": "61537478f4a6253b22ca4e9fc8848b7c6eaecb72f20962a180fa338776d0dcf5",
+      "aetheros/retrieval/protocol.py": "3e79149bff52f4f1e55b958cfd9becee8841ce530fb2d79a1f25e224c3bc815f",
+      "aetheros/retrieval/v2/rank.py": "f250e7fee185a235dabeed932a9502cc1537961df5893d42a5540ebfb0d167c6",
+      "aetheros/security/approval.py": "fa5ad49f2dac38dedfe24324b032b52c3dce48743bab1250cb1ad051502098f8",
+      "aetheros/testing/backend.py": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663",
+      "aetheros/testing/snapshot.py": "63668392cfa1045f36d86135aacb18b8fcbd1c348c64c7e8bb349d4ec7118351",
+      "scripts/aetheros_bge_worker.py": "7f949c00549091230888e778b357f5bc20f5d1ac3f9928b287a1464904a19d1b",
+      "scripts/aetheros_oss_pairs.py": "b5db4e9bd4c0d897f356f7a6b45833fa21008f01239641baa822522ee2ebaeb7",
+      "scripts/aetheros_repair_pairs.py": "287a581c84a9a55efe2acc53f74c2508a014963e9c0217dbcf7174062e73e75d",
+      "scripts/aetheros_repair_study.py": "d0119c45c59ec0f812e08d81cdde0a7147cb2672a79d521e9247d6c9487f10ca",
+      "scripts/ci/build_retrieval.py": "06c704466e9bb47d33d252c8ad4eb3141a573d305d52dc26a71e4283c8028c2f",
+      "scripts/ci/paired_bge.py": "a3e99f6a8aa403d87cbc3fa5a1d6b0a20c649130bb449da0ce25d93d78898b68",
+      "scripts/ci/paired_container.py": "4a47adf695116ca3a719ef8f36d5fba0d9b2de101535157dfd8f32216756f614",
+      "scripts/ci/retrieval_transport.py": "e80999173792c43f2511f9d58690912dc8a704ee5b6ff4f9fd2c3c0b02f7cadc"
+    },
+    "cases": [
+      {
+        "key": "P1",
+        "pr": 12882,
+        "parent": {
+          "commit": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5",
+          "tree": "69b6d612dcd246e3556682aff899bf69119f93b1"
+        },
+        "fixed": {
+          "commit": "8d752113007178d6fbdf09ef01473c5233802cf2",
+          "tree": "01c72ccd6d7e94e934d7c362781925f7e19b3fd9"
+        },
+        "issue": "When splitting an image into rectangular tiles with high overlap, the grid of tile coordinates skips rows. For a 256 by 128 image, 256 by 64 tiles and 64 pixels of overlap, row starts should be 0, 16, 32, 48, 64. Transposing the dimensions should transpose the grid. Preserve edge alignment, rounding and normal overlap behavior.",
+        "writable": "src/comfy_extras/nodes_images.py",
+        "readable": {
+          "src/comfy/clip_vision.py": "bebc60b1295cb0a87ba35bdd093d07e662e366c1cb9f7a9a16b36467631b943b",
+          "src/comfy/sample.py": "305040bb2f9a07d8e0688d1a7f87954ecfd17a986b07657b836dc4fef6c25d2f",
+          "src/comfy/sampler_helpers.py": "868778422a9704874cb19be76c6ac4d419f489b010972dcdbef342992e6328c3",
+          "src/comfy_extras/nodes_images.py": "702ed82c480f54a09c45c0198ba791f101e1c44db4f3fa36824e312b9b5746e7",
+          "src/comfy_extras/nodes_mask.py": "8938268ca59c8db364b55728399c2c97cc84cf0c59bccec8c131146d93705cb7"
+        },
+        "fixed_sha256": "225194932642ae772db88d381757082925e95bd46a7df5edb33cc129d26733a4",
+        "native_sha256": null,
+        "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      {
+        "key": "P2",
+        "pr": 7085,
+        "parent": {
+          "commit": "6d45ffbe231040fc0d5b98e9a08986f604552161",
+          "tree": "286dce28acc0be84882b7fde76fb082c01cd4f37"
+        },
+        "fixed": {
+          "commit": "872780d236ca5485f9f1393fbd2ae459d6055a84",
+          "tree": "bb06e3c973cc2559bec546a88d906ded5cda20f0"
+        },
+        "issue": "Cropping guides from an LTXV video without keyframes empties the latent sequence. A four-frame clip with no guides should still have four samples and four noise mask entries, and the positive and negative conditioning should be preserved. Continue removing the guide frames and clearing their metadata when keyframes are present.",
+        "writable": "src/comfy_extras/nodes_lt.py",
+        "readable": {
+          "src/comfy/clip_vision.py": "958e08634d7800a7a0a884889fef5218483f944c71bdd1a0b9992eae2f7c4800",
+          "src/comfy/sample.py": "5e97452ec4f29e558c60fd2d050a2705f4dc5bca661c2b0f2de49edcfd1b6e6f",
+          "src/comfy/sampler_helpers.py": "79430956bcc68414ba50bd7be14f43d75041c85a106782c7e2de41253d4db1b9",
+          "src/comfy_extras/nodes_lt.py": "25b15041c82c127dadf7f7e43f0c01d74948f123181b5d7e09ae4d0505f4d5ec",
+          "src/comfy_extras/nodes_mask.py": "42bf274118eea32e7703b1fa6b5023691560cc968f9a1b3a70b13e8ebadac863"
+        },
+        "fixed_sha256": "769a69084a2a73bff7000d531fcb12b0b18e622fabdd44dac3ffa2e526b20e03",
+        "native_sha256": null,
+        "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      {
+        "key": "P3",
+        "pr": 12719,
+        "parent": {
+          "commit": "850e8b42ff67cec295edb686c4b85dc7811f5e7f",
+          "tree": "65deae1f8c2c914c0275956b63a5cdb652c507b8"
+        },
+        "fixed": {
+          "commit": "4d79f4f0280da6c0a0e37123b9c80f24e2403536",
+          "tree": "0f3142be3defe9a21f7c47b7261d7104a2b74c6b"
+        },
+        "issue": "A multi-step sampler crashes in context windows when an intermediate timestep falls between scheduled sample sigmas. With schedule [9, 6, 3], timesteps 6, 5, 3 should give step indices 1, 1, 2. Substeps must preserve the most recent full step. Keep the existing tolerance and first-match behavior for full steps.",
+        "writable": "src/comfy/context_windows.py",
+        "readable": {
+          "src/comfy/clip_vision.py": "bebc60b1295cb0a87ba35bdd093d07e662e366c1cb9f7a9a16b36467631b943b",
+          "src/comfy/context_windows.py": "bb6da5b6b070e7984dd826dbfead53dfed4b7ea1140ab84fab36b350abb112df",
+          "src/comfy/sample.py": "7123f89ac74e6bef191b8686aa71d11d6f6041b8689dce6a1757e8dcd4cc11c3",
+          "src/comfy/sampler_helpers.py": "3a3fab073350680eca374c5d2944318d8ddda6a1d5b65fb7f90a5a12f512a83e",
+          "src/comfy_extras/nodes_mask.py": "504946dc000194a6cd827cc355693195ec9c59f53b46563547aa2bfcf5aac9b5"
+        },
+        "fixed_sha256": "ec489dc1cfa3df88ae6e6ee47f09c4831da0b6401b4a7aeb77582492908c71b2",
+        "native_sha256": null,
+        "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      }
+    ],
+    "model": {
+      "version": "R4-07",
+      "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+      "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+      "local": {
+        "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+        "model": "qwen3:8b-q4_K_M",
+        "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+        "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+        "libraries": {
+          "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+          "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+          "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+          "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+          "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+          "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+          "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+          "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_thread": 8,
+          "num_gpu": 0,
+          "num_ctx": 8192
+        },
+        "network": "none"
+      },
+      "budget": {
+        "version": 1,
+        "attempts": 1,
+        "iterations": 1,
+        "requests": 1,
+        "wall_seconds": 120,
+        "request_bytes": 7936,
+        "input_tokens": 8192,
+        "output_tokens": 256,
+        "max_estimated_micro_usd": 5000,
+        "response_bytes": 131072
+      },
+      "paid_calls": 0,
+      "fallback": false,
+      "accepted_finish": "stop",
+      "partial_content": false
+    },
+    "encoder": {
+      "model": "bge-m3:latest",
+      "artifacts": {
+        "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+        "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+        "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+      },
+      "dimension": 1024,
+      "options": {
+        "num_thread": 8,
+        "num_gpu": 0,
+        "num_ctx": 2048
+      },
+      "truncate": false,
+      "network": "none",
+      "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "workers_sha256": "28a022aa70780850f7ff1c38ff6c076ed9fd9618fa5f9c6e4c4b95c17cc40468",
+      "cpu_stack_sha256": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+      "limit": 512,
+      "batch": 8,
+      "scale": 1000000000,
+      "embedding": "issue vs qualified function name LF excerpt, float32 cosine",
+      "fusion": "equal RRF over reranked sparse hybrid and positive dense ranks",
+      "depth": 24,
+      "offset": 8
+    },
+    "edit_budget_b": {
+      "version": 1,
+      "attempts": 1,
+      "iterations": 1,
+      "requests": 1,
+      "wall_seconds": 120,
+      "request_bytes": 7552,
+      "input_tokens": 8192,
+      "output_tokens": 384,
+      "max_estimated_micro_usd": 5000,
+      "response_bytes": 131072
+    },
+    "mcp_image": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+    "test_image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+    "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+    "strategies": {
+      "A": "unchanged R4-07 B: sparse hybrid MCP agent, anchored edit",
+      "B": "sparse hybrid + local BGE-M3 RRF, numbered MCP evidence, diagnosis, compact range edit and targeted feedback"
+    },
+    "limits": {
+      "top": 3,
+      "max_reads": 2,
+      "trials": 1,
+      "turns": 5,
+      "file_edits": 1,
+      "correction": 1,
+      "max_output_default": 256,
+      "max_output_b_edits": 384,
+      "network": "none",
+      "paid_calls": 0,
+      "model_retries": 0,
+      "grading_retries": 0
+    },
+    "metrics": {
+      "denominator_per_arm": 3,
+      "unknown": "retain denominator",
+      "pass_rule": "apply, both suites pass, identical clean reapplication and tests",
+      "valid_pair": "both tested",
+      "costs": "known LLM tokens only, B latency includes cold BGE",
+      "analysis": "descriptive paired comparison of two whole pipelines, no per-component claim"
+    }
+  },
+  "controls": {
+    "P1": {
+      "parent": [
+        {
+          "run_id": "78f8c29e-a5e8-49a4-8c2f-2b1c9ee4389d",
+          "revision": "141c2d83c0de161d3e7aa7b231c68aef41f8e9b5cd55f55b580891a7dc83755b",
+          "duration_ms": 1102,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ef634d3d482af39f51f62ba59b807cace61e709c15b98e909394ccdf1e607cc3",
+          "total": 6,
+          "matched": 4,
+          "observed_sha256": "4495c140290d3d52ef3545966d64355b2daf8aa6d5793a48ecf2ef7e09041fde"
+        },
+        {
+          "run_id": "778c30c7-68f7-437f-a485-8b2633e1b18e",
+          "revision": "776895e0f85f464818709618f6f84c5563da5d4979053fc40525631de0e156de",
+          "duration_ms": 1077,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "3ca15c603c930f6ceb347c3fc0ff45c7e874d6772a962bde238312936759a97e",
+          "total": 7,
+          "matched": 3,
+          "observed_sha256": "5176911f62a72987ca035cf70ff5f5e4ca5750fb9bd13552f7443b6c28f3963c"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "04b09175-808b-4254-b45e-d06af2887671",
+          "revision": "fdd6d35b57ab2e8dc4a7c788ebd92877ebb6f63466f8ee811c91fa9da0885d49",
+          "duration_ms": 846,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ef634d3d482af39f51f62ba59b807cace61e709c15b98e909394ccdf1e607cc3",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "45f7ba5830d97daa73cd228979019361ca2470d08c7dc61af6fc67c3e162e932"
+        },
+        {
+          "run_id": "a0f5d350-18df-414c-b425-149468794217",
+          "revision": "0102d509645b2743225b0e9acdca7e0a39ab6d965a1f3d789a451cf766d4c152",
+          "duration_ms": 588,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "3ca15c603c930f6ceb347c3fc0ff45c7e874d6772a962bde238312936759a97e",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "0f4a9b7d28e84002654a8f4a219dabfe086b4629a6af12aa9123cfac923bf606"
+        }
+      ]
+    },
+    "P2": {
+      "parent": [
+        {
+          "run_id": "4eabc09d-21dd-4374-bc01-457ffba516f8",
+          "revision": "9bd439d245b0ca92f067ce8c36af188849093ad1f78267d2dca9b5e0d39df3bd",
+          "duration_ms": 722,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "4b22b2a7400d3377db8b58b1f38008bb9a493ef1c9636ce3e337d844430bdde3",
+          "total": 5,
+          "matched": 3,
+          "observed_sha256": "f2b46802bc77b7a9bd635aeafd68a19298d9322ed1255cae4b19cd1c799c81ea"
+        },
+        {
+          "run_id": "b224d1a0-bd77-4fad-9318-43babcd0715f",
+          "revision": "a54182d80767f194beb213c4ae0d4d300935c22e06a48a86a52fc3b6cef024ab",
+          "duration_ms": 652,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "079981dbdbd52e3675e78130d3083ebe5fcbc83733508aef6c4300f601bf79df",
+          "total": 6,
+          "matched": 2,
+          "observed_sha256": "2379214f4cc011f4cc361c625043cd703b88e2dbde628d9958b529c57133e116"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "ae9bc8b2-dd4d-4c14-954f-816e30e21f11",
+          "revision": "0000f6375d25f0bbd6da7b0574fa8f9599093dbcbd53e250a78ffa58fd8a0d30",
+          "duration_ms": 567,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "4b22b2a7400d3377db8b58b1f38008bb9a493ef1c9636ce3e337d844430bdde3",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "14ab3ff3a3b4b697b3a709c06c7ced9ddbf5c75a923679d6f0ebad4452df5621"
+        },
+        {
+          "run_id": "cff7263e-c271-4159-8763-5c2039e2ac4d",
+          "revision": "9fce42601aef35646990908fdfdceac15e1fe0413770e5d0cb8b6ca0e627ed3b",
+          "duration_ms": 690,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "079981dbdbd52e3675e78130d3083ebe5fcbc83733508aef6c4300f601bf79df",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "8a424c8976f4477325c98cb1f6cd5c6d2333436e3118736ed8de6b63e694f586"
+        }
+      ]
+    },
+    "P3": {
+      "parent": [
+        {
+          "run_id": "40812ee7-7863-4d7d-b9de-fef064a9c9d4",
+          "revision": "5618538ea7f8c4b9dd5db53b7e30f067be9872f06d4ee068d15e10f69d08ec32",
+          "duration_ms": 711,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "1fbbeef5bbc95640ca4461a91fc87ff93907c5eac51e84b4db62a22a5f174763",
+          "total": 5,
+          "matched": 2,
+          "observed_sha256": "7d3df6b934fdc8f6cdc009e66306080908beec9b47453056dbe1c67b8aafd4b7"
+        },
+        {
+          "run_id": "9a658df3-7e55-4845-bc12-fb3096e8a9b8",
+          "revision": "ff2a02cad679bed2aed0b8e5da381a73d2dbf47e9c09bb324e262e5007546231",
+          "duration_ms": 813,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ee76510158cc61b221d5b970363e09bf59c66943da9e14cc20e9bd77254b1956",
+          "total": 7,
+          "matched": 2,
+          "observed_sha256": "28dca31bd1fe05bd7763d7530a14414b1bf20d47aaf9cfc29999a29727fb3408"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "cf4fc048-1797-4170-8799-5dff568172d4",
+          "revision": "7327218ba4a36e640801eea7a19326237d629257096d962eecb38b43b20decb0",
+          "duration_ms": 566,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "1fbbeef5bbc95640ca4461a91fc87ff93907c5eac51e84b4db62a22a5f174763",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "a6f523b33a43c907cc9f274aedd36420bf81be52d858985a672d40f1d09a4635"
+        },
+        {
+          "run_id": "0eb8cd6f-061a-4a0f-b85a-27de1241464f",
+          "revision": "312d9fc69f1d3b1b71b61f7967dc2ac18272fe958c7d7d26a54d624354349450",
+          "duration_ms": 684,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ee76510158cc61b221d5b970363e09bf59c66943da9e14cc20e9bd77254b1956",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "54b47209e0cf34922d875efc7bf9e7d174be29baa5848b0115a504320f0c2aec"
+        }
+      ]
+    }
+  }
+}
