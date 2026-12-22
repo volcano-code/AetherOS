@@ -4,7 +4,8 @@ import json
 import time
 
 from aetheros.ledger.models import canonical_json
-from . import proposal
+from aetheros.integrations.hermes.workspace_client import parse_protocol_json
+from . import pilot_repair, proposal
 from .pilot import LOCATE, TASKS, edit_goal, fingerprint, index_for, locate_goal, render, selection
 from .snapshot import digest
 
@@ -62,7 +63,7 @@ def check_turn(turn, goal):
         raise ValueError("inconsistent model turn")
 
 
-def reconstruct(task, index, source, turns):
+def reconstruct(task, index, source, turns, *, recovery=False):
     """Rebuild the prompts as well as the exact admitted edit from original model outputs."""
     info = dict(id=task.slug, index_sha256=fingerprint(index), turns=turns, selected=None)
 
@@ -94,7 +95,16 @@ def reconstruct(task, index, source, turns):
     try:
         output, patch = render(task, source, turns[1]["response"])
     except (ValueError, SyntaxError):
-        return finish("invalid_edit")
+        if not recovery or task.slug not in ("humanize-320", "comfy-12166"):
+            return finish("invalid_edit")
+        if len(turns) != 3:
+            raise ValueError("missing recovery turn")
+        check_turn(turns[2], pilot_repair.goal_for(task, source))
+        consumed += 1
+        try:
+            output, patch = pilot_repair.render_fields(task, source, turns[2]["response"])
+        except (ValueError, SyntaxError):
+            return finish("invalid_edit")
     info.update(candidate_sha256=digest(output), patch_sha256=digest(patch))
     return finish("proposed", patch)
 
@@ -139,21 +149,74 @@ async def generate(repos, folder, version):
     return dict(batch_sha256=fingerprint(frozen), statuses=[row["status"] for row in rows])
 
 
+def recovery_policy(parent):
+    return dict(policy(2), continued_from=parent, max_turns=3, retries=1,
+                recovery_system_sha256=digest(pilot_repair.SYSTEM.encode()))
+
+
+async def recover(repos, original, approved, folder):
+    """Continue only v2 parser failures, with no judge output or re-localisation."""
+    parent = parse_protocol_json((original / "frozen.json").read_bytes())
+    prepared = validate(parent, repos, approved, original)
+    if parent["protocol"] != policy(2):
+        raise ValueError("only one continuation of an evidence batch")
+    folder.mkdir(mode=0o700)
+    spec = recovery_policy(approved)
+    save(folder / "protocol.json", spec)
+    rows = []
+    for task, row, patch in prepared:
+        slot = folder / task.slug
+        slot.mkdir(mode=0o700)
+        for i, turn in enumerate(row["turns"], 1):
+            write_new(slot / f"turn-{i}.started", turn["prompt_sha256"].encode())
+            save(slot / f"turn-{i}.json", turn)
+        if row["status"] == "invalid_edit" and task.slug in ("humanize-320", "comfy-12166"):
+            index, source = inputs(task, repos[task.repo], 2)
+            goal = pilot_repair.goal_for(task, source)
+            write_new(slot / "turn-3.started", digest(goal.encode()).encode())
+            started = time.monotonic()
+            correction = await proposal.generate(goal, system=pilot_repair.SYSTEM)
+            elapsed = int(1000 * (time.monotonic() - started))
+            save(slot / "turn-3.json", correction)
+            updated, patch = reconstruct(task, index, source, [*row["turns"], correction],
+                                         recovery=True)
+            row = dict(updated, elapsed_ms=row["elapsed_ms"], recovery_ms=elapsed)
+        save(slot / "proposal.json", row)
+        if patch:
+            write_new(slot / "fix.patch", patch)
+        rows.append(row)
+    frozen = dict(protocol=spec, proposals=rows)
+    save(folder / "frozen.json", frozen)
+    return dict(batch_sha256=fingerprint(frozen), statuses=[row["status"] for row in rows])
+
+
 def validate(frozen, repos, approved, folder=None):
     version = frozen["protocol"]["version"]
+    parent = frozen["protocol"].get("continued_from")
+    spec = recovery_policy(parent) if parent else policy(version)
     if (approved != fingerprint(frozen) or set(frozen) != {"protocol", "proposals"}
-            or canonical_json(frozen["protocol"]) != canonical_json(policy(version))):
+            or canonical_json(frozen["protocol"]) != canonical_json(spec)):
         raise ValueError("unapproved batch or changed protocol")
     if folder:
         from .pilot_files import verify_files
         verify_files(folder, frozen)
     prepared = []
+    preceding = []
     for task, row in zip(TASKS, frozen["proposals"], strict=True):
         index, source = inputs(task, repos[task.repo], version)
-        rebuilt, patch = reconstruct(task, index, source, row["turns"])
+        rebuilt, patch = reconstruct(task, index, source, row["turns"], recovery=bool(parent))
         elapsed = row["elapsed_ms"]
+        if parent:
+            old, _ = reconstruct(task, index, source, row["turns"][:2])
+            preceding.append(dict(old, elapsed_ms=elapsed))
+            if len(row["turns"]) == 3:
+                if type(row["recovery_ms"]) is not int or row["recovery_ms"] < 0:
+                    raise ValueError("bad recovery elapsed")
+                rebuilt["recovery_ms"] = row["recovery_ms"]
         if (type(elapsed) is not int or elapsed < 0
                 or canonical_json(dict(rebuilt, elapsed_ms=elapsed)) != canonical_json(row)):
             raise ValueError("proposal mismatch")
         prepared.append((task, row, patch))
+    if parent and fingerprint(dict(protocol=policy(2), proposals=preceding)) != parent:
+        raise ValueError("changed continuation parent")
     return prepared

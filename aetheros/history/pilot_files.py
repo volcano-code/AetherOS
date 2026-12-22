@@ -49,7 +49,7 @@ def _verify_slot(directory, row):
     status = row["status"]
     if (
         type(turns) is not list
-        or _TURNS.get(status) != len(turns)
+        or _TURNS.get(status) != len(turns) - int("recovery_ms" in row)
         or (status == "proposed") != ("patch_sha256" in row)
     ):
         raise ValueError("incomplete batch slot")
