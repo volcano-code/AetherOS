@@ -1,0 +1,550 @@
+{
+  "batch_sha256": "665a63f659fe9cbe1c50b5c62b7578fb05317e6072c8f3a8f97e267e6663ae8d",
+  "grades": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "rows": [
+    {
+      "id": "H1-A",
+      "case": "H1",
+      "arm": "A",
+      "status": "unknown",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "H1-B",
+      "case": "H1",
+      "arm": "B",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "H2-B",
+      "case": "H2",
+      "arm": "B",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "H2-A",
+      "case": "H2",
+      "arm": "A",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "D1-B",
+      "case": "D1",
+      "arm": "B",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "D1-A",
+      "case": "D1",
+      "arm": "A",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "D2-A",
+      "case": "D2",
+      "arm": "A",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "D2-B",
+      "case": "D2",
+      "arm": "B",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "C1-A",
+      "case": "C1",
+      "arm": "A",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "C1-B",
+      "case": "C1",
+      "arm": "B",
+      "status": "missing",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    }
+  ],
+  "summary": {
+    "denominator": 5,
+    "fixed_grid": {
+      "both": 0,
+      "only_A": 0,
+      "only_B": 0,
+      "neither": 5
+    },
+    "valid_grid": {
+      "both": 0,
+      "only_A": 0,
+      "only_B": 0,
+      "neither": 0
+    },
+    "valid_pairs": 0,
+    "gain": 0,
+    "percentage_points": 0.0,
+    "arms": {
+      "A": {
+        "denominator": 5,
+        "located": 0,
+        "applied": 0,
+        "passed": 0,
+        "statuses": {
+          "unknown": 1,
+          "missing": 4
+        },
+        "observed": {
+          "calls": null,
+          "tokens": null,
+          "elapsed_ms": null
+        },
+        "missing": {
+          "calls": [
+            "H1-A",
+            "H2-A",
+            "D1-A",
+            "D2-A",
+            "C1-A"
+          ],
+          "tokens": [
+            "H1-A",
+            "H2-A",
+            "D1-A",
+            "D2-A",
+            "C1-A"
+          ],
+          "elapsed_ms": [
+            "H1-A",
+            "H2-A",
+            "D1-A",
+            "D2-A",
+            "C1-A"
+          ]
+        },
+        "calls": null,
+        "tokens": null,
+        "elapsed_ms": null
+      },
+      "B": {
+        "denominator": 5,
+        "located": 0,
+        "applied": 0,
+        "passed": 0,
+        "statuses": {
+          "missing": 5
+        },
+        "observed": {
+          "calls": null,
+          "tokens": null,
+          "elapsed_ms": null
+        },
+        "missing": {
+          "calls": [
+            "H1-B",
+            "H2-B",
+            "D1-B",
+            "D2-B",
+            "C1-B"
+          ],
+          "tokens": [
+            "H1-B",
+            "H2-B",
+            "D1-B",
+            "D2-B",
+            "C1-B"
+          ],
+          "elapsed_ms": [
+            "H1-B",
+            "H2-B",
+            "D1-B",
+            "D2-B",
+            "C1-B"
+          ]
+        },
+        "calls": null,
+        "tokens": null,
+        "elapsed_ms": null
+      }
+    },
+    "pairs": [
+      {
+        "case": "H1",
+        "A": "unknown",
+        "B": "missing",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "H2",
+        "A": "missing",
+        "B": "missing",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "D1",
+        "A": "missing",
+        "B": "missing",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "D2",
+        "A": "missing",
+        "B": "missing",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "C1",
+        "A": "missing",
+        "B": "missing",
+        "valid": false,
+        "cell": "neither"
+      }
+    ],
+    "pilot": false,
+    "by_repo": {
+      "python-humanize/humanize": {
+        "denominator": 2,
+        "fixed_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 2
+        },
+        "valid_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 0,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "unknown": 1,
+              "missing": 1
+            },
+            "observed": {
+              "calls": null,
+              "tokens": null,
+              "elapsed_ms": null
+            },
+            "missing": {
+              "calls": [
+                "H1-A",
+                "H2-A"
+              ],
+              "tokens": [
+                "H1-A",
+                "H2-A"
+              ],
+              "elapsed_ms": [
+                "H1-A",
+                "H2-A"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          },
+          "B": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "missing": 2
+            },
+            "observed": {
+              "calls": null,
+              "tokens": null,
+              "elapsed_ms": null
+            },
+            "missing": {
+              "calls": [
+                "H1-B",
+                "H2-B"
+              ],
+              "tokens": [
+                "H1-B",
+                "H2-B"
+              ],
+              "elapsed_ms": [
+                "H1-B",
+                "H2-B"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          }
+        },
+        "pairs": [
+          {
+            "case": "H1",
+            "A": "unknown",
+            "B": "missing",
+            "valid": false,
+            "cell": "neither"
+          },
+          {
+            "case": "H2",
+            "A": "missing",
+            "B": "missing",
+            "valid": false,
+            "cell": "neither"
+          }
+        ]
+      },
+      "theskumar/python-dotenv": {
+        "denominator": 2,
+        "fixed_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 2
+        },
+        "valid_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 0,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "missing": 2
+            },
+            "observed": {
+              "calls": null,
+              "tokens": null,
+              "elapsed_ms": null
+            },
+            "missing": {
+              "calls": [
+                "D1-A",
+                "D2-A"
+              ],
+              "tokens": [
+                "D1-A",
+                "D2-A"
+              ],
+              "elapsed_ms": [
+                "D1-A",
+                "D2-A"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          },
+          "B": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "missing": 2
+            },
+            "observed": {
+              "calls": null,
+              "tokens": null,
+              "elapsed_ms": null
+            },
+            "missing": {
+              "calls": [
+                "D1-B",
+                "D2-B"
+              ],
+              "tokens": [
+                "D1-B",
+                "D2-B"
+              ],
+              "elapsed_ms": [
+                "D1-B",
+                "D2-B"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          }
+        },
+        "pairs": [
+          {
+            "case": "D1",
+            "A": "missing",
+            "B": "missing",
+            "valid": false,
+            "cell": "neither"
+          },
+          {
+            "case": "D2",
+            "A": "missing",
+            "B": "missing",
+            "valid": false,
+            "cell": "neither"
+          }
+        ]
+      },
+      "pallets/click": {
+        "denominator": 1,
+        "fixed_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 1
+        },
+        "valid_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 0,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 1,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "missing": 1
+            },
+            "observed": {
+              "calls": null,
+              "tokens": null,
+              "elapsed_ms": null
+            },
+            "missing": {
+              "calls": [
+                "C1-A"
+              ],
+              "tokens": [
+                "C1-A"
+              ],
+              "elapsed_ms": [
+                "C1-A"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          },
+          "B": {
+            "denominator": 1,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "missing": 1
+            },
+            "observed": {
+              "calls": null,
+              "tokens": null,
+              "elapsed_ms": null
+            },
+            "missing": {
+              "calls": [
+                "C1-B"
+              ],
+              "tokens": [
+                "C1-B"
+              ],
+              "elapsed_ms": [
+                "C1-B"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          }
+        },
+        "pairs": [
+          {
+            "case": "C1",
+            "A": "missing",
+            "B": "missing",
+            "valid": false,
+            "cell": "neither"
+          }
+        ]
+      }
+    }
+  }
+}
