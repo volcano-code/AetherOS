@@ -66,7 +66,9 @@ pre.minus{background:#ffede6}pre.plus{background:#e3f5ec}
 <article aria-live="polite">
 <div class="flex"><h2 id="name"></h2><small id="origin"></small></div>
 <p id="description"></p><div id="control"></div>
-<div class="pair" id="trace"></div></article></section>
+<div class="pair" id="trace"></div><p class="verdict" id="finding"></p></article></section>
+<section><h2>单独复验，不计入原成绩</h2>
+<p id="review"></p><p id="guard"></p></section>
 <section id="costs"><div class="flex"><h2>每题的资源消耗</h2>
 <div class="strip"><button data-mode="tokens">Token</button><button data-mode="time">耗时</button><button data-mode="calls">调用</button></div></div>
 <div id="graph"></div><p id="axis" class="note"></p></section>
@@ -105,7 +107,7 @@ function trace(arm,item){
   const step=el("li"),title=el("div",null,"flex"),t=event.turn,m=t?t.metrics:event.error;
   title.append(el("b",stage[event.stage]),el("small",m?fmt(m.usage?.total_tokens)+" Token · "+sec(m.provider_ms):event.proof.length+" 次工具调用"));
   step.append(title);
-  if(event.error)step.append(el("p",event.error.category,"fail"));
+  if(event.error)step.append(el("p",({output_truncated:"达到输出上限，拒绝残缺回答",timeout:"达到时限，未取得用量"}[event.error.category]||event.error.category),"fail"));
   else if(event.stage==="read")step.append(el("span",d.matches[d.reads[read++]-1].symbol,"path"));
   else{
    const r=JSON.parse(t.response),c=d.matches[Number(r.rank)-1];
@@ -115,7 +117,10 @@ function trace(arm,item){
     const details=el("details");details.append(el("summary","查看模型的替换建议"),el("pre",r.before,"minus"),el("pre",r.replacement,"plus"));step.append(details);
    }
   }
-  if(["edit","correct"].includes(event.stage)&&d.refusals[refused])step.append(el("small","宿主拒绝　"+d.refusals[refused++],"fail"));
+  if(["edit","correct"].includes(event.stage)&&d.refusals[refused]){
+   const reason=d.refusals[refused++];
+   if(!event.error)step.append(el("small",reason==="protected_effect"?"宿主拒绝了受限的调用或控制流改动":reason,"fail"));
+  }
   track.append(step);
  }
  block.append(track);
@@ -132,6 +137,9 @@ function select(i){
  $("description").textContent=tasks[i][2];
  $("control").textContent="父版本　"+scores(c.controls.parent)+"　→　上游修复　"+scores(c.controls.fixed);
  $("trace").replaceChildren(trace("A",c.arms.A),trace("B",c.arms.B));
+ $("finding").textContent=["两组都找对函数，首次编辑都被截断。B 的纠错超时，实际 Token 总量未知。",
+ "两组都从已丢失精度的浮点数转回整数。B 收到拒绝原因后重复了相同的替换内容。",
+ "A 修改了复制逻辑。B 找对合并函数并交换了递归参数，冻结规则拒绝了这一改动。下方是单独复验结果。"][i];
 }
 for(const [i,c] of data.cases.entries()){
  const b=el("button",c.key+"　");b.append(el("b",tasks[i][0]));b.onclick=()=>select(i);$("tabs").append(b)
@@ -144,7 +152,7 @@ function graph(mode){
   const row=el("div",null,"barrow"),lines=el("div");row.append(el("b",tasks[i][0]),lines);
   for(const arm of ["A","B"]){
    const s=c.arms[arm].stat,n=val(s),line=el("div",null,"line "+arm.toLowerCase()),bar=el("div",null,"bar"),fill=el("i");
-   fill.style.width=(100*(n||0)/max)+"%";bar.append(fill);line.append(el("b",arm),bar,el("span",mode==="time"?sec(n):fmt(n)));lines.append(line)
+   fill.style.width=(100*(n||0)/max)+"%";bar.append(fill);line.append(el("b",arm),bar,el("span",mode==="time"?sec(n):(s.attempts===s.confirmed?"":"≥ ")+fmt(n)));lines.append(line)
   }
   $("graph").append(row)
  }
@@ -152,5 +160,7 @@ function graph(mode){
  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode))
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>graph(b.dataset.mode));
-select(0);graph("tokens");
+$("review").textContent="N3 原始首答　"+scores(data.swap.after)+"。仅允许递归调用中两个已有变量交换顺序后，候选与上游模块逐字节一致。未再请求模型。";
+$("guard").textContent="旧开发题 humanize #318　"+scores(data.guard.after)+"。复用先前定位，另用一次短格式编辑。两份补丁均在新副本复验通过。";
+select(2);graph("tokens");
 </script></body></html>

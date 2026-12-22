@@ -21,6 +21,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-07 · 三道新缺陷与一次宿主误拒复盘](docs/evidence/r4-07/README.md) ·
+[标准库复算](docs/evidence/r4-07/recount.py) · [生成交互报告](docs/evidence/r4-07/render.py) ·
 [R4-06 · 三仓五题配对评测与逐题复盘](docs/evidence/r4-06/README.md) ·
 [逐次用量复算](docs/evidence/r4-06/costs.py) · [生成离线交互页](docs/evidence/r4-06/view.py) ·
 [R4-05 · 五题实验协议与单文件修复试点](docs/evidence/r4-05/README.md) ·
@@ -33,6 +35,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 [OpenAI 接入与退款 Agent 联调](docs/evidence/r4-openai/README.md) ·
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
+
+R4-07 在三道新的 ComfyUI 历史缺陷上比较了固定检索和混合检索 Agent。选中目标函数分别为 2/3 和 3/3，**冻结规则下两组修复均为 0/3**，没有候选进入测试。事后发现 Agent 在 #10362 的原始首答被误拒。单独核验已有递归调用的参数交换后，无需重新推理，原答通过回归 6/6、独立检查 9/9，并在新副本复验一致。该结果不计回原实验。运行 `python -IB docs/evidence/r4-07/render.py --html traces.html --csv positions.csv` 查看六个位置的取证、编辑与纠错。
 
 R4-06 的主批次在首题编辑时中断，按协议封存，余下九个位置未运行。独立补充实验按原顺序各尝试一次，**固定检索 0/5，自主取证 0/5**。三次文件越界、两次主动停止、两次编辑被拒、三次中断，没有补丁进入测试，有效判题配对为 0/5。补充实验已确认 21 次本地调用、8,371 Token，三次启动缺少回执。可运行 `python -IB docs/evidence/r4-06/costs.py` 分批复算，或用 `python -IB docs/evidence/r4-06/view.py paired.html` 查看逐题对照。
 

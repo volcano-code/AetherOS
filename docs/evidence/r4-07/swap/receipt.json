@@ -1,0 +1,60 @@
+{
+  "approval": {
+    "action_sha256": "4ab01e4ab2c79a578e7d5f7752d314dadb06de61d8418b872a8b2c0f245e53f1",
+    "by": "scripted-evaluation",
+    "status": "approved"
+  },
+  "candidate_tree": "09e6d8f8788c49a92b3c680e5a0661b8a1725a9e",
+  "matches_upstream_module": true,
+  "candidate_sha256": "07e820e3af5603b6261cd7abde460c9e327506dc820b1e4ffb79059dd45da27d",
+  "posthoc": true,
+  "affects_score": false,
+  "after": [
+    {
+      "run_id": "dd02659c-e5e2-460a-b689-f2e022b56dc9",
+      "revision": "733988c15d27dfd50214e69b96c4eb825fc2f48d6213176574a18af1aa555a97",
+      "duration_ms": 1405,
+      "suite": "regression",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "collection_sha256": "3a4dd0ec36dbb0ecbb2997d95a0b7b7d766bdc790f01db15e02a6e0de6860891",
+      "total": 6,
+      "matched": 6,
+      "observed_sha256": "29a91e92b9a627c366e22b19818bf2395c56da8d323e95e844c104eb19c1df32"
+    },
+    {
+      "run_id": "28d4d0f8-b41e-4430-9b94-7bea92414d07",
+      "revision": "57b83dc5a7cb925ddd0def68ec2657ed5a57457cd4162c29db07feba41937970",
+      "duration_ms": 1599,
+      "suite": "independent",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "collection_sha256": "072df228ecc05f482b4bc723798c80aadd998505b733850d17afc2c74433ffec",
+      "total": 9,
+      "matched": 9,
+      "observed_sha256": "a9ef8a9835bbdef2a7211a08b75426b916a221e34fca80525603ff4742123301"
+    }
+  ],
+  "clean": [
+    {
+      "run_id": "c1eb9ffa-a0e3-4174-af51-b259cd402d48",
+      "revision": "733988c15d27dfd50214e69b96c4eb825fc2f48d6213176574a18af1aa555a97",
+      "duration_ms": 1097,
+      "suite": "regression",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "collection_sha256": "3a4dd0ec36dbb0ecbb2997d95a0b7b7d766bdc790f01db15e02a6e0de6860891",
+      "total": 6,
+      "matched": 6,
+      "observed_sha256": "29a91e92b9a627c366e22b19818bf2395c56da8d323e95e844c104eb19c1df32"
+    },
+    {
+      "run_id": "f27e3818-fbe0-400e-8323-fe1d5fdb2488",
+      "revision": "57b83dc5a7cb925ddd0def68ec2657ed5a57457cd4162c29db07feba41937970",
+      "duration_ms": 741,
+      "suite": "independent",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "collection_sha256": "072df228ecc05f482b4bc723798c80aadd998505b733850d17afc2c74433ffec",
+      "total": 9,
+      "matched": 9,
+      "observed_sha256": "a9ef8a9835bbdef2a7211a08b75426b916a221e34fca80525603ff4742123301"
+    }
+  ]
+}

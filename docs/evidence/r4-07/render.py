@@ -1,6 +1,7 @@
 """Recount and export the frozen experiment without running models, tests or JavaScript."""
 import argparse
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -27,7 +28,15 @@ def load(root, index=None):
                 arms[stat["arm"]] = dict(stat=stat, decision=raw["proposal"], events=raw["events"],
                                          after=(grade or {}).get("after", []), clean=(grade or {}).get("clean", []))
         cases.append(dict(key=key, pr=case["pr"], controls=plan["controls"][key], arms=arms))
-    return dict(cases=cases, summary=summary)
+    def checked(path, expected):
+        data = (root / path).read_bytes()
+        if sha256(data).hexdigest() != expected:
+            raise ValueError("development evidence changed")
+        return json.loads(data)
+
+    swap = checked("swap/receipt.json", "3be4f9b954363da2b9d36678bd40fcf00a8537f46be0024988e6f2886865c203")
+    guard = checked("guard/report.json", "2a9345ddf3e68876b4e671c975ed118a3f6e67da719bffb111b3e851bec29695")
+    return dict(cases=cases, summary=summary, swap=swap, guard=guard["receipt"])
 
 
 def table(data, output):
