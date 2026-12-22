@@ -1,0 +1,191 @@
+{
+  "batch_sha256": "834d8a22ff53d6439f167c5c4edcc784fc6c544ed54a9773d088629ec13bd7b8",
+  "grades": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "rows": [
+    {
+      "case": "Q1",
+      "first": {
+        "status": "invalid",
+        "attempts": 3,
+        "confirmed": 3,
+        "public_runs": 0,
+        "elapsed_ms": 159425,
+        "encoding_ms": 24335,
+        "public_ms": 0,
+        "mcp_calls": 2,
+        "usage": {
+          "prompt_tokens": 1525,
+          "completion_tokens": 115,
+          "total_tokens": 1640
+        }
+      },
+      "final": {
+        "status": "invalid",
+        "attempts": 5,
+        "confirmed": 5,
+        "public_runs": 0,
+        "elapsed_ms": 249764,
+        "encoding_ms": 24335,
+        "public_ms": 0,
+        "mcp_calls": 2,
+        "usage": {
+          "prompt_tokens": 2933,
+          "completion_tokens": 265,
+          "total_tokens": 3198
+        }
+      },
+      "feedback": true,
+      "executed_feedback": false,
+      "grade_ms": 0
+    },
+    {
+      "case": "Q2",
+      "first": {
+        "status": "invalid",
+        "attempts": 3,
+        "confirmed": 3,
+        "public_runs": 0,
+        "elapsed_ms": 148686,
+        "encoding_ms": 24548,
+        "public_ms": 0,
+        "mcp_calls": 3,
+        "usage": {
+          "prompt_tokens": 1957,
+          "completion_tokens": 150,
+          "total_tokens": 2107
+        }
+      },
+      "final": {
+        "status": "invalid",
+        "attempts": 5,
+        "confirmed": 5,
+        "public_runs": 0,
+        "elapsed_ms": 292681,
+        "encoding_ms": 24548,
+        "public_ms": 0,
+        "mcp_calls": 3,
+        "usage": {
+          "prompt_tokens": 3963,
+          "completion_tokens": 403,
+          "total_tokens": 4366
+        }
+      },
+      "feedback": true,
+      "executed_feedback": false,
+      "grade_ms": 0
+    },
+    {
+      "case": "Q3",
+      "first": {
+        "status": "invalid",
+        "attempts": 3,
+        "confirmed": 3,
+        "public_runs": 0,
+        "elapsed_ms": 151678,
+        "encoding_ms": 33631,
+        "public_ms": 0,
+        "mcp_calls": 2,
+        "usage": {
+          "prompt_tokens": 1540,
+          "completion_tokens": 121,
+          "total_tokens": 1661
+        }
+      },
+      "final": {
+        "status": "invalid",
+        "attempts": 5,
+        "confirmed": 5,
+        "public_runs": 0,
+        "elapsed_ms": 259709,
+        "encoding_ms": 33631,
+        "public_ms": 0,
+        "mcp_calls": 2,
+        "usage": {
+          "prompt_tokens": 3084,
+          "completion_tokens": 344,
+          "total_tokens": 3428
+        }
+      },
+      "feedback": true,
+      "executed_feedback": false,
+      "grade_ms": 0
+    },
+    {
+      "case": "Q4",
+      "first": {
+        "status": "invalid",
+        "attempts": 3,
+        "confirmed": 3,
+        "public_runs": 0,
+        "elapsed_ms": 144268,
+        "encoding_ms": 14756,
+        "public_ms": 0,
+        "mcp_calls": 3,
+        "usage": {
+          "prompt_tokens": 2009,
+          "completion_tokens": 124,
+          "total_tokens": 2133
+        }
+      },
+      "final": {
+        "status": "invalid",
+        "attempts": 5,
+        "confirmed": 5,
+        "public_runs": 0,
+        "elapsed_ms": 253573,
+        "encoding_ms": 14756,
+        "public_ms": 0,
+        "mcp_calls": 3,
+        "usage": {
+          "prompt_tokens": 3960,
+          "completion_tokens": 288,
+          "total_tokens": 4248
+        }
+      },
+      "feedback": true,
+      "executed_feedback": false,
+      "grade_ms": 0
+    }
+  ],
+  "summary": {
+    "tasks": 4,
+    "paid_calls": 0,
+    "feedback": 4,
+    "executed_feedback": 0,
+    "recovered": 0,
+    "grade_ms": 0,
+    "first": {
+      "passed": 0,
+      "statuses": {
+        "invalid": 4
+      },
+      "known_tokens": 7541,
+      "attempts": 12,
+      "confirmed": 12,
+      "public_runs": 0,
+      "public_ms": 0,
+      "encoding_ms": 97270,
+      "elapsed_ms": 604057,
+      "mcp_calls": 10
+    },
+    "final": {
+      "passed": 0,
+      "statuses": {
+        "invalid": 4
+      },
+      "known_tokens": 15240,
+      "attempts": 20,
+      "confirmed": 20,
+      "public_runs": 0,
+      "public_ms": 0,
+      "encoding_ms": 97270,
+      "elapsed_ms": 1055727,
+      "mcp_calls": 10
+    }
+  }
+}
