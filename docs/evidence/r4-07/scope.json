@@ -1,0 +1,49 @@
+{
+  "posthoc": true,
+  "affects_score": false,
+  "index_sha256": "44945155512ced883c018034e45c344a668af92c41307fb130d995bd28bc83da",
+  "slots": [
+    {
+      "slot": "N1-A",
+      "changed": "NodeReplaceManager.apply_replacements",
+      "rank": 1,
+      "chosen": "NodeReplaceManager.apply_replacements",
+      "exact_reference": "accepted"
+    },
+    {
+      "slot": "N1-B",
+      "changed": "NodeReplaceManager.apply_replacements",
+      "rank": 1,
+      "chosen": "NodeReplaceManager.apply_replacements",
+      "exact_reference": "accepted"
+    },
+    {
+      "slot": "N2-B",
+      "changed": "NumberConvertNode.execute",
+      "rank": 1,
+      "chosen": "NumberConvertNode.execute",
+      "exact_reference": "invalid_edit_fields"
+    },
+    {
+      "slot": "N2-A",
+      "changed": "NumberConvertNode.execute",
+      "rank": 2,
+      "chosen": "NumberConvertNode.execute",
+      "exact_reference": "invalid_edit_fields"
+    },
+    {
+      "slot": "N3-A",
+      "changed": "merge_nested_dicts",
+      "rank": 2,
+      "chosen": "copy_nested_dicts",
+      "exact_reference": "protected_effect"
+    },
+    {
+      "slot": "N3-B",
+      "changed": "merge_nested_dicts",
+      "rank": 2,
+      "chosen": "merge_nested_dicts",
+      "exact_reference": "protected_effect"
+    }
+  ]
+}
