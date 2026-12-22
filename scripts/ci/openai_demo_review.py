@@ -1,4 +1,4 @@
-"""Fixture approval only for known offline refund edits in a disposable workspace."""
+"""Disposable refund workspace. Fixture approvals and operator claims stay separate."""
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from aetheros.capabilities import CapabilityRegistry
 from aetheros.effects.gateway import content_digest
 from aetheros.evaluation import agent_cases
+from aetheros.evaluation.oracle import check_development, grade
 from aetheros.integrations.hermes.source import verify_hermes_checkout
 from aetheros.integrations.hermes.workspace_client import WorkspaceWorkerClient, WorkspaceWorkerConfig
 from aetheros.security.approval import ApprovalRequest, decide
@@ -51,7 +52,41 @@ def _eligible(store, context, case, harness, candidate):
 
 def review_offline(root, store, context, case, harness, candidate, *, test_image_id, hermes_python):
     """Exercise the actual edit and test services without granting live proposals authority."""
-    _eligible(store, context, case, harness, candidate)
+    return _exercise(root, store, context, case, harness, candidate, test_image_id, hermes_python)
+
+
+def review_approved(root, session, candidate, decision, *, test_image_id, hermes_python):
+    """Apply the exact approved edit once, in a fresh workspace, without model access."""
+    return _exercise(root, session.store, session.context(), agent_cases.DEMOS[session.case_id],
+                     session.harness, candidate, test_image_id, hermes_python, decision=decision)
+
+
+def _exercise(root, store, context, case, harness, candidate, test_image_id,
+              hermes_python, *, decision=None):
+    def check_cancel():
+        if decision is not None:
+            require(not (root / "CANCEL").exists(), "Review cancelled")
+
+    if decision is None:
+        _eligible(store, context, case, harness, candidate)
+    else:
+        from aetheros.tasks.openai_review import recover, review_stream
+        from aetheros.tasks.openai_session import Session
+
+        session = Session(case.slug, store)
+        claim, = store.verify_stream(review_stream(context.task_id))
+        recovered, summary, _ = recover(session, root)
+        require(case is agent_cases.DEMOS[case.slug] and context == session.context()
+                and claim == decision and claim.actor_id == session.owner
+                and claim.event_type == "openai.review_approved" and candidate == recovered
+                and claim.payload["candidate_digest"] == summary["candidate_digest"]
+                and claim.payload["patch_sha256"] == summary["patch_sha256"]
+                and claim.payload["backend_digest"] == DockerTestBackend(test_image_id).digest
+                and not (root / "CANCEL").exists(), "Missing matching operator decision")
+        # Consume before dispatch. An interrupted run may be inspected, never replayed.
+        store.append(stream_id=claim.stream_id, event_type="openai.review_started",
+                     actor_id=session.owner, payload={"candidate_digest": summary["candidate_digest"]},
+                     expected_previous_hash=claim.event_hash)
     tasks = TaskOrchestrator(store)
     owner = tasks.get_task(context.task_id).user_id
     hermes = Path(__file__).resolve().parents[2] / "vendor" / "hermes"
@@ -85,11 +120,12 @@ def review_offline(root, store, context, case, harness, candidate, *, test_image
         require(tasks.get_task(context.task_id).state is TaskState.WAITING_APPROVAL
                 and edit.preview.edit == candidate, "Missing candidate review")
         _check_files(folder, original)
+        check_cancel()
         edited = editor.execute(edit, decide(
             edit.approval_request, actor_id=owner, action_digest=edit.action.action_digest, approve=True,
         ))
         require(edited.task.state is TaskState.COMPLETED, "Edit did not complete")
-        changed = {**original, case.path: case.reference}
+        changed = {**original, case.path: candidate.replacement}
         _check_files(folder, changed)
 
         snapshots = SnapshotStore(state / "snapshots")
@@ -98,15 +134,19 @@ def review_offline(root, store, context, case, harness, candidate, *, test_image
         run = tests.prepare(context.task_id, harness=harness, expires_at=expires)
         snapshots.validate(run.snapshot)
         require(run.snapshot.revision == snapshots.revision_for(workspace), "Stale test snapshot")
+        check_cancel()
         tests.record_decision(run, decide(
             run.approval_request, actor_id=owner, action_digest=run.action.action_digest, approve=True,
         ))
+        check_cancel()
         result = tests.execute(tests.restore(run.run_id), tests.decision(run.run_id))
         verified = tests.read_result(run.run_id)
-        require(result.status == verified.status == "passed" and verified.report is not None
+        require(result.status == verified.status and verified.status in {"passed", "failed"}
+                and verified.report is not None
                 and verified.report["snapshot_digest"] == run.snapshot.digest
                 and verified.report["backend_digest"] == backend.digest, "Unverified test result")
-        _assert_removed(backend, TestBackendResult.from_dict(verified.report["result"]))
+        execution = TestBackendResult.from_dict(verified.report["result"])
+        _assert_removed(backend, execution)
         _check_files(folder, changed)
 
         def count(action):
@@ -115,6 +155,22 @@ def review_offline(root, store, context, case, harness, candidate, *, test_image
 
         edits, runs = count(edit.action), count(run.action)
         require(edits == runs == 1, "Unexpected dispatch count")
-        return {"status": "passed", "approval": "fixture", "edit_dispatches": edits,
-                "test_dispatches": runs, "snapshot_digest": run.snapshot.digest,
-                "cleanup_confirmed": True, "development_cases": len(case.development.outcomes)}
+        checks = {"status": verified.status, "approval": "fixture", "edit_dispatches": edits,
+                  "test_dispatches": runs, "snapshot_digest": run.snapshot.digest,
+                  "cleanup_confirmed": True, "development_cases": len(case.development.outcomes)}
+        if decision is None:
+            require(verified.status == "passed", "Offline reference did not pass")
+            return checks
+        development = check_development(case, execution)
+        require(development.status == verified.status, "Invalid development observations")
+        # The independent driver runs in a second new checkout after candidate freeze.
+        check_cancel()
+        independent = grade(case, candidate.replacement, backend, suite="independent")
+        require(independent.status in {"passed", "failed"} and independent.backend_digest == backend.digest,
+                "No independent observations")
+        return {**checks, "approval": "operator_digest", "independent_runs": 1,
+                "status": "passed" if development.status == independent.status == "passed" else "failed",
+                "source_sha256": independent.source_sha256, "backend_digest": backend.digest,
+                **{g.suite: {"status": g.status, "matched": g.matched, "total": g.total,
+                             "suite_sha256": g.suite_sha256}
+                   for g in (development, independent)}}
