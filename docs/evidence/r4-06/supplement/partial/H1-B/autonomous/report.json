@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "status": "selected",
+  "reason": "The code directly implements the behavior described in the issue. It handles lists of one, two, and multiple elements, and the issue mentions keeping the normal joining of one, two, and multiple elements, including falsey values. The code does not explicitly handle zero elements, but the issue does not require changes to the code for that case.",
+  "citation": {
+    "path": "src/humanize/lists.py",
+    "symbol": "natural_list",
+    "function_start": 12,
+    "start": 16,
+    "end": 36,
+    "sha256": "f36b291f58af50f5433d892472b0d4082ba1a94c103f1073bc2705658055744a",
+    "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+  },
+  "issue": "Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+  "manifest": {
+    "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+    "modules": {
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20",
+      "src/humanize/i18n.py": "2fec549d7d39b4234c128c1b3d09968c3224366496e95ed886ce5f0f80d1dcb6",
+      "src/humanize/lists.py": "91f93ca41fd8e7c29290164ed45ca5d71dab1fd1c8aba31989bed9e20449c9e5",
+      "src/humanize/number.py": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+      "src/humanize/time.py": "1ea0504758558799dba64777919db0eb1c7810d8bb9302dd8f1979a5d1476016"
+    }
+  },
+  "index_revision": "84ff0fd0ed4bd8597daf048c766676d831823f54a0788bb0cef67df1ab3906c9",
+  "model": {
+    "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+    "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+    "local": {
+      "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "model": "qwen3:8b-q4_K_M",
+      "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+      "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+      "libraries": {
+        "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+        "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+        "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+        "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+        "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+        "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+        "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+        "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_thread": 8,
+        "num_gpu": 0,
+        "num_ctx": 8192
+      },
+      "network": "none"
+    },
+    "budget": {
+      "version": 1,
+      "attempts": 1,
+      "iterations": 1,
+      "requests": 1,
+      "wall_seconds": 120,
+      "request_bytes": 8192,
+      "input_tokens": 10000,
+      "output_tokens": 192,
+      "max_estimated_micro_usd": 5000,
+      "response_bytes": 131072
+    }
+  },
+  "mcp_image": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+  "steps": [
+    {
+      "action": "search",
+      "system_sha256": "013822a9d16c955f0e7ceceec0a10add672d6f74c876c68a5b9d1aed543c88c7",
+      "turn": {
+        "response": "{\n  \"action\": \"search\",\n  \"query\": \"format list zero elements raise empty string\"\n}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 13300,
+          "usage": {
+            "prompt_tokens": 123,
+            "completion_tokens": 23,
+            "total_tokens": 146
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 7364465339,
+              "load_duration": 1338379838,
+              "prompt_eval_duration": 2307570900,
+              "eval_duration": 3623672720
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 7366075628,
+            "response_sha256": "f8e3e8048c97735c1006c8e73b6c579ec2dced41b115bea3df831e85960d46b7"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "706e883666f2eec392ed0d7b168cdeaf96a1dfd26105679610f05b2efb219eeb",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 641,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "e66c3f103e55ec82445984909d3bb745a7573cd436321644deddb92e1723779b"
+      },
+      "mcp": {
+        "input_sha256": "572705dc1fb98fd3d97f4958caa40b4c9fe8d8a5c10acb9f5c4d4b6881821498",
+        "result_sha256": "91827502ecb64e8052ce83167250fc602ab78135d5fcf24670157c50fad3c0df",
+        "effect_id": "72b7e3d3-8158-45fd-8c60-41806ee014e7",
+        "action_sha256": "sha256:bc7ea78051a09e844ac763f2980176fc261bdfd7dad12b61aff03b869bf7d6fb",
+        "elapsed_ns": 36102158
+      },
+      "matches": [
+        {
+          "rank": 1,
+          "path": "src/humanize/lists.py",
+          "symbol": "natural_list",
+          "function_start": 12,
+          "start": 16,
+          "end": 36,
+          "sha256": "f36b291f58af50f5433d892472b0d4082ba1a94c103f1073bc2705658055744a",
+          "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+        },
+        {
+          "rank": 2,
+          "path": "src/humanize/number.py",
+          "symbol": "clamp",
+          "function_start": 420,
+          "start": 468,
+          "end": 494,
+          "sha256": "c074b7260f98064167be68c6b59b330a92ca3801e59c0b9759282775710018bb",
+          "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+        },
+        {
+          "rank": 3,
+          "path": "src/humanize/number.py",
+          "symbol": "apnumber",
+          "function_start": 268,
+          "start": 283,
+          "end": 306,
+          "sha256": "9c3e9e8d24be7dfe71342df5a3aab551b88c6105f02c874936cd1add0e2406b9",
+          "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+        }
+      ]
+    },
+    {
+      "action": "read",
+      "system_sha256": "3c271cb6d46f534832959fe6ec4660dcafdbda3fc60a52493a8b83696f719a6d",
+      "turn": {
+        "response": "{\n  \"action\": \"read\",\n  \"rank\": \"1.0\"\n}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 18073,
+          "usage": {
+            "prompt_tokens": 175,
+            "completion_tokens": 20,
+            "total_tokens": 195
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 8186196247,
+              "load_duration": 1495882463,
+              "prompt_eval_duration": 3276248740,
+              "eval_duration": 3253649558
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 8187072309,
+            "response_sha256": "206f62ea1496a25bcb4a0ad88b2f44694d000eff20ad6e46a364130c3ac497f6"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "ad98ef8e64a055fa7ef8abf6b26ce42f493ddca3eec2796bddf0f83f99bd58dd",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 597,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "b689dada0666c9f20881ab448606577dcd2cc4b1b28c73da31077a8e78f570db"
+      },
+      "mcp": {
+        "input_sha256": "8e814487a7e74cdae906035ac2857b4c794123c196be8cccb7c4486f65f15fad",
+        "result_sha256": "1d6f668757327ba06d957a86177a51eade29056538adff93c7f0ac2aba4bb6e6",
+        "effect_id": "803910e0-bc7f-4639-8720-cb40f491ea91",
+        "action_sha256": "sha256:a690850fd04378aa180a63ece4a75c4e6b8cb20684269667309fadbfeef6eb55",
+        "elapsed_ns": 1085041
+      },
+      "rank": 1,
+      "citation": {
+        "path": "src/humanize/lists.py",
+        "symbol": "natural_list",
+        "function_start": 12,
+        "start": 16,
+        "end": 36,
+        "sha256": "f36b291f58af50f5433d892472b0d4082ba1a94c103f1073bc2705658055744a",
+        "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+      }
+    },
+    {
+      "action": "select",
+      "system_sha256": "c80bff6b43a0baf306d8a7c74925368d0adf2deb6197500d4e8d8a3dc55c871e",
+      "turn": {
+        "response": "{\"action\": \"select\", \"reason\": \"The code directly implements the behavior described in the issue. It handles lists of one, two, and multiple elements, and the issue mentions keeping the normal joining of one, two, and multiple elements, including falsey values. The code does not explicitly handle zero elements, but the issue does not require changes to the code for that case.\"}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 47136,
+          "usage": {
+            "prompt_tokens": 358,
+            "completion_tokens": 80,
+            "total_tokens": 438
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 39599602728,
+              "load_duration": 1467186152,
+              "prompt_eval_duration": 8085612360,
+              "eval_duration": 29886480692
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 39604300920,
+            "response_sha256": "4b34afec8135ffaa82e5ee65ddd3b881c86aba80b610c7b75f8334d2959fd0d0"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "0e35bff49eed9eebbc925b1e7e60daa68bca3fd30b5d279f5eaf2f7166dae738",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 935,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "e4d322ce88d49c0dd9d3e4915d201e429b89b1626d8abde9dada1b3a1ac26d86"
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 656,
+    "completion_tokens": 123,
+    "total_tokens": 779
+  },
+  "paid_calls": 0,
+  "mode": "local_read_only"
+}
