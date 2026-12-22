@@ -1,0 +1,263 @@
+{
+  "posthoc": true,
+  "affects_score": false,
+  "index_sha256": "06641e44e8152049e43bcf4bbae1db519b28ad2f5b0ebbe58a090246307bc0a3",
+  "cases": {
+    "P1": {
+      "target": {
+        "path": "src/comfy_extras/nodes_images.py",
+        "symbol": "SplitImageToTileList.get_grid_coords"
+      },
+      "ranked": {
+        "bm25": [
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.define_schema"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "ImageMergeTileList.define_schema"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.execute"
+          }
+        ],
+        "hybrid": [
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.get_grid_coords"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.define_schema"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.execute"
+          }
+        ],
+        "dense": [
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.get_grid_coords"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.execute"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.define_schema"
+          }
+        ],
+        "fused": [
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.get_grid_coords"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.define_schema"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.execute"
+          }
+        ]
+      },
+      "rank": {
+        "bm25": null,
+        "hybrid": 1,
+        "dense": 1,
+        "fused": 1
+      }
+    },
+    "P2": {
+      "target": {
+        "path": "src/comfy_extras/nodes_lt.py",
+        "symbol": "LTXVCropGuides.crop"
+      },
+      "ranked": {
+        "bm25": [
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.generate"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVCropGuides.crop"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.INPUT_TYPES"
+          }
+        ],
+        "hybrid": [
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.generate"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.replace_latent_frames"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.append_keyframe"
+          }
+        ],
+        "dense": [
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.INPUT_TYPES"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVCropGuides.crop"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.replace_latent_frames"
+          }
+        ],
+        "fused": [
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.generate"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.replace_latent_frames"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVCropGuides.crop"
+          }
+        ]
+      },
+      "rank": {
+        "bm25": 2,
+        "hybrid": null,
+        "dense": 2,
+        "fused": 3
+      }
+    },
+    "P3": {
+      "target": {
+        "path": "src/comfy/context_windows.py",
+        "symbol": "IndexListContextHandler.set_step"
+      },
+      "ranked": {
+        "bm25": [
+          {
+            "path": "src/comfy/sample.py",
+            "symbol": "sample"
+          },
+          {
+            "path": "src/comfy/sample.py",
+            "symbol": "sample_custom"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.set_step"
+          }
+        ],
+        "hybrid": [
+          {
+            "path": "src/comfy/sample.py",
+            "symbol": "sample"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.set_step"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.get_context_windows"
+          }
+        ],
+        "dense": [
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.set_step"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.evaluate_context_windows"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.execute"
+          }
+        ],
+        "fused": [
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.set_step"
+          },
+          {
+            "path": "src/comfy/sample.py",
+            "symbol": "sample"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.evaluate_context_windows"
+          }
+        ]
+      },
+      "rank": {
+        "bm25": 3,
+        "hybrid": 2,
+        "dense": 1,
+        "fused": 1
+      }
+    }
+  },
+  "retrieval": {
+    "bm25": {
+      "hit1": 0,
+      "hit3": 2
+    },
+    "dense": {
+      "hit1": 2,
+      "hit3": 3
+    },
+    "hybrid": {
+      "hit1": 1,
+      "hit3": 2
+    },
+    "fused": {
+      "hit1": 2,
+      "hit3": 3
+    }
+  },
+  "slots": {
+    "P1-A": {
+      "target_selected": true,
+      "same_target_ast": null,
+      "translated": "225194932642ae772db88d381757082925e95bd46a7df5edb33cc129d26733a4",
+      "identical_to_b": true
+    },
+    "P1-B": {
+      "target_selected": true,
+      "same_target_ast": true
+    },
+    "P2-B": {
+      "target_selected": true,
+      "same_target_ast": null
+    },
+    "P2-A": {
+      "target_selected": false,
+      "same_target_ast": null
+    },
+    "P3-A": {
+      "target_selected": false,
+      "same_target_ast": null
+    },
+    "P3-B": {
+      "target_selected": true,
+      "same_target_ast": null
+    }
+  }
+}

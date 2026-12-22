@@ -1,0 +1,234 @@
+{
+  "batch_sha256": "e78a5902c367b65bfedcd3c2f78e1a621c29fff07203fd83edcf610e7f5a500e",
+  "grades": [
+    null,
+    {
+      "grant": {
+        "action_sha256": "90428aadb19dccf389657dd4296ab240b19ce1a67e71e42a88eb039dde824512",
+        "by": "scripted-evaluation",
+        "status": "approved"
+      },
+      "tree": "01c72ccd6d7e94e934d7c362781925f7e19b3fd9",
+      "after": [
+        {
+          "run_id": "86a47860-6e19-4ce3-9bf7-c39a3b0e654e",
+          "revision": "fdd6d35b57ab2e8dc4a7c788ebd92877ebb6f63466f8ee811c91fa9da0885d49",
+          "duration_ms": 657,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ef634d3d482af39f51f62ba59b807cace61e709c15b98e909394ccdf1e607cc3",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "45f7ba5830d97daa73cd228979019361ca2470d08c7dc61af6fc67c3e162e932"
+        },
+        {
+          "run_id": "857ecbc8-bce6-442e-87ea-8b537e748f82",
+          "revision": "0102d509645b2743225b0e9acdca7e0a39ab6d965a1f3d789a451cf766d4c152",
+          "duration_ms": 634,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "3ca15c603c930f6ceb347c3fc0ff45c7e874d6772a962bde238312936759a97e",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "0f4a9b7d28e84002654a8f4a219dabfe086b4629a6af12aa9123cfac923bf606"
+        }
+      ],
+      "clean": [
+        {
+          "run_id": "6cea0eb3-84a0-4df5-adda-d15a70e4ee23",
+          "revision": "fdd6d35b57ab2e8dc4a7c788ebd92877ebb6f63466f8ee811c91fa9da0885d49",
+          "duration_ms": 892,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ef634d3d482af39f51f62ba59b807cace61e709c15b98e909394ccdf1e607cc3",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "45f7ba5830d97daa73cd228979019361ca2470d08c7dc61af6fc67c3e162e932"
+        },
+        {
+          "run_id": "c3681725-b52c-4083-9621-abbfc21a472a",
+          "revision": "0102d509645b2743225b0e9acdca7e0a39ab6d965a1f3d789a451cf766d4c152",
+          "duration_ms": 585,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "3ca15c603c930f6ceb347c3fc0ff45c7e874d6772a962bde238312936759a97e",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "0f4a9b7d28e84002654a8f4a219dabfe086b4629a6af12aa9123cfac923bf606"
+        }
+      ]
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "rows": [
+    {
+      "id": "P1-A",
+      "case": "P1",
+      "arm": "A",
+      "status": "invalid",
+      "encoding_ms": 0,
+      "attempts": 4,
+      "confirmed": 4,
+      "usage": {
+        "prompt_tokens": 1975,
+        "completion_tokens": 247,
+        "total_tokens": 2222
+      },
+      "provider_ms": 170913,
+      "elapsed_ms": 207566,
+      "reads": 1,
+      "corrections": 1,
+      "mcp_calls": 3,
+      "test_ms": 0
+    },
+    {
+      "id": "P1-B",
+      "case": "P1",
+      "arm": "B",
+      "status": "passed",
+      "encoding_ms": 37799,
+      "attempts": 3,
+      "confirmed": 3,
+      "usage": {
+        "prompt_tokens": 1622,
+        "completion_tokens": 93,
+        "total_tokens": 1715
+      },
+      "provider_ms": 129933,
+      "elapsed_ms": 201019,
+      "reads": 1,
+      "corrections": 0,
+      "mcp_calls": 3,
+      "test_ms": 2768
+    },
+    {
+      "id": "P2-B",
+      "case": "P2",
+      "arm": "B",
+      "status": "invalid",
+      "encoding_ms": 30849,
+      "attempts": 4,
+      "confirmed": 4,
+      "usage": {
+        "prompt_tokens": 1988,
+        "completion_tokens": 151,
+        "total_tokens": 2139
+      },
+      "provider_ms": 123756,
+      "elapsed_ms": 187974,
+      "reads": 1,
+      "corrections": 1,
+      "mcp_calls": 2,
+      "test_ms": 0
+    },
+    {
+      "id": "P2-A",
+      "case": "P2",
+      "arm": "A",
+      "status": "invalid",
+      "encoding_ms": 0,
+      "attempts": 4,
+      "confirmed": 4,
+      "usage": {
+        "prompt_tokens": 1799,
+        "completion_tokens": 546,
+        "total_tokens": 2345
+      },
+      "provider_ms": 163428,
+      "elapsed_ms": 189625,
+      "reads": 1,
+      "corrections": 1,
+      "mcp_calls": 3,
+      "test_ms": 0
+    },
+    {
+      "id": "P3-A",
+      "case": "P3",
+      "arm": "A",
+      "status": "off_scope",
+      "encoding_ms": 0,
+      "attempts": 2,
+      "confirmed": 2,
+      "usage": {
+        "prompt_tokens": 709,
+        "completion_tokens": 34,
+        "total_tokens": 743
+      },
+      "provider_ms": 34033,
+      "elapsed_ms": 49449,
+      "reads": 1,
+      "corrections": 0,
+      "mcp_calls": 3,
+      "test_ms": 0
+    },
+    {
+      "id": "P3-B",
+      "case": "P3",
+      "arm": "B",
+      "status": "invalid",
+      "encoding_ms": 27956,
+      "attempts": 4,
+      "confirmed": 4,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 191,
+        "total_tokens": 2001
+      },
+      "provider_ms": 95220,
+      "elapsed_ms": 151564,
+      "reads": 1,
+      "corrections": 1,
+      "mcp_calls": 2,
+      "test_ms": 0
+    }
+  ],
+  "summary": {
+    "arms": {
+      "A": {
+        "denominator": 3,
+        "passed": 0,
+        "statuses": {
+          "invalid": 2,
+          "off_scope": 1
+        },
+        "known_tokens": 5310,
+        "complete": true,
+        "confirmed": 10,
+        "attempts": 10,
+        "elapsed_ms": 446640,
+        "test_ms": 0,
+        "mcp_calls": 9,
+        "corrections": 2,
+        "encoding_ms": 0
+      },
+      "B": {
+        "denominator": 3,
+        "passed": 1,
+        "statuses": {
+          "passed": 1,
+          "invalid": 2
+        },
+        "known_tokens": 5855,
+        "complete": true,
+        "confirmed": 11,
+        "attempts": 11,
+        "elapsed_ms": 540557,
+        "test_ms": 2768,
+        "mcp_calls": 7,
+        "corrections": 2,
+        "encoding_ms": 96604
+      }
+    },
+    "grid": {
+      "AB": 0,
+      "A": 0,
+      "B": 1,
+      "neither": 2
+    },
+    "valid_pairs": 0,
+    "paid_calls": 0
+  }
+}

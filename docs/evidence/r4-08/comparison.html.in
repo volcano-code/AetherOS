@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>AetherOS · 三道历史缺陷的配对评测</title>
+<style>
+:root{--ink:#112942;--muted:#526980;--a:#42619b;--b:#007568;--line:#d3dfe8;--accent:#9d3d14}
+*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:var(--ink);font:15px/1.65 "Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,header div{width:min(1100px,92%);margin:auto}header{background:#123058;color:#f4f9ff}header div,.row,.switch,.modes,.tests{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{height:62px;justify-content:space-between}header strong{font-size:20px;letter-spacing:.2px}header span{color:#c0d4f5;font-size:14px}
+header svg{vertical-align:-6px;margin-right:9px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.35vw,41px);line-height:1.3;letter-spacing:-.4px;margin:29px 0 9px}
+h2{font-size:22px;line-height:1.4}h3{font-size:18px}small,.note,footer{font-size:13px;color:var(--muted)}
+#opening{font-size:16px;max-width:58em;color:#354e68;margin-bottom:22px}button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}button:focus-visible,summary:focus-visible{outline:3px solid #dc801e;outline-offset:2px}button:hover,summary:hover{background:#e8f1fb}
+.card{border:1px solid var(--line);background:white;border-radius:14px;overflow:hidden}section,.detail{margin:22px 0}
+.switch{justify-content:space-between;padding:17px 22px}.modes{border-radius:8px;padding:3px;gap:0;background:#eaf0f5}.modes button{padding:5px 13px;font-size:14px;border-radius:6px}
+.modes [aria-pressed=true]{background:#1e456f;color:#fff}
+.gridhead,.choice,.compare{display:grid;grid-template-columns:1.08fr 1fr 1fr;align-items:center;gap:2.3%;padding:12px 22px}
+.gridhead{font-size:14px;font-weight:bold;background:#f3f7fb}
+.aa{color:var(--a)}.bb{color:var(--b)}.choice{text-align:left;width:100%;border-top:1px solid var(--line);min-height:73px}
+.choice[aria-pressed=true]{background:#edf5ff;box-shadow:inset 4px 0 #3768a9}.choice strong{display:block;font-size:16px}
+.choice .label{line-height:1.5}.track{display:flex;align-items:center;gap:8px;min-width:0}
+.stages{width:50%;display:flex;gap:3px}.stages i{height:11px;flex:1;background:#d9e3ea;border-radius:2px}.stages i.done{background:currentColor}.stages i.halt{background:repeating-linear-gradient(120deg,#ab4a20 0 3px,#ffd4ab 3px 5px)}
+.track b{font-size:14px;line-height:1.4}.meter{height:11px;width:50%;background:#e1eaf2;border-radius:3px}.meter div{height:100%;background:currentColor;border-radius:inherit}.meter em{display:block;height:100%;background:#52c4be}
+#legend{padding:12px 22px;border-top:1px solid var(--line)}.desc{line-height:1.8;color:var(--muted);max-width:56em;margin:8px 0 12px}
+#meta{font-size:14px}.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panels article{min-width:0;border-top:4px solid currentColor}.inside{color:var(--ink);padding:18px 20px}
+.verdict{display:inline-block;font-size:14px;background:#f7ece5;color:#87350c;border-radius:6px;padding:2px 9px;font-weight:600}
+.pass{background:#d4f6e9;color:#005749}.inside .row{justify-content:space-between}
+code,pre{font-family:"JetBrains Mono","Noto Sans Mono",monospace;font-size:13px;word-break:break-word;overflow-wrap:anywhere}
+pre{background:#f1f6fa;padding:12px;border-radius:6px;white-space:pre-wrap;line-height:1.55;margin:7px 0}.inside code{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}summary{cursor:pointer;font-size:14px;font-weight:600}
+.check{margin:8px 0 3px;color:var(--muted);font-size:14px}.log{padding:10px 0;border-bottom:1px dashed var(--line)}.log:last-child{border:0}
+#issue{font:14px/1.55 sans-serif;margin:8px 0;color:var(--muted)}
+
+#numbers{padding:17px 22px}.overview{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px 12px;font-size:14px;margin:12px 0 8px}.overview span,.overview b{border-bottom:1px solid #e0e8f1;padding-bottom:5px}.overview span:nth-child(3n+2),.overview span:nth-child(3n+3){text-align:right}.overview b{text-align:right}.overview .term{text-align:left}
+.review{padding:17px 22px;border-left:4px solid #9d7744}.review p{margin-top:8px}footer{padding:4px 0 36px}footer code{display:block;margin-top:12px}.bad{color:var(--accent)}#evidence{margin:10px 0 13px}.route{margin-top:7px}.route code{font-weight:400;font-size:12px;margin:0}
+@media(max-width:760px){
+header div{height:56px}header strong{font-size:17px}header span{font-size:12px}header svg{margin-right:5px}h1{margin-top:21px}h2{font-size:20px}
+.panels{grid-template-columns:1fr}.switch{padding:14px 15px;gap:10px}.gridhead,.choice{grid-template-columns:1fr 1fr;gap:9px 14px;padding:10px 15px}
+.gridhead span:first-child{display:none}.gridhead{font-size:13px}.choice .label{grid-column:1/-1}.choice strong{display:inline;font-size:15px;margin-right:8px}
+#legend,#numbers,.review,.inside{padding:14px 15px}.stages,.meter{width:48%}.track{gap:5px}.track b{font-size:12px}#opening{font-size:15px}.overview{font-size:13px;gap:6px}
+}
+@media(max-width:420px){.modes{width:100%}.modes button{flex:1;padding:5px 2px}.track{align-items:start;flex-direction:column}.meter,.stages{width:100%}.gridhead{padding-bottom:3px}.choice{padding:11px 15px}.overview{grid-template-columns:1.3fr 1fr 1fr}header span{font-size:11px}.overview span{overflow-wrap:anywhere}.gridhead span{font-size:12px}}
+@media print{.modes{display:none}section,.panels,.review{break-inside:avoid}body{background:white}main{width:100%}}
+</style></head>
+<body>
+<header><div><strong><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 23L13.5 4 24 23" stroke="#fff"/><path d="M9 20h6l3 4" stroke="#65e2c7"/></svg>AetherOS</strong><span>R4-08　2026-12-22</span></div></header>
+<main>
+<h1>从函数定位到验证修复</h1><p id="opening"></p>
+<section class="card" aria-label="成对比较">
+<div class="switch"><h2>三道新缺陷</h2><div class="modes" aria-label="切换指标">
+<button data-mode="steps">修复进度</button><button data-mode="time">耗时</button><button data-mode="tokens">Token</button></div></div>
+<div class="gridhead"><span>选择工单查看原答</span><span class="aa">A　旧版 Agent</span><span class="bb">B　新版 Agent</span></div>
+<nav id="table" aria-label="查看每道题的轨迹"></nav><p id="legend" class="note"></p>
+</section>
+<div class="detail" aria-live="polite">
+<div class="row"><h2 id="title"></h2><span id="meta" class="note"></span></div>
+<p id="summary" class="desc"></p><p class="desc" id="insight"></p>
+<div class="panels" id="armCards"></div>
+<details id="evidence"><summary>查看原始工单与四路检索排名</summary><p id="issue"></p><div id="routes"></div></details>
+</div>
+<section id="numbers" class="card"><h2>总体成本与结果</h2><div class="overview" id="aggregate"></div><p class="note" id="cost"></p></section>
+<section class="card review"><h2>独立复核 · 不计入成绩</h2><p id="review"></p></section>
+<footer>两组均在断网容器内使用 Qwen3 8B。B 组使用本地 BGE-M3 融合检索、行号编辑和定向纠错。每次最多读取两个函数，最多一次编辑纠错。用两套自建检查测试目标模块，依赖由轻量替身模拟。三个样本不足以推断普遍效果，单项改动的贡献需要另做实验。<code id="index"></code></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent),arms=data.summary.arms;
+const entries=Object.entries(data.cases), count=entries.length
+const names={P1:"矩形图块漏行",P2:"无关键帧时裁剪",P3:"采样中间步异常"};
+const hints={P1:"高重叠时，相邻图块漏掉部分行。以 256 × 64 的矩形图块为例，纵向起点应依次为 0、16、32、48、64。",P2:"无引导帧时，裁剪操作意外清空了视频序列。需要保留原有样本、噪声掩码和条件信息。只评估裁剪行为。",P3:"采样器在两个完整步之间遇到中间时间步时抛出异常。中间步应沿用上次完整步的索引。"};
+const status={passed:"复验通过",unknown:"未确认",invalid:"编辑被拒",stopped:"主动停止",off_scope:"文件越界",read_limit:"读取到限",invalid_rank:"编号无效",invalid_decision:"决策无效",no_matches:"未找到",apply_failed:"应用失败",regression_failed:"回归未过",independent_failed:"独立未过",recheck_failed:"复验不符"};
+const labels={pick:"选择函数",read:"读取证据",inspect:"诊断",edit:"首次编辑",correct:"纠错"};
+const engines={bm25:"BM25",hybrid:"A 组混合检索",dense:"BGE-M3",fused:"B 组融合重排"};
+const num=n=>n==null?"未知":n.toLocaleString("zh-CN"),sec=ms=>(ms/1000).toFixed(1)+" 秒";
+const selected=k=>entries.filter(([,c])=>c.arms[k].coverage.target_selected).length;
+const usage=(t,n)=>t==null?"未知":(n?"":"≥")+num(t);
+function el(tag,text,cl){const e=document.createElement(tag);if(cl)e.className=cl;if(text!=null)e.textContent=text;return e}
+function score(t){return t.map(s=>s.matched+"/"+s.total).join("、")}
+let active=0,mode="steps";
+
+function track(d,arm,max){
+ const box=el("div",null,arm=="A"?"track aa":"track bb"),s=d.stat;
+ let text=status[s.status]||s.status;
+ if(mode==="steps"){
+   const stages=el("span",null,"stages"),done=[d.decision.reads.length>0,!!d.decision.selected,!!d.decision.patch_sha256,d.after.length>0&&d.after.every(t=>t.matched===t.total),s.status==="passed"];
+   done.forEach((ok,i)=>stages.append(el("i",null,ok?"done":i===done.indexOf(false)?"halt":"")));
+   box.append(stages)
+ }else{
+   const isTime=mode==="time",v=isTime?s.elapsed_ms:s.usage.total_tokens,bar=el("span",null,"meter"),fill=el("div");
+   text=isTime?sec(v):usage(v,s.attempts===s.confirmed);
+   fill.style.width=(100*(v||0)/max)+"%";
+   if(isTime&&s.encoding_ms){const b=el("em");b.style.width=100*s.encoding_ms/v+"%";fill.append(b)}
+   bar.append(fill);box.append(bar)
+ }
+ box.append(el("b",text));return box
+}
+function table(){
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ const max=Math.max(1,...entries.flatMap(([,c])=>Object.values(c.arms).map(d=>(mode==="time"?d.stat.elapsed_ms:d.stat.usage.total_tokens)||0)));
+ $("table").replaceChildren();
+ entries.forEach(([key,c],i)=>{
+   const b=el("button",null,"choice");b.setAttribute("aria-pressed",active===i);
+   const label=el("div",null,"label");label.append(el("strong",names[key]),el("small","ComfyUI #"+c.pr));
+   b.append(label,track(c.arms.A,"A",max),track(c.arms.B,"B",max));b.onclick=()=>{
+     active=i;document.querySelectorAll(".choice").forEach(x=>x.setAttribute("aria-pressed",x===b));detail()
+   };$("table").append(b)
+ });
+ $("legend").textContent={steps:"从左到右依次为读取、选定、生成补丁、两套测试通过、全新副本复验。斜纹标记中断阶段。",time:"比较提案总耗时，浅绿色为 BGE-M3 加载与编码。隔离判题时间单独统计。",tokens:"统计生成模型的输入与输出。≥ 表示有调用缺少用量回执，未确认部分保留未知。"}[mode]
+}
+function panel(d,arm){
+ const art=el("article",null,"card "+(arm==="A"?"aa":"bb")),box=el("div",null,"inside"),h=el("div",null,"row"),s=d.stat,p=d.decision;
+ const color=s.status==="passed"?"verdict pass":"verdict";
+ h.append(el("h3",arm==="A"?"A　旧版 Agent":"B　新版 Agent"),el("span",status[s.status]||s.status,color));box.append(h);
+ box.append(el("code",p.selected?.symbol||"未选定编辑函数"),el("small",[p.selected?(d.coverage.target_selected?"命中目标":"偏离目标"):"未定位",s.attempts+" 次推理",sec(s.elapsed_ms)].join("　")));
+ const edits=d.events.filter(e=>e.stage==="edit"||e.stage==="correct");
+ edits.forEach((e,i)=>{
+   const tag=el("p",labels[e.stage]+(p.refusals[i]?" · "+p.refusals[i]:""),"check");
+   box.append(tag);
+   if(e.error)box.append(el("pre",e.error));
+   else if(e.data.action==="stop")box.append(el("pre","主动停止"));
+   else{
+     const before=e.data.before;
+     const range=e.data.action==="guard"?"入口条件":(e.data.action==="insert"?"插入到 ":"替换 ")+e.data.start+(e.data.end!==e.data.start?"–"+e.data.end:"")+" 行";
+     const text=(before!=null?"− "+before.replaceAll("\n","\n− "):range)+"\n+ "+e.data.replacement.replaceAll("\n","\n+ ");
+     box.append(el("pre",text))
+   }
+ });
+ if(!edits.length)box.append(el("p","本次运行没有进入编辑。","check"));
+ box.append(el("p",d.after.length?"回归、独立检查　"+score(d.after)+(d.clean.length?"　复验 "+score(d.clean):"　未复验"):"没有进入隔离判题。","check"));
+ const more=el("details");more.append(el("summary","逐步查看模型原答和用量"));
+ d.events.forEach(e=>{
+   const item=el("div",null,"log");
+   item.append(el("small",labels[e.stage]+"　"+(e.tools?e.tools+" 次 MCP 操作":num(e.tokens)+" Token")));
+   if(e.data||e.error)item.append(el("pre",e.error||JSON.stringify(e.data,null,2)));
+   more.append(item)
+ });box.append(more);art.append(box);return art
+}
+function detail(){
+ const [key,c]=entries[active];
+ $("title").textContent=names[key];
+ $("meta").textContent="父版本 "+score(c.controls.parent)+"　上游修复 "+score(c.controls.fixed);
+ $("summary").textContent=hints[key];
+ $("insight").textContent=c.arms.A.coverage.identical_to_b?"两组首答的修改意图相同。新版允许一次局部数值表达式修正，旧版首答用新规则回放后与 B 组候选逐字节一致。":key==="P2"?"B 组选中了正确函数，但无条件保留全部帧会破坏正常裁剪。纠错重复了首答。":"B 组找到了目标函数，但改变容差无法处理所有中间步。纠错仍提交了相同的修改。";$("issue").textContent=c.issue;
+ $("armCards").replaceChildren(panel(c.arms.A,"A"),panel(c.arms.B,"B"));
+ $("routes").replaceChildren(el("p","目标函数 · "+c.ranking.target.symbol,"note"));
+ for(const k of Object.keys(engines)){
+    const r=c.ranking.rank[k],node=el("div",null,"route");
+    node.append(el("b",engines[k]+"　"+(r?"目标排第 "+r+" 位":"前三未命中")),el("code",c.ranking.ranked[k].map(x=>x.symbol).join("　/　")));
+    $("routes").append(node)
+ }
+}
+
+function totals(){
+ const {A:a,B:b}=arms;
+ $("opening").textContent="同一台机器，同一组 ComfyUI 历史工单。旧版通过 "+a.passed+"/"+count+"，新版通过 "+b.passed+"/"+count+"。只有两套检查全过并在全新副本复验一致，才计作修复。";
+ const box=$("aggregate");
+ [["指标","A 旧版","B 新版"],["通过复验",a.passed+"/"+count,b.passed+"/"+count],["目标函数命中",selected("A")+"/"+count,selected("B")+"/"+count],
+ ["推理次数",a.attempts,b.attempts],["MCP 操作",a.mcp_calls,b.mcp_calls],["纠错次数",a.corrections,b.corrections],["已知 Token",usage(a.known_tokens,a.complete),usage(b.known_tokens,b.complete)],
+ ["提案耗时",sec(a.elapsed_ms),sec(b.elapsed_ms)],["其中 BGE-M3","未启用",sec(b.encoding_ms)],["隔离判题",sec(a.test_ms),sec(b.test_ms)]].forEach((row,i)=>row.forEach((v,j)=>box.append(el(i===0?"b":"span",v,j===0?"term":j===1?"aa":"bb"))));
+ $("cost").textContent="两组都有补丁进入判题的工单为 "+data.summary.valid_pairs+"/"+count+"。未生成补丁的运行保留在分母内。付费 API 调用 0 次。";
+ const review=$("review");
+ review.textContent="检查两组未提交补丁、且首答因副作用限制被拒的运行，只核验原文中受限的提前返回。此项是在查阅上游修复后设计的补充分析，没有重新推理。";
+ const items=Object.entries(data.extra);if(!items.length)review.append(el("p","没有首答符合附加规则。"));
+ items.forEach(([id,r])=>review.append(el("p",id+"　回归、独立检查 "+score(r.after)+(r.clean.length?"　新副本 "+score(r.clean):"　未复验"))));
+ $("index").textContent="SHA-256　"+data.index
+}
+document.querySelectorAll("[data-mode]").forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;table()}});
+table();detail();totals()
+</script>
+</body></html>

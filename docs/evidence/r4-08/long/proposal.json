@@ -1,0 +1,70 @@
+{
+  "policy": {
+    "synthetic": true,
+    "affects_score": false,
+    "prompt_sha256": "741e0549ce9ef89bc9b894b89058b68da36a439b97f296a9981727866c9d083c",
+    "program_sha256": "f3aa95110375d8159cc26dfcc40628c9edde475808f99633ae6a2c4499845e11",
+    "budget": {
+      "version": 1,
+      "attempts": 1,
+      "iterations": 1,
+      "requests": 1,
+      "wall_seconds": 120,
+      "request_bytes": 7552,
+      "input_tokens": 8192,
+      "output_tokens": 384,
+      "max_estimated_micro_usd": 5000,
+      "response_bytes": 131072
+    }
+  },
+  "event": {
+    "turn": {
+      "response": "{\"action\":\"edit\",\"end\":\"2\",\"replacement\":\"    if code == 0:\\n        return 'draft'\\n    if code == 1:\\n        return 'picked'\\n    if code == 2:\\n        return 'reading'\\n    if code == 3:\\n        return 'opened'\\n    if code == 4:\\n        return 'parsed'\\n    if code == 5:\\n        return 'located'\\n    if code == 6:\\n        return 'planned'\\n    if code == 7:\\n        return 'editing'\\n    if code == 8:\\n        return 'rejected'\\n    if code == 9:\\n        return 'revised'\\n    if code == 10:\\n        return 'applied'\\n    if code == 11:\\n        return 'building'\\n    if code == 12:\\n        return 'testing'\\n    if code == 13:\\n        return 'passed'\\n    if code == 14:\\n        return 'failed'\\n    if code == 15:\\n        return 'approved'\\n    if code == 16:\\n        return 'released'\\n    if code == 17:\\n        return 'archived'\\n    return 'unknown'\",\"start\":\"2\"}",
+      "metrics": {
+        "provider_attempts": 1,
+        "live_attempts": 0,
+        "provider_ms": 66372,
+        "usage": {
+          "prompt_tokens": 466,
+          "completion_tokens": 286,
+          "total_tokens": 752
+        },
+        "usage_source": "ollama",
+        "local_inference": {
+          "timings_ns": {
+            "total_duration": 60060069035,
+            "load_duration": 1498828118,
+            "prompt_eval_duration": 9800976629,
+            "eval_duration": 48478813076
+          },
+          "ollama_version": "0.13.4",
+          "elapsed_ns": 60060990733,
+          "done_reason": "stop",
+          "response_sha256": "f5d9cf87840912ac57d085d354dbe7734f644ae1307e320b589e908663995cd0"
+        },
+        "estimated_micro_usd": null,
+        "price_basis": null,
+        "billed_cost": null
+      },
+      "runtime": {
+        "termination_confirmed": true,
+        "cleanup_confirmed": true,
+        "session_sha256": "02882238071c6d932501b8b7f2946be758a37a06d4708b32c90be819727c70f4",
+        "python": "3.14.9",
+        "requests": 1,
+        "denied_metadata": 7,
+        "plugins": 78,
+        "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+        "stdout_bytes": 1491,
+        "stderr_bytes": 0
+      },
+      "prompt_sha256": "ea137add04ea298f44d094fd5e9a2864fd4f3aac4026b8f9b2fbba6b2f3b676b"
+    }
+  },
+  "decision": {
+    "status": "proposed",
+    "candidate_sha256": "5556ee7344b48d95d6fb16c088a4e2ba5a334dc44ea4119eba5e247bc31d833b",
+    "patch_sha256": "0b22af56b7cd9e0984b57919787900cc0781ad03704a845db982dc257f0b1fbc",
+    "added_lines": 37
+  }
+}
