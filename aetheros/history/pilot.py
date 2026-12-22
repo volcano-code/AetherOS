@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from aetheros.integrations.hermes.workspace_client import parse_protocol_json
 from aetheros.ledger.models import canonical_json
+from aetheros.retrieval.index import Index
 from . import contract, humanize_contract as human, jobs_contract as jobs, proposal, snapshot
 from .snapshot import digest
 
@@ -77,6 +78,8 @@ class Task:
                     system_sha256=digest(self.system.encode()))
 
     def assess(self, repo, module, suite, original):
+        if suite not in self.suites() or (original and digest(module) != self.source_sha):
+            raise ValueError("unexpected suite or baseline")
         if self.slug == "humanize-320":
             return human.run_suite(repo, module, suite, original=original)
         if self.slug == "comfy-12166":
@@ -109,16 +112,46 @@ TASKS = (
 )
 
 
-def index_for(task, root):
+def index_for(task, root, *, evidence=False):
     """Only top-level public symbols in the parent allowlist, never a test or a fixed revision."""
     result = {}
-    for path in task.paths:
-        functions = [node.name for node in ast.parse((root / path).read_bytes()).body
-                     if isinstance(node, ast.FunctionDef) and not node.name.startswith("_")]
+    documents = {"src/query.py": "pass"}
+    citations = {}
+    for n, path in enumerate(task.paths):
+        functions = []
+        for node in ast.parse((root / path).read_bytes()).body:
+            if not isinstance(node, ast.FunctionDef) or node.name.startswith("_"):
+                continue
+            functions.append(node.name)
+            if not evidence:
+                continue
+            # One short, non-executable search document per public function.
+            # Group to stay inside the existing lexical index's 4 KiB file limit.
+            doc = " ".join((ast.get_docstring(node) or "").split())[:205]
+            args = [arg.arg for arg in node.args.args]
+            names = sorted({item.id for item in ast.walk(node) if isinstance(item, ast.Name)
+                            and isinstance(item.ctx, ast.Store)})
+            keys = [k.value for obj in ast.walk(node) if isinstance(obj, ast.Dict)
+                    for k in obj.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)
+                    and k.value.isidentifier()]
+            keys = " ".join([*args, *keys, *names])[:90]
+            summary = f"{node.name} {doc} {keys}".strip()
+            alias = f"src/module{n}_{(len(functions)-1)//10}.py"
+            documents.setdefault(alias, "")
+            line = documents[alias].count("\n") + 1
+            documents[alias] += repr(summary) + "\n"
+            citations[alias, line] = dict(path=path, symbol=node.name, doc=doc, identifiers=keys,
+                                           lines=[node.lineno, node.end_lineno])
         if not functions:
             raise ValueError("empty module index")
         result[path] = functions
-    return result
+    if not evidence:
+        return result
+    stop = {"the", "in", "to", "an", "a", "is", "are", "its", "as", "with", "or", "and",
+            "of", "for", "at", "by", "from", "on", "when", "not", "should", "be", "each"}
+    query = " ".join(word for word in task.issue.split() if word.lower() not in stop)
+    hits = Index(documents, "src/query.py").search(query, "lexical", 5)
+    return [citations[h["path"], h["start"]] for h in hits]
 
 
 def locate_goal(task, index):
@@ -131,7 +164,10 @@ def selection(index, response):
             or not all(type(v) is str and v.strip() and len(v) <= 512 for v in choice.values())):
         raise ValueError("bad selection")
     symbol = choice["symbol"]
-    matches = [path for path, names in index.items() if symbol in names]
+    if isinstance(index, list):
+        matches = [hit["path"] for hit in index if hit["symbol"] == symbol]
+    else:
+        matches = [path for path, names in index.items() if symbol in names]
     if symbol == "STOP":
         return None
     if len(matches) != 1:
@@ -172,7 +208,9 @@ def mixed_expression(value):
         raise ValueError("invalid expression") from exc
     if not isinstance(tree, ast.JoinedStr):
         raise ValueError("expected formatted string")
-    for node in tree.values:
+    if len(tree.values) != 5 or [v.value for v in tree.values if isinstance(v, ast.Constant)] != [" ", "/"]:
+        raise ValueError("invalid mixed-number layout")
+    for i, node in enumerate(tree.values):
         if isinstance(node, ast.Constant):
             continue
         if not isinstance(node, ast.FormattedValue) or node.conversion != -1:
@@ -181,9 +219,9 @@ def mixed_expression(value):
             fmt = node.format_spec.values
             if len(fmt) != 1 or not isinstance(fmt[0], ast.Constant) or fmt[0].value != ".0f":
                 raise ValueError("invalid format")
-        if ast.unparse(node.value) not in {
-            "whole_number", "numerator", "denominator", "abs(numerator)", "abs(whole_number)"
-        }:
+        allowed = {0: ("whole_number", "abs(whole_number)"),
+                   2: ("numerator", "abs(numerator)"), 4: ("denominator",)}
+        if ast.unparse(node.value) not in allowed.get(i, ()):
             raise ValueError("invalid field expression")
     return value
 
