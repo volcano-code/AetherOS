@@ -63,7 +63,7 @@ def check_turn(turn, goal):
         raise ValueError("inconsistent model turn")
 
 
-def reconstruct(task, index, source, turns, *, recovery=False):
+def reconstruct(task, index, source, turns, *, recovery=False, legacy=False):
     """Rebuild the prompts as well as the exact admitted edit from original model outputs."""
     info = dict(id=task.slug, index_sha256=fingerprint(index), turns=turns, selected=None)
 
@@ -102,7 +102,8 @@ def reconstruct(task, index, source, turns, *, recovery=False):
         check_turn(turns[2], pilot_repair.goal_for(task, source))
         consumed += 1
         try:
-            output, patch = pilot_repair.render_fields(task, source, turns[2]["response"])
+            output, patch = pilot_repair.render_fields(task, source, turns[2]["response"],
+                                                       legacy=legacy)
         except (ValueError, SyntaxError):
             return finish("invalid_edit")
     info.update(candidate_sha256=digest(output), patch_sha256=digest(patch))
@@ -149,9 +150,12 @@ async def generate(repos, folder, version):
     return dict(batch_sha256=fingerprint(frozen), statuses=[row["status"] for row in rows])
 
 
-def recovery_policy(parent):
-    return dict(policy(2), continued_from=parent, max_turns=3, retries=1,
+def recovery_policy(parent, *, legacy=False):
+    spec = dict(policy(2), continued_from=parent, max_turns=3, retries=1,
                 recovery_system_sha256=digest(pilot_repair.SYSTEM.encode()))
+    if not legacy:
+        spec["field_schema"] = 2
+    return spec
 
 
 async def recover(repos, original, approved, folder):
@@ -193,7 +197,8 @@ async def recover(repos, original, approved, folder):
 def validate(frozen, repos, approved, folder=None):
     version = frozen["protocol"]["version"]
     parent = frozen["protocol"].get("continued_from")
-    spec = recovery_policy(parent) if parent else policy(version)
+    legacy = "field_schema" not in frozen["protocol"]
+    spec = recovery_policy(parent, legacy=legacy) if parent else policy(version)
     if (approved != fingerprint(frozen) or set(frozen) != {"protocol", "proposals"}
             or canonical_json(frozen["protocol"]) != canonical_json(spec)):
         raise ValueError("unapproved batch or changed protocol")
@@ -204,7 +209,8 @@ def validate(frozen, repos, approved, folder=None):
     preceding = []
     for task, row in zip(TASKS, frozen["proposals"], strict=True):
         index, source = inputs(task, repos[task.repo], version)
-        rebuilt, patch = reconstruct(task, index, source, row["turns"], recovery=bool(parent))
+        rebuilt, patch = reconstruct(task, index, source, row["turns"], recovery=bool(parent),
+                                     legacy=legacy)
         elapsed = row["elapsed_ms"]
         if parent:
             old, _ = reconstruct(task, index, source, row["turns"][:2])
@@ -220,3 +226,35 @@ def validate(frozen, repos, approved, folder=None):
     if parent and fingerprint(dict(protocol=policy(2), proposals=preceding)) != parent:
         raise ValueError("changed continuation parent")
     return prepared
+
+
+def rerender(repos, original, approved, folder):
+    """Migrate a pre-fix recovery batch using only its unmodified, verified responses."""
+    previous = parse_protocol_json((original / "frozen.json").read_bytes())
+    prepared = validate(previous, repos, approved, original)
+    prior = previous["protocol"]
+    if "continued_from" not in prior or "field_schema" in prior:
+        raise ValueError("expected legacy structured fields")
+    folder.mkdir(mode=0o700)
+    spec = recovery_policy(prior["continued_from"])
+    save(folder / "protocol.json", spec)
+    rows = []
+    for task, row, _ in prepared:
+        slot = folder / task.slug
+        slot.mkdir(mode=0o700)
+        index, source = inputs(task, repos[task.repo], 2)
+        updated, patch = reconstruct(task, index, source, row["turns"], recovery=True)
+        for key in ("elapsed_ms", "recovery_ms"):
+            if key in row:
+                updated[key] = row[key]
+        for i, turn in enumerate(row["turns"], 1):
+            write_new(slot / f"turn-{i}.started", turn["prompt_sha256"].encode())
+            save(slot / f"turn-{i}.json", turn)
+        save(slot / "proposal.json", updated)
+        if patch:
+            write_new(slot / "fix.patch", patch)
+        rows.append(updated)
+    frozen = dict(protocol=spec, proposals=rows)
+    save(folder / "frozen.json", frozen)
+    return dict(batch_sha256=fingerprint(frozen), statuses=[row["status"] for row in rows],
+                model_calls=0, rerendered_from=approved)

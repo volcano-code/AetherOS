@@ -6,6 +6,7 @@ from aetheros.integrations.hermes.workspace_client import parse_protocol_json
 from aetheros.ledger.models import canonical_json
 from .pilot import TASKS
 from .pilot_batch import save, validate, write_new
+from .pilot_files import verify_export
 from .snapshot import digest
 
 
@@ -104,6 +105,7 @@ def review(repos, folder, approved, export):
                   approval="assistant_digest", frozen=frozen, results=results,
                   summary=summary(frozen["proposals"], results))
     save(export / "report.json", report)
+    verify_export(export, report)
     return report["summary"]
 
 
@@ -118,6 +120,8 @@ def verify(repos, report, approved, bundle=None):
             and report["network"] == "none" and report["approval"] == "assistant_digest"
             and approved == report["batch_sha256"], "wrong review scope")
     prepared = validate(report["frozen"], repos, approved)
+    if bundle:
+        verify_export(bundle, report)
     check_observations(report["results"])
     actual = [measure(t, repos[t.repo], row, patch, bundle=bundle)
               for t, row, patch in prepared]

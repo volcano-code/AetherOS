@@ -67,6 +67,8 @@ def sparse(repo, parent, tree, target, blob, paths, source_sha, license_path, li
             git("apply", "--index", "--check", "--whitespace=error", "-", data=patch)
             git("apply", "--index", "--whitespace=error", "-", data=patch)
             if (git("diff-index", "--cached", "--name-only", "-z", parent) != target.encode() + b"\0"
+                    or not git("ls-files", "-s", "--", target).startswith(b"100644 ")
+                    or (root / target).is_symlink()
                     or git("cat-file", "blob", ":" + target) != (root / target).read_bytes()):
                 raise ValueError("unexpected change")
         yield root, git("write-tree").strip().decode()

@@ -220,7 +220,7 @@ def mixed_expression(value):
             if len(fmt) != 1 or not isinstance(fmt[0], ast.Constant) or fmt[0].value != ".0f":
                 raise ValueError("invalid format")
         allowed = {0: ("whole_number", "abs(whole_number)"),
-                   2: ("numerator", "abs(numerator)"), 4: ("denominator",)}
+                   2: ("numerator", "abs(numerator)"), 4: ("denominator", "abs(denominator)")}
         if ast.unparse(node.value) not in allowed.get(i, ()):
             raise ValueError("invalid field expression")
     return value

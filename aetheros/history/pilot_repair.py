@@ -34,13 +34,16 @@ def goal_for(task, source):
     return canonical_json(data)
 
 
-def render_fields(task, source, response):
+def render_fields(task, source, response, *, legacy=False):
     choice = parse_protocol_json(response.encode())
     if type(choice) is not dict:
         raise ValueError("invalid fields")
     if task.slug == "humanize-320":
         if choice.keys() != set(FIELDS) or any(choice[k] not in (k, f"abs({k})") for k in FIELDS):
             raise ValueError("expression out of scope")
+        # Reproduce the pre-fix rejection when verifying old reports, never in new runs.
+        if legacy and choice["denominator"] != "denominator":
+            raise ValueError("legacy denominator rejection")
         a, b, c = ("{" + choice[k] + ":.0f}" for k in FIELDS)
         edit = dict(expression=f'f"{a} {b}/{c}"')
     elif task.slug == "comfy-12166":
