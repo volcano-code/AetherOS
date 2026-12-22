@@ -1,0 +1,567 @@
+{
+  "version": "R4-07B",
+  "dataset": "R4-06 public development only",
+  "used_for_tuning": true,
+  "holdout": false,
+  "measures": "function identity only",
+  "protocol_sha256": "ca8ff619b45a3a895800c638dbc41487e302403736fab8ce22c316506d76c146",
+  "source_sha256": {
+    "aetheros/history/admit_catalog.py": "72f2aa5090b04acbad87bc57099f485babd8b3d7c1ff5a2ffdc3ec3ca7367b54",
+    "aetheros/history/function_search.py": "fd566de4d03efb5f1a61ed7ba140e2e639aeabc035afc8a9dd8860a334779e4e",
+    "aetheros/history/pair_agent.py": "44c9200d960c517d1551874027195d511728278f2530da8335cde9ad120e475c",
+    "aetheros/history/repository.py": "d35aeb9faca298f17bdc8ad7027c63f4d0cf22527dbd4832a429491c36a593e0",
+    "aetheros/retrieval/index.py": "61537478f4a6253b22ca4e9fc8848b7c6eaecb72f20962a180fa338776d0dcf5",
+    "aetheros/retrieval/v2/rank.py": "f250e7fee185a235dabeed932a9502cc1537961df5893d42a5540ebfb0d167c6",
+    "scripts/aetheros_function_recall.py": "cdf60d10c6924e69645dcf8dff69f904fba7e650b7cb2af6affe9aca6ee7db11"
+  },
+  "query": "unchanged issue",
+  "k": 3,
+  "max_bytes_per_excerpt": 1024,
+  "hybrid": "BM25 + character trigram TF-IDF + symbols, RRF and structural reranking",
+  "dense_encoder": null,
+  "model_calls": 0,
+  "paid_calls": 0,
+  "summary": {
+    "bm25": {
+      "total": 5,
+      "top1": 3,
+      "top3": 3,
+      "recall_at_1": 0.6,
+      "recall_at_3": 0.6
+    },
+    "hybrid": {
+      "total": 5,
+      "top1": 5,
+      "top3": 5,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    }
+  },
+  "tasks": [
+    {
+      "case": "H1",
+      "repo": "python-humanize/humanize",
+      "parent": {
+        "commit": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+        "tree": "6ce3226c042db05a6b8dcf8b32b680d1a20d02c1"
+      },
+      "file_sha256": {
+        "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20",
+        "src/humanize/i18n.py": "2fec549d7d39b4234c128c1b3d09968c3224366496e95ed886ce5f0f80d1dcb6",
+        "src/humanize/lists.py": "91f93ca41fd8e7c29290164ed45ca5d71dab1fd1c8aba31989bed9e20449c9e5",
+        "src/humanize/number.py": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+        "src/humanize/time.py": "1ea0504758558799dba64777919db0eb1c7810d8bb9302dd8f1979a5d1476016"
+      },
+      "query_sha256": "bf381a2d8566585839779434b56457c8ff70e99e4b7f7414ea063764ab2f187c",
+      "expected": {
+        "path": "src/humanize/lists.py",
+        "symbol": "natural_list",
+        "function_start": 12
+      },
+      "results": {
+        "bm25": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/humanize/lists.py",
+                "symbol": "natural_list",
+                "function_start": 12,
+                "start": 12,
+                "end": 36,
+                "sha256": "b35454956085f7ac9520b8203d763e720b0acb1045043cd5486b7e662b13349c",
+                "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/humanize/time.py",
+                "symbol": "precisedelta",
+                "function_start": 465,
+                "start": 639,
+                "end": 669,
+                "sha256": "33b05ad56263138106741eeee3e2e77663f7f137351529d035cfe5720941ce8b",
+                "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/humanize/time.py",
+                "symbol": "_quotient_and_remainder",
+                "function_start": 375,
+                "start": 407,
+                "end": 417,
+                "sha256": "be83201361c7a7d331bb22dfd81f5457072b94866597df49a6502c13e9e69846",
+                "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+              }
+            }
+          ]
+        },
+        "hybrid": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/humanize/lists.py",
+                "symbol": "natural_list",
+                "function_start": 12,
+                "start": 12,
+                "end": 36,
+                "sha256": "b35454956085f7ac9520b8203d763e720b0acb1045043cd5486b7e662b13349c",
+                "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/humanize/time.py",
+                "symbol": "precisedelta",
+                "function_start": 465,
+                "start": 639,
+                "end": 669,
+                "sha256": "33b05ad56263138106741eeee3e2e77663f7f137351529d035cfe5720941ce8b",
+                "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/humanize/number.py",
+                "symbol": "clamp",
+                "function_start": 420,
+                "start": 467,
+                "end": 494,
+                "sha256": "4e44eeb5b8818a3cdecb790c81c2a6d566417e62902ac864c6377009f12809de",
+                "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "H2",
+      "repo": "python-humanize/humanize",
+      "parent": {
+        "commit": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+        "tree": "095fb951de37cf64ee845184458f075c12c33646"
+      },
+      "file_sha256": {
+        "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20",
+        "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+        "src/humanize/lists.py": "def0609522ce9aec413e0a46608a7eaf8d8b08aad682469dea4aff5dd4601754",
+        "src/humanize/number.py": "623ec8546451068b4b9357561dcc7758f7109313781638984296fdca21533e35",
+        "src/humanize/time.py": "1ea0504758558799dba64777919db0eb1c7810d8bb9302dd8f1979a5d1476016"
+      },
+      "query_sha256": "6497cce904fd67c63bfe410f38f771c2388b9d0a5cffc0789d0a259aa16daa75",
+      "expected": {
+        "path": "src/humanize/filesize.py",
+        "symbol": "naturalsize",
+        "function_start": 38
+      },
+      "results": {
+        "bm25": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/humanize/filesize.py",
+                "symbol": "naturalsize",
+                "function_start": 38,
+                "start": 82,
+                "end": 102,
+                "sha256": "d63f9f9ea695fd6eaa0a797c2584df1f36572125a85ffd70dc9d70ba3551b7de",
+                "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/humanize/number.py",
+                "symbol": "metric",
+                "function_start": 502,
+                "start": 537,
+                "end": 567,
+                "sha256": "ec7c34dc251f21cd7f1e5dc15b6b47ed9c309bea9f6059ebab0173fab83d9221",
+                "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/humanize/number.py",
+                "symbol": "intword",
+                "function_start": 194,
+                "start": 234,
+                "end": 265,
+                "sha256": "ae042b2a158c36155840559cfc13fa6a86867d5485f28d822ad6726e5cbfe883",
+                "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+              }
+            }
+          ]
+        },
+        "hybrid": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/humanize/filesize.py",
+                "symbol": "naturalsize",
+                "function_start": 38,
+                "start": 82,
+                "end": 102,
+                "sha256": "d63f9f9ea695fd6eaa0a797c2584df1f36572125a85ffd70dc9d70ba3551b7de",
+                "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/humanize/time.py",
+                "symbol": "_suitable_minimum_unit",
+                "function_start": 420,
+                "start": 420,
+                "end": 446,
+                "sha256": "b8643cae0b86f9cd9fc5e5a933ca058c84f022b7dbcd76314c33e397bdb15be9",
+                "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/humanize/time.py",
+                "symbol": "_suppress_lower_units",
+                "function_start": 449,
+                "start": 449,
+                "end": 462,
+                "sha256": "64a91a2e9bcc2ed356adbbaf4a6d2d1473009096ca2f180d07839880a0f4ecd1",
+                "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "D1",
+      "repo": "theskumar/python-dotenv",
+      "parent": {
+        "commit": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91",
+        "tree": "b55a743de991a2bc13cdcd8181a3c82a9d3912e6"
+      },
+      "file_sha256": {
+        "src/dotenv/cli.py": "ac883ae320efdb9aabcf417e387912ced6544128fc236ad28de109b37c38ee66",
+        "src/dotenv/main.py": "697eb33eee75d78b73db61eaf96bf9a6547548c1811c93501b67e056e5470dea",
+        "src/dotenv/parser.py": "0bc1350444eeff987f2c22924400ad0b7727563798118c641cd4c0de55bd30d0",
+        "src/dotenv/variables.py": "083d2a5cebefa41deae51a4140c0fda97eaf1d7ed2c96f92ba2c063054a5b74f"
+      },
+      "query_sha256": "13a44e3e7d429e020b3adf261a1580deddd22e6b625527660f05e5686aabb4a7",
+      "expected": {
+        "path": "src/dotenv/cli.py",
+        "symbol": "get",
+        "function_start": 137
+      },
+      "results": {
+        "bm25": {
+          "expected_rank_at_3": null,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "list_values",
+                "function_start": 93,
+                "start": 93,
+                "end": 109,
+                "sha256": "65a3136f1e4e216e148a27e232aac51f55d3fbcbdb2b372fecc599fe81542270",
+                "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/dotenv/main.py",
+                "symbol": "dotenv_values",
+                "function_start": 438,
+                "start": 462,
+                "end": 472,
+                "sha256": "ba6e14946528036cc9d1f6a9fee5a3412bf615d9ad825cd82cdaf635a8dbeff8",
+                "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/dotenv/main.py",
+                "symbol": "load_dotenv",
+                "function_start": 388,
+                "start": 418,
+                "end": 435,
+                "sha256": "824fb131da11ef36581d8660654e5114c4df5645ba604cfc816b006811d36d0e",
+                "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+              }
+            }
+          ]
+        },
+        "hybrid": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "get",
+                "function_start": 137,
+                "start": 137,
+                "end": 148,
+                "sha256": "ba4bee310b5f841491bf7733c7b4c5ab9338ad629e16c9414afe89b71ddef0bf",
+                "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "list_values",
+                "function_start": 93,
+                "start": 93,
+                "end": 109,
+                "sha256": "65a3136f1e4e216e148a27e232aac51f55d3fbcbdb2b372fecc599fe81542270",
+                "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "set_value",
+                "function_start": 116,
+                "start": 116,
+                "end": 131,
+                "sha256": "a4d79f97e999d6045db050fd2a3f9bfb29ec32173a209a6b05229919aebf8c6e",
+                "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "D2",
+      "repo": "theskumar/python-dotenv",
+      "parent": {
+        "commit": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5",
+        "tree": "9d1f2ecb741b9644d593b1488c5373a09db151c7"
+      },
+      "file_sha256": {
+        "src/dotenv/cli.py": "8c547ed95b551f492d85cc9c81c55e476aaebed00392c14a4ffdda3b8007cbbb",
+        "src/dotenv/main.py": "697eb33eee75d78b73db61eaf96bf9a6547548c1811c93501b67e056e5470dea",
+        "src/dotenv/parser.py": "0bc1350444eeff987f2c22924400ad0b7727563798118c641cd4c0de55bd30d0",
+        "src/dotenv/variables.py": "083d2a5cebefa41deae51a4140c0fda97eaf1d7ed2c96f92ba2c063054a5b74f"
+      },
+      "query_sha256": "552c0eb763c94c3b888e747df7d66e491e4625d23ee76c2fc09a9f4652096b1b",
+      "expected": {
+        "path": "src/dotenv/cli.py",
+        "symbol": "run",
+        "function_start": 184
+      },
+      "results": {
+        "bm25": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "run",
+                "function_start": 184,
+                "start": 184,
+                "end": 201,
+                "sha256": "e1342d0a05cac9c45a0e9ae25768c11e2d299ed0182c1c7649e8268b6163df46",
+                "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "run_command",
+                "function_start": 204,
+                "start": 225,
+                "end": 247,
+                "sha256": "cb5a0f74395a3773ba4ff1dbe7872c84366ddfec0d1c538a24e520ea659ebe81",
+                "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/dotenv/main.py",
+                "symbol": "resolve_variables",
+                "function_start": 294,
+                "start": 294,
+                "end": 316,
+                "sha256": "b73d5b28e8e026895a68d5c07ab4292fdc0b1bd1890309b30375f81aac143f6d",
+                "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+              }
+            }
+          ]
+        },
+        "hybrid": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "run",
+                "function_start": 184,
+                "start": 184,
+                "end": 201,
+                "sha256": "e1342d0a05cac9c45a0e9ae25768c11e2d299ed0182c1c7649e8268b6163df46",
+                "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "run_command",
+                "function_start": 204,
+                "start": 225,
+                "end": 247,
+                "sha256": "cb5a0f74395a3773ba4ff1dbe7872c84366ddfec0d1c538a24e520ea659ebe81",
+                "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/dotenv/cli.py",
+                "symbol": "list_values",
+                "function_start": 93,
+                "start": 93,
+                "end": 109,
+                "sha256": "65a3136f1e4e216e148a27e232aac51f55d3fbcbdb2b372fecc599fe81542270",
+                "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "C1",
+      "repo": "pallets/click",
+      "parent": {
+        "commit": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f",
+        "tree": "9a1ffc797d65717c58ccf8518cda7c84953dc6b4"
+      },
+      "file_sha256": {
+        "src/click/core.py": "ed6f0d86ce1a77b4c79718ca8e1cf7d4cfd8a223b2ab52d93d6d0d6fe431100f",
+        "src/click/decorators.py": "e4feda6e126d010629fca1e08d4be132fe3ae044703b3aefd9e9cd9279701f24",
+        "src/click/formatting.py": "4557f0c2bd2bc16369806afc35a1e874fce422beffb54c9587f9c375a9cb30d7",
+        "src/click/parser.py": "437d691f416541912af945c4fc0051ce5ca011fbf13d3b996d6361e317d79b3c",
+        "src/click/termui.py": "86a0848cd9dd53e9f35b4f2744090169581f669fc574203d2b17c85a529868c7",
+        "src/click/types.py": "7a4e7804d485c0f2acaad7d3ee3b2a71ce161ee8bc00815530a338a156485e17",
+        "src/click/utils.py": "bdea7aaaa324bf75a4cc0f4e0aeedfe8abbeddb7991cda68f2a26a2febb3524f"
+      },
+      "query_sha256": "78549e3b6c1b0e2484477c5f6cdc8deca5dd7a1fb777b5863b9f5e079299e883",
+      "expected": {
+        "path": "src/click/core.py",
+        "symbol": "Option.get_default",
+        "function_start": 2891
+      },
+      "results": {
+        "bm25": {
+          "expected_rank_at_3": null,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/click/core.py",
+                "symbol": "Option.value_from_envvar",
+                "function_start": 3214,
+                "start": 3232,
+                "end": 3254,
+                "sha256": "9b3d28b09fce621d2f16c42e3b16db7cffaebf92ca5d9afb16c97657e3a04175",
+                "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/click/core.py",
+                "symbol": "Option.prompt_for_value",
+                "function_start": 3136,
+                "start": 3155,
+                "end": 3173,
+                "sha256": "df0600f6d9322f6d11e3d20e125121b531040be703a1f9e07be95ead84d6e204",
+                "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/click/utils.py",
+                "symbol": "get_text_stream",
+                "function_start": 340,
+                "start": 340,
+                "end": 358,
+                "sha256": "bed5b22106653b100be1aa8fab8e4c110844575e71a64510843896e12b6fb79c",
+                "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+              }
+            }
+          ]
+        },
+        "hybrid": {
+          "expected_rank_at_3": 1,
+          "top3": [
+            {
+              "rank": 1,
+              "citation": {
+                "path": "src/click/core.py",
+                "symbol": "Option.get_default",
+                "function_start": 2891,
+                "start": 2891,
+                "end": 2905,
+                "sha256": "9d60c108124ce665053c21e9e96418f32525f8f532325142ece9f844ddf2f859",
+                "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+              }
+            },
+            {
+              "rank": 2,
+              "citation": {
+                "path": "src/click/core.py",
+                "symbol": "Option.consume_value",
+                "function_start": 3256,
+                "start": 3277,
+                "end": 3300,
+                "sha256": "d654d2c639c07d67584067580c04238b5b590432dea6dfb1d873593649156e13",
+                "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+              }
+            },
+            {
+              "rank": 3,
+              "citation": {
+                "path": "src/click/core.py",
+                "symbol": "Option.value_from_envvar",
+                "function_start": 3214,
+                "start": 3232,
+                "end": 3254,
+                "sha256": "9b3d28b09fce621d2f16c42e3b16db7cffaebf92ca5d9afb16c97657e3a04175",
+                "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

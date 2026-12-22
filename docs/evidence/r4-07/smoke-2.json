@@ -1,0 +1,19 @@
+{
+  "goal": "{\"question\":\"In decimal what is 2 + 3?\",\"reply\":{\"answer\":null}}",
+  "system": "Return a JSON object with only the answer as a decimal string.",
+  "limit": 2,
+  "result": {
+    "category": "output_truncated",
+    "usage": {
+      "prompt_tokens": 54,
+      "completion_tokens": 2,
+      "total_tokens": 56
+    },
+    "runtime": {
+      "termination_confirmed": true,
+      "cleanup_confirmed": true,
+      "session_sha256": "6a551cd528bbb52f0d9d89ed147cd6bb8fea39cd23ca45a6761c603b820dc48b"
+    },
+    "provider_ms": 18880
+  }
+}
