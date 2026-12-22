@@ -275,9 +275,13 @@ def _live(stack, refs, state):
     return dispatch
 
 
-async def locate(files: dict[str, bytes], revision: str, issue: str, *, state: Path):
+async def locate(files: dict[str, bytes], revision: str, issue: str, *, state: Path,
+                 project_from_issue=False):
     """Search, read by rank and nominate a file. This grants no write permission."""
     refs = References(files, revision)
+    if project_from_issue:
+        # Paired runs fix the projection before either arm can choose a query.
+        refs.focus(issue)
     state.mkdir(mode=0o700)
     with ExitStack() as stack:
         plan = _plan(refs, issue, _live(stack, refs, state))
@@ -323,9 +327,11 @@ def check_local(report, state):
                 raise ValueError("unsettled read")
 
 
-def verify(report, files, revision, issue):
+def verify(report, files, revision, issue, *, project_from_issue=False):
     """Reconstruct every prompt, ranked observation and citation. No model or Docker."""
     refs = References(files, revision)
+    if project_from_issue:
+        refs.focus(issue)
     ids = set()
 
     def replay(name, args):
