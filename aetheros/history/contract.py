@@ -1,6 +1,7 @@
 """Run the complete pinned module in Docker. Keep expected values in the host."""
 
 from pathlib import Path
+import re
 import tempfile
 from uuid import uuid4
 
@@ -82,29 +83,40 @@ def assess(stdout, suite, original):
     return {"matched": matched, "total": len(wanted), "observed_sha256": digest(stdout.encode())}
 
 
-def run_suite(root: Path, suite: str, *, original=False):
+def run_module(module: bytes, target: str, script: str, image: str, *, init: bytes | None = None):
+    """Observe one approved module in a fresh snapshot. Expected results stay on the host."""
+    if (not re.fullmatch(r"[A-Za-z_]\w*/[A-Za-z_]\w*\.py", target, re.ASCII)
+            or target.startswith("tests/") or target.endswith("/__init__.py")):
+        raise ValueError("invalid module target")
     run_id = str(uuid4())
-    backend = DockerTestBackend(TEST_IMAGE)
+    backend = DockerTestBackend(image)
     with tempfile.TemporaryDirectory(prefix="contract-") as folder:
         base = Path(folder)
         source = base / "input"
-        (source / "app").mkdir(parents=True)
-        (source / "tests").mkdir()
-        for name in (TARGET, "app/__init__.py"):
-            (source / name).write_bytes((root / name).read_bytes())
-        (source / "tests/__init__.py").touch()
-        (source / "tests/test_contract.py").write_text(driver(suite), encoding="utf8")
-        spec = WorkspaceSpec(source, (TARGET,), "historical-replay",
-                             read_only_paths=("app/__init__.py", "tests/__init__.py", "tests/test_contract.py"))
+        files = {"tests/__init__.py": b"", "tests/test_contract.py": script.encode()}
+        if init is not None:
+            files[str(Path(target).with_name("__init__.py"))] = init
+        for name, contents in {target: module, **files}.items():
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(contents)
+        spec = WorkspaceSpec(source, (target,), "historical-replay", read_only_paths=tuple(files))
         store = SnapshotStore(base / "snapshots")
         revision = store.revision_for(spec)
         snapshot = store.capture(spec, run_id=run_id, expected_revision=revision)
         store.validate(snapshot)
         result = backend.run(run_id=run_id, snapshot_root=snapshot.root)
         store.validate(snapshot)
-        if (result.run_id != run_id or result.image_id != TEST_IMAGE or result.oom_killed
+        if (result.run_id != run_id or result.image_id != image or result.oom_killed
                 or result.backend_digest != backend.digest or result.exit_code != 0
-                or result.status != "passed"):
+                or result.status != "passed" or not result.termination_confirmed
+                or not result.cleanup_confirmed):
             raise ValueError("isolated observation failed")
-        return dict(assess(result.stdout, suite, original), suite=suite, run_id=run_id,
-                    revision=revision, duration_ms=result.duration_ms, backend_digest=backend.digest)
+        return result.stdout, dict(run_id=run_id, revision=revision,
+                                   duration_ms=result.duration_ms, backend_digest=backend.digest)
+
+
+def run_suite(root: Path, suite: str, *, original=False):
+    stdout, meta = run_module((root / TARGET).read_bytes(), TARGET, driver(suite), TEST_IMAGE,
+                              init=(root / "app/__init__.py").read_bytes())
+    return dict(assess(stdout, suite, original), suite=suite, **meta)

@@ -36,9 +36,9 @@ def goal_for(request, source):
                                function="".join(lines[26:33]), reply=dict.fromkeys(FIELDS)))
 
 
-async def generate(goal):
-    broker = OneCompletion(LocalQwen(), BUDGET, goal, SYSTEM)
-    request = dict(provider="custom", model=broker.model, goal=goal, system_prompt=SYSTEM,
+async def generate(goal, *, system=SYSTEM):
+    broker = OneCompletion(LocalQwen(), BUDGET, goal, system)
+    request = dict(provider="custom", model=broker.model, goal=goal, system_prompt=system,
                    execution_id=str(uuid4()), user_id="proposal", max_iterations=1,
                    max_tokens=BUDGET.output_tokens)
     evidence = {}

@@ -1,4 +1,4 @@
-"""One reviewed Git parent. Never execute a checkout hook or read the user's files."""
+"""Pinned Git parents. Never execute a checkout hook or read the user's files."""
 
 from contextlib import contextmanager
 from hashlib import sha256
@@ -22,9 +22,20 @@ def digest(data: bytes) -> str:
 
 @contextmanager
 def checkout(repo: Path, patch: bytes | None = None):
+    with sparse(repo, PARENT, TREE, TARGET, BLOB, FILES, SOURCE_SHA, "LICENSE", LICENSE_SHA,
+                patch) as (root, _):
+        if (root / FILES[1]).read_bytes() != b"":
+            raise ValueError("checkout mismatch")
+        yield root
+
+
+@contextmanager
+def sparse(repo, parent, tree, target, blob, paths, source_sha, license_path, license_sha,
+           patch=None):
     """Fresh index and sparse working copy. Only the object store is shared, read-only."""
     env = dict(PATH="/usr/bin:/bin", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null",
-               GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1")
+               GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1",
+               GIT_ALLOW_PROTOCOL="")
     with tempfile.TemporaryDirectory(prefix="history-") as folder:
         root = Path(folder)
 
@@ -40,23 +51,22 @@ def checkout(repo: Path, patch: bytes | None = None):
             raise ValueError("invalid object directory")
         git("init", "-q", "--template=", "--object-format=sha1")
         env["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = objects
-        if (git("cat-file", "-t", PARENT) != b"commit\n"
-                or git("rev-parse", PARENT + "^{tree}").strip() != TREE.encode()
-                or git("ls-tree", PARENT, TARGET) != f"100644 blob {BLOB}\t{TARGET}\n".encode()):
+        if (git("cat-file", "-t", parent) != b"commit\n"
+                or git("rev-parse", parent + "^{tree}").strip() != tree.encode()
+                or git("ls-tree", parent, target) != f"100644 blob {blob}\t{target}\n".encode()):
             raise ValueError("parent mismatch")
-        git("read-tree", PARENT)
-        git("checkout-index", "-u", "--", *FILES)
-        if any((root / p).is_symlink() for p in FILES) or (
-            digest((root / TARGET).read_bytes()) != SOURCE_SHA
-            or digest((root / "LICENSE").read_bytes()) != LICENSE_SHA
-            or (root / FILES[1]).read_bytes() != b""
+        git("read-tree", parent)
+        git("checkout-index", "-u", "--", *paths)
+        if any((root / p).is_symlink() for p in paths) or (
+            digest((root / target).read_bytes()) != source_sha
+            or digest((root / license_path).read_bytes()) != license_sha
         ):
             raise ValueError("checkout mismatch")
         if patch is not None:
             # Called only with a canonical diff reconstructed from the approved expressions.
             git("apply", "--index", "--check", "--whitespace=error", "-", data=patch)
             git("apply", "--index", "--whitespace=error", "-", data=patch)
-            if (git("diff-index", "--cached", "--name-only", "-z", PARENT) != TARGET.encode() + b"\0"
-                    or git("cat-file", "blob", ":" + TARGET) != (root / TARGET).read_bytes()):
+            if (git("diff-index", "--cached", "--name-only", "-z", parent) != target.encode() + b"\0"
+                    or git("cat-file", "blob", ":" + target) != (root / target).read_bytes()):
                 raise ValueError("unexpected change")
-        yield root
+        yield root, git("write-tree").strip().decode()
