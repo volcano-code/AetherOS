@@ -71,8 +71,12 @@ class GitSource:
                 continue
             meta, path = row.split(b"\t", 1)
             mode, kind, blob, size = meta.split()
+            name = path.decode("utf-8")
+            if (name.startswith(profile.prefix) and name.endswith(".py")
+                    and (mode != b"100644" or kind != b"blob" or not _SOURCE.fullmatch(name))):
+                raise ValueError("nested or nonregular Python source outside profile")
             if mode == b"100644" and kind == b"blob":
-                self.blobs[path.decode("utf-8")] = (blob.decode(), int(size))
+                self.blobs[name] = (blob.decode(), int(size))
         if digest(self.read([profile.license_path])[profile.license_path]) != profile.license_sha256:
             raise ValueError("wrong license")
 

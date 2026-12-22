@@ -1,6 +1,5 @@
 """Pre-register, run and replay the six known historical regressions. No model import or call."""
 
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -153,8 +152,9 @@ def run(root, plan, approved, output):
             receipts.append(row)
         return dict(id=case.key, runs=receipts)
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        groups = list(pool.map(measure, tasks))
+    # Do not overlap snapshot locks with Docker client process creation in other threads.
+    # A failed dispatch leaves its marker and no subsequent job is started.
+    groups = [measure(pair) for pair in tasks]
     summary = summarize(plan, groups)
     report = dict(protocol_sha256=approved, groups=groups, summary=summary)
     save_new(output / "report.json", report)
