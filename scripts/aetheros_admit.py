@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aetheros.history.admission import freeze, replay, run, save_new
 from aetheros.history.admit_catalog import DOTENV_IMAGE, PYTEST_IMAGE
 from aetheros.history.admit_runner import fingerprint
+from aetheros.history.snapshot import digest
 from aetheros.integrations.hermes.workspace_client import parse_protocol_json
 
 
@@ -29,6 +30,7 @@ def main():
             command.add_argument("--output", type=Path, required=True)
         if mode == "replay":
             command.add_argument("--report", type=Path, required=True)
+            command.add_argument("--report-sha256", required=True)
 
     args = parser.parse_args()
     if args.mode == "freeze":
@@ -37,8 +39,12 @@ def main():
         return dict(protocol_sha256=fingerprint(plan))
     plan = parse_protocol_json(args.plan.read_bytes())
     if args.mode == "run":
-        return run(args.repos, plan, args.protocol_sha256, args.output)
-    return replay(plan, args.protocol_sha256, parse_protocol_json(args.report.read_bytes()))
+        summary = run(args.repos, plan, args.protocol_sha256, args.output)
+        return dict(summary, report_sha256=digest((args.output / "report.json").read_bytes()))
+    raw = args.report.read_bytes()
+    if digest(raw) != args.report_sha256:
+        raise ValueError("changed admission receipts")
+    return replay(plan, args.protocol_sha256, parse_protocol_json(raw))
 
 
 if __name__ == "__main__":

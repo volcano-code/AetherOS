@@ -21,12 +21,16 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-04 · 六题准入表、错误对照与断网复验](docs/evidence/r4-04/README.md) ·
+[自主定位与缺证停止实测](docs/evidence/r4-04/locate/README.md) ·
 [R4-03 · 两个开源仓库的三次历史修复](docs/evidence/r4-03/README.md) ·
 [三人试用现场手册](docs/evidence/r4-03/trial/README.md) ·
 [R4-02 · OpenAI 真实多步修复验收与首轮走查](docs/evidence/r4-02/README.md) ·
 [OpenAI 接入与退款 Agent 联调](docs/evidence/r4-openai/README.md) ·
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
+
+R4-04 在 humanize、python-dotenv 和 Click 的六道历史缺陷上复现了父版本失败与上游修复通过。**5/6 满足单文件准入条件**，Click #3328 留作多文件对照。六份刻意构造的近似错误补丁均通过所选上游测试，独立检查逐一识别出错误。另用 humanize #320 做只读试点，本地 Qwen3 8B 自行搜索、按排名读取并定位到 `number.py` 的 `fractional`，移除目标后主动停止。六题的模型修复对照尚未运行。
 
 R4-03 用本地 Qwen3 8B 在 humanize 和 ComfyUI 的父版本上定位函数、提出受限编辑，再由宿主在临时 Git 索引中应用。只看函数名时 **0/3** 通过，增加检索证据后 **1/3** 通过。让两份未通过格式检查的回答各纠错一次，再修复宿主误拒后，**3/3** 通过独立判题和新副本复验。这是三道公开开发题的迭代过程，包含一个旧案例。六场浏览器预检均通过，外部参与者仍为 0/3。
 

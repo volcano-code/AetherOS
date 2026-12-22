@@ -1,0 +1,267 @@
+{
+  "version": 2,
+  "status": "selected",
+  "reason": "The code directly handles formatting of numbers into mixed fractions and includes logic for handling whole numbers and fractional parts. The issue mentions formatting negative mixed fractions incorrectly printing the minus sign twice, which is a behavior that the code may exhibit. The code does not explicitly handle the sign for negative mixed fractions, which is the core of the issue.",
+  "citation": {
+    "path": "src/humanize/number.py",
+    "symbol": "fractional",
+    "function_start": 309,
+    "start": 353,
+    "end": 370,
+    "sha256": "63617006c646daef99157bad2b102141a96ce7fbd28335518697e682fc1cfa16",
+    "revision": "976484a655df046aa6849f440a4f0cd44fc4918c"
+  },
+  "issue": "Formatting negative mixed fractions prints the minus sign twice. Only the whole part should have a sign in mixed numbers. Keep negative proper fractions, integers, numeric strings and positive values working.",
+  "manifest": {
+    "revision": "976484a655df046aa6849f440a4f0cd44fc4918c",
+    "modules": {
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20",
+      "src/humanize/lists.py": "def0609522ce9aec413e0a46608a7eaf8d8b08aad682469dea4aff5dd4601754",
+      "src/humanize/number.py": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+      "src/humanize/time.py": "1ea0504758558799dba64777919db0eb1c7810d8bb9302dd8f1979a5d1476016"
+    }
+  },
+  "index_revision": "db1190e7d4bf5f5bf4ee51c17dbdcb3e36dbe9c7fa52f632f0332aff3b5b0b98",
+  "model": {
+    "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+    "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+    "local": {
+      "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "model": "qwen3:8b-q4_K_M",
+      "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+      "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+      "libraries": {
+        "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+        "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+        "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+        "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+        "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+        "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+        "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+        "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_thread": 8,
+        "num_gpu": 0,
+        "num_ctx": 8192
+      },
+      "network": "none"
+    },
+    "budget": {
+      "version": 1,
+      "attempts": 1,
+      "iterations": 1,
+      "requests": 1,
+      "wall_seconds": 120,
+      "request_bytes": 8192,
+      "input_tokens": 10000,
+      "output_tokens": 192,
+      "max_estimated_micro_usd": 5000,
+      "response_bytes": 131072
+    }
+  },
+  "mcp_image": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+  "steps": [
+    {
+      "action": "search",
+      "system_sha256": "013822a9d16c955f0e7ceceec0a10add672d6f74c876c68a5b9d1aed543c88c7",
+      "turn": {
+        "response": "{\n  \"action\": \"search\",\n  \"query\": \"mixed fractions negative formatting minus sign duplicate\"\n}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 57993,
+          "usage": {
+            "prompt_tokens": 128,
+            "completion_tokens": 23,
+            "total_tokens": 151
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 46278559235,
+              "load_duration": 1616546319,
+              "prompt_eval_duration": 8988185766,
+              "eval_duration": 35390124121
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 46281051017,
+            "response_sha256": "d5dda3fcae91a2db430eaa1887c737120beb948dac1e21b2879c46860942d5aa"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "222f57d322bda27c33a2f458567b366542a4e3c61fafd27969e22b576446fbab",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 653,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "aac0e49d5c66358de287def6065d1c268c94be0f8d1d1dfa3257c6b4525fbc53"
+      },
+      "mcp": {
+        "input_sha256": "37ae852a73681043eb0183b1a5da0a5472a2bdea1338a668fb1b8ea822b75e59",
+        "result_sha256": "ae3ce9608942fe4c3a20623c432e6145a3941a3adf5cf22746f496c851775976",
+        "effect_id": "5358ba3d-7864-40e8-8819-f7f6d99deb43",
+        "action_sha256": "sha256:7812893253823b084f0f321e186ae615c31dd3448cee667821615b5098057aee",
+        "elapsed_ns": 39984945
+      },
+      "matches": [
+        {
+          "rank": 1,
+          "path": "src/humanize/number.py",
+          "symbol": "fractional",
+          "function_start": 309,
+          "start": 353,
+          "end": 370,
+          "sha256": "63617006c646daef99157bad2b102141a96ce7fbd28335518697e682fc1cfa16",
+          "revision": "976484a655df046aa6849f440a4f0cd44fc4918c"
+        },
+        {
+          "rank": 2,
+          "path": "src/humanize/time.py",
+          "symbol": "_rounding_by_fmt",
+          "function_start": 672,
+          "start": 672,
+          "end": 690,
+          "sha256": "7184112899b42c43a324d0e76cdde95ac4c4d95418c41159eb72d27881cebf30",
+          "revision": "976484a655df046aa6849f440a4f0cd44fc4918c"
+        },
+        {
+          "rank": 3,
+          "path": "src/humanize/number.py",
+          "symbol": "scientific",
+          "function_start": 373,
+          "start": 400,
+          "end": 417,
+          "sha256": "ae16fa987bc72a7106d88055aa5ea0881dcdae894e43436145edf895f6db5980",
+          "revision": "976484a655df046aa6849f440a4f0cd44fc4918c"
+        }
+      ]
+    },
+    {
+      "action": "read",
+      "system_sha256": "3c271cb6d46f534832959fe6ec4660dcafdbda3fc60a52493a8b83696f719a6d",
+      "turn": {
+        "response": "{\n  \"action\": \"read\",\n  \"rank\": \"1.0\"\n}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 84327,
+          "usage": {
+            "prompt_tokens": 183,
+            "completion_tokens": 20,
+            "total_tokens": 203
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 75108647217,
+              "load_duration": 1326156430,
+              "prompt_eval_duration": 10581927201,
+              "eval_duration": 63008679094
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 75110442610,
+            "response_sha256": "206f62ea1496a25bcb4a0ad88b2f44694d000eff20ad6e46a364130c3ac497f6"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "22b7eb9e09310d5d2258a6ec609851eccec408f79f49bcdfe45942f4c4b810e2",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 597,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "571fa05ebd1b126b0be3191c76ccfee8c0b8fa799fd0e699cc55f1137eb3a5ee"
+      },
+      "mcp": {
+        "input_sha256": "4ef770c3d59f1260e5cc491e61adf9a28f3cd6ab14541f9edef528ccd11da8a3",
+        "result_sha256": "04de536f1be0ab2161698e68b3fb5fdc3e52a11b26541030d16f26242208ab17",
+        "effect_id": "be31bd23-7a77-4bc8-b90d-1e86c67f1899",
+        "action_sha256": "sha256:f128531e24504806cd9f697029c63704c2c90d3e3cae3cb1ee7987cee1be35c6",
+        "elapsed_ns": 6173330
+      },
+      "rank": 1,
+      "citation": {
+        "path": "src/humanize/number.py",
+        "symbol": "fractional",
+        "function_start": 309,
+        "start": 353,
+        "end": 370,
+        "sha256": "63617006c646daef99157bad2b102141a96ce7fbd28335518697e682fc1cfa16",
+        "revision": "976484a655df046aa6849f440a4f0cd44fc4918c"
+      }
+    },
+    {
+      "action": "select",
+      "system_sha256": "c80bff6b43a0baf306d8a7c74925368d0adf2deb6197500d4e8d8a3dc55c871e",
+      "turn": {
+        "response": "{\n  \"action\": \"select\",\n  \"reason\": \"The code directly handles formatting of numbers into mixed fractions and includes logic for handling whole numbers and fractional parts. The issue mentions formatting negative mixed fractions incorrectly printing the minus sign twice, which is a behavior that the code may exhibit. The code does not explicitly handle the sign for negative mixed fractions, which is the core of the issue.\"\n}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 80135,
+          "usage": {
+            "prompt_tokens": 352,
+            "completion_tokens": 81,
+            "total_tokens": 433
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 67218081989,
+              "load_duration": 2533047959,
+              "prompt_eval_duration": 13470979061,
+              "eval_duration": 50927239988
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 67218770985,
+            "response_sha256": "45b0a3f3c306c85ad18d2ae08c841a3944d5bce0a696b716c0ee6d3327cd5a6a"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "554287df893ff2bca2acb2d11bd12a46fa465ef3198620bd60047820458fb6c8",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 986,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "19c7eb953d92ddfd516a30067a73bcbed4bacae26c6f94cba4c414b84f3807a0"
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 124,
+    "total_tokens": 787
+  },
+  "paid_calls": 0,
+  "mode": "local_read_only"
+}

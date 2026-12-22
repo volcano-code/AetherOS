@@ -1,0 +1,124 @@
+{
+  "mode": "synthetic_no_matches_replayed_query",
+  "additional_model_calls": 0,
+  "report": {
+    "version": 2,
+    "status": "stopped",
+    "reason": "no_matches",
+    "citation": null,
+    "issue": "Formatting negative mixed fractions prints the minus sign twice. Only the whole part should have a sign in mixed numbers. Keep negative proper fractions, integers, numeric strings and positive values working.",
+    "manifest": {
+      "revision": "468dc4d5a719f5fdf52e5b9e995c42f5d96de16fbb5f6bfb134e2aa1d9763acb",
+      "modules": {
+        "src/shop/inventory.py": "fe0d795dfb59eafdf45de23c8cb1db652dd5589ca1966f6c49d510aca73cdad7",
+        "src/shop/tax.py": "99bbb3113e13c79df5bf0e57713d781837288c142aa26f60c86197543d7965d1",
+        "src/shop/goods.py": "60f4af3ab84ac660863bda518f458748fe267ca4f77a4a252e2055f7015c00c3"
+      }
+    },
+    "index_revision": "5655c25cab8aecac2ea91b71a2022c615f3a335c668e8868d1dca131526aa24e",
+    "model": {
+      "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+      "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+      "local": {
+        "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+        "model": "qwen3:8b-q4_K_M",
+        "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+        "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+        "libraries": {
+          "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+          "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+          "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+          "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+          "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+          "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+          "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+          "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_thread": 8,
+          "num_gpu": 0,
+          "num_ctx": 8192
+        },
+        "network": "none"
+      },
+      "budget": {
+        "version": 1,
+        "attempts": 1,
+        "iterations": 1,
+        "requests": 1,
+        "wall_seconds": 120,
+        "request_bytes": 8192,
+        "input_tokens": 10000,
+        "output_tokens": 192,
+        "max_estimated_micro_usd": 5000,
+        "response_bytes": 131072
+      }
+    },
+    "mcp_image": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57",
+    "steps": [
+      {
+        "action": "search",
+        "system_sha256": "013822a9d16c955f0e7ceceec0a10add672d6f74c876c68a5b9d1aed543c88c7",
+        "turn": {
+          "response": "{\n  \"action\": \"search\",\n  \"query\": \"mixed fractions negative formatting minus sign duplicate\"\n}",
+          "metrics": {
+            "provider_attempts": 1,
+            "live_attempts": 0,
+            "provider_ms": 13234,
+            "usage": {
+              "prompt_tokens": 128,
+              "completion_tokens": 23,
+              "total_tokens": 151
+            },
+            "usage_source": "ollama",
+            "local_inference": {
+              "timings_ns": {
+                "total_duration": 6178056532,
+                "load_duration": 1253449649,
+                "prompt_eval_duration": 2312248685,
+                "eval_duration": 2524854301
+              },
+              "ollama_version": "0.13.4",
+              "elapsed_ns": 6178926816,
+              "response_sha256": "d5dda3fcae91a2db430eaa1887c737120beb948dac1e21b2879c46860942d5aa"
+            },
+            "estimated_micro_usd": null,
+            "price_basis": null,
+            "billed_cost": null
+          },
+          "runtime": {
+            "termination_confirmed": true,
+            "cleanup_confirmed": true,
+            "session_sha256": "6a30493996401b0f2e531d8596c1b4d0a21644347736ba34699ada13668ba193",
+            "python": "3.14.9",
+            "requests": 1,
+            "denied_metadata": 7,
+            "plugins": 78,
+            "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+            "stdout_bytes": 653,
+            "stderr_bytes": 0
+          },
+          "prompt_sha256": "aac0e49d5c66358de287def6065d1c268c94be0f8d1d1dfa3257c6b4525fbc53"
+        },
+        "mcp": {
+          "input_sha256": "181338faba32bd18db882d09cbaaf4230c54ac76499514e183396df9177023b5",
+          "result_sha256": "9d6607ed551e635c9c691ff50ecda804b925cc2c2d0d7d57e592c34769f1be2d",
+          "effect_id": "2e6538e9-60a7-400c-a9d0-3f2d266d7158",
+          "action_sha256": "sha256:518ab847cc86f299193260d367f309f26b99c0ee5646616a9a4ea373ac53fc84",
+          "elapsed_ns": 34701777
+        },
+        "matches": []
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 23,
+      "total_tokens": 151
+    },
+    "paid_calls": 0,
+    "mode": "local_read_only"
+  }
+}
