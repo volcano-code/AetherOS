@@ -1,0 +1,1205 @@
+{
+  "plan_sha256": "5a4be36a3932ab57711ee9d1d0c66a27313185b51f4fe068542e936a85eede31",
+  "rows": [
+    {
+      "slot": {
+        "id": "N1-A",
+        "case": "N1",
+        "arm": "A"
+      },
+      "arm": "A",
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "4003f74905e71fc83dfcf7a33e763c000f6e1bfb77d78c300b74a13903f4b717",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 37059,
+              "usage": {
+                "prompt_tokens": 740,
+                "completion_tokens": 10,
+                "total_tokens": 750
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 24478092861,
+                  "load_duration": 5014066098,
+                  "prompt_eval_duration": 17892160482,
+                  "eval_duration": 1454304665
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 24481392613,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "88f20bfda9ee2a0109615f4da0518b65e3d3a684742ca37b256e1a0cc328a931",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "0d4dada94fc537de51bd2c39afe2afdcf19004cac1c6aadaaf2cac3109880013"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "3daddf0d7512da90760e445633a457c2123b940210ea259fd653de8b2095bfd9",
+          "error": {
+            "category": "output_truncated",
+            "usage": {
+              "prompt_tokens": 480,
+              "completion_tokens": 256,
+              "total_tokens": 736
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "5c30da34d3c7126dea3123e3780a7ad90a09d44b7cbf8982a97d3255281e6a5b"
+            },
+            "provider_ms": 92759
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.apply_replacements",
+            "function_start": 45,
+            "start": 46,
+            "end": 63,
+            "sha256": "3deacd59eee7fe60b097e45def9002f3bc8b841b7b1fe55c16791ab09e3b3ea5",
+            "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+          },
+          {
+            "path": "src/comfy_execution/graph_utils.py",
+            "symbol": "GraphBuilder.node",
+            "function_start": 44,
+            "start": 44,
+            "end": 54,
+            "sha256": "2e413bafcc867b8c28fa89d494e0a7e9f9672ba6a7b564b74c710b760a3be035",
+            "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+          },
+          {
+            "path": "src/comfy_execution/graph_utils.py",
+            "symbol": "add_graph_prefix",
+            "function_start": 115,
+            "start": 115,
+            "end": 138,
+            "sha256": "378cfcaeb0350ae712b8fcc9096579ccf85a4dea94e7634c3cdb71fbaf49a62d",
+            "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/app/node_replace_manager.py",
+          "symbol": "NodeReplaceManager.apply_replacements",
+          "function_start": 45,
+          "start": 46,
+          "end": 63,
+          "sha256": "3deacd59eee7fe60b097e45def9002f3bc8b841b7b1fe55c16791ab09e3b3ea5",
+          "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+        },
+        "refusals": [
+          "output_truncated"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 145059
+    },
+    {
+      "slot": {
+        "id": "N1-B",
+        "case": "N1",
+        "arm": "B"
+      },
+      "arm": "B",
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "322cd35f280c0cbbb24fea7010b08db33503b7e5c355fea2b9cd750446746310",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 19333,
+              "usage": {
+                "prompt_tokens": 177,
+                "completion_tokens": 10,
+                "total_tokens": 187
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 8671167893,
+                  "load_duration": 2358438709,
+                  "prompt_eval_duration": 4241071727,
+                  "eval_duration": 1941371565
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 8673232104,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "14b848210c3478bef7b51931136adb0ed5732172b20982d33e4a93c72888e921",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "709d9128c80e258a0c8a575b1650b59815d7129bf92ad08d2e181ef0f66b783b"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "338e776978a981a8ddb9a5a4089a1d15d478029b301cdec6d2352d6395fd03dc",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "d56625ee1950be70148009db7f5ec09cdb21d0dcd6e03cddb920c8d23cb9bbd5",
+              "result_sha256": "203eab553244045d79f3c60b4b31d17de69ca70d397a98f4a983e1f100102e43",
+              "receipt": {
+                "effect_id": "f8c16ef2-5b51-4c7f-a5f2-dfcf5fda2548",
+                "action_sha256": "sha256:6924022a53b5c9a38c04fe345e6954a5b639e4e4c799cc5ae8fa8395ad360a5e",
+                "elapsed_ns": 33025826
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "8856dabfbd33c63213c79a82e44e21e0b2ddd23944acb24033a117dc9c5883c5",
+              "result_sha256": "37d8413c9c009bc9bb6cc701c7e8d0cd6104f253de46c51b21612b891a20515b",
+              "receipt": {
+                "effect_id": "8d0d9d98-410a-4b04-9ce2-095f1be436e9",
+                "action_sha256": "sha256:c596aa9ad50fe4e2495b5c8551917b35ccfdee2026c08bba282a47920d4d5928",
+                "elapsed_ns": 1134659
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "0745f30142e445aec66e3ea09abbaf394665c95f9a802ce95fcef53e8254e816",
+              "result_sha256": "90bf0021ad27b50cce2255d0c66b6e1e1415f2c974ff80f20b1c304762a6cdc9",
+              "receipt": {
+                "effect_id": "036adc36-3365-42f0-952e-5e86aa3b5480",
+                "action_sha256": "sha256:f4cfbebe81aaa1d70d1ea614e019ac661600ce8eb08715b908cbeaa9de875db6",
+                "elapsed_ns": 824276
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "4b2a26a4bd80c63a4ee2502fd7b073aaaa9fd0cc45c97082189151c7ee2b97a8",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"Missing branch for handling nodes without class_type or inputs causing crash.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 34357,
+              "usage": {
+                "prompt_tokens": 480,
+                "completion_tokens": 26,
+                "total_tokens": 506
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 22744105129,
+                  "load_duration": 7893691448,
+                  "prompt_eval_duration": 10391046634,
+                  "eval_duration": 4286335146
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 22745937717,
+                "done_reason": "stop",
+                "response_sha256": "6338f9750dc7090db26518b3387d3631a2fd0c9e1ed1ec8ccbfde1578927d262"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "674024af1c39c7aa2251bff94bca4238cc49ef7f971898c9c9ad9252fdd21a20",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 676,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "f69b3296c12abcd37f0da896b636ce2e57339f82df2f55ce0d00189c3bc63b49"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "3daddf0d7512da90760e445633a457c2123b940210ea259fd653de8b2095bfd9",
+          "error": {
+            "category": "output_truncated",
+            "usage": {
+              "prompt_tokens": 480,
+              "completion_tokens": 256,
+              "total_tokens": 736
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "3c02ec5e33d8a3c5ccb6661f08ec8d8d5afaa8c342ac6949a89e3541e60a00d9"
+            },
+            "provider_ms": 79451
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "37a695a09374a83db0b2af893fdd911729b9cd00e3340c81c2dd19483d699488",
+          "error": {
+            "category": "timeout",
+            "usage": null,
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "b90cf0307a27defaa84dcec9d8a6eb699f84f7a84a34bf7d6ae8e8f903ceee14"
+            },
+            "provider_ms": 111319
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.apply_replacements",
+            "function_start": 45,
+            "start": 46,
+            "end": 63,
+            "sha256": "3deacd59eee7fe60b097e45def9002f3bc8b841b7b1fe55c16791ab09e3b3ea5",
+            "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+          },
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.as_dict",
+            "function_start": 95,
+            "start": 95,
+            "end": 100,
+            "sha256": "8f4f284c75123a887d7775877e967869b58d05ad0912908bcbe735f40229f167",
+            "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+          },
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.get_replacement",
+            "function_start": 37,
+            "start": 37,
+            "end": 39,
+            "sha256": "ea7e43335d97649dc4db3f6e319214cd0aaeb7f4305101984ce5c50708ccf5c6",
+            "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/app/node_replace_manager.py",
+          "symbol": "NodeReplaceManager.apply_replacements",
+          "function_start": 45,
+          "start": 46,
+          "end": 63,
+          "sha256": "3deacd59eee7fe60b097e45def9002f3bc8b841b7b1fe55c16791ab09e3b3ea5",
+          "revision": "b874bd2b8c324d58cfc37bff0754dd16815a8f3c"
+        },
+        "refusals": [
+          "output_truncated"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "unknown"
+      },
+      "elapsed_ms": 280188
+    },
+    {
+      "slot": {
+        "id": "N2-B",
+        "case": "N2",
+        "arm": "B"
+      },
+      "arm": "B",
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "522e95eebe01888ea6dc6b921fe479d56e3411b42c9e2789c017058f74858c40",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 33713,
+              "usage": {
+                "prompt_tokens": 203,
+                "completion_tokens": 10,
+                "total_tokens": 213
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 17507376822,
+                  "load_duration": 9812600543,
+                  "prompt_eval_duration": 5423899330,
+                  "eval_duration": 2120320479
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 17508820465,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "6cd76d158da989eb19f0f011c8988654f289ab3cc5aa2dee249597dc2080129f",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "27f6beca4f0511e60b81a9b11de6d726f230069d5719b5de87800eca4ba88474"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "c671d998b79a193786bec3d81aeaccf27ab31b138a44febb8d51734ebb30411a",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "ce3d9a629dd640c628177c66a6402758e1f01b1e301db6756f6e63769fb62c42",
+              "result_sha256": "2d5cb4e401076e2d4744600d2a148cdb5f067b03cd706cb36fedf0eb86c222b3",
+              "receipt": {
+                "effect_id": "4e9c0cf6-1dd1-45e0-813f-a93ae07890e8",
+                "action_sha256": "sha256:8fe770c09caf6845c9e2ea007f0d4a405f1cc3a0db9be35465c1d26494b5ffb8",
+                "elapsed_ns": 48526736
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "8b624c8c2896bc44bf74fab2b9dbe09109d3b586a059721be9c8a1a0b578388e",
+              "result_sha256": "61968840a9a83bcfca9ad0cde7fc6197d3b5bc0d49ff38d0512e8bac0013fc24",
+              "receipt": {
+                "effect_id": "7da617e5-7209-4090-8be0-6ad2573f304c",
+                "action_sha256": "sha256:d84fd970485ee840dc8e8adf5b0117ba582c29c4cdbf248989115b70ab43789d",
+                "elapsed_ns": 2190370
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "9321fc3b6d652590c16e34d1bb22db4ebda8af4b525724bd96b2816b96e703c2",
+              "result_sha256": "33bf73f69a5fd577a7df901ad55faa5d14faf8ec89a2e4f650ef81f0c0824d69",
+              "receipt": {
+                "effect_id": "2df88c94-cea3-4f68-8b00-47212f919cad",
+                "action_sha256": "sha256:220b48cf750a4f76cd88ca56cff3fc633387d775a668d51e27efa34023be111c",
+                "elapsed_ns": 1597418
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "7fe02ada589890be66b90e70de5d265b6c68d8d4c08793a3a9b5743d7faa0541",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"The code converts integers to float, which loses precision for numbers larger than 2**53. The integer output must preserve exact values.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 52980,
+              "usage": {
+                "prompt_tokens": 500,
+                "completion_tokens": 41,
+                "total_tokens": 541
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 33586425445,
+                  "load_duration": 11289066677,
+                  "prompt_eval_duration": 13395614670,
+                  "eval_duration": 8645360919
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 33587264004,
+                "done_reason": "stop",
+                "response_sha256": "65de18ac1991538d2832bfb5c3248c5fb1436d0da66df568ffcdfc31632f518a"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "12e40344a29f2cbb0ee26c6681b0b08b74cafdc3812a312c4cb66fb1ea6a5520",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 735,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "f6c1d2bbd90d82d3a12c14695aa7cb8d50d3d5d4747a6b5648237f0678f9f314"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "eb4aafd9bd7e0f0ab14349752aee37c47be5545998e98100f91e609468bc05a0",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        if not math.isfinite(float_val):\\n            raise ValueError(\\n                f\\\"Cannot convert non-finite value to number: {float_val}\\\"\\n            )\\n\\n        return io.NodeOutput(float_val, int(float_val))\",\n  \"replacement\": \"        if not math.isfinite(float_val):\\n            raise ValueError(\\n                f\\\"Cannot convert non-finite value to number: {float_val}\\\"\\n            )\\n\\n        # Preserve exact integers when possible\\n        if isinstance(value, (int, str)):\\n            try:\\n                int_val = int(float_val)\\n                if int_val == float_val:\\n                    return io.NodeOutput(float_val, int_val)\\n            except OverflowError:\\n                pass\\n\\n        return io.NodeOutput(float_val, int(float_val))\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 68307,
+              "usage": {
+                "prompt_tokens": 490,
+                "completion_tokens": 185,
+                "total_tokens": 675
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 57580424906,
+                  "load_duration": 6499345920,
+                  "prompt_eval_duration": 11502318267,
+                  "eval_duration": 39267548558
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 57582179556,
+                "done_reason": "stop",
+                "response_sha256": "dac598e1f8cfc7bfb8269264cc0c459e8f5a25f4210d872ae3108b112765b20a"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "5f172f3a07624b01a5f6415fc6cb03d3a95c16f1b71dac7e843c6ec4942d2ad3",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 1408,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "304b5cc333f9037fc644925555f550edbf427d68792d9343ddfb894f817b95d3"
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "efcbdcbc736d0321d698ee4baf6b6f7767e2fe09359ba45892b69f632db294bc",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        if not math.isfinite(float_val):\\n            raise ValueError(\\n                f\\\"Cannot convert non-finite value to number: {float_val}\\\"\\n            )\\n\\n        return io.NodeOutput(float_val, int(float_val))\",\n  \"replacement\": \"        if not math.isfinite(float_val):\\n            raise ValueError(\\n                f\\\"Cannot convert non-finite value to number: {float_val}\\\"\\n            )\\n\\n        # Preserve exact integers when possible\\n        if isinstance(value, (int, str)):\\n            try:\\n                int_val = int(float_val)\\n                if int_val == float_val:\\n                    return io.NodeOutput(float_val, int_val)\\n            except OverflowError:\\n                pass\\n\\n        return io.NodeOutput(float_val, int(float_val))\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 73654,
+              "usage": {
+                "prompt_tokens": 663,
+                "completion_tokens": 185,
+                "total_tokens": 848
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 58334711677,
+                  "load_duration": 2754648559,
+                  "prompt_eval_duration": 15766876612,
+                  "eval_duration": 39552079691
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 58343678744,
+                "done_reason": "stop",
+                "response_sha256": "dac598e1f8cfc7bfb8269264cc0c459e8f5a25f4210d872ae3108b112765b20a"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "dba7fee2c8783574feb2162bde3c4f894ed72e217a918c227f482a26d40991ba",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 1408,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "48f762cb2cd6d8c9141833ac2d1a6ac276985a6b4b90852233a1b7d09ca9a74e"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.execute",
+            "function_start": 44,
+            "start": 44,
+            "end": 69,
+            "sha256": "b13e72ec0ea1723123273272be63f74a423c67fec7abdcb35c366eb49db5496d",
+            "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.define_schema",
+            "function_start": 20,
+            "start": 20,
+            "end": 41,
+            "sha256": "fd3dc6aeeb84df34e9c66ee436fd8ab2d43b5e9133066280927b711a484927af",
+            "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertExtension.get_node_list",
+            "function_start": 74,
+            "start": 74,
+            "end": 75,
+            "sha256": "47c70e140cf50c011a25080a9a2dd535ff39e3f43729f037e75044d4ca3e778e",
+            "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_number_convert.py",
+          "symbol": "NumberConvertNode.execute",
+          "function_start": 44,
+          "start": 44,
+          "end": 69,
+          "sha256": "b13e72ec0ea1723123273272be63f74a423c67fec7abdcb35c366eb49db5496d",
+          "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+        },
+        "refusals": [
+          "protected_effect",
+          "protected_effect"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 270841
+    },
+    {
+      "slot": {
+        "id": "N2-A",
+        "case": "N2",
+        "arm": "A"
+      },
+      "arm": "A",
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "0c7a53825131e5ab58a8f09fe91849891c7f92dbf69a3fcb7acb834fc6df6b4b",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"2\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 58754,
+              "usage": {
+                "prompt_tokens": 846,
+                "completion_tokens": 10,
+                "total_tokens": 856
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 45549778516,
+                  "load_duration": 19175660283,
+                  "prompt_eval_duration": 23009498262,
+                  "eval_duration": 2636374976
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 45555887883,
+                "done_reason": "stop",
+                "response_sha256": "a8246f890b15963894e419100727afa7b326bb5851e5f04e01cb05021ce4dcee"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "8b90d12c9acc6f6ca2913609d7b495406860030136f38c47867e2d054cfcaf03",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "2638721c479fab848b665f191f9345791372791728f80bbb9beb60fab5d1c7d9"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "e6da4e41a5ecdb4c7260e6678f0aa57b164f408497f9b6ca06c306c1fc90744d",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        if not math.isfinite(float_val):\\n            raise ValueError(\\n                f\\\"Cannot convert non-finite value to number: {float_val}\\\"\\n            )\\n\\n        return io.NodeOutput(float_val, int(float_val))\",\n  \"replacement\": \"        if not math.isfinite(float_val):\\n            raise ValueError(\\n                f\\\"Cannot convert non-finite value to number: {float_val}\\\"\\n            )\\n\\n        int_val = int(float_val)\\n        return io.NodeOutput(float_val, int_val)\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 64630,
+              "usage": {
+                "prompt_tokens": 490,
+                "completion_tokens": 129,
+                "total_tokens": 619
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 42154875550,
+                  "load_duration": 3895456455,
+                  "prompt_eval_duration": 11327443332,
+                  "eval_duration": 26725959738
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 42155950804,
+                "done_reason": "stop",
+                "response_sha256": "f534eafd881822661b54f55e0755889ee4916d769a0b90b07f4787cb756b58b5"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "da029e200af39130adf555531fab16ea9afc347b2f68f87d0d0c8adcda9cb96b",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 1112,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "e8f5ff56911ee433944c7599ddbf2b2041e8b4ccb097548c86db39608d34e87b"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.define_schema",
+            "function_start": 20,
+            "start": 20,
+            "end": 41,
+            "sha256": "fd3dc6aeeb84df34e9c66ee436fd8ab2d43b5e9133066280927b711a484927af",
+            "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.execute",
+            "function_start": 44,
+            "start": 44,
+            "end": 69,
+            "sha256": "b13e72ec0ea1723123273272be63f74a423c67fec7abdcb35c366eb49db5496d",
+            "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+          },
+          {
+            "path": "src/folder_paths.py",
+            "symbol": "get_save_image_path",
+            "function_start": 428,
+            "start": 455,
+            "end": 473,
+            "sha256": "3e0aefe69fe62b25db9bea666f016030fca6e4f83451c612f6db5e64b9a2b0e3",
+            "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+          }
+        ],
+        "reads": [
+          2
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_number_convert.py",
+          "symbol": "NumberConvertNode.execute",
+          "function_start": 44,
+          "start": 44,
+          "end": 69,
+          "sha256": "b13e72ec0ea1723123273272be63f74a423c67fec7abdcb35c366eb49db5496d",
+          "revision": "3b15651bc6f94911de3a6ef18b1b3d05210a5d02"
+        },
+        "refusals": [
+          "protected_effect"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 142905
+    },
+    {
+      "slot": {
+        "id": "N3-A",
+        "case": "N3",
+        "arm": "A"
+      },
+      "arm": "A",
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "f10261fc7aec011c0850826c422525e2b0402db0feb1fb9fe7ed5c16bdf95274",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 35145,
+              "usage": {
+                "prompt_tokens": 508,
+                "completion_tokens": 10,
+                "total_tokens": 518
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 18247485204,
+                  "load_duration": 5230598943,
+                  "prompt_eval_duration": 11461300625,
+                  "eval_duration": 1426127945
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 18249283970,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "4398d6c73f81a66c04a92996d62059b11b1f55842058bfe5350eb459c392e6c3",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "bd8ab80ada41345b4e29e36ee7fb7751b931d07d3d7e8fb76b581a8a8e48a924"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "6fb09ed68c834a5963ee5e925339077c5c4b818ad7cb8eed6f8b8565685ed177",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"def copy_nested_dicts(input_dict: dict):\\n    new_dict = input_dict.copy()\\n    for key, value in input_dict.items():\\n        if isinstance(value, dict):\\n            new_dict[key] = copy_nested_dicts(value)\\n        elif isinstance(value, list):\\n            new_dict[key] = value.copy()\\n    return new_dict\",\n  \"replacement\": \"def copy_nested_dicts(input_dict: dict):\\n    new_dict = input_dict.copy()\\n    for key, value in input_dict.items():\\n        if isinstance(value, dict):\\n            new_dict[key] = copy_nested_dicts(value)\\n        elif isinstance(value, list):\\n            new_dict[key] = [item for item in value]\\n    return new_dict\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 60003,
+              "usage": {
+                "prompt_tokens": 356,
+                "completion_tokens": 172,
+                "total_tokens": 528
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 49312248036,
+                  "load_duration": 3073059549,
+                  "prompt_eval_duration": 8746890807,
+                  "eval_duration": 37182178610
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 49313871106,
+                "done_reason": "stop",
+                "response_sha256": "5e09186fa29ac6141b5fe738f1d48b35f732c379fb2e99ee53c8135ebd179453"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "f0262b1143d9ef2d9e2fbce0c760049fed65de685355ebc6156b1d836e27675b",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 1268,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "56ddf8cc8d226d7007ad49179e3c4e50d9f5fe235a4283b57273f49c9c237bc0"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "copy_nested_dicts",
+            "function_start": 136,
+            "start": 136,
+            "end": 143,
+            "sha256": "e5796280c32b1fd8053fa4dad22b543410590b71f987a96b8fbfe2bb45ade2e2",
+            "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "merge_nested_dicts",
+            "function_start": 145,
+            "start": 145,
+            "end": 158,
+            "sha256": "89675141e56cc52f412246d43db2b32e4fdbb1f2f8ae11ba274d8f6c7aad00fd",
+            "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "add_callback_with_key",
+            "function_start": 25,
+            "start": 25,
+            "end": 30,
+            "sha256": "ffdf6618ab5f94e214e1e7f7188e401d1b6e3b219dde856b5021893fd175ca31",
+            "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy/patcher_extension.py",
+          "symbol": "copy_nested_dicts",
+          "function_start": 136,
+          "start": 136,
+          "end": 143,
+          "sha256": "e5796280c32b1fd8053fa4dad22b543410590b71f987a96b8fbfe2bb45ade2e2",
+          "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+        },
+        "refusals": [
+          "protected_effect"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 111878
+    },
+    {
+      "slot": {
+        "id": "N3-B",
+        "case": "N3",
+        "arm": "B"
+      },
+      "arm": "B",
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "6670236a14f168c93adb2b67ed2983154230ac4620f59959769f91e1f9138c53",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"2\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 17211,
+              "usage": {
+                "prompt_tokens": 202,
+                "completion_tokens": 10,
+                "total_tokens": 212
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 7410639250,
+                  "load_duration": 1539079840,
+                  "prompt_eval_duration": 4115329630,
+                  "eval_duration": 1560095479
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 7411641150,
+                "done_reason": "stop",
+                "response_sha256": "a8246f890b15963894e419100727afa7b326bb5851e5f04e01cb05021ce4dcee"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "013d89d29ce4f52ef0c2839caaeb2d24ca614eb3fa6b8d353f72d558cf5fc511",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "cfb1115230f5f277aafb23ca804758c31a114ff394e5ae001a3aad699a1c61ef"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "07ba137cbf8f719980eadc59d2206edfa8b172a63a1f2e8d23f05a61046dc3ef",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "258613a9d3ad547f4b85b11cfa5e442a36df199d8119b17450d2586ff40e6da2",
+              "result_sha256": "1bb0295e02e2ba0dac86c445166080f9e00f6e3376eed6e3854849723af80958",
+              "receipt": {
+                "effect_id": "4296eba7-ba02-4291-87f4-2959c2798294",
+                "action_sha256": "sha256:d063149e31736548cc469dbc8e390aea0226b459c4c6dff213eea0358b133b35",
+                "elapsed_ns": 33071558
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "8ff68905fb396bdbdfaa8b456cf2d897814236ddf0c6d13ecc17a492d61645ae",
+              "result_sha256": "1bb0295e02e2ba0dac86c445166080f9e00f6e3376eed6e3854849723af80958",
+              "receipt": {
+                "effect_id": "b2287680-56cb-4757-960b-76969f9d1a30",
+                "action_sha256": "sha256:8b55a5d8aae9dae348ba8a7f9fa1eb8271d2dc64148f2830d92f7f667f6bd170",
+                "elapsed_ns": 964549
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "0256caa43d1b24686aee85353c9208c8e189265e5babccf739edabb6ee8057ee",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"2\",\"reason\":\"The function fails to handle the case where a key in dict2 is not present in merged_dict, leading to incorrect merging of nested dictionaries and list ordering.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 26603,
+              "usage": {
+                "prompt_tokens": 412,
+                "completion_tokens": 44,
+                "total_tokens": 456
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 19655611745,
+                  "load_duration": 3659291873,
+                  "prompt_eval_duration": 8771437730,
+                  "eval_duration": 7065613110
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 19670817906,
+                "done_reason": "stop",
+                "response_sha256": "b9474c935cc84d2490fc5e894dbe36c421b817957f120d55804f8fbdd48f8e68"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "1c07b285d2797c107950baeb825b601cde7d235e46b8c3e9b0f4d8570f37e775",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 759,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "784bf01442a420642d8702eaabbcddc93142e309d91fc5a3caf7e02e395d4fba"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "535c8a0b67c7f757faf2be834664fc6db5a6acfe43d8962eaf3ffb42c5a48621",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        if isinstance(value, dict):\\n            curr_value = merged_dict.setdefault(key, {})\\n            merged_dict[key] = merge_nested_dicts(value, curr_value)\",\n  \"replacement\": \"        if isinstance(value, dict):\\n            curr_value = merged_dict.setdefault(key, {})\\n            merged_dict[key] = merge_nested_dicts(curr_value, value)\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 36913,
+              "usage": {
+                "prompt_tokens": 414,
+                "completion_tokens": 88,
+                "total_tokens": 502
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 29155668442,
+                  "load_duration": 1509830071,
+                  "prompt_eval_duration": 9566277230,
+                  "eval_duration": 17940661871
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 29157065404,
+                "done_reason": "stop",
+                "response_sha256": "6bc087bb30964635d23c621a779d1ae1342608426bb0d88e77507f6b85a25c65"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "ac3228428489d9c83622e48d6b0048beb42dfa58847c960608f71db1b58a88f0",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 952,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "5762d4340e8c44760aa155512d9f10dd34c08d09d2584327d9676530ae4c2558"
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "a96e69b95d6a17f08c681159179e450ee8dc34858164e809874ec2fc6e4f10ab",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        if isinstance(value, dict):\\n            curr_value = merged_dict.setdefault(key, {})\\n            merged_dict[key] = merge_nested_dicts(value, curr_value)\",\n  \"replacement\": \"        if isinstance(value, dict):\\n            curr_value = merged_dict.setdefault(key, {})\\n            merged_dict[key] = merge_nested_dicts(curr_value, value)\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 34927,
+              "usage": {
+                "prompt_tokens": 518,
+                "completion_tokens": 88,
+                "total_tokens": 606
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 28217080263,
+                  "load_duration": 1964216402,
+                  "prompt_eval_duration": 11157481264,
+                  "eval_duration": 14962171791
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 28218966079,
+                "done_reason": "stop",
+                "response_sha256": "6bc087bb30964635d23c621a779d1ae1342608426bb0d88e77507f6b85a25c65"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "2d2df5bb9eb198fb012b7c1009f481145a5d0d6f0ee267dc1a68e3665b58f47b",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 952,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "43fc86f295751a53cf8570d4ec92ba7e19064e0b4cf6d0efb6ad6042aa452c66"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "copy_nested_dicts",
+            "function_start": 136,
+            "start": 136,
+            "end": 143,
+            "sha256": "e5796280c32b1fd8053fa4dad22b543410590b71f987a96b8fbfe2bb45ade2e2",
+            "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "merge_nested_dicts",
+            "function_start": 145,
+            "start": 145,
+            "end": 158,
+            "sha256": "89675141e56cc52f412246d43db2b32e4fdbb1f2f8ae11ba274d8f6c7aad00fd",
+            "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+          },
+          {
+            "path": "src/comfy/sampler_helpers.py",
+            "symbol": "prepare_model_patcher",
+            "function_start": 152,
+            "start": 160,
+            "end": 173,
+            "sha256": "359a3fa02f011fe774c379091c9a89c42495a222ed2b1ef44cde8831bf21e8d1",
+            "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+          }
+        ],
+        "reads": [
+          2
+        ],
+        "selected": {
+          "path": "src/comfy/patcher_extension.py",
+          "symbol": "merge_nested_dicts",
+          "function_start": 145,
+          "start": 145,
+          "end": 158,
+          "sha256": "89675141e56cc52f412246d43db2b32e4fdbb1f2f8ae11ba274d8f6c7aad00fd",
+          "revision": "6b035bfce25b5336ed2a39c72972a8a36a80f9bd"
+        },
+        "refusals": [
+          "protected_effect",
+          "protected_effect"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 148477
+    }
+  ]
+}
