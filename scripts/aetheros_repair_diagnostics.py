@@ -96,6 +96,8 @@ def checked(repo, index):
 def pairs(repo, index, reencode):
     jobs, report = checked(repo, index)
     cases, slots = {}, {}
+    modern = {c.key: row["proposal"]["candidate_sha256"]
+              for c, row, _ in jobs if row["arm"] == "B"}
     for (case, row, patch), grade in zip(jobs, report["grades"], strict=True):
         task = case.inputs(repo)
         target = dict(path=task.target, symbol=EXPECTED[case.key])
@@ -110,7 +112,20 @@ def pairs(repo, index, reencode):
             require(tree == grade["tree"], "changed application")
             upstream, _ = case.judge_files(repo)
             equivalent = target_body(module, target["symbol"]) == target_body(upstream, target["symbol"])
-        slots[row["slot"]["id"]] = dict(target_selected=same, same_target_ast=equivalent)
+        detail = dict(target_selected=same, same_target_ast=equivalent)
+        # Distinguish a change in what the model wrote from an acceptance-policy change.
+        if row["arm"] == "A" and same and not patch:
+            for event in row["events"]:
+                if event["stage"] == "edit" and "turn" in event:
+                    try:
+                        translated, _ = patch_v3.replay_legacy(
+                            task.files[task.target], choice, event["turn"]["response"])
+                    except ValueError:
+                        detail["translated"] = "not_renderable"
+                    else:
+                        detail["translated"] = digest(translated)
+                        detail["identical_to_b"] = digest(translated) == modern[case.key]
+        slots[row["slot"]["id"]] = detail
     for case, row, _ in jobs:
         route = "hybrid" if row["arm"] == "A" else "fused"
         chosen = [dict(path=x["path"], symbol=x["symbol"]) for x in row["proposal"]["matches"]]
