@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "model_commit": "9cdf0f2061b0c1f1ccc3fe5d26067d10cfcd7e72",
+  "review_commit": "8032b00f9767c2546b058d37149a6122648abed5",
+  "max_requests": 4,
+  "max_estimated_micro_usd": 13120,
+  "proposal_status": "accepted",
+  "proposal_elapsed_ms": 16923,
+  "case": "refund_east",
+  "model": "gpt-5.4-nano-2026-03-17",
+  "mode": "live",
+  "candidate_digest": "60d3f45d474fc1b5952668eeda7d3ef5c27f338ad3cf8baed1b0bbfb5393096d",
+  "patch_sha256": "d42b309acb0b39b04dc1fc003d6ce7a54e672e6d52a2f0368f902d0c088e53e4",
+  "actions": [
+    "search",
+    "read",
+    "propose"
+  ],
+  "ranks": [
+    1
+  ],
+  "policy": "src/refunds.py",
+  "live_attempts": 3,
+  "usage": {
+    "prompt_tokens": 1338,
+    "completion_tokens": 281,
+    "total_tokens": 1619
+  },
+  "estimated_micro_usd": 620,
+  "provider_ms": 8666,
+  "billed_cost": null,
+  "mcp_receipts": 2,
+  "status": "pending_review",
+  "steps": [
+    {
+      "action": "search",
+      "provider_ms": 2569,
+      "estimated_micro_usd": 92,
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 12,
+        "total_tokens": 396
+      }
+    },
+    {
+      "action": "read",
+      "provider_ms": 2772,
+      "estimated_micro_usd": 104,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 16,
+        "total_tokens": 436
+      },
+      "rank": 1
+    },
+    {
+      "action": "propose",
+      "provider_ms": 3325,
+      "estimated_micro_usd": 424,
+      "usage": {
+        "prompt_tokens": 534,
+        "completion_tokens": 253,
+        "total_tokens": 787
+      }
+    }
+  ],
+  "before": {
+    "development": {
+      "status": "failed",
+      "total": 4,
+      "matched": 2,
+      "suite_sha256": "65659036ba535aafe18695cc57892dfe0d6fdb0051e877b7968f49663d6b9786"
+    },
+    "independent": {
+      "status": "failed",
+      "total": 6,
+      "matched": 4,
+      "suite_sha256": "a4dbd4a146d7f9945fc3ea6388fedc537f82c2d718320b5736d907a635faa552"
+    }
+  },
+  "edit_dispatches": 0,
+  "test_dispatches": 0,
+  "development": null,
+  "independent": null
+}
