@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>三道真实缺陷的修复轨迹 · AetherOS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e48;--dim:#506477;--a:#2c5bb1;--b:#006d61;--rule:#cbd6dd;--warn:#a1431e;--paper:#fffeFA}
+body{margin:0;color:var(--ink);background:#f4f4ee;font:15px/1.66 "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,92%);margin:auto;padding-bottom:42px}
+header,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--ink)}
+.brand{font:bold 23px Georgia,serif;display:flex;align-items:center;gap:9px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Noto Serif CJK SC",serif;line-height:1.42}
+h1{font-size:clamp(24px,3.6vw,43px);letter-spacing:-.025em;margin:28px 0 6px}
+h2{font-size:clamp(19px,2.6vw,26px)}h3{font-size:17px;color:var(--tone)}
+small,.note,footer{color:var(--dim);font-size:13px}
+.summary,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.summary{margin:26px 0 12px}.arm{border-top:3px solid var(--tone);padding:13px 0}
+.a{--tone:var(--a)}.b{--tone:var(--b)}
+strong{font-size:32px;line-height:1.2;font-family:Georgia,serif;color:var(--tone)}
+button{color:inherit;font:inherit;cursor:pointer;border:none;background:transparent}
+button:hover{background:#edf1f3}button:focus-visible,summary:focus-visible{outline:3px solid #d5852b;outline-offset:1px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+nav button{flex:auto;border-radius:6px 6px 0 0;padding:12px;font-weight:650;background:#e2e7e8}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+section{margin:18px 0}
+article{background:var(--paper);padding:26px;border:1px solid var(--rule);border-radius:0 0 8px 8px}
+#description{margin-top:7px;max-width:76ch}
+#control{padding:9px 13px;margin:16px 0 21px;background:#edf1f2;font-size:14px}
+.fail{color:var(--warn)}.ok{color:#006448}
+.path{overflow-wrap:anywhere;font:13px/1.55 monospace;margin:12px 0}
+.track{list-style:none;margin:18px 0;padding:0}
+li{position:relative;padding:0 0 17px 21px;border-left:2px solid var(--rule);margin-left:5px;overflow-wrap:anywhere}
+li:last-child{border-color:transparent;padding-bottom:0}
+li:before{content:'';position:absolute;left:-6px;top:8px;border-radius:50%;height:10px;width:10px;background:var(--tone)}
+li .flex{gap:3px;margin-bottom:2px}li b{font-size:14px}
+details{margin-top:5px;font-size:14px}
+summary{cursor:pointer;color:var(--tone)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f4;font:12px/1.6 "Noto Sans Mono",monospace;padding:8px;margin:4px 0}
+pre.minus{background:#ffede6}pre.plus{background:#e3f5ec}
+.verdict{padding:10px 0;border-top:1px solid var(--rule)}
+.strip{display:flex;gap:2px}
+.strip button{border-radius:4px;padding:4px 13px;font-size:14px}
+.strip button[aria-pressed=true]{background:var(--ink);color:white}
+#graph{margin:16px 0 12px}.barrow{display:grid;align-items:center;grid-template-columns:88px 1fr;gap:16px;margin-bottom:15px}
+.line{display:flex;align-items:center;gap:10px;color:var(--tone);font-size:13px;font-weight:600}
+.line span{min-width:74px;text-align:right}.bar{flex:auto;height:11px;background:#e3e7e7}
+.bar i{display:block;background:var(--tone);height:100%}
+#costs{margin:32px 0}footer{padding-top:14px;border-top:1px solid var(--rule)}
+@media(max-width:740px){
+ body{font-size:14px}header{padding:16px 0}.brand{font-size:19px}h1{margin-top:20px}
+ .summary{gap:12px;margin:18px 0 8px}.summary .flex{gap:2px;align-items:baseline}
+ .summary h3{width:100%}.arm h3{font-size:15px}.arm small{font-size:12px}
+ .pair{display:block}.pair .arm+.arm{margin-top:15px}article{padding:14px}
+ nav{flex-wrap:nowrap;gap:2px}nav button{padding:10px 4px;font-size:13px}nav b{display:block}
+ #control{font-size:13px}strong{font-size:27px}.barrow{grid-template-columns:55px 1fr;gap:6px}
+ .strip button{padding:4px 8px}.line{gap:6px}.line span{min-width:65px}
+}
+</style></head><body><main>
+<header><div class="brand"><svg width="34" height="29" viewBox="0 0 38 32" fill="none" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"><path d="M3 27 15 5 27 27" stroke="#2759af"/><path d="M15 27 27 5 35 20" stroke="#00756a"/></svg>AetherOS</div><small>R4-07　2026.12.22</small></header>
+<h1>三道真实缺陷的修复轨迹</h1>
+<p id="opening"></p><div class="summary" id="summary"></div>
+<p class="note">A 用 BM25 排序，选择后可编辑一次。B 融合词项、字符向量与函数结构，可通过 MCP 读取两处证据，并对被拒的编辑纠正一次。</p>
+<section><nav id="tabs" aria-label="选择缺陷"></nav>
+<article aria-live="polite">
+<div class="flex"><h2 id="name"></h2><small id="origin"></small></div>
+<p id="description"></p><div id="control"></div>
+<div class="pair" id="trace"></div></article></section>
+<section id="costs"><div class="flex"><h2>每题的资源消耗</h2>
+<div class="strip"><button data-mode="tokens">Token</button><button data-mode="time">耗时</button><button data-mode="calls">调用</button></div></div>
+<div id="graph"></div><p id="axis" class="note"></p></section>
+<footer>仅用本地 Qwen3 8B，付费 API 调用 0 次。N1、N2 的缺陷类型在开发时已知，N3 由另一位评测者独立挑选。N1、N3 使用自建回归与独立检查，N2 使用上游单个测试文件与独立检查。依赖桩只覆盖目标模块，未启动完整 ComfyUI 应用。</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const fmt=n=>n==null?"—":n.toLocaleString("zh-CN"),sec=ms=>ms==null?"—":(ms/1000).toFixed(2)+" 秒";
+const tasks=[
+ ["节点替换","缺少字段时保留元数据","工作流中有些条目只有元数据。替换节点时应跳过这些条目，并继续更新有效节点和连接。"],
+ ["数字转换","大整数转换丢失精度","超过浮点精确范围的整数，无论以数字还是字符串传入，都要保留精确整数值。小数、科学计数法和布尔值仍需正确转换。"],
+ ["嵌套合并","多层配置的覆盖顺序","合并两组设置时，标量采用后者，列表按原顺序拼接。每一层都应遵循相同顺序，同时保留原有的复制与原地更新行为。"]
+];
+const name={A:"固定检索",B:"混合检索 Agent"};
+const status={passed:"修复通过",unknown:"运行未确认",invalid:"编辑被拒",off_scope:"文件越界",stopped:"主动停止",invalid_rank:"排名无效",invalid_decision:"决策无效",read_limit:"读取达限",no_matches:"未命中",apply_failed:"应用失败",regression_failed:"回归未过",independent_failed:"独立检查未过",native_failed:"上游测试未过",recheck_failed:"复验未过"};
+const stage={pick:"选择函数",read:"MCP 读取",inspect:"判断证据",edit:"首次编辑",correct:"编辑纠错"};
+function el(tag,text,cls=""){const n=document.createElement(tag);if(text!=null)n.textContent=text;n.className=cls;return n}
+function scores(s){return s.map(x=>({native:"上游",regression:"回归",independent:"独立"}[x.suite])+" "+x.matched+"/"+x.total).join("　")}
+const groups=data.summary.arms;
+$("opening").textContent="两种策略各尝试三题。双方均有测试结论的题目共 "+data.summary.valid_pairs+" 道。样本仅来自 ComfyUI，不能据此推断在其他项目中的效果。";
+for(const arm of ["A","B"]){
+ const block=el("div",null,"arm "+arm.toLowerCase()),line=el("div",null,"flex"),a=groups[arm];
+ line.append(el("h3",arm+"　"+name[arm]),el("strong",a.passed+"/3"));
+ block.append(line,el("small",a.confirmed+" 次已确认调用　"+(a.complete?"":"至少 ")+fmt(a.known_tokens)+" Token　"+sec(a.elapsed_ms)));$("summary").append(block);
+}
+function trace(arm,item){
+ const {stat:s,events,decision:d}=item,block=el("div",null,"arm "+arm.toLowerCase());
+ const head=el("div",null,"flex");head.append(el("h3",arm+"　"+name[arm]),el("b",status[s.status],s.status==="passed"?"ok":"fail"));block.append(head);
+ const choices=el("details");choices.append(el("summary","候选函数与排名"));
+ for(const [i,c] of d.matches.entries())choices.append(el("p",(i+1)+"　"+c.symbol+" · "+c.path+" L"+c.start+"–"+c.end,"path"));
+ block.append(choices);
+ const track=el("ol",null,"track");let read=0,refused=0;
+ for(const event of events){
+  const step=el("li"),title=el("div",null,"flex"),t=event.turn,m=t?t.metrics:event.error;
+  title.append(el("b",stage[event.stage]),el("small",m?fmt(m.usage?.total_tokens)+" Token · "+sec(m.provider_ms):event.proof.length+" 次工具调用"));
+  step.append(title);
+  if(event.error)step.append(el("p",event.error.category,"fail"));
+  else if(event.stage==="read")step.append(el("span",d.matches[d.reads[read++]-1].symbol,"path"));
+  else{
+   const r=JSON.parse(t.response),c=d.matches[Number(r.rank)-1];
+   if(r.action==="read")step.append(el("p",c?c.symbol+" · L"+c.start+"–"+c.end:"未选中","path"));
+   if(r.reason)step.append(el("p",r.reason,"note"));
+   if(r.before){
+    const details=el("details");details.append(el("summary","查看模型的替换建议"),el("pre",r.before,"minus"),el("pre",r.replacement,"plus"));step.append(details);
+   }
+  }
+  if(["edit","correct"].includes(event.stage)&&d.refusals[refused])step.append(el("small","宿主拒绝　"+d.refusals[refused++],"fail"));
+  track.append(step);
+ }
+ block.append(track);
+ const note=el("div",null,"verdict");
+ note.append(el("b",item.after.length?scores(item.after):"没有候选进入测试"));
+ if(item.clean.length)note.append(el("p","重建复验　"+scores(item.clean),"note"));
+ note.append(el("p","提案 "+sec(s.elapsed_ms)+"　测试 "+(item.after.length?sec(s.test_ms):"未运行"),"note"));
+ block.append(note);return block;
+}
+function select(i){
+ const c=data.cases[i];
+ for(const [j,b] of [...$("tabs").children].entries())b.setAttribute("aria-pressed",i===j);
+ $("name").textContent=tasks[i][1];$("origin").textContent="ComfyUI #"+c.pr+"　"+(i===2?"独立盲选":"新增历史题");
+ $("description").textContent=tasks[i][2];
+ $("control").textContent="父版本　"+scores(c.controls.parent)+"　→　上游修复　"+scores(c.controls.fixed);
+ $("trace").replaceChildren(trace("A",c.arms.A),trace("B",c.arms.B));
+}
+for(const [i,c] of data.cases.entries()){
+ const b=el("button",c.key+"　");b.append(el("b",tasks[i][0]));b.onclick=()=>select(i);$("tabs").append(b)
+}
+function graph(mode){
+ const val=s=>mode==="tokens"?s.usage.total_tokens:mode==="time"?s.elapsed_ms:s.confirmed;
+ const max=Math.max(1,...data.cases.flatMap(c=>Object.values(c.arms).map(r=>val(r.stat))));
+ $("graph").replaceChildren();
+ for(const [i,c] of data.cases.entries()){
+  const row=el("div",null,"barrow"),lines=el("div");row.append(el("b",tasks[i][0]),lines);
+  for(const arm of ["A","B"]){
+   const s=c.arms[arm].stat,n=val(s),line=el("div",null,"line "+arm.toLowerCase()),bar=el("div",null,"bar"),fill=el("i");
+   fill.style.width=(100*(n||0)/max)+"%";bar.append(fill);line.append(el("b",arm),bar,el("span",mode==="time"?sec(n):fmt(n)));lines.append(line)
+  }
+  $("graph").append(row)
+ }
+ $("axis").textContent=({time:"提案用时包含模型启动和取证，测试用时另计。",tokens:"仅累计有可信计量的输入与输出 Token。",calls:"仅统计有用量回执的本地模型调用，不含 MCP 工具操作。"}[mode])+"各题使用相同刻度。";
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode))
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>graph(b.dataset.mode));
+select(0);graph("tokens");
+</script></body></html>
