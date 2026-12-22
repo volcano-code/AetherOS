@@ -1,0 +1,41 @@
+{
+  "response": "{\n  \"action\": \"edit\",\n  \"before\": \"    return f\\\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\\\"\",\n  \"replacement\": \"    return f\\\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\\\" if whole_number >= 0 else f\\\"-{abs(whole_number):.0f} {abs(numerator):.0f}/{denominator:.0f}\\\"\"\n}",
+  "metrics": {
+    "provider_attempts": 1,
+    "live_attempts": 0,
+    "provider_ms": 30766,
+    "usage": {
+      "prompt_tokens": 401,
+      "completion_tokens": 104,
+      "total_tokens": 505
+    },
+    "usage_source": "ollama",
+    "local_inference": {
+      "timings_ns": {
+        "total_duration": 24681092244,
+        "load_duration": 1453597184,
+        "prompt_eval_duration": 7873027114,
+        "eval_duration": 15146034616
+      },
+      "ollama_version": "0.13.4",
+      "elapsed_ns": 24681819785,
+      "response_sha256": "1a398b140c59f17f90e87576a0c0f4d8df5c801403ef119676d84bc6bc2148f6"
+    },
+    "estimated_micro_usd": null,
+    "price_basis": null,
+    "billed_cost": null
+  },
+  "runtime": {
+    "termination_confirmed": true,
+    "cleanup_confirmed": true,
+    "session_sha256": "c16f95452f1535dac6cff7e3eeb188260aab3bf1a43374871a9612c102d9d3f2",
+    "python": "3.14.9",
+    "requests": 1,
+    "denied_metadata": 7,
+    "plugins": 78,
+    "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+    "stdout_bytes": 865,
+    "stderr_bytes": 0
+  },
+  "prompt_sha256": "da2379d0d451f1c5ed5b889858aea7515c2160fb3d605a3727a6e56234a5ac9f"
+}

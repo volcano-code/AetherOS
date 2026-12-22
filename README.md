@@ -21,6 +21,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-05 · 五题实验协议与单文件修复试点](docs/evidence/r4-05/README.md) ·
+[离线复算脚本](docs/evidence/r4-05/replay.py) ·
 [R4-04 · 六题准入表、错误对照与断网复验](docs/evidence/r4-04/README.md) ·
 [自主定位与缺证停止实测](docs/evidence/r4-04/locate/README.md) ·
 [R4-03 · 两个开源仓库的三次历史修复](docs/evidence/r4-03/README.md) ·
@@ -29,6 +31,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 [OpenAI 接入与退款 Agent 联调](docs/evidence/r4-openai/README.md) ·
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
+
+R4-05 已冻结 **五道真实缺陷 × 两种取证策略**，正式评测尚未启动。先用单独的 humanize #320 做端到端试点。初版两组都找对函数，又都原样复制了代码，宿主拒绝无效改动。调整通用编辑提示和字段顺序后，两组独立生成了相同的修复。经脚本审批，原生测试 20/20、独立检查 12/12，重新应用到新副本后结果一致。固定检索用 2 次本地推理，自主取证用 4 次。可运行 `python -IB docs/evidence/r4-05/replay.py` 复算。
 
 R4-04 在 humanize、python-dotenv 和 Click 的六道历史缺陷上复现了父版本失败与上游修复通过。**5/6 满足单文件准入条件**，Click #3328 留作多文件对照。六份刻意构造的近似错误补丁均通过所选上游测试，独立检查逐一识别出错误。另用 humanize #320 做只读试点，本地 Qwen3 8B 自行搜索、按排名读取并定位到 `number.py` 的 `fractional`，移除目标后主动停止。六题的模型修复对照尚未运行。
 

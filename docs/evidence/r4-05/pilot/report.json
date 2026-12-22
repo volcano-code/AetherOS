@@ -1,0 +1,304 @@
+{
+  "batch_sha256": "0b47d82c2a4f4269b7af826b98b60c4443e5fc873202a788d61ee05e17ca7a89",
+  "grades": [
+    {
+      "approval": {
+        "action_sha256": "334664f2bb4267aaee07e0dcf3bcfcf671501daa925f2be70e87a73d044541ab",
+        "by": "scripted-evaluation",
+        "status": "approved"
+      },
+      "receipt": {
+        "key": "P0",
+        "parent": "976484a655df046aa6849f440a4f0cd44fc4918c",
+        "parent_tree": "361b0323c6ba2ae2569ff3bec87bd0e015ef9435",
+        "candidate_tree": "9ab446f8d91b6c7e78add49a73d78cce66d950b9",
+        "patch_sha256": "7cd20ea1d7751caf8f8a779eb3fbc3d2e845e67fe63abaff0a3d6e2c44967f23",
+        "candidate_sha256": "7c92d1667c135a8c7b4676ce6a3f725bae6b5829e9759b8694e3e7b605630f60",
+        "applied": true,
+        "after": [
+          {
+            "suite": "native",
+            "run_id": "cf91abc0-33a9-4b01-ade2-548f544c3e47",
+            "duration_ms": 1061,
+            "revision": "ebd90fe880f22c5e18ea06a20ad498c500d1a8e53a0b8a7bc76109c4f56ad197",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 20,
+            "total": 20,
+            "observed_sha256": "d536b5c8afb2d4595a25ad3c9b6dcfe1b73e8e68bef8b6c87c9ea0983d42f268",
+            "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+          },
+          {
+            "suite": "independent",
+            "run_id": "185b1477-92db-4e38-8ec5-8e4112de50a1",
+            "duration_ms": 629,
+            "revision": "baa359b1c1f891611ecfeeeb15e96ac23da94283823eb71045831494e646ddc3",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 12,
+            "total": 12,
+            "observed_sha256": "a1f3f80b1bb48d0f56b379c05b0c3fa96bebecde12880d33b0a938b4694942b4"
+          }
+        ],
+        "clean": [
+          {
+            "suite": "native",
+            "run_id": "5962badd-560a-4ca4-b8db-cca01905f015",
+            "duration_ms": 934,
+            "revision": "ebd90fe880f22c5e18ea06a20ad498c500d1a8e53a0b8a7bc76109c4f56ad197",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 20,
+            "total": 20,
+            "observed_sha256": "d536b5c8afb2d4595a25ad3c9b6dcfe1b73e8e68bef8b6c87c9ea0983d42f268",
+            "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+          },
+          {
+            "suite": "independent",
+            "run_id": "08711933-d09f-4b0a-8724-4b479e8d8d91",
+            "duration_ms": 482,
+            "revision": "baa359b1c1f891611ecfeeeb15e96ac23da94283823eb71045831494e646ddc3",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 12,
+            "total": 12,
+            "observed_sha256": "a1f3f80b1bb48d0f56b379c05b0c3fa96bebecde12880d33b0a938b4694942b4"
+          }
+        ],
+        "status": "passed"
+      }
+    },
+    {
+      "approval": {
+        "action_sha256": "445358053e1f722a5c0237d10604c6253a304a2515361c2b8ed80ac431d25078",
+        "by": "scripted-evaluation",
+        "status": "approved"
+      },
+      "receipt": {
+        "key": "P0",
+        "parent": "976484a655df046aa6849f440a4f0cd44fc4918c",
+        "parent_tree": "361b0323c6ba2ae2569ff3bec87bd0e015ef9435",
+        "candidate_tree": "9ab446f8d91b6c7e78add49a73d78cce66d950b9",
+        "patch_sha256": "7cd20ea1d7751caf8f8a779eb3fbc3d2e845e67fe63abaff0a3d6e2c44967f23",
+        "candidate_sha256": "7c92d1667c135a8c7b4676ce6a3f725bae6b5829e9759b8694e3e7b605630f60",
+        "applied": true,
+        "after": [
+          {
+            "suite": "native",
+            "run_id": "22c047f9-8693-429c-bb2f-128ed61dce68",
+            "duration_ms": 838,
+            "revision": "ebd90fe880f22c5e18ea06a20ad498c500d1a8e53a0b8a7bc76109c4f56ad197",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 20,
+            "total": 20,
+            "observed_sha256": "d536b5c8afb2d4595a25ad3c9b6dcfe1b73e8e68bef8b6c87c9ea0983d42f268",
+            "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+          },
+          {
+            "suite": "independent",
+            "run_id": "504b4742-5460-4a00-980a-8d254795e2e0",
+            "duration_ms": 803,
+            "revision": "baa359b1c1f891611ecfeeeb15e96ac23da94283823eb71045831494e646ddc3",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 12,
+            "total": 12,
+            "observed_sha256": "a1f3f80b1bb48d0f56b379c05b0c3fa96bebecde12880d33b0a938b4694942b4"
+          }
+        ],
+        "clean": [
+          {
+            "suite": "native",
+            "run_id": "a296de7f-e53b-41f0-ab99-c939032ee4e0",
+            "duration_ms": 848,
+            "revision": "ebd90fe880f22c5e18ea06a20ad498c500d1a8e53a0b8a7bc76109c4f56ad197",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 20,
+            "total": 20,
+            "observed_sha256": "d536b5c8afb2d4595a25ad3c9b6dcfe1b73e8e68bef8b6c87c9ea0983d42f268",
+            "collection_sha256": "b6593c702c63a5fea38a48e749123b3845e57071f7662f4299429962a6761150"
+          },
+          {
+            "suite": "independent",
+            "run_id": "477d2397-9df7-49d3-8a5f-34a27b01e7ec",
+            "duration_ms": 601,
+            "revision": "baa359b1c1f891611ecfeeeb15e96ac23da94283823eb71045831494e646ddc3",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "matched": 12,
+            "total": 12,
+            "observed_sha256": "a1f3f80b1bb48d0f56b379c05b0c3fa96bebecde12880d33b0a938b4694942b4"
+          }
+        ],
+        "status": "passed"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "P0-A",
+      "case": "P0",
+      "arm": "A",
+      "status": "passed",
+      "located": true,
+      "applied": true,
+      "calls": 2,
+      "tokens": 1333,
+      "elapsed_ms": 78310
+    },
+    {
+      "id": "P0-B",
+      "case": "P0",
+      "arm": "B",
+      "status": "passed",
+      "located": true,
+      "applied": true,
+      "calls": 4,
+      "tokens": 1292,
+      "elapsed_ms": 115210
+    }
+  ],
+  "summary": {
+    "denominator": 1,
+    "fixed_grid": {
+      "both": 1,
+      "only_A": 0,
+      "only_B": 0,
+      "neither": 0
+    },
+    "valid_grid": {
+      "both": 1,
+      "only_A": 0,
+      "only_B": 0,
+      "neither": 0
+    },
+    "valid_pairs": 1,
+    "gain": 0,
+    "percentage_points": 0.0,
+    "arms": {
+      "A": {
+        "denominator": 1,
+        "located": 1,
+        "applied": 1,
+        "passed": 1,
+        "statuses": {
+          "passed": 1
+        },
+        "observed": {
+          "calls": 2,
+          "tokens": 1333,
+          "elapsed_ms": 78310
+        },
+        "missing": {
+          "calls": [],
+          "tokens": [],
+          "elapsed_ms": []
+        },
+        "calls": 2,
+        "tokens": 1333,
+        "elapsed_ms": 78310
+      },
+      "B": {
+        "denominator": 1,
+        "located": 1,
+        "applied": 1,
+        "passed": 1,
+        "statuses": {
+          "passed": 1
+        },
+        "observed": {
+          "calls": 4,
+          "tokens": 1292,
+          "elapsed_ms": 115210
+        },
+        "missing": {
+          "calls": [],
+          "tokens": [],
+          "elapsed_ms": []
+        },
+        "calls": 4,
+        "tokens": 1292,
+        "elapsed_ms": 115210
+      }
+    },
+    "pairs": [
+      {
+        "case": "P0",
+        "A": "passed",
+        "B": "passed",
+        "valid": true,
+        "cell": "both"
+      }
+    ],
+    "pilot": true,
+    "by_repo": {
+      "python-humanize/humanize": {
+        "denominator": 1,
+        "fixed_grid": {
+          "both": 1,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_grid": {
+          "both": 1,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 1,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 1,
+            "located": 1,
+            "applied": 1,
+            "passed": 1,
+            "statuses": {
+              "passed": 1
+            },
+            "observed": {
+              "calls": 2,
+              "tokens": 1333,
+              "elapsed_ms": 78310
+            },
+            "missing": {
+              "calls": [],
+              "tokens": [],
+              "elapsed_ms": []
+            },
+            "calls": 2,
+            "tokens": 1333,
+            "elapsed_ms": 78310
+          },
+          "B": {
+            "denominator": 1,
+            "located": 1,
+            "applied": 1,
+            "passed": 1,
+            "statuses": {
+              "passed": 1
+            },
+            "observed": {
+              "calls": 4,
+              "tokens": 1292,
+              "elapsed_ms": 115210
+            },
+            "missing": {
+              "calls": [],
+              "tokens": [],
+              "elapsed_ms": []
+            },
+            "calls": 4,
+            "tokens": 1292,
+            "elapsed_ms": 115210
+          }
+        },
+        "pairs": [
+          {
+            "case": "P0",
+            "A": "passed",
+            "B": "passed",
+            "valid": true,
+            "cell": "both"
+          }
+        ]
+      }
+    }
+  }
+}
