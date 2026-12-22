@@ -1,0 +1,1787 @@
+{
+  "plan_sha256": "bb10982f18ba5e2ff5c2f5b3a3b51a13b63f00e5e438309ffa348d4ebfd655ed",
+  "rows": [
+    {
+      "slot": {
+        "id": "P1-A",
+        "case": "P1",
+        "arm": "A"
+      },
+      "arm": "A",
+      "index": null,
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "e6909377666264830ae3fd9ff66ae95d3a7a338be26471be18addcc823c1c8b8",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 23025,
+              "usage": {
+                "prompt_tokens": 249,
+                "completion_tokens": 10,
+                "total_tokens": 259
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 14363180227,
+                  "load_duration": 5847911127,
+                  "prompt_eval_duration": 6612010682,
+                  "eval_duration": 1635419098
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 14364963428,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "f372e11cc3495ce80d9d7cbb40fcff455b8f52c8ceee0e013fa228e10411e85f",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "7155f0c9396965117756079d5507ee652ecd6de1d648e992757a148a7f0fe543"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "5ddf8b1c294d44a72753e2b087de74f9e09d351c325729be4dbb0c6e4213f433",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "408c2457121b3f14e738963b7e0d31cc01f6bf848648994afcdbd43acd3c4264",
+              "result_sha256": "2f0bee36db74f4dd7946b1f58aca85d5e681eb2247b7210eda2b93bdf014c0d8",
+              "receipt": {
+                "effect_id": "bcf31eb1-a8f6-4450-9406-e9a9e178950c",
+                "action_sha256": "sha256:d61e6c9204525c920fd33029c7faa8c507b6329836b929e05bcd4d286550efcb",
+                "elapsed_ns": 27196212
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "fc55034b17f3458e4a6e53bf44c9ed524d7226ac3a50dd4a57a1005882084458",
+              "result_sha256": "35f46e300b95df88925030c87a211dcfddedd452bd37ea69674b42dd550bbf9f",
+              "receipt": {
+                "effect_id": "225f19f5-b834-4f6f-a4c6-1032a3851b58",
+                "action_sha256": "sha256:9568a2149888a2f653feb9ebcd4c2dd967d6d54b2c7942276f021bf1663b2da3",
+                "elapsed_ns": 911761
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "b937ba620996f59bde9014da197ddf8856e4fdc0b9751dad2c49daf25dd20a7d",
+              "result_sha256": "a852c4386ba5f705ef146f0d22ecfaffdb66ec4b0e06c3b9fc2595091ba37c87",
+              "receipt": {
+                "effect_id": "88653514-727b-428c-b307-9f45d1faa339",
+                "action_sha256": "sha256:b5355086551b631821e7d63368f4c073f7c54fade32821cb24b49ae7c8defdb8",
+                "elapsed_ns": 1050717
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "0090f777c5caf674a564003969d3d5b5fb8ea71883fbbacf3e4e89c8d02878e4",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"Missing branch in y loop may cause skipped rows when overlap is high.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 34964,
+              "usage": {
+                "prompt_tokens": 545,
+                "completion_tokens": 27,
+                "total_tokens": 572
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 25338802614,
+                  "load_duration": 1758122158,
+                  "prompt_eval_duration": 15903453835,
+                  "eval_duration": 7530745385
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 25341033217,
+                "done_reason": "stop",
+                "response_sha256": "562d6cca15c03fc9f14589662d70a9b1f539be073694352c70d8d4876df1a90d"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "7a37b93014bf3a3098c25a7bf4c707825e4b95853ff37a49bedc9503e5bd55af",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 668,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "4f6dad51f256029f8589ab35a1b7dd11d65909de89dddb480e892fd2ba0a8bf9"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "f08e0263930478c1061161de6ccd8c67264c7c53a8317b6b200c776e08b8c206",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        stride_x = round(max(tile_width * 0.25, tile_width - overlap))\\n        stride_y = round(max(tile_width * 0.25, tile_height - overlap))\",\n  \"replacement\": \"        stride_x = round(max(tile_width * 0.25, tile_width - overlap))\\n        stride_y = round(max(tile_height * 0.25, tile_height - overlap))\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 52132,
+              "usage": {
+                "prompt_tokens": 532,
+                "completion_tokens": 105,
+                "total_tokens": 637
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 41782235562,
+                  "load_duration": 2720451801,
+                  "prompt_eval_duration": 14648340271,
+                  "eval_duration": 24122577526
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 41794383429,
+                "done_reason": "stop",
+                "response_sha256": "a2e19a9c14a442e354f66571232cf92b741026033cf4f74c4adf92c980771ea2"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "79b0498c5f22577b589fbc7e7b374a5e92ae24ca22c3f65e438e6a13620f9c1d",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 911,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "21cd71e0a8770e444fde8206ed087b1fc2d9a7759247b4dfc09a07e890d0b30f"
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "7ac434ee17cf3209cc1d5f89238d6296806451316f1b5d5a006da41b0e541ab7",
+          "turn": {
+            "response": "{\n  \"action\": \"edit\",\n  \"before\": \"        stride_x = round(max(tile_width * 0.25, tile_width - overlap))\\n        stride_y = round(max(tile_width * 0.25, tile_height - overlap))\",\n  \"replacement\": \"        stride_x = round(max(tile_width * 0.25, tile_width - overlap))\\n        stride_y = round(max(tile_height * 0.25, tile_height - overlap))\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 60792,
+              "usage": {
+                "prompt_tokens": 649,
+                "completion_tokens": 105,
+                "total_tokens": 754
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 49271839666,
+                  "load_duration": 2933737838,
+                  "prompt_eval_duration": 19244618604,
+                  "eval_duration": 26809752722
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 49272931512,
+                "done_reason": "stop",
+                "response_sha256": "a2e19a9c14a442e354f66571232cf92b741026033cf4f74c4adf92c980771ea2"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "39302d9363915de021f4a67e69458665c5f6e17239a0e8a4a79a744273946a55",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 911,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "1fc355a89eb1f84890c0f67110fe3a9ec8c9f48478ada8ae7401c6c263460dfa"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.get_grid_coords",
+            "function_start": 716,
+            "start": 716,
+            "end": 741,
+            "sha256": "21fbaccad3b15ed2ab24b9288ad54949283f650d6a655502d2712b1e526b1568",
+            "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.define_schema",
+            "function_start": 697,
+            "start": 697,
+            "end": 713,
+            "sha256": "875331a8096265a62ca5e98338a4ef86c9034f66c78cdc14c0bbb64e41128761",
+            "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.execute",
+            "function_start": 744,
+            "start": 744,
+            "end": 753,
+            "sha256": "816a1776c3787b665da4e85750c1dc8b14c57967c73afb50c88b52206291c019",
+            "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_images.py",
+          "symbol": "SplitImageToTileList.get_grid_coords",
+          "function_start": 716,
+          "start": 716,
+          "end": 741,
+          "sha256": "21fbaccad3b15ed2ab24b9288ad54949283f650d6a655502d2712b1e526b1568",
+          "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+        },
+        "refusals": [
+          "protected_effect",
+          "protected_effect"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 207566
+    },
+    {
+      "slot": {
+        "id": "P1-B",
+        "case": "P1",
+        "arm": "B"
+      },
+      "arm": "B",
+      "index": {
+        "cosines": [
+          452578013,
+          408507416,
+          406156890,
+          377647084,
+          376944397,
+          471536187,
+          364612245,
+          351746784,
+          528117961,
+          463064937,
+          452349060,
+          518423362,
+          438677203,
+          389467749,
+          416635325,
+          419894043,
+          383676376,
+          410200606,
+          369524227,
+          460158027,
+          450495999,
+          425666448,
+          349028897,
+          394378954,
+          415657557,
+          388943492,
+          384026350,
+          413174975,
+          352575239,
+          378677994,
+          498824908,
+          499863413,
+          474674546,
+          507450180,
+          426499059,
+          442489356,
+          516416291,
+          482103947,
+          466259096,
+          444896138,
+          462027321,
+          446722748,
+          447000895,
+          382379507,
+          444331492,
+          375708941,
+          537694285,
+          534937322,
+          538726856,
+          547528227,
+          430677028,
+          423253510,
+          504178400,
+          511902730,
+          518425289,
+          515973791,
+          500535360,
+          516174513,
+          490943229,
+          515406184,
+          635329793,
+          672829494,
+          661820438,
+          589705800,
+          576818867,
+          479260086,
+          540485213,
+          310412859,
+          455387499,
+          416777033,
+          479177131,
+          468482575,
+          409330447,
+          438255526,
+          440664078,
+          473602230,
+          445259831,
+          445902553,
+          453628704,
+          410177241,
+          399982212,
+          379991816,
+          448956293,
+          428876133,
+          425352733,
+          421732456,
+          407288689,
+          376083299,
+          434234072,
+          423263894,
+          432661359,
+          373381782,
+          403734379,
+          352841160,
+          419614291
+        ],
+        "vectors_sha256": "049ae869855d18260eb76f01be27f6d7d8d7349667f333a4fa5d5954a42bfe13",
+        "encode_ms": 32254,
+        "version": "0.13.4",
+        "calls": 13,
+        "input_sha256": "b821165f5fcc62558e84cb32f9abdca80af858820062097bfd66b770bdb39c6f",
+        "binding_sha256": "d9d643c09c67ffeb75ba3164df8d28ca5efe74d2f3922bf93bb91ea49f4e583e",
+        "elapsed_ms": 37799,
+        "sha256": "f52a4dfa4259a2d42bd4f81926dd58a0e13e93f755a1277f3bd7378b8eb47a1c"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "e6909377666264830ae3fd9ff66ae95d3a7a338be26471be18addcc823c1c8b8",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 32334,
+              "usage": {
+                "prompt_tokens": 249,
+                "completion_tokens": 10,
+                "total_tokens": 259
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 18327485234,
+                  "load_duration": 9577040055,
+                  "prompt_eval_duration": 6541391310,
+                  "eval_duration": 2038957522
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 18342024440,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "6793fc8aefff52abb76fdfac9da4808279d352aee103b423426c71d742eb0034",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "7155f0c9396965117756079d5507ee652ecd6de1d648e992757a148a7f0fe543"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "5ddf8b1c294d44a72753e2b087de74f9e09d351c325729be4dbb0c6e4213f433",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "408c2457121b3f14e738963b7e0d31cc01f6bf848648994afcdbd43acd3c4264",
+              "result_sha256": "2f0bee36db74f4dd7946b1f58aca85d5e681eb2247b7210eda2b93bdf014c0d8",
+              "receipt": {
+                "effect_id": "b5a7e44c-619b-45ce-ade0-1ee39fabfb42",
+                "action_sha256": "sha256:7938afe2aea954b36eaf5f689a28181ed6178d75d33f6f624c049cfb0fa2ba6f",
+                "elapsed_ns": 37201980
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "fc55034b17f3458e4a6e53bf44c9ed524d7226ac3a50dd4a57a1005882084458",
+              "result_sha256": "35f46e300b95df88925030c87a211dcfddedd452bd37ea69674b42dd550bbf9f",
+              "receipt": {
+                "effect_id": "c389cfa2-634c-49bb-b3ce-6355ebf1039c",
+                "action_sha256": "sha256:92c7ec5f447c2705919ca7e072d5c6aa5126754f6542fac69800b7e702cc254c",
+                "elapsed_ns": 1431766
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "b937ba620996f59bde9014da197ddf8856e4fdc0b9751dad2c49daf25dd20a7d",
+              "result_sha256": "a852c4386ba5f705ef146f0d22ecfaffdb66ec4b0e06c3b9fc2595091ba37c87",
+              "receipt": {
+                "effect_id": "ced787ce-5cc3-428f-b91b-47ae0bfcd9fe",
+                "action_sha256": "sha256:0f85b9437f10ec2e431ce080bc1699a343d1574a5ef7c08bdc57cbe99f1f058a",
+                "elapsed_ns": 1139896
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "8894751f7dd5f50fb8f3280cc84e5b500d191853f5b97fb7ecde8fe5f4123733",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"Line 719 uses tile_width instead of tile_height for calculating stride_y, causing incorrect vertical spacing and skipping rows in high overlap scenarios.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 50497,
+              "usage": {
+                "prompt_tokens": 638,
+                "completion_tokens": 42,
+                "total_tokens": 680
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 35665484445,
+                  "load_duration": 7604193286,
+                  "prompt_eval_duration": 16811844362,
+                  "eval_duration": 11039205167
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 35677419208,
+                "done_reason": "stop",
+                "response_sha256": "b9a04977fa9feee47ce7fe961f7a3babca55301742f2226d4836120c28bc767c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "0fc2d45d731210cbe377b2c7e25a69090ac9ab7dde47926a05b04e892d5850e2",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 752,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "6c03a8fe082ddea96af2cbcd824bc645a1929dbaa2b3f3b42c08f98e6b134042"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "79b74d2ff67c98c5745a3a7be69d2e23905211ce4cf9b992e7435cfa575b2864",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"719\",\"replacement\":\"        stride_y = round(max(tile_height * 0.25, tile_height - overlap))\",\"start\":\"719\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 47102,
+              "usage": {
+                "prompt_tokens": 735,
+                "completion_tokens": 41,
+                "total_tokens": 776
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 32706539816,
+                  "load_duration": 2669167264,
+                  "prompt_eval_duration": 20237950898,
+                  "eval_duration": 9592852757
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 32707914503,
+                "done_reason": "stop",
+                "response_sha256": "78708fb56653f41d98b0368aa4c3b14430df2f5889055514a6fd43ba22e60ebf"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "949581faca0b0920d576b796fc1f341f1d1c16c6ea40350ac6ec27e541f3c3a5",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 695,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "836e69195be1e1f26e2be46c1a56e353411878760e0626a19261a904319fbfe7"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.get_grid_coords",
+            "function_start": 716,
+            "start": 716,
+            "end": 741,
+            "sha256": "21fbaccad3b15ed2ab24b9288ad54949283f650d6a655502d2712b1e526b1568",
+            "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.define_schema",
+            "function_start": 697,
+            "start": 697,
+            "end": 713,
+            "sha256": "875331a8096265a62ca5e98338a4ef86c9034f66c78cdc14c0bbb64e41128761",
+            "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+          },
+          {
+            "path": "src/comfy_extras/nodes_images.py",
+            "symbol": "SplitImageToTileList.execute",
+            "function_start": 744,
+            "start": 744,
+            "end": 753,
+            "sha256": "816a1776c3787b665da4e85750c1dc8b14c57967c73afb50c88b52206291c019",
+            "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_images.py",
+          "symbol": "SplitImageToTileList.get_grid_coords",
+          "function_start": 716,
+          "start": 716,
+          "end": 741,
+          "sha256": "21fbaccad3b15ed2ab24b9288ad54949283f650d6a655502d2712b1e526b1568",
+          "revision": "fed8d5efa6b70d5b24c4c33cb643bfccc39d45b5"
+        },
+        "refusals": [],
+        "patch_sha256": "af1a2a7782b6cc7768e8bfda436a7fa7e914d474c5771c649ccc5625a215123f",
+        "candidate_sha256": "225194932642ae772db88d381757082925e95bd46a7df5edb33cc129d26733a4",
+        "status": "proposed"
+      },
+      "elapsed_ms": 201019
+    },
+    {
+      "slot": {
+        "id": "P2-B",
+        "case": "P2",
+        "arm": "B"
+      },
+      "arm": "B",
+      "index": {
+        "cosines": [
+          484412731,
+          462166458,
+          480433570,
+          401111258,
+          448512746,
+          433777319,
+          450152546,
+          413527070,
+          403186177,
+          495069598,
+          497919262,
+          576112165,
+          550707216,
+          422637006,
+          480251406,
+          474735099,
+          456595429,
+          401535686,
+          390390061,
+          406804586,
+          422327152,
+          366422852,
+          354068548,
+          481605859,
+          394145462,
+          344368747,
+          426477935,
+          519970030,
+          589517086,
+          534714983,
+          506843527,
+          489088246,
+          525812679,
+          528915803,
+          542445567,
+          576806136,
+          677847999,
+          544990457,
+          518405621,
+          590091128,
+          603686241,
+          646046969,
+          665814428,
+          663657353,
+          504072653,
+          412848046,
+          675437867,
+          587100144,
+          587967444,
+          490821280,
+          485207014,
+          505086723,
+          494163178,
+          514042052,
+          500637713,
+          436228780,
+          454165139,
+          437817280,
+          441618404,
+          421486569,
+          429685776,
+          417269840,
+          440864783,
+          453172209,
+          423767071,
+          417923231,
+          430669773,
+          392182517,
+          409572240,
+          359839084,
+          439055961,
+          431034940,
+          433524053,
+          400789532,
+          443666640,
+          402087061,
+          427073054,
+          386199375,
+          437848813,
+          443226654
+        ],
+        "vectors_sha256": "9905ba70e841a0399342f3bc7ca320e032016c5c4d3931281fe0580f506d9b8c",
+        "encode_ms": 24622,
+        "version": "0.13.4",
+        "calls": 11,
+        "input_sha256": "ea91f919a152a25fbd9e3d1ae122471a12b8946cd81783255a549b8e1ce9cb9d",
+        "binding_sha256": "1a7c3fd9d41ef08a17b3b3ad36a779b0c4869af27e3657c5c7bb6898c2f9bbc1",
+        "elapsed_ms": 30849,
+        "sha256": "2297006a1cb16baae45036d63a4961cab89d7e07ff786ad28f7a15b04601348e"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "4394b0b591949571a1e8e0e8eb28e08f003a13c1baa221e0c6986f3dfc4115a4",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"3\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 20757,
+              "usage": {
+                "prompt_tokens": 220,
+                "completion_tokens": 10,
+                "total_tokens": 230
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 10867398722,
+                  "load_duration": 3158439073,
+                  "prompt_eval_duration": 5148715187,
+                  "eval_duration": 2300938722
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 10879588915,
+                "done_reason": "stop",
+                "response_sha256": "769b05ca528c5ed553fd5c634bb1e1b52bdd3a8989a3c75c629296d0d7e2ecf1"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "58029160632f2b66ab59b49d40877ff6a6ee0c3a648cd435da87f102cbf5ad0b",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "3f6163a49cc513732278bfd76ab389adc065000405248b34a1ae6535ad07832e"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "522657d37e9a485e9326f28df50d81b1c8c1de358e242307f2b300614f79ce8a",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "b933712432889d7278b9a28dcdb03b4839ebb71ea1b5312ddc72250786a85cc7",
+              "result_sha256": "8f350a6e38140834a08424e27bca2375eb57d8f6cbd31d5b19f5d146ff3e7cc0",
+              "receipt": {
+                "effect_id": "93685ada-50a2-4faf-869f-3d96356d1153",
+                "action_sha256": "sha256:ec21d01bf7bace7c69cd9c3bd528f3d570c0bc2d8a14fc8fc454cfe85e729a3d",
+                "elapsed_ns": 43341987
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "8de17972396d8c69a6a7e6b5ca180b8c39ad4da84166c4a85a94152daaf31a27",
+              "result_sha256": "8f350a6e38140834a08424e27bca2375eb57d8f6cbd31d5b19f5d146ff3e7cc0",
+              "receipt": {
+                "effect_id": "846a4910-9a23-4bac-a1d7-db919b847bad",
+                "action_sha256": "sha256:a74368641ba1ebce937db50f77343a721d93a432a986a28683eca22bee4d4928",
+                "elapsed_ns": 1139011
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "d34d97b2cddb94e9736bfa1b1258a39d2ca641cdfb0c0da59a55684391d2d2ae",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"3\",\"reason\":\"Line 256 incorrectly slices the latent_image and noise_mask by removing num_keyframes, which causes the latent sequence to be emptied when there are no keyframes, leading to loss of samples and noise mask entries.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 34242,
+              "usage": {
+                "prompt_tokens": 492,
+                "completion_tokens": 57,
+                "total_tokens": 549
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 22836707465,
+                  "load_duration": 1498868232,
+                  "prompt_eval_duration": 10750727156,
+                  "eval_duration": 10438988773
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 22838224632,
+                "done_reason": "stop",
+                "response_sha256": "6b771a4d91d85198dfc325921b761fb68441205ef76bb864057c16cbb8002d83"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "94fb2a72fec4f1e78431a9b3c37538a9cd6039fe0d71d6d89a105cade757c5b2",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 812,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "763e95426f912701aaba9544ebbb4b23cd99a3107d4beda7887102f2d3edc6a0"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "d7c017f5ca7b226858db39282ddf94bac443062efd11dc9282067cfd29d78052",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"256\",\"replacement\":\"        latent_image = latent_image[:, :, :]\\n        noise_mask = noise_mask[:, :, :]\", \"start\":\"256\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 33631,
+              "usage": {
+                "prompt_tokens": 603,
+                "completion_tokens": 42,
+                "total_tokens": 645
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 23143953004,
+                  "load_duration": 1763473050,
+                  "prompt_eval_duration": 12801176613,
+                  "eval_duration": 8404731724
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 23145764615,
+                "done_reason": "stop",
+                "response_sha256": "76ac3bbd4dcc689d02a4bdbb16d82241e0225bedb422c461d6b7361d214b8c7d"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "822774fac0b4fafdd24ea977a4b55919e0bd1f23bb613fddb430338a9e587c69",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 711,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "366073ee151d10ff6197fd08eb698a963ca25af1f1b8ea77b3f39877575a4ce9"
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "212067b434a54598a9f2503766d4563d5e1161e3bc7ae15b877d061fb03f31d3",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"256\",\"replacement\":\"        latent_image = latent_image[:, :, :]\\n        noise_mask = noise_mask[:, :, :]\", \"start\":\"256\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 35126,
+              "usage": {
+                "prompt_tokens": 673,
+                "completion_tokens": 42,
+                "total_tokens": 715
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 24550670871,
+                  "load_duration": 1423410429,
+                  "prompt_eval_duration": 15360940851,
+                  "eval_duration": 7636732050
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 24552721841,
+                "done_reason": "stop",
+                "response_sha256": "76ac3bbd4dcc689d02a4bdbb16d82241e0225bedb422c461d6b7361d214b8c7d"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "64d635e2dcce33cf387a6001c058fa54cae4a5ee7adc534e631107ffda9a0739",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 711,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "946afa735915f262f68ccef41acd16df21a4ca0a85e8c05f84da4724856d7f6c"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.generate",
+            "function_start": 186,
+            "start": 199,
+            "end": 229,
+            "sha256": "97557c5cb5a2cba006c77cad937f9447bb04220f2847fff8d5a9cfa86a5bf748",
+            "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.replace_latent_frames",
+            "function_start": 167,
+            "start": 167,
+            "end": 184,
+            "sha256": "ebc3d997fd636a8da4ccc560cdf7334a0536bc9ed37f994ac4b78f5bdb36d223",
+            "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVCropGuides.crop",
+            "function_start": 250,
+            "start": 250,
+            "end": 262,
+            "sha256": "a10c28b221cb7cc998366a5ca12eacae3e642a30d0c5ff2ec6efa391b7819c63",
+            "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+          }
+        ],
+        "reads": [
+          3
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_lt.py",
+          "symbol": "LTXVCropGuides.crop",
+          "function_start": 250,
+          "start": 250,
+          "end": 262,
+          "sha256": "a10c28b221cb7cc998366a5ca12eacae3e642a30d0c5ff2ec6efa391b7819c63",
+          "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+        },
+        "refusals": [
+          "protected_effect",
+          "duplicate_edit"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 187974
+    },
+    {
+      "slot": {
+        "id": "P2-A",
+        "case": "P2",
+        "arm": "A"
+      },
+      "arm": "A",
+      "index": null,
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "3c7c8363104b5f4029a5eac55cb18e5f074b98c5a4a1decccaf8eb47205c5959",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 16741,
+              "usage": {
+                "prompt_tokens": 221,
+                "completion_tokens": 10,
+                "total_tokens": 231
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 7026961711,
+                  "load_duration": 1250871806,
+                  "prompt_eval_duration": 4442989742,
+                  "eval_duration": 1246445560
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 7028177975,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "777aff5a91b9441c33b455dbaf77be84d1a84ad6abe3824d2a111ef8c92808a8",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "7c089e3d4bb5bedffa92b94e508c300c9567ae409a5ede185944a163e80b6a42"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "aad6da47027b3ffe482b4a70c2355daf9fc614ad3d401c5377b623e7f2b9ef9f",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "eebb970cd953c69e74f4be4d1248a5c85ca2bf9b226ea28fad5b7d1a3002dd00",
+              "result_sha256": "94221862516f7ae778628b24831b2c2ae410d07165166d05372b1527043f05d5",
+              "receipt": {
+                "effect_id": "575d07c0-0e22-45db-906d-6315507bdaff",
+                "action_sha256": "sha256:04f4542a4b73bf173202e345f919aeae7e82a0ae46fd44eda2c3c6e77377e32f",
+                "elapsed_ns": 33469135
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "f601830630540d5ea5b3f7e80adf6b53ed8f0c15d6469374472e37b46a537f23",
+              "result_sha256": "469731aacc636dcd05c510018e8c97d114682ddf6b81416e5ddf3e537cdcd8b3",
+              "receipt": {
+                "effect_id": "b2a20ff1-b831-4410-b5f3-8802fa5716c9",
+                "action_sha256": "sha256:9bc9d89acd4184e1fae6cda083aec2fb56251013bbbab2d8582fb0a0db78da10",
+                "elapsed_ns": 1769962
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "bd5a937d69390b5141012364c05b5530cab017b47c0d6c8888f4cdfc8a17ab65",
+              "result_sha256": "272cab51ab70d9ef066499c6e83193339b0ce4dd7acce6380795b3baaa4fe961",
+              "receipt": {
+                "effect_id": "ac00f56e-ad13-4cfc-942b-a66f7a66e10d",
+                "action_sha256": "sha256:de1c18b73d77672d9c6677d4d218eff6b1a1f941a8f49818edfdbf6920079a7b",
+                "elapsed_ns": 1876184
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "24f0d4b78e3be3497d9b169e400e84ba494664933421c43df03a067ec3aab490",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"Missing return after cropping guides when no keyframes are present\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 24096,
+              "usage": {
+                "prompt_tokens": 534,
+                "completion_tokens": 24,
+                "total_tokens": 558
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 16992716924,
+                  "load_duration": 1512462255,
+                  "prompt_eval_duration": 11168428838,
+                  "eval_duration": 4214799059
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 16994439894,
+                "done_reason": "stop",
+                "response_sha256": "25bffade5e35a678820230acd40cd6882d1547864254e7bae5d1066fdfc33015"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "a45d2382c8f5a8dfd112fd4cab7eb7449f2f3aebdee699197ca9d18897489214",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 665,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "98f22ba831d742f7d21229c83a1b3dd944719d57343558dc389a9298584f61de"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "7926ef6c83d14ba2dccc36b75941d74a7d4a3196d1681723597239685cc22755",
+          "error": {
+            "category": "output_truncated",
+            "usage": {
+              "prompt_tokens": 519,
+              "completion_tokens": 256,
+              "total_tokens": 775
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "bd177e0fd633cabf794c5ab302c994423236b7785d159743b6cb85002f2108a4"
+            },
+            "provider_ms": 61849
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "17b87c1cb5b8024fb91f1b1886e5e5f799c9b40116c8cf438272ed036dd5230c",
+          "error": {
+            "category": "output_truncated",
+            "usage": {
+              "prompt_tokens": 525,
+              "completion_tokens": 256,
+              "total_tokens": 781
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "d27d50035dc692fd45b309f7db8686193ac62ca3878012ef19cd427430e02111"
+            },
+            "provider_ms": 60742
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.generate",
+            "function_start": 186,
+            "start": 199,
+            "end": 229,
+            "sha256": "97557c5cb5a2cba006c77cad937f9447bb04220f2847fff8d5a9cfa86a5bf748",
+            "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.replace_latent_frames",
+            "function_start": 167,
+            "start": 167,
+            "end": 184,
+            "sha256": "ebc3d997fd636a8da4ccc560cdf7334a0536bc9ed37f994ac4b78f5bdb36d223",
+            "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+          },
+          {
+            "path": "src/comfy_extras/nodes_lt.py",
+            "symbol": "LTXVAddGuide.append_keyframe",
+            "function_start": 152,
+            "start": 152,
+            "end": 165,
+            "sha256": "73bf7f2185f6034f35bbb86db85e768c9d7d6a16af7b423a6a814a242207167d",
+            "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_lt.py",
+          "symbol": "LTXVAddGuide.generate",
+          "function_start": 186,
+          "start": 199,
+          "end": 229,
+          "sha256": "97557c5cb5a2cba006c77cad937f9447bb04220f2847fff8d5a9cfa86a5bf748",
+          "revision": "6d45ffbe231040fc0d5b98e9a08986f604552161"
+        },
+        "refusals": [
+          "output_truncated",
+          "output_truncated"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 189625
+    },
+    {
+      "slot": {
+        "id": "P3-A",
+        "case": "P3",
+        "arm": "A"
+      },
+      "arm": "A",
+      "index": null,
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "58857e9cccbf891616e8a144469afdfd29ed68a3c67654a93bc9ba421d3a94c8",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 13040,
+              "usage": {
+                "prompt_tokens": 216,
+                "completion_tokens": 10,
+                "total_tokens": 226
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 6879823318,
+                  "load_duration": 1500339768,
+                  "prompt_eval_duration": 3907924611,
+                  "eval_duration": 1357610301
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 6880807906,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "31946e30df2ce1a4c1919e865cc601ddfd1026c2682a18ae673bdca5ab5e5631",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "4a84e41a5a522f14525662126e03b50925612ba3a2551f86017f445ae1ea83d4"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "ee154ace21f5138295e7a201d99137ec68de0b8b543da71f57e739bf080168d6",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "4fd9e7ff88bdb3accaa4598afa4ed1ff395727f210edc4ac2e6405be5e349e7c",
+              "result_sha256": "aada54dd2cb520c496b591810bd8d255f2be904fd3fbee00d8909330fd88cfdd",
+              "receipt": {
+                "effect_id": "6e446d5d-b8e5-4667-befc-e9cb0a532b07",
+                "action_sha256": "sha256:4491a23dd32413e84b325210e3d8de8ac87f1663b1aff9cadeb9a92ee688a075",
+                "elapsed_ns": 31726078
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "39956d551fc6a9c84d1c9792861e9f2afc0d6cb10bcf93cf085dd0f7cc38c785",
+              "result_sha256": "5aaf3e172a4e37df96857639a792621ea134a5f80290e436fe245a3986140594",
+              "receipt": {
+                "effect_id": "4eb46c80-3479-4ba6-bffc-db771db99bc4",
+                "action_sha256": "sha256:6af6cd5721dca242325264e2212a57e61d73aef60a3068c88ee6cd1ef41b80cb",
+                "elapsed_ns": 1428963
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "b10fb2aefe62804b5cbf682deabccb25cf5672793f84d2c28a65d6ef48d21897",
+              "result_sha256": "a2c84916f46f09921d5f630ab5c029b1732cd85debd23ac493be301e8d5a7775",
+              "receipt": {
+                "effect_id": "346811bd-65c6-41dc-b52a-2031b646958f",
+                "action_sha256": "sha256:3887aad521c1864530d29bf953724a1a05e3da463183e7c91cb8c30710344249",
+                "elapsed_ns": 889460
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "4c33a0a8d4df5191991b07faa27f9f83f0e8d0d1849c6c8284129ddef99380a6",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"Missing branch in sampler logic causing crash with intermediate timesteps\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 20993,
+              "usage": {
+                "prompt_tokens": 493,
+                "completion_tokens": 24,
+                "total_tokens": 517
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 15007703911,
+                  "load_duration": 1424469565,
+                  "prompt_eval_duration": 9449238310,
+                  "eval_duration": 4032735034
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 15009051873,
+                "done_reason": "stop",
+                "response_sha256": "8f61b5a843ae6fb161b83b4740a060ef2cf382c7a9cd54b9739a6a24718c157f"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "d341351e970228873412fcada7755f2434c47de0ff4630b5a8872ef55ed0f9bf",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 672,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "750ddbaa58d04f44c26ce8c7de2c05349ada56e316b1c07c2d0fd39c1549c6b6"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy/sample.py",
+            "symbol": "sample",
+            "function_start": 63,
+            "start": 63,
+            "end": 68,
+            "sha256": "81650aa9adf523e610e501ceec4ecec89496366a5d4a858a936f1ebe1cc2fe66",
+            "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.set_step",
+            "function_start": 213,
+            "start": 213,
+            "end": 218,
+            "sha256": "462993c62887cf3e35301d800d224e76ed32c991c5b53c1e270d40a52e7eabbe",
+            "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.get_context_windows",
+            "function_start": 220,
+            "start": 220,
+            "end": 224,
+            "sha256": "e7b9445e50e0f2cde8c0485274b5a0a9b39733ca1c398da58bff2c15cf5eba82",
+            "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy/sample.py",
+          "symbol": "sample",
+          "function_start": 63,
+          "start": 63,
+          "end": 68,
+          "sha256": "81650aa9adf523e610e501ceec4ecec89496366a5d4a858a936f1ebe1cc2fe66",
+          "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+        },
+        "refusals": [],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "off_scope"
+      },
+      "elapsed_ms": 49449
+    },
+    {
+      "slot": {
+        "id": "P3-B",
+        "case": "P3",
+        "arm": "B"
+      },
+      "arm": "B",
+      "index": {
+        "cosines": [
+          422970114,
+          422572273,
+          399461026,
+          436791595,
+          463064997,
+          460641190,
+          460187726,
+          426813705,
+          492365983,
+          545876509,
+          475732458,
+          588180312,
+          462728690,
+          427468967,
+          412563797,
+          561188195,
+          558044985,
+          542892702,
+          573737850,
+          487068323,
+          529778110,
+          507314861,
+          388893297,
+          471177883,
+          482013140,
+          475458851,
+          405415189,
+          488848515,
+          499451765,
+          506806483,
+          497067966,
+          479932692,
+          434809296,
+          487338627,
+          471768610,
+          439832283,
+          551551722,
+          501245966,
+          537800292,
+          500686168,
+          491039598,
+          441366904,
+          450156963,
+          426086345,
+          578508879,
+          592455489,
+          486524838,
+          508704555,
+          640584641,
+          555001356,
+          598766107,
+          638131918,
+          481749710,
+          423559209,
+          455382397,
+          469697574,
+          513381474,
+          443319983,
+          585784644,
+          522670064,
+          429587176,
+          441597146,
+          388984390,
+          435233219,
+          459493185,
+          479449092,
+          365221561,
+          419028402,
+          509848673,
+          490826750,
+          525172300,
+          433717506,
+          404511387,
+          440756200,
+          425181598,
+          515719367,
+          467495485,
+          482499173,
+          471934658,
+          424805834,
+          452274811,
+          429416196,
+          443399674,
+          457749094,
+          433186547,
+          500345438,
+          445268236,
+          468717197,
+          453478312,
+          469879638,
+          474389836,
+          484564087,
+          441920139,
+          475949853,
+          478930792,
+          447379858,
+          417195314,
+          520625412,
+          456404850,
+          471544304,
+          459303491,
+          411451920
+        ],
+        "vectors_sha256": "1bea2280f719495e88c717719dd08a21707b583715341c703876d8129320a14c",
+        "encode_ms": 23726,
+        "version": "0.13.4",
+        "calls": 14,
+        "input_sha256": "b553f19348334bb92924020d98a763e0bf6f26a7a8a31ccf6aa175840d9ce932",
+        "binding_sha256": "ba6912458ea3045a222c4d95d59e8f5ec48c63d9988864e3dfcbcb83368ffa84",
+        "elapsed_ms": 27956,
+        "sha256": "e37da1c82160e51612d1dd96e73c9fd5c9999bf82266ec7a498d58118401bba4"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "fdc13199365161b401033872e230d5b14d8ebe11d74a717cfaf5464db32293b4",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 12710,
+              "usage": {
+                "prompt_tokens": 216,
+                "completion_tokens": 10,
+                "total_tokens": 226
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 6758912981,
+                  "load_duration": 1180060456,
+                  "prompt_eval_duration": 4258885075,
+                  "eval_duration": 1234035453
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 6760626053,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "d406796316c530ce1397524a3959a90257652f335a4f6fab286724229f1d45bd",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "e306442567211a11ea128a4b14f52a5025edbc0d9f4be8f45ddcc3fcd23b752f"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "1c8bc6db405dc86edd35f4b263f95005a1d0dc55135eee415a034bffc5814cec",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "67afbedb0e397878ea2a19c95be1240cb2e228a4ff7ce88a25a0a6e28e56f0d7",
+              "result_sha256": "8e92b2c9aa276f435a51c2b4879c7cd303becd85946ef871860da1a009390586",
+              "receipt": {
+                "effect_id": "2315b887-7bd7-4973-87b8-524bf64b1bd2",
+                "action_sha256": "sha256:2cad4d332e93ebf5289fc0e4e6f7e2eab4590a7f9f49c2cf9f424ff0a83e01fc",
+                "elapsed_ns": 28211098
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "86bbbe598b96e026cd8b3a59c380d13423c02221ff8ffad9e2e31b5ace21ed40",
+              "result_sha256": "8e92b2c9aa276f435a51c2b4879c7cd303becd85946ef871860da1a009390586",
+              "receipt": {
+                "effect_id": "c8e20876-5254-4992-9db3-4e477fe26761",
+                "action_sha256": "sha256:20f4d73c724c10019ef5de3883b6f8a18aa89fde40aa86ed40cd282bd2c3b85d",
+                "elapsed_ns": 784699
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "8d29e0045a1ccb5a46bca1cacac35493cd355294c3c31f95e56747f36bde0379",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"Line 214 incorrectly uses model_options[\\\"transformer_options\\\"][\\\"sample_sigmas\\\"] without considering the context window, leading to incorrect matching of timesteps with sample sigmas.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 23622,
+              "usage": {
+                "prompt_tokens": 416,
+                "completion_tokens": 52,
+                "total_tokens": 468
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 17464511077,
+                  "load_duration": 1478709140,
+                  "prompt_eval_duration": 8090027322,
+                  "eval_duration": 7793012672
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 17465621071,
+                "done_reason": "stop",
+                "response_sha256": "fa677e5ef00ded03201853662d0ed3710896b77b6b6fcdce51c92cd068afc939"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "b66cce8d8935ead1d319147973ebfb8a04b2fe2fdc2d406673bab435471555c5",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 793,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "5033cd136416b938d665687082860de5560c7370d75067bb1e64951a4e767a53"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "9d5c92dec9918e0b4151d1a5d4f719d740f1812e0bb96e93027caa1ed046e927",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"214\",\"replacement\":\"        mask = torch.isclose(model_options[\\\"transformer_options\\\"][\\\"sample_sigmas\\\"], timestep[0], rtol=0.0001, atol=0.0001)\",\"start\":\"214\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 28195,
+              "usage": {
+                "prompt_tokens": 540,
+                "completion_tokens": 64,
+                "total_tokens": 604
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 22164550609,
+                  "load_duration": 1454904934,
+                  "prompt_eval_duration": 10882307462,
+                  "eval_duration": 9652367099
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 22166463968,
+                "done_reason": "stop",
+                "response_sha256": "b68c21d664d04d578f3c7b3bc9593b1f4082e85afb13fb574b40750cad40f069"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "d2a46232a5c5b503619b11f3ce136044608db0656982242e939d27d5c5b9ca29",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 757,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "770d1446ad2a0255f3736ccc8b6ccffe69bb1c677783229a070b361058225f32"
+          }
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "2f92c3e92d72c8eca3a72e23f1e79443611c55aa2521e3e78ae76944890fd891",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"214\",\"replacement\":\"        mask = torch.isclose(model_options[\\\"transformer_options\\\"][\\\"sample_sigmas\\\"], timestep[0], rtol=0.0001, atol=0.0001)\",\"start\":\"214\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 30693,
+              "usage": {
+                "prompt_tokens": 638,
+                "completion_tokens": 65,
+                "total_tokens": 703
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 24622216541,
+                  "load_duration": 1508356402,
+                  "prompt_eval_duration": 12900903083,
+                  "eval_duration": 10010393122
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 24625287150,
+                "done_reason": "stop",
+                "response_sha256": "b68c21d664d04d578f3c7b3bc9593b1f4082e85afb13fb574b40750cad40f069"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "17b7c91eb9caede302f40e4d0fa5fd1a33a5f5fead5c438de2ca18966a1f85c9",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 757,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "7ad9fb317b91f9106d40e0c0931a3ee06e789a61c6e61209d949dc926a184a9d"
+          }
+        }
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.set_step",
+            "function_start": 213,
+            "start": 213,
+            "end": 218,
+            "sha256": "462993c62887cf3e35301d800d224e76ed32c991c5b53c1e270d40a52e7eabbe",
+            "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+          },
+          {
+            "path": "src/comfy/sample.py",
+            "symbol": "sample",
+            "function_start": 63,
+            "start": 63,
+            "end": 68,
+            "sha256": "81650aa9adf523e610e501ceec4ecec89496366a5d4a858a936f1ebe1cc2fe66",
+            "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+          },
+          {
+            "path": "src/comfy/context_windows.py",
+            "symbol": "IndexListContextHandler.evaluate_context_windows",
+            "function_start": 262,
+            "start": 264,
+            "end": 279,
+            "sha256": "6479bd6cc895708d7092efc9d47b6e86c5c6ae11e6ea3dfaec11eb2fa093d736",
+            "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+          }
+        ],
+        "reads": [
+          1
+        ],
+        "selected": {
+          "path": "src/comfy/context_windows.py",
+          "symbol": "IndexListContextHandler.set_step",
+          "function_start": 213,
+          "start": 213,
+          "end": 218,
+          "sha256": "462993c62887cf3e35301d800d224e76ed32c991c5b53c1e270d40a52e7eabbe",
+          "revision": "850e8b42ff67cec295edb686c4b85dc7811f5e7f"
+        },
+        "refusals": [
+          "protected_effect",
+          "duplicate_edit"
+        ],
+        "patch_sha256": null,
+        "candidate_sha256": null,
+        "status": "invalid"
+      },
+      "elapsed_ms": 151564
+    }
+  ]
+}
