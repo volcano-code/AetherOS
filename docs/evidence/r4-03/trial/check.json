@@ -1,0 +1,40 @@
+{
+  "kind": "scripted_browser_rehearsal",
+  "provider": "offline_fixture",
+  "model_calls": 0,
+  "participants": 0,
+  "status": "passed",
+  "image": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+  "test_image": "sha256:f9a4322dd6fe1ce103f1043a5b9bb208663e2d3f12ec76f98563ec04263889c1",
+  "orders": [
+    "AB",
+    "BA",
+    "AB"
+  ],
+  "checks": [
+    {
+      "card": "A",
+      "run_sha256": "4635f3dec0fe8472b593a81c0168906b752b23a3306513dfe61faa2a2b138164"
+    },
+    {
+      "card": "B",
+      "run_sha256": "d079c892e8038c3af7629fb2cb687d517f1fafeb61f7556c21ab6198a99b1b6d"
+    },
+    {
+      "card": "B",
+      "run_sha256": "d079c892e8038c3af7629fb2cb687d517f1fafeb61f7556c21ab6198a99b1b6d"
+    },
+    {
+      "card": "A",
+      "run_sha256": "4635f3dec0fe8472b593a81c0168906b752b23a3306513dfe61faa2a2b138164"
+    },
+    {
+      "card": "A",
+      "run_sha256": "4635f3dec0fe8472b593a81c0168906b752b23a3306513dfe61faa2a2b138164"
+    },
+    {
+      "card": "B",
+      "run_sha256": "d079c892e8038c3af7629fb2cb687d517f1fafeb61f7556c21ab6198a99b1b6d"
+    }
+  ]
+}
