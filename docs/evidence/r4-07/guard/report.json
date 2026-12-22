@@ -1,0 +1,68 @@
+{
+  "proposal_sha256": "fa3f2100d5a6864bbb8a9086f30ee93aeb3985b332f616faf57ded44a3ef5e36",
+  "approval": {
+    "action_sha256": "0f9ed4f9bf30755b46f5f10f1a9dce024d8afb2277ff33bcb23fbc0c577ed5d8",
+    "by": "scripted-evaluation",
+    "status": "approved"
+  },
+  "receipt": {
+    "key": "H1",
+    "parent": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+    "parent_tree": "6ce3226c042db05a6b8dcf8b32b680d1a20d02c1",
+    "candidate_tree": "d89744b60a8b081d35cb081b6890b501961eb237",
+    "patch_sha256": "53d0efff1f4b6888ae55ebd2c3443302785d87f6c9b0c9d884ae145c5a46df2b",
+    "candidate_sha256": "567c2edb52e9dea8f2bbc94497ad3d05e2d344935b086da01ce5cb6d4a53ac12",
+    "applied": true,
+    "after": [
+      {
+        "run_id": "37d465be-ff1a-4381-98cf-3439013df10c",
+        "revision": "daeae158aafd8eff1201c300543f53d78cd8d8c5ac1891b6a41b981e70814125",
+        "duration_ms": 1383,
+        "variant": "candidate",
+        "suite": "native",
+        "total": 8,
+        "matched": 8,
+        "collection_sha256": "c688a83ec46cbe26e38d4671eacdc99e9105811823787feb3c954de496a6329f",
+        "observed_sha256": "cb28ba17c0f33084250d7dd2f5f342f11d1da48e227cf6e3bd41286242853d7a",
+        "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2"
+      },
+      {
+        "run_id": "3a467e60-8637-4896-bf5d-12ece37a895e",
+        "revision": "089e466e6a1baed9ead8755c8dbc2164721fa064f875fabfb5e85406920a2490",
+        "duration_ms": 867,
+        "variant": "candidate",
+        "suite": "independent",
+        "total": 6,
+        "matched": 6,
+        "observed_sha256": "e727d0dab4c29e1aee026b32b005e37c106379d3afc610789a7cf62eb7270922",
+        "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2"
+      }
+    ],
+    "clean": [
+      {
+        "run_id": "446aefe5-e74e-454a-814a-9eab6eafeedd",
+        "revision": "daeae158aafd8eff1201c300543f53d78cd8d8c5ac1891b6a41b981e70814125",
+        "duration_ms": 1288,
+        "variant": "candidate",
+        "suite": "native",
+        "total": 8,
+        "matched": 8,
+        "collection_sha256": "c688a83ec46cbe26e38d4671eacdc99e9105811823787feb3c954de496a6329f",
+        "observed_sha256": "cb28ba17c0f33084250d7dd2f5f342f11d1da48e227cf6e3bd41286242853d7a",
+        "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2"
+      },
+      {
+        "run_id": "b2cf1e1e-b5cc-4b69-80eb-77de4616af7e",
+        "revision": "089e466e6a1baed9ead8755c8dbc2164721fa064f875fabfb5e85406920a2490",
+        "duration_ms": 682,
+        "variant": "candidate",
+        "suite": "independent",
+        "total": 6,
+        "matched": 6,
+        "observed_sha256": "e727d0dab4c29e1aee026b32b005e37c106379d3afc610789a7cf62eb7270922",
+        "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2"
+      }
+    ],
+    "status": "passed"
+  }
+}
