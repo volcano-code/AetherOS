@@ -72,7 +72,7 @@ pre.minus{background:#ffede6}pre.plus{background:#e3f5ec}
 <section id="costs"><div class="flex"><h2>每题的资源消耗</h2>
 <div class="strip"><button data-mode="tokens">Token</button><button data-mode="time">耗时</button><button data-mode="calls">调用</button></div></div>
 <div id="graph"></div><p id="axis" class="note"></p></section>
-<footer>仅用本地 Qwen3 8B，付费 API 调用 0 次。N1、N2 的缺陷类型在开发时已知，N3 由另一位评测者独立挑选。N1、N3 使用自建回归与独立检查，N2 使用上游单个测试文件与独立检查。依赖桩只覆盖目标模块，未启动完整 ComfyUI 应用。</footer>
+<footer>仅用本地 Qwen3 8B，付费 API 调用 0 次。N1、N2 的缺陷类型在开发时已知，N3 由另一名 AI 子代理独立选出。N1、N3 使用自建回归与独立检查，N2 使用上游单个测试文件与独立检查。依赖桩只覆盖目标模块，未启动完整 ComfyUI 应用。</footer>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
