@@ -1,0 +1,497 @@
+{
+  "cases": {
+    "N1": {
+      "rank": {
+        "bm25": 1,
+        "dense": 1,
+        "fused": 1,
+        "hybrid": 1
+      },
+      "ranked": {
+        "bm25": [
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.apply_replacements"
+          },
+          {
+            "path": "src/comfy_execution/graph_utils.py",
+            "symbol": "GraphBuilder.node"
+          },
+          {
+            "path": "src/comfy_execution/graph_utils.py",
+            "symbol": "add_graph_prefix"
+          }
+        ],
+        "dense": [
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.apply_replacements"
+          },
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "copy_node_struct"
+          },
+          {
+            "path": "src/comfy_execution/graph_utils.py",
+            "symbol": "Node.__init__"
+          }
+        ],
+        "fused": [
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.apply_replacements"
+          },
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "copy_node_struct"
+          },
+          {
+            "path": "src/comfy_execution/graph_utils.py",
+            "symbol": "Node.__init__"
+          }
+        ],
+        "hybrid": [
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.apply_replacements"
+          },
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.as_dict"
+          },
+          {
+            "path": "src/app/node_replace_manager.py",
+            "symbol": "NodeReplaceManager.get_replacement"
+          }
+        ]
+      },
+      "record": {
+        "binding_sha256": "ad8124f464f6bea276e4bd62d73e43a2b394300ade086e0eeda077905b62a81e",
+        "calls": 11,
+        "cosines": [
+          597628303,
+          552695804,
+          554191504,
+          543616229,
+          561871351,
+          700669592,
+          516780021,
+          561554474,
+          448119114,
+          437818092,
+          355676633,
+          460737143,
+          478314103,
+          455483711,
+          532871385,
+          484608081,
+          544359320,
+          510234747,
+          451097347,
+          487115886,
+          543874022,
+          480508286,
+          465457968,
+          566386744,
+          481776701,
+          590335728,
+          482022820,
+          586335494,
+          498646191,
+          488213448,
+          517860589,
+          450014942,
+          441081827,
+          526218948,
+          548410832,
+          446393673,
+          482857057,
+          505678394,
+          566466958,
+          528968134,
+          482307367,
+          516608385,
+          496366878,
+          414415256,
+          428424363,
+          434128354,
+          461425596,
+          384064079,
+          388159984,
+          412179156,
+          367910667,
+          406931522,
+          477169012,
+          444103626,
+          441992603,
+          486136753,
+          497875245,
+          483351330,
+          494553989,
+          495096636,
+          393964613,
+          497366335,
+          445996042,
+          475436265,
+          420103616,
+          397012679,
+          490061739,
+          412838834,
+          412536985,
+          430845071,
+          511442870,
+          483472770,
+          515703668,
+          468335736,
+          467262536,
+          532724436
+        ],
+        "elapsed_ms": 18209,
+        "encode_ms": 14451,
+        "input_sha256": "a64ded9aabdef6c9b3de6bdaf4a9eafe217f88f5852bfddbe26a6274b71e2794",
+        "sha256": "65ad86e5de37499f537efed2bc86bb21bec10198a37a3be562fb7b51e0ba06d7",
+        "vectors_sha256": "1a40ddffeb686af614243bfb5746c231e7c367b74b6f5b1926dcdf18d2132261",
+        "version": "0.13.4"
+      },
+      "target": {
+        "path": "src/app/node_replace_manager.py",
+        "symbol": "NodeReplaceManager.apply_replacements"
+      }
+    },
+    "N2": {
+      "rank": {
+        "bm25": 2,
+        "dense": 1,
+        "fused": 1,
+        "hybrid": 1
+      },
+      "ranked": {
+        "bm25": [
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.define_schema"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.execute"
+          },
+          {
+            "path": "src/folder_paths.py",
+            "symbol": "get_save_image_path"
+          }
+        ],
+        "dense": [
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.execute"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.define_schema"
+          },
+          {
+            "path": "src/comfy_execution/jobs.py",
+            "symbol": "get_outputs_summary"
+          }
+        ],
+        "fused": [
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.execute"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.define_schema"
+          },
+          {
+            "path": "src/comfy_execution/jobs.py",
+            "symbol": "get_outputs_summary"
+          }
+        ],
+        "hybrid": [
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.execute"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertNode.define_schema"
+          },
+          {
+            "path": "src/comfy_extras/nodes_number_convert.py",
+            "symbol": "NumberConvertExtension.get_node_list"
+          }
+        ]
+      },
+      "record": {
+        "binding_sha256": "088b7e2b5125b8ba196d53188007288ae9296421ea6d8666cef0ef473ee3d71c",
+        "calls": 11,
+        "cosines": [
+          485418864,
+          393979947,
+          334835449,
+          380461463,
+          363402107,
+          389329160,
+          452953505,
+          483592308,
+          441899983,
+          341048499,
+          330469181,
+          372379148,
+          350373457,
+          338923443,
+          433089455,
+          418178885,
+          327493467,
+          443232828,
+          441202748,
+          472997886,
+          434601372,
+          375233835,
+          420287176,
+          413755623,
+          477912001,
+          473940499,
+          485994380,
+          474165402,
+          388795336,
+          430465314,
+          435286210,
+          482959467,
+          523008157,
+          481788234,
+          372565393,
+          404882406,
+          507005853,
+          578110535,
+          613903531,
+          469862240,
+          462803418,
+          469816091,
+          411763033,
+          454087666,
+          475787318,
+          428851106,
+          466765286,
+          406686854,
+          369985157,
+          436194507,
+          409144415,
+          467130053,
+          423985670,
+          463733381,
+          429744150,
+          392546671,
+          379705156,
+          419798558,
+          392365458,
+          461530864,
+          442751212,
+          419727794,
+          464312771,
+          507793299,
+          457909891,
+          501242164,
+          409024156,
+          448274189,
+          473993622,
+          469925596,
+          413909192,
+          413761046,
+          474790533
+        ],
+        "elapsed_ms": 23610,
+        "encode_ms": 18917,
+        "input_sha256": "c627af5cdf06a6421f9ec0ba493efe09447eda78fc87e730fd987927954e6cf5",
+        "sha256": "6cfcea7479e544556f8814d336c5becd430a91e5fda213bfcf7a5a94f90841eb",
+        "vectors_sha256": "3a84c63bbd7408c4124e4557d74db95fb63e04c10724472aec7e3f1e149c99ad",
+        "version": "0.13.4"
+      },
+      "target": {
+        "path": "src/comfy_extras/nodes_number_convert.py",
+        "symbol": "NumberConvertNode.execute"
+      }
+    },
+    "N3": {
+      "rank": {
+        "bm25": 2,
+        "dense": 2,
+        "fused": 1,
+        "hybrid": 2
+      },
+      "ranked": {
+        "bm25": [
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "copy_nested_dicts"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "merge_nested_dicts"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "add_callback_with_key"
+          }
+        ],
+        "dense": [
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "get_callbacks_with_key"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "merge_nested_dicts"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "add_callback_with_key"
+          }
+        ],
+        "fused": [
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "merge_nested_dicts"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "get_callbacks_with_key"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "copy_nested_dicts"
+          }
+        ],
+        "hybrid": [
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "copy_nested_dicts"
+          },
+          {
+            "path": "src/comfy/patcher_extension.py",
+            "symbol": "merge_nested_dicts"
+          },
+          {
+            "path": "src/comfy/sampler_helpers.py",
+            "symbol": "prepare_model_patcher"
+          }
+        ]
+      },
+      "record": {
+        "binding_sha256": "4ebe38e5c9e1d11b5c4d40a97f4901c132a9625b99a9d74e47e13275c19aa31f",
+        "calls": 8,
+        "cosines": [
+          384073587,
+          460375883,
+          381390966,
+          344885367,
+          467383167,
+          492041744,
+          432175928,
+          424645208,
+          411473059,
+          472713187,
+          393993586,
+          405520107,
+          433133859,
+          445270874,
+          348262173,
+          547579563,
+          562137222,
+          584757003,
+          543876648,
+          524577132,
+          522735489,
+          520120769,
+          498909829,
+          548104905,
+          581335844,
+          489353885,
+          452315287,
+          530472718,
+          448371233,
+          455184173,
+          483711517,
+          494968566,
+          479627194,
+          478459056,
+          438614064,
+          402755552,
+          506177287,
+          498194946,
+          493011297,
+          479752712,
+          427094469,
+          522994231,
+          437375263,
+          468083822,
+          533312317,
+          495164272,
+          524016551,
+          511750352,
+          484284946,
+          545421562,
+          549774143,
+          495860011
+        ],
+        "elapsed_ms": 22047,
+        "encode_ms": 17945,
+        "input_sha256": "1b8c88a0b58a2e35d5f2518e897aeb354141de5ade00b777902e42b9752d5c89",
+        "sha256": "b4aaf7718f0fbaea8e46373d1b1b300e26b5aa979b521e4dff989565c001a869",
+        "vectors_sha256": "a96c70c0080f94bd575872a60fb873ad3a030aa182a6a71f8174b579fbeb7363",
+        "version": "0.13.4"
+      },
+      "target": {
+        "path": "src/comfy/patcher_extension.py",
+        "symbol": "merge_nested_dicts"
+      }
+    }
+  },
+  "cohort": "R4-07 reused for development only",
+  "profile": {
+    "artifacts": {
+      "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+      "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde",
+      "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+      "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+    },
+    "batch": 8,
+    "cpu_stack_sha256": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+    "depth": 24,
+    "dimension": 1024,
+    "embedding": "issue vs qualified function name LF excerpt, float32 cosine",
+    "fusion": "equal RRF over reranked sparse hybrid and positive dense ranks",
+    "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "limit": 512,
+    "model": "bge-m3:latest",
+    "network": "none",
+    "offset": 8,
+    "options": {
+      "num_ctx": 2048,
+      "num_gpu": 0,
+      "num_thread": 8
+    },
+    "scale": 1000000000,
+    "truncate": false,
+    "workers_sha256": "28a022aa70780850f7ff1c38ff6c076ed9fd9618fa5f9c6e4c4b95c17cc40468"
+  },
+  "stats": {
+    "bm25": {
+      "hit1": 1,
+      "hit3": 3
+    },
+    "dense": {
+      "hit1": 2,
+      "hit3": 3
+    },
+    "fused": {
+      "hit1": 3,
+      "hit3": 3
+    },
+    "hybrid": {
+      "hit1": 2,
+      "hit3": 3
+    }
+  }
+}
