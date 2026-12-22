@@ -22,7 +22,7 @@ CITATION = dict(path="src/demo/money.py", symbol="format_total", function_start=
 
 
 def edit(before, after):
-    return json.dumps(dict(action="edit", before=before, after=after))
+    return json.dumps(dict(action="edit", before=before, replacement=after))
 
 
 class PairEditTests(unittest.TestCase):
@@ -59,10 +59,10 @@ class PairEditTests(unittest.TestCase):
                 render(SOURCE, CITATION, edit(before, "abs(n)"))
 
     def test_invalid_json_shape_and_no_op_edits(self):
-        for response in ('{"action":"edit","action":"edit","before":"0","after":"2"}',
-                         '{"action":"edit","before":"0","after":"2","path":"src/demo/money.py"}',
-                         '{"action":"edit","before":"0","after":true}', '{}', '[]', 'null',
-                         '{"action":"stop","before":"","after":""}',
+        for response in ('{"action":"edit","action":"edit","before":"0","replacement":"2"}',
+                         '{"action":"edit","before":"0","replacement":"2","path":"src/demo/money.py"}',
+                         '{"action":"edit","before":"0","replacement":true}', '{}', '[]', 'null',
+                         '{"action":"stop","before":"","replacement":""}',
                          edit("n == 0", "n == 0"), edit("n == 0", "(n == 0)"),
                          edit("n == 0", "n =="), edit("n == 0", "n" * 5000)):
             with self.subTest(response=response[:40]), self.assertRaises(ValueError):

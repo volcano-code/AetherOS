@@ -123,12 +123,12 @@ def editor_goal(task, citation, used):
     used += len(text.encode())  # include any repeated source in this arm's budget
     require(used <= EVIDENCE_BYTES, "over editor evidence limit")
     return canonical_json(dict(issue=task.issue, path=citation["path"], symbol=citation["symbol"],
-                               code=text, reply=dict(action=None, before=None, after=None))), used
+                               code=text, reply=dict(action=None, before=None, replacement=None))), used
 
 
 def _edit(task, citation, turn):
     try:
-        if _parse(turn) == {"action": "stop", "before": "", "after": ""}:
+        if _parse(turn) == {"action": "stop", "before": "", "replacement": ""}:
             return "stopped", None, None
         source = task.files[citation["path"]]
         output, patch = pair_edit.render(source, citation, turn["response"])
