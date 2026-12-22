@@ -1,6 +1,6 @@
 # R4-02 · 真实 OpenAI 多步调用与首轮试用
 
-2026-12-22 · [生成版本](https://github.com/volcano-code/AetherOS/tree/9cdf0f2061b0c1f1ccc3fe5d26067d10cfcd7e72) · [验收版本](https://github.com/volcano-code/AetherOS/tree/8032b00f9767c2546b058d37149a6122648abed5)
+2026-12-22 · [生成版本](https://github.com/volcano-code/AetherOS/tree/9cdf0f2061b0c1f1ccc3fe5d26067d10cfcd7e72) · [验收版本](https://github.com/volcano-code/AetherOS/tree/773fb071efec26c375d52f132932e1085445f089)
 
 ## 东区退款工单
 
@@ -17,7 +17,22 @@
 
 提案全程 16.923 秒，含运行时与工具。授权上限 4 次、13,120 微美元，实际估算 0.000620 美元，逐次向上取整。第 4 次未使用。实付以供应商账单为准，这里没有账单数据。
 
-**候选待审核。** 原版在独立临时快照中通过开发检查 2/4、独立检查 4/6。模型已提交可审查的候选，尚未在临时工作区应用，候选的两套判题结果留空。验收程序另外使用模拟响应、已知参考修复和真实容器跑通，不能据此给这份真实候选计分。未向外部仓库交付。
+### 人工审核与断网验收
+
+**东区退款工单通过验收。** 项目负责人批准候选 `60d3f45d…3096d` 后，宿主从私有账本恢复原始候选，逐字节核对补丁，再通过 Hermes 在一次性工作区应用一次。修复先排除付款前的申请，再比较 UTC+8 当地的日历日，包含第 7 天。没有人工改写候选，也没有再次请求模型。
+
+| 同一任务的检查 | 原版 | 已批准候选 |
+| --- | ---: | ---: |
+| 开发检查 | 2/4 | **4/4** |
+| 新快照独立检查 | 4/6 | **6/6** |
+
+两组检查各自的用例摘要在修复前后保持一致。开发测试调度一次，独立判题在另一个干净快照运行一次，测试容器均禁用网络。结果回读确认了清理状态。新进程执行 `inspect` 的输出与批准时的回执逐字节一致，账本中只有一次提案预留和一次结算。未修改外部仓库或提交 PR。
+
+这是一个公开合成工单的实测。项目负责人的审批不计入外部用户人数。使用下列命令可以离线核对公开报告的用量、费用估算、测试后端与用例摘要，无需密钥或私有候选。复核原始执行仍需下节的本地账本。
+
+```bash
+python -B -m unittest discover -s tests -p 'test_openai_evidence.py'
+```
 
 ### 私有回执与审批
 
@@ -27,7 +42,7 @@
 python -IB scripts/aetheros_openai_review.py inspect --case refund_east --state "$STATE"
 ```
 
-批准时在同一命令中将 `inspect` 改为 `approve`，增加 `--candidate-digest "$REVIEWED_DIGEST" --test-image-id "$TEST_IMAGE_ID" --hermes-python "$HERMES_PYTHON"`。拒绝时使用 `deny --candidate-digest "$REVIEWED_DIGEST"` 并保留相同的 case 和 state。审批绑定候选、账本和测试后端。只在一次性工作区应用，执行一次开发检查，另在新快照运行独立判题。通过后也不会修改实际仓库或提交 PR。若已启动后中断，检查回执并人工排查，禁止重新执行同一决定。
+本次审批已经消耗，复查只使用 `inspect`。对其他待审任务，批准时将 `inspect` 改为 `approve`，增加 `--candidate-digest "$REVIEWED_DIGEST" --test-image-id "$TEST_IMAGE_ID" --hermes-python "$HERMES_PYTHON"`。拒绝时使用 `deny --candidate-digest "$REVIEWED_DIGEST"` 并保留相同的 case 和 state。审批绑定候选、账本和测试后端。若已启动后中断，检查回执并人工排查，禁止重新执行同一决定。
 
 ## 首轮试用
 

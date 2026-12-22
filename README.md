@@ -21,7 +21,7 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
-[R4-02 · OpenAI 真实多步取证与首轮走查](docs/evidence/r4-02/README.md) ·
+[R4-02 · OpenAI 真实多步修复验收与首轮走查](docs/evidence/r4-02/README.md) ·
 [OpenAI 接入与退款 Agent 联调](docs/evidence/r4-openai/README.md) ·
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
@@ -30,7 +30,7 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 humanize 负带分数缺陷在两次新快照对照中均从 18/20 到 20/20。
 这里复验的是上游修复，未计入 Agent 生成成绩。
 
-OpenAI 东区退款任务通过独立命令行完成真实检索、读取和提案，共 3 次模型请求、1,619 个 token。候选已通过格式和证据校验，等待审核。浏览器工作台仍使用本地模型。首轮真人试用 0/3，自动走查单列。
+东区退款合成工单已完成真实 OpenAI 多步修复验收。模型经命令行检索、读取政策并提交补丁，共 3 次请求、1,619 个 token。经项目负责人批准，原补丁在临时工作区应用一次。断网开发检查从 2/4 提升到 **4/4**，新快照独立检查从 4/6 提升到 **6/6**。验收阶段没有新增模型调用。浏览器工作台仍使用本地模型，首轮外部真人试用 0/3。
 
 ## Review walkthrough · 审核自测与失败复盘
 

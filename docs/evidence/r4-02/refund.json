@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "model_commit": "9cdf0f2061b0c1f1ccc3fe5d26067d10cfcd7e72",
-  "review_commit": "8032b00f9767c2546b058d37149a6122648abed5",
+  "review_commit": "773fb071efec26c375d52f132932e1085445f089",
   "max_requests": 4,
   "max_estimated_micro_usd": 13120,
   "proposal_status": "accepted",
@@ -30,7 +30,7 @@
   "provider_ms": 8666,
   "billed_cost": null,
   "mcp_receipts": 2,
-  "status": "pending_review",
+  "status": "passed",
   "steps": [
     {
       "action": "search",
@@ -78,8 +78,32 @@
       "suite_sha256": "a4dbd4a146d7f9945fc3ea6388fedc537f82c2d718320b5736d907a635faa552"
     }
   },
-  "edit_dispatches": 0,
-  "test_dispatches": 0,
-  "development": null,
-  "independent": null
+  "edit_dispatches": 1,
+  "test_dispatches": 1,
+  "development": {
+    "matched": 4,
+    "status": "passed",
+    "suite_sha256": "65659036ba535aafe18695cc57892dfe0d6fdb0051e877b7968f49663d6b9786",
+    "total": 4
+  },
+  "independent": {
+    "matched": 6,
+    "status": "passed",
+    "suite_sha256": "a4dbd4a146d7f9945fc3ea6388fedc537f82c2d718320b5736d907a635faa552",
+    "total": 6
+  },
+  "approval": "operator_digest",
+  "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a",
+  "cleanup_confirmed": true,
+  "development_cases": 4,
+  "independent_runs": 1,
+  "snapshot_digest": "1ed19645fe8b4119e97e06ce8ab32320370a9dd9dea60296a2544f76f7a9bd0a",
+  "source_sha256": "5a18e0305ae394e8b003d7641fa5986c0e06d0ac7504afcd898ea4f0c4195390",
+  "review": {
+    "network": "none",
+    "model_calls": 0,
+    "test_image": "sha256:f9a4322dd6fe1ce103f1043a5b9bb208663e2d3f12ec76f98563ec04263889c1",
+    "fresh_process_readback": true,
+    "external_delivery": false
+  }
 }
