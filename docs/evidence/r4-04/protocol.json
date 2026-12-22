@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "scope": "upstream_regressions",
+  "network": "none",
+  "passes": [
+    1,
+    2
+  ],
+  "dependency_click": {
+    "commit": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f",
+    "tree": "9a1ffc797d65717c58ccf8518cda7c84953dc6b4"
+  },
+  "cases": [
+    {
+      "case": {
+        "key": "H1",
+        "repository": {
+          "name": "python-humanize/humanize",
+          "package": "humanize",
+          "license_path": "LICENCE",
+          "license_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+          "readable": [
+            "src/humanize/filesize.py",
+            "src/humanize/i18n.py",
+            "src/humanize/lists.py",
+            "src/humanize/number.py",
+            "src/humanize/time.py"
+          ]
+        },
+        "number": 318,
+        "parent": {
+          "commit": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+          "tree": "6ce3226c042db05a6b8dcf8b32b680d1a20d02c1"
+        },
+        "fixed": {
+          "commit": "0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+          "tree": "fe179a9bc25065a2029f9275ac4fbe8919fede51"
+        },
+        "edits": [
+          "src/humanize/lists.py"
+        ]
+      },
+      "issue": "Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+      "issue_sha256": "bf381a2d8566585839779434b56457c8ff70e99e4b7f7414ea063764ab2f187c",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "source_sha256": {
+        "parent": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+        "fixed": "73113f2aa03fe2b0bfc47f058c0b75d0c7fc04e34dc55219ec6fb50486e6f542",
+        "wrong": "60198c2e23eed83f1b62d096e4c81fc36bc6a5c2f0d6797ceac54b67cb6481a5"
+      },
+      "dependencies_sha256": "52fa5b050e7c5df568c659a7d8aa8f95dd7edc3b0a5ad9bdbe5b2ed393542e64",
+      "selectors": [
+        "tests/test_lists.py::test_natural_list"
+      ],
+      "negative_control": "仅在单项列表中错误地将 0 和 False 当成空值。",
+      "native_sha256": "369399ef340f1f677d21800df33382bb24b77233530d1b92e8b286958b552f70",
+      "independent_sha256": "9c163120d38b3baa8a1dbd50ff0c44a1db523996445d107bf333c31ac12a53eb"
+    },
+    {
+      "case": {
+        "key": "H2",
+        "repository": {
+          "name": "python-humanize/humanize",
+          "package": "humanize",
+          "license_path": "LICENCE",
+          "license_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+          "readable": [
+            "src/humanize/filesize.py",
+            "src/humanize/i18n.py",
+            "src/humanize/lists.py",
+            "src/humanize/number.py",
+            "src/humanize/time.py"
+          ]
+        },
+        "number": 329,
+        "parent": {
+          "commit": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+          "tree": "095fb951de37cf64ee845184458f075c12c33646"
+        },
+        "fixed": {
+          "commit": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+          "tree": "b32f74b1d9c0d8ec49222dc391c543cfaa4ccd65"
+        },
+        "edits": [
+          "src/humanize/filesize.py"
+        ]
+      },
+      "issue": "Rounding a file size near a unit boundary can display a full base of the smaller unit. Carry into the next available unit when the chosen precision requires it. Preserve sign and the decimal, binary and compact styles.",
+      "issue_sha256": "6497cce904fd67c63bfe410f38f771c2388b9d0a5cffc0789d0a259aa16daa75",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "source_sha256": {
+        "parent": "0cb6665eb1ba688581929ce090f077ed41f36366e03a1251397e311dc252a59d",
+        "fixed": "a624f2007771126b1399a7969e562e20e6d243e36a059f0fa1792ba9d4a89c37",
+        "wrong": "f01e55bdc5ab180670c2fab6c37c57ee5ca133229aa1f2c3c5e8fddc9cb16f94"
+      },
+      "dependencies_sha256": "52fa5b050e7c5df568c659a7d8aa8f95dd7edc3b0a5ad9bdbe5b2ed393542e64",
+      "selectors": [
+        "tests/test_filesize.py::test_naturalsize"
+      ],
+      "negative_control": "按固定一位小数判断进位，忽略调用方指定的显示精度。",
+      "native_sha256": "e59bbbe8215a1f7a10cadc63133ebc4a1bb9e4c8b3a81a620f58585f1e34b3c8",
+      "independent_sha256": "e7385793d25e1b77347dc609a4a8e83fecdda042b34c1bb8559a5aee28c1cc23"
+    },
+    {
+      "case": {
+        "key": "D1",
+        "repository": {
+          "name": "theskumar/python-dotenv",
+          "package": "dotenv",
+          "license_path": "LICENSE",
+          "license_sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+          "readable": [
+            "src/dotenv/cli.py",
+            "src/dotenv/main.py",
+            "src/dotenv/parser.py",
+            "src/dotenv/variables.py"
+          ]
+        },
+        "number": 700,
+        "parent": {
+          "commit": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91",
+          "tree": "b55a743de991a2bc13cdcd8181a3c82a9d3912e6"
+        },
+        "fixed": {
+          "commit": "f215c0274dc4c310e5ca5feb4c6bddade25ece21",
+          "tree": "87027b80624ac4cf35274f0daabf0183e2a53b80"
+        },
+        "edits": [
+          "src/dotenv/cli.py"
+        ]
+      },
+      "issue": "A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value.",
+      "issue_sha256": "13a44e3e7d429e020b3adf261a1580deddd22e6b625527660f05e5686aabb4a7",
+      "image": "sha256:94f93f3306fb9effc390dc7a5e3387621feefca2d84023fc3630db5ddd7ad078",
+      "backend_digest": "89202378f0f51318a9d035c2513b0ee98f360b4aa760e6954fc772b591baf343",
+      "source_sha256": {
+        "parent": "87c9a30cc66c831294c8d1c545c26cedd583c9c974ca3f388d02ae4ab351b614",
+        "fixed": "801e9662069dea89f9bad9dfae5a585bb09bf423560f78adffa547bd539a1536",
+        "wrong": "1aaa9e135626247781269fe075ad4b080a6f9c70c2c4101af675cc433b27c7a7"
+      },
+      "dependencies_sha256": "3dbc3b85a6b7ce67fec5cce6c5dce6b821e4a2d0ce23c81581e8f7ed93982f1b",
+      "selectors": [
+        "tests/test_cli.py::test_get_existing_value",
+        "tests/test_cli.py::test_get_empty_string_value",
+        "tests/test_cli.py::test_get_value_without_equals",
+        "tests/test_cli.py::test_get_non_existent_value",
+        "tests/test_cli.py::test_get_non_existent_file",
+        "tests/test_cli.py::test_get_not_a_file"
+      ],
+      "negative_control": "错误对照区分空值与缺项，但输出前去掉了引号内应保留的首尾空格。",
+      "native_sha256": "799ea145c335964c1f8a61f5aab504bfcb9418bf5ca2ed727755155968a37235",
+      "independent_sha256": "9b38d1fab18da947a0b0963a975b3b7632afca04b2a53c961fa8367a520f33f7"
+    },
+    {
+      "case": {
+        "key": "D2",
+        "repository": {
+          "name": "theskumar/python-dotenv",
+          "package": "dotenv",
+          "license_path": "LICENSE",
+          "license_sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+          "readable": [
+            "src/dotenv/cli.py",
+            "src/dotenv/main.py",
+            "src/dotenv/parser.py",
+            "src/dotenv/variables.py"
+          ]
+        },
+        "number": 698,
+        "parent": {
+          "commit": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5",
+          "tree": "9d1f2ecb741b9644d593b1488c5373a09db151c7"
+        },
+        "fixed": {
+          "commit": "e0310e5bb3f2b701b11bbc007ca0c82c1bd56f38",
+          "tree": "1a9755dfaadb2659fec33252064a07205e03b121"
+        },
+        "edits": [
+          "src/dotenv/cli.py"
+        ]
+      },
+      "issue": "When launching a command with --no-override, a variable expanded from an earlier file entry can disagree with the value actually inherited by the child. Respect process precedence during interpolation, including empty values, and retain file precedence with --override.",
+      "issue_sha256": "552c0eb763c94c3b888e747df7d66e491e4625d23ee76c2fc09a9f4652096b1b",
+      "image": "sha256:94f93f3306fb9effc390dc7a5e3387621feefca2d84023fc3630db5ddd7ad078",
+      "backend_digest": "89202378f0f51318a9d035c2513b0ee98f360b4aa760e6954fc772b591baf343",
+      "source_sha256": {
+        "parent": "0d2c6a7e04d3466410be9cb8ed04386036d77055befe6783bcdccd72b35eaff6",
+        "fixed": "87c9a30cc66c831294c8d1c545c26cedd583c9c974ca3f388d02ae4ab351b614",
+        "wrong": "ab1a66f3e81bc4070c0030c86572fb03d871a3d08695b9e236825a6dd989974d"
+      },
+      "dependencies_sha256": "3dbc3b85a6b7ce67fec5cce6c5dce6b821e4a2d0ce23c81581e8f7ed93982f1b",
+      "selectors": [
+        "tests/test_cli.py::test_run_interpolation_respects_override",
+        "tests/test_cli.py::test_run_with_command_flags"
+      ],
+      "negative_control": "错误对照采用正确的变量展开优先级，却丢弃了要传给子进程的空字符串。",
+      "native_sha256": "9de5fbbacb1c2c2b9d54874f42b314396f4acead48d9718f43f30e2e5c5d5272",
+      "independent_sha256": "9d72b292fb201f4f734364ddd26e69d6b0580e9a94eda93c658fd154e216d866"
+    },
+    {
+      "case": {
+        "key": "C1",
+        "repository": {
+          "name": "pallets/click",
+          "package": "click",
+          "license_path": "LICENSE.txt",
+          "license_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+          "readable": [
+            "src/click/core.py",
+            "src/click/decorators.py",
+            "src/click/formatting.py",
+            "src/click/parser.py",
+            "src/click/termui.py",
+            "src/click/types.py",
+            "src/click/utils.py"
+          ]
+        },
+        "number": 3239,
+        "parent": {
+          "commit": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f",
+          "tree": "9a1ffc797d65717c58ccf8518cda7c84953dc6b4"
+        },
+        "fixed": {
+          "commit": "8c95c73bd5ef89eac638f85f1904a104ba4b1a32",
+          "tree": "7d46e30d642f1f5b8c3cafe5906f037828adb317"
+        },
+        "edits": [
+          "src/click/core.py"
+        ]
+      },
+      "issue": "A boolean switch whose activation value is false also returns false when omitted, even though its configured default is true. Preserve literal boolean defaults and explicit switches. Keep default activation for non-boolean feature switches.",
+      "issue_sha256": "78549e3b6c1b0e2484477c5f6cdc8deca5dd7a1fb777b5863b9f5e079299e883",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "source_sha256": {
+        "parent": "3dbc3b85a6b7ce67fec5cce6c5dce6b821e4a2d0ce23c81581e8f7ed93982f1b",
+        "fixed": "242dc4bfe08b5f5d26ba46aa975213262c2345837b7662cad2132340ec4ed899",
+        "wrong": "e589fbcf67870267ce62b630b5adeaeb1434ef7fc7762c143aca8190518056f8"
+      },
+      "dependencies_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectors": [
+        "upstream/test_options.py::test_flag_value_and_default",
+        "upstream/test_options.py::test_bool_flag_pair_default",
+        "upstream/test_termui.py::test_flag_value_prompt"
+      ],
+      "negative_control": "只识别布尔类型本身，遗漏继承布尔参数类型的开关。",
+      "native_sha256": "086eaf74637b6a62ec2d8e5188031c891e2520037e675daee91515f0da03d9f5",
+      "independent_sha256": "49b5361b2accbdd3e46c002559404c65b588b6a6c825a1a964af17d555014b5d"
+    },
+    {
+      "case": {
+        "key": "C2",
+        "repository": {
+          "name": "pallets/click",
+          "package": "click",
+          "license_path": "LICENSE.txt",
+          "license_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+          "readable": [
+            "src/click/core.py",
+            "src/click/decorators.py",
+            "src/click/formatting.py",
+            "src/click/parser.py",
+            "src/click/termui.py",
+            "src/click/types.py",
+            "src/click/utils.py"
+          ]
+        },
+        "number": 3328,
+        "parent": {
+          "commit": "8c95c73bd5ef89eac638f85f1904a104ba4b1a32",
+          "tree": "7d46e30d642f1f5b8c3cafe5906f037828adb317"
+        },
+        "fixed": {
+          "commit": "76552ff1e8c85837f911fc34037e702ae4327eda",
+          "tree": "e736f5ff2ab0514f2571d65c1d96b4445d451a86"
+        },
+        "edits": [
+          "src/click/core.py",
+          "src/click/termui.py"
+        ]
+      },
+      "issue": "An interactive option displays its underlying value instead of a configured descriptive default label. Show the label consistently with help, including direct terminal prompts and choice options. Do not change the value returned on empty input or the behavior of hidden defaults.",
+      "issue_sha256": "f24493aaf234c597996e32cd4bbaac85e713cdf2e5f627925172ca00d3ab76d9",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "source_sha256": {
+        "parent": "242dc4bfe08b5f5d26ba46aa975213262c2345837b7662cad2132340ec4ed899",
+        "fixed": "ef7adb7b509e6a4cc5c21c92f344a97c09365fc833b792d182b93cb4b4e594ec",
+        "wrong": "9fa8c0bf202430b4ef7045c512b6c581c3bd6ab71ca739bb640f8d35ab75f4ee",
+        "only_core": "2cd92b9ea93a1fe61aaf9aeb4dff57f1c1f8eac65ce94f27d5269b4d94eb3c79",
+        "only_termui": "be96512cfef3562d9ef9502abb4a858cd5ee78daae38fd65fa4645b37c7e6f57"
+      },
+      "dependencies_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "selectors": [
+        "upstream/test_options.py::test_show_default_string",
+        "upstream/test_options.py::test_string_show_default_shows_custom_string_in_prompt",
+        "upstream/test_termui.py::test_string_show_default_in_prompt",
+        "upstream/test_termui.py::test_false_show_default_cause_no_default_display_in_prompt"
+      ],
+      "negative_control": "普通选项显示自定义标签，选择型选项仍显示原始默认值。",
+      "native_sha256": "0a514994fdb8f404ddb6b7770787fb4ba5b6f59c6bde519774bcd717af7c94fc",
+      "independent_sha256": "3ceec5002ad531f9276fe269cb5c5c693030ff564314db35e1809619887dd7c6"
+    }
+  ]
+}
