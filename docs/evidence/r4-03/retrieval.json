@@ -1,0 +1,565 @@
+{
+  "batch_sha256": "eb91025a7fb4eee9b04c3323efc1a28faf48ab9e9cdea2c4ccaf08f8323ce437",
+  "scope": "offline_only",
+  "network": "none",
+  "approval": "assistant_digest",
+  "frozen": {
+    "protocol": {
+      "version": 2,
+      "model": {
+        "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+        "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+        "local": {
+          "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+          "model": "qwen3:8b-q4_K_M",
+          "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+          "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+          "libraries": {
+            "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+            "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+            "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+            "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+            "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+            "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+            "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+            "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+          },
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_thread": 8,
+            "num_gpu": 0,
+            "num_ctx": 8192
+          },
+          "network": "none"
+        },
+        "budget": {
+          "version": 1,
+          "attempts": 1,
+          "iterations": 1,
+          "requests": 1,
+          "wall_seconds": 120,
+          "request_bytes": 8192,
+          "input_tokens": 10000,
+          "output_tokens": 192,
+          "max_estimated_micro_usd": 5000,
+          "response_bytes": 131072
+        }
+      },
+      "locate_sha256": "a8465158bfa24c379836d002a73366ae048585a9d431bd03b65dfef39a29fd03",
+      "tasks": [
+        {
+          "id": "humanize-320",
+          "repo": "python-humanize/humanize",
+          "parent": "976484a655df046aa6849f440a4f0cd44fc4918c",
+          "tree": "361b0323c6ba2ae2569ff3bec87bd0e015ef9435",
+          "read": [
+            "src/humanize/filesize.py",
+            "src/humanize/lists.py",
+            "src/humanize/number.py",
+            "src/humanize/time.py"
+          ],
+          "write": "src/humanize/number.py",
+          "blob": "f4dcb05df705f9de85b848759a9724b7a65f1e2a",
+          "source_sha256": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+          "license_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+          "issue": "Formatting negative mixed fractions prints the minus sign twice. Only the whole part should have a sign in mixed numbers. Keep negative proper fractions, integers, numeric strings and positive values working.",
+          "symbol": "fractional",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "suites": {
+            "development": "50907c1f98378b8cca0553b6f8b72a366909f99a8ebaef0112788a619c888e45",
+            "independent": "8e1d3998bff8260bc543aaf5a8eeca4d6c7d85a69d35899c897a2a9e9e3a6ffe"
+          },
+          "system_sha256": "d2cb7e274797a2f251c9c69257430b1c5b561bbeec03bdb001ce1d5f2a0f4930"
+        },
+        {
+          "id": "comfy-12166",
+          "repo": "Comfy-Org/ComfyUI",
+          "parent": "b0d9708974f50fce7d2448ac84e9260c87f7ade3",
+          "tree": "d45aa53a1ae1a288a50f8e323cf6696dd21046e1",
+          "read": [
+            "app/user_manager.py",
+            "comfy_execution/jobs.py",
+            "folder_paths.py"
+          ],
+          "write": "comfy_execution/jobs.py",
+          "blob": "97fd803b8d0cc3107973b833dc480900a0e00ccf",
+          "source_sha256": "a314af10f2158e5477f5744fffaab8bd5528f96c8cdf3fae9b2b50963f3c5872",
+          "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "issue": "Job output totals miss text and other non-dictionary entries. Count every element of each output list, except animated metadata. Only dictionaries are eligible for preview. Preserve preview priority and ignore non-lists.",
+          "symbol": "get_outputs_summary",
+          "image": "sha256:f9a4322dd6fe1ce103f1043a5b9bb208663e2d3f12ec76f98563ec04263889c1",
+          "suites": {
+            "development": "25bc4bf9f3cb37eaa4d5d7456cbb4f3c8881e5f5dc524c7f237da3a77dc0fde8",
+            "independent": "f70d312374885fd7a11524e91b8e6409bcdee3053c24c079b3b8ba18370b20b7"
+          },
+          "system_sha256": "c06c7bb7179d878583aa3b15cb9342938569a5f717c923243b7d67c5524f17f5"
+        },
+        {
+          "id": "comfy-12996",
+          "repo": "Comfy-Org/ComfyUI",
+          "parent": "160b95f75c9cf60b04fbbf4ec0b8f35f474ffb2a",
+          "tree": "b0ffe46be23c2cb5c048895629455fad19ad8781",
+          "read": [
+            "app/user_manager.py",
+            "comfy_execution/jobs.py",
+            "folder_paths.py"
+          ],
+          "write": "app/user_manager.py",
+          "blob": "e18afb71b24c83a7be6245dd87cca081cea8e9b4",
+          "source_sha256": "65b2fa13c31950f123e514820e2552aa6cfe556ed6b4840c27ce57c2e2603bdc",
+          "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "issue": "In the user file listing, created and modified show dates near 1970. Return each timestamp as truncated integer milliseconds using its original clock. Keep path and size unchanged.",
+          "symbol": "get_file_info",
+          "image": "sha256:f9a4322dd6fe1ce103f1043a5b9bb208663e2d3f12ec76f98563ec04263889c1",
+          "suites": {
+            "development": "fc1507b5eea154fb8be7a83c2132aaeca6444244b10f428d5944f9e8ddf50989",
+            "independent": "d9746a64f31a606862bd3fd1b4644b6a33e8e2b046bffaf692c14b576e4ccafb"
+          },
+          "system_sha256": "01b97ac06194172f71728b60d16337a361d6e4a7abcc5fc335f53ac4fb703f1f"
+        }
+      ],
+      "max_turns": 2,
+      "retries": 0
+    },
+    "proposals": [
+      {
+        "id": "humanize-320",
+        "index_sha256": "5e22fb4c61c6f6dab07eb331fb7d465e8d296caadd7835f143350c1575a9f73a",
+        "turns": [
+          {
+            "response": "{\"reason\":\"The issue relates to formatting negative mixed fractions incorrectly, which is likely handled by the 'fractional' function.\",\"symbol\":\"fractional\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 24299,
+              "usage": {
+                "prompt_tokens": 507,
+                "completion_tokens": 31,
+                "total_tokens": 538
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 17724987547,
+                  "load_duration": 1592396843,
+                  "prompt_eval_duration": 10790340394,
+                  "eval_duration": 5226182800
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 17725866669,
+                "response_sha256": "16871e0710b9a41b736a13acfd523b5f92f672405642cc5c6203d9fdf0e2a0d3"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "6f12fcd3de8b612c389ee9038273d93958d7ac8ceb286699afe189fe3b328c8f",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 713,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "3a6db0ba539e101d1c7fb9b5a40cac8a998a93be3c629d190ecc0003753df5a9"
+          },
+          {
+            "response": "{\"expression\":\"f\\\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\\\" if whole_number > 0 else f\\\"-{abs(whole_number)}.0f} {abs(numerator):.0f}/{abs(denominator):.0f}\\\"\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 27461,
+              "usage": {
+                "prompt_tokens": 283,
+                "completion_tokens": 63,
+                "total_tokens": 346
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 21728391364,
+                  "load_duration": 1454486417,
+                  "prompt_eval_duration": 6307684967,
+                  "eval_duration": 13849066786
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 21729490784,
+                "response_sha256": "22f1c6cc39dc7572be3c7091af206abc8d4f90f93412c0e0ea3f980bfd754dec"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "6d5a49c0117e9c6b2981aa187561cd1d0a74854817842cc59f905ab4c963af3c",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 732,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "509b2260dfc39af5b79750ba34f07448d1e0a197e87157b91cb6834bef859cea"
+          }
+        ],
+        "selected": [
+          "src/humanize/number.py",
+          "fractional"
+        ],
+        "lines": [
+          358,
+          370
+        ],
+        "status": "invalid_edit",
+        "elapsed_ms": 64628
+      },
+      {
+        "id": "comfy-12166",
+        "index_sha256": "86d3a5c06ba5c371240b2471f07f937aae714c023b0fa44d94ab60171532b81e",
+        "turns": [
+          {
+            "response": "{\"reason\":\"The function 'get_outputs_summary' is responsible for counting outputs and determining preview output, which is directly related to the issue of missing text and non-dictionary entries in job output totals.\",\"symbol\":\"get_outputs_summary\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 23660,
+              "usage": {
+                "prompt_tokens": 473,
+                "completion_tokens": 47,
+                "total_tokens": 520
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 17569135209,
+                  "load_duration": 1316009112,
+                  "prompt_eval_duration": 9615308549,
+                  "eval_duration": 6511706778
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 17570029787,
+                "response_sha256": "fc05b30b6781fbb8793dd102c0bffb7bf7452323d6fa63da4c3bb42795947ee8"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "56893fe766d64a9168a8803995277b852cef5526be74cef8a5287740111c2039",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 805,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "bc941e81029b1370ce9919b10b90bbd307b7f0d3873709c05c7fe47947fe3869"
+          },
+          {
+            "response": "{\"replacement\":\"        if not isinstance(item, dict):\\n            continue\\n        count += 1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 21398,
+              "usage": {
+                "prompt_tokens": 497,
+                "completion_tokens": 22,
+                "total_tokens": 519
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 15312772175,
+                  "load_duration": 1218054185,
+                  "prompt_eval_duration": 10728457628,
+                  "eval_duration": 3187714617
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 15313810762,
+                "response_sha256": "75b752b8654e8ba8d03bccb51d0acfa4ea1986b8e2cbc4f58ff9bfe27268e6c4"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "e3fbd3d1733111368be1ac852d3caa195aae53e7aae6504f041662d49962da94",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 651,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "1724970a95a6aef9afd0b18860bfa89112509129b57255120b901f657f1b12c4"
+          }
+        ],
+        "selected": [
+          "comfy_execution/jobs.py",
+          "get_outputs_summary"
+        ],
+        "lines": [
+          152,
+          189
+        ],
+        "status": "invalid_edit",
+        "elapsed_ms": 58366
+      },
+      {
+        "id": "comfy-12996",
+        "index_sha256": "b270cccb592886547a4bdab505dce4871bdb5de52593b582f6fcc53ab1573180",
+        "turns": [
+          {
+            "response": "{\"reason\":\"The issue relates to timestamp formatting, so the relevant function is likely involved in handling or returning file metadata.\",\"symbol\":\"get_file_info\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 18724,
+              "usage": {
+                "prompt_tokens": 364,
+                "completion_tokens": 31,
+                "total_tokens": 395
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 12852028152,
+                  "load_duration": 1251526412,
+                  "prompt_eval_duration": 7041370777,
+                  "eval_duration": 4452764301
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 12852608081,
+                "response_sha256": "40bf1751a9f01f87221c2515548a905e7a9cdd3d818313d1c2abe8777afe07a2"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "bbb0fd10bc4a95950247b526362e53dcc2baa4d21dad001d40257b7c8ebe2410",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 719,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "91f0fb552fa9c571df9ae0cb229186e9d4c5788829464091d76078a4a53871bc"
+          },
+          {
+            "response": "{\"created\": \"int(os.path.getctime(path) * 1000)\",\"modified\": \"int(os.path.getmtime(path) * 1000)\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 16904,
+              "usage": {
+                "prompt_tokens": 213,
+                "completion_tokens": 37,
+                "total_tokens": 250
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 11097547361,
+                  "load_duration": 1525520642,
+                  "prompt_eval_duration": 4155117627,
+                  "eval_duration": 5273879746
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 11098401807,
+                "response_sha256": "e61a56462b0ccf04538a6fbfb19f4bd61d6411cf2f9f5433d41e9db6c365b833"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "a225e2fb3d4ab278502c296ae82c9c730cec326927da2a80b960344d0a462209",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 653,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "434470de617a6c4a5c6734244343b3f5a83bca65309ca9c194d1547d4334ce38"
+          }
+        ],
+        "selected": [
+          "app/user_manager.py",
+          "get_file_info"
+        ],
+        "lines": [
+          27,
+          33
+        ],
+        "candidate_sha256": "8092a01cc3a12b1baa6d0815dae91db51c0fd966fe4162615e3503df61e01adc",
+        "patch_sha256": "ae3e3336a9b157794e733f4d6e88ffb55ce2d4ff2de8f794f341bc6f8ad729e7",
+        "status": "proposed",
+        "elapsed_ms": 47865
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "humanize-320",
+      "status": "invalid_edit",
+      "before": [
+        {
+          "suite": "development",
+          "run_id": "760e36ac-8b24-4794-8e47-50476d04b90f",
+          "duration_ms": 869,
+          "revision": "3a03eecc4062447df0e8388ec67688bb8748df4847705ac390103438e613a30a",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "matched": 18,
+          "total": 20,
+          "observed_sha256": "0f4d77ced6c123c8ad29b53aedfa3c2764d5917f1ac55aae6b6f3e576e5dbc1d"
+        },
+        {
+          "suite": "independent",
+          "run_id": "53a72e1c-b717-4926-8ca1-5a2760f88f22",
+          "duration_ms": 454,
+          "revision": "fd0c88da0000d3d12d3f268b5f36bf7e89dce18a9e20067b50eea00b8963054c",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "matched": 7,
+          "total": 12,
+          "observed_sha256": "e573c89dfc0096906cd66b07392b693b7a6538049a8ffeaf7565a5bd376af2fc"
+        }
+      ]
+    },
+    {
+      "id": "comfy-12166",
+      "status": "invalid_edit",
+      "before": [
+        {
+          "matched": 2,
+          "total": 4,
+          "observed_sha256": "9255df1ffc1371488402f880357131af6c2a8a69526668e348c4b5942b635966",
+          "suite": "development",
+          "run_id": "331b63cd-0592-4981-aae4-e10d4f84c551",
+          "revision": "799cbc1b41bd20ee5cec7ed053db36078948614beec18b250e437a4c291e7114",
+          "duration_ms": 512,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        },
+        {
+          "matched": 2,
+          "total": 7,
+          "observed_sha256": "5de2944dba850e0b041318361a85e368a90dd6a047a1ec95a35b252f8d0d9027",
+          "suite": "independent",
+          "run_id": "58a99f58-50d2-43f4-94e1-abdab427f8f5",
+          "revision": "79175dba3471ead5e0106d7c0df5f2925c65b1e634326ee3c484997bc8875d67",
+          "duration_ms": 623,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        }
+      ]
+    },
+    {
+      "id": "comfy-12996",
+      "status": "passed",
+      "before": [
+        {
+          "matched": 0,
+          "total": 2,
+          "observed_sha256": "f75be60871e02db93a7c3b43530dfd62f1d25a637dd7cac09213a4b768d1757a",
+          "suite": "development",
+          "run_id": "cdbf088d-1adf-4464-92ec-46f11858511a",
+          "revision": "94f89c8c844a3f9fa43ef0fa90d67124e24f67626a3259c04ba4145e10a466b1",
+          "duration_ms": 1012,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        },
+        {
+          "matched": 0,
+          "total": 5,
+          "observed_sha256": "3d354581f005d0e0f5916a8ae6e6b49fca0170e27801cace6e18013d18e09182",
+          "suite": "independent",
+          "run_id": "51521646-189d-40b4-860b-b99fd3df9452",
+          "revision": "2e81f6aac5088db41b3c4910b1ff291d741982339551ebf9041cfb24d71d0a05",
+          "duration_ms": 863,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        }
+      ],
+      "candidate_tree": "50b180de8249699c42d469e34fd04be07b5b35fb",
+      "after": [
+        {
+          "matched": 2,
+          "total": 2,
+          "observed_sha256": "dd2a01fe9561e480315a4ae27ceaa78c396e61b6454fb0acc6e6f031903b396e",
+          "suite": "development",
+          "run_id": "6477cd0b-d7b2-4547-9f0d-d60770f0b4e4",
+          "revision": "d73a2dd1cca81eb7dd53407090cfb295ba3752d6fb6d82cee2fa00b0db26939f",
+          "duration_ms": 705,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        },
+        {
+          "matched": 5,
+          "total": 5,
+          "observed_sha256": "f93ece769aef25eddb7009eef34bb051ff67c8ffb8fc5b8d1d4663d44e3837cd",
+          "suite": "independent",
+          "run_id": "a3f854f7-cb48-4d59-af5b-2cd3d3cf9776",
+          "revision": "a0d68c1837e842ae341c552941f255c6a2dc1b7ded5e4880b013c0ae5e7922ae",
+          "duration_ms": 613,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        }
+      ],
+      "clean": [
+        {
+          "matched": 2,
+          "total": 2,
+          "observed_sha256": "dd2a01fe9561e480315a4ae27ceaa78c396e61b6454fb0acc6e6f031903b396e",
+          "suite": "development",
+          "run_id": "cb77d4af-e880-4f89-bbde-1008c4d807ee",
+          "revision": "d73a2dd1cca81eb7dd53407090cfb295ba3752d6fb6d82cee2fa00b0db26939f",
+          "duration_ms": 610,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        },
+        {
+          "matched": 5,
+          "total": 5,
+          "observed_sha256": "f93ece769aef25eddb7009eef34bb051ff67c8ffb8fc5b8d1d4663d44e3837cd",
+          "suite": "independent",
+          "run_id": "f47a8672-ddd1-4e12-8861-88481858c983",
+          "revision": "a0d68c1837e842ae341c552941f255c6a2dc1b7ded5e4880b013c0ae5e7922ae",
+          "duration_ms": 705,
+          "backend_digest": "05a70989587d1305f87c6124381b6ff0c4eea60237137dcee86d8e47a406900a"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tasks": 3,
+    "located": 3,
+    "proposed": 1,
+    "passed": 1,
+    "local_calls": 6,
+    "paid_calls": 0,
+    "usage": {
+      "prompt_tokens": 2337,
+      "completion_tokens": 231,
+      "total_tokens": 2568
+    },
+    "proposal_ms": 170859,
+    "provider_ms": 132446
+  }
+}

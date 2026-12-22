@@ -21,14 +21,16 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-03 · 两个开源仓库的三次历史修复](docs/evidence/r4-03/README.md) ·
+[三人试用现场手册](docs/evidence/r4-03/trial/README.md) ·
 [R4-02 · OpenAI 真实多步修复验收与首轮走查](docs/evidence/r4-02/README.md) ·
 [OpenAI 接入与退款 Agent 联调](docs/evidence/r4-openai/README.md) ·
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
 
-四次预设候选浏览器走查和一次本地 Qwen3 交付自测均从空历史开始。真人参与者 0 人。
-humanize 负带分数缺陷在两次新快照对照中均从 18/20 到 20/20。
-这里复验的是上游修复，未计入 Agent 生成成绩。
+R4-03 用本地 Qwen3 8B 在 humanize 和 ComfyUI 的父版本上定位函数、提出受限编辑，再由宿主在临时 Git 索引中应用。只看函数名时 **0/3** 通过，增加检索证据后 **1/3** 通过。让两份未通过格式检查的回答各纠错一次，再修复宿主误拒后，**3/3** 通过独立判题和新副本复验。这是三道公开开发题的迭代过程，包含一个旧案例。六场浏览器预检均通过，外部参与者仍为 0/3。
+
+R4-01 的 humanize 负带分数对照复验了上游修复（18/20 到 20/20），与上述 Agent 候选分开计数。
 
 东区退款合成工单已完成真实 OpenAI 多步修复验收。模型经命令行检索、读取政策并提交补丁，共 3 次请求、1,619 个 token。经项目负责人批准，原补丁在临时工作区应用一次。断网开发检查从 2/4 提升到 **4/4**，新快照独立检查从 4/6 提升到 **6/6**。验收阶段没有新增模型调用。浏览器工作台仍使用本地模型，首轮外部真人试用 0/3。
 
