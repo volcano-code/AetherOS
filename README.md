@@ -21,6 +21,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-06 · 三仓五题配对评测与逐题复盘](docs/evidence/r4-06/README.md) ·
+[逐次用量复算](docs/evidence/r4-06/costs.py) · [生成离线交互页](docs/evidence/r4-06/view.py) ·
 [R4-05 · 五题实验协议与单文件修复试点](docs/evidence/r4-05/README.md) ·
 [离线复算脚本](docs/evidence/r4-05/replay.py) ·
 [R4-04 · 六题准入表、错误对照与断网复验](docs/evidence/r4-04/README.md) ·
@@ -32,9 +34,11 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
 
-R4-05 已冻结 **五道真实缺陷 × 两种取证策略**，正式评测尚未启动。先用单独的 humanize #320 做端到端试点。初版两组都找对函数，又都原样复制了代码，宿主拒绝无效改动。调整通用编辑提示和字段顺序后，两组独立生成了相同的修复。经脚本审批，原生测试 20/20、独立检查 12/12，重新应用到新副本后结果一致。固定检索用 2 次本地推理，自主取证用 4 次。可运行 `python -IB docs/evidence/r4-05/replay.py` 复算。
+R4-06 的主批次在首题编辑时中断，按协议封存，余下九个位置未运行。独立补充实验按原顺序各尝试一次，**固定检索 0/5，自主取证 0/5**。三次文件越界、两次主动停止、两次编辑被拒、三次中断，没有补丁进入测试，有效判题配对为 0/5。补充实验已确认 21 次本地调用、8,371 Token，三次启动缺少回执。可运行 `python -IB docs/evidence/r4-06/costs.py` 分批复算，或用 `python -IB docs/evidence/r4-06/view.py paired.html` 查看逐题对照。
 
-R4-04 在 humanize、python-dotenv 和 Click 的六道历史缺陷上复现了父版本失败与上游修复通过。**5/6 满足单文件准入条件**，Click #3328 留作多文件对照。六份刻意构造的近似错误补丁均通过所选上游测试，独立检查逐一识别出错误。另用 humanize #320 做只读试点，本地 Qwen3 8B 自行搜索、按排名读取并定位到 `number.py` 的 `fractional`，移除目标后主动停止。六题的模型修复对照尚未运行。
+R4-05 冻结了五道真实缺陷和两种取证策略。单独用 humanize #320 做端到端试点。初版两组都找对函数，又都原样复制了代码，宿主拒绝无效改动。调整通用编辑提示和字段顺序后，两组独立生成了相同的修复。经脚本审批，原生测试 20/20、独立检查 12/12，重新应用到新副本后结果一致。固定检索用 2 次本地推理，自主取证用 4 次。可运行 `python -IB docs/evidence/r4-05/replay.py` 复算。
+
+R4-04 在 humanize、python-dotenv 和 Click 的六道历史缺陷上复现了父版本失败与上游修复通过。**5/6 满足单文件准入条件**，Click #3328 留作多文件对照。六份刻意构造的近似错误补丁均通过所选上游测试，独立检查逐一识别出错误。另用 humanize #320 做只读试点，本地 Qwen3 8B 自行搜索、按排名读取并定位到 `number.py` 的 `fractional`，移除目标后主动停止。
 
 R4-03 用本地 Qwen3 8B 在 humanize 和 ComfyUI 的父版本上定位函数、提出受限编辑，再由宿主在临时 Git 索引中应用。只看函数名时 **0/3** 通过，增加检索证据后 **1/3** 通过。让两份未通过格式检查的回答各纠错一次，再修复宿主误拒后，**3/3** 通过独立判题和新副本复验。这是三道公开开发题的迭代过程，包含一个旧案例。六场浏览器预检均通过，外部参与者仍为 0/3。
 

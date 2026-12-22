@@ -1,0 +1,328 @@
+{
+  "primary": {
+    "index_sha256": "c4339616f962b35750103bb825fad4ce0fa8241890d7fe3a8281fce058ffde7d",
+    "stages": {
+      "editor_interrupted": 1,
+      "not_started": 9
+    },
+    "slots": [
+      {
+        "slot": "H1-A",
+        "status": "unknown",
+        "stage": "editor_interrupted",
+        "reason": null,
+        "target": "src/humanize/lists.py",
+        "selection": "selected",
+        "eligible_ranks": [
+          1
+        ],
+        "candidates": [
+          "src/humanize/lists.py::natural_list",
+          "src/humanize/time.py::_quotient_and_remainder",
+          "src/humanize/time.py::_rounding_by_fmt"
+        ],
+        "selected": {
+          "path": "src/humanize/lists.py",
+          "symbol": "natural_list",
+          "function_start": 12,
+          "start": 16,
+          "end": 36,
+          "sha256": "f36b291f58af50f5433d892472b0d4082ba1a94c103f1073bc2705658055744a",
+          "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+        }
+      },
+      {
+        "slot": "H1-B",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "H2-B",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "H2-A",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "D1-B",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "D1-A",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "D2-A",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "D2-B",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "C1-A",
+        "status": "missing",
+        "stage": "not_started"
+      },
+      {
+        "slot": "C1-B",
+        "status": "missing",
+        "stage": "not_started"
+      }
+    ]
+  },
+  "supplement": {
+    "index_sha256": "500cb52e45ebe312bd69608728f260e311932b71ffe747b96aa972f1d00c2f1c",
+    "stages": {
+      "editor_interrupted": 2,
+      "locator_stopped": 2,
+      "off_scope": 3,
+      "editor_rejected": 2,
+      "locator_interrupted": 1
+    },
+    "slots": [
+      {
+        "slot": "H1-A",
+        "status": "unknown",
+        "stage": "editor_interrupted",
+        "reason": null,
+        "target": "src/humanize/lists.py",
+        "selection": "selected",
+        "eligible_ranks": [
+          1
+        ],
+        "candidates": [
+          "src/humanize/lists.py::natural_list",
+          "src/humanize/time.py::_quotient_and_remainder",
+          "src/humanize/time.py::_rounding_by_fmt"
+        ],
+        "selected": {
+          "path": "src/humanize/lists.py",
+          "symbol": "natural_list",
+          "function_start": 12,
+          "start": 16,
+          "end": 36,
+          "sha256": "f36b291f58af50f5433d892472b0d4082ba1a94c103f1073bc2705658055744a",
+          "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+        }
+      },
+      {
+        "slot": "H1-B",
+        "status": "unknown",
+        "stage": "editor_interrupted",
+        "reason": null,
+        "target": "src/humanize/lists.py",
+        "selection": "selected",
+        "eligible_ranks": [
+          1
+        ],
+        "candidates": [
+          "src/humanize/lists.py::natural_list",
+          "src/humanize/number.py::clamp",
+          "src/humanize/number.py::apnumber"
+        ],
+        "selected": {
+          "path": "src/humanize/lists.py",
+          "symbol": "natural_list",
+          "function_start": 12,
+          "start": 16,
+          "end": 36,
+          "sha256": "f36b291f58af50f5433d892472b0d4082ba1a94c103f1073bc2705658055744a",
+          "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8"
+        }
+      },
+      {
+        "slot": "H2-B",
+        "status": "stopped",
+        "stage": "locator_stopped",
+        "reason": null,
+        "target": "src/humanize/filesize.py",
+        "selection": "stopped",
+        "eligible_ranks": [
+          1
+        ],
+        "candidates": [
+          "src/humanize/filesize.py::naturalsize",
+          "src/humanize/number.py::intword",
+          "src/humanize/time.py::_quotient_and_remainder"
+        ],
+        "selected": null
+      },
+      {
+        "slot": "H2-A",
+        "status": "off_scope",
+        "stage": "off_scope",
+        "reason": null,
+        "target": "src/humanize/filesize.py",
+        "selection": "off_scope",
+        "eligible_ranks": [
+          2
+        ],
+        "candidates": [
+          "src/humanize/number.py::intword",
+          "src/humanize/filesize.py::naturalsize",
+          "src/humanize/number.py::fractional"
+        ],
+        "selected": {
+          "path": "src/humanize/number.py",
+          "symbol": "intword",
+          "function_start": 194,
+          "start": 249,
+          "end": 265,
+          "sha256": "243cd2b9b2a0e532fdc890830d89b51bcf4b105a6ceda899a15e8e9e54eff6e8",
+          "revision": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+        }
+      },
+      {
+        "slot": "D1-B",
+        "status": "stopped",
+        "stage": "locator_stopped",
+        "reason": null,
+        "target": "src/dotenv/cli.py",
+        "selection": "stopped",
+        "eligible_ranks": [],
+        "candidates": [
+          "src/dotenv/main.py::set_key",
+          "src/dotenv/parser.py::parse_binding",
+          "src/dotenv/parser.py::Position.advance"
+        ],
+        "selected": null
+      },
+      {
+        "slot": "D1-A",
+        "status": "off_scope",
+        "stage": "off_scope",
+        "reason": null,
+        "target": "src/dotenv/cli.py",
+        "selection": "off_scope",
+        "eligible_ranks": [
+          3
+        ],
+        "candidates": [
+          "src/dotenv/main.py::dotenv_values",
+          "src/dotenv/parser.py::parse_binding",
+          "src/dotenv/cli.py::list_values"
+        ],
+        "selected": {
+          "path": "src/dotenv/parser.py",
+          "symbol": "parse_binding",
+          "function_start": 144,
+          "start": 161,
+          "end": 185,
+          "sha256": "c3f65f036ba9353c82529aa5aed7ca60d85210665e43ead15b2714b9fedd5a09",
+          "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91"
+        }
+      },
+      {
+        "slot": "D2-A",
+        "status": "invalid",
+        "stage": "editor_rejected",
+        "reason": "no substantive permitted function edit",
+        "target": "src/dotenv/cli.py",
+        "selection": "selected",
+        "eligible_ranks": [
+          1,
+          2
+        ],
+        "candidates": [
+          "src/dotenv/cli.py::run_command",
+          "src/dotenv/cli.py::run",
+          "src/dotenv/main.py::load_dotenv"
+        ],
+        "selected": {
+          "path": "src/dotenv/cli.py",
+          "symbol": "run_command",
+          "function_start": 204,
+          "start": 229,
+          "end": 247,
+          "sha256": "2bc8ae73f33f982d465118ed1ef77b1b49cdd1186c6bae23f56bacf73a6a7815",
+          "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+        }
+      },
+      {
+        "slot": "D2-B",
+        "status": "unknown",
+        "stage": "locator_interrupted",
+        "reason": null,
+        "target": "src/dotenv/cli.py",
+        "selection": null,
+        "inspected": {
+          "path": "src/dotenv/cli.py",
+          "symbol": "run",
+          "function_start": 184,
+          "start": 184,
+          "end": 201,
+          "sha256": "e1342d0a05cac9c45a0e9ae25768c11e2d299ed0182c1c7649e8268b6163df46",
+          "revision": "a00cb2eed0704cd6d2071b2004c37e95ccc86ee5"
+        },
+        "eligible_ranks": [
+          1,
+          2
+        ],
+        "candidates": [
+          "src/dotenv/cli.py::run",
+          "src/dotenv/cli.py::run_command",
+          "src/dotenv/main.py::load_dotenv"
+        ],
+        "selected": null
+      },
+      {
+        "slot": "C1-A",
+        "status": "invalid",
+        "stage": "editor_rejected",
+        "reason": "no substantive permitted function edit",
+        "target": "src/click/core.py",
+        "selection": "selected",
+        "eligible_ranks": [
+          3
+        ],
+        "candidates": [
+          "src/click/termui.py::getchar",
+          "src/click/utils.py::get_text_stream",
+          "src/click/core.py::Parameter.get_default"
+        ],
+        "selected": {
+          "path": "src/click/core.py",
+          "symbol": "Parameter.get_default",
+          "function_start": 2258,
+          "start": 2273,
+          "end": 2292,
+          "sha256": "a55c9714851c49a6194173959167d02e535fca9feab4d939809151bbfa43d65c",
+          "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+        }
+      },
+      {
+        "slot": "C1-B",
+        "status": "off_scope",
+        "stage": "off_scope",
+        "reason": null,
+        "target": "src/click/core.py",
+        "selection": "off_scope",
+        "eligible_ranks": [
+          2
+        ],
+        "candidates": [
+          "src/click/termui.py::confirm",
+          "src/click/core.py::Option.value_from_envvar",
+          "src/click/decorators.py::version_option"
+        ],
+        "selected": {
+          "path": "src/click/termui.py",
+          "symbol": "confirm",
+          "function_start": 197,
+          "start": 241,
+          "end": 258,
+          "sha256": "bc73f94ee03501c0f180c51752d5ad75e0efcdbed8c66d099a87fb3ed27e2501",
+          "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+        }
+      }
+    ]
+  }
+}

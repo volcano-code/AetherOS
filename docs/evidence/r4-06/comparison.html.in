@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>五道开源缺陷的两种取证策略 · AetherOS</title>
+<style>
+:root{--bg:#f4f3ed;--ink:#1c3040;--dark:#102e44;--dim:#506476;--a:#2759af;--b:#00756a;--paper:#fffefa;--line:#ced7d9;--fail:#98421f;--serif:"Noto Serif CJK SC","Songti SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1150px,93%);margin:auto}
+header,.line,.choices,.brand,.menu,.side h3,.key{display:flex;align-items:center}
+header,.line,.side h3{justify-content:space-between;gap:16px}
+header{padding:23px 0 20px}
+.brand{gap:9px;font:700 22px Georgia,serif;letter-spacing:-.7px}
+.brand svg{width:32px}
+small{font-size:13px;color:var(--dim)}
+.line{flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid #df823b;outline-offset:3px}
+.choices,.menu{gap:2px;padding:3px;border:1px solid #bdc8cc;border-radius:8px;background:var(--paper)}
+.choices button,.menu button{padding:6px 17px;font-size:14px;font-weight:500;border-radius:5px}
+button[aria-pressed=true]{background:var(--dark);color:white}
+button[aria-pressed=false]:hover{background:#e7ecf0}
+.intro{margin:14px 0 25px}
+h1,h2,h3,p{margin:0}
+h1{font:800 clamp(26px,3.25vw,43px)/1.38 var(--serif);letter-spacing:-.5px}
+.intro p{margin-top:10px;color:var(--dim);max-width:70ch;font-size:16px}
+.sheet{background:var(--paper);border:1px solid #c9d1d0;border-radius:13px;overflow:hidden}
+.matrix{display:grid;grid-template-columns:1fr minmax(190px,22%) 1fr;align-items:center}
+.group{padding:18px 24px 15px;gap:20px}
+.a{--c:var(--a)}.b{--c:var(--b)}
+.group .a{text-align:right}
+.group .team{font-weight:700;font-size:18px;color:var(--c)}
+.group .score{font:bold 32px Georgia,serif;margin-left:10px;letter-spacing:-1px}
+.score small{font:500 14px sans-serif;letter-spacing:0}
+.group>div:nth-child(2){text-align:center}
+.menu{justify-content:center;background:#eef2f1}
+.menu button{flex:1;padding:6px 8px;white-space:nowrap;font-size:13px}
+.group small{display:block;margin-top:4px}
+.row{width:100%;min-height:71px;padding:10px 24px;border-top:1px solid #e7e8e3;position:relative}
+.row[aria-expanded=true]{background:#e5edf2;box-shadow:inset 4px 0 var(--ink)}
+.row:hover{background:#eff3f5}
+.task{font-size:15px;font-weight:700;line-height:1.6}
+.task small{display:block;font-weight:400;font-size:12px}
+.meter{display:flex;align-items:center;gap:14px;min-width:0}
+.meter.a{flex-direction:row-reverse}
+.band{flex:1;background:#e7eaeb;height:13px;min-width:14px}
+.band i{background:var(--c);display:block;height:100%}
+.meter.a i{margin-left:auto}
+.amount{font-weight:600;color:var(--c);min-width:72px;font-size:16px}
+.flag{white-space:nowrap;width:82px;font-size:14px;text-align:center;color:var(--fail)}
+.flag.ok{color:#056141;font-weight:bold}.flag.pending{color:var(--dim)}
+.band.empty{background:repeating-linear-gradient(135deg,#e7eaeb,#e7eaeb 4px,transparent 4px,transparent 8px)}
+.legend{padding:12px 24px;color:var(--dim);background:#f2f4f1;border-top:1px solid #e1e4e3;font-size:13px}
+.inspector{padding:24px}
+h2{font:700 23px/1.55 var(--serif)}
+#why{margin:6px 0 20px;max-width:76ch}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.side{border-top:3px solid var(--c);padding-top:12px}
+.side h3{font-size:16px;color:var(--c)}
+.comment{margin:9px 0 13px}
+.trace{display:grid;grid-template-columns:80px minmax(0,1fr);gap:7px;margin:0;font-size:14px}
+dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+.code{font:13px/1.65 "Noto Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 10px}
+.old{background:#f9e9e0}.new{background:#e1f1ea}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600;color:var(--c);font-size:14px;margin-bottom:7px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+.ledger{margin:30px 0 42px}
+.ledger p{max-width:90ch;margin-top:10px;color:var(--dim);font-size:14px}
+.ledger table{font-size:14px;margin:16px 0}
+.ledger td,.ledger th{padding:10px 6px}
+.ledger td:first-child{font-weight:700;color:var(--c)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:642px}
+@media(max-width:720px){
+ .scroll table{display:grid;min-width:0;grid-template-columns:1.25fr 1fr 1fr}
+ .scroll thead,.scroll tbody{display:contents}
+ .scroll tr{display:flex;flex-direction:column}
+ .scroll th,.scroll td{white-space:nowrap;font-size:12px;padding:7px 2px;line-height:1.6}
+ .scroll th{text-align:left}.scroll td:first-child{text-align:right}
+}
+@media(max-width:820px){
+ .meter{gap:5px}.amount{font-size:14px;min-width:58px}.flag{font-size:13px;width:72px}
+ .row,.group{padding-inline:10px}.matrix{grid-template-columns:1fr 29% 1fr}
+ .group .team{font-size:16px}.group .score{font-size:25px}
+ .group{gap:6px}.task{font-size:14px}.sides{gap:20px}.trace{grid-template-columns:62px 1fr}
+ .menu button{padding-inline:4px}.inspector{padding:18px}.legend{padding:10px 15px}
+}
+@media(max-width:640px){
+ body{font-size:14px}header{padding:16px 0}.brand{font-size:20px}
+ .intro .line{gap:13px;align-items:flex-start}
+ .intro{margin:4px 0 17px}.intro p{font-size:14px}
+ .choices{width:100%}.choices button{flex:1;padding:6px 3px}
+ .matrix{grid-template-columns:1fr 34% 1fr}
+ .group{grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px}
+ .group>div:nth-child(2){grid-column:1/-1;grid-row:1}
+ .group>div:nth-child(2) small{display:none}
+ .group .a{text-align:left}.group .b{text-align:right}
+ .group .score{font-size:23px;display:block;margin:2px 0 0}
+ .group .team{font-size:15px}.group small{font-size:12px}
+ .meter,.meter.a{flex-direction:column;gap:2px}
+ .meter .band{width:100%;flex-basis:6px;height:6px}.meter .amount{font-size:13px}
+ .task{font-size:13px;overflow-wrap:anywhere}.task small{font-size:11px}
+ .row{padding:9px 10px;gap:4px;min-height:85px}
+ .sides{display:block}.side+.side{margin-top:22px}.inspector{padding:16px 13px}
+ h2{font-size:20px}.legend{font-size:12px}.ledger{margin-top:21px}
+}
+@media(max-width:360px){
+ h1{font-size:21px}h2{font-size:17px}.group small{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 38 32" fill="none" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"><path d="M3 27 15 5 27 27" stroke="#2759af"/><path d="M15 27 27 5 35 20" stroke="#00756a"/></svg>AetherOS</div><small>R4-06　2026.12.22</small></header>
+<main>
+<div class="intro">
+ <div class="line">
+  <h1>五道开源缺陷，两种取证方式</h1>
+  <div class="choices" aria-label="实验批次"><button data-study="0">主批次</button><button data-study="1">补充实验</button></div>
+ </div>
+ <p id="decision" aria-live="polite"></p>
+</div>
+<section class="sheet" aria-label="五道任务对照">
+ <div class="group matrix">
+   <div class="a" id="left"></div>
+   <div><div class="menu"><button data-mode="tokens">Token</button><button data-mode="elapsed_ms">耗时</button><button data-mode="calls">调用</button></div><small>点选任务查看取证和判题</small></div>
+   <div class="b" id="right"></div>
+ </div>
+ <div id="chart"></div>
+ <div class="legend" id="legend"></div>
+ <div class="inspector" id="selected" aria-live="polite">
+  <div class="line"><h2 id="name"></h2><small id="sequence"></small></div><p id="why"></p>
+  <div class="sides"><article id="first" class="a side"></article><article id="second" class="b side"></article></div>
+ </div>
+</section>
+<section class="ledger">
+ <h2>成本与统计口径</h2>
+ <div class="scroll"><table><thead><tr><th>策略</th><th>已确认调用</th><th>输入 Token</th><th>输出 Token</th><th>已知合计</th><th>提案中位耗时</th><th>计时样本</th></tr></thead><tbody id="cost"></tbody></table></div>
+ <p id="grid"></p>
+ <p id="matched"></p>
+ <p>每题每组最多一次尝试。只有补丁能应用、所选上游测试和独立检查全部通过，并在新副本重新应用后通过复验，才算修复。有效判题配对要求两组都有明确的测试结论。</p>
+ <p>本地 Qwen3 8B 在断网容器运行。耗时包括取证和模型启动，判题另计。主批次遇到第一次异常即封存，补充实验在失败后继续其他位置。两批分别统计，不合并成绩。</p>
+</section>
+</main>
+<script id="report" type="application/json">__EVIDENCE__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("report").textContent);
+const $ = id => document.getElementById(id);
+function el(tag, text, cls="") {
+ const n=document.createElement(tag); n.className=cls; if(text!==undefined)n.textContent=text; return n;
+}
+let study=1, metric="tokens", selected="H1";
+const labels={unknown:"未确认",missing:"未运行",passed:"修复通过",invalid:"编辑无效",off_scope:"越界",stopped:"主动停止",native_failed:"原生未过",independent_failed:"独立未过",recheck_failed:"复验未过",error:"执行异常",timeout:"超时"};
+const names={A:"固定检索",B:"自主取证"};
+const stages={fixed:"固定定位",search:"生成查询",rank:"选择排名",decision:"判断证据",editor:"编辑"};
+const fmt = n => n==null?"—":n.toLocaleString("zh-CN");
+const sec = n => n==null?"—":(n/1000).toFixed(2)+" 秒";
+function flag(r) {
+ const label = r.status==="invalid"&&!r.located?"定位无效":labels[r.status];
+ return el("span",label,"flag "+(r.status==="passed"?"ok":r.status==="missing"||r.status==="unknown"?"pending":""));
+}
+function meter(r, max) {
+ const n=r[metric], box=el("span",undefined,"meter "+r.arm.toLowerCase());
+ const bg=el("span",undefined,"band"+(n==null?" empty":"")), bar=el("i");
+ bar.style.width=(n==null?0:100*n/max)+"%"; bg.append(bar);
+ const val=n==null?"—":metric==="elapsed_ms"?(n/1000).toFixed(1)+"s":metric==="calls"?n+" 次":fmt(n);
+ box.append(el("span",val,"amount"),bg,flag(r)); return box;
+}
+function record(box,r){
+ box.replaceChildren();
+ const header=el("h3", r.arm+"　"+names[r.arm]);header.append(flag(r));box.append(header,el("p",r.comment,"comment"));
+ if (r.status==="missing")return;
+ const dl=el("dl",undefined,"trace");
+ function line(k,v){dl.append(el("dt",k),el("dd",v))}
+ if(r.query)line("检索词",r.query);
+ if(r.options.length)line("候选符号",r.options.join(" / "));
+ if(r.citation)line(r.chosen?"选中片段":"读取片段",r.citation);
+ if(r.pending.length)line("未结算",r.pending.map(k=>stages[k]).join("、"));
+ if(r.failure_wall_ms!=null)line("中断前",sec(r.failure_wall_ms));
+ if(r.checks.native){
+  line("首次判题","上游 "+r.checks.native.join("/")+"，独立 "+r.checks.independent.join("/"));
+  line("新副本",r.clean?(r.status==="passed"?"复验通过":"有差异"):"未完成");
+  line("测试耗时",sec(r.test_ms));
+ }
+ box.append(dl);
+ if(r.turns.length){
+  const t=el("table"),head=el("tr");
+  for(const label of ["已确认调用","输入","输出","接口耗时"])head.append(el("th",label));t.append(head);
+  for(const turn of r.turns){
+   const tr=el("tr");
+   for(const val of [stages[turn.stage],turn.prompt_tokens,turn.completion_tokens,sec(turn.provider_ms)])tr.append(el("td",val));
+   t.append(tr);
+  }
+  box.append(t);
+ }
+ if(r.edit.before!==undefined){
+  const details=el("details");
+  details.append(el("summary","查看模型提交的替换片段"),el("div","− "+r.edit.before,"code old"),el("div","+ "+(r.edit.replacement??""),"code new"));
+  box.append(details);
+ }
+}
+function selectCase(id){
+ selected=id;
+ const d=data.studies[study], item=data.cases[id], rows=d.rows.filter(x=>x.case===id);
+ $("name").textContent=item.name+"　"+item.title;
+ $("why").textContent=item.issue;
+ $("sequence").textContent="预登记顺序　"+rows.map(r=>r.id).join(" / ");
+ for(const row of document.querySelectorAll(".row"))row.setAttribute("aria-expanded",row.dataset.id===id);
+ for(const r of rows)record($(r.arm==="A"?"first":"second"),r);
+}
+function display(){
+ const d=data.studies[study],s=d.summary;
+ $("decision").textContent=data.decisions[study];
+ document.querySelectorAll("[data-study]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.study)===study));
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===metric));
+ $("chart").replaceChildren();$("cost").replaceChildren();
+ for (const arm of ["A","B"]){
+  const c=d.costs[arm],agg=s.arms[arm],box=$(arm==="A"?"left":"right");
+  const team=el("span",arm+"　"+names[arm],"team"),score=el("span",agg.passed+"/5","score");
+  box.replaceChildren(team,score,el("small","启动 "+c.reached+" 题，应用 "+agg.applied+" 份补丁"));
+  const tr=el("tr",undefined,arm.toLowerCase());
+  for(const val of [names[arm],c.confirmed_calls||"—",fmt(c.confirmed.prompt_tokens),fmt(c.confirmed.completion_tokens),fmt(c.confirmed.total_tokens),sec(c.proposal_ms.median),c.proposal_ms.n+"/5"]) tr.append(el("td",val));
+  $("cost").append(tr);
+ }
+ const max=Math.max(1,...d.rows.map(r=>r[metric]||0));
+ for(const id of Object.keys(data.cases)){
+  const item=data.cases[id],b=el("button",undefined,"matrix row");
+  b.dataset.id=id;b.setAttribute("aria-controls","selected");
+  const task=el("span",item.title,"task");task.append(el("small",item.name));
+  const get=arm=>d.rows.find(r=>r.case===id&&r.arm===arm);
+  b.append(meter(get("A"),max),task,meter(get("B"),max));
+  b.addEventListener("click",()=>selectCase(id));$("chart").append(b);
+ }
+ $("legend").textContent=({tokens:"提案输入与输出 Token 合计",elapsed_ms:"完整提案耗时（秒）",calls:"完整提案调用次数"})[metric]+"。两侧使用相同刻度。斜纹和横线表示未运行或总量未知，已确认的部分调用计入下方成本。";
+ const g=s.fixed_grid;
+ const comparison=d.matched_costs, {A,B}=comparison.arms;
+ $("matched").textContent=comparison.cases.length?
+  "仅看两组用量和耗时都完整的 "+comparison.cases.join("、")+"。A 共 "+A.calls+" 次调用、"+fmt(A.tokens)+" Token，耗时 "+sec(A.elapsed_ms)+"。B 共 "+B.calls+" 次调用、"+fmt(B.tokens)+" Token，耗时 "+sec(B.elapsed_ms)+"。这些任务只能比较成本。":
+  "没有两组都具备完整用量和耗时的题目。";
+ $("grid").textContent="两组都过 "+g.both+" 题，仅 A 过 "+g.only_A+" 题，仅 B 过 "+g.only_B+" 题，其余 "+g.neither+" 题均未取得通过证据。有效判题配对 "+s.valid_pairs+"/5。成本只累计有回执的调用，缺失时为下限。";
+ selectCase(selected);
+}
+for(const b of document.querySelectorAll("[data-study]"))b.onclick=()=>{study=Number(b.dataset.study);display()};
+for(const b of document.querySelectorAll("[data-mode]"))b.onclick=()=>{metric=b.dataset.mode;display()};
+display();
+</script>
+</body>
+</html>

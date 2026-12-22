@@ -94,6 +94,19 @@ def distribution(values):
                 maximum=max(known) if known else None)
 
 
+def matched_costs(rows):
+    """Descriptive comparison only. A complete pair of clocks need not be a graded pair."""
+    fields = ("calls", "tokens", "elapsed_ms")
+    pairs = {}
+    for row in rows:
+        if all(row[k] is not None for k in fields):
+            pairs.setdefault(row["case"], {})[row["arm"]] = row
+    common = [task for task, pair in pairs.items() if pair.keys() == {"A", "B"}]
+    arms = {a: {k: sum(pairs[task][a][k] for task in common) if common else None
+                for k in fields} for a in "AB"}
+    return dict(cases=common, arms=arms)
+
+
 def group(rows):
     turns = [step for row in rows for step in row["turns"]]
     return dict(positions=len(rows), reached=sum(r["status"] != "missing" for r in rows),
@@ -130,6 +143,7 @@ def review(root, *, supplement=False, sessions=None):
                          test_runs=len(tests), test_ms=sum(t["duration_ms"] for t in tests) if tests else None,
                          checks=scores, clean=bool(receipt.get("clean"))))
     return dict(kind="supplement" if supplement else "primary", summary=summary, rows=rows,
+                matched_costs=matched_costs(rows),
                 costs={a: group([r for r in rows if r["arm"] == a]) for a in "AB"}, overall=group(rows))
 
 

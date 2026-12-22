@@ -20,6 +20,29 @@ from aetheros.integrations.hermes.workspace_client import parse_protocol_json
 ROOT = pair_protocol.ROOT / "docs/evidence/r4-06"
 
 
+def interrupted_read(task, read):
+    """Recreate the prompt for the last dispatch, never a missing answer."""
+    refs = task.index()
+    matches, inspected = [], []
+
+    def dispatch(name, args):
+        result = pair_agent.locator.invoke(refs.index, name, args)
+        dest = matches if name == "search" else inspected
+        dest.extend(refs.source(hit)[0] for hit in result["citations"])
+        return result, {}
+
+    plan = pair_agent.locator._plan(refs, task.issue, dispatch)
+    goal, _ = next(plan)
+    for i in (1, 2, 3):
+        prefix = f"autonomous/turn-{i}"
+        require(read(prefix + ".started") == digest(goal.encode()).encode(), "wrong interrupted prompt")
+        if i < 3:
+            goal, _ = plan.send(parse_protocol_json(read(prefix + ".json")))
+    plan.close()
+    only, = inspected
+    return dict(status=None, matches=matches, inspected=only)
+
+
 def inspect_partial(root, task, record):
     """The first incomplete generation is not credited as located in the frozen score."""
     identifiers = record["partial"]
@@ -33,6 +56,10 @@ def inspect_partial(root, task, record):
     arm = record["slot"]["arm"]
     saved = "fixed.json" if arm == "A" else "autonomous/report.json"
     if saved not in identifiers:
+        if arm == "B" and "autonomous/turn-3.started" in identifiers:
+            require("autonomous/turn-3.json" not in identifiers and "edit.started" not in identifiers,
+                    "unexpected answer after interrupted read")
+            return interrupted_read(task, read)
         return None
     turn = parse_protocol_json(read(saved))
     if arm == "A":
@@ -90,6 +117,8 @@ def diagnose(root, repo, row, outcome, *, supplement=False):
     info = dict(slot=slot["id"], status=status, stage=stage, reason=reason,
                 target=task.target, selection=choice["status"] if choice else None)
     if choice and "matches" in choice:
+        if choice.get("inspected"):
+            info["inspected"] = choice["inspected"]
         candidates = choice["matches"]
         info.update(eligible_ranks=[i for i, c in enumerate(candidates, 1) if c["path"] == task.target],
                     candidates=[c["path"] + "::" + c["symbol"] for c in candidates],

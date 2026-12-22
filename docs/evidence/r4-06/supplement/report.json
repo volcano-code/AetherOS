@@ -1,0 +1,505 @@
+{
+  "batch_sha256": "bff9bfb9bf2419c0acba3f86d198f3d6bdc5200688083c8c0c22c093fde5374e",
+  "grades": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "rows": [
+    {
+      "id": "H1-A",
+      "case": "H1",
+      "arm": "A",
+      "status": "unknown",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "H1-B",
+      "case": "H1",
+      "arm": "B",
+      "status": "unknown",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "H2-B",
+      "case": "H2",
+      "arm": "B",
+      "status": "stopped",
+      "located": false,
+      "applied": false,
+      "calls": 3,
+      "tokens": 839,
+      "elapsed_ms": 113221
+    },
+    {
+      "id": "H2-A",
+      "case": "H2",
+      "arm": "A",
+      "status": "off_scope",
+      "located": false,
+      "applied": false,
+      "calls": 1,
+      "tokens": 841,
+      "elapsed_ms": 63441
+    },
+    {
+      "id": "D1-B",
+      "case": "D1",
+      "arm": "B",
+      "status": "stopped",
+      "located": false,
+      "applied": false,
+      "calls": 3,
+      "tokens": 736,
+      "elapsed_ms": 140740
+    },
+    {
+      "id": "D1-A",
+      "case": "D1",
+      "arm": "A",
+      "status": "off_scope",
+      "located": false,
+      "applied": false,
+      "calls": 1,
+      "tokens": 797,
+      "elapsed_ms": 52289
+    },
+    {
+      "id": "D2-A",
+      "case": "D2",
+      "arm": "A",
+      "status": "invalid",
+      "located": true,
+      "applied": false,
+      "calls": 2,
+      "tokens": 1231,
+      "elapsed_ms": 156923
+    },
+    {
+      "id": "D2-B",
+      "case": "D2",
+      "arm": "B",
+      "status": "unknown",
+      "located": false,
+      "applied": false,
+      "calls": null,
+      "tokens": null,
+      "elapsed_ms": null
+    },
+    {
+      "id": "C1-A",
+      "case": "C1",
+      "arm": "A",
+      "status": "invalid",
+      "located": true,
+      "applied": false,
+      "calls": 2,
+      "tokens": 1195,
+      "elapsed_ms": 121555
+    },
+    {
+      "id": "C1-B",
+      "case": "C1",
+      "arm": "B",
+      "status": "off_scope",
+      "located": false,
+      "applied": false,
+      "calls": 3,
+      "tokens": 764,
+      "elapsed_ms": 190934
+    }
+  ],
+  "summary": {
+    "denominator": 5,
+    "fixed_grid": {
+      "both": 0,
+      "only_A": 0,
+      "only_B": 0,
+      "neither": 5
+    },
+    "valid_grid": {
+      "both": 0,
+      "only_A": 0,
+      "only_B": 0,
+      "neither": 0
+    },
+    "valid_pairs": 0,
+    "gain": 0,
+    "percentage_points": 0.0,
+    "arms": {
+      "A": {
+        "denominator": 5,
+        "located": 2,
+        "applied": 0,
+        "passed": 0,
+        "statuses": {
+          "unknown": 1,
+          "off_scope": 2,
+          "invalid": 2
+        },
+        "observed": {
+          "calls": 6,
+          "tokens": 4064,
+          "elapsed_ms": 394208
+        },
+        "missing": {
+          "calls": [
+            "H1-A"
+          ],
+          "tokens": [
+            "H1-A"
+          ],
+          "elapsed_ms": [
+            "H1-A"
+          ]
+        },
+        "calls": null,
+        "tokens": null,
+        "elapsed_ms": null
+      },
+      "B": {
+        "denominator": 5,
+        "located": 0,
+        "applied": 0,
+        "passed": 0,
+        "statuses": {
+          "unknown": 2,
+          "stopped": 2,
+          "off_scope": 1
+        },
+        "observed": {
+          "calls": 9,
+          "tokens": 2339,
+          "elapsed_ms": 444895
+        },
+        "missing": {
+          "calls": [
+            "H1-B",
+            "D2-B"
+          ],
+          "tokens": [
+            "H1-B",
+            "D2-B"
+          ],
+          "elapsed_ms": [
+            "H1-B",
+            "D2-B"
+          ]
+        },
+        "calls": null,
+        "tokens": null,
+        "elapsed_ms": null
+      }
+    },
+    "pairs": [
+      {
+        "case": "H1",
+        "A": "unknown",
+        "B": "unknown",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "H2",
+        "A": "off_scope",
+        "B": "stopped",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "D1",
+        "A": "off_scope",
+        "B": "stopped",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "D2",
+        "A": "invalid",
+        "B": "unknown",
+        "valid": false,
+        "cell": "neither"
+      },
+      {
+        "case": "C1",
+        "A": "invalid",
+        "B": "off_scope",
+        "valid": false,
+        "cell": "neither"
+      }
+    ],
+    "pilot": false,
+    "by_repo": {
+      "python-humanize/humanize": {
+        "denominator": 2,
+        "fixed_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 2
+        },
+        "valid_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 0,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "unknown": 1,
+              "off_scope": 1
+            },
+            "observed": {
+              "calls": 1,
+              "tokens": 841,
+              "elapsed_ms": 63441
+            },
+            "missing": {
+              "calls": [
+                "H1-A"
+              ],
+              "tokens": [
+                "H1-A"
+              ],
+              "elapsed_ms": [
+                "H1-A"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          },
+          "B": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "unknown": 1,
+              "stopped": 1
+            },
+            "observed": {
+              "calls": 3,
+              "tokens": 839,
+              "elapsed_ms": 113221
+            },
+            "missing": {
+              "calls": [
+                "H1-B"
+              ],
+              "tokens": [
+                "H1-B"
+              ],
+              "elapsed_ms": [
+                "H1-B"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          }
+        },
+        "pairs": [
+          {
+            "case": "H1",
+            "A": "unknown",
+            "B": "unknown",
+            "valid": false,
+            "cell": "neither"
+          },
+          {
+            "case": "H2",
+            "A": "off_scope",
+            "B": "stopped",
+            "valid": false,
+            "cell": "neither"
+          }
+        ]
+      },
+      "theskumar/python-dotenv": {
+        "denominator": 2,
+        "fixed_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 2
+        },
+        "valid_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 0,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 2,
+            "located": 1,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "off_scope": 1,
+              "invalid": 1
+            },
+            "observed": {
+              "calls": 3,
+              "tokens": 2028,
+              "elapsed_ms": 209212
+            },
+            "missing": {
+              "calls": [],
+              "tokens": [],
+              "elapsed_ms": []
+            },
+            "calls": 3,
+            "tokens": 2028,
+            "elapsed_ms": 209212
+          },
+          "B": {
+            "denominator": 2,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "stopped": 1,
+              "unknown": 1
+            },
+            "observed": {
+              "calls": 3,
+              "tokens": 736,
+              "elapsed_ms": 140740
+            },
+            "missing": {
+              "calls": [
+                "D2-B"
+              ],
+              "tokens": [
+                "D2-B"
+              ],
+              "elapsed_ms": [
+                "D2-B"
+              ]
+            },
+            "calls": null,
+            "tokens": null,
+            "elapsed_ms": null
+          }
+        },
+        "pairs": [
+          {
+            "case": "D1",
+            "A": "off_scope",
+            "B": "stopped",
+            "valid": false,
+            "cell": "neither"
+          },
+          {
+            "case": "D2",
+            "A": "invalid",
+            "B": "unknown",
+            "valid": false,
+            "cell": "neither"
+          }
+        ]
+      },
+      "pallets/click": {
+        "denominator": 1,
+        "fixed_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 1
+        },
+        "valid_grid": {
+          "both": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "neither": 0
+        },
+        "valid_pairs": 0,
+        "gain": 0,
+        "percentage_points": 0.0,
+        "arms": {
+          "A": {
+            "denominator": 1,
+            "located": 1,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "invalid": 1
+            },
+            "observed": {
+              "calls": 2,
+              "tokens": 1195,
+              "elapsed_ms": 121555
+            },
+            "missing": {
+              "calls": [],
+              "tokens": [],
+              "elapsed_ms": []
+            },
+            "calls": 2,
+            "tokens": 1195,
+            "elapsed_ms": 121555
+          },
+          "B": {
+            "denominator": 1,
+            "located": 0,
+            "applied": 0,
+            "passed": 0,
+            "statuses": {
+              "off_scope": 1
+            },
+            "observed": {
+              "calls": 3,
+              "tokens": 764,
+              "elapsed_ms": 190934
+            },
+            "missing": {
+              "calls": [],
+              "tokens": [],
+              "elapsed_ms": []
+            },
+            "calls": 3,
+            "tokens": 764,
+            "elapsed_ms": 190934
+          }
+        },
+        "pairs": [
+          {
+            "case": "C1",
+            "A": "invalid",
+            "B": "off_scope",
+            "valid": false,
+            "cell": "neither"
+          }
+        ]
+      }
+    }
+  }
+}
