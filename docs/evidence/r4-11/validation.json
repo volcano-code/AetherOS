@@ -1,0 +1,93 @@
+{
+  "case": "U04",
+  "development_only": true,
+  "prior_sha256": "7487475349880fc43c6ee0a5eb8e3089865c386efe87c35f232ebc474cadac72",
+  "proposals": [
+    {
+      "input_sha256": "82b81422881ea73ab2abdb2167179a5cde170df297168bd4e11f764f3b8fdd7a",
+      "before": "unbound_local",
+      "after": "accepted",
+      "candidate_sha256": "cb1c988b82dc11227c52e59c014208702310d2d5d9f315fa2a89c7f67e7e2ca5",
+      "grant": {
+        "action_sha256": "d8c2e8ea016cf2e52119283104a7865c5dcb93bbc3b7cafdcab4bc6c6d1f79c8",
+        "by": "scripted-evaluation",
+        "status": "approved"
+      },
+      "tree": "f1b10561cd454cfa4f5e6e77ff657b4fbec9e011",
+      "public": {
+        "run_id": "2a4933bd-f490-48e4-b586-6bbb21468c6f",
+        "revision": "3ae0b8d5ec07751024116c6f8ff84785dd9acab42a022152d440f86b841ff263",
+        "duration_ms": 2501,
+        "suite": "public",
+        "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "collection_sha256": "0f49f9957e4d0da559b91073ca37ecd0a627bcca51d7ab76916233560c79e1f1",
+        "total": 3,
+        "matched": 0,
+        "observed_sha256": "fb74188b8ca34840e06a338801693de2be943d181860522bd98db8e32208ac4c",
+        "examples": [
+          {
+            "input": "[[1,8,4,3],[1,4,8,3]]",
+            "expected": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,8,4,3],[1,4,8,3]]}",
+            "actual": "error:AttributeError",
+            "passed": false
+          },
+          {
+            "input": "[[1,6,6,3]]",
+            "expected": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,6,6,3]]}",
+            "actual": "error:AttributeError",
+            "passed": false
+          },
+          {
+            "input": "[[1,4,4,3],[1,4,4,4]]",
+            "expected": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,4,4,3],[1,4,4,4]]}",
+            "actual": "error:AttributeError",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "input_sha256": "9dc63a9f3574fc35595e688a32deb39122d44d39c8fab94088767728eb5c53dc",
+      "before": "unbound_local",
+      "after": "accepted",
+      "candidate_sha256": "192c416afff0d049fda6bf26d1a272c0947da4f62d5e62069d89876728e741ad",
+      "grant": {
+        "action_sha256": "761128e71ff127fcbc658788e2208b77e5c49fd4560f1d0e0051e9d7fbcbe779",
+        "by": "scripted-evaluation",
+        "status": "approved"
+      },
+      "tree": "7dd462fd9b1cbc5ce5125cb34ed2d24372ec0cc4",
+      "public": {
+        "run_id": "f124c800-ad37-48d1-b94c-856ed4a1dcd9",
+        "revision": "5c1e8fae542ab50cbff3686aba62234e571a0b4d2a0b9d2558161a1b93833ec6",
+        "duration_ms": 1748,
+        "suite": "public",
+        "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "collection_sha256": "0f49f9957e4d0da559b91073ca37ecd0a627bcca51d7ab76916233560c79e1f1",
+        "total": 3,
+        "matched": 1,
+        "observed_sha256": "d8fef6609359c9de5e529cbb8bb3f8b5618da464fc1a5d9545e83cea3d22b6fd",
+        "examples": [
+          {
+            "input": "[[1,8,4,3],[1,4,8,3]]",
+            "expected": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,8,4,3],[1,4,8,3]]}",
+            "actual": "\"Sizes of tensors must match except in dimension 0\"",
+            "passed": false
+          },
+          {
+            "input": "[[1,6,6,3]]",
+            "expected": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,6,6,3]]}",
+            "actual": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,6,6,3]]}",
+            "passed": true
+          },
+          {
+            "input": "[[1,4,4,3],[1,4,4,4]]",
+            "expected": "{\"images\":[[9,3,2,4]],\"input_images\":[[0,4,4,3],[1,4,4,4]]}",
+            "actual": "\"Sizes of tensors must match except in dimension 0\"",
+            "passed": false
+          }
+        ]
+      }
+    }
+  ]
+}
