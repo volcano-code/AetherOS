@@ -71,3 +71,24 @@ class EvidenceTest(unittest.TestCase):
                 edit(plan, frozen, report)
                 with self.assertRaises(ValueError):
                     self.independent["recount"](plan, None, plan, frozen, report, transfer=True)
+
+    def test_only_random_names_can_differ_in_one_failed_public_observation(self):
+        event = [e for e in self.transfer[2]["rows"][-1]["events"] if e["stage"] == "probe"][6]
+        study = path_recount.study
+        other = study.s._read(study.PUBLIC/"u10-reproduction.json")
+        self.assertEqual(path_recount.compare("U10", 7, event, other), "temporary_names_only")
+        for key, number in (("U10", 6), ("U09", 7)):
+            with self.assertRaises(ValueError):
+                path_recount.compare(key, number, event, other)
+        with self.assertRaises(ValueError):
+            path_recount.compare("U10", 7, dict(event, tree="0"*40), other)
+        for before, after in (("Errno 2", "Errno 3"), ("checkpoint.json", "another.json"),
+                              ('"double_close":true', '"double_close":false')):
+            changed = copy.deepcopy(other)
+            rows = changed["examples"]
+            rows[2]["actual"] = rows[2]["actual"].replace(before, after)
+            changed["observed_sha256"] = study.fingerprint([x["actual"] for x in rows])
+            with self.assertRaises(ValueError):
+                path_recount.compare("U10", 7, event, changed)
+        with self.assertRaises(ValueError):
+            path_recount.compare("U10", 7, event, dict(other, observed_sha256="0"*64))

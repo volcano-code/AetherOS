@@ -1,0 +1,31 @@
+{
+  "run_id": "087547d0-3ae6-4ff1-a8d0-adde040f77c0",
+  "revision": "1b4ce902d4900aa8b89452cc809795426229c1bcd31820b68593e97ce3ff0f28",
+  "duration_ms": 1867,
+  "suite": "public",
+  "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+  "collection_sha256": "a6524c6d89df597c64c78a97338cca56da43241410fd6cbd49da235b034836f6",
+  "total": 3,
+  "matched": 0,
+  "observed_sha256": "e1dd741585410d69ac2515b38fd3d3812e4c9056a207240b95efb32989253dcd",
+  "examples": [
+    {
+      "input": "{\"fault\":\"write\",\"prior\":false,\"run\":\"pilot\",\"stage\":1}",
+      "expected": "{\"double_close\":false,\"result\":\"write\"}",
+      "actual": "{\"double_close\":true,\"result\":\"write\"}",
+      "passed": false
+    },
+    {
+      "input": "{\"fault\":\"none\",\"prior\":true,\"run\":\"repeat\",\"stage\":2}",
+      "expected": "{\"double_close\":false,\"result\":\"saved\"}",
+      "actual": "error:JSONDecodeError",
+      "passed": false
+    },
+    {
+      "input": "{\"fault\":\"replace\",\"prior\":false,\"run\":\"demo\",\"stage\":3}",
+      "expected": "{\"double_close\":false,\"result\":\"replace\"}",
+      "actual": "{\"double_close\":true,\"result\":\"[Errno 2] No such file or directory: '/c/h/e/c/k/p/o/i/n/t/_/0/1/f/k/p/7/9/0/t/m/p' -> '/tmp/tmpoawzj1de/checkpoint.json'\"}",
+      "passed": false
+    }
+  ]
+}

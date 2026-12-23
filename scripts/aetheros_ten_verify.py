@@ -23,8 +23,12 @@ def verify(repo=None, execute=False, transfer=False):
         controls, cohort = study.catalog.controls, study.catalog.cohort
     catalog, _, frozen, report = counter.checked()
     require(repo or not execute, "local sources needed for isolated execution")
+    detail = {}
     if repo:
-        experiment.replay(repo, frozen["plan_sha256"], folder, report["batch_sha256"], report, execute)
+        experiment.replay(repo, frozen["plan_sha256"], folder, report["batch_sha256"], report,
+                          execute and not transfer)
+        if transfer and execute:
+            detail = counter.execute(repo, catalog, frozen, report)
     if execute:
         seen = set()
         controls(catalog["controls"], seen)
@@ -41,7 +45,7 @@ def verify(repo=None, execute=False, transfer=False):
         if not transfer:
             asyncio.run(development.run(repo, folder, study.s._read(folder/"development.json")))
     return dict(index=digest((folder/"SHA256SUMS").read_bytes()), replay=bool(repo),
-                executed=execute, summary=report["summary"])
+                executed=execute, summary=report["summary"], **detail)
 
 
 if __name__ == "__main__":
