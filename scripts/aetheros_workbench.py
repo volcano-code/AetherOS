@@ -142,7 +142,10 @@ def demo(args):
         secret = Path(tmp) / "token"
         metadata = provision(args, secret, resume=True)
         try:
-            supervise(args.data_dir, args.port, secret, args.feedback_repos)
+            if args.feedback_repos is None:
+                supervise(args.data_dir, args.port, secret)
+            else:
+                supervise(args.data_dir, args.port, secret, feedback_repos=args.feedback_repos)
         finally:
             store, credentials = open_credentials(args.data_dir)
             with store:

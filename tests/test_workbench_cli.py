@@ -39,6 +39,14 @@ class HostCommands(unittest.TestCase):
         self.invoke("init", *self.args, "--token-file", str(self.secret), expected=1)
         self.assertEqual(self.secret.read_text().strip(), token)
 
+    def test_feedback_directory_is_forwarded_only_when_explicitly_requested(self):
+        root = self.folder / "offline repos"
+        with patch.object(cli, "supervise") as session:
+            self.invoke("demo", *self.args, "--feedback-repos", str(root))
+        session.assert_called_once()
+        self.assertEqual(session.call_args.kwargs, {"feedback_repos": root})
+        self.assertEqual(session.call_args.args[:2], (self.state, 8765))
+
     def test_demo_reopens_same_profile_and_revokes_its_credential_on_exit(self):
         observed = []
 
