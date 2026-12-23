@@ -204,6 +204,7 @@
 
   function reset() {
     stopWatch();
+    hideReplay();
     session++;
     refreshId++;
     for (const c of requests) c.abort();
@@ -266,6 +267,7 @@
   }
   function selectTask(id) {
     stopWatch();
+    hideReplay();
     selected = id;
     rendered = "";
     history.replaceState(null, "", id ? "#task-" + id : location.pathname);
@@ -273,6 +275,47 @@
     $("loading").hidden = !id;
     $("intake").hidden = !!id;
     renderList();
+  }
+  function hideReplay() {
+    const root = $("repair-runs");
+    if (root.hidden) return;
+    document.querySelector(".mode").textContent = root.dataset.previous;
+    $("show-repair-runs").setAttribute("aria-pressed", "false");
+    root.hidden = true;
+    root.replaceChildren();
+  }
+  async function openReplay() {
+    if (busy || !token) return;
+    const root = $("repair-runs"), identity = session;
+    const mode = document.querySelector(".mode");
+    if (root.hidden) root.dataset.previous = mode.textContent;
+    stopWatch();
+    refreshId++;
+    polling = false;
+    selected = rendered = "";
+    notice("");
+    clearDetail();
+    renderList();
+    $("intake").hidden = $("loading").hidden = true;
+    $("show-repair-runs").setAttribute("aria-pressed", "true");
+    history.replaceState(null, "", "#repair-runs");
+    mode.textContent = "跨仓修复";
+    const loading = el("p", "", "正在核对离线记录…");
+    loading.setAttribute("role", "status");
+    root.hidden = false;
+    root.replaceChildren(loading);
+    try {
+      const [data, view] = await Promise.all([api("repair-runs"), import("/repair-runs.js")]);
+      if (identity !== session || !loading.isConnected) return;
+      view.render(root, data, {
+        el, fold, diff, recount: () => api("repair-runs/recount"),
+        live: body => api("repair-live", body), errorMessage
+      });
+    } catch (error) {
+      if (identity !== session || !loading.isConnected) return;
+      if (error.status === 401) return errorMessage(error);
+      loading.textContent = "无法核验本地复盘记录。请检查版本和安装包后重新打开。";
+    }
   }
   function renderList() {
     const key = JSON.stringify([selected, workflows]);
@@ -647,7 +690,9 @@
       workflows = data.workflows;
       if (initial || !issues.length) {
         localModel = ["local_qwen", "local_agent"].includes(data.mode);
-        document.querySelector(".mode").textContent = data.mode === "local_agent" ? "本地 Agent" : localModel ? "本地 Qwen3" : "离线演示";
+        const name = data.mode === "local_agent" ? "本地 Agent" : localModel ? "本地 Qwen3" : "离线演示";
+        if ($("repair-runs").hidden) document.querySelector(".mode").textContent = name;
+        else $("repair-runs").dataset.previous = name;
         document.querySelector(".scope").textContent = (localModel
           ? "合成 Issue 由 Qwen3 8B 在断网容器中生成修复建议。"
           : "使用合成 Issue 和预设模型回复。") + "编辑与测试在本机执行，GitHub 交付仅作模拟。";
@@ -655,7 +700,8 @@
         $("issue").replaceChildren(...issues.map(i => new Option("#" + i.issue_number + "  " + i.title, i.issue_number)));
         updateIssue();
       }
-      if (initial || (!selected && $("intake").hidden)) {
+      if (initial && location.hash === "#repair-runs") return openReplay();
+      if (initial || (!selected && $("intake").hidden && $("repair-runs").hidden)) {
         const saved = workflows.find(t => "#task-" + t.id === location.hash);
         selectTask(saved?.id || workflows[0]?.id || "");
       }
@@ -734,6 +780,7 @@
       }
     }
   };
+  $("show-repair-runs").onclick = openReplay;
   $("new-task").onclick = () => {
     refreshId++;
     polling = false;

@@ -3,6 +3,8 @@
 Serve behind an HTTPS ASGI server with the configured exact origin. Explicit
 loopback HTTP is available for local development and isolated browser checks.
 Credentials are supplied by the host, never minted by a web route.
+The optional workbench can request a fresh repair only through a separately
+configured local service and a dedicated submission route.
 Synchronous service I/O runs outside the event loop. Cancellation after a
 decision starts does not roll it back: clients must read the original receipt,
 and this boundary never automatically retries a decision.
@@ -31,6 +33,8 @@ _ASSETS = {
 }
 _WORKBENCH_ASSETS = {
     "/": ("workbench.html", "text/html; charset=utf-8"),
+    "/repair-runs.js": ("repair-runs.js", "text/javascript; charset=utf-8"),
+    "/repair-runs.css": ("repair-runs.css", "text/css; charset=utf-8"),
     "/workbench.js": ("workbench.js", "text/javascript; charset=utf-8"),
     "/workbench.css": ("workbench.css", "text/css; charset=utf-8"),
 }
@@ -63,7 +67,8 @@ def _canonical_uuid(value):
 class ApprovalWebApp:
     """Serve authenticated decisions and optional host-configured task intake."""
 
-    def __init__(self, inbox, *, origin: str, allow_loopback_http: bool = False, workflows=None):
+    def __init__(self, inbox, *, origin: str, allow_loopback_http: bool = False,
+                 workflows=None, repair_live=None):
         if type(origin) is not str or not origin.isascii():
             raise ValueError("origin must be an exact ASCII HTTP(S) origin")
         try:
@@ -89,6 +94,7 @@ class ApprovalWebApp:
         if workflows is not None and workflows.credentials is not inbox.credentials:
             raise ValueError("workflows and reviews must share credentials")
         self.workflows = workflows
+        self.repair_live = repair_live
         self._assets = _WORKBENCH_ASSETS if workflows is not None else _ASSETS
         self.inbox = inbox
         self.origin = origin
@@ -234,6 +240,22 @@ class ApprovalWebApp:
             return {"events": value["events"][int(after):]}
         return value
 
+    async def _live_repair(self, principal, method, headers, receive):
+        if self.repair_live is None:
+            if method == "GET":
+                return {"enabled": False}
+            raise ApprovalError("repair_live_disabled", 403)
+        if method == "GET":
+            return await asyncio.to_thread(self.repair_live.snapshot, principal)
+        data = await self._json_body(headers, receive)
+        if (type(data) is not dict or set(data) != {"case"} or type(data["case"]) is not str
+                or not re.fullmatch(r"Q[1-9][0-9]?", data["case"])):
+            raise ApprovalError("invalid_repair_case", 400)
+        # The opt-in service checks membership in the fixed case catalog. The
+        # browser never supplies a repository, command, prompt, patch or path.
+        await asyncio.to_thread(self.inbox.credentials.guard, principal)
+        return await asyncio.to_thread(self.repair_live.submit, principal, data)
+
     async def _dispatch(self, scope, receive):
         headers = self._headers(scope)
         self._boundary(scope, headers)
@@ -257,6 +279,15 @@ class ApprovalWebApp:
                 "owner_id": principal.owner_id, "credential_id": principal.credential_id,
                 "expires_at": principal.expires_at.isoformat(),
             }
+        elif self.workflows is not None and path == "/api/repair-live":
+            value = await self._live_repair(principal, method, headers, receive)
+            await asyncio.to_thread(self.inbox.credentials.guard, principal)
+        elif self.workflows is not None and path in {"/api/repair-runs", "/api/repair-runs/recount"}:
+            if method != "GET":
+                raise ApprovalError("method_not_allowed", 405)
+            from aetheros.workbench.repair_runs import replay
+            value = await asyncio.to_thread(replay, recount=path.endswith("/recount"))
+            await asyncio.to_thread(self.inbox.credentials.guard, principal)
         elif self.workflows is not None and path.startswith("/api/workflows"):
             value = await self._workflow(principal, method, path, headers, receive)
             if isinstance(value, ProgressStream):

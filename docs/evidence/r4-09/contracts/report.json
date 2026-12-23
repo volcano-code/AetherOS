@@ -1,0 +1,138 @@
+{
+  "sealed": {
+    "config": {
+      "development_only": true,
+      "archive": "090474b2c8368538a162042fbd9acc83fa2174e10f5179582f1dc9155cb1aec7",
+      "script": "9cdee820378136ee6206661657a4a96d843395fed8a126cf34e106088a15c7ed",
+      "editor": "990d58e9e486315515c5bc6b0548784a55c913a5c858e3fb2826693926b11907"
+    },
+    "rows": [
+      {
+        "slot": {
+          "case": "K1",
+          "id": "K1-development"
+        },
+        "proposal": {
+          "status": "invalid",
+          "reason": "invalid_action",
+          "patch_sha256": null,
+          "candidate_sha256": null
+        },
+        "probe": null,
+        "event": {
+          "stage": "correct",
+          "input_sha256": "b49e22e169f33b39b5b01a07ef2bd37ef65e248515c9519ccf96a88d2e40bb0a",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"failed_assumption\":\"The code incorrectly assumes that height is the shorter dimension when height < width, but in reality, height could be the longer dimension in a portrait image.\",\"line\": \"329\",\"value\":\">\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 42408,
+              "usage": {
+                "prompt_tokens": 712,
+                "completion_tokens": 51,
+                "total_tokens": 763
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 35601562477,
+                  "load_duration": 1399804155,
+                  "prompt_eval_duration": 19644990364,
+                  "eval_duration": 14363956731
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 35606531122,
+                "done_reason": "stop",
+                "response_sha256": "1b2bc316a900b84ac43c1b0d8755edbbaeb0e974a8f2cdf76e9156e7edcb2d08"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "f6eb37c6100add01f7fd61fbe1391a2132999f1e0d353a1f963a313418db49fb",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 789,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "81651850bfe884073ea541e74c4b6ee3a0ff4e253bb00902e3fba6988ba18528"
+          }
+        }
+      },
+      {
+        "slot": {
+          "case": "K2",
+          "id": "K2-development"
+        },
+        "proposal": {
+          "status": "invalid",
+          "reason": "invalid_action",
+          "patch_sha256": null,
+          "candidate_sha256": null
+        },
+        "probe": null,
+        "event": {
+          "stage": "correct",
+          "input_sha256": "f8809f901351fc71ebbe683f8f88489ddeb93e2ef73d25e59eff6f1b1748f9dd",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"failed_assumption\":\"The previous patch incorrectly assumed that returning None for non-dictionary JSON results would handle all cases, but it failed to account for the need to return None for arrays and scalars while preserving valid dictionaries.\",\"line\": \"143\",\"value\":\"return None if not isinstance(result, dict) else result\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 37249,
+              "usage": {
+                "prompt_tokens": 624,
+                "completion_tokens": 71,
+                "total_tokens": 695
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 31220703142,
+                  "load_duration": 1538101068,
+                  "prompt_eval_duration": 14632594016,
+                  "eval_duration": 14882837440
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 31221506961,
+                "done_reason": "stop",
+                "response_sha256": "d1af8152b09718d14d26f33a1393fbb0da9556949ffa83eade3e0d002303cf0f"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "0411617c77ff03c789ff3a458ffcb4a296467cdaa2fe0b72ee373221636f3cc1",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 910,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "b386bb7fbfeb5e03510ac716924eac7c90aeda79d6e58b94b910b6de9b504529"
+          }
+        }
+      }
+    ]
+  },
+  "grades": [
+    null,
+    null
+  ],
+  "statuses": [
+    "invalid",
+    "invalid"
+  ]
+}

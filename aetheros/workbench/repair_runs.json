@@ -1,0 +1,657 @@
+{
+  "version": "R4-09",
+  "index_sha256": "e6cd5c2914dcfba9fc05b2e3c18f666ddfc9d2c52f7965a9f7180950f5d37a06",
+  "cases": [
+    {
+      "key": "Q1",
+      "repo": "Comfy-Org/ComfyUI",
+      "title": "颜色掩码超出归一化范围",
+      "issue": "Converting an image color into a mask returns values outside the normalized range. Pixels matching the selected packed RGB color should have a floating mask value of 1.0, and all other pixels should be 0.0. Keep clamping, rounding and exact color matching unchanged.",
+      "runs": [
+        {
+          "arm": "A",
+          "label": "首次编辑",
+          "status": "invalid",
+          "selected": "ImageColorToMask.image_to_mask",
+          "elapsed_ms": 159425,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/comfy_extras/nodes_mask.py  ImageColorToMask.image_to_mask\n2. src/comfy_extras/nodes_mask.py  ImageColorToMask.INPUT_TYPES\n3. src/comfy_extras/nodes_mask.py  ThresholdMask.image_to_mask\n4. src/comfy_extras/nodes_mask.py  ImageToMask.image_to_mask\n5. src/comfy_extras/nodes_mask.py  MaskToImage.mask_to_image\n\n× RGB=[1, 0, 0], color=0xff0000\n  预期 [1.0]\n  实际 [255.0]\n✓ RGB=[1, 0, 0], color=0x0000ff\n  预期 [0.0]\n  实际 [0.0]\n× RGB=[0, 0, 0], color=0x000000\n  预期 [1.0]\n  实际 [255.0]"
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 2 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The mask values are clamped to 255.0 instead of being normalized to 1.0. The invariant to preserve is ensuring mask values are in the range [0.0, 1.0] for floating-point representation."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"155\",\n  \"replacement\": \"        mask = torch.where(temp == color, 1.0, 0.0).float()\",\n  \"start\": \"155\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "函数调用未通过检查。需保留原有调用目标、参数数量和关键字名称。"
+            }
+          ],
+          "tokens": 1640,
+          "after": [],
+          "clean": []
+        },
+        {
+          "arm": "B",
+          "label": "最终提交",
+          "status": "invalid",
+          "selected": "ImageColorToMask.image_to_mask",
+          "elapsed_ms": 249764,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/comfy_extras/nodes_mask.py  ImageColorToMask.image_to_mask\n2. src/comfy_extras/nodes_mask.py  ImageColorToMask.INPUT_TYPES\n3. src/comfy_extras/nodes_mask.py  ThresholdMask.image_to_mask\n4. src/comfy_extras/nodes_mask.py  ImageToMask.image_to_mask\n5. src/comfy_extras/nodes_mask.py  MaskToImage.mask_to_image\n\n× RGB=[1, 0, 0], color=0xff0000\n  预期 [1.0]\n  实际 [255.0]\n✓ RGB=[1, 0, 0], color=0x0000ff\n  预期 [0.0]\n  实际 [0.0]\n× RGB=[0, 0, 0], color=0x000000\n  预期 [1.0]\n  实际 [255.0]"
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 2 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The mask values are clamped to 255.0 instead of being normalized to 1.0. The invariant to preserve is ensuring mask values are in the range [0.0, 1.0] for floating-point representation."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"155\",\n  \"replacement\": \"        mask = torch.where(temp == color, 1.0, 0.0).float()\",\n  \"start\": \"155\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "函数调用未通过检查。需保留原有调用目标、参数数量和关键字名称。"
+            },
+            {
+              "label": "复核错误假设",
+              "text": "The mask values were assumed to be in the range [0.0, 1.0] by default, but the code was using integer values instead of float values for the mask output.",
+              "code": "依据  The mask was clamped to 255.0 instead of being normalized to 1.0.\n替代方案  155|        mask = torch.where(temp == color, 1.0, 0.0).float()"
+            },
+            {
+              "label": "替代编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"155\",\n  \"replacement\": \"        mask = torch.where(temp == color, 1.0, 0.0).float()\",\n  \"start\": \"155\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "重复提交了相同的编辑"
+            }
+          ],
+          "tokens": 3198,
+          "after": [],
+          "clean": []
+        }
+      ]
+    },
+    {
+      "key": "Q2",
+      "repo": "aiming-lab/AutoResearchClaw",
+      "title": "LaTeX 标题漏转义两个字符",
+      "issue": "LaTeX special characters in plain text titles and headings are not fully escaped. A plain tilde (~) must render as \\textasciitilde{} and a plain caret (^) as \\textasciicircum{}. Preserve math delimiters, existing LaTeX commands and the current escaping of other special characters.",
+      "runs": [
+        {
+          "arm": "A",
+          "label": "首次编辑",
+          "status": "invalid",
+          "selected": "_escape_latex",
+          "elapsed_ms": 148686,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/researchclaw/templates/converter.py  _escape_latex\n2. src/researchclaw/templates/converter.py  _render_code_block\n3. src/researchclaw/templates/converter.py  _convert_inline\n4. src/researchclaw/templates/converter.py  markdown_to_latex\n5. src/researchclaw/templates/converter.py  _sanitize_latex_output\n\n× A~B\n  预期 \"A\\\\textasciitilde{}B\"\n  实际 \"A~B\"\n× a^b\n  预期 \"a\\\\textasciicircum{}b\"\n  实际 \"a^b\"\n✓ $x^2$\n  预期 \"$x^2$\"\n  实际 \"$x^2$\""
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 3 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The function fails to escape plain tilde (~) and caret (^) characters, which should be converted to \\textasciitilde{} and \\textasciicircum{} respectively, while preserving math delimiters and existing LaTeX commands."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"1653\",\n  \"replacement\": \"    text = _LATEX_SPECIAL.sub(r\\\"\\\\\\\\\\\\1\\\", text)\\n    text = text.replace(\\\"~\\\", \\\"\\\\\\\\textasciitilde{}\\\")\\n    text = text.replace(\\\"^\\\", \\\"\\\\\\\\textasciicircum{}\\\")\",\n  \"start\": \"1652\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "编辑行号无效。需使用片段中的绝对行号，插入时起止行号须相同。"
+            }
+          ],
+          "tokens": 2107,
+          "after": [],
+          "clean": []
+        },
+        {
+          "arm": "B",
+          "label": "最终提交",
+          "status": "invalid",
+          "selected": "_escape_latex",
+          "elapsed_ms": 292681,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/researchclaw/templates/converter.py  _escape_latex\n2. src/researchclaw/templates/converter.py  _render_code_block\n3. src/researchclaw/templates/converter.py  _convert_inline\n4. src/researchclaw/templates/converter.py  markdown_to_latex\n5. src/researchclaw/templates/converter.py  _sanitize_latex_output\n\n× A~B\n  预期 \"A\\\\textasciitilde{}B\"\n  实际 \"A~B\"\n× a^b\n  预期 \"a\\\\textasciicircum{}b\"\n  实际 \"a^b\"\n✓ $x^2$\n  预期 \"$x^2$\"\n  实际 \"$x^2$\""
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 3 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The function fails to escape plain tilde (~) and caret (^) characters, which should be converted to \\textasciitilde{} and \\textasciicircum{} respectively, while preserving math delimiters and existing LaTeX commands."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"1653\",\n  \"replacement\": \"    text = _LATEX_SPECIAL.sub(r\\\"\\\\\\\\\\\\1\\\", text)\\n    text = text.replace(\\\"~\\\", \\\"\\\\\\\\textasciitilde{}\\\")\\n    text = text.replace(\\\"^\\\", \\\"\\\\\\\\textasciicircum{}\\\")\",\n  \"start\": \"1652\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "编辑行号无效。需使用片段中的绝对行号，插入时起止行号须相同。"
+            },
+            {
+              "label": "复核错误假设",
+              "text": "The code assumes that _LATEX_SPECIAL handles all special characters, including ~ and ^, which it does not. The actual output for \"A~B\" is \"A~B\" instead of \"A\\textasciitilde{}B\".",
+              "code": "依据  1652|    text = re.sub(r'\\\\[a-zA-Z]+\\{[^}]*\\}', _protect, text)\n替代方案  1653|    text = _LATEX_SPECIAL.sub(r'\\\textasciitilde{}', text)\n1654|    text = text.replace('~', '\\textasciitilde{}')\n1655|    text = text.replace('^', '\\textasciicircum{}')"
+            },
+            {
+              "label": "替代编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"1653\",\n  \"replacement\": \"    text = _LATEX_SPECIAL.sub(r'\\\\\\textasciitilde{}', text)\\n    text = text.replace('~', '\\\\textasciitilde{}')\\n    text = text.replace('^', '\\\\textasciicircum{}')\",\n  \"start\": \"1652\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "替换代码不符合格式或长度限制。需用空格缩进，最多 40 行、4,096 字节。"
+            }
+          ],
+          "tokens": 4366,
+          "after": [],
+          "clean": []
+        }
+      ]
+    },
+    {
+      "key": "Q3",
+      "repo": "Comfy-Org/ComfyUI",
+      "title": "音频解码忽略分块尺寸",
+      "issue": "Tiled VAE audio decoding ignores the requested tile size along the time axis. Both horizontal and vertical tile sizes must reflect the selected size. Overlap, sample rate, waveform normalization and non-tiled decoding must continue to work as before.",
+      "runs": [
+        {
+          "arm": "A",
+          "label": "首次编辑",
+          "status": "invalid",
+          "selected": "VAEDecodeAudioTiled.execute",
+          "elapsed_ms": 151678,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/comfy_extras/nodes_audio.py  VAEDecodeAudioTiled.execute\n2. src/comfy_extras/nodes_audio.py  vae_decode_audio\n3. src/comfy_extras/nodes_audio.py  VAEDecodeAudioTiled.define_schema\n4. src/comfy_extras/nodes_audio.py  VAEEncodeAudio.execute\n5. src/comfy_extras/nodes_audio.py  match_audio_sample_rates\n\n× tile=256, overlap=32, rate=48000\n  预期 [[\"tile_x=256,tile_y=256,overlap=32\"],48000,4.0]\n  实际 [[\"tile_x=None,tile_y=256,overlap=32\"],48000,4.0]\n× tile=512, overlap=64, rate=48000\n  预期 [[\"tile_x=512,tile_y=512,overlap=64\"],48000,4.0]\n  实际 [[\"tile_x=None,tile_y=512,overlap=64\"],48000,4.0]\n✓ tile=None, overlap=None, rate=44100\n  预期 [[\"plain\"],44100,4.0]\n  实际 [[\"plain\"],44100,4.0]"
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 2 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The execute method incorrectly returns the decoded audio without applying the tile size, leading to ignored tile size parameters along the time axis."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"151\",\n  \"replacement\": \"        tile_x = tile_size if tile_size is not None else None\\n        tile_y = tile_size if tile_size is not None else None\\n        return IO.NodeOutput(vae_decode_audio(vae, samples, tile_x, tile_y, overlap))\",\n  \"start\": \"150\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "编辑超出了函数体的可执行范围。函数签名和说明字符串须保持不变。"
+            }
+          ],
+          "tokens": 1661,
+          "after": [],
+          "clean": []
+        },
+        {
+          "arm": "B",
+          "label": "最终提交",
+          "status": "invalid",
+          "selected": "VAEDecodeAudioTiled.execute",
+          "elapsed_ms": 259709,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/comfy_extras/nodes_audio.py  VAEDecodeAudioTiled.execute\n2. src/comfy_extras/nodes_audio.py  vae_decode_audio\n3. src/comfy_extras/nodes_audio.py  VAEDecodeAudioTiled.define_schema\n4. src/comfy_extras/nodes_audio.py  VAEEncodeAudio.execute\n5. src/comfy_extras/nodes_audio.py  match_audio_sample_rates\n\n× tile=256, overlap=32, rate=48000\n  预期 [[\"tile_x=256,tile_y=256,overlap=32\"],48000,4.0]\n  实际 [[\"tile_x=None,tile_y=256,overlap=32\"],48000,4.0]\n× tile=512, overlap=64, rate=48000\n  预期 [[\"tile_x=512,tile_y=512,overlap=64\"],48000,4.0]\n  实际 [[\"tile_x=None,tile_y=512,overlap=64\"],48000,4.0]\n✓ tile=None, overlap=None, rate=44100\n  预期 [[\"plain\"],44100,4.0]\n  实际 [[\"plain\"],44100,4.0]"
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 2 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The execute method incorrectly returns the decoded audio without applying the tile size, leading to ignored tile size parameters along the time axis."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"151\",\n  \"replacement\": \"        tile_x = tile_size if tile_size is not None else None\\n        tile_y = tile_size if tile_size is not None else None\\n        return IO.NodeOutput(vae_decode_audio(vae, samples, tile_x, tile_y, overlap))\",\n  \"start\": \"150\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "编辑超出了函数体的可执行范围。函数签名和说明字符串须保持不变。"
+            },
+            {
+              "label": "复核错误假设",
+              "text": "The function call uses tile_size instead of tile_x and tile_y, so the tile size parameters are not applied correctly along the time axis.",
+              "code": "依据  tile_x and tile_y are set to tile_size, but the function call uses tile_size directly, not tile_x and tile_y.\n替代方案  150|    def execute(cls, vae, samples, tile_size, overlap) -> IO.NodeOutput:\n151|        tile_x = tile_size if tile_size is not None else None\n152|        tile_y = tile_size if tile_size is not None else None\n153|        return IO.NodeOutput(vae_decode_audio(vae, samples, tile_x, tile_y, overlap))"
+            },
+            {
+              "label": "替代编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"151\",\n  \"replacement\": \"        tile_x = tile_size\\n        tile_y = tile_size\\n        return IO.NodeOutput(vae_decode_audio(vae, samples, tile_x, tile_y, overlap))\",\n  \"start\": \"150\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "编辑超出了函数体的可执行范围。函数签名和说明字符串须保持不变。"
+            }
+          ],
+          "tokens": 3428,
+          "after": [],
+          "clean": []
+        }
+      ]
+    },
+    {
+      "key": "Q4",
+      "repo": "aiming-lab/AutoResearchClaw",
+      "title": "缺失年份的 BibTeX 条目",
+      "issue": "BibTeX generation from paper metadata omits the year field when the publication year is missing (0). Generated entries always need a year, using Unknown for missing years. Preserve known years, title, author, venue, citation key and explicit overrides.",
+      "runs": [
+        {
+          "arm": "A",
+          "label": "首次编辑",
+          "status": "invalid",
+          "selected": "Paper.to_bibtex",
+          "elapsed_ms": 144268,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/researchclaw/literature/models.py  Paper.to_bibtex\n2. src/researchclaw/literature/models.py  Paper.cite_key\n3. src/researchclaw/report.py  _citation_section\n4. src/researchclaw/literature/models.py  Paper.to_dict\n5. src/researchclaw/literature/models.py  Author.last_name\n\n× title=Networks, year=0, author='A. Brown', venue=''\n  预期 [\"year = {Unknown},\"]\n  实际 []\n✓ title=Parsing, year=2020, author='', venue=''\n  预期 [\"year = {2020},\"]\n  实际 [\"year = {2020},\"]\n× title=Results, year=0, author='', venue='ICML'\n  预期 [\"year = {Unknown},\"]\n  实际 []"
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 3 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The code fails to include the year field when the year is missing, leading to incomplete BibTeX entries. The invariant to preserve is ensuring the year field is always included, using 'Unknown' for missing years."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"143\",\n  \"replacement\": \"        if self.year:\\n            lines.append(f\\\"  year = {{{self.year}}},\\\")\\n        else:\\n            lines.append(f\\\"  year = {{Unknown}},\\\")\",\n  \"start\": \"141\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "修改超出了获准范围。需保留作用域边界和受保护的控制流。"
+            }
+          ],
+          "tokens": 2133,
+          "after": [],
+          "clean": []
+        },
+        {
+          "arm": "B",
+          "label": "最终提交",
+          "status": "invalid",
+          "selected": "Paper.to_bibtex",
+          "elapsed_ms": 253573,
+          "steps": [
+            {
+              "label": "父版本与候选函数",
+              "text": "混合检索排序与父版本公开样例。",
+              "code": "1. src/researchclaw/literature/models.py  Paper.to_bibtex\n2. src/researchclaw/literature/models.py  Paper.cite_key\n3. src/researchclaw/report.py  _citation_section\n4. src/researchclaw/literature/models.py  Paper.to_dict\n5. src/researchclaw/literature/models.py  Author.last_name\n\n× title=Networks, year=0, author='A. Brown', venue=''\n  预期 [\"year = {Unknown},\"]\n  实际 []\n✓ title=Parsing, year=2020, author='', venue=''\n  预期 [\"year = {2020},\"]\n  实际 [\"year = {2020},\"]\n× title=Results, year=0, author='', venue='ICML'\n  预期 [\"year = {Unknown},\"]\n  实际 []"
+            },
+            {
+              "label": "选择候选函数",
+              "text": "read · 1"
+            },
+            {
+              "label": "只读取证",
+              "text": "已核对只读 MCP 记录，共 3 次工具操作。"
+            },
+            {
+              "label": "诊断",
+              "text": "edit · 1 · The code fails to include the year field when the year is missing, leading to incomplete BibTeX entries. The invariant to preserve is ensuring the year field is always included, using 'Unknown' for missing years."
+            },
+            {
+              "label": "首次编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"143\",\n  \"replacement\": \"        if self.year:\\n            lines.append(f\\\"  year = {{{self.year}}},\\\")\\n        else:\\n            lines.append(f\\\"  year = {{Unknown}},\\\")\",\n  \"start\": \"141\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "修改超出了获准范围。需保留作用域边界和受保护的控制流。"
+            },
+            {
+              "label": "复核错误假设",
+              "text": "Assuming that the year field is only appended when self.year is present, ignoring the need for a default value of 'Unknown'.",
+              "code": "依据  The code fails to include the year field when the year is missing, leading to incomplete BibTeX entries.\n替代方案  Change line 141 to handle missing years by default, and modify line 143 to append 'year = {Unknown},' if self.year is not provided."
+            },
+            {
+              "label": "替代编辑",
+              "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+              "code": "{\n  \"action\": \"edit\",\n  \"end\": \"143\",\n  \"replacement\": \"        if self.year:\\\\n            lines.append(f\\\"  year = {{self.year}}},\\\")\\\\n        else:\\\\n            lines.append(f\\\"  year = {{Unknown}}},\\\")\",\n  \"start\": \"141\"\n}"
+            },
+            {
+              "label": "本次编辑结论",
+              "text": "应用编辑后的 Python 代码未通过编译检查。"
+            }
+          ],
+          "tokens": 4248,
+          "after": [],
+          "clean": []
+        }
+      ]
+    }
+  ],
+  "review": {
+    "Q1": [
+      {
+        "label": "Q1 · Comfy-Org/ComfyUI · 修复通过",
+        "text": "初测回归 5/5，独立检查 6/6。干净复测回归 5/5，独立检查 6/6。\n保留原比较表达式和调用结构，只调整选择函数的两个数值常量。"
+      },
+      {
+        "label": "复用原首答",
+        "text": "定位与首答沿用冻结记录，以下只计新增开销。",
+        "code": "        mask = torch.where(temp == color, 1.0, 0.0).float()"
+      },
+      {
+        "label": "公开样例执行",
+        "text": "临时索引获准执行，公开样例通过 3 / 3。",
+        "code": "✓ RGB=[1, 0, 0], color=0xff0000\n  预期 [1.0]\n  实际 [1.0]\n✓ RGB=[1, 0, 0], color=0x0000ff\n  预期 [0.0]\n  实际 [0.0]\n✓ RGB=[0, 0, 0], color=0x000000\n  预期 [1.0]\n  实际 [1.0]"
+      },
+      {
+        "label": "新增用量与判题记录",
+        "text": "本地推理 0 次，已计量 0 次，共 0 Token。提案 0.922 秒，判题 2.223 秒。",
+        "code": "21ccb40d97011265457000d6468e86cee31b7b1db2849278e8a1913988e76c04"
+      }
+    ],
+    "Q2": [
+      {
+        "label": "Q2 · aiming-lab/AutoResearchClaw · 修复通过",
+        "text": "初测回归 5/5，独立检查 6/6。干净复测回归 5/5，独立检查 6/6。\n跨空行确定缩进，在已有字符串处理后追加两次字面量替换。"
+      },
+      {
+        "label": "复用原首答",
+        "text": "定位与首答沿用冻结记录，以下只计新增开销。",
+        "code": "    text = _LATEX_SPECIAL.sub(r\"\\\\\\1\", text)\n    text = text.replace(\"~\", \"\\\\textasciitilde{}\")\n    text = text.replace(\"^\", \"\\\\textasciicircum{}\")"
+      },
+      {
+        "label": "公开样例执行",
+        "text": "临时索引获准执行，公开样例通过 3 / 3。",
+        "code": "✓ A~B\n  预期 \"A\\\\textasciitilde{}B\"\n  实际 \"A\\\\textasciitilde{}B\"\n✓ a^b\n  预期 \"a\\\\textasciicircum{}b\"\n  实际 \"a\\\\textasciicircum{}b\"\n✓ $x^2$\n  预期 \"$x^2$\"\n  实际 \"$x^2$\""
+      },
+      {
+        "label": "新增用量与判题记录",
+        "text": "本地推理 0 次，已计量 0 次，共 0 Token。提案 0.749 秒，判题 2.708 秒。",
+        "code": "8c0a4140dbbe2ae0b72e4eea32426ba0570d170213c06f739594f14de945d895"
+      }
+    ],
+    "Q3": [
+      {
+        "label": "Q3 · Comfy-Org/ComfyUI · 修复通过",
+        "text": "初测回归 5/5，独立检查 6/6。干净复测回归 5/5，独立检查 6/6。\n拒绝修改入口签名后，追到同模块唯一委托实现。模型补读并提出一个关键字参数。"
+      },
+      {
+        "label": "复用原首答",
+        "text": "定位与首答沿用冻结记录，以下只计新增开销。",
+        "code": "        tile_x = tile_size if tile_size is not None else None\n        tile_y = tile_size if tile_size is not None else None\n        return IO.NodeOutput(vae_decode_audio(vae, samples, tile_x, tile_y, overlap))"
+      },
+      {
+        "label": "只读取证",
+        "text": "已核对只读 MCP 记录，共 2 次工具操作。"
+      },
+      {
+        "label": "替代编辑",
+        "text": "The code assumes that the tile size refers only to the vertical dimension (tile_y) and not the horizontal (tile_x) when using tiled decoding.",
+        "code": "{\n  \"failed_assumption\": \"The code assumes that the tile size refers only to the vertical dimension (tile_y) and not the horizontal (tile_x) when using tiled decoding.\",\n  \"keyword\": \"tile_x\",\n  \"line\": \"99\",\n  \"value\": \"tile\"\n}"
+      },
+      {
+        "label": "公开样例执行",
+        "text": "临时索引获准执行，公开样例通过 3 / 3。",
+        "code": "✓ tile=256, overlap=32, rate=48000\n  预期 [[\"tile_x=256,tile_y=256,overlap=32\"],48000,4.0]\n  实际 [[\"tile_x=256,tile_y=256,overlap=32\"],48000,4.0]\n✓ tile=512, overlap=64, rate=48000\n  预期 [[\"tile_x=512,tile_y=512,overlap=64\"],48000,4.0]\n  实际 [[\"tile_x=512,tile_y=512,overlap=64\"],48000,4.0]\n✓ tile=None, overlap=None, rate=44100\n  预期 [[\"plain\"],44100,4.0]\n  实际 [[\"plain\"],44100,4.0]"
+      },
+      {
+        "label": "新增用量与判题记录",
+        "text": "本地推理 1 次，已计量 1 次，共 717 Token。提案 41.883 秒，判题 2.509 秒。",
+        "code": "f4f9743676e569696b3f13ed63688731c6eea5fcb5ab0bc761780e7c67df6674"
+      }
+    ],
+    "Q4": [
+      {
+        "label": "Q4 · aiming-lab/AutoResearchClaw · 修复通过",
+        "text": "初测回归 5/5，独立检查 6/6。干净复测回归 5/5，独立检查 6/6。\n保留相邻条件分支的起始行，只允许给原分支追加同一局部列表的默认字段。"
+      },
+      {
+        "label": "复用原首答",
+        "text": "定位与首答沿用冻结记录，以下只计新增开销。",
+        "code": "        if self.year:\n            lines.append(f\"  year = {{{self.year}}},\")\n        else:\n            lines.append(f\"  year = {{Unknown}},\")"
+      },
+      {
+        "label": "公开样例执行",
+        "text": "临时索引获准执行，公开样例通过 3 / 3。",
+        "code": "✓ title=Networks, year=0, author='A. Brown', venue=''\n  预期 [\"year = {Unknown},\"]\n  实际 [\"year = {Unknown},\"]\n✓ title=Parsing, year=2020, author='', venue=''\n  预期 [\"year = {2020},\"]\n  实际 [\"year = {2020},\"]\n✓ title=Results, year=0, author='', venue='ICML'\n  预期 [\"year = {Unknown},\"]\n  实际 [\"year = {Unknown},\"]"
+      },
+      {
+        "label": "新增用量与判题记录",
+        "text": "本地推理 0 次，已计量 0 次，共 0 Token。提案 0.728 秒，判题 2.533 秒。",
+        "code": "4d4914ee1bb634f18f384673321f4e236217a4a1f33d9ecc29a94c77c7cbdb87"
+      }
+    ]
+  },
+  "reserve": {
+    "K1": [
+      {
+        "label": "K1 · Comfy-Org/ComfyUI · 未通过",
+        "text": "未获独立判题资格，结论为 invalid。\nResizing a portrait image or mask to a specified shorter side produces a square. The shorter side should equal the requested size and the longer side should preserve the aspect ratio, rounded to the nearest pixel. Preserve landscape and square outputs, batch and channel dimensions and the chosen resampling method."
+      },
+      {
+        "label": "选择候选函数",
+        "text": "read · 2"
+      },
+      {
+        "label": "只读取证",
+        "text": "已核对只读 MCP 记录，共 3 次工具操作。"
+      },
+      {
+        "label": "诊断",
+        "text": "edit · 2 · The function incorrectly sets the shorter side to the requested size and the longer side to a calculated value, but fails to maintain the aspect ratio when the shorter side is not the original shorter dimension."
+      },
+      {
+        "label": "首次编辑",
+        "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+        "code": "{\n  \"action\": \"edit\",\n  \"end\": \"331\",\n  \"replacement\": \"        width = shorter_size\\n        height = round((height / width) * shorter_size)\",\n  \"start\": \"329\"\n}"
+      },
+      {
+        "label": "本次编辑结论",
+        "text": "应用编辑后的 Python 代码未通过编译检查。"
+      },
+      {
+        "label": "复核错误假设",
+        "text": "The code assumes that setting the shorter side to the requested size and recalculating the longer side will maintain the aspect ratio, but the logic incorrectly swaps the order of operations for height and width.",
+        "code": "依据  The input shape [1, 480, 320, 3] with shorter side=160 produces [1,160,160,3] instead of [1,240,160,3].\n替代方案  329|    if height < width:\n330|        height = shorter_size\n331|        width = round((width / height) * shorter_size)\n332|    elif width > height:\n333|        width = shorter_size\n334|        height = round((height / width) * shorter_size)\n335|    else:\n336|        height = shorter_size\n337|        width = shorter_size"
+      },
+      {
+        "label": "替代编辑",
+        "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+        "code": "{\n  \"action\": \"edit\",\n  \"end\": \"331\",\n  \"replacement\": \"        height = shorter_size\\n        width = round((width / height) * shorter_size)\",\n  \"start\": \"329\"\n}"
+      },
+      {
+        "label": "本次编辑结论",
+        "text": "应用编辑后的 Python 代码未通过编译检查。"
+      },
+      {
+        "label": "新增用量与判题记录",
+        "text": "本地推理 5 次，已计量 5 次，共 3990 Token。提案 297.085 秒，判题 0.000 秒。",
+        "code": ""
+      },
+      {
+        "label": "另列 · 事后开发复验",
+        "text": "在已知失败后增加受限动作，沿用原定位。新增一次本地推理，Token 用量为 763。此项不计入新题成绩。"
+      },
+      {
+        "label": "模型选择结构化编辑",
+        "text": "The code incorrectly assumes that height is the shorter dimension when height < width, but in reality, height could be the longer dimension in a portrait image.",
+        "code": "{\n  \"action\": \"edit\",\n  \"failed_assumption\": \"The code incorrectly assumes that height is the shorter dimension when height < width, but in reality, height could be the longer dimension in a portrait image.\",\n  \"line\": \"329\",\n  \"value\": \">\"\n}"
+      },
+      {
+        "label": "开发复验结论",
+        "text": "未获独立判题资格，结论为 invalid。"
+      }
+    ],
+    "K2": [
+      {
+        "label": "K2 · aiming-lab/AutoResearchClaw · 未通过",
+        "text": "未获独立判题资格，结论为 invalid。\nAgent callers expect JSON response objects but receive arrays or scalar values and fail while looking up fields. Return a dictionary for an object and None for other JSON values, including fenced responses. Keep object extraction from prose and the existing fallback for malformed output."
+      },
+      {
+        "label": "选择候选函数",
+        "text": "read · 1"
+      },
+      {
+        "label": "只读取证",
+        "text": "已核对只读 MCP 记录，共 3 次工具操作。"
+      },
+      {
+        "label": "诊断",
+        "text": "edit · 1 · The function fails to return a dictionary for scalar values or arrays, leading to field lookup errors; ensure it returns None for non-object JSON values."
+      },
+      {
+        "label": "首次编辑",
+        "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+        "code": "{\n  \"action\": \"edit\",\n  \"end\": \"143\",\n  \"replacement\": \"return None if isinstance(result, (list, int, float, str)) else result\",\n  \"start\": \"143\"\n}"
+      },
+      {
+        "label": "本次编辑结论",
+        "text": "函数调用未通过检查。需保留原有调用目标、参数数量和关键字名称。"
+      },
+      {
+        "label": "复核错误假设",
+        "text": "Assuming that returning None for non-object JSON values would handle all cases, but the function still returns non-dictionary types in some scenarios.",
+        "code": "依据  The function returns non-dictionary JSON values like arrays or scalars, causing field lookup errors.\n替代方案  Change line 143 to return None if the parsed result is not a dict, else return it."
+      },
+      {
+        "label": "替代编辑",
+        "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+        "code": "{\n  \"action\": \"edit\",\n  \"end\": \"143\",\n  \"replacement\": \"return None if not isinstance(result, dict) else result\",\n  \"start\": \"143\"\n}"
+      },
+      {
+        "label": "本次编辑结论",
+        "text": "函数调用未通过检查。需保留原有调用目标、参数数量和关键字名称。"
+      },
+      {
+        "label": "新增用量与判题记录",
+        "text": "本地推理 5 次，已计量 5 次，共 3447 Token。提案 246.878 秒，判题 0.000 秒。",
+        "code": ""
+      },
+      {
+        "label": "另列 · 事后开发复验",
+        "text": "在已知失败后增加受限动作，沿用原定位。新增一次本地推理，Token 用量为 695。此项不计入新题成绩。"
+      },
+      {
+        "label": "模型选择结构化编辑",
+        "text": "The previous patch incorrectly assumed that returning None for non-dictionary JSON results would handle all cases, but it failed to account for the need to return None for arrays and scalars while preserving valid dictionaries.",
+        "code": "{\n  \"action\": \"edit\",\n  \"failed_assumption\": \"The previous patch incorrectly assumed that returning None for non-dictionary JSON results would handle all cases, but it failed to account for the need to return None for arrays and scalars while preserving valid dictionaries.\",\n  \"line\": \"143\",\n  \"value\": \"return None if not isinstance(result, dict) else result\"\n}"
+      },
+      {
+        "label": "开发复验结论",
+        "text": "未获独立判题资格，结论为 invalid。"
+      }
+    ]
+  },
+  "synthetic": [
+    {
+      "label": "人工注入 · 把 0 当作缺省值",
+      "text": "首轮模型重复了错误补丁。第二轮引用反例时附加了解释，被严格匹配规则拦截。",
+      "code": "return value or default\nresolve_count(0, 8) → 8    期待 0"
+    },
+    {
+      "label": "复核错误假设",
+      "text": "Assumed that returning value would handle all cases, including zero",
+      "code": "模型引用的反例输入  resolve_count(0, 8) returned 8 instead of 0 because the function did not distinguish between a supplied zero and a missing value (None). The function should return the default when the value is missing, not when it is zero. For example, resolve_count(None, 7) should return 7, and resolve_count(0, 8) should return 0 as it is a valid supplied value.\n替代方案  Return default if value is None, else return value"
+    },
+    {
+      "label": "沿用诊断，重新生成一条语句",
+      "text": "允许准确输入后附说明。带条件提示的替代编辑通过公开样例 3/3，独立检查两次均为 5/5。",
+      "code": "return value if value is not None else default"
+    }
+  ],
+  "fault": [
+    {
+      "label": "回归检查 · 人工设置的首答",
+      "text": "以下为替代补丁的判题结果。初测回归 5/5，独立检查 6/6。干净复测回归 5/5，独立检查 6/6。",
+      "code": "mask = torch.where(temp == color, 1.0, 1.0).float()"
+    },
+    {
+      "label": "公开样例执行",
+      "text": "临时索引获准执行，公开样例通过 2 / 3。",
+      "code": "✓ RGB=[1, 0, 0], color=0xff0000\n  预期 [1.0]\n  实际 [1.0]\n× RGB=[1, 0, 0], color=0x0000ff\n  预期 [0.0]\n  实际 [1.0]\n✓ RGB=[0, 0, 0], color=0x000000\n  预期 [1.0]\n  实际 [1.0]"
+    },
+    {
+      "label": "复核错误假设",
+      "text": "Mask values should be normalized to [0.0, 1.0], not clamped to [0.0, 255.0].",
+      "code": "依据  Row 2 failed: actual [1.0] vs expected [0.0]. Incorrect assumption: color matching sets all matched pixels to 255.0 instead of 1.0.\n模型引用的反例编号  2\n替代方案  mask = torch.where(temp == color, 1.0, 0.0).float()"
+    },
+    {
+      "label": "替代编辑",
+      "text": "模型生成的编辑指令，仍须通过结构检查和执行验证。",
+      "code": "{\n  \"action\": \"edit\",\n  \"end\": \"155\",\n  \"replacement\": \"mask = torch.where(temp == color, 1.0, 0.0).float()\",\n  \"start\": \"155\"\n}"
+    },
+    {
+      "label": "公开样例执行",
+      "text": "临时索引获准执行，公开样例通过 3 / 3。",
+      "code": "✓ RGB=[1, 0, 0], color=0xff0000\n  预期 [1.0]\n  实际 [1.0]\n✓ RGB=[1, 0, 0], color=0x0000ff\n  预期 [0.0]\n  实际 [0.0]\n✓ RGB=[0, 0, 0], color=0x000000\n  预期 [1.0]\n  实际 [1.0]"
+    }
+  ]
+}

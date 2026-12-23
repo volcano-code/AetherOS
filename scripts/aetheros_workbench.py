@@ -52,11 +52,16 @@ def provision(args, token_file, *, resume=False):
                 "credential_id": grant.credential_id, "expires_at": grant.expires_at.isoformat()}
 
 
-def serve(host, port):
+def serve(host, port, feedback_repos=None):
     import uvicorn
 
     origin = f"http://127.0.0.1:{port}"
-    app = ApprovalWebApp(host.inbox, origin=origin, allow_loopback_http=True, workflows=host.queue)
+    live = None
+    if feedback_repos is not None:
+        from aetheros.workbench.repair_live import RepairLive
+        live = RepairLive(host.inbox.credentials, feedback_repos)
+    app = ApprovalWebApp(host.inbox, origin=origin, allow_loopback_http=True, workflows=host.queue,
+                         repair_live=live)
     uvicorn.run(app, host="127.0.0.1", port=port, access_log=False, proxy_headers=False,
                 server_header=False, loop="asyncio", http="h11", ws="none",
                 limit_concurrency=32, timeout_keep_alive=5)
@@ -81,14 +86,17 @@ def run_worker(host):
         stopped.wait(0.01 if changed else 0.4)
 
 
-def supervise(root, port, secret):
+def supervise(root, port, secret, feedback_repos=None):
     """One-command local demo. Close both children when either stops."""
     stopped = Event()
     processes = []
     previous = {sig: signal.signal(sig, lambda *_: stopped.set())
                 for sig in (signal.SIGINT, signal.SIGTERM)}
     try:
-        for role, options in [("serve", ["--port", str(port)]), ("worker", [])]:
+        server_args = ["--port", str(port)]
+        if feedback_repos is not None:
+            server_args.extend(["--feedback-repos", str(feedback_repos)])
+        for role, options in [("serve", server_args), ("worker", [])]:
             processes.append(subprocess.Popen(
                 [sys.executable, str(Path(__file__).resolve()), role, "--data-dir", root, *options],
                 stdin=subprocess.DEVNULL, start_new_session=True,
@@ -134,7 +142,7 @@ def demo(args):
         secret = Path(tmp) / "token"
         metadata = provision(args, secret, resume=True)
         try:
-            supervise(args.data_dir, args.port, secret)
+            supervise(args.data_dir, args.port, secret, args.feedback_repos)
         finally:
             store, credentials = open_credentials(args.data_dir)
             with store:
@@ -157,6 +165,8 @@ def main(argv=None):
     web = commands.add_parser("serve", help="Serve the authenticated workbench on loopback")
     for command in (web, local):
         command.add_argument("--port", type=int, default=8765)
+        command.add_argument("--feedback-repos", type=Path,
+                             help="enable local R4-09 runs under this fixed parent of ComfyUI and AutoResearchClaw")
     worker = commands.add_parser("worker", help="Poll this host's ledger and execute approved actions")
     for command in (init, web, worker, local):
         command.add_argument("--data-dir", type=Path, required=True)
@@ -175,7 +185,7 @@ def main(argv=None):
             with store:
                 host = Workbench(args.data_dir, credentials)
                 if args.command == "serve":
-                    serve(host, args.port)
+                    serve(host, args.port, args.feedback_repos)
                 else:
                     run_worker(host)
         return 0

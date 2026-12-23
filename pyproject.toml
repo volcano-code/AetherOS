@@ -23,6 +23,7 @@ include = ["aetheros*"]
 
 [tool.setuptools.package-data]
 "aetheros.approvals" = ["static/*.html", "static/*.css", "static/*.js"]
+"aetheros.workbench" = ["repair_runs.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

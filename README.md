@@ -21,6 +21,9 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-09 · 跨仓修复、执行反馈和工作台](docs/evidence/r4-09/README.md) ·
+[冻结四题](docs/evidence/r4-09/report.json) · [两道新题](docs/evidence/r4-09/reserve/report.json) ·
+[离线回放生成器](scripts/aetheros_repair_html.py) · [证据复验](scripts/aetheros_verify_r409.py) ·
 [R4-08 · BGE-M3 与两版 Agent 的新题对照](docs/evidence/r4-08/README.md) ·
 [逐步回执](docs/evidence/r4-08/frozen.json) · [离线复算](docs/evidence/r4-08/recount.py) · [交互报告生成器](docs/evidence/r4-08/render.py) ·
 [R4-07 · 三道新缺陷与一次宿主误拒复盘](docs/evidence/r4-07/README.md) ·
@@ -37,6 +40,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 [OpenAI 接入与退款 Agent 联调](docs/evidence/r4-openai/README.md) ·
 [试用脚本、同意说明与独立复验](docs/evidence/r4-01/README.md) ·
 [humanize #320 父版本与修复版](docs/evidence/r4-01/humanize.json)
+
+R4-09 的 ComfyUI 和 AutoResearchClaw 四道历史缺陷在冻结规则下首次和最终修复均为 **0/4**。改进受限编辑与包装函数取证后，原题开发复验 4/4，三题沿用原首答。新策略独立评测的两道新题均定位到正确函数，修复 **0/2**。另在真实模块里人为引入回归，模型依据执行反例生成的替代补丁通过两轮判题。运行 `python -IB scripts/aetheros_repair_html.py --output r409.html` 可离线逐题查看。工作台增加「跨仓修复复盘」，本机推理需另行启用。
 
 R4-08 在三道未用于前期评测的 ComfyUI 历史缺陷上，比较 R4-07 的多步 Agent 与加入本地 BGE-M3、行号编辑及定向纠错的新版。两组选中目标函数分别为 1/3 和 3/3，**正式修复为 0/3 和 1/3**。新版修复 #12882，回归 6/6、独立检查 7/7，重新应用后复验一致。旧版首答由新编辑器回放也得到同一候选，说明这一题的差异来自宿主编辑限制。两组没有在同一题都进入测试，样本不足以推断一般提升。运行 `python -IB docs/evidence/r4-08/render.py --html report.html --csv runs.csv` 可查看六次实测轨迹。
 
