@@ -21,6 +21,12 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-11 · 同题双模型对照、编辑校验与执行纠错](docs/evidence/r4-11/README.md) ·
+[逐题结果](docs/evidence/r4-11/report.json) · [独立复算](docs/evidence/r4-11/recount.py) ·
+[离线交互报告](scripts/aetheros_eleven_html.py)
+
+10 道新历史缺陷上，Qwen3 8B 通过 **0/10**，DeepSeek-R1 32B 通过 **1/10**，均未达到 40%。两组共享公开执行路径与初始提示。32B 为本机通用推理模型，首改修复了预取队列的空流等待问题。主评测中没有通过执行反馈改对的任务。观察失败后，换函数取证并排除重复无效字段的规则在开发回放中修复 V07，单独记录。全程离线，付费调用 0 次。
+
 [R4-10 · 结构化编辑、执行反馈和 20 个新历史缺陷](docs/evidence/r4-10/README.md) ·
 [主批](docs/evidence/r4-10/report.json) · [执行路径辅助批](docs/evidence/r4-10/transfer/report.json) ·
 [独立复算](docs/evidence/r4-10/recount.py) · [离线交互报告](scripts/aetheros_ten_html.py)
