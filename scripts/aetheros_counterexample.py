@@ -13,9 +13,15 @@ from aetheros.history.snapshot import digest
 SEED = "7672698111e4da2e3ff3997c59bdd343cdfcbe66131153abea76b02aa5b1548c"
 
 
+STRICT = "6d58c4048139980ca54b793c164af01497c003a557fe95d9e401d64e769545b6"
+
+
 async def exercise(folder, recorded=None):
     baseline = demo.load_checked(s.PUBLIC / "synthetic/report.json", SEED)
-    config = dict(seed=SEED, synthetic=True, affects_score=False, program=digest(Path(__file__).read_bytes()),
+    strict = demo.load_checked(s.PUBLIC / "synthetic/strict.json", STRICT)
+    cached, = strict["turns"]
+    require(strict["reason"] == "unbound_counterexample", "unexpected baseline")
+    config = dict(review_sha256=STRICT, seed=SEED, synthetic=True, affects_score=False, program=digest(Path(__file__).read_bytes()),
                   policy=digest(Path(counterexample.__file__).read_bytes()), runtime=demo.policy())
     require(config["runtime"] == baseline["policy"], "control drift")
     checks, turns, seen = [], [], set()
@@ -51,7 +57,10 @@ async def exercise(folder, recorded=None):
     try:
         request = next(flow)
         while True:
-            if recorded is None:
+            if request["stage"] == "rethink":
+                # Keep the identical, validated review instead of giving the model another try.
+                event = cached
+            elif recorded is None:
                 s.save(folder / (request["stage"]+".started"), request)
                 event = await demo.generate(request)
                 s.save(folder / (request["stage"]+".json"), event)

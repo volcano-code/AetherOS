@@ -43,7 +43,10 @@ def alternative(issue, evidence, parent, candidate, raw):
                                  reply=dict(witness=None, failed_assumption=None, alternative=None))
     require("turn" in event, "unconfirmed_review")
     idea = repair_v4._answer(event)
-    require(idea["witness"] == examples["failing"]["input"] and all(x.strip() for x in idea.values()),
+    key = examples["failing"]["input"]
+    witness = idea["witness"].strip()
+    require(key and (witness == key or witness.startswith(key + " "))
+            and all(x.strip() for x in idea.values()),
             "unbound_counterexample")
     event = yield repair_v4._ask("correct", REVISE, **context, line=edit["start"],
                                  rule=idea["alternative"][:320], reply=dict(replacement=None))

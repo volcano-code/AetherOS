@@ -1,0 +1,323 @@
+{
+  "config": {
+    "review_sha256": "6d58c4048139980ca54b793c164af01497c003a557fe95d9e401d64e769545b6",
+    "seed": "7672698111e4da2e3ff3997c59bdd343cdfcbe66131153abea76b02aa5b1548c",
+    "synthetic": true,
+    "affects_score": false,
+    "program": "083d87882963ddbc262c7707d07f8ab923bc01f00daacba81cf48afeccb4f35c",
+    "policy": "ecc58e8b913ba2be24b078353d35024cd0fdcb26b4299d62eee0f76e692e92bf",
+    "runtime": {
+      "synthetic": true,
+      "affects_score": false,
+      "injected": [
+        "diagnosis",
+        "edit"
+      ],
+      "program_sha256": "8823003057f93074059b66f255cbe90bc214e79e2120931d649dac513d7884e1",
+      "sources": {
+        "aetheros.history.repair_v4": "d78d95e0025344019bd5204c25fd13391fe37b8cc4b288ba15fbbf6c294fd983",
+        "aetheros.history.patch_v4": "44baf0d2fe9afc0f496c2e262937deaf5c28467ced64dedc3f7b9ea7f2289f4e",
+        "aetheros.history.receipt_v2": "1ead216cd6d48a647fed0aaa828244871cad7d7b2aa14bab6716d0f50b86d5ac",
+        "aetheros.history.edit_turn": "5bbc8d9f90a4d89837c05f7947d453e2d36edb469c52d4e1b00e7e6428f50fc7",
+        "aetheros.history.admit_runner": "25463ea6f74029469fda7d246feb36fae952d3c8efce9e403575b3b65c171d38"
+      },
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "model": {
+        "version": "R4-07",
+        "hermes": "sha256:79157d6e6006bc59c30c65206a99a45842e51ab9c7c906a48896c3cb19307b53",
+        "bridge": "bfddac71bd4f555cd5bb7dc4ba45d2397867120a808a919c1dedf41e6b0156d5",
+        "local": {
+          "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+          "model": "qwen3:8b-q4_K_M",
+          "manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "ollama_sha256": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+          "worker_sha256": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+          "libraries": {
+            "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+            "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+            "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+            "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+            "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+            "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+            "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+            "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+          },
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_thread": 8,
+            "num_gpu": 0,
+            "num_ctx": 8192
+          },
+          "network": "none"
+        },
+        "budget": {
+          "version": 1,
+          "attempts": 1,
+          "iterations": 1,
+          "requests": 1,
+          "wall_seconds": 120,
+          "request_bytes": 7936,
+          "input_tokens": 8192,
+          "output_tokens": 256,
+          "max_estimated_micro_usd": 5000,
+          "response_bytes": 131072
+        },
+        "paid_calls": 0,
+        "fallback": false,
+        "accepted_finish": "stop",
+        "partial_content": false
+      },
+      "correction_budget": {
+        "version": 1,
+        "attempts": 1,
+        "iterations": 1,
+        "requests": 1,
+        "wall_seconds": 120,
+        "request_bytes": 7552,
+        "input_tokens": 8192,
+        "output_tokens": 384,
+        "max_estimated_micro_usd": 5000,
+        "response_bytes": 131072
+      }
+    }
+  },
+  "turns": [
+    {
+      "stage": "rethink",
+      "input_sha256": "b3559b5e001360868dc86cac19886c9cb14bd28eae59a740022b0b420a3704a6",
+      "turn": {
+        "response": "{\n  \"alternative\": \"Return default if value is None, else return value\",\n  \"failed_assumption\": \"Assumed that returning value would handle all cases, including zero\",\n  \"witness\": \"resolve_count(0, 8) returned 8 instead of 0 because the function did not distinguish between a supplied zero and a missing value (None). The function should return the default when the value is missing, not when it is zero. For example, resolve_count(None, 7) should return 7, and resolve_count(0, 8) should return 0 as it is a valid supplied value.\"\n}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 32138,
+          "usage": {
+            "prompt_tokens": 241,
+            "completion_tokens": 131,
+            "total_tokens": 372
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 23963598242,
+              "load_duration": 1994211770,
+              "prompt_eval_duration": 4411136660,
+              "eval_duration": 17204967467
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 23970679842,
+            "done_reason": "stop",
+            "response_sha256": "a4f2538e3e5d92e3c61db615495a0ce2e047157fe80c2f409662605e96c3eb78"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "1c261110220507416d92358ff0d246bd78327719566d50911ec47906d5b83b81",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 1096,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "568e8a1f1cb68a613cdf1a6df04f5c02735711b4b897578ec67edd37baf642f2"
+      }
+    },
+    {
+      "stage": "correct",
+      "input_sha256": "472236c2f239d72b9dc52a5cf5f85032ab87a1029370c371773371775b67b36a",
+      "turn": {
+        "response": "{\"replacement\":\"return value if value is not None else default\"}",
+        "metrics": {
+          "provider_attempts": 1,
+          "live_attempts": 0,
+          "provider_ms": 15545,
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 14,
+            "total_tokens": 259
+          },
+          "usage_source": "ollama",
+          "local_inference": {
+            "timings_ns": {
+              "total_duration": 7744393932,
+              "load_duration": 1224259998,
+              "prompt_eval_duration": 4456960816,
+              "eval_duration": 1976914155
+            },
+            "ollama_version": "0.13.4",
+            "elapsed_ns": 7745793554,
+            "done_reason": "stop",
+            "response_sha256": "26218cc2470f339d438053d58408d9dc918acc68d4d6a3f4ab8e06c2f1f9e324"
+          },
+          "estimated_micro_usd": null,
+          "price_basis": null,
+          "billed_cost": null
+        },
+        "runtime": {
+          "termination_confirmed": true,
+          "cleanup_confirmed": true,
+          "session_sha256": "ffd10ed68232262a03bb082c7c374153390d2c5cb6a0d99d56e3f9783f9ac731",
+          "python": "3.14.9",
+          "requests": 1,
+          "denied_metadata": 7,
+          "plugins": 78,
+          "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+          "stdout_bytes": 615,
+          "stderr_bytes": 0
+        },
+        "prompt_sha256": "e0f512354737ef4a99835f2b6263884723d7d4c0b633e802e0f5727e9f46960a"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "run_id": "53288746-83f4-4b28-b3d5-3adca6a6bf50",
+      "revision": "cfa8e4e9245356ccbbc42d90191bef4e374e5a5acd868e0f2b7330ef22554df7",
+      "duration_ms": 623,
+      "total": 3,
+      "matched": 2,
+      "observed_sha256": "13fc5ed8f83a245c212abd393016c7e5205d22938688f888e8662d60f4ce12bc",
+      "suite": "public",
+      "module_sha256": "9fe5a62754264d88f7c71f3a07ec27815dec2cd1d38e714a990873192e9c2dac",
+      "collection_sha256": "53a037ccbeddba642e149cb9f9e590d84dfa82270b7dfd76b040a7b3ec8066de",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "examples": [
+        {
+          "input": "resolve_count(None, 7)",
+          "expected": "7",
+          "actual": "null",
+          "passed": false
+        },
+        {
+          "input": "resolve_count(0, 8)",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "input": "resolve_count(4, 9)",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "8a83b911-84bb-4f62-a38e-fd387712c4b1",
+      "revision": "09aa1bd9b029a3a9b312c061fe342d51b79216d84708f72e337704fec8c4252e",
+      "duration_ms": 551,
+      "total": 3,
+      "matched": 2,
+      "observed_sha256": "fe9b48cd001628aedaa084996e8a4e37938842bed80bdac046f5b6d83c408cc6",
+      "suite": "public",
+      "module_sha256": "58063204f1b923e761af48e28075ac4881eb96fe29a7843f241f21865d3c6d67",
+      "collection_sha256": "53a037ccbeddba642e149cb9f9e590d84dfa82270b7dfd76b040a7b3ec8066de",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "examples": [
+        {
+          "input": "resolve_count(None, 7)",
+          "expected": "7",
+          "actual": "7",
+          "passed": true
+        },
+        {
+          "input": "resolve_count(0, 8)",
+          "expected": "0",
+          "actual": "8",
+          "passed": false
+        },
+        {
+          "input": "resolve_count(4, 9)",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "e7542163-8f70-487c-b5fd-2848ed456bba",
+      "revision": "12f389c3d972a82a39209b23e26de0e0e91740926c138371695c890b4abcbe8a",
+      "duration_ms": 533,
+      "total": 3,
+      "matched": 3,
+      "observed_sha256": "55659d2f41392517b4fc0ba45f4d1379260981993edf123d1f386227533198a9",
+      "suite": "public",
+      "module_sha256": "73b489774f947a0fd86a60ff5071c8e583880aba0682fa6458d76840318711c1",
+      "collection_sha256": "53a037ccbeddba642e149cb9f9e590d84dfa82270b7dfd76b040a7b3ec8066de",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+      "examples": [
+        {
+          "input": "resolve_count(None, 7)",
+          "expected": "7",
+          "actual": "7",
+          "passed": true
+        },
+        {
+          "input": "resolve_count(0, 8)",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "input": "resolve_count(4, 9)",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "63278deb-e173-4098-bf60-eb5a33470e7a",
+      "revision": "6a571b991c0415a5c265d7bf137fa0065cdfadd20b86f346076f0b7ea6779808",
+      "duration_ms": 532,
+      "total": 5,
+      "matched": 5,
+      "observed_sha256": "36afed8b50809570a65615ae7006924c2b3e62c6c5928adae193e3d139d4c4c3",
+      "suite": "independent",
+      "module_sha256": "73b489774f947a0fd86a60ff5071c8e583880aba0682fa6458d76840318711c1",
+      "collection_sha256": "a1d8b0d642bb76fd3fbb02def1c2fea0af0e7c82ae73ac6e06fffd36bd3f6c0a",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2"
+    },
+    {
+      "run_id": "ed937826-87c9-432c-89b2-a5dc54bbfca0",
+      "revision": "6a571b991c0415a5c265d7bf137fa0065cdfadd20b86f346076f0b7ea6779808",
+      "duration_ms": 530,
+      "total": 5,
+      "matched": 5,
+      "observed_sha256": "36afed8b50809570a65615ae7006924c2b3e62c6c5928adae193e3d139d4c4c3",
+      "suite": "independent",
+      "module_sha256": "73b489774f947a0fd86a60ff5071c8e583880aba0682fa6458d76840318711c1",
+      "collection_sha256": "a1d8b0d642bb76fd3fbb02def1c2fea0af0e7c82ae73ac6e06fffd36bd3f6c0a",
+      "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2"
+    }
+  ],
+  "recovered": true,
+  "edit": "{\"action\":\"edit\",\"end\":\"2\",\"replacement\":\"return value if value is not None else default\",\"start\":\"2\"}",
+  "probe": {
+    "stage": "probe",
+    "slot": {
+      "id": "development-public-2",
+      "case": "development",
+      "attempt": 2
+    },
+    "proposal": {
+      "scope": "public_only",
+      "patch_sha256": "e6199cbaed7f49e29f8cd75b33dc379e73324d6dee0268591a34cfa910814366",
+      "candidate_sha256": "73b489774f947a0fd86a60ff5071c8e583880aba0682fa6458d76840318711c1",
+      "public_sha256": "53a037ccbeddba642e149cb9f9e590d84dfa82270b7dfd76b040a7b3ec8066de"
+    },
+    "grant": {
+      "action_sha256": "3f65e017dfb81e95254aa4d446192ee94abf481276e20861f7c5a8e97394d142",
+      "by": "scripted-evaluation",
+      "status": "approved"
+    }
+  },
+  "reason": "public_pass"
+}
