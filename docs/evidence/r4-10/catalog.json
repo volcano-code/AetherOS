@@ -1,0 +1,1532 @@
+{
+  "schedule": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+  ],
+  "tasks": [
+    {
+      "key": "T01",
+      "pr": 10567,
+      "parent": {
+        "commit": "6d6a18b0b730351416556eeb0990ab219ffec189",
+        "tree": "af1ffb4753abad5fca8c69b19654fb2108aa8c4b"
+      },
+      "fixed": {
+        "commit": "88df172790b8ed7b2e6ea7c0f0bd63ca3553921b",
+        "tree": "b627f588592d1b42dc3aad5641bcf86518a21e5d"
+      },
+      "issue": "The execution cache collides on binary inputs and lists of the same integer byte values. Byte strings must remain distinct from lists even inside collections. Keep existing mapping and sequence cache key behavior. Observations compare two cache keys for equality.",
+      "writable": "src/comfy_execution/caching.py",
+      "readable": {
+        "src/comfy_execution/caching.py": "137e858e8f2f5259826873e8bd5daf98d31be7f82ca5c1d16e9a824a936706e2",
+        "src/comfy_execution/graph.py": "ef1d14f6196f3b51a00df4ba6ace96413b8c8ee16af47fe7d0de0cca1426d0c1",
+        "src/comfy_execution/graph_utils.py": "dabb3f75952a1398891ed87ad853d4ea9c929f322ce6997d4ea916adbc2f209d",
+        "src/comfy_execution/progress.py": "5f498c795be879213bff2344d62605fcf0cfc550eb8fd26e3532c75e99393131",
+        "src/comfy_execution/validation.py": "cfbbe48069e7335a75bea7d9ecd9fa954a610363f37feec07cde3757463fd14a"
+      },
+      "fixed_sha256": "84302b532ff76f99f932f1cb7d5a75ae2857d9162a1f6baef3c33b6220e588e8",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "d60b17d5eafec3556590082f54c78418ab85d30247da2f76a16a9464e3033e0c"
+    },
+    {
+      "key": "T02",
+      "pr": 13615,
+      "parent": {
+        "commit": "f6d5068ac0163e7f626c9cec2e7c663cf6fa64a8",
+        "tree": "a66c344456f51d46404190aad12e07970e00e3fd"
+      },
+      "fixed": {
+        "commit": "b5bb83c964519b7574ce9229b2314e04c17592c0",
+        "tree": "77ef75d5995b495daa36eda760bb186b8868b338"
+      },
+      "issue": "Alpha channel alignment before image blending corrupts RGBA destinations paired with RGB sources. Keep the destination intact. The aligned source should have opaque alpha when missing and drop extra alpha for an RGB destination. Preserve matching channels.",
+      "writable": "src/node_helpers.py",
+      "readable": {
+        "src/comfy_extras/nodes_canny.py": "c69f945190aaeb02fd3e81bbe21f5bf2dd70395a3bf17cbe8726261739146fff",
+        "src/comfy_extras/nodes_image_compare.py": "e0289cfdc36a652915663203760cd1049dbf34551a4eabdc12dfe9ca8aa6777d",
+        "src/comfy_extras/nodes_images.py": "ab59367340794f9039c2c725f860d37e897bdf8d39417ec10b962184938763dd",
+        "src/comfy_extras/nodes_morphology.py": "913d84e358b3a726f3b0901d8129c42c1907f984805c8da2adea7a900915cf9a",
+        "src/node_helpers.py": "f1d84fc76207b03a355ef3a303489976170b109991cf82a62b69282f126246dc"
+      },
+      "fixed_sha256": "22317a033cce556331bfedc5f4ab6c2833184fd2bbdf9496c9182a4973a7098a",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "c70c50a7f882e8d283b51fae61244141e17a792054c8d667b0f85b1a2c0ec07b"
+    },
+    {
+      "key": "T03",
+      "pr": 11237,
+      "parent": {
+        "commit": "f668c2e3c99df40561b416cf62b0fd9eec96007a",
+        "tree": "ac8c250478d23225f2381ee848f383d64d7fe37b"
+      },
+      "fixed": {
+        "commit": "36357bbcc3c515e37a742457a2b2ab4b7ccc17a8",
+        "tree": "8ab3e6e1f48130807c8a9cfce3037842c4d13d1e"
+      },
+      "issue": "Converting legacy dictionary results to node outputs raises TypeError for ordinary values. Preserve each result in order and keep the UI and expansion metadata. Missing or empty results should yield no values. Preserve execution blockers.",
+      "writable": "src/comfy_api/latest/_io.py",
+      "readable": {
+        "src/comfy_api/latest/_io.py": "d67c4ee41295755806570d170b900a7d9d32d4a7b985487ec292c2ab50a216af",
+        "src/comfy_api/latest/_resources.py": "b774f5aa5c99389c7ded3fa65f7184002b191f767e771643dac57eddf0e60143",
+        "src/comfy_execution/graph.py": "ef1d14f6196f3b51a00df4ba6ace96413b8c8ee16af47fe7d0de0cca1426d0c1",
+        "src/comfy_execution/graph_utils.py": "dabb3f75952a1398891ed87ad853d4ea9c929f322ce6997d4ea916adbc2f209d",
+        "src/comfy_execution/validation.py": "3b697224bc64c5b1bff06aab7974a27b3884cde3ba75fa9691d8d42748230acd"
+      },
+      "fixed_sha256": "d93cbbd24f1ae824f8681e227d0cdffe1621e3b8b2996a21436b2be309478723",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "d41c903d41d69901090da81ca26ba6d858b35fffa3846c827c7c29fd326e4f2f"
+    },
+    {
+      "key": "T04",
+      "pr": 10815,
+      "parent": {
+        "commit": "87b0359392219841c2214e1eb06678840cae470e",
+        "tree": "b6112bdedd8ac143992d4e90ff603f0c74d4a1be"
+      },
+      "fixed": {
+        "commit": "f5e66d5e47271253edad5c4eddd817b0d6a23340",
+        "tree": "4f1e79cd22653b661dbe6fb449f17bfc31e6aa63"
+      },
+      "issue": "Combining two sets of images fails if channel counts differ. Keep only the leading channels common to both sets, in the original order. Preserve all channels when both counts match and continue resizing the second set to the first image size.",
+      "writable": "src/nodes.py",
+      "readable": {
+        "src/comfy_extras/nodes_canny.py": "81410262e490db17f56301131a3233f090912787fc33b5bf18048a437cf06400",
+        "src/comfy_extras/nodes_images.py": "2baa1598f3529d339b60e74d64002d9ad30c49e99e9f9f2e090bceda41ea31d4",
+        "src/comfy_extras/nodes_latent.py": "db78de074eab81e9149f2888818c1e5d6cfed92438d62c81f74747f6e60359e8",
+        "src/comfy_extras/nodes_morphology.py": "38866638fa6abd14a6d46c465076db400cfcdbe475af537428b212e1cf9b021d",
+        "src/nodes.py": "dfc6f2132b94a17f891285db0aab66b7a96fee6f01727fc7ebcba99f3af439f1"
+      },
+      "fixed_sha256": "d480cd66aa843527759b2a21589b675c011b819dd5f9cf4f6cbd55797ed20c6a",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "49631654057eb68dcd5d82bb8087e89755d8f33344826e04c84d5cf5f7c8bce5"
+    },
+    {
+      "key": "T05",
+      "pr": 6383,
+      "parent": {
+        "commit": "4209edf48dcb72ff73580b7fb19b72b9b8ebba01",
+        "tree": "c53f6cddce6789e410deee1ac8cf9c082773675e"
+      },
+      "fixed": {
+        "commit": "c515bdf3710e77233e5b4baa24e038de8e86f56e",
+        "tree": "fc9380a94124be857118dcdb053016040881b274"
+      },
+      "issue": "Reading user settings crashes when the settings file contains broken or empty JSON. In that case return the same empty mapping as for a missing file. Preserve valid settings, including nested values, without modifying the file.",
+      "writable": "src/app/app_settings.py",
+      "readable": {
+        "src/app/app_settings.py": "3a7fc626e366e2de0a9138ca384260ee8b82b985c23fd950ab29b949b13619b6",
+        "src/app/custom_node_manager.py": "30361ffdb257d7726a942687aed9acde575c1b6a1bc197cb9545da1cdd1ab050",
+        "src/app/logger.py": "db16bf381f8cb8aa92383b3d66f34e2accb6f63212dc85d34960d56826129418",
+        "src/app/model_manager.py": "da7e6600ce40d23035419196ba1813369618a11a9e102fa1d08abf9c0037eb0e",
+        "src/app/user_manager.py": "595d4c9179ab8dd84dd8e72a985152da72a7debf4fd730d35079d1777abf3e80"
+      },
+      "fixed_sha256": "a286ba81d4df1898487a2ecf293674d41abb4f2062b582ffe3017d4ecb8ae01c",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "9974c844e5879a4d2d1fd56f818a5589a4c4ecba07f37b8d57f366ee38c8c211"
+    },
+    {
+      "key": "T06",
+      "pr": 5847,
+      "parent": {
+        "commit": "8d4e06324fb6c477c1f7f409c857c33d0b3b0ce2",
+        "tree": "b531337ef4a5bf3cc53bea7da3fed79d50c7874e"
+      },
+      "fixed": {
+        "commit": "cdc3b97dd5b8f3f7d4915ef9884e0432057cb1a0",
+        "tree": "61e247b26a8a39d8a840aac91e1abc0910b511eb"
+      },
+      "issue": "Loading extra model folders from a YAML configuration depends on the working directory. When no base directory is specified, register each relative search path as an absolute path relative to the configuration file's directory. Preserve absolute entries, explicit bases, line order and default flags.",
+      "writable": "src/utils/extra_config.py",
+      "readable": {
+        "src/app/frontend_management.py": "fe5bddec8c54bfbf3fac7f7df3f949df3a356f25660d7de5ca96908786e2bacc",
+        "src/app/user_manager.py": "0903f9c4717dcc4365a5a84fe3bf414ff69645a40237634f3fd385ae12a22897",
+        "src/comfy/cli_args.py": "1b454f2ace11a28356fdded74374fba0c0ec1e65e813ea5fd8bacfb59ead906a",
+        "src/folder_paths.py": "0cb2572295ca9b077b56ddfbb231bc6745831268dff29fec86087e30d0b817f3",
+        "src/utils/extra_config.py": "d543cccaf7c68cb5a42315de1f49b503d2256a0f2dffcdddb26689883f5e88c8"
+      },
+      "fixed_sha256": "b08c1a5b3c7422ebbce843938de8066ce831db1da036831eca518ae5e469ad9f",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "fff1b08921bc08b0c9df0fec7634024b6f2e4274b0657f661dbbb766f68646ab"
+    },
+    {
+      "key": "T07",
+      "pr": null,
+      "parent": {
+        "commit": "71713888c4d2af38c2f25f39226933081f5f70d7",
+        "tree": "de400fefe60b0af1c8de194e56c289239ba185b4"
+      },
+      "fixed": {
+        "commit": "26b73728053a786c429356fc02a7c98868d2ba02",
+        "tree": "aa3e5ab1f131dd3e8a29ad800f8c3856637382db"
+      },
+      "issue": "Splitting a sampler's sigma schedule drops the transition between stages. For an in-range step, the two sequences must share the boundary value. Keep all values in order, including repeated levels and the terminal zero. A step beyond the schedule should keep the full first sequence and an empty second one.",
+      "writable": "src/comfy_extras/nodes_custom_sampler.py",
+      "readable": {
+        "src/comfy/clip_vision.py": "6a5390af39de05a87e39bf7a3d982288819cd6328286fca7fcf1fec819236e4b",
+        "src/comfy/sample.py": "bbe815166c182a709b5f523239bfeb283e7bdfa73f0e278139960255b6850e10",
+        "src/comfy_extras/nodes_custom_sampler.py": "fcde9965bc949e84958b8e0222010222973050974bb80121163c798aef99ce06",
+        "src/comfy_extras/nodes_latent.py": "f6f867ace8318737b3b511596642998624f7976bd9813e05e968f1d24b7576b4",
+        "src/comfy_extras/nodes_model_merging.py": "395252fa1acdfce350a955bc1d78e2f04fd78333088c1f9adf052af8efe1a586"
+      },
+      "fixed_sha256": "39c8df1fbe2fa4a9de65374d272e3feab6dd6b99d86478f262f88ea4587ddb75",
+      "native_sha256": null,
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "repository": "Comfy-Org/ComfyUI",
+      "license_path": "LICENSE",
+      "harness_sha256": "e961336ab0855a932cbf661e7c8bb35a75e093d4935d45a28a500ac5a1967931"
+    },
+    {
+      "key": "T08",
+      "pr": null,
+      "parent": {
+        "commit": "39c996bd1fb3d15df3000b8217c1fead871272a3",
+        "tree": "cb73f6ac725d1f4d37faf5fe2d82f0d7101a75db"
+      },
+      "fixed": {
+        "commit": "f8d5a9a66e408742c600ee0f2dd3341cae276722",
+        "tree": "2ff34ad31b46d78631ba9d8c5a523e0383a6af45"
+      },
+      "issue": "Azure OpenAI detection in the coding bridge crashes when the base URL or provider is null. Either setting can be absent independently. Keep case-insensitive substring matching on whichever values are present, and report false when neither matches.",
+      "writable": "src/researchclaw/pipeline/opencode_bridge.py",
+      "readable": {
+        "src/researchclaw/agents/benchmark_agent/validator.py": "de91afc4a0c55f2d9b1603d23c284eb1d4cde54a494bd903227f753370a10c91",
+        "src/researchclaw/llm/anthropic_adapter.py": "b087ce58421b4fce931800b772f31d80ebc8f8efb445257613c9042ef3408c34",
+        "src/researchclaw/pipeline/contracts.py": "e2b7e7a172c26282b87ab6389a6f85005d2991103f9b88922a9c1c005e01f7d6",
+        "src/researchclaw/pipeline/opencode_bridge.py": "86ccc55830a9179497aedc62a4e8108cd08a073fc75bbcda967b23894262b7b7",
+        "src/researchclaw/pipeline/stages.py": "a20ec29de8f7d3923d0cec8cd7358ae3fe253b19a0df329c43f97634872a3658"
+      },
+      "fixed_sha256": "f0c30867e8fa81cc65a7705261172473bfc37c67abcad48fa18296e76e87c82d",
+      "native_sha256": null,
+      "license_sha256": "4242d33ac3c0a44060197a8d4c5e1c923c613c9aadd873001dcc73389161ac99",
+      "repository": "aiming-lab/AutoResearchClaw",
+      "license_path": "LICENSE",
+      "harness_sha256": "a9e016fb3a373eefed441662f90a3850b79a369808b1f66bd5a16f4050360e17"
+    },
+    {
+      "key": "T09",
+      "pr": null,
+      "parent": {
+        "commit": "28478cc4df11cf36e03656f8f70fb29c878525f4",
+        "tree": "8f8372cb07c3c0d1dc35849073769fa3a92751d3"
+      },
+      "fixed": {
+        "commit": "5dc7fcc859a1b4ecddd871aca552d4d22517b768",
+        "tree": "377fffd0c4587059f913be7f68dd54af236a1088"
+      },
+      "issue": "Human-in-the-loop chat history cannot be serialized when the client returns a response object containing text. The caller and the new assistant message should both receive its text content. Plain replies should be rendered as strings. Preserve previous messages, turn limits and client error handling.",
+      "writable": "src/researchclaw/hitl/chat.py",
+      "readable": {
+        "src/researchclaw/hitl/chat.py": "13ab6c0fb50c516164bf934081d2ad5f05afee6085995d80edd653c5e2b5ec84",
+        "src/researchclaw/hitl/collaboration.py": "c853d53e07141f7fa3f47e1e76542aed24cd5af13c372f46328e1c498d753fdc",
+        "src/researchclaw/hitl/config.py": "c37e2972c7d2e75caff484ad5eed755c0877eaa37d3063bcd296530f2f594bb6",
+        "src/researchclaw/hitl/session.py": "e723dd7bb2bf4de5d44a248eec9c88b8673f432f513717ef9cd3081cb04337e3",
+        "src/researchclaw/hitl/summarizer.py": "82b7df0244f79935b5402c6b311732cdd70ca3bc3b8b04b78d0c417628417cfe"
+      },
+      "fixed_sha256": "33c27989171f35383ce104568c179169bbf12aaf0ae1818caba2dafbe2da7cb6",
+      "native_sha256": null,
+      "license_sha256": "4242d33ac3c0a44060197a8d4c5e1c923c613c9aadd873001dcc73389161ac99",
+      "repository": "aiming-lab/AutoResearchClaw",
+      "license_path": "LICENSE",
+      "harness_sha256": "d45e787aa938038e675aa5b50c5cfba127e958b23f862056adb9198c1e414e61"
+    },
+    {
+      "key": "T10",
+      "pr": null,
+      "parent": {
+        "commit": "85f60b77cd75cd6eb6532041dc22f6afa26bf9c6",
+        "tree": "f5b98a08744995841a275db11a58f260d3a53d20"
+      },
+      "fixed": {
+        "commit": "256f2f74ce160ca925f2686b84c53c8ded77cbb0",
+        "tree": "7fea2bcb04f86818a2ecd3d7fe8a9144fbf2c791"
+      },
+      "issue": "Parsing benchmark agent configuration can crash when an integer setting is null or malformed. Fall back to the individual default for each affected numeric option, preserving valid integer conversions including zero, other options, and empty settings.",
+      "writable": "src/researchclaw/config.py",
+      "readable": {
+        "src/researchclaw/agents/benchmark_agent/acquirer.py": "7a1795a0d775cbc0c05eeab6963313c0e7cc674b04a94e410a711af56842e870",
+        "src/researchclaw/agents/benchmark_agent/orchestrator.py": "1120e581ec341ca96ef624eed639c9821c9f5bbd27146c5f9b61c426399f76f2",
+        "src/researchclaw/agents/benchmark_agent/selector.py": "4f08c2158d25c70acb807d5430545f92736a6f8f360afcc8be6f346ce25bfe66",
+        "src/researchclaw/agents/benchmark_agent/surveyor.py": "e7946a0e281c113b70b308b011a936d1579fe71b587065fe2d5ac3d520181bc9",
+        "src/researchclaw/config.py": "f0e864642c10b104c37234d5f3a5f2d8d707abae777658e224d0f9db597e72f4"
+      },
+      "fixed_sha256": "40916a67e65b34a91a4375ebd062ece4644c9012b48270869cdb47362fa68d6e",
+      "native_sha256": null,
+      "license_sha256": "4242d33ac3c0a44060197a8d4c5e1c923c613c9aadd873001dcc73389161ac99",
+      "repository": "aiming-lab/AutoResearchClaw",
+      "license_path": "LICENSE",
+      "harness_sha256": "b43d93531e78d73c1ffdd4735ca03c86d0268ee32aef6d99d33715fb3a29f3c7"
+    }
+  ],
+  "files": {
+    "aetheros/history/admission.py": "1d82e22570c6907b6a8262ca0d72c5f709f1a750a8877d9ed25e63ec65c84162",
+    "aetheros/history/admit_catalog.py": "72f2aa5090b04acbad87bc57099f485babd8b3d7c1ff5a2ffdc3ec3ca7367b54",
+    "aetheros/history/admit_click.py": "6d8a62b6f1835dc45514e1e65de0d9dc8312c5ff399d506378e985cf6dd43b56",
+    "aetheros/history/admit_dotenv.py": "51490db08236126d001ddaec9f136520df9bf40b289be1d5e46184d591e59d52",
+    "aetheros/history/admit_humanize.py": "d1cc16d479c664213aa6a2c832715fc75f310ac48eb8d05a6b23e80b9f03b141",
+    "aetheros/history/admit_runner.py": "25463ea6f74029469fda7d246feb36fae952d3c8efce9e403575b3b65c171d38",
+    "aetheros/history/blind_checks.py": "ca3877d9552b5ce1833211f4027236d8e874a46fa784815ce76dafe136c6fc4a",
+    "aetheros/history/checks_v3.py": "b3590b44cf704ed3088198dc71175c1ecd7a245c4957a18c4314d2f468645950",
+    "aetheros/history/checks_v4.py": "dee2624b8780a7f4ac7e31a35a349e45977ae472bc13a98baf9eef733aa229e8",
+    "aetheros/history/edit_turn.py": "5bbc8d9f90a4d89837c05f7947d453e2d36edb469c52d4e1b00e7e6428f50fc7",
+    "aetheros/history/entry_guard.py": "342851b4cf1d8b57fcfa5130d49c76a9293f329a22f6bc8398e684380f9b2115",
+    "aetheros/history/evidence_read.py": "7dc51ca8ea17cfb33bc2c41cb8a0490f8260ba52f566490838d2f3ad5c9793f5",
+    "aetheros/history/exit_review.py": "6d778f7f399b8c8e35adb7b73012398551efc088ae5e478f9f6b576c728047ce",
+    "aetheros/history/function_search.py": "fd566de4d03efb5f1a61ed7ba140e2e639aeabc035afc8a9dd8860a334779e4e",
+    "aetheros/history/holdout.py": "8881e8cfba38438f6f7ad6b975b64f35d9e65e19cbb427c87b6ca641a10f8d43",
+    "aetheros/history/holdout_checks.py": "adb400f9b93ac40b5c4a43088efcede99f15b08e2038d0ae3bc178f607e4c62b",
+    "aetheros/history/holdout_v3.py": "3cc99ea291dbf68330337d2a02b67dba03eb90773b46092b3ff4222beb0adc6e",
+    "aetheros/history/holdout_v4.py": "366779965d365a19ec54b1f6d374da0fa44ecdee6d3ef9b3f5d620573b01b370",
+    "aetheros/history/humanize_contract.py": "72474ea3d6e968391c237941708f138aa1262ae94fb9556fcd631dd42c7c1970",
+    "aetheros/history/locator.py": "a3b47a4c55421b62f687a419e4e65a496fa5aec52185c979328a3abd4ebbdf1f",
+    "aetheros/history/pair_agent.py": "44c9200d960c517d1551874027195d511728278f2530da8335cde9ad120e475c",
+    "aetheros/history/pair_batch.py": "e8f39d7c64613ac241f2a559f39ed088d9c2e901d00e96cebae039c448a97a45",
+    "aetheros/history/pair_edit.py": "0abc4b0e17565a58161ec76ce06358f7f6a3445d0bf42e19ff3cc47b17b235a4",
+    "aetheros/history/pair_judge.py": "d4b1d78f8040d653a42132cb3aafaf4f3b57e5c0c3204a4b1f4dbb6be7d6046a",
+    "aetheros/history/pair_protocol.py": "12944c506661f024ce0c7c4a7ebe46b0d2beeeab923cfd815c6e733a00492f02",
+    "aetheros/history/pair_rejection.py": "089219f083e7a99fd620c5f7f1147be9abadaf9fbc05752c1a49f186571c488c",
+    "aetheros/history/pair_score.py": "07d045fe15f74c2f5bab5a3abc4cbb9c1a8806a3ae09b19778c0ce60d49f4845",
+    "aetheros/history/patch_v2.py": "bf32ae99eb4ae1e37f5c8f4d0830dc81db99375141abe162355ddad101d4e718",
+    "aetheros/history/patch_v3.py": "b682618eb666130e48b2ef86f459821004a7614ab4ca6cc51a01ed3da92c4cbe",
+    "aetheros/history/patch_v4.py": "44baf0d2fe9afc0f496c2e262937deaf5c28467ced64dedc3f7b9ea7f2289f4e",
+    "aetheros/history/pilot.py": "5b17fc3c880e1cbb373e0f2f87ac5cef3e5ae53f893e99f96f1441d4d5b78847",
+    "aetheros/history/pilot_batch.py": "cb61bf4e345d1ddce21e9cca4db483cf8a6e1fdd41897ab52a02a0f3ca1dcaea",
+    "aetheros/history/pilot_files.py": "009f944dcb9400265bda5e216b67a3f36d561092ef081c61204abe743adc270a",
+    "aetheros/history/pilot_review.py": "c8e1cb125b746085a6b915c4061bf93fa7f040d74f028e73b6145b457be6dcba",
+    "aetheros/history/proposal.py": "f21dc6c3d1455f59a21651b8e8157b58347101ad11d271fbc7a14c402f53c42f",
+    "aetheros/history/receipt_v2.py": "1ead216cd6d48a647fed0aaa828244871cad7d7b2aa14bab6716d0f50b86d5ac",
+    "aetheros/history/recursive_edit.py": "51f6850f9dc5ebe01e8338378188dca2b2401250fa658e704cfa38772cac8894",
+    "aetheros/history/repair_v2.py": "64a6e3cfb7c84954863d8db863b89b84d4197e504f5283a9717523985bb1cc5f",
+    "aetheros/history/repair_v3.py": "642b36fb1ef153e894a1fdb3e90cbb7a96731c0333e308e9ad9810d5dfeddfa5",
+    "aetheros/history/repair_v4.py": "d78d95e0025344019bd5204c25fd13391fe37b8cc4b288ba15fbbf6c294fd983",
+    "aetheros/history/repository.py": "d35aeb9faca298f17bdc8ad7027c63f4d0cf22527dbd4832a429491c36a593e0",
+    "aetheros/history/reserve_cases.py": "8a4a89a60e743314481f94108844f2c86cab7610ab850e3fd7f7d59daec82787",
+    "aetheros/history/reserve_checks.py": "8fc6de67f67bc6d148924f7857be7c5542ad77f09bd9d8c54f78360021ba7960",
+    "aetheros/history/search_v3.py": "109d9cdc9581a606224588ce81ddea9a0bfc1eef4eee1184a75355a82b845720",
+    "aetheros/history/snapshot.py": "ad57993cc015f797159ec18217361a8d7701fe50912479bef0f8f85a78b805eb",
+    "aetheros/history/study_v2.py": "2c50d3bd537a252c9ff00c560a3baf737beb4d42fa905438c23f10c0da889863",
+    "aetheros/history/study_v3.py": "79c38e773f80937dd4e9896c5a22c5c780cb75678c7f50b76fd9c02975011924",
+    "aetheros/history/study_v4.py": "61df0b8203d09bcffe4cd91e9c1c72ce6a98c4ac0a1634821dd8d40c9d56dd60",
+    "aetheros/history/ten_catalog.py": "d17795d01554f01d29fe707ab419e92eb6fad199e2d9b16751fc98c35f3f2d40",
+    "aetheros/history/ten_claw.py": "802611a096fbd2cd76cd2529eaf2a9aa0dc28173bf91b6e0042ce9bd065351f8",
+    "aetheros/history/ten_older.py": "f1d35b3e21f3362fdc70f16c5c9d9d634cf8191dd89fd628e17ff3d590fd5c63",
+    "aetheros/history/ten_recent.py": "c3a9ec7a358919cb12b02632bad57495838bdee6b320101e0334474f10bb4f0d",
+    "aetheros/history/ten_support.py": "6114fc8368055a1a8ecee5d461f651c20e5f94828ffbbcaf6074a28923b75fa8",
+    "aetheros/integrations/hermes/completion.py": "d8d661ce41396952a3ba3a224884a8d2f180214cc6c7560f9d27d1b4a207a1bd",
+    "aetheros/integrations/hermes/local_qwen.py": "fcb115e49d6eb112cf25cf7c39bf84876f6e69d2b539a8d2487bcc14af163f1e",
+    "aetheros/integrations/hermes/proposal_runtime.py": "42264fd4e07f58d61f9f2edd4a0bb2fc17bb04649faa4cae4e02783cf2556d6d",
+    "aetheros/integrations/hermes/qwen_worker.py": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+    "aetheros/integrations/hermes/workspace_client.py": "03bd7bb09a89821fbfb6b6289a5826173e4491b4669f0ad43591e87e7f711a44",
+    "aetheros/retrieval/host.py": "9cfa5641ca77e8ecbecff2e6ab63f0be2dbdf8effd6ec30395a3c155b18572b1",
+    "aetheros/retrieval/index.py": "61537478f4a6253b22ca4e9fc8848b7c6eaecb72f20962a180fa338776d0dcf5",
+    "aetheros/retrieval/protocol.py": "3e79149bff52f4f1e55b958cfd9becee8841ce530fb2d79a1f25e224c3bc815f",
+    "aetheros/retrieval/v2/rank.py": "f250e7fee185a235dabeed932a9502cc1537961df5893d42a5540ebfb0d167c6",
+    "aetheros/security/approval.py": "fa5ad49f2dac38dedfe24324b032b52c3dce48743bab1250cb1ad051502098f8",
+    "aetheros/testing/backend.py": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663",
+    "aetheros/testing/snapshot.py": "63668392cfa1045f36d86135aacb18b8fcbd1c348c64c7e8bb349d4ec7118351",
+    "scripts/aetheros_bge_worker.py": "7f949c00549091230888e778b357f5bc20f5d1ac3f9928b287a1464904a19d1b",
+    "scripts/aetheros_feedback.py": "eeeea0c88e83883220a3177688234d614424d9ab3cf8e2fcfa7f09bb614af090",
+    "scripts/aetheros_oss_pairs.py": "b5db4e9bd4c0d897f356f7a6b45833fa21008f01239641baa822522ee2ebaeb7",
+    "scripts/aetheros_repair_pairs.py": "287a581c84a9a55efe2acc53f74c2508a014963e9c0217dbcf7174062e73e75d",
+    "scripts/aetheros_repair_study.py": "d0119c45c59ec0f812e08d81cdde0a7147cb2672a79d521e9247d6c9487f10ca",
+    "scripts/ci/build_retrieval.py": "06c704466e9bb47d33d252c8ad4eb3141a573d305d52dc26a71e4283c8028c2f",
+    "scripts/ci/paired_bge.py": "a3e99f6a8aa403d87cbc3fa5a1d6b0a20c649130bb449da0ce25d93d78898b68",
+    "scripts/ci/paired_container.py": "4a47adf695116ca3a719ef8f36d5fba0d9b2de101535157dfd8f32216756f614",
+    "scripts/ci/retrieval_transport.py": "e80999173792c43f2511f9d58690912dc8a704ee5b6ff4f9fd2c3c0b02f7cadc"
+  },
+  "controls": {
+    "T01": {
+      "parent": [
+        {
+          "run_id": "7f54b62a-db2e-4374-a8ec-ffcd8cc757b6",
+          "revision": "b0fe07118d4573bb80def3caab3d616cd23c1658a549999fe2fa4d7468c3342d",
+          "duration_ms": 1090,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "a3e6c6ea592d297f401e5db14d0c60ca2a7c085a1310bba1dd50fe79fa3d92ab",
+          "total": 4,
+          "matched": 2,
+          "observed_sha256": "389fdbe30e38acfda3959728cff45e5a61909432dca5a83a421f0e3d53db048a"
+        },
+        {
+          "run_id": "504d9fa1-7c3a-4af3-a002-aecd855ca1bd",
+          "revision": "280933ac208bd076f9f617422ed65492c11af68f5a820f724bf0123bd6911275",
+          "duration_ms": 1149,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "c939184a9d882a178a7b91a8439387c9f12736e4178712c1816d0b4b3fffa2b2",
+          "total": 6,
+          "matched": 4,
+          "observed_sha256": "a8bfe4773a1946ba7e152b199662c3510a83e70d46598a4bc1b7a171881077e5"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "d63b6a20-38e9-465f-9240-c27f6dbe7fe7",
+          "revision": "69c0320253e7d14c458c6e931cd86e007ded2598ef24196c9c16141829e66fdb",
+          "duration_ms": 849,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "a3e6c6ea592d297f401e5db14d0c60ca2a7c085a1310bba1dd50fe79fa3d92ab",
+          "total": 4,
+          "matched": 4,
+          "observed_sha256": "7cd817697b7a03a84514648d7b27e9becedf4767acb0bc2e1dd6fefdfee34a05"
+        },
+        {
+          "run_id": "08d4f137-d135-495e-bed7-a87c6bd18a91",
+          "revision": "673253cc6fa3763384f9c3c72ad56a41182b7aa25b0fbe318a0f4f6706d78cae",
+          "duration_ms": 1015,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "c939184a9d882a178a7b91a8439387c9f12736e4178712c1816d0b4b3fffa2b2",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "7a75c15d324ecbab23d702e18974d32c83d04f82d7389edd6f15573c992e5ae0"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "56b42848-3e75-4cc3-af53-c8931d1a3573",
+          "revision": "3bae2b5aa0d9c27448cda4fa2c43c83e9b9db58c0b512c324cdef6b7cd445479",
+          "duration_ms": 975,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "6141156d6134d275f0752ee19787b76d78a87e6f768e2890d94378520e5746e7",
+          "total": 3,
+          "matched": 2,
+          "observed_sha256": "d7db0f0e86cebc7ccd9af2bd38f46e936626fafc7bb74c0fcfc0f860db3c29ad",
+          "examples": [
+            {
+              "input": "[{\"bytes\":[97,98]},[97,98]]",
+              "expected": "false",
+              "actual": "true",
+              "passed": false
+            },
+            {
+              "input": "[{\"bytes\":[65]},{\"bytes\":[65]}]",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "input": "[[1,2],[2,1]]",
+              "expected": "false",
+              "actual": "false",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "be931c3b-c9f4-47da-8f0d-127977135d14",
+          "revision": "2b0b3e77e1674a6460b3fe54b2010a52618bab49ee2cecc5d919ca090b91bff9",
+          "duration_ms": 1043,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "6141156d6134d275f0752ee19787b76d78a87e6f768e2890d94378520e5746e7",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "78a26641a12695c64bd3eea5fc0dc13f147945b15f6042540c1d7ae445a1bf90",
+          "examples": [
+            {
+              "input": "[{\"bytes\":[97,98]},[97,98]]",
+              "expected": "false",
+              "actual": "false",
+              "passed": true
+            },
+            {
+              "input": "[{\"bytes\":[65]},{\"bytes\":[65]}]",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "input": "[[1,2],[2,1]]",
+              "expected": "false",
+              "actual": "false",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T02": {
+      "parent": [
+        {
+          "run_id": "e70479db-1757-409a-8a90-8cbc88c2dacb",
+          "revision": "4fc6c3b81c81c9f82b7a635ad76efaa3a098cdd68e2afe18eb376f0785ea18d3",
+          "duration_ms": 1033,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "c0129aa728f710108dfa0fed808580c91f163f27390234ac2739b053f7a7e057",
+          "total": 4,
+          "matched": 2,
+          "observed_sha256": "0b2ce06af3b3169dd4f3a210e5cbb51502df0817a0f70f7274097dd712467ab7"
+        },
+        {
+          "run_id": "5a66fec4-3b84-4cdb-80a4-75a991e23271",
+          "revision": "5862e161d93390fbeccf1eb8ded5524ad2f619072f9cf82dd80092e6bf431ddc",
+          "duration_ms": 871,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "6326871da62cf43bc8e96a0dc02fa3a31f075ce01acdf92bf0d823b9aa7d8f71",
+          "total": 5,
+          "matched": 3,
+          "observed_sha256": "b5accbd3774a33a30349f5547ec61d442c7a849a3586a59257abc340c359c2e7"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "5f289f93-fbf9-4082-b018-16cfcd351f39",
+          "revision": "7e4adf00be46bad370ddf2972c33d743ef29f38d49690043fd7512ae66f5ae25",
+          "duration_ms": 1228,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "c0129aa728f710108dfa0fed808580c91f163f27390234ac2739b053f7a7e057",
+          "total": 4,
+          "matched": 4,
+          "observed_sha256": "d800dba0b9d6473c46fa43399d60a9f07c22a2893c5318f95a48d9b6037e09d9"
+        },
+        {
+          "run_id": "a15d74b8-8554-4afa-ac5b-76d25330d40f",
+          "revision": "b91daad6d88c8545bbb43ce3779da95fe479d8e8e360d40460ec34222302c506",
+          "duration_ms": 1111,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "6326871da62cf43bc8e96a0dc02fa3a31f075ce01acdf92bf0d823b9aa7d8f71",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "af7b32c4ff0c05191c88648fbd3f04f6aa58298dccc8befa69ea8d14313940be"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "22227c01-376b-4db2-ac91-8c7433f1ffc2",
+          "revision": "4ec5a0da7d519ebd20afdd9de7ee174c03fe2ff4ef52ab293854b5119ab71fe3",
+          "duration_ms": 1166,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "7b491b89037e70f523248f0b4b5949e5203061735862958480040e2fae2abbe0",
+          "total": 3,
+          "matched": 2,
+          "observed_sha256": "8bea0439f047e22905f2e8112fb54046a327ab960bd8f114723e7678e1338ff0",
+          "examples": [
+            {
+              "input": "[[1,0,0,0.3],[0,1,0]]",
+              "expected": "[[1,0,0,0.3],[0,1,0,1.0]]",
+              "actual": "[[1,0,0,0.3,1.0],[0,1,0]]",
+              "passed": false
+            },
+            {
+              "input": "[[1,0,0],[0,0,1,0.7]]",
+              "expected": "[[1,0,0],[0,0,1]]",
+              "actual": "[[1,0,0],[0,0,1]]",
+              "passed": true
+            },
+            {
+              "input": "[[0,0,0],[1,1,1]]",
+              "expected": "[[0,0,0],[1,1,1]]",
+              "actual": "[[0,0,0],[1,1,1]]",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "4b0f4694-0963-4fea-89e4-bc1ea65d9acd",
+          "revision": "2387c07ec97097221e8e1b9c9cf918c2bdd690503026091700cb977602b55732",
+          "duration_ms": 1024,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "7b491b89037e70f523248f0b4b5949e5203061735862958480040e2fae2abbe0",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "2f549dde21ef01afaa4b1684e435925c68621cd3f3664ddc83808ebf30e68ebf",
+          "examples": [
+            {
+              "input": "[[1,0,0,0.3],[0,1,0]]",
+              "expected": "[[1,0,0,0.3],[0,1,0,1.0]]",
+              "actual": "[[1,0,0,0.3],[0,1,0,1.0]]",
+              "passed": true
+            },
+            {
+              "input": "[[1,0,0],[0,0,1,0.7]]",
+              "expected": "[[1,0,0],[0,0,1]]",
+              "actual": "[[1,0,0],[0,0,1]]",
+              "passed": true
+            },
+            {
+              "input": "[[0,0,0],[1,1,1]]",
+              "expected": "[[0,0,0],[1,1,1]]",
+              "actual": "[[0,0,0],[1,1,1]]",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T03": {
+      "parent": [
+        {
+          "run_id": "244d4aad-857f-4cf5-b809-781f287beb0d",
+          "revision": "e85bfc1ef2fd67370f16c5bf50fd44d8ce2abc803e05a0bf18e2af5aad68a00a",
+          "duration_ms": 1013,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "43ff461a375dcd46312a0b6d4a23d373cead497a0b5dba82450963c5e8eec510",
+          "total": 4,
+          "matched": 1,
+          "observed_sha256": "86ea775a4f7203bc9da54b83b090e11ebc4a155355a6fd934c15f2ebac136c99"
+        },
+        {
+          "run_id": "f4bbb387-3870-4b62-91a5-4a34d5b03902",
+          "revision": "424d8bde97c25ea64f5bb464a480f842f7044077f7a197d3269931d70dd2d1b5",
+          "duration_ms": 1369,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "df9568c7100aeae3df5e1b7ae34e2f0378bf1133bec093c72037318a24505b48",
+          "total": 6,
+          "matched": 1,
+          "observed_sha256": "8b8571dc6811fa4a4f9594b257cc1d8b3f455418cb1913af4dc3b193c5fc65db"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "9d59998c-f611-4585-b355-dc802e37b3b2",
+          "revision": "2d3b6f15fe764bc6f0763aabda6eca90a2dcf7177a156208ffb352b8adc09821",
+          "duration_ms": 1210,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "43ff461a375dcd46312a0b6d4a23d373cead497a0b5dba82450963c5e8eec510",
+          "total": 4,
+          "matched": 4,
+          "observed_sha256": "64b5b9711e52d04bd7cc17e7b54bbd57d8cef315eea275dfbd41f743566cd2b8"
+        },
+        {
+          "run_id": "24ba6f26-0fd6-4d29-97e6-73cacb1a4268",
+          "revision": "d220a87b117c426efc7ed056816ae3f9912c6904dccb5e6ada197a1936098ffc",
+          "duration_ms": 1087,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "df9568c7100aeae3df5e1b7ae34e2f0378bf1133bec093c72037318a24505b48",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "ed00f5de968aba7e9dde73fb8ea4835d49dab72bb5280b308478e22b3f866e25"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "00f8f0a6-1443-411b-bd61-a8dfa3d74011",
+          "revision": "127aa01132301767c1db2087ff67a68cc37ef340dd0582251cd5fadb3a8fc60f",
+          "duration_ms": 813,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "d1edd33309f5f94ece39aa470f919d3d224c05a360c995def4b549fe347b0014",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "8414d5596eecf45ff2c9b5475a950fd964169d310c447fba8fd9078e0ca2da13",
+          "examples": [
+            {
+              "input": "{\"result\":[3,\"ok\"]}",
+              "expected": "[[3,\"ok\"],null,null,null]",
+              "actual": "\"TypeError\"",
+              "passed": false
+            },
+            {
+              "input": "{\"ui\":{\"kind\":\"text\"}}",
+              "expected": "[null,{\"kind\":\"text\"},null,null]",
+              "actual": "\"TypeError\"",
+              "passed": false
+            },
+            {
+              "input": "{\"block\":\"later\"}",
+              "expected": "[null,null,null,\"later\"]",
+              "actual": "[null,null,null,\"later\"]",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "961619e2-07ff-4397-afa0-e35021bf0fb0",
+          "revision": "e4fed5d6a274213bb60948fb4ba7d55bf64e4467873f673e05df8a3bb843dde1",
+          "duration_ms": 1151,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "d1edd33309f5f94ece39aa470f919d3d224c05a360c995def4b549fe347b0014",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "c1469f6ff1088bf09c9aa3d4684af671c5a523c77842b6b9602b5e05b0609068",
+          "examples": [
+            {
+              "input": "{\"result\":[3,\"ok\"]}",
+              "expected": "[[3,\"ok\"],null,null,null]",
+              "actual": "[[3,\"ok\"],null,null,null]",
+              "passed": true
+            },
+            {
+              "input": "{\"ui\":{\"kind\":\"text\"}}",
+              "expected": "[null,{\"kind\":\"text\"},null,null]",
+              "actual": "[null,{\"kind\":\"text\"},null,null]",
+              "passed": true
+            },
+            {
+              "input": "{\"block\":\"later\"}",
+              "expected": "[null,null,null,\"later\"]",
+              "actual": "[null,null,null,\"later\"]",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T04": {
+      "parent": [
+        {
+          "run_id": "ee1f4678-8551-41d0-9e68-4da2feed4481",
+          "revision": "ec02f74204b9c16e846cbb31ee6c80707c625e1c24d1852b3f3191dffd7a7242",
+          "duration_ms": 1470,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "3728f6d7b92af160ff8ba1eb680b61f24c0806abba1dc7e049d1c4626b21e8cd",
+          "total": 4,
+          "matched": 2,
+          "observed_sha256": "3a8af0f65fbde067de6d4d8023e3e2f1880c36ced1077ecc2946270354b754f7"
+        },
+        {
+          "run_id": "4e1815fe-c9a8-4b2d-a438-636860d4d2cc",
+          "revision": "f5d626bfee40283d456665949ac7049ea1b96062a1e4df13e89ed28df4f24681",
+          "duration_ms": 1607,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "e64c1472dd7c2d161be89dadb58ea1ceeae776a7f9c25c7b1c41cf179f3a810f",
+          "total": 5,
+          "matched": 1,
+          "observed_sha256": "ef4c07a282c319c2d4f221a96fd97e9a94890b10c52a137ce9ae34d6ff1f114a"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "32f3e2ca-b31d-4748-99a0-def8c19a1483",
+          "revision": "22c5e9ab559b700f79e1fc5297f1a01d77d19908cd0d24f36eca4b2e236f6b8e",
+          "duration_ms": 839,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "3728f6d7b92af160ff8ba1eb680b61f24c0806abba1dc7e049d1c4626b21e8cd",
+          "total": 4,
+          "matched": 4,
+          "observed_sha256": "6afb1243a1f2056807fc556678dd14dd7781327cc23984b10e35539e5efb761c"
+        },
+        {
+          "run_id": "3a58b80c-fe47-4f04-8e4d-dbfdc1f4735f",
+          "revision": "b584b54fd4a52e93c6d1a2a84eef9ae4748227e05d62b894bb99dca6b9362036",
+          "duration_ms": 1274,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "e64c1472dd7c2d161be89dadb58ea1ceeae776a7f9c25c7b1c41cf179f3a810f",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "7e12cb8faa29bd37f84e9230c4b6771c17e7617cf6614b2fdd135d6eea49dd0e"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "4c33c6ee-4c9e-46ff-80db-d5c2d882b8f7",
+          "revision": "c875498f28f0d5b898d0c2a10e18ef38886ddeb1aab1235f611239b63a3a72b5",
+          "duration_ms": 1200,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "a3fa98f462fa94ec0236e1e6c44f4acd171f97b46b252d96104af912dc667bb6",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "ca0e99da0c507e235feac4549d831586ce7734c2852af3d0bd117eeca87fe42b",
+          "examples": [
+            {
+              "input": "[[1,2,3,[1,0,0,0.3]],[1,2,3,[0,1,0]]]",
+              "expected": "[[2,2,3,3],[[1,0,0],[0,1,0]]]",
+              "actual": "\"shape mismatch\"",
+              "passed": false
+            },
+            {
+              "input": "[[1,4,2,[0,0,1]],[1,4,2,[0,1,0,0.6]]]",
+              "expected": "[[2,4,2,3],[[0,0,1],[0,1,0]]]",
+              "actual": "\"shape mismatch\"",
+              "passed": false
+            },
+            {
+              "input": "[[1,2,4,[1,0,0]],[2,3,5,[0,0,1]]]",
+              "expected": "[[3,2,4,3],[[1,0,0],[0,0,1],[0,0,1]]]",
+              "actual": "[[3,2,4,3],[[1,0,0],[0,0,1],[0,0,1]]]",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "894a7ed2-c8bf-439f-99f4-aa01c725a2ee",
+          "revision": "a5d8b2f721739c49909f90cbf1374d8ea29b52cb514ba25648b2c1c3af1bc6cf",
+          "duration_ms": 1311,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "a3fa98f462fa94ec0236e1e6c44f4acd171f97b46b252d96104af912dc667bb6",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "f07626392eb2e6ee4eeb9fdbb5a8fb6625c1a933e74c754e3fd00e96f6443c5f",
+          "examples": [
+            {
+              "input": "[[1,2,3,[1,0,0,0.3]],[1,2,3,[0,1,0]]]",
+              "expected": "[[2,2,3,3],[[1,0,0],[0,1,0]]]",
+              "actual": "[[2,2,3,3],[[1,0,0],[0,1,0]]]",
+              "passed": true
+            },
+            {
+              "input": "[[1,4,2,[0,0,1]],[1,4,2,[0,1,0,0.6]]]",
+              "expected": "[[2,4,2,3],[[0,0,1],[0,1,0]]]",
+              "actual": "[[2,4,2,3],[[0,0,1],[0,1,0]]]",
+              "passed": true
+            },
+            {
+              "input": "[[1,2,4,[1,0,0]],[2,3,5,[0,0,1]]]",
+              "expected": "[[3,2,4,3],[[1,0,0],[0,0,1],[0,0,1]]]",
+              "actual": "[[3,2,4,3],[[1,0,0],[0,0,1],[0,0,1]]]",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T05": {
+      "parent": [
+        {
+          "run_id": "a86f631b-beba-48ac-8d5d-9c57df34eada",
+          "revision": "5f7d8ca1870324dae320e5b73a01dd4327e8801f38851bc14e172f5b0fdbc133",
+          "duration_ms": 1304,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "95366976b38247884da7976fb169535fc106e50e9e4a11e608c2e20011f03abe",
+          "total": 5,
+          "matched": 3,
+          "observed_sha256": "35f4dcfbcfad9db1d2bbe0190bfd1a843161c3b7e531e07729ca079bcc52e8e6"
+        },
+        {
+          "run_id": "af3c7ad5-2fcc-469a-bbd2-5abe7d31d7bd",
+          "revision": "e1c11180eb339f062ed79183f7dfb63984df27e78bcfbdddcb479163a14a501e",
+          "duration_ms": 1000,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "24cc63f031652a24d93de171dc5382a422c26c62efb1d2971d791297a1c7ee12",
+          "total": 7,
+          "matched": 3,
+          "observed_sha256": "d1e67452f0e24d8b750211567bfe652067d62d52cfa6fd20d084889d0b1370df"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "847eecb3-6257-4cc3-94b3-d9821a9daa13",
+          "revision": "990f28d0f8e493aa3b00cf9c9abe3a3059d3e0e20cb98df12dccc43f78ab7a05",
+          "duration_ms": 1781,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "95366976b38247884da7976fb169535fc106e50e9e4a11e608c2e20011f03abe",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "64f8077486bac2244e221a35feabc403392687924bf47df150587e92881c6814"
+        },
+        {
+          "run_id": "e608b3d3-40b1-4dab-a49f-aee06608024a",
+          "revision": "7f62de64929442d1793c101f2b6ae1012955aedd8b2d1aab526eeb9597e27b71",
+          "duration_ms": 1444,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "24cc63f031652a24d93de171dc5382a422c26c62efb1d2971d791297a1c7ee12",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "ea5554227319ec7e45f310aaa4db87da73eaab62a8cd17f347dca9f218ca23e3"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "8bf0317e-4e64-4bba-bdab-49d08065ee17",
+          "revision": "3ca5cf4a4b39dec531c50f96f531ab1e5bf11d9b03494818caef75423cc0a4a8",
+          "duration_ms": 1297,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "12449f93f32091c2f84680786ab3441e62dee7c54c736ae7684d0f6db1dbbc98",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "adf6ccea6ae9c3b5724c9d26046f99645385d35eec303688eba4be7dda4e22be",
+          "examples": [
+            {
+              "input": "\"{\\\"theme\\\":\"",
+              "expected": "{}",
+              "actual": "error:JSONDecodeError",
+              "passed": false
+            },
+            {
+              "input": "\"{\\\"theme\\\":\\\"light\\\",\\\"grid\\\":false}\"",
+              "expected": "{\"grid\":false,\"theme\":\"light\"}",
+              "actual": "{\"grid\":false,\"theme\":\"light\"}",
+              "passed": true
+            },
+            {
+              "input": "\"\"",
+              "expected": "{}",
+              "actual": "error:JSONDecodeError",
+              "passed": false
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "64289f68-f45d-4693-bdfb-7557c1ed89b9",
+          "revision": "34786d0806c2e0c63f4e825e4d12eb84e082507944cfdad412db16ed2a9d0d48",
+          "duration_ms": 2074,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "12449f93f32091c2f84680786ab3441e62dee7c54c736ae7684d0f6db1dbbc98",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "2d334d16220815949e256890d44b3f496dd606bb53e554d97c64211a37529871",
+          "examples": [
+            {
+              "input": "\"{\\\"theme\\\":\"",
+              "expected": "{}",
+              "actual": "{}",
+              "passed": true
+            },
+            {
+              "input": "\"{\\\"theme\\\":\\\"light\\\",\\\"grid\\\":false}\"",
+              "expected": "{\"grid\":false,\"theme\":\"light\"}",
+              "actual": "{\"grid\":false,\"theme\":\"light\"}",
+              "passed": true
+            },
+            {
+              "input": "\"\"",
+              "expected": "{}",
+              "actual": "{}",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T06": {
+      "parent": [
+        {
+          "run_id": "96019143-b081-4c65-847e-d8e1adcb9dc7",
+          "revision": "52929890fe93194e210b08fba06adcab706576121447a1b048ad74bda4c8d75a",
+          "duration_ms": 1575,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "1e3d077f679c31d3aacba0903f9019a7593b5cc83b406c18c942fdedf21ab9d9",
+          "total": 5,
+          "matched": 3,
+          "observed_sha256": "99d31923b896f958f61b88a1533961bdc8e295385cd5686e9b6e558b68bb6249"
+        },
+        {
+          "run_id": "c856a214-688c-4e6d-a903-9f4708749c54",
+          "revision": "4d6d70571c15321eb8146ee62ba0c371c65ead222b1e50d10b193f8bc80ef59a",
+          "duration_ms": 1041,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ba99b7bdf0ec8bf7dcc999244136806c08f8ad35f89e4f745edca696cccf8fa2",
+          "total": 6,
+          "matched": 2,
+          "observed_sha256": "da14b90252575e319ebbf13557ae6c381556aaad03523a75a3c7c8c125daa3ad"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "e43e92e0-c12c-4609-924d-8670eb836e78",
+          "revision": "bd223556a590706b1ca485ec539451f2c9c8c87545a71a3f3700f8b1198c3f2e",
+          "duration_ms": 1148,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "1e3d077f679c31d3aacba0903f9019a7593b5cc83b406c18c942fdedf21ab9d9",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "322d488729d4223d6803c10b6ebabae8db73e85a90a92795d5224dec438fc569"
+        },
+        {
+          "run_id": "1de2d941-2f18-459f-894b-02e4560eaf47",
+          "revision": "ad0fd28e2289f94a78e391aa2cf202d79c7f662841c3ec42242fe7ae2f7e62fd",
+          "duration_ms": 1456,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "ba99b7bdf0ec8bf7dcc999244136806c08f8ad35f89e4f745edca696cccf8fa2",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "e3fca8755cfd6493c9b1eccd37fbaf8bbcc34e5ed7a7310831bccafb8e7c5595"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "124d8819-fa3f-4e4b-beae-d0a2c1e3ab74",
+          "revision": "f9135573791dcf2bcd85cb4eaf0671eba0a19a2e3e3e86a46ccf1b40d032a882",
+          "duration_ms": 1077,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "6cb0cb3d54170a1e542a171e9f7facb8d3337c84f0a3be4943fc58d881cc112d",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "e5e3e5fee04b8944786e6384d6d89cda666c774bac7e330986cdc667cab19daa",
+          "examples": [
+            {
+              "input": "[\"/cfg/ui.yml\",{\"a\":{\"models\":\"assets\"}}]",
+              "expected": "[[\"models\",\"/cfg/assets\",false]]",
+              "actual": "[[\"models\",\"assets\",false]]",
+              "passed": false
+            },
+            {
+              "input": "[\"/cfg/ui.yml\",{\"b\":{\"models\":\"/mnt/m\"}}]",
+              "expected": "[[\"models\",\"/mnt/m\",false]]",
+              "actual": "[[\"models\",\"/mnt/m\",false]]",
+              "passed": true
+            },
+            {
+              "input": "[\"/opt/ui/config.yml\",{\"a\":{\"is_default\":true,\"loras\":\"../packs\"}}]",
+              "expected": "[[\"loras\",\"/opt/packs\",true]]",
+              "actual": "[[\"loras\",\"../packs\",true]]",
+              "passed": false
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "f4af3c3a-e6f4-4dca-970a-db8eb320b98a",
+          "revision": "8b02ecb8899fe2b1e59f773676c17a910869bcb607939366250c38a8e7379eab",
+          "duration_ms": 948,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "6cb0cb3d54170a1e542a171e9f7facb8d3337c84f0a3be4943fc58d881cc112d",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "801de977cc2c6e20bd7bcace52400532d840972817c8ec057e95d50bbd713438",
+          "examples": [
+            {
+              "input": "[\"/cfg/ui.yml\",{\"a\":{\"models\":\"assets\"}}]",
+              "expected": "[[\"models\",\"/cfg/assets\",false]]",
+              "actual": "[[\"models\",\"/cfg/assets\",false]]",
+              "passed": true
+            },
+            {
+              "input": "[\"/cfg/ui.yml\",{\"b\":{\"models\":\"/mnt/m\"}}]",
+              "expected": "[[\"models\",\"/mnt/m\",false]]",
+              "actual": "[[\"models\",\"/mnt/m\",false]]",
+              "passed": true
+            },
+            {
+              "input": "[\"/opt/ui/config.yml\",{\"a\":{\"is_default\":true,\"loras\":\"../packs\"}}]",
+              "expected": "[[\"loras\",\"/opt/packs\",true]]",
+              "actual": "[[\"loras\",\"/opt/packs\",true]]",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T07": {
+      "parent": [
+        {
+          "run_id": "a54661d1-2314-4417-8ae4-50d8e65ac34b",
+          "revision": "75f271c7139828c89476c0c81e17ca35edae9d88978aa2561919db9a76b6bb7e",
+          "duration_ms": 884,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "718f359d12fcde777c544cf67e04ef569eb90b42fec32c4739240db2b478c8a2",
+          "total": 5,
+          "matched": 1,
+          "observed_sha256": "e370427405a192821fcddf1248cc69b061ffb6ce75f092a59b1d7cd70f2212ee"
+        },
+        {
+          "run_id": "1af92528-1215-41c9-9c6b-7910903af7ea",
+          "revision": "46e9c6a5c8cc51af60fe775c22a35b184c33ca2bd58af48e8ba3932e318613e1",
+          "duration_ms": 704,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "a6885321bd37e25e8d8a167b890627aa22faff1643841fcc34390d97d4b1756f",
+          "total": 7,
+          "matched": 2,
+          "observed_sha256": "8e61b99ebe08c0197977562cde26f75e25652458e8418122b677d74725e8e9c0"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "754bfe04-89c2-494f-9bc7-a52a6503648c",
+          "revision": "b92f6ec9d8337443bdabbcba51f1e73fa103e326b2b132130ee591d023f9ca93",
+          "duration_ms": 775,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "718f359d12fcde777c544cf67e04ef569eb90b42fec32c4739240db2b478c8a2",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "ccc130054e9d8738b12a64d1a93f21e2813e03ddb5058073f6d4fc2d03508e32"
+        },
+        {
+          "run_id": "183512c6-7574-4259-833b-28d1f4c1c8cd",
+          "revision": "53d59bc2a906f0c3b690fe0fdbe01478b43934bbb6c1635556969f353cc5e57a",
+          "duration_ms": 995,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "a6885321bd37e25e8d8a167b890627aa22faff1643841fcc34390d97d4b1756f",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "43ce06112affb12d8875fd88688cdbb9e99f2c862e78656468d5dd62a318444c"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "18523fac-ee09-4cc2-8c26-cc034ca64816",
+          "revision": "5dcce7e30ee82c0f1a29e361231adaa6dc136a113c997d8c7200ba7095c22795",
+          "duration_ms": 612,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "f9beffdd406f572b58f184ebe567676ba61d3adf49396c0bfd039b6d940ca89a",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "9b70d8b270a6970a82ff375e929d02999d38f53adaa63ee8acfe87ea682fe2c7",
+          "examples": [
+            {
+              "input": "[[9,5,2,0],1]",
+              "expected": "[[9,5],[5,2,0]]",
+              "actual": "[[9,5],[2,0]]",
+              "passed": false
+            },
+            {
+              "input": "[[7,1,0],0]",
+              "expected": "[[7],[7,1,0]]",
+              "actual": "[[7],[1,0]]",
+              "passed": false
+            },
+            {
+              "input": "[[8,0],3]",
+              "expected": "[[8,0],[]]",
+              "actual": "[[8,0],[]]",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "7af500d9-9ff5-413e-b966-64a681bd3cdb",
+          "revision": "2d014f54c0bdbb00ae1acb88f4bbb927e88dd345ce90142a2bbb4b9a50be3420",
+          "duration_ms": 671,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "f9beffdd406f572b58f184ebe567676ba61d3adf49396c0bfd039b6d940ca89a",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "c25986b7d5b4d9b1cf801a65a35d469dfe3f1c4ed3a38ea8c3f53a0f06658b4f",
+          "examples": [
+            {
+              "input": "[[9,5,2,0],1]",
+              "expected": "[[9,5],[5,2,0]]",
+              "actual": "[[9,5],[5,2,0]]",
+              "passed": true
+            },
+            {
+              "input": "[[7,1,0],0]",
+              "expected": "[[7],[7,1,0]]",
+              "actual": "[[7],[7,1,0]]",
+              "passed": true
+            },
+            {
+              "input": "[[8,0],3]",
+              "expected": "[[8,0],[]]",
+              "actual": "[[8,0],[]]",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T08": {
+      "parent": [
+        {
+          "run_id": "5143169d-42da-4248-a1fc-b0d6912764ea",
+          "revision": "8bad4352b3673416a770c6bb893f65995fe53a994536ef6f872456871decf993",
+          "duration_ms": 1028,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "9a156d6e52f4207b990aa173a17d49f318adfd5ee365f5f499d698f197457369",
+          "total": 5,
+          "matched": 3,
+          "observed_sha256": "2cdbe5714380d214328eca74380e499d552030ac11f998506f263d0e7f32a7b9"
+        },
+        {
+          "run_id": "44dfb0b2-a202-4cfb-84fd-3c97157d1d52",
+          "revision": "cbe92301b8ff735d01e13a283a4e99f0d1705a5684f3cea86b5fa3b988071b81",
+          "duration_ms": 767,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "fe27b648f7b5ec2f8aca9f79937c2841df507a5617b164d762ac7c3ccb59c8da",
+          "total": 7,
+          "matched": 3,
+          "observed_sha256": "a0638b78bb2e0a153e4c45c98c59ae46b303734df4fcf68f0ee91ab3854376fb"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "3f37436e-2668-4717-ab61-041d54f6b648",
+          "revision": "92841900806a89a5199762bfac8479859f47ed4e29970d2bb22917b48855abf0",
+          "duration_ms": 757,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "9a156d6e52f4207b990aa173a17d49f318adfd5ee365f5f499d698f197457369",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "95e4477019266963b3f5f6b9cf290f4f378bc733ee49fb4775003b5508c5e7ce"
+        },
+        {
+          "run_id": "f8f6aa2a-9767-4873-8b99-6aec6475c6a0",
+          "revision": "fcab91a9c2dd02991a05ce2868f64ac4281d9194ec054c24c1641042f20df341",
+          "duration_ms": 1003,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "fe27b648f7b5ec2f8aca9f79937c2841df507a5617b164d762ac7c3ccb59c8da",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "123592adb2059921a6764c236204f62c1aec8e00b2e68919fa477cd5c53cbd9b"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "051c17c6-ea19-40e3-911f-d8af79d62770",
+          "revision": "4a11d4a354b3ebfec3754ff6cd4de19696d9831880985c6aaff4ce5960de978d",
+          "duration_ms": 594,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "13d5987a3be48d7c52d243ad9828aab37fb971c3fc63ea01e025398e7919412e",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "af86da0089fe03de67f1bb45c635fe81f5931495fef211e94df478d8cd4dbacf",
+          "examples": [
+            {
+              "input": "{\"provider\":\"Azure\",\"url\":null}",
+              "expected": "true",
+              "actual": "error:AttributeError",
+              "passed": false
+            },
+            {
+              "input": "{\"provider\":null,\"url\":\"https://example.org\"}",
+              "expected": "false",
+              "actual": "error:AttributeError",
+              "passed": false
+            },
+            {
+              "input": "{\"provider\":\"other\",\"url\":\"https://service.azure.example\"}",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "172f91bb-9a1b-41ce-9427-a48af2570b74",
+          "revision": "6014516b4b0e640762414380f3de4232b5fdecd2a76e766f3a4f5a483e97a0bf",
+          "duration_ms": 628,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "13d5987a3be48d7c52d243ad9828aab37fb971c3fc63ea01e025398e7919412e",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "60c5954e27d06398725526c66809e4fa32edb2ab6e53a78faa055cda12cd1de3",
+          "examples": [
+            {
+              "input": "{\"provider\":\"Azure\",\"url\":null}",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "input": "{\"provider\":null,\"url\":\"https://example.org\"}",
+              "expected": "false",
+              "actual": "false",
+              "passed": true
+            },
+            {
+              "input": "{\"provider\":\"other\",\"url\":\"https://service.azure.example\"}",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T09": {
+      "parent": [
+        {
+          "run_id": "dcde6a2e-705d-4d07-a63a-9304aa45f4cd",
+          "revision": "11709752f1e609eca5369e9263d2384b1dac5b63c6cf5bb2617bc8624c731150",
+          "duration_ms": 571,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "161edc26fdbe1bc733f42957366e357ad9f30cf5f5d27f3c2baf7db014e3f5a0",
+          "total": 5,
+          "matched": 2,
+          "observed_sha256": "1a96f9fa5d977c6d7645688ae15a38825a45fe1e6e5a5758c5f7bf46eb789ff3"
+        },
+        {
+          "run_id": "f0ac6ca8-c43a-460a-993f-d80dc46a9d5f",
+          "revision": "92e5add3060c3b25b52777564bd30bedf4a0a9106ed69b4ace30470fc998034d",
+          "duration_ms": 702,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "73bac126a96c4d274787d8162d9e710f3416fbe6df959c1107b717b6221f5cf5",
+          "total": 7,
+          "matched": 3,
+          "observed_sha256": "a00512f4f03fe00985a62646fc1874d3d80f6469b8a9235ba8cc0ca9f7ce6543"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "31383602-92ba-4f35-a941-462abb45ba9f",
+          "revision": "16ad028364a38e71ee36d6e6bb84e78c74d66bf398c8ff37c82710c39cdaacc5",
+          "duration_ms": 588,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "161edc26fdbe1bc733f42957366e357ad9f30cf5f5d27f3c2baf7db014e3f5a0",
+          "total": 5,
+          "matched": 5,
+          "observed_sha256": "87129a61dcd382e8a1894a2c60165d34b8ac5a107a36d3f8fe71fb8fcefa40e5"
+        },
+        {
+          "run_id": "b1de1b68-7a27-4279-a703-a84784a4b812",
+          "revision": "eb11b2dc9628e1a1e16c3157d359adbfd5c2896b378d759090a8ed424a27df99",
+          "duration_ms": 670,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "73bac126a96c4d274787d8162d9e710f3416fbe6df959c1107b717b6221f5cf5",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "94e91a442730a8bf1aefb2066dab8cdd4504b051ddd752444538fe942b633ea9"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "7e567dc4-63b1-4dae-8cb4-a728fcd07cc7",
+          "revision": "8e585832da082f2f1badf0b2504fdd50bf7064febc283d56253bbed62390e821",
+          "duration_ms": 554,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "f9559a8b209df9f43dd04decda9a83e0942375f1d91d59a9a49daf54ae23adca",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "c0d5614da4b4fd9ff5787608d14ae57e15568d38c9338358bde0b2344f774c17",
+          "examples": [
+            {
+              "input": "{\"content\":\"approved\"}",
+              "expected": "{\"logged\":\"approved\",\"reply\":\"approved\"}",
+              "actual": "error:TypeError",
+              "passed": false
+            },
+            {
+              "input": "{\"plain\":\"hold\"}",
+              "expected": "{\"logged\":\"hold\",\"reply\":\"hold\"}",
+              "actual": "{\"logged\":\"hold\",\"reply\":\"hold\"}",
+              "passed": true
+            },
+            {
+              "input": "{\"content\":\"needs edits\"}",
+              "expected": "{\"logged\":\"needs edits\",\"reply\":\"needs edits\"}",
+              "actual": "error:TypeError",
+              "passed": false
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "4d6229a6-cd91-4f7e-8585-56ecf9477def",
+          "revision": "a0d6cc6d5cd5dff46991d81aaabafd950e11eda99ed0f8c458bebf6511d47c1d",
+          "duration_ms": 1737,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "f9559a8b209df9f43dd04decda9a83e0942375f1d91d59a9a49daf54ae23adca",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "fdf738f247dd2df992866f939aba54fba1e798aa7f57c74b12f03b02484792c3",
+          "examples": [
+            {
+              "input": "{\"content\":\"approved\"}",
+              "expected": "{\"logged\":\"approved\",\"reply\":\"approved\"}",
+              "actual": "{\"logged\":\"approved\",\"reply\":\"approved\"}",
+              "passed": true
+            },
+            {
+              "input": "{\"plain\":\"hold\"}",
+              "expected": "{\"logged\":\"hold\",\"reply\":\"hold\"}",
+              "actual": "{\"logged\":\"hold\",\"reply\":\"hold\"}",
+              "passed": true
+            },
+            {
+              "input": "{\"content\":\"needs edits\"}",
+              "expected": "{\"logged\":\"needs edits\",\"reply\":\"needs edits\"}",
+              "actual": "{\"logged\":\"needs edits\",\"reply\":\"needs edits\"}",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "T10": {
+      "parent": [
+        {
+          "run_id": "78808785-f96e-4557-937c-b84f35fadf8d",
+          "revision": "6051601ba977a1afdae19872ef1642512ead573a263f933086c9a57c042ae9e9",
+          "duration_ms": 1030,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "139ba96bc4c7684783f6320962cb544e950b848fc38011f2cb8d2b863c2a17cc",
+          "total": 6,
+          "matched": 2,
+          "observed_sha256": "c75eee11c00583b6ab31d810d083198aaf7181e30b10bb825b8b570c028fb30c"
+        },
+        {
+          "run_id": "337ccf11-5cf9-4977-acce-f5cc92f02be0",
+          "revision": "d5c470c71c93a1ca8c3bbfe2928a87e71a43cd52066d401e4c5e731b3e2234a7",
+          "duration_ms": 1110,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "f409f4f0e0ec751b47acc3d64d1f9ab62198d26fae9a94c4de9aa6b0553f31bb",
+          "total": 7,
+          "matched": 3,
+          "observed_sha256": "45c4c7e4aebfbc7ea9b08229229d96881394111613957b3910d36b09c1f1f341"
+        }
+      ],
+      "fixed": [
+        {
+          "run_id": "b61b4f1b-f739-4260-9518-df5cc3ef775a",
+          "revision": "a58192c0b60ddd15b4a4d0924299e778150181a6c6e4f77c16f2f2b4213c7313",
+          "duration_ms": 1078,
+          "suite": "regression",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "139ba96bc4c7684783f6320962cb544e950b848fc38011f2cb8d2b863c2a17cc",
+          "total": 6,
+          "matched": 6,
+          "observed_sha256": "5f4b4581c856f3c3b83bbe2ace58bcd1bfe0451f978af57472e0ba7b50d67f4e"
+        },
+        {
+          "run_id": "e420ba53-ce98-431d-b324-49ee68d9e367",
+          "revision": "31e9e0102206e277777d8b4926e19279e13a687e233017f5e889da2c7e5c2b23",
+          "duration_ms": 1181,
+          "suite": "independent",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "f409f4f0e0ec751b47acc3d64d1f9ab62198d26fae9a94c4de9aa6b0553f31bb",
+          "total": 7,
+          "matched": 7,
+          "observed_sha256": "d10ed649662204bc85215cc3013713141d822ae04494c3ea7d38c56c9cbefab7"
+        }
+      ],
+      "public": {
+        "parent": {
+          "run_id": "925fc361-1b93-4dab-af00-e473c6527cfe",
+          "revision": "05feca7bd6c834242303f3edd219a57e5abf39f37600c63b254558d7fa56f883",
+          "duration_ms": 934,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "36af56dade01edff9135d656776ff1430174709d1c23ca4a6863aa3b60f49638",
+          "total": 3,
+          "matched": 1,
+          "observed_sha256": "a478aba01dd3fc9bd203aa34a8038c605077d02579ca51c6d2ed97ddaa046cc7",
+          "examples": [
+            {
+              "input": "{\"max_web_results\":null}",
+              "expected": "{\"max_web_results\":5}",
+              "actual": "error:TypeError",
+              "passed": false
+            },
+            {
+              "input": "{\"tier_limit\":\"invalid\"}",
+              "expected": "{\"tier_limit\":2}",
+              "actual": "error:ValueError",
+              "passed": false
+            },
+            {
+              "input": "{\"max_hf_results\":\"12\",\"prefer_cached\":false}",
+              "expected": "{\"max_hf_results\":12,\"prefer_cached\":false}",
+              "actual": "{\"max_hf_results\":12,\"prefer_cached\":false}",
+              "passed": true
+            }
+          ]
+        },
+        "fixed": {
+          "run_id": "e347b71c-6551-4f8c-b34e-e211ed896a59",
+          "revision": "7043704c25400cb207e4eededcccb7b7fb0d03c7dcfdec99912bbb35297fc856",
+          "duration_ms": 982,
+          "suite": "public",
+          "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+          "collection_sha256": "36af56dade01edff9135d656776ff1430174709d1c23ca4a6863aa3b60f49638",
+          "total": 3,
+          "matched": 3,
+          "observed_sha256": "a329647660da252e4dc0057b65c900f52441d45f07a5a6aaa6e59c26fc4f1820",
+          "examples": [
+            {
+              "input": "{\"max_web_results\":null}",
+              "expected": "{\"max_web_results\":5}",
+              "actual": "{\"max_web_results\":5}",
+              "passed": true
+            },
+            {
+              "input": "{\"tier_limit\":\"invalid\"}",
+              "expected": "{\"tier_limit\":2}",
+              "actual": "{\"tier_limit\":2}",
+              "passed": true
+            },
+            {
+              "input": "{\"max_hf_results\":\"12\",\"prefer_cached\":false}",
+              "expected": "{\"max_hf_results\":12,\"prefer_cached\":false}",
+              "actual": "{\"max_hf_results\":12,\"prefer_cached\":false}",
+              "passed": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "model": "bge-m3:latest",
+    "artifacts": {
+      "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+      "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+      "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+    },
+    "dimension": 1024,
+    "options": {
+      "num_thread": 8,
+      "num_gpu": 0,
+      "num_ctx": 2048
+    },
+    "truncate": false,
+    "network": "none",
+    "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "workers_sha256": "28a022aa70780850f7ff1c38ff6c076ed9fd9618fa5f9c6e4c4b95c17cc40468",
+    "cpu_stack_sha256": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+    "limit": 512,
+    "batch": 8,
+    "scale": 1000000000,
+    "embedding": "issue vs qualified function name LF excerpt, float32 cosine",
+    "fusion": "equal RRF over reranked sparse hybrid and positive dense ranks",
+    "depth": 24,
+    "offset": 8
+  },
+  "setup": "parent-only precompute; no rank feedback during development"
+}
