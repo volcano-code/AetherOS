@@ -1,0 +1,92 @@
+{
+  "policy": {
+    "development_only": true,
+    "sources": {
+      "aetheros/history/eleven_recovery.py": "8a972f338574c593216aa7b741d735fd19ee70160c7d544ff7632cadebcc3ea9",
+      "scripts/aetheros_eleven_recovery.py": "61302420aded4cafdbb8f8a05c853a652f727f9079bda27b311dfe552585c1a6"
+    },
+    "batch": "3dce6d18167986a4481d4ff755123e6f7800ffc623be6586a97535f8ab77fa30",
+    "previous": "1996b209cad5f2096aca0cacb326bde35ae7bcebc543e0a2922c2996cce8cc03",
+    "rule": "unique related sibling after two ineffective field uses",
+    "extra_model_calls": 0,
+    "extra_public_budget": 1
+  },
+  "records": {
+    "q8-V07": {
+      "case": "V07",
+      "arm": "q8",
+      "events": [
+        {
+          "stage": "probe",
+          "input_sha256": "6fcf5bca2f6d37391f16b89f96b21ea5578a719e4c2b692009b8280ab6c44fa4",
+          "grant": {
+            "action_sha256": "d11a25e1a7d90519c7ec5e8d5860d302ca04414598f351c5564ae5e86ec57de7",
+            "by": "scripted-evaluation",
+            "status": "approved"
+          },
+          "tree": "b241b4493a67a896f9d9296922ae399995925552",
+          "public": {
+            "run_id": "7a929c88-3df4-41c0-bd0b-8cadab8c128c",
+            "revision": "3a1a31aeb25d14a96f1b877c8b3c92c977266d04140d40da3484eac09c79cbee",
+            "duration_ms": 779,
+            "suite": "public",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "collection_sha256": "fa4b47b79c44ba52fffaa52b0ec51a146b1effaef8ee7bbf94146e89e2937300",
+            "total": 3,
+            "matched": 3,
+            "observed_sha256": "2e403d8cb6fdaf9c23a6bf8ef36479a278bbd9aeddf61ff77194579eb1d24b72",
+            "examples": [
+              {
+                "input": "{\"name\":\"scale\",\"original\":4,\"sibling\":9}",
+                "expected": "[4,9,9]",
+                "actual": "[4,9,9]",
+                "passed": true
+              },
+              {
+                "input": "{\"name\":\"codec.type\",\"original\":\"a\",\"override\":\"c\",\"sibling\":\"b\"}",
+                "expected": "[\"c\",\"b\",\"b\"]",
+                "actual": "[\"c\",\"b\",\"b\"]",
+                "passed": true
+              },
+              {
+                "input": "{\"name\":\"enabled\",\"original\":false,\"sibling\":true}",
+                "expected": "[false,true,true]",
+                "actual": "[false,true,true]",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ],
+      "citation": {
+        "path": "src/comfy/model_patcher.py",
+        "symbol": "ModelPatcher.get_model_object",
+        "function_start": 153,
+        "start": 153,
+        "end": 157,
+        "sha256": "25e87002ed914b165f900e85cd827f24475e65a1f28a0a2c44fc4d779a0c94ce",
+        "revision": "1a0486bb96fb1ff10f4ea3c0d62eb815e9630585"
+      },
+      "decision": {
+        "status": "proposed",
+        "reason": "public_pass",
+        "attempts": [
+          {
+            "status": "proposed",
+            "reason": "public_pass",
+            "patch_sha256": "1be2eaa53a50ad02f5b0cca4c6f4fb1b4ff1cde1b57ede8afae6a73d1188468f",
+            "candidate_sha256": "8ff527b5aea2d1a6b9c410ea259a54417621c63d8fc4a7e797af412340ccf66b",
+            "origin": "operator",
+            "operation": {
+              "field": "object_patches_backup",
+              "at": "156",
+              "end": "156",
+              "new": "elif name in self.object_patches_backup:\n    return self.object_patches_backup[name]\nelse:"
+            },
+            "probe": 1
+          }
+        ]
+      }
+    }
+  }
+}
