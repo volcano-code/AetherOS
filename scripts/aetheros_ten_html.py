@@ -31,6 +31,8 @@ REASONS = {
     "incomplete_function": "函数片段不完整", "no_editable_body": "没有可修改的函数体",
     "change_count": "修改数量不符", "excessive_change": "改动过多", "diff_limit": "补丁超出限制",
     "new_iteration": "新增了循环", "docstring_changed": "文档字符串被修改",
+    "unknown_or_shadowed_name": "名称未知或遮蔽了已有变量", "anchor_not_found": "未找到原文锚点",
+    "ambiguous_anchor": "原文锚点不唯一", "unchanged": "语法树没有变化",
 }
 
 
@@ -86,6 +88,9 @@ def operation(attempt, answer):
             parts.append(f'<p>模型判断　{text(answer["cause"])}</p>')
         if changes is None and attempt["reason"] != "invalid_reply":
             changes = answer.get("changes")
+            for pair in answer.get("edits", []):
+                if isinstance(pair, dict) and pair.keys() == {"find", "replace"}:
+                    parts.append(f'<pre>原文　{text(pair["find"])}\n替换　{text(pair["replace"])}</pre>')
     for change in changes or []:
         line = text(change["at"])
         if change["at"] != change["end"]:
@@ -161,6 +166,12 @@ def item(spec, parent, row, stats, grade, transfer):
     evidence = ""
     if transfer:
         evidence = "<p>定位采用" + ("公开父版执行轨迹与静态检索" if stats["used_trace"] else "静态检索") + "。</p>"
+        if stats["used_trace"] and row["decision"].get("paths"):
+            lines = "".join(f'<li>公开样例 {i} · {"通过" if example["passed"] else "失败"}'
+                            f'<code>{text(", ".join(map(str, path)) or "未经过")}</code></li>'
+                            for i, (example, path) in enumerate(
+                                zip(parent["examples"], row["decision"]["paths"], strict=True), 1))
+            evidence += f'<details><summary>父版经过的函数行号（去重）</summary><ol>{lines}</ol></details>'
     if interrupted:
         evidence += '<p class="miss">编辑请求的 Token 与耗时未知。下方仅统计已收到的回执，标有 ≥ 的数值均为下界。</p>'
     metrics = [
@@ -196,11 +207,12 @@ def overview(summary, frozen, transfer, interrupted):
     prep = (f'父版轨迹采集 {seconds(summary["tracing_ms"])}' if transfer
             else f'编码 {seconds(summary["encoding_ms"])}')
     timing = (f'累计生成耗时 ≥ {seconds(summary["generation_ms"])}' if interrupted
-              else f'整批生成 {seconds(frozen["generation_ms"])}')
+              else f'各题推理会话累计 {seconds(frozen["generation_ms"])}（含启动与清理）')
     notes = ""
     if transfer:
         notes += (f'<p>补充批单独计分，与主批成绩不可合并。静态检索结合公开父版执行轨迹，'
-                  f'其中 {summary["traced"]}/10 题使用轨迹辅助定位。每题最多两轮模型编辑，另有最多 16 个算子备选。</p>')
+                  f'其中 {summary["traced"]}/10 题使用轨迹辅助定位。复现只加载一个目标模块及夹具，提供了强文件线索。'
+                  f'每题最多两轮模型编辑，另有最多 16 个算子备选。</p>')
     if interrupted:
         notes += (f'<p class="miss">{"、".join(interrupted)} 运行中断，仍计入 10 题分母。'
                   f'{summary["pending_requests"]} 次编辑请求无回执，已记录的 Token 和生成耗时为下界。</p>')

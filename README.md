@@ -21,6 +21,12 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-10 · 结构化编辑、执行反馈和 20 个新历史缺陷](docs/evidence/r4-10/README.md) ·
+[主批](docs/evidence/r4-10/report.json) · [执行路径辅助批](docs/evidence/r4-10/transfer/report.json) ·
+[独立复算](docs/evidence/r4-10/recount.py) · [离线交互报告](scripts/aetheros_ten_html.py)
+
+两次冻结分别通过 **1/10**，均未达到 40%。主批保留 1 次中断。补充批利用单模块复现提供的文件线索命中 10/10 个目标函数，模型一次联改两处通过 1 题。另一个规则候选通过公开样例后被独立验收淘汰。真实任务中，首改执行失败后根据反馈修复成功的案例仍为 0。两批采用不同任务与策略，单独计分。全程本地推理，付费调用 0 次。
+
 [R4-09 · 跨仓修复、执行反馈和工作台](docs/evidence/r4-09/README.md) ·
 [冻结四题](docs/evidence/r4-09/report.json) · [两道新题](docs/evidence/r4-09/reserve/report.json) ·
 [离线回放生成器](scripts/aetheros_repair_html.py) · [证据复验](scripts/aetheros_verify_r409.py) ·
