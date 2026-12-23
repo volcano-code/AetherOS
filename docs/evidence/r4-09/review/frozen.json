@@ -1,0 +1,1548 @@
+{
+  "plan_sha256": "e58a569a1315f6f4910653f8ea70b283caaf3440a93d4ce0f1a1427e27826b03",
+  "rows": [
+    {
+      "reused": 4,
+      "case": "Q1",
+      "index": {
+        "cosines": [
+          563841977,
+          440685153,
+          454602259,
+          381993662,
+          384977882,
+          340448825,
+          497503361,
+          396750900,
+          372406477,
+          591603501,
+          437776949,
+          472966561,
+          510598185,
+          422834435,
+          434354663,
+          490454376,
+          487674683,
+          398737557,
+          364849975,
+          465433345,
+          393100548,
+          358863954,
+          434297825,
+          464851907,
+          441802469,
+          461801687,
+          433685472,
+          402136186,
+          522937600,
+          517628846,
+          503944916,
+          529848626,
+          495124483,
+          493730446,
+          542945765,
+          511313901,
+          600226394,
+          521619590,
+          488923559,
+          594806886,
+          537435348,
+          559393298,
+          605542665,
+          593590182,
+          613622528,
+          642589430,
+          675456328,
+          558292730,
+          531663759,
+          482338891,
+          568992462,
+          561458556,
+          539968060,
+          553324899,
+          542097939,
+          559645665,
+          556052339,
+          549061759,
+          555829947,
+          577343736,
+          662232598,
+          491866283,
+          546739087,
+          500100312
+        ],
+        "vectors_sha256": "afc2ffedd1d2d989c6276850219a216e57e548e4e4da8f5cf3da0e479ea2223f",
+        "encode_ms": 17818,
+        "version": "0.13.4",
+        "calls": 9,
+        "input_sha256": "fbf5dbdc186ed1f4e28d3f3b09e9af6dfc2039439d674932f56e06b1f7797a35",
+        "binding_sha256": "66257df939cac2bf5b3009203f5e90abb87ebc500e1ccee902952a9da066018f",
+        "elapsed_ms": 24335,
+        "sha256": "b790f184890d62c783c6da7e89c249d8df8b92e9ffdb8e5f6fced859c42ef890"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "8f28da5e285bb134556a915ca8b370e2b7b2a3cf1e925146daa6ac3a665b9bf8",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 34613,
+              "usage": {
+                "prompt_tokens": 261,
+                "completion_tokens": 10,
+                "total_tokens": 271
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 19477476934,
+                  "load_duration": 12254110984,
+                  "prompt_eval_duration": 5524636032,
+                  "eval_duration": 1589745426
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 19479015672,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "14f14f6469938508d285930b3a025c8a8cb5708cbc0b9b4625078857688d4d12",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "a207f957e8865e163eab73e75324842c38d06c98df261824f65418f3dc0e9be3"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "2d28f6547f050bf58ca2c0018b399db2998d1b4559013a4eaebfa3b54b133de7",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "7262f5dff7e177efc1d04c9b9d1c4cbd2944ba7f9836d5de29657c772e97af93",
+              "result_sha256": "bcc5bb49398bcc53e6f379f898e824d8b4a6a2203d1940c5addb9f8c7783ff6a",
+              "receipt": {
+                "effect_id": "84bee254-7b00-44f9-a2fd-1528d3b8ebf8",
+                "action_sha256": "sha256:ec5e2b2f2994b976d2411bb45f7682fe952641fac14e1663e388ede75b2d72ef",
+                "elapsed_ns": 31077676
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "721f77157c7239fe71e4b8e1e3f56c1a0ba8f333497f79a1c1999c7d4f497afc",
+              "result_sha256": "bcc5bb49398bcc53e6f379f898e824d8b4a6a2203d1940c5addb9f8c7783ff6a",
+              "receipt": {
+                "effect_id": "405663a0-6d9a-4662-b47f-e23baa247f3a",
+                "action_sha256": "sha256:28de18b3489c65910347775fb3820ce8e56a6e0e3271cda05a53e114e8904417",
+                "elapsed_ns": 1252091
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "adcc210e9547718d7f6fe3648a3e94ddfb7270af40c9ff57c8f57e7dfbf4257d",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"The mask values are clamped to 255.0 instead of being normalized to 1.0. The invariant to preserve is ensuring mask values are in the range [0.0, 1.0] for floating-point representation.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 39148,
+              "usage": {
+                "prompt_tokens": 580,
+                "completion_tokens": 63,
+                "total_tokens": 643
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 31050071324,
+                  "load_duration": 6274142395,
+                  "prompt_eval_duration": 13111425884,
+                  "eval_duration": 10909899508
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 31060358305,
+                "done_reason": "stop",
+                "response_sha256": "3cae606c0971cf28675b86a5849d63f24ae6073f90d802897854ecad974cf370"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "29b2a61a8416e1f01015eba037a5acca2409ac5e08e335261850fa206ff70b89",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 784,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "c7063d0d028aec4be54bf889dcd6321c1ebc60568d2cf2a396ead5da2e9b19da"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "260c256d3ff18480961e540d47072979a61318aab50af77d62bb1c9454d1bca5",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"155\",\"replacement\":\"        mask = torch.where(temp == color, 1.0, 0.0).float()\",\"start\":\"155\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 34443,
+              "usage": {
+                "prompt_tokens": 684,
+                "completion_tokens": 42,
+                "total_tokens": 726
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 24202898484,
+                  "load_duration": 1249990704,
+                  "prompt_eval_duration": 14834172920,
+                  "eval_duration": 7939732823
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 24203726311,
+                "done_reason": "stop",
+                "response_sha256": "8ccd9fc89d302c1ab03a2faf4be7eeeae730dd74376e86b7d4a0a89d0d3cc682"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "cecc63edf2f3d0f02a3da165703cc2e99ba9d1af42786bed208d7bf881b09c9d",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 682,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "39cbb8b006e6f90c6a72550bed7428ea0e1571a16835f3af7901129f30e7ce68"
+          }
+        },
+        {
+          "stage": "probe",
+          "input_sha256": "f2bc2495bb1646acd3e45dda916584e18275048e068c031dea9613073b281c5b",
+          "grant": {
+            "action_sha256": "8b6473bc3b25da666a382f681ba6dbf99e60487293ed125edc2dfa21417493c7",
+            "by": "scripted-evaluation",
+            "status": "approved"
+          },
+          "tree": "58a31474bf3d3f16bf4096b18cd6b5220d2c0111",
+          "public": {
+            "run_id": "a65ce358-0ae4-4b98-8dbc-3c2192a77b24",
+            "revision": "38bd865b357fa22a955c521d8b61695762c8aa8c220d9e38a7ce12af2c8cb9fb",
+            "duration_ms": 762,
+            "suite": "public",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "collection_sha256": "09ddffe5323705850b98d6624732e449c7e3358de426e707a7dd0ed9466fc8a7",
+            "total": 3,
+            "matched": 3,
+            "observed_sha256": "a36daae2ecd314bd4af05478749ea156d9ff495233c752d73123a20b43971c96",
+            "examples": [
+              {
+                "input": "RGB=[1, 0, 0], color=0xff0000",
+                "expected": "[1.0]",
+                "actual": "[1.0]",
+                "passed": true
+              },
+              {
+                "input": "RGB=[1, 0, 0], color=0x0000ff",
+                "expected": "[0.0]",
+                "actual": "[0.0]",
+                "passed": true
+              },
+              {
+                "input": "RGB=[0, 0, 0], color=0x000000",
+                "expected": "[1.0]",
+                "actual": "[1.0]",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ],
+      "clocks": [
+        15,
+        15,
+        16,
+        31,
+        921
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_mask.py",
+            "symbol": "ImageColorToMask.image_to_mask",
+            "function_start": 152,
+            "start": 152,
+            "end": 156,
+            "sha256": "a5c4745f42c7b330267fce55592a0f0bd6d26f800183403e25b13d005a466324",
+            "revision": "9f1069290c53c738998204eb87e82e595808871f"
+          },
+          {
+            "path": "src/comfy_extras/nodes_mask.py",
+            "symbol": "ImageColorToMask.INPUT_TYPES",
+            "function_start": 139,
+            "start": 139,
+            "end": 145,
+            "sha256": "e63f50f534acbac5f4f1303d3cc03ba3830d6a12fb0a9bafbbb39ae73f6d8e0e",
+            "revision": "9f1069290c53c738998204eb87e82e595808871f"
+          },
+          {
+            "path": "src/comfy_extras/nodes_mask.py",
+            "symbol": "ThresholdMask.image_to_mask",
+            "function_start": 364,
+            "start": 364,
+            "end": 366,
+            "sha256": "90cb3dbd20f0699f88853d862afd460b8389909f9bd95456c5f11f85aac6b127",
+            "revision": "9f1069290c53c738998204eb87e82e595808871f"
+          },
+          {
+            "path": "src/comfy_extras/nodes_mask.py",
+            "symbol": "ImageToMask.image_to_mask",
+            "function_start": 132,
+            "start": 132,
+            "end": 135,
+            "sha256": "5b854fb621f08471ceb6c1b2ef31bb9bb090b5e220cacf2464fc4972104513a9",
+            "revision": "9f1069290c53c738998204eb87e82e595808871f"
+          },
+          {
+            "path": "src/comfy_extras/nodes_mask.py",
+            "symbol": "MaskToImage.mask_to_image",
+            "function_start": 113,
+            "start": 113,
+            "end": 115,
+            "sha256": "2f46c15ee8742d69b2a639e4a3f3b35a34793c47838b4bc41aa59088ddad0294",
+            "revision": "9f1069290c53c738998204eb87e82e595808871f"
+          }
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_mask.py",
+          "symbol": "ImageColorToMask.image_to_mask",
+          "function_start": 152,
+          "start": 152,
+          "end": 156,
+          "sha256": "a5c4745f42c7b330267fce55592a0f0bd6d26f800183403e25b13d005a466324",
+          "revision": "9f1069290c53c738998204eb87e82e595808871f"
+        },
+        "attempts": [
+          {
+            "status": "proposed",
+            "reason": "public_pass",
+            "patch_sha256": "21ccb40d97011265457000d6468e86cee31b7b1db2849278e8a1913988e76c04",
+            "candidate_sha256": "fc7862f3ffb545e89c80b5ddb6afacdeef78acfa5b38d89601b1b6b532595603"
+          }
+        ],
+        "route": "direct",
+        "reads": [
+          1
+        ]
+      },
+      "elapsed_ms": 922
+    },
+    {
+      "reused": 4,
+      "case": "Q2",
+      "index": {
+        "cosines": [
+          482662551,
+          435704168,
+          489077660,
+          478162748,
+          458688241,
+          381107655,
+          444934547,
+          492538783,
+          465149245,
+          459122009,
+          484683830,
+          398588389,
+          356337997,
+          453904306,
+          432093068,
+          447396620,
+          479536610,
+          384195547,
+          438953700,
+          418103546,
+          356699799,
+          443030970,
+          402490955,
+          390233517,
+          478933651,
+          402439371,
+          412399367,
+          411159059,
+          358718723,
+          310360322,
+          346034122,
+          585476402,
+          581627399,
+          441577950,
+          526110863,
+          540261957,
+          528328866,
+          548435097,
+          489525747,
+          511553118,
+          495657336,
+          426358659,
+          471992187,
+          448105701,
+          423220919,
+          408910494,
+          435346272,
+          559443226,
+          468735107,
+          430475009,
+          440213862,
+          637618270,
+          546914666,
+          657318511,
+          542029339,
+          754928167,
+          456884449
+        ],
+        "vectors_sha256": "ced1ee13fe8df6cd27c90bc4867ab41afe5fca6ab124d7ae5c585c74cf76845b",
+        "encode_ms": 18576,
+        "version": "0.13.4",
+        "calls": 9,
+        "input_sha256": "c688001cbe6af506ab6c45608986aff3d67487f9a4b9ee5d3dc6cc0c89d7aff1",
+        "binding_sha256": "fa2acbb99f0cfe54c00be5b3a4e573ebbb156e3dc9585d81e130085777419b42",
+        "elapsed_ms": 24548,
+        "sha256": "a1e8dbf56cc7b4d4ff15f035cf1d1b9f493a5cd46e089ec25c3230f7f92c2ad8"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "15caf92587a213e3e1440408ee173bd68ccbbf894bc766bb4d0d3f114d4286cf",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 15262,
+              "usage": {
+                "prompt_tokens": 258,
+                "completion_tokens": 10,
+                "total_tokens": 268
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 9006423997,
+                  "load_duration": 1708959848,
+                  "prompt_eval_duration": 5374423646,
+                  "eval_duration": 1825469759
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 9007416695,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "7d761735182b7107f74a5a3da7a352dd586521285fb5c1ba98dd72fad42467a8",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "1d2ed18cb69ba39bb6a2fd92d859f402cdbe0b007e6b5108bccd24ebe3598d3b"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "33eeb1eeff0bc5d315467ca4fda13ee59651b96e6a4d0cabe547e368ec48e47f",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "521f093be7aa3b47f317ba0448011f03303a6e1605a90dae29e6de9095d59b70",
+              "result_sha256": "e1909e8ba404adddec70ac6d42c729aa92da8eb170bde818374190447db23158",
+              "receipt": {
+                "effect_id": "7927938e-44c8-4c90-b486-ea476f8f2a8c",
+                "action_sha256": "sha256:c0a4fa39f46cfffa3d8ee22ac764a37fdcbe647a067d08a39f8c9082e056c7aa",
+                "elapsed_ns": 39014625
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "ec9c17b0c3a77d87a92bb757e7ca489f70092a2a4918d1c405fd521aeb9a8ffb",
+              "result_sha256": "41f569667bdc7de317bd8788fa4ca64ab62313866e390223c2c6e5cecb1b6279",
+              "receipt": {
+                "effect_id": "29cbf1c4-9c7e-4d5e-a55d-ee24f2248fa8",
+                "action_sha256": "sha256:32f859d59a33e652caeb317b3b7ad7fd5fb21a2fba584ecf2ba7cf6774854e21",
+                "elapsed_ns": 1211777
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "d5eac1da2af03dd28b7f0bf781e95c8e6bf92d5b076541b4f0ad4fd9d9597725",
+              "result_sha256": "c839e880a9d36aca859d278268734d97b0db85969fcb97ff270f0b6114046742",
+              "receipt": {
+                "effect_id": "b02b276a-4d4b-4c09-8e52-6d894c4faa73",
+                "action_sha256": "sha256:681c72f1e2931693b1b6fbad8572d7fdac5fcd4b893fd564974196952a19e2a6",
+                "elapsed_ns": 1341138
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "ba9554baad38b38c8c8634f147185569fa02486d9a46655472eb546daacbd3be",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"The function fails to escape plain tilde (~) and caret (^) characters, which should be converted to \\\\textasciitilde{} and \\\\textasciicircum{} respectively, while preserving math delimiters and existing LaTeX commands.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 38469,
+              "usage": {
+                "prompt_tokens": 793,
+                "completion_tokens": 62,
+                "total_tokens": 855
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 31830309178,
+                  "load_duration": 1459737564,
+                  "prompt_eval_duration": 18111846831,
+                  "eval_duration": 11913229363
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 31864332539,
+                "done_reason": "stop",
+                "response_sha256": "3ce21353cb5b4fbe881f704d6a1775f6a3fc32f7f2d611243ef92f8fa56ed941"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "f35388614a76e7883647a6b2e44e80e09a053b3175fc8bf9e2ff25e6ae5a3933",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 821,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "d972cd1e9347f34e955a58118188c89fb165f7ee276ff3c4056d7bbed2c8b7aa"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "1cd313e1733e7f74fe796b7400cb763bbca16b7ac4af8ef2861522deae3f43ce",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"1653\",\"replacement\":\"    text = _LATEX_SPECIAL.sub(r\\\"\\\\\\\\\\\\1\\\", text)\\n    text = text.replace(\\\"~\\\", \\\"\\\\\\\\textasciitilde{}\\\")\\n    text = text.replace(\\\"^\\\", \\\"\\\\\\\\textasciicircum{}\\\")\",\"start\":\"1652\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 43330,
+              "usage": {
+                "prompt_tokens": 906,
+                "completion_tokens": 78,
+                "total_tokens": 984
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 36624799361,
+                  "load_duration": 1477839316,
+                  "prompt_eval_duration": 19191499929,
+                  "eval_duration": 15774232958
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 36625712331,
+                "done_reason": "stop",
+                "response_sha256": "3cc9cd72da1b30a32454e6843dafdf68af60dab0369eeb85393b1d7bccf042c9"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "1b36b73b9f01e8a135d29c56a360d3fce21153faa03dce44b98291a2aafce2fb",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 827,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "6bc9965c133fda79cc2c28e60e5bf24f45c106c643815a169352869c0f6809e2"
+          }
+        },
+        {
+          "stage": "probe",
+          "input_sha256": "8ed5e4efd532eefd7e3de6cf95c85b555238450718f84ff4c9fbd3dc08ddd710",
+          "grant": {
+            "action_sha256": "72d0150c53693701ec8a9cd5c8b14fa775ab7e01a427943be7efb9a8bc965c93",
+            "by": "scripted-evaluation",
+            "status": "approved"
+          },
+          "tree": "0ec7b480dc95da39ca850a7b57f3729df3381216",
+          "public": {
+            "run_id": "4aef3d57-a9f1-4f5d-b58a-e56f66a85bcc",
+            "revision": "d0901f1e28cb14e0ba88ffd27a7562928b734da38c32c58890ea0e4f40c299d8",
+            "duration_ms": 526,
+            "suite": "public",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "collection_sha256": "2132ce67854e717a37040bee9ade7cf44359a106eca71418c91ec160adef4675",
+            "total": 3,
+            "matched": 3,
+            "observed_sha256": "1614494c542d51874930b59bfcae457985966350b554f9685efb25c698ecb415",
+            "examples": [
+              {
+                "input": "A~B",
+                "expected": "\"A\\\\textasciitilde{}B\"",
+                "actual": "\"A\\\\textasciitilde{}B\"",
+                "passed": true
+              },
+              {
+                "input": "a^b",
+                "expected": "\"a\\\\textasciicircum{}b\"",
+                "actual": "\"a\\\\textasciicircum{}b\"",
+                "passed": true
+              },
+              {
+                "input": "$x^2$",
+                "expected": "\"$x^2$\"",
+                "actual": "\"$x^2$\"",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ],
+      "clocks": [
+        35,
+        35,
+        36,
+        65,
+        749
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/researchclaw/templates/converter.py",
+            "symbol": "_escape_latex",
+            "function_start": 1636,
+            "start": 1636,
+            "end": 1658,
+            "sha256": "fa7c2f655398de205e8260a8c0a19c959dced5d4bf52949664461543948fdd4a",
+            "revision": "8d8e426a0fdd4d4072aee141b7398d4d843358f6"
+          },
+          {
+            "path": "src/researchclaw/templates/converter.py",
+            "symbol": "_render_code_block",
+            "function_start": 1226,
+            "start": 1237,
+            "end": 1260,
+            "sha256": "1aad1bc61426367cf5192557c8895b6187ea5350f9a24f08e985198bedae79b8",
+            "revision": "8d8e426a0fdd4d4072aee141b7398d4d843358f6"
+          },
+          {
+            "path": "src/researchclaw/templates/converter.py",
+            "symbol": "_convert_inline",
+            "function_start": 1326,
+            "start": 1387,
+            "end": 1412,
+            "sha256": "806d81343b6e4981ab851c5685561fc6dbd59bd2345335af0b3f59e51f22525c",
+            "revision": "8d8e426a0fdd4d4072aee141b7398d4d843358f6"
+          },
+          {
+            "path": "src/researchclaw/templates/converter.py",
+            "symbol": "markdown_to_latex",
+            "function_start": 52,
+            "start": 91,
+            "end": 122,
+            "sha256": "ce5893ef4ed91a6a05c27a48ed8d6b935afd31b68ab7ffd8aee8da1960af7a5d",
+            "revision": "8d8e426a0fdd4d4072aee141b7398d4d843358f6"
+          },
+          {
+            "path": "src/researchclaw/templates/converter.py",
+            "symbol": "_sanitize_latex_output",
+            "function_start": 135,
+            "start": 202,
+            "end": 233,
+            "sha256": "a7d25297cc32991d502a5789e3d2b628f4d439267406041915b1f58cc090352d",
+            "revision": "8d8e426a0fdd4d4072aee141b7398d4d843358f6"
+          }
+        ],
+        "selected": {
+          "path": "src/researchclaw/templates/converter.py",
+          "symbol": "_escape_latex",
+          "function_start": 1636,
+          "start": 1636,
+          "end": 1658,
+          "sha256": "fa7c2f655398de205e8260a8c0a19c959dced5d4bf52949664461543948fdd4a",
+          "revision": "8d8e426a0fdd4d4072aee141b7398d4d843358f6"
+        },
+        "attempts": [
+          {
+            "status": "proposed",
+            "reason": "public_pass",
+            "patch_sha256": "8c0a4140dbbe2ae0b72e4eea32426ba0570d170213c06f739594f14de945d895",
+            "candidate_sha256": "609bd614ff114bb2de4164bb55a5085647a4e69e6a514ea858d3bdff2cf208af"
+          }
+        ],
+        "route": "direct",
+        "reads": [
+          1
+        ]
+      },
+      "elapsed_ms": 749
+    },
+    {
+      "reused": 4,
+      "case": "Q3",
+      "index": {
+        "cosines": [
+          431071560,
+          460257780,
+          392215759,
+          406687348,
+          393764408,
+          486705868,
+          390330644,
+          393191846,
+          512455586,
+          475209170,
+          450107169,
+          527379926,
+          510826295,
+          391853181,
+          490613858,
+          499050989,
+          463284567,
+          386245988,
+          318325873,
+          394858923,
+          390258854,
+          379725833,
+          352377783,
+          375490088,
+          442594532,
+          443408777,
+          388767867,
+          386074635,
+          332978444,
+          736012654,
+          497257346,
+          493353517,
+          560704737,
+          445769240,
+          511826872,
+          494612676,
+          485580509,
+          507231737,
+          544966096,
+          600121151,
+          553873323,
+          584509722,
+          655214615,
+          740566862,
+          481221322,
+          479984046,
+          486353921,
+          490402343,
+          493121701,
+          471028773,
+          478711048,
+          476604245,
+          446146439,
+          528354602,
+          448126806,
+          501001244,
+          460706155,
+          517726683,
+          515969859,
+          563909038,
+          501593621,
+          559530975,
+          483670749,
+          570433025,
+          494462063,
+          537819544,
+          542977746,
+          556101150,
+          522503452,
+          573539490,
+          529297843,
+          534726620,
+          493709942,
+          531156883,
+          590265897,
+          445016487,
+          423941188,
+          391005531,
+          425276691,
+          465498522,
+          450038872,
+          429589438,
+          435678717,
+          451366208,
+          468054042
+        ],
+        "vectors_sha256": "1c089a91b5aee6e1aa0b7a354d3160dbefedf9921eb0333782c3031cd3efc404",
+        "encode_ms": 23751,
+        "version": "0.13.4",
+        "calls": 12,
+        "input_sha256": "753dfd91f01a2d8653a26af20bb32b86d58ec88ceb685ff68e0cae72b85a7916",
+        "binding_sha256": "314748355717df864f241c79ba43aba654374307336c19503ccb3fecad3b1e69",
+        "elapsed_ms": 33631,
+        "sha256": "946f4e8906b50de3206cc7a18b6a2defac09f28c101a8b3ace0ce89bf1b31923"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "d5947e5b2df4b3bdaabf2e558afd6dfb7579247bd1a253e90a305d43081e6604",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 19174,
+              "usage": {
+                "prompt_tokens": 253,
+                "completion_tokens": 10,
+                "total_tokens": 263
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 8987394962,
+                  "load_duration": 1419506898,
+                  "prompt_eval_duration": 6025320655,
+                  "eval_duration": 1452752465
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 8990038585,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "c668c2345dfe633175e781c7b74755004205b41c7184f8fcabccd22a734b2491",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "05f0547bbf89e37e23033877ae900b98c17ab9ebca39fa89b646202dc00c1f9f"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "c694bbdeffe4cfe45b3c964eff372e412fb1bc47a63aa0ef1ef2a2c9f96289d7",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "edabb292283431a69f0d24d89bc0e026d96208cca7f6166e592ad8999eb93cb5",
+              "result_sha256": "821a09b2813d1443863ccbc3f25c254a1dde2cdf09559b1eb089091bdeaa3b05",
+              "receipt": {
+                "effect_id": "d662b8da-a82b-4c1a-8c6e-4a0c4394ea74",
+                "action_sha256": "sha256:205ffaff8227e6381dcde0e8586983bd32ff929af2259086d254dbc83988d09a",
+                "elapsed_ns": 34031172
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "7547712f323aeba55877845ea306fd7eb403f63874f655b6f1a3693b0db7ae4e",
+              "result_sha256": "821a09b2813d1443863ccbc3f25c254a1dde2cdf09559b1eb089091bdeaa3b05",
+              "receipt": {
+                "effect_id": "f28c9a0c-ccf1-4864-97f5-8a48be5377f1",
+                "action_sha256": "sha256:f62a7c47caa45016b89d12be4008ea188a23b02949dc2c32197f38e58a6a95ec",
+                "elapsed_ns": 956365
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "d597f07d50ed33342a4aea69783f269df7165502a317751737a2cfb201279fdc",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"The execute method incorrectly returns the decoded audio without applying the tile size, leading to ignored tile size parameters along the time axis.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 35746,
+              "usage": {
+                "prompt_tokens": 604,
+                "completion_tokens": 38,
+                "total_tokens": 642
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 28613241766,
+                  "load_duration": 9439132622,
+                  "prompt_eval_duration": 11505699610,
+                  "eval_duration": 6551308180
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 28616857692,
+                "done_reason": "stop",
+                "response_sha256": "dbe28acfe01d4b121745d134ef4108c03d4727ef2d9a4ce1ed26976d8b82c6e3"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "76790d06068899f74fab568f09775bbc11dee52b85cef4f0814812f058d2ae6f",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 748,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "0ce95853b499e94b1963f84879bc3416ca365a3f0dca176039d7a5867130371f"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "380021221039ca18a01e9430a4d80df9de2424046bb788d71da5a3b83fa75cd1",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"151\",\"replacement\":\"        tile_x = tile_size if tile_size is not None else None\\n        tile_y = tile_size if tile_size is not None else None\\n        return IO.NodeOutput(vae_decode_audio(vae, samples, tile_x, tile_y, overlap))\",\"start\":\"150\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 32850,
+              "usage": {
+                "prompt_tokens": 683,
+                "completion_tokens": 73,
+                "total_tokens": 756
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 26699582754,
+                  "load_duration": 1243425909,
+                  "prompt_eval_duration": 14220224272,
+                  "eval_duration": 11093158485
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 26701468322,
+                "done_reason": "stop",
+                "response_sha256": "e1c5094637fdc7b55875d567ed52baaa1e24f38b01b79ce6e1a72637f48db83b"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "b0bd481dc5c6e7ca006b468a7c4a6ab2b3cab4d2b3d222d374d5dc9c8212463d",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 836,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "29bd3939bf4ce2e725c9609c38dd63712835f92803912bd47da8e66057bfa4f4"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "06034ca624d59446bd7d47f92275f3f09aeb8580c989495f50470cfe2488ed76",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "7a8227c639b8c08d390f73658d0151f531cdbf6a8ca6f975bfa0c904d9833499",
+              "result_sha256": "30866e97126c3e5df12ada3646129252624f400c7966d25c1025a0a420654cd8",
+              "receipt": {
+                "effect_id": "00de8585-f581-4378-985f-b48a1ae3cf3c",
+                "action_sha256": "sha256:9f5864b0cd258f8dece27226f19b0c1d8a1c464d80e2451fd37596eab436e07c",
+                "elapsed_ns": 29773167
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "5d4cc328bd3a7e6baa560b32bbc22278b22bcaa997c171ddceefe2fe92ece063",
+              "result_sha256": "30866e97126c3e5df12ada3646129252624f400c7966d25c1025a0a420654cd8",
+              "receipt": {
+                "effect_id": "3da67587-3310-4b9c-bf19-2738b28f683d",
+                "action_sha256": "sha256:9982bdf27af239d1ac8258dc00d3483a02d967ea10078c8a0bf8a71f6034aca0",
+                "elapsed_ns": 1231024
+              }
+            }
+          ]
+        },
+        {
+          "stage": "correct",
+          "input_sha256": "3bb960c4e629f604d381a264b14dde1b14e55432eacd7ecc7d69ae6339d6a859",
+          "turn": {
+            "response": "{\n  \"failed_assumption\": \"The code assumes that the tile size refers only to the vertical dimension (tile_y) and not the horizontal (tile_x) when using tiled decoding.\",\n  \"keyword\": \"tile_x\",\n  \"line\": \"99\",\n  \"value\": \"tile\"\n}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 32899,
+              "usage": {
+                "prompt_tokens": 654,
+                "completion_tokens": 63,
+                "total_tokens": 717
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 24283550985,
+                  "load_duration": 1525162022,
+                  "prompt_eval_duration": 12096629573,
+                  "eval_duration": 10567956253
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 24284554454,
+                "done_reason": "stop",
+                "response_sha256": "6edeebeaaf43406d0a7be1ecad2ff013dcb9260f625873724e387fa12571d173"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "07b1c735e6577508520548c0346e50fefa2115b90a6684c5d6ab6d592e3b987e",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 796,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "738fa02b6639ff22f24c4a6d052421671e51b6e726a274aeacb838aefa514672"
+          }
+        },
+        {
+          "stage": "probe",
+          "input_sha256": "3eb98b7f9dc54c3dcbfb73e79b05d5176c742084a60e7415bb1d2bb3893f3d3f",
+          "grant": {
+            "action_sha256": "54134a87db4f38b741d09071d2dd07383c0bab120c368cd2d8e23a77f2ccaa55",
+            "by": "scripted-evaluation",
+            "status": "approved"
+          },
+          "tree": "5d37b5876c7b8a719eee6e482b558888daab3a04",
+          "public": {
+            "run_id": "819d67ca-a837-4291-a33a-63f435a06e45",
+            "revision": "e3c351b691de9aa3dba94c99e3a759ff855eb03c3e2252611f8ff1da97432599",
+            "duration_ms": 520,
+            "suite": "public",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "collection_sha256": "f5dd8e8302522055ea5c1a622c80c7f8764d5f5191ad360d9e8efad963c094cf",
+            "total": 3,
+            "matched": 3,
+            "observed_sha256": "d328c55fd4b7deb3725a117b6c049bee1e850f7a6967d2f29234e29482582e7f",
+            "examples": [
+              {
+                "input": "tile=256, overlap=32, rate=48000",
+                "expected": "[[\"tile_x=256,tile_y=256,overlap=32\"],48000,4.0]",
+                "actual": "[[\"tile_x=256,tile_y=256,overlap=32\"],48000,4.0]",
+                "passed": true
+              },
+              {
+                "input": "tile=512, overlap=64, rate=48000",
+                "expected": "[[\"tile_x=512,tile_y=512,overlap=64\"],48000,4.0]",
+                "actual": "[[\"tile_x=512,tile_y=512,overlap=64\"],48000,4.0]",
+                "passed": true
+              },
+              {
+                "input": "tile=None, overlap=None, rate=44100",
+                "expected": "[[\"plain\"],44100,4.0]",
+                "actual": "[[\"plain\"],44100,4.0]",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ],
+      "clocks": [
+        22,
+        22,
+        22,
+        42,
+        1936,
+        41211,
+        41883
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/comfy_extras/nodes_audio.py",
+            "symbol": "VAEDecodeAudioTiled.execute",
+            "function_start": 150,
+            "start": 150,
+            "end": 151,
+            "sha256": "2aa766b2f4a6d70e00241ea38ee765c03ccbad9261daf47777979278d5231034",
+            "revision": "9ebee0a2179b361a24c20838c1848d7988320636"
+          },
+          {
+            "path": "src/comfy_extras/nodes_audio.py",
+            "symbol": "vae_decode_audio",
+            "function_start": 97,
+            "start": 97,
+            "end": 107,
+            "sha256": "a3e43933602ac3da1e27ca25e2b7d777cb938ac0276505c5218afaaa5cd3019d",
+            "revision": "9ebee0a2179b361a24c20838c1848d7988320636"
+          },
+          {
+            "path": "src/comfy_extras/nodes_audio.py",
+            "symbol": "VAEDecodeAudioTiled.define_schema",
+            "function_start": 134,
+            "start": 134,
+            "end": 147,
+            "sha256": "65e31779c0cc107517cce2af66228f16e2805c9acee7b158b4fc10c29ceb9bb7",
+            "revision": "9ebee0a2179b361a24c20838c1848d7988320636"
+          },
+          {
+            "path": "src/comfy_extras/nodes_audio.py",
+            "symbol": "VAEEncodeAudio.execute",
+            "function_start": 83,
+            "start": 83,
+            "end": 92,
+            "sha256": "ecd371e0d2ba954522ad1f1053f2b3dcc2009f4f36f641876ff223bc1fcb9667",
+            "revision": "9ebee0a2179b361a24c20838c1848d7988320636"
+          },
+          {
+            "path": "src/comfy_extras/nodes_audio.py",
+            "symbol": "match_audio_sample_rates",
+            "function_start": 499,
+            "start": 499,
+            "end": 511,
+            "sha256": "f1addb8f7551bef1d682118cc02c56ec6f69a6d852bd6dbbc0d5d7049968ed23",
+            "revision": "9ebee0a2179b361a24c20838c1848d7988320636"
+          }
+        ],
+        "selected": {
+          "path": "src/comfy_extras/nodes_audio.py",
+          "symbol": "vae_decode_audio",
+          "function_start": 97,
+          "start": 97,
+          "end": 107,
+          "sha256": "a3e43933602ac3da1e27ca25e2b7d777cb938ac0276505c5218afaaa5cd3019d",
+          "revision": "9ebee0a2179b361a24c20838c1848d7988320636"
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "reason": "body_only",
+            "patch_sha256": null,
+            "candidate_sha256": null
+          },
+          {
+            "status": "proposed",
+            "reason": "public_pass",
+            "patch_sha256": "f4f9743676e569696b3f13ed63688731c6eea5fcb5ab0bc761780e7c67df6674",
+            "candidate_sha256": "8e0e51f0a46b8d107adf691d0935d71d30765693457857f8cc06cd7883f15579"
+          }
+        ],
+        "route": "delegate",
+        "reads": [
+          1,
+          2
+        ]
+      },
+      "elapsed_ms": 41883
+    },
+    {
+      "reused": 4,
+      "case": "Q4",
+      "index": {
+        "cosines": [
+          459624729,
+          535347875,
+          563880470,
+          464851101,
+          438782506,
+          395364207,
+          411191890,
+          411594240,
+          422310548,
+          440751976,
+          436403511,
+          408814718,
+          395647206,
+          395610555,
+          405353756,
+          407013772,
+          357551950,
+          419067612,
+          448981780,
+          447799284,
+          423881153,
+          369970807,
+          512898642,
+          446546420,
+          433836883,
+          470958757,
+          472492894,
+          396179729,
+          432861901,
+          473782537,
+          371872638,
+          454383099
+        ],
+        "vectors_sha256": "1fd0f77036a9fc0e65e58eb58edb5eedf83e58e5a506758f9038f5e20edb6829",
+        "encode_ms": 8574,
+        "version": "0.13.4",
+        "calls": 5,
+        "input_sha256": "09a40fce23fb8eef3caf874d70b92e525f6fa09a71c00e185ee35f4da9d0262e",
+        "binding_sha256": "194a057b592e841f06322a6b395a649f3d4060f8e411e08300dd19c4a66be592",
+        "elapsed_ms": 14756,
+        "sha256": "53eecb245b47190405185322623de3d4c328349da038d9f5bd900cdf02646a04"
+      },
+      "events": [
+        {
+          "stage": "pick",
+          "input_sha256": "8289748912a562b480583406a59c6ef7dc09aa9c6da4c6e2a342030df725d59c",
+          "turn": {
+            "response": "{\"action\":\"read\",\"rank\":\"1\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 21991,
+              "usage": {
+                "prompt_tokens": 245,
+                "completion_tokens": 10,
+                "total_tokens": 255
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 7333746133,
+                  "load_duration": 1265570208,
+                  "prompt_eval_duration": 4530443295,
+                  "eval_duration": 1405739231
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 7334619721,
+                "done_reason": "stop",
+                "response_sha256": "a9585ec64618194adb7b6f186533174d6a4fdf2cc495c82826c566d06d3d0a6c"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "e3e5328608e74c7aa99fa6747397b782a63e1226c7932ec25407e722dad2a40f",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 583,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "9fb2d9c1c4657d3f1f36c74447181cd40da40ebc3d0d9cc6f539e9ecc96de414"
+          }
+        },
+        {
+          "stage": "read",
+          "input_sha256": "0cf63f879b30eb54a9e576cd449eeeca4e5e0c668cb419771c2d9be19114be27",
+          "proof": [
+            {
+              "tool": "search",
+              "args_sha256": "2c948ad02910780294ae7b0108379d92d33aaea797bb75353cb25acecfde3640",
+              "result_sha256": "9cec1799aba75211d7a84e1dc7cf654446f90d0c131c2099e21898bc5ab95989",
+              "receipt": {
+                "effect_id": "63f35072-a9f6-464f-b95a-f8f9aba94dbb",
+                "action_sha256": "sha256:73fd379d26ef82a0f0f65f555f2021d6ac9751d427a192e4e0d1d1df1435b16d",
+                "elapsed_ns": 26441437
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "d502333b07c01a4649e9110b39e4b32ac7c7e96e86cfc278bd98af5167e85ac5",
+              "result_sha256": "9fff61da32600408b097f95caeb309e9ea2d935dd44a303a073aa46d9eae43b9",
+              "receipt": {
+                "effect_id": "a31886c6-74a3-411f-ab32-f5204a99404e",
+                "action_sha256": "sha256:5ea19828f43191d75de93724099601a41aeaec63c7d292f8954a59064ca73b95",
+                "elapsed_ns": 956311
+              }
+            },
+            {
+              "tool": "read",
+              "args_sha256": "f8885efbc6ccb8881f9fc996ae15082356052c2cb2ff32a6c49f50e65fa60b1e",
+              "result_sha256": "20a92a4be37ad275ca715acbd2e9eefd703ea0d74854563f46fd2ce10de18de4",
+              "receipt": {
+                "effect_id": "dd1246df-988f-471b-b286-148fa2740333",
+                "action_sha256": "sha256:671147f177f7f38fb197fa952b7853c2ac4b439bee202f16b7cc48db2c7c38fe",
+                "elapsed_ns": 1038835
+              }
+            }
+          ]
+        },
+        {
+          "stage": "inspect",
+          "input_sha256": "db397d4c06c3a62239419ea62326fab18b15e96987935869c72fe36a61c9d741",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"rank\":\"1\",\"reason\":\"The code fails to include the year field when the year is missing, leading to incomplete BibTeX entries. The invariant to preserve is ensuring the year field is always included, using 'Unknown' for missing years.\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 35889,
+              "usage": {
+                "prompt_tokens": 829,
+                "completion_tokens": 55,
+                "total_tokens": 884
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 29304424973,
+                  "load_duration": 1710042145,
+                  "prompt_eval_duration": 17531812405,
+                  "eval_duration": 9837882790
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 29308197620,
+                "done_reason": "stop",
+                "response_sha256": "d13ac7fc46ca1677e18ac4df1100ecec86f6f93ae827e960c84fcdf6cb7f0752"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "85438824a42d06e4af42c264ffd140356e226c0778d0a601fd81547e7a0a5338",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 811,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "c2603d80885a08594ed59bfa2041fc98c4de88a0d4d73a2f167206288d8c7319"
+          }
+        },
+        {
+          "stage": "edit",
+          "input_sha256": "5aedf5efb1e5c88f88915105ed5ce5742bb2b11afbf1692570b2f4aecf08b9b1",
+          "turn": {
+            "response": "{\"action\":\"edit\",\"end\":\"143\",\"replacement\":\"        if self.year:\\n            lines.append(f\\\"  year = {{{self.year}}},\\\")\\n        else:\\n            lines.append(f\\\"  year = {{Unknown}},\\\")\",\"start\":\"141\"}",
+            "metrics": {
+              "provider_attempts": 1,
+              "live_attempts": 0,
+              "provider_ms": 47237,
+              "usage": {
+                "prompt_tokens": 935,
+                "completion_tokens": 59,
+                "total_tokens": 994
+              },
+              "usage_source": "ollama",
+              "local_inference": {
+                "timings_ns": {
+                  "total_duration": 30391818097,
+                  "load_duration": 1501248825,
+                  "prompt_eval_duration": 19038021424,
+                  "eval_duration": 9703879759
+                },
+                "ollama_version": "0.13.4",
+                "elapsed_ns": 30392830307,
+                "done_reason": "stop",
+                "response_sha256": "a3fab051242e7f6215638bff0908166c5be1bfe3bd730d53b87abce2f657aadb"
+              },
+              "estimated_micro_usd": null,
+              "price_basis": null,
+              "billed_cost": null
+            },
+            "runtime": {
+              "termination_confirmed": true,
+              "cleanup_confirmed": true,
+              "session_sha256": "72f989e7a2e9e2a40f1a935e8e93415e33fc448f5592b210b11733cb0cee0abc",
+              "python": "3.14.9",
+              "requests": 1,
+              "denied_metadata": 7,
+              "plugins": 78,
+              "plugin_digest": "3f7d3b805049da84f9435883eea1b3663159d37db799a9b9335e7471314f43d4",
+              "stdout_bytes": 782,
+              "stderr_bytes": 0
+            },
+            "prompt_sha256": "3b265c1da253561baba0cd840962da5cf4de96a1d91b13731a99efe82d11474e"
+          }
+        },
+        {
+          "stage": "probe",
+          "input_sha256": "2ab0a70c5a59eece9db55628b64cd3376df455ad5c590e70b113196ee8222427",
+          "grant": {
+            "action_sha256": "8553370bfea06f491b7fd2a19ffd2aa8d90596329a34f028f51754512e24e38a",
+            "by": "scripted-evaluation",
+            "status": "approved"
+          },
+          "tree": "ac16a01a29820b13b60041063a1a2c57c932386d",
+          "public": {
+            "run_id": "2529d7e3-7c87-4a6f-b6fa-a4fd8302efb3",
+            "revision": "0420bd7f95eb96c3a1f9b0fd724f183f17242ca9e5b00d386e387e9010265c5c",
+            "duration_ms": 627,
+            "suite": "public",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "collection_sha256": "0006789ff60b11e65a03b9a621afc9f53a9adcc91d56def60c9d032a8087cf52",
+            "total": 3,
+            "matched": 3,
+            "observed_sha256": "8495e6fef6d3c86ed1853d6cbcb0e97e1bf60a24e9b44516500b1fbe0b2cb673",
+            "examples": [
+              {
+                "input": "title=Networks, year=0, author='A. Brown', venue=''",
+                "expected": "[\"year = {Unknown},\"]",
+                "actual": "[\"year = {Unknown},\"]",
+                "passed": true
+              },
+              {
+                "input": "title=Parsing, year=2020, author='', venue=''",
+                "expected": "[\"year = {2020},\"]",
+                "actual": "[\"year = {2020},\"]",
+                "passed": true
+              },
+              {
+                "input": "title=Results, year=0, author='', venue='ICML'",
+                "expected": "[\"year = {Unknown},\"]",
+                "actual": "[\"year = {Unknown},\"]",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ],
+      "clocks": [
+        12,
+        13,
+        13,
+        28,
+        728
+      ],
+      "proposal": {
+        "matches": [
+          {
+            "path": "src/researchclaw/literature/models.py",
+            "symbol": "Paper.to_bibtex",
+            "function_start": 78,
+            "start": 116,
+            "end": 144,
+            "sha256": "2162e1941de58cd2c73282b0a59ddb8662ed34f796d85976fb2f0269db2c2f07",
+            "revision": "46550e0654151c4e38d8c996cec5968db33388fe"
+          },
+          {
+            "path": "src/researchclaw/literature/models.py",
+            "symbol": "Paper.cite_key",
+            "function_start": 58,
+            "start": 58,
+            "end": 72,
+            "sha256": "8aaa1151375ba56c663ff2ea87a5b4280dd4588ba03ff7d8ac3fb35c258ccf84",
+            "revision": "46550e0654151c4e38d8c996cec5968db33388fe"
+          },
+          {
+            "path": "src/researchclaw/report.py",
+            "symbol": "_citation_section",
+            "function_start": 128,
+            "start": 129,
+            "end": 151,
+            "sha256": "6f0913ca452fdeb643d4e05d03b75270ed6fdbe4f4ac90c9dda640a5a362c286",
+            "revision": "46550e0654151c4e38d8c996cec5968db33388fe"
+          },
+          {
+            "path": "src/researchclaw/literature/models.py",
+            "symbol": "Paper.to_dict",
+            "function_start": 159,
+            "start": 159,
+            "end": 176,
+            "sha256": "2652011877245d96f79bcc6aee700ecb8bfd5f8988c85fa1c25505a334361201",
+            "revision": "46550e0654151c4e38d8c996cec5968db33388fe"
+          },
+          {
+            "path": "src/researchclaw/literature/models.py",
+            "symbol": "Author.last_name",
+            "function_start": 22,
+            "start": 22,
+            "end": 29,
+            "sha256": "581bf861b2ca3389cc114161b311b0d44147c9b0e81067728f4b0fdcf3bad9bc",
+            "revision": "46550e0654151c4e38d8c996cec5968db33388fe"
+          }
+        ],
+        "selected": {
+          "path": "src/researchclaw/literature/models.py",
+          "symbol": "Paper.to_bibtex",
+          "function_start": 78,
+          "start": 116,
+          "end": 144,
+          "sha256": "2162e1941de58cd2c73282b0a59ddb8662ed34f796d85976fb2f0269db2c2f07",
+          "revision": "46550e0654151c4e38d8c996cec5968db33388fe"
+        },
+        "attempts": [
+          {
+            "status": "proposed",
+            "reason": "public_pass",
+            "patch_sha256": "4d4914ee1bb634f18f384673321f4e236217a4a1f33d9ecc29a94c77c7cbdb87",
+            "candidate_sha256": "2e5a8e6a15469bd59c96b7bfafe3c261366adeb096c19d91238b06879cdf4a6a"
+          }
+        ],
+        "route": "direct",
+        "reads": [
+          1
+        ]
+      },
+      "elapsed_ms": 728
+    }
+  ]
+}
