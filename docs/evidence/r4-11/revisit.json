@@ -1,0 +1,140 @@
+{
+  "binding": {
+    "development_only": true,
+    "first": "public no_effect",
+    "second": "duplicate_ast",
+    "extra_reads": 1,
+    "extra_inference": 1,
+    "extra_candidate": 1,
+    "retry": 0,
+    "paid_calls": 0,
+    "selector": "next covered method of the same class, bounded mapping fallback",
+    "batch_sha256": "3dce6d18167986a4481d4ff755123e6f7800ffc623be6586a97535f8ab77fa30",
+    "sources": {
+      "aetheros/history/eleven_revisit.py": "7e7b085557870834a6b20d7dbbafaabe49b9a7df832cdf22b1276ff4c3608a40",
+      "scripts/aetheros_eleven_revisit.py": "879c84c2b921ffab6d5351e8aa82797ca97dbc8aa4a571eabf89fe8397c6d535"
+    }
+  },
+  "records": {
+    "q8-V07": {
+      "arm": "q8",
+      "case": "V07",
+      "citation": {
+        "path": "src/comfy/model_patcher.py",
+        "symbol": "ModelPatcher.get_model_object",
+        "function_start": 153,
+        "start": 153,
+        "end": 157,
+        "sha256": "25e87002ed914b165f900e85cd827f24475e65a1f28a0a2c44fc4d779a0c94ce",
+        "revision": "1a0486bb96fb1ff10f4ea3c0d62eb815e9630585"
+      },
+      "proof": [
+        {
+          "tool": "search",
+          "args_sha256": "1a33576de4c9c8883cbf74ea8c0336e020491f02435975f30d6be7ddadf8827d",
+          "result_sha256": "683af9ea851d3c615cda6c21250ecf42dc3b3671a87784ea5fe4bb06bb6500a8",
+          "receipt": {
+            "effect_id": "549466fe-d6da-4b89-b82a-837c4ee28503",
+            "action_sha256": "sha256:55c33077b550977b06e905e1abc26b8e322dda55af87bd40e9a20a1def37030b",
+            "elapsed_ns": 32615697
+          }
+        },
+        {
+          "tool": "read",
+          "args_sha256": "39cc02ec904714b0fffa69147c66df334b9176b389553b16e14a5e33583971a5",
+          "result_sha256": "683af9ea851d3c615cda6c21250ecf42dc3b3671a87784ea5fe4bb06bb6500a8",
+          "receipt": {
+            "effect_id": "47899b59-afb3-4e15-87c0-9a95f7fcccd6",
+            "action_sha256": "sha256:56c63b65b3798abb921456f0099ac49c774a06ffd29655a76ec9f14f51119f7f",
+            "elapsed_ns": 1190430
+          }
+        }
+      ],
+      "session": {
+        "arm": "q8",
+        "session_sha256": "38c0d75ddffb55abd0cbeb6b545e84435fad7c4511d909acc7003f7fa8d266ff",
+        "version": "0.13.4",
+        "exited": true,
+        "removed": true
+      },
+      "turn": {
+        "request_sha256": "f749d02bf546d75fb2eb3f18d3afa861d880ea9e99ce4b3ccb8fa8bcd02a561e",
+        "elapsed_ms": 11516,
+        "elapsed_ns": 11515691401,
+        "version": "0.13.4",
+        "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "finish": "stop",
+        "response": "{\"choice\":\"2\"}",
+        "usage": {
+          "prompt_tokens": 666,
+          "completion_tokens": 6,
+          "total_tokens": 672
+        },
+        "sha256": "afcff780d9fac488e5fe4e83cce3b163dcaee736acd552eacafd7ab5880a6df8"
+      },
+      "events": [
+        {
+          "stage": "probe",
+          "input_sha256": "ccb3081cd3baf287a77e7543ede93ebd0a3d330711dc6a595c38ea003b43aaf5",
+          "grant": {
+            "action_sha256": "1f96c3d7453296d596e64cd4c272fddb772c7a0ab3f26fd9027d2200f11dff79",
+            "by": "scripted-evaluation",
+            "status": "approved"
+          },
+          "tree": "d415bfe2dba7419cf0fb4ba7a6235c2ab1026e0f",
+          "public": {
+            "run_id": "41f53b15-204b-400a-b31d-d71ac7a9346b",
+            "revision": "904f65b49e23feb0cd6b5c873ce155f68c80f1029daffb8318950166c6b3e79a",
+            "duration_ms": 619,
+            "suite": "public",
+            "backend_digest": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "collection_sha256": "fa4b47b79c44ba52fffaa52b0ec51a146b1effaef8ee7bbf94146e89e2937300",
+            "total": 3,
+            "matched": 1,
+            "observed_sha256": "a97980db46957d1739a4e6f93dea74ee689bc93f268280cc4b76c79c3513f32f",
+            "examples": [
+              {
+                "input": "{\"name\":\"scale\",\"original\":4,\"sibling\":9}",
+                "expected": "[4,9,9]",
+                "actual": "[9,9,9]",
+                "passed": false
+              },
+              {
+                "input": "{\"name\":\"codec.type\",\"original\":\"a\",\"override\":\"c\",\"sibling\":\"b\"}",
+                "expected": "[\"c\",\"b\",\"b\"]",
+                "actual": "[\"c\",\"b\",\"b\"]",
+                "passed": true
+              },
+              {
+                "input": "{\"name\":\"enabled\",\"original\":false,\"sibling\":true}",
+                "expected": "[false,true,true]",
+                "actual": "[true,true,true]",
+                "passed": false
+              }
+            ]
+          }
+        }
+      ],
+      "decision": {
+        "status": "public_failed",
+        "attempts": [
+          {
+            "status": "public_failed",
+            "reason": "no_effect",
+            "patch_sha256": "1715c5fbf3bd2d0a7f7bca87897910f38d8fe3dbea9ed552f0f451902603b058",
+            "candidate_sha256": "cf075b20998e9c9ff603c4a3ac9045edda92b3bc17f33da7b05818bb152c2fb3",
+            "origin": "revisit",
+            "operation": {
+              "field": "model_keys",
+              "at": "156",
+              "end": "156",
+              "new": "elif name in self.model_keys:\n    return self.model_keys[name]\nelse:"
+            },
+            "probe": 1
+          }
+        ],
+        "reason": "no_effect"
+      }
+    }
+  }
+}
