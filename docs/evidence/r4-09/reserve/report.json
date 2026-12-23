@@ -1,0 +1,66 @@
+{
+  "batch_sha256": "090474b2c8368538a162042fbd9acc83fa2174e10f5179582f1dc9155cb1aec7",
+  "grades": [
+    null,
+    null
+  ],
+  "rows": [
+    {
+      "case": "K1",
+      "status": "invalid",
+      "first": "invalid",
+      "route": "structural",
+      "reused_events": 0,
+      "attempts": 5,
+      "confirmed": 5,
+      "public_runs": 0,
+      "elapsed_ms": 297085,
+      "encoding_ms": 21383,
+      "public_ms": 0,
+      "mcp_calls": 3,
+      "usage": {
+        "prompt_tokens": 3629,
+        "completion_tokens": 361,
+        "total_tokens": 3990
+      },
+      "grade_ms": 0
+    },
+    {
+      "case": "K2",
+      "status": "invalid",
+      "first": "invalid",
+      "route": "structural",
+      "reused_events": 0,
+      "attempts": 5,
+      "confirmed": 5,
+      "public_runs": 0,
+      "elapsed_ms": 246878,
+      "encoding_ms": 13150,
+      "public_ms": 0,
+      "mcp_calls": 3,
+      "usage": {
+        "prompt_tokens": 3235,
+        "completion_tokens": 212,
+        "total_tokens": 3447
+      },
+      "grade_ms": 0
+    }
+  ],
+  "summary": {
+    "mode": "reserve",
+    "tasks": 2,
+    "paid_calls": 0,
+    "first_passed": 0,
+    "passed": 0,
+    "executed_feedback": 0,
+    "known_tokens": 7437,
+    "attempts": 10,
+    "confirmed": 10,
+    "public_runs": 0,
+    "public_ms": 0,
+    "encoding_ms": 34533,
+    "elapsed_ms": 543963,
+    "mcp_calls": 6,
+    "grade_ms": 0
+  }
+}
