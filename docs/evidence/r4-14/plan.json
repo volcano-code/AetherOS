@@ -1,0 +1,4707 @@
+{
+  "protocol": {
+    "tasks": "5eb33f319f2588f11e37604a284ff2ea52e967de043ec23e4bcec17437ff9843",
+    "scope": "given_function",
+    "total_candidates": 4,
+    "attempts": 1,
+    "network": "none",
+    "test_image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+    "profiles": [
+      {
+        "arm": "q8",
+        "name": "qwen3:8b-q4_K_M",
+        "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      {
+        "arm": "r32",
+        "name": "deepseek-r1:32b",
+        "pin": "edba8017331d15236e57480eb45406c0d721db77a4cdcf234df500fc2ad3960c"
+      }
+    ],
+    "config": {
+      "arms": [
+        "q8",
+        "r32"
+      ],
+      "runner": "0f94f94eb796b6163d1cf3d5bf9afcada25580cc6cba5843185d694b7e1856dc",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_thread": 12,
+        "num_gpu": 0,
+        "num_ctx": 4096,
+        "num_predict": 96
+      },
+      "keep_alive": "10m",
+      "runtime": "b26546abfa756976c045e9c2a0636d3c26806302a3ef46520e74a957fe4cb4b9",
+      "libraries": {
+        "libggml-base.so.0": "ef148343066b7241118f7ba82457d412555115f4b0afb6ee55b2e7a0fa2db03d",
+        "libggml-cpu-alderlake.so": "ecfd0d29b8e2c3df38cc2d9092a320899926d95eefbedeca6a0f24615fc272ec",
+        "libggml-cpu-haswell.so": "91204d2e4fd55bb835bc22cdccd7c7f386c8325917ec22edb30e697ea1f4d837",
+        "libggml-cpu-icelake.so": "a8f13bc7d68ce0f490e484a9d434e930592bc6bf0eb87601d64b47868a7131cc",
+        "libggml-cpu-sandybridge.so": "a4a42cd3a916fbea4cc65182041acf00de0459347200e300e4a3ff8852213dbb",
+        "libggml-cpu-skylakex.so": "9f4cccfcb09f2eeb9e711c0914d7260c1113c416d652a261f788d01e96756cc7",
+        "libggml-cpu-sse42.so": "9f79706c17be0125a50de1b6c77733b5388e6f4f1f152a955a4555c5443e433d",
+        "libggml-cpu-x64.so": "c1563d92ef7d3f8e98c1bce1b7cc71086915cfaebcc1f9d73513b739be5195ab"
+      },
+      "worker": "5ffe8bae18ad0b97aa1beb71ff406d46aec48b860b0b84f3e9b8a62b3dba7071",
+      "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "memory_gib": 30,
+      "network": "none",
+      "think": false,
+      "retries": 0
+    },
+    "files": {
+      "history/fourteen": "3928971b9dc0852fd806c3131feb371beac1311a1b09fb7d7408d63333678ff8",
+      "history/fourteen_cases": "0fb80115c688b176a553a928216b625cf145a8121a97c79e22864848c6e36670",
+      "history/fourteen_search": "0e994915bda7d903a90ffa49a211e45b63cbbcd90a06742764fd8305d0ab84ac",
+      "history/fourteen_model": "0b4d7e4f1fee2545c0d1bb5645703ea0e42f6c60d44c55d2f0b9bfdd338587db",
+      "history/fourteen_worker": "0f94f94eb796b6163d1cf3d5bf9afcada25580cc6cba5843185d694b7e1856dc",
+      "history/fourteen_trace": "d60a6883a459955aeb19d88e087f279a894959758aec34f8a1b4140702f80899",
+      "history/thirteen_oracle": "04d00d9d30d7c65265d13813a194ece325514e2ef8826f3876f37ace2cd6b57c",
+      "history/eleven_model": "567cdbc43a0dd3ceeee69264e994ef7273251291a98acd9a26976b58a063f10c",
+      "history/eleven_worker": "0c27c8364548807d7cfbd05d685a1f3e78d14ae85265cb169125177b5fcfae47",
+      "history/eleven_patch": "af8a2772aee518141b32b01da3d9be3ffb240002f96fab7f184f0d38ffc4da40",
+      "history/ten_patch": "d76a69bdfd181029c144824a18140aac712edea0881bc44c8edd263105f58691",
+      "history/ten_model": "7aa776ddcbd45155ab8f54e8bca6ba69b622c5ccbb01b48633653215187032b8",
+      "testing/backend": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663",
+      "workbench/anchored": "ec0311352095c1e92752be149ade4cb4e28458c57a77bb03a8790f53ddd71929",
+      "workbench/return_edit": "893d2bccfaa3305b42bace3287950d822acedf55135bd7862e0f276dc9675d77"
+    }
+  },
+  "controls": {
+    "G01": {
+      "parent": {
+        "blob": "7181d1f3b795081f725f8986c5cc15f467b87d0cea3808b918e1efe87519fd4a",
+        "source": "c2c5e821d362260905ddd45517befdbe9d5ab798242878e2a0dfdd3f00d692c2"
+      },
+      "fixed": {
+        "blob": "373dd46954cdef029801d252dabca29d8e2e3da33f09fb21a0097ace268e1c4b",
+        "source": "9cbb56dccc06091a2a3c833c2b5b8c047c1d263b133ef8a22b6814a1263bc56c"
+      },
+      "before": [
+        [
+          "value",
+          [
+            false,
+            [
+              "0"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "1"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "2"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "5"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "6"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "7"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "8"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "9"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "2"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "5"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "8"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "9"
+            ]
+          ]
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              28,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              35,
+              "line",
+              ""
+            ],
+            [
+              36,
+              "line",
+              ""
+            ],
+            [
+              37,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              false,
+              [
+                "0"
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              28,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              35,
+              "line",
+              ""
+            ],
+            [
+              36,
+              "line",
+              ""
+            ],
+            [
+              37,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              true,
+              [
+                "1"
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              28,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              35,
+              "line",
+              ""
+            ],
+            [
+              36,
+              "line",
+              ""
+            ],
+            [
+              37,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              false,
+              [
+                "2"
+              ]
+            ]
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 30,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 28,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G02": {
+      "parent": {
+        "blob": "ee03305f5efba7f1ed1e337aea30693d759aca5ef357b886cf71811462b63a09",
+        "source": "bff8b4909125fefb26a2888a2c108b939b1f4568450fb3e83041529830c94656"
+      },
+      "fixed": {
+        "blob": "8272fc0d0bda1b5c019646ab9451758798d6de379c6cedfc3cffb994b922ef99",
+        "source": "8412e1090aa641052827df610fa97ae9963d58abe321221e30543aff79922a84"
+      },
+      "before": [
+        [
+          "value",
+          [
+            false,
+            [
+              "0"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "1"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "3"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "4"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "5"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "6"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              "8"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "9"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            true,
+            [
+              "0"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "1"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "3"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "4"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "5"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "6"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "8"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              "9"
+            ],
+            [
+              "l"
+            ]
+          ]
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              false,
+              [
+                "0"
+              ],
+              [
+                "l"
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              false,
+              [
+                "1"
+              ],
+              [
+                "l"
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              false,
+              [],
+              []
+            ]
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 4,
+          "score": 0.816497
+        },
+        {
+          "at": 5,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 3,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G03": {
+      "parent": {
+        "blob": "46542947edafa8b18c15bcdbf9ee06b6cf3caaa154cd0a894f4616a5bd98402a",
+        "source": "52dd881fdf85db0c5eae49a7e53ef80be8d49b0426c7bcdc870561cbbbb5d2f0"
+      },
+      "fixed": {
+        "blob": "d31220bac330acfd4fac851cdba4447c8f6b3dc95ae6a184babb5d934d1149a9",
+        "source": "281bc53bcca95414ae1ecd4b5edbf290b2aaa863a934f38bdc84cfea195f96be"
+      },
+      "before": [
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ],
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ],
+        [
+          "value",
+          [
+            "NULL RESULT"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "NEGATIVE RESULT"
+          ]
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              16,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ]
+        },
+        {
+          "events": [
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              16,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ]
+        },
+        {
+          "events": [
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              29,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              42,
+              "line",
+              ""
+            ],
+            [
+              43,
+              "line",
+              ""
+            ],
+            [
+              44,
+              "line",
+              ""
+            ],
+            [
+              45,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              47,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              48,
+              "exception",
+              "GeneratorExit"
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              49,
+              "line",
+              ""
+            ],
+            [
+              50,
+              "line",
+              ""
+            ],
+            [
+              51,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              47,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "return",
+              ""
+            ],
+            [
+              52,
+              "line",
+              ""
+            ],
+            [
+              52,
+              "line",
+              ""
+            ],
+            [
+              52,
+              "return",
+              ""
+            ],
+            [
+              52,
+              "exception",
+              "GeneratorExit"
+            ],
+            [
+              52,
+              "return",
+              ""
+            ],
+            [
+              53,
+              "line",
+              ""
+            ],
+            [
+              54,
+              "line",
+              ""
+            ],
+            [
+              55,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              57,
+              "line",
+              ""
+            ],
+            [
+              58,
+              "line",
+              ""
+            ],
+            [
+              59,
+              "line",
+              ""
+            ],
+            [
+              60,
+              "line",
+              ""
+            ],
+            [
+              61,
+              "line",
+              ""
+            ],
+            [
+              60,
+              "line",
+              ""
+            ],
+            [
+              59,
+              "line",
+              ""
+            ],
+            [
+              67,
+              "line",
+              ""
+            ],
+            [
+              67,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "NEGATIVE RESULT"
+            ]
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 16,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 2,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 8,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 9,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 10,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 14,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 15,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 17,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 18,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 19,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 20,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 23,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G04": {
+      "parent": {
+        "blob": "e7650275d5b3bdde21e930b257752b6033b4e38a3278020e269695a4c723fb8b",
+        "source": "829e549e7c3471505e672977fe13f6ecf5fc60e87041448837d7f691ec0b99b2"
+      },
+      "fixed": {
+        "blob": "553e38d714aa857851cd2ed0728051ec0f9029868d4199150e7aa02018190c3a",
+        "source": "d25389a53347996f24c0b943c988944612e36b6eec63c500d951ba9cb7d82242"
+      },
+      "before": [
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          0
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          0
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "exception",
+              "ValueError"
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "ValueError"
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "exception",
+              "ValueError"
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "ValueError"
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            0
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 8,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 2,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 3,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 4,
+          "failing": 1,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.5
+        }
+      ]
+    },
+    "G05": {
+      "parent": {
+        "blob": "e5747de7a4526b402ebeaeaf9cb65243b8b29d60ef62e569cec1aa7047a073f9",
+        "source": "c3e13dfe7c9494c15a70bb6abb99d389c6ada0a855935bac87056aaebbe173bc"
+      },
+      "fixed": {
+        "blob": "4aaaf1bd369927d8ae71a6f103b337cad4c1dcd63ecfc7efb94b0b860c9fbd7f",
+        "source": "74fd67c5008a4b0fc9993425ba352d137710f97f1fa0c16a90ba6eb5210d1084"
+      },
+      "before": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "public": [
+        0,
+        3,
+        1
+      ],
+      "hidden": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            null
+          ]
+        },
+        {
+          "events": [
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            null
+          ]
+        },
+        {
+          "events": [
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            true
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 3,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G06": {
+      "parent": {
+        "blob": "8b7e41cdaee0e2c8a42cec8b8b43acb8704817501a570336c84677f2355eeb46",
+        "source": "c8b95d6b3c748e7075e712c9387a36d3b60e2a00984567e240e2376562d5c615"
+      },
+      "fixed": {
+        "blob": "4da036f4f54397dc4b132756057e11e7c3c13ccfec21142412f35f6144ef18ee",
+        "source": "948af31024aac68736d4cd554a06f2ed14ce82b151a536bb869466dca2604be0"
+      },
+      "before": [
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          5
+        ],
+        [
+          "value",
+          21
+        ],
+        [
+          "value",
+          89
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          5
+        ],
+        [
+          "value",
+          21
+        ],
+        [
+          "value",
+          89
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          6
+        ],
+        [
+          "value",
+          22
+        ],
+        [
+          "value",
+          90
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          5
+        ],
+        [
+          "value",
+          21
+        ],
+        [
+          "value",
+          89
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            0
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            1
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            null
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 3,
+          "failing": 2,
+          "passing": 0,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 1.0
+        },
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 0,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 1.0
+        },
+        {
+          "at": 8,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 4,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G07": {
+      "parent": {
+        "blob": "9c22b98a75ee5f783bfe313ea34372a064b0eada19815e0be0eaf882746bda0e",
+        "source": "91ed9d68d8d261b73d3c8d1818b101bc8db32797592a5230b5073cd7c3012185"
+      },
+      "fixed": {
+        "blob": "802a889e15d8ed1ed1883b08f57c3a4de8e3f2dfe472fef098453785e0f2fcc2",
+        "source": "7a185cf2d24185f9860e3b20b859eb87233d86b7c03100acba94764ddea309b7"
+      },
+      "before": [
+        [
+          "value",
+          [
+            "probe",
+            "cuda"
+          ]
+        ],
+        [
+          "value",
+          [
+            "probe"
+          ]
+        ],
+        [
+          "value",
+          [
+            "xpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            "xpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            "probe",
+            "cuda"
+          ]
+        ],
+        [
+          "value",
+          [
+            "probe"
+          ]
+        ],
+        [
+          "value",
+          [
+            "xpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            "xpu"
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "probe",
+            "cuda"
+          ]
+        ],
+        [
+          "value",
+          [
+            "probe"
+          ]
+        ],
+        [
+          "value",
+          [
+            "xpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            "xpu"
+          ]
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        4
+      ],
+      "hidden": [
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "probe",
+              "cuda"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "probe"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "probe",
+              "cuda"
+            ]
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 1,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 5,
+          "failing": 1,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 1,
+          "score": 0.5
+        }
+      ]
+    },
+    "G08": {
+      "parent": {
+        "blob": "c791c0faa61ab58e04f6756a685b056220ddb4c940ea05af7eb70f7364aa164c",
+        "source": "8e68dbd84391e90c0059149915a62ecb934c2f6452099800b3ed0f2271bdb251"
+      },
+      "fixed": {
+        "blob": "6b8561d73a864aecc7ee147015d6564ed497de2eb00dbe9f9639d4a200df599b",
+        "source": "0b43031a1b33459231099212637e7ad67a1e748e9ced8367d50798310857d0a4"
+      },
+      "before": [
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        4
+      ],
+      "hidden": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "RuntimeError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "RuntimeError"
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "RuntimeError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "RuntimeError"
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            true
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 5,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 2,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G09": {
+      "parent": {
+        "blob": "906afe272983b54a78e8a178037f43ed217b42caf2ae8e2420ef62d5590e9404",
+        "source": "60b60701d5ee6829ab7e1034a149c7b8e553b311392aca450dd7c5c94c4e4243"
+      },
+      "fixed": {
+        "blob": "456bd50e54a7ce5f3e2c2d97acc5b1cfe4bdac87a42fb366048ac0b56e6971cc",
+        "source": "5c477a17a571656198b50e1738a4dee31792331097be17edc9def6337f89aa71"
+      },
+      "before": [
+        [
+          "value",
+          "mps"
+        ],
+        [
+          "value",
+          "mps"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "mps"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cuda"
+        ],
+        [
+          "value",
+          "cuda"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cuda"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cuda"
+        ],
+        [
+          "value",
+          "cuda"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cuda"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            "mps"
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            "mps"
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            "cpu"
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 8,
+          "failing": 2,
+          "passing": 0,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 1.0
+        },
+        {
+          "at": 5,
+          "failing": 2,
+          "passing": 0,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 1.0
+        },
+        {
+          "at": 6,
+          "failing": 2,
+          "passing": 0,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 1.0
+        },
+        {
+          "at": 7,
+          "failing": 2,
+          "passing": 0,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 1.0
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G10": {
+      "parent": {
+        "blob": "628b97abb91dc942846566195d617659b0f8def87157c87f594fa27fcea08e17",
+        "source": "3a309a27c67da2de3351bc9c1d7df7bfc2cda1abbca441c6737c995c4aea24cb"
+      },
+      "fixed": {
+        "blob": "3d3c0b3ff6f06e699d2c84e27fb50529f916671e6c47936ae5e574bd079543d4",
+        "source": "c4b322738a0261c3f327b997027f125267fadecf26ed693fe6e9033d9e0a2cd1"
+      },
+      "before": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          null
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          null
+        ]
+      ],
+      "public": [
+        0,
+        3,
+        1
+      ],
+      "hidden": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            []
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            []
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 5,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G11": {
+      "parent": {
+        "blob": "7942a0e27a7220577057ef3bcd2b7e49ae00efae88e2e2945f4074a5e058f360",
+        "source": "c5cee2ac356ab3305db00cb4db5ffa6e3d0ba1bd59db06ad2c072dcb5b1066f2"
+      },
+      "fixed": {
+        "blob": "a523625354098d56d71840ea4f09cf6509024a66a1b218e2e5b3642d63086258",
+        "source": "3fb0b8b2a666599d386e88df0f1bd2b66df04f927cd9eea666035e74a40a694f"
+      },
+      "before": [
+        [
+          "value",
+          [
+            32,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            16,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            16,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            8,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            6,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            64,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            32,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            32,
+            0
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            32,
+            4
+          ]
+        ],
+        [
+          "value",
+          [
+            16,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            16,
+            5
+          ]
+        ],
+        [
+          "value",
+          [
+            8,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            6,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            64,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            32,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            32,
+            1
+          ]
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              32,
+              1
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              16,
+              1
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 18,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 6,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 7,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 8,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 9,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 14,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 15,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 16,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    },
+    "G12": {
+      "parent": {
+        "blob": "828fec99f630b552a827b8d2af0f4213b2e7ad322ff3f0c883e7c9102957598f",
+        "source": "7aff455e28fce5367384f3e8d5f88d76b388c1f7216dffc0440856241910d513"
+      },
+      "fixed": {
+        "blob": "ed20eb2b214e66a862dd7e794c1f9c12a78d56ea678a35e0032f9b2a499664c9",
+        "source": "ad5b0dff61024a276c0b2854d7c2f669e77e2774ac4f245d11fbbdcb9f4f7ec4"
+      },
+      "before": [
+        [
+          "value",
+          2.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          2.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          1.0
+        ],
+        [
+          "value",
+          2.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          1.0
+        ],
+        [
+          "value",
+          2.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ],
+        [
+          "value",
+          3.0
+        ]
+      ],
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "trace": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              24,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              26,
+              "line",
+              ""
+            ],
+            [
+              27,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            2.0
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              24,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              26,
+              "line",
+              ""
+            ],
+            [
+              27,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            3.0
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              24,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              26,
+              "line",
+              ""
+            ],
+            [
+              27,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              30,
+              "line",
+              ""
+            ],
+            [
+              31,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            3.0
+          ]
+        }
+      ],
+      "rank": [
+        {
+          "at": 34,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 2,
+          "score": 0.816497
+        },
+        {
+          "at": 2,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 3,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 4,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 5,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 8,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 10,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 18,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 20,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 22,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 30,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 31,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 32,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        },
+        {
+          "at": 33,
+          "failing": 2,
+          "passing": 1,
+          "exceptions": 0,
+          "exits": 0,
+          "score": 0.816497
+        }
+      ]
+    }
+  }
+}
