@@ -267,3 +267,20 @@ class GradingTests(TestCase):
             missed = scoring.grade(task, ctrl, audit, {"agent": "candidate"})
             self.assertEqual(missed["arms"]["agent"]["status"], "hidden_failed")
             hidden.assert_called_once()
+
+
+class PredicateReviewTests(TestCase):
+    def test_only_original_empty_membership_alternative(self):
+        from scripts.aetheros_predicate_review import guarded_filter
+
+        original = "def choose(values, allowed, other):\n    return list(filter(lambda v: v in allowed, values))"
+        candidate = original.replace("in allowed", "in allowed or not allowed")
+        guarded_filter(original, candidate)
+        for altered in [
+            candidate.replace("not allowed", "not other"),
+            candidate.replace("not allowed", "not allowed.pop()"),
+            candidate.replace("list(", "tuple("),
+            candidate.replace("v in", "other in"),
+        ]:
+            with self.assertRaises(ValueError):
+                guarded_filter(original, altered)

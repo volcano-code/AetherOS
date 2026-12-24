@@ -21,6 +21,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-16 · 跨文件定位、协同编辑与独立盲测](docs/evidence/r4-16/README.md) · 6 个新缺陷全部定位，Qwen3 8B 直接修复 2 个。当前规则组未生成候选，增益只适用于该对照。[本地部署与试用](docs/evidence/r4-16/workbench.md)
+
 [R4-15 · 从 Issue 自主定位、工具调用与配对盲测](docs/evidence/r4-15/README.md) · 3 个仓库的 6 个新缺陷中正确定位 3 个，纯规则与 Qwen3 8B 加规则均通过 0/6。工作台支持样例驱动的自主修复和独立审批。
 
 [R4-14 · 失败轨迹、补丁择优与双模型对照](docs/evidence/r4-14/README.md) · 给定目标函数后，两组模型加搜索均通过 11/12。关闭模型也通过同样的 11 题。[本地 Git 试用与复核](docs/evidence/r4-14/protocol.md)
