@@ -6,7 +6,7 @@ from threading import Lock, Thread
 
 from aetheros.approvals import ApprovalError
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, canonical_json
-from . import local_execution as engine
+from . import auto_jobs, local_execution as engine
 from .local_repository import Repository, fingerprint
 
 STREAM = "workbench:local-repository:v1"
@@ -22,10 +22,12 @@ def fields(body, *keys):
 def public(job):
     result = deepcopy(job)
     for attempt in result["attempts"]:
+        attempt.pop("code", None)
         attempt.pop("edits", None)
         attempt.pop("proofs", None)
         attempt.pop("turn", None)
     result.pop("feedback", None)
+    result.pop("examples", None)
     return result
 
 
@@ -41,6 +43,8 @@ class LocalJobs:
         if not 1 <= len(self.repos) <= 8:
             raise ValueError("choose 1–8 distinct local repositories")
         self.models = engine.models()
+        self.profiles = auto_jobs.configured()
+        self.auto_models = auto_jobs.choices(self.profiles, self.models)
 
     def _guard(self, who):
         self.queue.credentials.guard(who)
@@ -71,7 +75,7 @@ class LocalJobs:
                 if len(visible) == 20:
                     break
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
-                        models=self.models, jobs=visible, busy=self.active is not None)
+                        models=self.models, auto_models=self.auto_models, jobs=visible, busy=self.active is not None)
 
     def _search(self, body):
         repo = self.repos.get(body["repo"])
@@ -94,17 +98,25 @@ class LocalJobs:
                               for c in hits])
         with self.lock:
             jobs, head = self.history()
-            if action == "generate":
-                fields(body, "action", "repo", "issue", "model", "choice", "id")
+            if action in ("generate", "auto"):
+                auto = action == "auto"
+                fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue, hits = self._search(body)
-                chosen = next((c for c in hits if fingerprint([repo.key, issue, c]) == body["choice"]), None)
+                if auto:
+                    auto_jobs.ticket(issue, body["examples"])
+                    chosen = dict(symbol="自主定位")
+                else:
+                    chosen = next((c for c in hits if fingerprint([repo.key, issue, c]) == body["choice"]), None)
+                models = self.auto_models if auto else self.models
                 if (not chosen or not re.fullmatch("[a-f0-9]{32}", body["id"])
-                        or body["model"] not in {m["id"] for m in self.models if m["ready"]}):
+                        or body["model"] not in {m["id"] for m in models if m["ready"]}):
                     raise ApprovalError("invalid_project_choice", 400)
                 if body["id"] in jobs:
                     raise ApprovalError("duplicate_request", 409)
                 job = dict(id=body["id"], repo=repo.key, revision=repo.revision, issue=issue, citation=chosen,
                            model=body["model"], attempts=[], round=1, status="generating")
+                if auto:
+                    job.update(auto=True, examples=body["examples"])
             else:
                 fields(body, "action", "id", "binding")
                 job = jobs.get(body["id"])
@@ -116,7 +128,8 @@ class LocalJobs:
                 elif action == "test" and job["status"] == "review" and self.repos[job["repo"]].tests:
                     self._candidate(job)
                     job["status"] = "testing"
-                elif action == "correct" and job["status"] in {"failed", "invalid"} and job["round"] == 1:
+                elif (action == "correct" and not job.get("auto")
+                      and job["status"] in {"failed", "invalid"} and job["round"] == 1):
                     last = job["attempts"][-1]
                     job.update(status="generating", round=2,
                                feedback=dict(error=last["error"], previous=str(last["edits"])[:340],
@@ -143,7 +156,10 @@ class LocalJobs:
     def _candidate(self, job):
         repo = self.repos[job["repo"]]
         last = job["attempts"][-1]
-        module, diff = engine.render(repo, job["citation"], last["edits"])
+        if job.get("auto"):
+            module, diff = auto_jobs.autopilot.candidate_module(repo, job["citation"], last["code"])
+        else:
+            module, diff = engine.render(repo, job["citation"], last["edits"])
         if last["diff"] != diff or job["binding"] != engine.binding(repo, job, module, diff):
             raise ApprovalError("project_candidate_changed", 409)
         return module
@@ -188,7 +204,9 @@ class LocalJobs:
         try:
             self._guard(who)
             repo = self.repos[job["repo"]]
-            if job["status"] == "generating":
+            if job["status"] == "generating" and job.get("auto"):
+                auto_jobs.generate(job, repo, self.profiles[job["model"]])
+            elif job["status"] == "generating":
                 self._generate(job, repo)
             else:
                 self._test(who, job, repo)

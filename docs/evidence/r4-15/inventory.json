@@ -1,0 +1,73 @@
+{
+  "attempts": [
+    {
+      "after": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "",
+        "duration_ms": 935,
+        "exit": 0,
+        "failed": 0,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "712a1cfcf193323ac408c085b37d4ed728098e1b0d60768fe52d0e252b9f1355",
+        "run": "cb3f72df-3720-4fb3-af2f-9303685d842c",
+        "skipped": 0,
+        "suite": "752cc77f6b3d63f664eb07a2fc4b9b7243bdc6e81ab365fca4fffa0c7a13126a",
+        "total": 1
+      },
+      "before": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "tests/test_stock.py::test_units def test_units():\n>       assert add_units(3, 2) == 5\n               ^^^^^^^^^^^^^^^^^^^^\nE       AssertionError\n\ntests/test_stock.py:4: AssertionError",
+        "duration_ms": 1095,
+        "exit": 1,
+        "failed": 1,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "0743b95dd9d551171101a2dac8564a1bbe6d7228592268ef6c7ba782fc969f4c",
+        "run": "3b257900-ce68-4706-af94-aec449a99eae",
+        "skipped": 0,
+        "suite": "752cc77f6b3d63f664eb07a2fc4b9b7243bdc6e81ab365fca4fffa0c7a13126a",
+        "total": 1
+      },
+      "calls": 2,
+      "diff": "--- a/stock.py\n+++ b/stock.py\n@@ -1,2 +1,2 @@\n def add_units(current, extra):\n-    return current - extra\n+    return current + extra\n",
+      "elapsed_ms": 10950,
+      "error": null,
+      "receipt": "9f77fb146d3c57503b462c08fc942f7ffacb812b4138a2a72eaa4ec4862cdbb8",
+      "summary": {
+        "errors": [],
+        "lines": [
+          2
+        ],
+        "probes": 1,
+        "status": "public_pass",
+        "tool": "inspect_branch",
+        "trials": [
+          {
+            "failures": 0,
+            "line": 2,
+            "origin": "model"
+          }
+        ],
+        "turns": 2
+      },
+      "tokens": 281
+    }
+  ],
+  "auto": true,
+  "binding": "45fa909726697bc2d602c8acaaccf40e75166aec8ba62ffefdbf999eddee22c7",
+  "citation": {
+    "end": 2,
+    "function_start": 1,
+    "path": "stock.py",
+    "revision": "13d75342174249393bb0f6b5b35ffda748cdcb4c",
+    "sha256": "fbd58f1990e00c5c053ae9b211149fe9973069c8b1fcd64b87c4c2b3ace00591",
+    "start": 1,
+    "symbol": "add_units"
+  },
+  "id": "0047a8ac0cb34aff81479c9670e0a4be",
+  "issue": "Adding extra units to current stock reduces the inventory count. Increase the current quantity by the number received.",
+  "model": "q8",
+  "repo": "d45211d988339241b69d644d2825268147c8ef3bdf8998b2b9b815b9cf12eb5e",
+  "revision": "13d75342174249393bb0f6b5b35ffda748cdcb4c",
+  "round": 1,
+  "status": "passed"
+}

@@ -1,0 +1,123 @@
+{
+  "seal": "82cc363ad7dae0804746e3e2fe3a567ef3fd25b45c9049a0cb59626a73642bfe",
+  "grades": {
+    "B01": {
+      "located": false,
+      "hidden": 8,
+      "arms": {
+        "rules": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "B02": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "B03": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "B04": {
+      "located": false,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "B05": {
+      "located": false,
+      "hidden": 8,
+      "arms": {
+        "rules": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "B06": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    }
+  },
+  "summary": {
+    "tasks": 6,
+    "located": 3,
+    "rules": 0,
+    "agent": 0,
+    "direct": [],
+    "agent_only": [],
+    "rules_only": [],
+    "both": [],
+    "neither": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06"
+    ],
+    "delta_pp": 0.0,
+    "calls": 12,
+    "tokens": 3719,
+    "model_ms": 145595
+  }
+}
