@@ -1,0 +1,3964 @@
+{
+  "plan": "27f8f97a3269da0105cfa74ab098b899f614ae4211a8ba48f99349c1a2642b31",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "bcfc6b0757758eb8d4e09a677cb2c8572df4db74317ff7f62ab3a0a16f538e46",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "records": {
+    "C01": {
+      "audit": {
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "researchclaw/pipeline/code_agent.py",
+                  "revision": "a2763b28af21451c5e5d89a2d23600b287f7fa73",
+                  "symbol": "CodeAgent._parse_json",
+                  "function_start": 614,
+                  "start": 614,
+                  "end": 635,
+                  "sha256": "15f360fef86857ec2752bf6b5c96720e370ee8817f0c4102000b3f8fd38964c7"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      1,
+                      2
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    true
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    {
+                      "a": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              346,
+              51,
+              47,
+              340,
+              58,
+              10,
+              17,
+              465,
+              48,
+              195,
+              16,
+              298,
+              38,
+              42,
+              404,
+              55,
+              20,
+              56,
+              162,
+              30,
+              41,
+              297,
+              9,
+              40,
+              46,
+              49,
+              50,
+              52,
+              332,
+              341,
+              344,
+              345
+            ],
+            "encoder": {
+              "cosines": [
+                683568651,
+                423066360,
+                454295770,
+                482445119,
+                423598709,
+                656902863,
+                422581913,
+                491613867,
+                450853408,
+                456861175,
+                463626368,
+                502110914,
+                532731504,
+                497200723,
+                441137223,
+                450900756,
+                451543995,
+                448759517,
+                417825880,
+                501924675,
+                476551210,
+                460250858,
+                543099477,
+                525925212,
+                435993682,
+                467426198,
+                457558161,
+                489105005,
+                480257698,
+                466228381,
+                489886478,
+                490024019
+              ],
+              "vectors_sha256": "b671f76fae4aa661d4fd277794a98965b45db3b50da99441f8213999fbdfaf23",
+              "encode_ms": 13712,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "0c4af2f9cce43fd8a8467cc14acc2427f798aee8b6cfcad91546f2835142f067"
+            },
+            "top": [
+              0,
+              5,
+              3,
+              2,
+              22,
+              1,
+              12,
+              11
+            ]
+          }
+        },
+        "arms": {
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "researchclaw/pipeline/code_agent.py",
+                "revision": "a2763b28af21451c5e5d89a2d23600b287f7fa73",
+                "symbol": "CodeAgent._parse_json",
+                "function_start": 614,
+                "start": 614,
+                "end": 635,
+                "sha256": "15f360fef86857ec2752bf6b5c96720e370ee8817f0c4102000b3f8fd38964c7"
+              }
+            },
+            "rank": [
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "a288695d0b9d0c6002b3bdb24547416b7f94a5347c255d4547248c26e6a5ba9d",
+                    "result_sha256": "621ff8a800d17f0dfdf8a2a74195da036c0537dd66edf81a0a63bbebecd016e2",
+                    "receipt": {
+                      "effect_id": "74e0a73a-1c0c-4eda-9219-8206ef8a0f2d",
+                      "action_sha256": "sha256:64087389aec9b8c2d01693bd5eafed7cf3ff8b102514233296b2a64f7d6ea880",
+                      "elapsed_ns": 52203247
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "723069e1f54247a269bd572f9152ce320f0054f9428d881db7c6f66df8d43c10",
+                    "result_sha256": "2af6794565cec8ab581a9ab9f86429f091d0875c0125fa00dda89e779b1e9070",
+                    "receipt": {
+                      "effect_id": "96ac1b05-bbe4-474c-913a-28af042f0c24",
+                      "action_sha256": "sha256:90acf60fd6d4889402627866a5fc907524e700f3b43da9a935d0e1eaec5410c2",
+                      "elapsed_ns": 1135335
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "bb40437a754116897548efec7b2c72b8797965d8c30becf4748efbf4b5959ba2",
+                    "result_sha256": "21e231f490e6ddf30e84974f07cd15755bd7a014d1446ae0e34b4d8a334b115c",
+                    "receipt": {
+                      "effect_id": "94a86261-ecb0-4486-951b-5e58c2786d10",
+                      "action_sha256": "sha256:85f58128941c3eb5bd4dc11c8db9b09ef82e7b9c04f71b73579e6054836c99f3",
+                      "elapsed_ns": 1063560
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ]
+          },
+          "agent": {
+            "attempts": [],
+            "turns": [
+              {
+                "request_sha256": "644bdf6b2ce03d71f8bc9dc08c0710cc3e310bba0195a3899ba4f7834344673a",
+                "elapsed_ms": 10443,
+                "elapsed_ns": 10441060391,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"compare_paths\"\n}",
+                "usage": {
+                  "prompt_tokens": 272,
+                  "completion_tokens": 14,
+                  "total_tokens": 286
+                },
+                "sha256": "93d1de4d16fea070e7f22b7db99bc561e303fcea164151525bdf22dae951f6fd"
+              },
+              {
+                "request_sha256": "900218c259759199483551ef21fc12049a29684401f17760ef8aff04ff5ff501",
+                "elapsed_ms": 44647,
+                "elapsed_ns": 44647150059,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "length",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:5\",\n      \"new\": \"    return json.loads(text) if isinstance(json.loads(text), dict) else None\"\n    },\n    {\n      \"at\": \"A:12\",\n      \"new\": \"        return json.loads(m.group(1)) if isinstance(json.loads(m.group(1)), dict) else None\"\n    },\n    {\n      \"at\": \"A:19",
+                "usage": {
+                  "prompt_tokens": 461,
+                  "completion_tokens": 96,
+                  "total_tokens": 557
+                },
+                "sha256": "ec14c4587f0249fd0bb82c8dda00e6cb27ff54685ed44e6d85ad9de489212e93"
+              },
+              {
+                "request_sha256": "f4645970e2da17b9d0414679d6f1117ebe980d9721c8b569e06a617fbcd51f84",
+                "elapsed_ms": 38999,
+                "elapsed_ns": 38998126437,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "length",
+                "response": "{\n\"edits\": [\n    {\n        \"at\": \"A:5\",\n        \"new\": \"    return json.loads(text) if isinstance(json.loads(text), dict) else None\"\n    },\n    {\n        \"at\": \"A:12\",\n        \"new\": \"        return json.loads(m.group(1)) if isinstance(json.loads(m.group(1)), dict) else None\"\n    },\n    {\n        \"at\": \"A:19\",\n       ",
+                "usage": {
+                  "prompt_tokens": 507,
+                  "completion_tokens": 96,
+                  "total_tokens": 603
+                },
+                "sha256": "dd634ac23923a1294ded80f444aec3da50a28ea5c4192787cca80b43093da670"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "output_truncated",
+                "anchors": [],
+                "avoid": [],
+                "hint": "Return a shorter fix."
+              },
+              {
+                "error": "output_truncated",
+                "anchors": [],
+                "avoid": [],
+                "hint": "Return a shorter fix."
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "researchclaw/pipeline/code_agent.py",
+                "revision": "a2763b28af21451c5e5d89a2d23600b287f7fa73",
+                "symbol": "CodeAgent._parse_json",
+                "function_start": 614,
+                "start": 614,
+                "end": 635,
+                "sha256": "15f360fef86857ec2752bf6b5c96720e370ee8817f0c4102000b3f8fd38964c7"
+              }
+            },
+            "rank": [
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "a288695d0b9d0c6002b3bdb24547416b7f94a5347c255d4547248c26e6a5ba9d",
+                    "result_sha256": "621ff8a800d17f0dfdf8a2a74195da036c0537dd66edf81a0a63bbebecd016e2",
+                    "receipt": {
+                      "effect_id": "c364e2c1-7d8f-49d3-9072-9495f0f78dd6",
+                      "action_sha256": "sha256:965a33608ed93073d8b5ac17ab7e65d8b004877610fad7f582e29e4318e022e2",
+                      "elapsed_ns": 27596395
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "723069e1f54247a269bd572f9152ce320f0054f9428d881db7c6f66df8d43c10",
+                    "result_sha256": "2af6794565cec8ab581a9ab9f86429f091d0875c0125fa00dda89e779b1e9070",
+                    "receipt": {
+                      "effect_id": "bf32bb8e-b192-4f0b-8d67-41acbe8de2a2",
+                      "action_sha256": "sha256:63aad1e120ff34953df0959af9a19c5c383c7e12bd7731a99edd125fbf06748f",
+                      "elapsed_ns": 1401725
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "bb40437a754116897548efec7b2c72b8797965d8c30becf4748efbf4b5959ba2",
+                    "result_sha256": "21e231f490e6ddf30e84974f07cd15755bd7a014d1446ae0e34b4d8a334b115c",
+                    "receipt": {
+                      "effect_id": "882600f0-0b03-4f2a-8266-16a9a47b6f6d",
+                      "action_sha256": "sha256:00fce1cff8851442b8e81c6eeae8b36f436bd6a20fb7246bb1a7f961c0e310a6",
+                      "elapsed_ns": 1150904
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "compare_paths",
+            "evidence": [
+              {
+                "row": 0,
+                "lines": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "row": 1,
+                "lines": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "row": 2,
+                "lines": [
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "f0f01258e46196c67f194f4c9de7cc272573c567a0938a2025c2916b8eae9178",
+          "result": [
+            {
+              "events": [
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                true
+              ]
+            },
+            {
+              "events": [
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                {
+                  "a": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C02": {
+      "audit": {
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/model_base.py",
+                  "revision": "6a2cdb817dfee967c02f65eddd9fd85a1d7bf53e",
+                  "symbol": "Flux.encode_adm",
+                  "function_start": 892,
+                  "start": 892,
+                  "end": 893,
+                  "sha256": "09e55f022b0c71371c463427d7471b6b1f165348ddd09e90d634ce5c732e14c4"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "exception",
+                      "KeyError"
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "KeyError"
+                  ],
+                  "frames": [
+                    [
+                      2,
+                      {
+                        "self": "SimpleNamespace",
+                        "kwargs": "dict"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "exception",
+                      "KeyError"
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "KeyError"
+                  ],
+                  "frames": [
+                    [
+                      2,
+                      {
+                        "self": "SimpleNamespace",
+                        "kwargs": "dict"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    4
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              2442,
+              2385,
+              3820,
+              2429,
+              2460,
+              2511,
+              2537,
+              195,
+              2384,
+              6273,
+              4134,
+              4137,
+              2406,
+              2408,
+              2404,
+              160,
+              5188,
+              5192,
+              5194,
+              5196,
+              5198,
+              6271,
+              5868,
+              5870,
+              6178,
+              3821
+            ],
+            "encoder": {
+              "cosines": [
+                677904376,
+                584617794,
+                503401769,
+                626361908,
+                589373986,
+                593696755,
+                612176804,
+                454396728,
+                512966721,
+                583944259,
+                488352677,
+                485089493,
+                567720429,
+                559700406,
+                569943440,
+                507873670,
+                546174814,
+                543261982,
+                546436576,
+                467783122,
+                532436321,
+                540296506,
+                505915470,
+                487934486,
+                522269287,
+                411870341
+              ],
+              "vectors_sha256": "341943df8be47cd097009a1cb483fd433d460d040d93864ca14500a33b823819",
+              "encode_ms": 8402,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "1a446d8c8195c9cde195f55e0d24211b8c77daa50891f59954e26d04c2da4809"
+            },
+            "top": [
+              0,
+              3,
+              1,
+              6,
+              5,
+              4,
+              2,
+              9
+            ]
+          }
+        },
+        "arms": {
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/model_base.py",
+                "revision": "6a2cdb817dfee967c02f65eddd9fd85a1d7bf53e",
+                "symbol": "Flux.encode_adm",
+                "function_start": 892,
+                "start": 892,
+                "end": 893,
+                "sha256": "09e55f022b0c71371c463427d7471b6b1f165348ddd09e90d634ce5c732e14c4"
+              }
+            },
+            "rank": [
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "bc2bcc88716a3eeae40dec9e21ef4d354118c118d37c54a2515c1a4bcb3769ba",
+                    "result_sha256": "f2be0033af42e3088dd849045e3824db4fbbdd40480f456e5031a00e68730adf",
+                    "receipt": {
+                      "effect_id": "ee7d8eb6-2b0f-42ad-b3c6-f934bffd60ea",
+                      "action_sha256": "sha256:5b325e7e383862dff0f0d7f4fa643e232c373b5d99b9a14f071cafe59900db53",
+                      "elapsed_ns": 31158788
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "6e11d621213cc3cb3cf2dfb0aeb4889f6fc1053ecfb913a786fae75670ccb451",
+                    "result_sha256": "f2be0033af42e3088dd849045e3824db4fbbdd40480f456e5031a00e68730adf",
+                    "receipt": {
+                      "effect_id": "461fdedf-b873-40c2-8a48-69d88d3a9859",
+                      "action_sha256": "sha256:0844bb6ce842b3ee1f96c590ee1b2926b5ef1239cc5c8e9076d478f438e69723",
+                      "elapsed_ns": 1662675
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              }
+            ]
+          },
+          "agent": {
+            "attempts": [
+              {
+                "origin": "model",
+                "patch": "6fbe7e929158cde3655f2a96ed5123e5286cab94e4354edd74644a9976dfd603",
+                "functions": [
+                  "A"
+                ],
+                "failed": [],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      null
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      null
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "turns": [
+              {
+                "request_sha256": "d3b1ffe3d825eb285c8bfd0a257d61571df51baaa0d7bbd9bbc3a04e31eaa6f0",
+                "elapsed_ms": 20243,
+                "elapsed_ns": 20210405247,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"inspect_exception\"\n}",
+                "usage": {
+                  "prompt_tokens": 92,
+                  "completion_tokens": 14,
+                  "total_tokens": 106
+                },
+                "sha256": "d132b718819674f2a16e12e6d74530061fb4eeedc9742558c1c6bc86bd3913f8"
+              },
+              {
+                "request_sha256": "3077195b0a02f0d3a10b72a01b1ec5582219a290ce05089e011900f29db5ed70",
+                "elapsed_ms": 14652,
+                "elapsed_ns": 14646154852,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:2\",\n      \"new\": \"    return kwargs.get(\\\"pooled_output\\\")\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 214,
+                  "completion_tokens": 39,
+                  "total_tokens": 253
+                },
+                "sha256": "2e41c6fe907ef2ed66ea85f21b1d6648a504b49ed62393b146b985212db6b17b"
+              }
+            ],
+            "rejected": [],
+            "selected": 0,
+            "status": "public_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/model_base.py",
+                "revision": "6a2cdb817dfee967c02f65eddd9fd85a1d7bf53e",
+                "symbol": "Flux.encode_adm",
+                "function_start": 892,
+                "start": 892,
+                "end": 893,
+                "sha256": "09e55f022b0c71371c463427d7471b6b1f165348ddd09e90d634ce5c732e14c4"
+              }
+            },
+            "rank": [
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "bc2bcc88716a3eeae40dec9e21ef4d354118c118d37c54a2515c1a4bcb3769ba",
+                    "result_sha256": "f2be0033af42e3088dd849045e3824db4fbbdd40480f456e5031a00e68730adf",
+                    "receipt": {
+                      "effect_id": "b3554034-cb7d-484d-9fec-927a693931e0",
+                      "action_sha256": "sha256:f6f85fe2030440a9d5646365a076d335739082284a883e26a4858c1b18a21fa3",
+                      "elapsed_ns": 34789437
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "6e11d621213cc3cb3cf2dfb0aeb4889f6fc1053ecfb913a786fae75670ccb451",
+                    "result_sha256": "f2be0033af42e3088dd849045e3824db4fbbdd40480f456e5031a00e68730adf",
+                    "receipt": {
+                      "effect_id": "30c0ff5e-7136-4e95-a90b-11152a901bb6",
+                      "action_sha256": "sha256:e9f5d39a725f01148b126620e2585ea29d45dd7ce7710378ef9cd673b61a1c4b",
+                      "elapsed_ns": 1040995
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_exception",
+            "evidence": [
+              [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "kwargs": "dict"
+                  }
+                ]
+              ],
+              [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "fbf98598214610da65377e094cb021b06e9f632bf2aa0384f70fe0467d864896",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "KeyError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "KeyError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "KeyError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "KeyError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "request": "ffb82b0a5a47fb563066e24a5fa8f01c6e5ce6d2c85cea1aeda6756de064bae5",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                null
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                null
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C03": {
+      "audit": {
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "app/frontend_management.py",
+                  "revision": "99458e8aca3c48c7b2de3c404f66536991c37182",
+                  "symbol": "FrontendManager.parse_version_string",
+                  "function_start": 115,
+                  "start": 115,
+                  "end": 131,
+                  "sha256": "13da188e6b88f1abb3217a9ca8b7317e1a7198109bc7112c20dac70d5845a00a"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      12,
+                      "line",
+                      ""
+                    ],
+                    [
+                      13,
+                      "line",
+                      ""
+                    ],
+                    [
+                      14,
+                      "line",
+                      ""
+                    ],
+                    [
+                      15,
+                      "line",
+                      ""
+                    ],
+                    [
+                      15,
+                      "exception",
+                      "ArgumentTypeError"
+                    ],
+                    [
+                      15,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "ArgumentTypeError"
+                  ],
+                  "frames": [
+                    [
+                      15,
+                      {
+                        "cls": "NoneType",
+                        "value": "str",
+                        "VERSION_PATTERN": "str",
+                        "match_result": "NoneType"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      12,
+                      "line",
+                      ""
+                    ],
+                    [
+                      13,
+                      "line",
+                      ""
+                    ],
+                    [
+                      14,
+                      "line",
+                      ""
+                    ],
+                    [
+                      15,
+                      "line",
+                      ""
+                    ],
+                    [
+                      15,
+                      "exception",
+                      "ArgumentTypeError"
+                    ],
+                    [
+                      15,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "ArgumentTypeError"
+                  ],
+                  "frames": [
+                    [
+                      15,
+                      {
+                        "cls": "NoneType",
+                        "value": "str",
+                        "VERSION_PATTERN": "str",
+                        "match_result": "NoneType"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      12,
+                      "line",
+                      ""
+                    ],
+                    [
+                      13,
+                      "line",
+                      ""
+                    ],
+                    [
+                      14,
+                      "line",
+                      ""
+                    ],
+                    [
+                      17,
+                      "line",
+                      ""
+                    ],
+                    [
+                      17,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      "foo",
+                      "web",
+                      "latest"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              6,
+              7,
+              5,
+              8,
+              4,
+              0,
+              2,
+              3,
+              9,
+              10,
+              11,
+              12,
+              858,
+              185,
+              1548,
+              613,
+              1,
+              1060,
+              1113,
+              151,
+              174,
+              176,
+              190,
+              191
+            ],
+            "encoder": {
+              "cosines": [
+                667013569,
+                628732049,
+                677179214,
+                658195593,
+                592842340,
+                459952890,
+                534747097,
+                554668674,
+                404229589,
+                432490782,
+                394948750,
+                398510414,
+                412863705,
+                470212410,
+                425540882,
+                422863967,
+                517935396,
+                403863231,
+                417739840,
+                464531011,
+                435498359,
+                462340218,
+                438362886,
+                463116571
+              ],
+              "vectors_sha256": "3b82aff30ed9ea89af456c1497c1b1e525c51dd4982345eea8b2d2a575522546",
+              "encode_ms": 8445,
+              "version": "0.13.4",
+              "calls": 4,
+              "input_sha256": "3991c2a330d76dc1217f14591cd403553cbb1116c12ec568479631f08c7dbff0"
+            },
+            "top": [
+              0,
+              2,
+              1,
+              3,
+              4,
+              7,
+              6,
+              5
+            ]
+          }
+        },
+        "arms": {
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "app/frontend_management.py",
+                "revision": "99458e8aca3c48c7b2de3c404f66536991c37182",
+                "symbol": "FrontendManager.parse_version_string",
+                "function_start": 115,
+                "start": 115,
+                "end": 131,
+                "sha256": "13da188e6b88f1abb3217a9ca8b7317e1a7198109bc7112c20dac70d5845a00a"
+              }
+            },
+            "rank": [
+              {
+                "at": 15,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 12,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 13,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 14,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "05d1553263d5514e70852bdb9db9b55e259c974ba7457c4224d0d20e91df90cf",
+                    "result_sha256": "90bc9b41831ddd9abf4815831deafcf83ec21f464ff3aedfc7c48644aef74815",
+                    "receipt": {
+                      "effect_id": "a27392e1-c22a-4037-bb38-368f189176ea",
+                      "action_sha256": "sha256:36b97669f265feccea9def0e3d765c578b890610ba27a9aaf84c252f1bfe9cc6",
+                      "elapsed_ns": 27494939
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "5e649f19dc839aa502f76701b30fb50e4b23ee020453102a0ab2b401e62d58d2",
+                    "result_sha256": "77cbd6e3f466bba08483803ecf9d10709c7d893746865d902236493ffdc52f9c",
+                    "receipt": {
+                      "effect_id": "28e31d5b-fe2f-4d1d-9e79-55bb54d29171",
+                      "action_sha256": "sha256:7f050305310a1c558d025df455caa5699500060962fa654999529b18f52cd959",
+                      "elapsed_ns": 718857
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "7bc2163ae0e7692454e297ecf653601f0040ab98e9c09a859c773d66ce2b5c4a",
+                    "result_sha256": "5553ea49c4c1760aed958c775692cc42ebe55bd6ac8ab87a5def031ae1906601",
+                    "receipt": {
+                      "effect_id": "e1607594-7a4f-4ded-ad38-1e419124fd87",
+                      "action_sha256": "sha256:be40a28385d26b5894b7eb9e623a033f4e4f8233a7801182dfd1f1e7af65d224",
+                      "elapsed_ns": 892139
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 15,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 12,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 13,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 14,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ]
+          },
+          "agent": {
+            "attempts": [
+              {
+                "origin": "model",
+                "patch": "2b66ccef33bb433670fa75703c4bd62458ef00baa6637fc6775c30b3435c86ee",
+                "functions": [
+                  "A"
+                ],
+                "failed": [],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        12,
+                        "line",
+                        ""
+                      ],
+                      [
+                        13,
+                        "line",
+                        ""
+                      ],
+                      [
+                        14,
+                        "line",
+                        ""
+                      ],
+                      [
+                        17,
+                        "line",
+                        ""
+                      ],
+                      [
+                        17,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      [
+                        "team",
+                        "ui",
+                        "v0.0.1"
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        12,
+                        "line",
+                        ""
+                      ],
+                      [
+                        13,
+                        "line",
+                        ""
+                      ],
+                      [
+                        14,
+                        "line",
+                        ""
+                      ],
+                      [
+                        17,
+                        "line",
+                        ""
+                      ],
+                      [
+                        17,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      [
+                        "dev",
+                        "app",
+                        "v12.10.7"
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        12,
+                        "line",
+                        ""
+                      ],
+                      [
+                        13,
+                        "line",
+                        ""
+                      ],
+                      [
+                        14,
+                        "line",
+                        ""
+                      ],
+                      [
+                        17,
+                        "line",
+                        ""
+                      ],
+                      [
+                        17,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      [
+                        "foo",
+                        "web",
+                        "latest"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "turns": [
+              {
+                "request_sha256": "7d7bfa2846eeb6f4949c7cf80134227429c0a6af0482a09dbd9181e005bfcdd0",
+                "elapsed_ms": 11069,
+                "elapsed_ns": 11068022295,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"compare_paths\"\n}",
+                "usage": {
+                  "prompt_tokens": 266,
+                  "completion_tokens": 14,
+                  "total_tokens": 280
+                },
+                "sha256": "be7ad94775a4ce214232732ad83c171e9bcb56e2c29d742bd44e8d039a69cc65"
+              },
+              {
+                "request_sha256": "e8a6edd327a7bbae5977af91cc048b15118f5630eea7f8b170b07cb51f9bc016",
+                "elapsed_ms": 100030,
+                "elapsed_ns": 100028690754,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A:12\", \"new\": \"VERSION_PATTERN = r'^([a-zA-Z0-9][a-zA-Z0-9-]{0,38})/([a-zA-Z0-9_.-]+)@((?:v)?\\\\d+\\\\.\\\\d+\\\\.\\\\d+|latest)$'\"}]}",
+                "usage": {
+                  "prompt_tokens": 515,
+                  "completion_tokens": 78,
+                  "total_tokens": 593
+                },
+                "sha256": "5d0831550f5296e6780faf0e00cd18f2c1193acb1065fb694d18b6a22ce835d0"
+              }
+            ],
+            "rejected": [],
+            "selected": 0,
+            "status": "public_pass",
+            "sites": {
+              "A": {
+                "path": "app/frontend_management.py",
+                "revision": "99458e8aca3c48c7b2de3c404f66536991c37182",
+                "symbol": "FrontendManager.parse_version_string",
+                "function_start": 115,
+                "start": 115,
+                "end": 131,
+                "sha256": "13da188e6b88f1abb3217a9ca8b7317e1a7198109bc7112c20dac70d5845a00a"
+              }
+            },
+            "rank": [
+              {
+                "at": 15,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 12,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 13,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 14,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "05d1553263d5514e70852bdb9db9b55e259c974ba7457c4224d0d20e91df90cf",
+                    "result_sha256": "90bc9b41831ddd9abf4815831deafcf83ec21f464ff3aedfc7c48644aef74815",
+                    "receipt": {
+                      "effect_id": "cc5a6970-8e7b-49df-8a34-64c473909c60",
+                      "action_sha256": "sha256:86f428ae0b40f305f325a07b59ed649a3b9d967c3383fbd0b8245a994a763bb2",
+                      "elapsed_ns": 75013348
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "5e649f19dc839aa502f76701b30fb50e4b23ee020453102a0ab2b401e62d58d2",
+                    "result_sha256": "77cbd6e3f466bba08483803ecf9d10709c7d893746865d902236493ffdc52f9c",
+                    "receipt": {
+                      "effect_id": "18ec7daf-25b3-47a4-bffe-bfa6e5fbd694",
+                      "action_sha256": "sha256:15e4cbc9414889935083bb833b46bccfd36832a4a5b3654326b8a6a9f5da8b6c",
+                      "elapsed_ns": 4202616
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "7bc2163ae0e7692454e297ecf653601f0040ab98e9c09a859c773d66ce2b5c4a",
+                    "result_sha256": "5553ea49c4c1760aed958c775692cc42ebe55bd6ac8ab87a5def031ae1906601",
+                    "receipt": {
+                      "effect_id": "98289b3e-e163-422b-a2f3-a509f794174e",
+                      "action_sha256": "sha256:d6f440b264f607bf8c657eb2094b7993edea238f88240c84398f7acfbced8027",
+                      "elapsed_ns": 4329705
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "compare_paths",
+            "evidence": [
+              {
+                "row": 0,
+                "lines": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "row": 1,
+                "lines": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "row": 2,
+                "lines": [
+                  12,
+                  13,
+                  14,
+                  17
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "fdc566a8292d4bb1a57461f7b493d4e43b1d5651124f4b550a8dae597c99831c",
+          "result": [
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  13,
+                  "line",
+                  ""
+                ],
+                [
+                  14,
+                  "line",
+                  ""
+                ],
+                [
+                  15,
+                  "line",
+                  ""
+                ],
+                [
+                  15,
+                  "exception",
+                  "ArgumentTypeError"
+                ],
+                [
+                  15,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "ArgumentTypeError"
+              ],
+              "frames": [
+                [
+                  15,
+                  {
+                    "cls": "NoneType",
+                    "value": "str",
+                    "VERSION_PATTERN": "str",
+                    "match_result": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  13,
+                  "line",
+                  ""
+                ],
+                [
+                  14,
+                  "line",
+                  ""
+                ],
+                [
+                  15,
+                  "line",
+                  ""
+                ],
+                [
+                  15,
+                  "exception",
+                  "ArgumentTypeError"
+                ],
+                [
+                  15,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "ArgumentTypeError"
+              ],
+              "frames": [
+                [
+                  15,
+                  {
+                    "cls": "NoneType",
+                    "value": "str",
+                    "VERSION_PATTERN": "str",
+                    "match_result": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  13,
+                  "line",
+                  ""
+                ],
+                [
+                  14,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  "foo",
+                  "web",
+                  "latest"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "b9b1a594645d91703f7d90cfd5979fc2287765dd7c92f8fbfd8341711d4c55c9",
+          "result": [
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  13,
+                  "line",
+                  ""
+                ],
+                [
+                  14,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  "team",
+                  "ui",
+                  "v0.0.1"
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  13,
+                  "line",
+                  ""
+                ],
+                [
+                  14,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  "dev",
+                  "app",
+                  "v12.10.7"
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  13,
+                  "line",
+                  ""
+                ],
+                [
+                  14,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "line",
+                  ""
+                ],
+                [
+                  17,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  "foo",
+                  "web",
+                  "latest"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C04": {
+      "audit": {
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "folder_paths.py",
+                  "revision": "3fcab0c642de3d1762883940ae8bc1a2797b3a50",
+                  "symbol": "filter_files_extensions",
+                  "function_start": 148,
+                  "start": 148,
+                  "end": 149,
+                  "sha256": "1b43613569f9759c95f5eab3a1b967c494bf1701368cc6bb606e009f7cd510bf"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    []
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    []
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      "a.png"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              1242,
+              1244,
+              1209,
+              1210,
+              508,
+              1300,
+              1378,
+              1176,
+              454,
+              507,
+              1410,
+              746,
+              747,
+              748,
+              749,
+              750,
+              1126,
+              182,
+              1301,
+              1381,
+              1385,
+              1266,
+              44,
+              42,
+              450,
+              446,
+              1213,
+              1246,
+              506,
+              1247,
+              1241,
+              444
+            ],
+            "encoder": {
+              "cosines": [
+                699043017,
+                554010807,
+                524185976,
+                475265706,
+                498096757,
+                546906391,
+                509482535,
+                497402972,
+                438045683,
+                505151274,
+                448823344,
+                459722151,
+                461184801,
+                467625320,
+                466402480,
+                417261799,
+                508194781,
+                474095316,
+                532050575,
+                511825645,
+                516594591,
+                402575681,
+                414642566,
+                538136396,
+                515199813,
+                455401525,
+                469849926,
+                574397140,
+                462504732,
+                480146564,
+                529576705,
+                463508201
+              ],
+              "vectors_sha256": "c5a32d0be618e0fd6753bdd025d01d451dc4a0dbf7d85413dc59f226bc126e9c",
+              "encode_ms": 26943,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "85f163d39a61ffd99e6adcb4a456ba93ab9b5556444a3d6df6b5b4bc5a4e9bb3"
+            },
+            "top": [
+              0,
+              1,
+              2,
+              5,
+              27,
+              3,
+              4,
+              6
+            ]
+          }
+        },
+        "arms": {
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "folder_paths.py",
+                "revision": "3fcab0c642de3d1762883940ae8bc1a2797b3a50",
+                "symbol": "filter_files_extensions",
+                "function_start": 148,
+                "start": 148,
+                "end": 149,
+                "sha256": "1b43613569f9759c95f5eab3a1b967c494bf1701368cc6bb606e009f7cd510bf"
+              }
+            },
+            "rank": [
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 5,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "9c9971597a63ff7eccb178e880dfaf785921031f5e483f131d33b97f89d4bf41",
+                    "result_sha256": "d6e61402fb6d02ab4c18e905bc121f3b40b493ed002692b23ae2c3f502635f27",
+                    "receipt": {
+                      "effect_id": "894c976b-37be-4957-b95d-4f856eed6a0a",
+                      "action_sha256": "sha256:61a8f4a41a6dc194e9476a30da10aa092b4d2360de9964b861aaa82d677fee75",
+                      "elapsed_ns": 73072657
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "4af428154ddc75a68fc0a69c3cc95581b8e1cbe6eba10e4d497094ce3529ded0",
+                    "result_sha256": "d6e61402fb6d02ab4c18e905bc121f3b40b493ed002692b23ae2c3f502635f27",
+                    "receipt": {
+                      "effect_id": "e93c6cce-5f67-425b-8cd5-ca434eb509aa",
+                      "action_sha256": "sha256:ec33e477dec459ea1bf47492f422805feba3cf473b1fcb80b3670e8498fd4f38",
+                      "elapsed_ns": 3398365
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 5,
+                "score": 0.816497
+              }
+            ]
+          },
+          "agent": {
+            "attempts": [],
+            "turns": [
+              {
+                "request_sha256": "9fd1f243ecf5e259648eb88d50687dfa20fceb497bace8e2a9a2ef749633513d",
+                "elapsed_ms": 7969,
+                "elapsed_ns": 7967533580,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"compare_paths\"\n}",
+                "usage": {
+                  "prompt_tokens": 109,
+                  "completion_tokens": 15,
+                  "total_tokens": 124
+                },
+                "sha256": "d09de1ba00b5b3a3e4d145eb9f80d33ef4bd4ace2175135dba43a7e85aa17514"
+              },
+              {
+                "request_sha256": "ed9e1657e83fd22d0623e0747af5d33b4760a41a9c45c4ac34c59d7c3b395b81",
+                "elapsed_ms": 16801,
+                "elapsed_ns": 16801035713,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A:2\", \"new\": \"    return sorted(list(filter(lambda a: os.path.splitext(a)[-1].lower() in extensions or not extensions, files)))\"}]}",
+                "usage": {
+                  "prompt_tokens": 260,
+                  "completion_tokens": 44,
+                  "total_tokens": 304
+                },
+                "sha256": "dfad6222ae1d1e70f74fa4c6bb428be979da9a0fa388e568d36e511dc5c27069"
+              },
+              {
+                "request_sha256": "3ca4045e91c4101d62ff8854e23b8c71f75dba4aebd09c603750f6cbd7b2814b",
+                "elapsed_ms": 19206,
+                "elapsed_ns": 19204101770,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A:2\", \"new\": \"    return sorted(list(filter(lambda a: os.path.splitext(a)[-1].lower() in extensions or not extensions, files)))\"}]}",
+                "usage": {
+                  "prompt_tokens": 343,
+                  "completion_tokens": 44,
+                  "total_tokens": 387
+                },
+                "sha256": "0da34740e8a8c4db178bbfb05e280ad4086a6ea8b45c015835972dbe944338e3"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "protected_effect",
+                "anchors": [
+                  "A:2"
+                ],
+                "avoid": [
+                  "    return sorted(list(filter(lambda a: os.path.splitext(a)[-1].lower() in extensions or not extensions, files)))"
+                ],
+                "hint": "Keep existing calls and mutation targets. Change inputs or guards instead."
+              },
+              {
+                "error": "duplicate_ast",
+                "anchors": [
+                  "A:2"
+                ],
+                "avoid": [
+                  "    return sorted(list(filter(lambda a: os.path.splitext(a)[-1].lower() in extensions or not extensions, files)))"
+                ],
+                "hint": "Keep existing names and avoid new dependencies."
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "folder_paths.py",
+                "revision": "3fcab0c642de3d1762883940ae8bc1a2797b3a50",
+                "symbol": "filter_files_extensions",
+                "function_start": 148,
+                "start": 148,
+                "end": 149,
+                "sha256": "1b43613569f9759c95f5eab3a1b967c494bf1701368cc6bb606e009f7cd510bf"
+              }
+            },
+            "rank": [
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 5,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "9c9971597a63ff7eccb178e880dfaf785921031f5e483f131d33b97f89d4bf41",
+                    "result_sha256": "d6e61402fb6d02ab4c18e905bc121f3b40b493ed002692b23ae2c3f502635f27",
+                    "receipt": {
+                      "effect_id": "2fb9f0b0-86ca-4c8c-b816-418326115331",
+                      "action_sha256": "sha256:15ded545e7f818575538b9b9672d6f28e2b7af73357bb1672875e84cee1251de",
+                      "elapsed_ns": 29447853
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "4af428154ddc75a68fc0a69c3cc95581b8e1cbe6eba10e4d497094ce3529ded0",
+                    "result_sha256": "d6e61402fb6d02ab4c18e905bc121f3b40b493ed002692b23ae2c3f502635f27",
+                    "receipt": {
+                      "effect_id": "35753601-4b88-40cf-8ea7-11a076343160",
+                      "action_sha256": "sha256:d5704b7fa52a96d604cede845be5415c3c82bb1861b68654b77e02d79556c146",
+                      "elapsed_ns": 1047742
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "compare_paths",
+            "evidence": [
+              {
+                "row": 0,
+                "lines": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "row": 1,
+                "lines": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "row": 2,
+                "lines": [
+                  2,
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "db37872e0a34c908dee7a1676cda58e953c1aa26c927c58cc3f99bc4bf3231d2",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                []
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                []
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  "a.png"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C05": {
+      "audit": {
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "folder_paths.py",
+                  "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                  "symbol": "cached_filename_list_",
+                  "function_start": 159,
+                  "start": 159,
+                  "end": 176,
+                  "sha256": "0263c921cc8265532744cda7bc0b9b1a9ea6598f0e15eec7b54238715cc3b859"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "folder_paths.py",
+                  "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                  "symbol": "get_filename_list",
+                  "function_start": 178,
+                  "start": 178,
+                  "end": 184,
+                  "sha256": "e2b31ea6e2cb082f2a88fd8233873c363006f169279b5e136c460ab533a8d593"
+                },
+                "B": {
+                  "path": "folder_paths.py",
+                  "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                  "symbol": "cached_filename_list_",
+                  "function_start": 159,
+                  "start": 159,
+                  "end": 176,
+                  "sha256": "0263c921cc8265532744cda7bc0b9b1a9ea6598f0e15eec7b54238715cc3b859"
+                }
+              },
+              "edge": {
+                "to": 1366,
+                "name": "cached_filename_list_",
+                "line": 179
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        "a",
+                        "extra"
+                      ],
+                      [
+                        "a",
+                        "extra"
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        "a",
+                        "extra"
+                      ],
+                      [
+                        "a",
+                        "extra"
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "return",
+                      ""
+                    ],
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        "a"
+                      ],
+                      [
+                        "a"
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 1,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              1366,
+              1365,
+              1367,
+              1473,
+              1360,
+              305,
+              1364,
+              1361,
+              1362,
+              1403,
+              729,
+              645,
+              1491,
+              1293,
+              1326,
+              1408,
+              1410,
+              1414,
+              1418,
+              1422,
+              1424,
+              1426,
+              1430,
+              1432,
+              1436,
+              1442,
+              1368,
+              1363,
+              1327,
+              1378,
+              1412,
+              1294
+            ],
+            "encoder": {
+              "cosines": [
+                687772335,
+                588382313,
+                625972549,
+                490471999,
+                593613025,
+                440267308,
+                573219280,
+                531048051,
+                533030021,
+                532892708,
+                554808517,
+                413343018,
+                508229776,
+                510573251,
+                555935108,
+                556546846,
+                537060255,
+                534056106,
+                488979074,
+                556983341,
+                526296571,
+                507305005,
+                551953651,
+                540747264,
+                543969442,
+                541619443,
+                503052048,
+                567006442,
+                452311323,
+                502722813,
+                542326634,
+                452232589
+              ],
+              "vectors_sha256": "7ee3998c0af7e1c9f908a139f3cdf4ad533b2224329236ff93beabd0ad1f0d19",
+              "encode_ms": 8790,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "172768edd4470a3fda158f864fe8a439097ae00e852fea4af685d361a6e499af"
+            },
+            "top": [
+              0,
+              2,
+              1,
+              4,
+              6,
+              15,
+              19,
+              3
+            ]
+          }
+        },
+        "arms": {
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "folder_paths.py",
+                "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                "symbol": "get_filename_list",
+                "function_start": 178,
+                "start": 178,
+                "end": 184,
+                "sha256": "e2b31ea6e2cb082f2a88fd8233873c363006f169279b5e136c460ab533a8d593"
+              },
+              "B": {
+                "path": "folder_paths.py",
+                "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                "symbol": "cached_filename_list_",
+                "function_start": 159,
+                "start": 159,
+                "end": 176,
+                "sha256": "0263c921cc8265532744cda7bc0b9b1a9ea6598f0e15eec7b54238715cc3b859"
+              }
+            },
+            "rank": [
+              {
+                "at": 7,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 4,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 4,
+                "failing": 1,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.707107
+              },
+              {
+                "at": 6,
+                "failing": 1,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.707107
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "1b0903b52d5ba0cdfbd399ee035f3671ce4594b75147d0a4a1de1f1f44818d5a",
+                    "result_sha256": "93ae0d9c08cd3826702f7cd6327e7a567599f263e5b0d7c6eaf82edabeb9bc3a",
+                    "receipt": {
+                      "effect_id": "9ef65bb4-2f9c-4577-a66d-fd18f3853b6d",
+                      "action_sha256": "sha256:8139bb1b58ce553ff0801a53746016862bc3d9757d7a7b5cf412fa2f13b83d41",
+                      "elapsed_ns": 41776254
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "eed06c825eeb4ae0dea394ae96f54092dc72019d9cc6d08e9e45ecbb11b45970",
+                    "result_sha256": "93ae0d9c08cd3826702f7cd6327e7a567599f263e5b0d7c6eaf82edabeb9bc3a",
+                    "receipt": {
+                      "effect_id": "4f162377-4e20-43e0-8743-7b045836a592",
+                      "action_sha256": "sha256:8b1c80d0605ee0ba23925e7cc7f044002518ee5f4b273a30e47f521a8f738f12",
+                      "elapsed_ns": 2831101
+                    }
+                  }
+                ]
+              ],
+              "B": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "ca4b7eada4f65b791aa09e6678a5559ed69251670f45494dbc9f51c233dfb4ba",
+                    "result_sha256": "d67ab0a0635d408774d9deb29957c149bd31c04e803b682850e505f3f7a0cc89",
+                    "receipt": {
+                      "effect_id": "0208a8d3-324b-4126-b7c6-47fbb093f224",
+                      "action_sha256": "sha256:76876c5df229de818306d2d6188c84b43db5d5054b2a87d41db9e72bc967b2df",
+                      "elapsed_ns": 43853002
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "3ffc147b87d9813c4cb26ee8ec3471269e80fa6fa479064340298ae94d5d0e35",
+                    "result_sha256": "d67ab0a0635d408774d9deb29957c149bd31c04e803b682850e505f3f7a0cc89",
+                    "receipt": {
+                      "effect_id": "14f69ca1-a560-4d2a-9458-96f6201c0650",
+                      "action_sha256": "sha256:0aa86806763ac1198eca6ca50bacaedbd0439d10f1330fd7c44b33286697a487",
+                      "elapsed_ns": 1316880
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 7,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 4,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 4,
+                "failing": 1,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.707107
+              }
+            ]
+          },
+          "agent": {
+            "attempts": [],
+            "turns": [
+              {
+                "request_sha256": "12925fa2bad32e2759d504f261e5baf746e479761ae9afa4159dfdce35bedbcd",
+                "elapsed_ms": 6143,
+                "elapsed_ns": 6141660418,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"compare_paths\"\n}",
+                "usage": {
+                  "prompt_tokens": 142,
+                  "completion_tokens": 14,
+                  "total_tokens": 156
+                },
+                "sha256": "6cd6577ceca7e93227725fe3497d10c454a3478bf902ceccc9f4b7c8493c7c8b"
+              },
+              {
+                "request_sha256": "4ab4d48c0bdd4415b511ef6888c5b226e771b764dfccac6cd2c6cbf2c7af8fa1",
+                "elapsed_ms": 39322,
+                "elapsed_ns": 39319603538,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "length",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:2\",\n      \"new\": \"    out = cached_filename_list_(folder_name, mutable=False)\"\n    },\n    {\n      \"at\": \"B:4\",\n      \"new\": \"    if folder_name not in filename_list_cache or not filename_list_cache[folder_name]:\"\n    },\n    {\n      \"at\": \"B:13\",\n      \"new\": \"    folders =",
+                "usage": {
+                  "prompt_tokens": 565,
+                  "completion_tokens": 96,
+                  "total_tokens": 661
+                },
+                "sha256": "82e2465e5bf9bf6a0b67828c468080618e22b59ff9d8f147e751b40f0c864e09"
+              },
+              {
+                "request_sha256": "6920802c07ef482d2f4a61d3607ac0465d0d866bee03bd97a683bca2c9b0d7a4",
+                "elapsed_ms": 39253,
+                "elapsed_ns": 39250928818,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [\n    {\n        \"at\": \"A:2\",\n        \"new\": \"    out = cached_filename_list_(folder_name)\"\n    },\n    {\n        \"at\": \"A:3\",\n        \"new\": \"    if out is None:\"\n    },\n    {\n        \"at\": \"A:4\",\n        \"new\": \"        out = get_filename_list_(folder_name)\"\n    }\n] }",
+                "usage": {
+                  "prompt_tokens": 611,
+                  "completion_tokens": 90,
+                  "total_tokens": 701
+                },
+                "sha256": "1333e68c36075b1f7a36369a2d4a721a624647339afcbf3ce71a10c4aaed52bc"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "output_truncated",
+                "anchors": [],
+                "avoid": [],
+                "hint": "Return a shorter fix."
+              },
+              {
+                "error": "unchanged",
+                "anchors": [
+                  "A:2",
+                  "A:3",
+                  "A:4"
+                ],
+                "avoid": [
+                  "    out = cached_filename_list_(folder_name)",
+                  "    if out is None:",
+                  "        out = get_filename_list_(folder_name)"
+                ],
+                "hint": "Keep existing names and avoid new dependencies."
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "folder_paths.py",
+                "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                "symbol": "get_filename_list",
+                "function_start": 178,
+                "start": 178,
+                "end": 184,
+                "sha256": "e2b31ea6e2cb082f2a88fd8233873c363006f169279b5e136c460ab533a8d593"
+              },
+              "B": {
+                "path": "folder_paths.py",
+                "revision": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+                "symbol": "cached_filename_list_",
+                "function_start": 159,
+                "start": 159,
+                "end": 176,
+                "sha256": "0263c921cc8265532744cda7bc0b9b1a9ea6598f0e15eec7b54238715cc3b859"
+              }
+            },
+            "rank": [
+              {
+                "at": 7,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 4,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 4,
+                "failing": 1,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.707107
+              },
+              {
+                "at": 6,
+                "failing": 1,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.707107
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "1b0903b52d5ba0cdfbd399ee035f3671ce4594b75147d0a4a1de1f1f44818d5a",
+                    "result_sha256": "93ae0d9c08cd3826702f7cd6327e7a567599f263e5b0d7c6eaf82edabeb9bc3a",
+                    "receipt": {
+                      "effect_id": "941bc189-90ad-42d8-a14a-8ccfc1ef8909",
+                      "action_sha256": "sha256:8acc66a1a401fe427dee6b5e054d2142331ee4c03e5409e98a5c9e74ec08e29e",
+                      "elapsed_ns": 48001674
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "eed06c825eeb4ae0dea394ae96f54092dc72019d9cc6d08e9e45ecbb11b45970",
+                    "result_sha256": "93ae0d9c08cd3826702f7cd6327e7a567599f263e5b0d7c6eaf82edabeb9bc3a",
+                    "receipt": {
+                      "effect_id": "7fc14a81-29a2-4a48-a7c6-1814f12a08dc",
+                      "action_sha256": "sha256:da26a36c91832d978c910a39098c30a8a0f913efc5640439beee4820f5c262db",
+                      "elapsed_ns": 3345195
+                    }
+                  }
+                ]
+              ],
+              "B": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "ca4b7eada4f65b791aa09e6678a5559ed69251670f45494dbc9f51c233dfb4ba",
+                    "result_sha256": "d67ab0a0635d408774d9deb29957c149bd31c04e803b682850e505f3f7a0cc89",
+                    "receipt": {
+                      "effect_id": "af27c0d7-ef5b-440b-b1df-bb2682aa3391",
+                      "action_sha256": "sha256:75fd7c15505d33b4573e3d910745fd43517b1b42544d3a430fa766bdbe34437f",
+                      "elapsed_ns": 53248915
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "3ffc147b87d9813c4cb26ee8ec3471269e80fa6fa479064340298ae94d5d0e35",
+                    "result_sha256": "d67ab0a0635d408774d9deb29957c149bd31c04e803b682850e505f3f7a0cc89",
+                    "receipt": {
+                      "effect_id": "3f614b1f-1aec-4cf3-b7ed-c40f61141bb2",
+                      "action_sha256": "sha256:b398efadc78c95c15106ff47f4d53d9523753ffbaf0143e0ac8d3d1641370e4d",
+                      "elapsed_ns": 3159017
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "compare_paths",
+            "evidence": [
+              {
+                "row": 0,
+                "lines": [
+                  2,
+                  3,
+                  7,
+                  2,
+                  3,
+                  7
+                ]
+              },
+              {
+                "row": 1,
+                "lines": [
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  2,
+                  3,
+                  7
+                ]
+              },
+              {
+                "row": 2,
+                "lines": [
+                  2,
+                  3,
+                  7,
+                  2,
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "8c2b338abca514e1d6a620837a4be4ebad53c1474a6d9795b1711b540f510cd8",
+          "result": null
+        },
+        {
+          "request": "fe356a287d48a5bd9cd783694cd47cc16731ac4e1d8dfb680a886de676c40336",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    "a",
+                    "extra"
+                  ],
+                  [
+                    "a",
+                    "extra"
+                  ]
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    "a",
+                    "extra"
+                  ],
+                  [
+                    "a",
+                    "extra"
+                  ]
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    "a"
+                  ],
+                  [
+                    "a"
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C06": {
+      "audit": {
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "folder_paths.py",
+                  "revision": "9af7033c5ecd203415d4c6d256e2709e141f6930",
+                  "symbol": "get_full_path",
+                  "function_start": 126,
+                  "start": 126,
+                  "end": 135,
+                  "sha256": "9efc3b99c36c23aa65cf5f8fd1fcb8c7981bb2cc4b5347c2e325534013fbed79"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "exception",
+                      "KeyError"
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "KeyError"
+                  ],
+                  "frames": [
+                    [
+                      3,
+                      {
+                        "folder_name": "str",
+                        "filename": "str"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "exception",
+                      "KeyError"
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "KeyError"
+                  ],
+                  "frames": [
+                    [
+                      3,
+                      {
+                        "folder_name": "str",
+                        "filename": "str"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    "/data/found"
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              1364,
+              1360,
+              1366,
+              1401,
+              1471,
+              1365,
+              1327,
+              1334,
+              1362,
+              1255,
+              1337,
+              730,
+              250,
+              310,
+              1275,
+              224,
+              1371,
+              1294,
+              1407,
+              1409,
+              1413,
+              1417,
+              1421,
+              1423,
+              1425,
+              1429,
+              1431,
+              1435,
+              1441,
+              1293,
+              1326,
+              1406
+            ],
+            "encoder": {
+              "cosines": [
+                691870071,
+                622451624,
+                545995774,
+                502709893,
+                478501318,
+                626695441,
+                452106147,
+                451738652,
+                626545166,
+                400391861,
+                503246356,
+                504672940,
+                456753514,
+                446034652,
+                455195772,
+                495175575,
+                541670038,
+                437767458,
+                503304492,
+                506737739,
+                511780185,
+                467317203,
+                548364710,
+                497654438,
+                478292527,
+                511694361,
+                507089130,
+                480895301,
+                531071673,
+                463527615,
+                500467499,
+                535970622
+              ],
+              "vectors_sha256": "4c4573dc9421485ba400b0e735d91cddec21608ec2f0e55389e8da07183c5cb3",
+              "encode_ms": 9322,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "49ffb2889108edddee777c3abe90ca1636b44bb6e67c2672ae9f8f7a88128ff0"
+            },
+            "top": [
+              0,
+              1,
+              5,
+              2,
+              8,
+              3,
+              4,
+              22
+            ]
+          }
+        },
+        "arms": {
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "folder_paths.py",
+                "revision": "9af7033c5ecd203415d4c6d256e2709e141f6930",
+                "symbol": "get_full_path",
+                "function_start": 126,
+                "start": 126,
+                "end": 135,
+                "sha256": "9efc3b99c36c23aa65cf5f8fd1fcb8c7981bb2cc4b5347c2e325534013fbed79"
+              }
+            },
+            "rank": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "6d2194c544974f2649660317ecc8b4296aeda7410930abe69304986593d836b6",
+                    "result_sha256": "1620b23580a978ba348685898c485f9fd9150fd36631b8a0f143724b715855d2",
+                    "receipt": {
+                      "effect_id": "28851ff0-3ad2-426b-beac-17b7e4e7db89",
+                      "action_sha256": "sha256:63e2130d64b8179508018660ef1b45ddc244660dcdd427e2c1a1bb18b2668501",
+                      "elapsed_ns": 38109398
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "e4d8ebc04e22356265e86b24a67d8c1a2fdd55558b85b0ec7cf35b68c175e961",
+                    "result_sha256": "1620b23580a978ba348685898c485f9fd9150fd36631b8a0f143724b715855d2",
+                    "receipt": {
+                      "effect_id": "2e57108f-e33d-4e0a-b62c-74b3b17bbdaa",
+                      "action_sha256": "sha256:a581dddfac6a4a248aabb16caf2663dee82a391a5f1d721b66f26ea97ae7030a",
+                      "elapsed_ns": 859124
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              }
+            ]
+          },
+          "agent": {
+            "attempts": [],
+            "turns": [
+              {
+                "request_sha256": "8e4096aaf3773aafbea503f6fe02b5d9026f6226443dc2dd17e4f709f778885b",
+                "elapsed_ms": 6095,
+                "elapsed_ns": 6094902370,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"inspect_exception\"\n}",
+                "usage": {
+                  "prompt_tokens": 157,
+                  "completion_tokens": 13,
+                  "total_tokens": 170
+                },
+                "sha256": "f77b8a579a2762d90e0cf2b41bcf98941d016f7a2130d898339c6b39b872e079"
+              },
+              {
+                "request_sha256": "628d9a553ffa3ebc4c8e60b10803408c92337eb2af1f77e13a241d9df170de0c",
+                "elapsed_ms": 23964,
+                "elapsed_ns": 23962919822,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:3\",\n      \"new\": \"folders = folder_names_and_paths.get(folder_name, [])\"\n    },\n    {\n      \"at\": \"A:7\",\n      \"new\": \"if not os.path.exists(full_path): continue\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 312,
+                  "completion_tokens": 69,
+                  "total_tokens": 381
+                },
+                "sha256": "991e18e5c9a6bcbec19ca64be1ccd5580b95d0f7881ccc7500874fb31ef79141"
+              },
+              {
+                "request_sha256": "6e9682dc487177abdb8297d70bcf7961b348bee23abca81d55d2c4f2d40007c7",
+                "elapsed_ms": 30270,
+                "elapsed_ns": 30261078926,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:4\",\n      \"new\": \"filename = os.path.join('/', filename)\"\n    },\n    {\n      \"at\": \"A:5\",\n      \"new\": \"for x in folders\"\n    },\n    {\n      \"at\": \"A:6\",\n      \"new\": \"full_path = os.path.join(x, filename)\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 394,
+                  "completion_tokens": 88,
+                  "total_tokens": 482
+                },
+                "sha256": "8bf0c08e0fdfe9cc6e0014010927d620bb34a21e3175e7dfacded6813e239069"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A:3",
+                  "A:7"
+                ],
+                "avoid": [
+                  "folders = folder_names_and_paths.get(folder_name, [])",
+                  "if not os.path.exists(full_path): continue"
+                ],
+                "hint": "Replace a single complete statement and preserve surrounding indentation."
+              },
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A:4",
+                  "A:5",
+                  "A:6"
+                ],
+                "avoid": [
+                  "filename = os.path.join('/', filename)",
+                  "for x in folders",
+                  "full_path = os.path.join(x, filename)"
+                ],
+                "hint": "Replace a single complete statement and preserve surrounding indentation."
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "folder_paths.py",
+                "revision": "9af7033c5ecd203415d4c6d256e2709e141f6930",
+                "symbol": "get_full_path",
+                "function_start": 126,
+                "start": 126,
+                "end": 135,
+                "sha256": "9efc3b99c36c23aa65cf5f8fd1fcb8c7981bb2cc4b5347c2e325534013fbed79"
+              }
+            },
+            "rank": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "6d2194c544974f2649660317ecc8b4296aeda7410930abe69304986593d836b6",
+                    "result_sha256": "1620b23580a978ba348685898c485f9fd9150fd36631b8a0f143724b715855d2",
+                    "receipt": {
+                      "effect_id": "3bcb4941-d9dd-4844-a2a6-8c60dcfa7469",
+                      "action_sha256": "sha256:b9a7b8b59c1b8b11e6792c26452501a4a76d0a1895922ae41d87d74bc92547b6",
+                      "elapsed_ns": 33819099
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "e4d8ebc04e22356265e86b24a67d8c1a2fdd55558b85b0ec7cf35b68c175e961",
+                    "result_sha256": "1620b23580a978ba348685898c485f9fd9150fd36631b8a0f143724b715855d2",
+                    "receipt": {
+                      "effect_id": "ce2ad0b3-9488-4881-b3ae-16d0445d1ffb",
+                      "action_sha256": "sha256:d46fc88a86fd78ac639de09489ff941ef2723d369e0c32cb56e22c48ba3aa765",
+                      "elapsed_ns": 676559
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_exception",
+            "evidence": [
+              [
+                [
+                  3,
+                  {
+                    "folder_name": "str",
+                    "filename": "str"
+                  }
+                ]
+              ],
+              [
+                [
+                  3,
+                  {
+                    "folder_name": "str",
+                    "filename": "str"
+                  }
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "e2d92914061fd2025187aa5701580325db0d737fa1c7c85a00a54db3dec8a60f",
+          "result": [
+            {
+              "events": [
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "KeyError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "KeyError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "folder_name": "str",
+                    "filename": "str"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "KeyError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "KeyError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "folder_name": "str",
+                    "filename": "str"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  8,
+                  "line",
+                  ""
+                ],
+                [
+                  8,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                "/data/found"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
