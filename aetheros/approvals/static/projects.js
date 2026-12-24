@@ -187,18 +187,18 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","","第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
       const part=box("project-attempt");
-      right.append(el("p","","第 "+(i+1)+" 轮 · MCP "+a.calls+" 次 · "+a.tokens+" token · "+(a.elapsed_ms/1000).toFixed(1)+" 秒"));
+      right.append(el("p","",(j.auto?"":"第 "+(i+1)+" 轮 · ")+"MCP "+a.calls+" 次 · "+a.tokens+" token · "+(a.elapsed_ms/1000).toFixed(1)+" 秒"));
       if (a.summary) {
         const s=a.summary;
         part.append(el("h3","","自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
         if (s.tool) part.append(el("p","", (s.tool==="compare_paths"?"比较执行路径":"检查分支")+
           (s.lines.length?" · 可疑行 "+s.lines.join("、"):" · 仅静态检查")));
         for (const t of s.trials) part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · L"+t.line+
-          (t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过，尚需仓库验证")));
+          (t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过")));
         if (s.errors.length) part.append(fold("排除的假设",el("p","",s.errors.map(e=>errors[e]||e).join("、"))));
       }
       if (a.error) part.append(el("p","error",(errors[a.error]||"未通过校验")+" · "+a.error));
