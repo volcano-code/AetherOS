@@ -1,0 +1,392 @@
+{
+  "scope": "given_function",
+  "totals": {
+    "q8": {
+      "tasks": 12,
+      "calls": 12,
+      "valid_model_edit": 4,
+      "model_public": 1,
+      "selected_model_pass": 1,
+      "selected_grammar_pass": 10,
+      "passed": 11,
+      "recovered_execution": 2,
+      "public_pass": 12,
+      "hidden_rows": 97,
+      "executions": 27,
+      "prompt_tokens": 3440,
+      "completion_tokens": 323,
+      "total_tokens": 3763,
+      "inference_ms": 115119,
+      "median_ms": 9478.0
+    },
+    "r32": {
+      "tasks": 12,
+      "calls": 12,
+      "valid_model_edit": 6,
+      "model_public": 3,
+      "selected_model_pass": 3,
+      "selected_grammar_pass": 8,
+      "passed": 11,
+      "recovered_execution": 2,
+      "public_pass": 12,
+      "hidden_rows": 97,
+      "executions": 28,
+      "prompt_tokens": 3273,
+      "completion_tokens": 432,
+      "total_tokens": 3705,
+      "inference_ms": 524721,
+      "median_ms": 40460.5
+    },
+    "grammar_only": {
+      "tasks": 12,
+      "calls": 0,
+      "valid_model_edit": 0,
+      "model_public": 0,
+      "selected_model_pass": 0,
+      "selected_grammar_pass": 11,
+      "passed": 11,
+      "recovered_execution": 0,
+      "public_pass": 12,
+      "hidden_rows": 97,
+      "executions": 27,
+      "inference_ms": 0,
+      "median_ms": null
+    }
+  },
+  "paired": {
+    "q8": {
+      "r32": {
+        "gains": [],
+        "losses": []
+      },
+      "grammar_only": {
+        "gains": [],
+        "losses": []
+      }
+    },
+    "r32": {
+      "q8": {
+        "gains": [],
+        "losses": []
+      },
+      "grammar_only": {
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "outcomes": {
+    "G01": {
+      "q8": {
+        "first": "wrong_result",
+        "executions": 2,
+        "selected": 1,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "model",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G02": {
+      "q8": {
+        "first": "wrong_result",
+        "executions": 2,
+        "selected": 1,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "unchanged",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G03": {
+      "q8": {
+        "first": "unbound_local",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "wrong_result",
+        "executions": 2,
+        "selected": 1,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G04": {
+      "q8": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "model",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "model",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G05": {
+      "q8": {
+        "first": "compile_error",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "compile_error",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G06": {
+      "q8": {
+        "first": "wrong_result",
+        "executions": 2,
+        "selected": 1,
+        "origin": "grammar",
+        "hidden_failed": 5,
+        "passed": false
+      },
+      "r32": {
+        "first": "wrong_result",
+        "executions": 2,
+        "selected": 1,
+        "origin": "grammar",
+        "hidden_failed": 5,
+        "passed": false
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 5,
+        "passed": false
+      }
+    },
+    "G07": {
+      "q8": {
+        "first": "unknown_name",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "unchanged",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G08": {
+      "q8": {
+        "first": "unknown_name",
+        "executions": 4,
+        "selected": 3,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "unknown_name",
+        "executions": 4,
+        "selected": 3,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "wrong_result",
+        "executions": 4,
+        "selected": 3,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G09": {
+      "q8": {
+        "first": "compile_error",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "compile_error",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G10": {
+      "q8": {
+        "first": "unchanged",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "wrong_result",
+        "executions": 3,
+        "selected": 2,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G11": {
+      "q8": {
+        "first": "unbound_local",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "model",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "passed_public",
+        "executions": 2,
+        "selected": 0,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    },
+    "G12": {
+      "q8": {
+        "first": "new_call",
+        "executions": 3,
+        "selected": 2,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "r32": {
+        "first": "new_call",
+        "executions": 3,
+        "selected": 2,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      },
+      "grammar_only": {
+        "first": "wrong_result",
+        "executions": 3,
+        "selected": 2,
+        "origin": "grammar",
+        "hidden_failed": 0,
+        "passed": true
+      }
+    }
+  }
+}

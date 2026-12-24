@@ -168,6 +168,34 @@ class SearchTests(unittest.TestCase):
 
 
 class AdapterTests(unittest.TestCase):
+    def test_coder_file_layout_with_two_tiny_test_layers(self):
+        # Only validate configuration and mounts. These are not model weights.
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            tag = "qwen2.5-coder:14b"
+            path = root / eleven_model.manifest(tag)
+            path.parent.mkdir(parents=True)
+            (root / "blobs").mkdir()
+            layers = []
+            for content in [b"config", b"mock"]:
+                h = run.digest(content)
+                (root / "blobs" / ("sha256-" + h)).write_bytes(content)
+                layers.append(dict(size=len(content), digest="sha256:" + h))
+            path.write_text(json.dumps(dict(config=layers[0], layers=layers[1:])))
+            profile = Profile("coder", tag, run.digest(path.read_bytes()))
+            client = transport(profile, root)
+            client.local.BIN = root / "runtime-fixture"
+            client.local.BIN.write_bytes(b"test-runtime")
+            client.local.OLLAMA_SHA = run.digest(b"test-runtime")
+            client.local.LIBRARIES = {}
+            mounts = client._mounts("coder")
+            self.assertEqual(mounts["/models/" + eleven_model.manifest(tag)], path)
+            self.assertEqual(client.local.CMD[-2:], [tag, profile.pin])
+            self.assertEqual(len([k for k in mounts if k.startswith("/models/blobs/")]), 2)
+            path.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+                client._mounts("coder")
+
     def test_isolated_models_have_identical_limits_and_input(self):
         p = Profile("coder", "qwen2.5-coder:14b", "f" * 64)
         opts = []
