@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from aetheros.approvals import ApprovalError
 
-from . import autopilot, guided, local_execution as engine
+from . import autopilot, guided, local_deployment, local_execution as engine
 from .local_repository import fingerprint
 
 
@@ -23,11 +23,18 @@ def configured():
             autopilot.models.Profile("coder", tag, pin),
             os.getenv("AETHEROS_CODER_ROOT"),
         )
+    path = os.getenv("AETHEROS_LOCAL_DEPLOYMENT")
+    if path:
+        deployed, root = local_deployment.load(path)
+        profiles[deployed.arm] = (deployed, root)
     return profiles
 
 
 def choices(profiles, manual):
     available = [dict(m) for m in manual]
+    for entry in available:
+        if entry["id"] in profiles and profiles[entry["id"]][1]:
+            entry["ready"] = True
     if "coder" in profiles:
         profile, root = profiles["coder"]
         try:

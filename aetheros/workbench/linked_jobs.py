@@ -1,0 +1,91 @@
+"""Approval boundary for a proposal covering at most two committed functions."""
+
+import asyncio
+from dataclasses import replace
+
+from aetheros.approvals import ApprovalError
+from aetheros.history.snapshot import digest
+from . import auto_jobs, coedit, linked_agent, local_execution as engine
+from .local_repository import fingerprint
+
+
+def binding(repo, job, modules, patch):
+    return fingerprint(
+        dict(
+            sites=job["sites"],
+            files={path: engine.binding(repo, job, data, patch) for path, data in modules.items()},
+        )
+    )
+
+
+def generate(job, repo, profile):
+    ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
+    location, audit, changes = asyncio.run(linked_agent.generate(repo, ticket, *profile))
+    audit = audit or dict(
+        status="ambiguous" if location["ambiguous"] else "not_located",
+        attempts=[],
+        turns=[],
+        rejected=[],
+    )
+    turns = audit["turns"]
+    receipt = fingerprint([location, audit])
+    if "sites" in audit:
+        job.update(citation=audit["sites"]["A"], sites=audit["sites"])
+    frames = []
+    if location.get("choice") is not None:
+        hit = location["probes"][location["choice"]]
+        for observation in hit.get("observations", []):
+            if observation.get("frames"):
+                frames.append(
+                    dict(
+                        error=observation["value"][1],
+                        types=sorted(
+                            {kind for _, row in observation["frames"] for kind in row.values()}
+                        ),
+                        depth=len(observation["frames"]),
+                    )
+                )
+    start = job["citation"].get("start", 1)
+    summary = dict(
+        probes=len(location["probes"]),
+        tool=audit.get("tool"),
+        lines=[start + s["at"] - 1 for s in audit.get("rank", [])[:3]],
+        turns=len(turns),
+        errors=[r["error"] for r in audit["rejected"]][:6],
+        trials=[
+            dict(functions=r["functions"], origin=r["origin"], failures=len(r["failed"]))
+            for r in audit["attempts"]
+        ],
+        status=audit["status"],
+        semantic=len(location["search"].get("order", [])),
+        exceptions=frames[:2],
+    )
+    attempt = dict(
+        error=None if changes else audit["status"],
+        summary=summary,
+        receipt=receipt,
+        calls=sum(len(proof) for group in audit.get("proofs", {}).values() for proof in group),
+        tokens=sum(t["usage"]["total_tokens"] for t in turns),
+        elapsed_ms=sum(t["elapsed_ms"] for t in turns),
+    )
+    job["attempts"].append(attempt)
+    if not changes:
+        job.update(status="invalid", binding=fingerprint([job["id"], receipt]))
+        return
+    modules, diff = coedit.render(repo, job["sites"], changes)
+    attempt.update(code=changes, diff=diff)
+    job.update(binding=binding(repo, job, modules, diff), status="review")
+
+
+def candidate(repo, job):
+    last = job["attempts"][-1]
+    modules, diff = coedit.render(repo, job["sites"], last["code"])
+    if last["diff"] != diff or binding(repo, job, modules, diff) != job["binding"]:
+        raise ApprovalError("project_candidate_changed", 409)
+    return modules
+
+
+def test_snapshot(repo, path, modules):
+    snapshot = replace(repo, files={**repo.files, **modules})
+    result = engine.run_tests(snapshot, path, snapshot.files[path])
+    return dict(result, modules={p: digest(data) for p, data in modules.items()})

@@ -10,7 +10,7 @@ const modelName = id => models[id] || "Qwen Coder";
 const errors = {invalid_code:"替换中包含不允许的代码格式", unknown_name:"使用了未定义的名称",
   line_range:"替换行号超出可编辑范围", protected_effect:"改变了受保护的操作",
   output_truncated:"回答超出长度限制", test_failed:"仍有失败用例", duplicate:"与上一轮补丁相同",
-  not_located:"未找到符合现象的函数", no_pass:"未得到合格的提案", wrong_result:"执行结果不符",
+  ambiguous:"多个函数符合现象，请补充区分样例", not_located:"未找到符合现象的函数", no_pass:"未得到合格的提案", wrong_result:"执行结果不符",
   duplicate_ast:"重复的修改", compile_error:"无法编译修改后的模块", unchanged:"修改未改变语法树"};
 
 export function render(root, data, {el, fold, diff, request, benchmark, errorMessage}) {
@@ -98,6 +98,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.maxLength=1200;
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
+    const mode=el("select");
+    mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
+    mode.add(new Option("单函数 · 关键词检索","auto"));
     examples.rows=3;
     examples.placeholder='[{"args":[3,2],"expected":5,"actual":1}]';
     const auto=button("授权自主定位与修复",()=>{
@@ -108,7 +111,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       } catch {
         examples.focus();status.textContent="请填写 JSON 数组，或留空。";return;
       }
-      action({action:"auto",repo:repo.value,issue:issue.value.trim(),examples:raw,
+      action({action:mode.value,repo:repo.value,issue:issue.value.trim(),examples:raw,
         model:model.value,id:crypto.randomUUID().replaceAll("-","")});
     },"primary");
     const budget=el("p","project-meta");
@@ -123,7 +126,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       guide.replaceChildren(el("h2","","本次快照"), el("strong","",r.name),el("code","",r.revision),
         el("p","","只读已提交的 Python 文件，不含工作区改动。"),
         el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 8 个函数、执行最多 4 个候选。模型可修正一次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
-        el("p","","留空仅做静态定位和提案。仓库测试需另行批准。原仓库保持不变。"),
+        el("p","","协同模式需要本地 BGE-M3，可同时修改调用方和一个直接依赖。样例留空仅做静态定位和提案。仓库测试需另行批准。原仓库保持不变。"),
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
     }
     repo.onchange=model.onchange=issue.oninput=update;
@@ -161,6 +164,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       box("project-options",box("",label("仓库与提交",repo,"project-repo"),meta),
         box("",label("本地模型",model,"project-model"),budget)),
       label("问题描述",issue,"project-issue"),
+      label("自主修复范围",mode,"project-mode"),
       label("公开复现样例（可选）",examples,"project-examples"),
       el("p","project-meta","最多 8 组不同位置参数。实际结果可填 actual 或异常名 actual_error，也可整批省略。填写样例后会断网执行函数和候选。"),
       box("project-actions",auto,search),results);
@@ -195,9 +199,19 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       if (a.summary) {
         const s=a.summary;
         part.append(el("h3","","自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
-        if (s.tool) part.append(el("p","", (s.tool==="compare_paths"?"比较执行路径":"检查分支")+
+        if (j.linked) {
+          part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
+          for (const [key,site] of Object.entries(j.sites||{})) {
+            part.append(el("code","project-path",key+" · "+site.symbol+" · "+site.path+" L"+site.start+"–"+site.end));
+          }
+          for (const frame of s.exceptions||[]) {
+            part.append(el("p","",frame.error+" · "+frame.depth+" 层调用 · "+frame.types.join("、")));
+          }
+        }
+        const tools={compare_paths:"比较执行路径",inspect_callee:"检查调用关系",inspect_exception:"检查异常栈",inspect_branch:"检查分支"};
+        if (s.tool) part.append(el("p","",tools[s.tool]+
           (s.lines.length?" · 可疑行 "+s.lines.join("、"):" · 仅静态检查")));
-        for (const t of s.trials) part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · L"+t.line+
+        for (const t of s.trials) part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · "+(t.functions?t.functions.join(" + "):"L"+t.line)+
           (t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过")));
         if (s.errors.length) part.append(fold("排除的假设",el("p","",s.errors.map(e=>errors[e]||e).join("、"))));
       }

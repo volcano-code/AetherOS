@@ -6,7 +6,7 @@ from threading import Lock, Thread
 
 from aetheros.approvals import ApprovalError
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, canonical_json
-from . import auto_jobs, local_execution as engine
+from . import auto_jobs, linked_jobs, local_execution as engine
 from .local_repository import Repository, fingerprint
 
 STREAM = "workbench:local-repository:v1"
@@ -98,8 +98,8 @@ class LocalJobs:
                               for c in hits])
         with self.lock:
             jobs, head = self.history()
-            if action in ("generate", "auto"):
-                auto = action == "auto"
+            if action in ("generate", "auto", "linked"):
+                auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue, hits = self._search(body)
                 if auto:
@@ -117,6 +117,8 @@ class LocalJobs:
                            model=body["model"], attempts=[], round=1, status="generating")
                 if auto:
                     job.update(auto=True, examples=body["examples"])
+                    if action == "linked":
+                        job["linked"] = True
             else:
                 fields(body, "action", "id", "binding")
                 job = jobs.get(body["id"])
@@ -156,6 +158,8 @@ class LocalJobs:
     def _candidate(self, job):
         repo = self.repos[job["repo"]]
         last = job["attempts"][-1]
+        if job.get("linked"):
+            return linked_jobs.candidate(repo, job)
         if job.get("auto"):
             module, diff = auto_jobs.autopilot.candidate_module(repo, job["citation"], last["code"])
         else:
@@ -190,7 +194,8 @@ class LocalJobs:
         path = job["citation"]["path"]
         before = last["before"] = engine.run_tests(repo, path, repo.files[path])
         self._guard(who)
-        after = last["after"] = engine.run_tests(repo, path, module)
+        after = last["after"] = (linked_jobs.test_snapshot(repo, path, module) if job.get("linked")
+                                 else engine.run_tests(repo, path, module))
         if (before["suite"] != after["suite"] or before["total"] != after["total"]
                 or before["skipped"] != after["skipped"] or before["run"] == after["run"]):
             job["status"] = "inconclusive"
@@ -204,7 +209,9 @@ class LocalJobs:
         try:
             self._guard(who)
             repo = self.repos[job["repo"]]
-            if job["status"] == "generating" and job.get("auto"):
+            if job["status"] == "generating" and job.get("linked"):
+                linked_jobs.generate(job, repo, self.profiles[job["model"]])
+            elif job["status"] == "generating" and job.get("auto"):
                 auto_jobs.generate(job, repo, self.profiles[job["model"]])
             elif job["status"] == "generating":
                 self._generate(job, repo)
