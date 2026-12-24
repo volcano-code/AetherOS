@@ -229,14 +229,22 @@ sys.exit(0)
         with self.worker(behavior), self.assertRaises(WorkspaceWorkerError):
             self.client.invoke(self.arguments, fence=self.fence)
         pid = int((self.workspace_root / "child.pid").read_text())
-        # Linux may retain an orphan zombie briefly until init reaps it; neither
-        # an absent process nor a zombie can keep executing or mutate the file.
+        self.assert_descendant_stopped(pid)
+
+    def assert_descendant_stopped(self, pid):
+        # A reaped child can disappear between an existence check and open.
+        # A zombie cannot execute or mutate files while awaiting reaping.
         status = Path(f"/proc/{pid}/stat")
-        for _ in range(20):
-            if not status.exists() or status.read_text().split()[2] == "Z":
-                break
-            time.sleep(0.01)
-        self.assertTrue(not status.exists() or status.read_text().split()[2] == "Z")
+        for attempt in range(21):
+            try:
+                state = status.read_text().rsplit(")", 1)[1].split()[0]
+            except (FileNotFoundError, ProcessLookupError):
+                return
+            if state == "Z":
+                return
+            if attempt < 20:
+                time.sleep(0.01)
+        self.fail(f"descendant {pid} is still running (state {state})")
 
     def test_invalid_action_never_launches_worker(self):
         invalid = dict(self.arguments, workspace_digest="0" * 64)
@@ -303,12 +311,7 @@ time.sleep(60)
         with self.assertRaises(ProcessLookupError):
             os.kill(pid, 0)
         child_pid = int(child_path.read_text())
-        status = Path(f"/proc/{child_pid}/stat")
-        for _ in range(20):
-            if not status.exists() or status.read_text().split()[2] == "Z":
-                break
-            time.sleep(0.01)
-        self.assertTrue(not status.exists() or status.read_text().split()[2] == "Z")
+        self.assert_descendant_stopped(child_pid)
         self.assertEqual(self.target.read_text(), "before\n")
 
     def test_heartbeat_continues_after_worker_closes_output_pipes(self):
