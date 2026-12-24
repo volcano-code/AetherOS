@@ -1,0 +1,1027 @@
+{
+  "strategy": {
+    "model": {
+      "arm": "q8",
+      "name": "qwen3:8b-q4_K_M",
+      "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "encoder": {
+      "model": "bge-m3:latest",
+      "artifacts": {
+        "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+        "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+        "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+      },
+      "dimension": 1024,
+      "options": {
+        "num_thread": 8,
+        "num_gpu": 0,
+        "num_ctx": 2048
+      },
+      "truncate": false,
+      "network": "none",
+      "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "workers_sha256": "28a022aa70780850f7ff1c38ff6c076ed9fd9618fa5f9c6e4c4b95c17cc40468",
+      "cpu_stack_sha256": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+      "limit": 512,
+      "batch": 8,
+      "scale": 1000000000,
+      "embedding": "issue vs qualified function name LF excerpt, float32 cosine",
+      "fusion": "equal RRF over reranked sparse hybrid and positive dense ranks",
+      "depth": 24,
+      "offset": 8
+    },
+    "tasks": "20f14cefc86bd9f433f02097aaa53b27fdf81b4287162879703a778733b79da6",
+    "policy": "ff3bb83f4c0ee3593fa0600cee24392275e7e3a4b9b0f3a76de0435c89fe269a",
+    "files": {
+      "history/sixteen": "d7ac82e1d550ad28a974501f022631d9b717ac8d674efa29636bd8764f16b7e6",
+      "history/sixteen_cases": "25fb43a11f11ddb074f1d65b3747d5bfc66a0969d8e2c0828f4f32855809ec3f",
+      "history/fourteen": "3928971b9dc0852fd806c3131feb371beac1311a1b09fb7d7408d63333678ff8",
+      "history/fourteen_trace": "d60a6883a459955aeb19d88e087f279a894959758aec34f8a1b4140702f80899",
+      "history/fourteen_search": "0e994915bda7d903a90ffa49a211e45b63cbbcd90a06742764fd8305d0ab84ac",
+      "history/search_v3": "109d9cdc9581a606224588ce81ddea9a0bfc1eef4eee1184a75355a82b845720",
+      "history/fourteen_model": "0b4d7e4f1fee2545c0d1bb5645703ea0e42f6c60d44c55d2f0b9bfdd338587db",
+      "history/fourteen_worker": "0f94f94eb796b6163d1cf3d5bf9afcada25580cc6cba5843185d694b7e1856dc",
+      "history/eleven_model": "567cdbc43a0dd3ceeee69264e994ef7273251291a98acd9a26976b58a063f10c",
+      "history/eleven_worker": "0c27c8364548807d7cfbd05d685a1f3e78d14ae85265cb169125177b5fcfae47",
+      "history/eleven_patch": "af8a2772aee518141b32b01da3d9be3ffb240002f96fab7f184f0d38ffc4da40",
+      "history/ten_patch": "d76a69bdfd181029c144824a18140aac712edea0881bc44c8edd263105f58691",
+      "history/thirteen_oracle": "04d00d9d30d7c65265d13813a194ece325514e2ef8826f3876f37ace2cd6b57c",
+      "workbench/autopilot": "add9f2581662c9f849d63e624169144fc55a1b71f924a4b9632ff2836ca993a6",
+      "workbench/coedit": "31696f32632d15479125a382c1ce0ab034ad7c88c0cc0edfd369981d66ce81ae",
+      "workbench/execution_context": "acf57403bb69ee68d5edeec38dcd4dc9bde15bb20417d80d27a2c70a46e0323b",
+      "workbench/linked_agent": "8b0e71d719af37d7f04b05c71a5e72400bf83ca401844c39d03596e20eb6f355",
+      "workbench/call_search": "ccb7e067ad804c898534389a6373f68cd86f78ae9305a7df5d4dd401b8af90b4",
+      "workbench/guided": "3f21fcfde4b5607e06b34b66956d7ff3c6807d7c2a9465ceb6ae0ba186130905",
+      "workbench/public_trace": "08232c9ba36f6c1bb634551b5a8ba40fe2b3d578f1c35f67f213912f4519da23",
+      "workbench/local_repository": "81765b7df6f3d50b7c3a0e94f108c6a2fb29338ba41236ae82abe6fac72e0a3d",
+      "workbench/local_execution": "15901c59e24981b5823bcf0271df23a1ff2c47f39a365fd82465aa647bd7a2be",
+      "workbench/return_edit": "893d2bccfaa3305b42bace3287950d822acedf55135bd7862e0f276dc9675d77",
+      "workbench/anchored": "ec0311352095c1e92752be149ade4cb4e28458c57a77bb03a8790f53ddd71929",
+      "testing/backend": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663"
+    }
+  },
+  "controls": {
+    "C01": {
+      "before": [
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          {
+            "a": 1
+          }
+        ],
+        [
+          "value",
+          123
+        ],
+        [
+          "value",
+          "ok"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "count": 2
+          }
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            3
+          ]
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          {
+            "a": 1
+          }
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "count": 2
+          }
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ]
+      ],
+      "parent": {
+        "blob": "6e3f54f057b14c5caaaf7a022c7bd2656bb19539b4c22c51af2488d3ade721e1",
+        "source": "aab98317660fbc7087dd132ff64b553e4534fbb05314b36b69ff6e8cc847ef2d"
+      },
+      "fixed": {
+        "blob": "3442389e958d7d7ba4d94ac4c49f452d3b893c88ce5a6f3ef20bc16eef9c3388",
+        "source": "407c9441b60d9a66fc7189e4a6363cd5ca1d9e0b4f5b46f9b2c9b93cc50ebe7d"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "C02": {
+      "before": [
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "parent": {
+        "blob": "d47967ac4d67fcb0d83853e49b537dc0033e1d9d423de8a37fe450d1a2168242",
+        "source": "26e238358074c160092d39128ba31288b5507157628b320ef03ba15c877131db"
+      },
+      "fixed": {
+        "blob": "cc54855d0b51a58157559138c6c4f8eff7e96b39080f8365539dbff54cf10255",
+        "source": "46b2de635310a30b1b51b25dc2173135c9f35857eda1096e51ee807b7bb57383"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "C03": {
+      "before": [
+        [
+          "error",
+          "ArgumentTypeError"
+        ],
+        [
+          "error",
+          "ArgumentTypeError"
+        ],
+        [
+          "value",
+          [
+            "foo",
+            "web",
+            "latest"
+          ]
+        ],
+        [
+          "error",
+          "ArgumentTypeError"
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "7.8.9"
+          ]
+        ],
+        [
+          "error",
+          "ArgumentTypeError"
+        ],
+        [
+          "value",
+          [
+            "team",
+            "ui",
+            "1.0.0"
+          ]
+        ],
+        [
+          "error",
+          "ArgumentTypeError"
+        ],
+        [
+          "value",
+          [
+            "demo",
+            "gui",
+            "latest"
+          ]
+        ],
+        [
+          "error",
+          "ArgumentTypeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "team",
+            "ui",
+            "v0.0.1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "dev",
+            "app",
+            "v12.10.7"
+          ]
+        ],
+        [
+          "value",
+          [
+            "foo",
+            "web",
+            "latest"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "v1.0.0"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "7.8.9"
+          ]
+        ],
+        [
+          "value",
+          [
+            "c",
+            "proj",
+            "v9.8.0"
+          ]
+        ],
+        [
+          "value",
+          [
+            "team",
+            "ui",
+            "1.0.0"
+          ]
+        ],
+        [
+          "value",
+          [
+            "x",
+            "abc-d",
+            "v2.10.11"
+          ]
+        ],
+        [
+          "value",
+          [
+            "demo",
+            "gui",
+            "latest"
+          ]
+        ],
+        [
+          "value",
+          [
+            "team",
+            "ui",
+            "v1.2.4"
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "a5b182da2b7ed5063e5fb917845bf8eb5797265a94acb25a4c3f1c65a48bb85c",
+        "source": "24a2d3453ededdf8273573ebcec48bd48a0eae6332f78daa755db3590bce9b60"
+      },
+      "fixed": {
+        "blob": "638b0516785856523a31f93f85b52a6a73408d682e3fa7b1404383f54f2c0186",
+        "source": "e3badc42f85507c9d74532bb9b284b2b816bd4705d59da681cf7dea75bc328e0"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "C04": {
+      "before": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "a.png"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "A.JSON"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "foo.HTML"
+          ]
+        ],
+        [
+          "value",
+          []
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "x.jpg"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a.png"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "a.pth",
+            "c.bin"
+          ]
+        ],
+        [
+          "value",
+          [
+            "A.JSON"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "a"
+          ]
+        ],
+        [
+          "value",
+          [
+            ".doc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "foo.HTML"
+          ]
+        ],
+        [
+          "value",
+          []
+        ]
+      ],
+      "parent": {
+        "blob": "78dce3dbf5308974e52cf04a18f7c4034145c2f194a8509e5daf1ee416f5bb92",
+        "source": "1b43613569f9759c95f5eab3a1b967c494bf1701368cc6bb606e009f7cd510bf"
+      },
+      "fixed": {
+        "blob": "0898dcf931c0724a9bf92fc6db2919d9118929de59c9f9c982398526954b92b5",
+        "source": "5393440a6e5fcf7301d4dcb3765f026b99d8623f80490962676603404c6b1af5"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "C05": {
+      "before": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "extra"
+            ],
+            [
+              "a",
+              "extra"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "extra"
+            ],
+            [
+              "a",
+              "extra"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "extra"
+            ],
+            [
+              "extra"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "extra"
+            ],
+            [
+              "extra"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b",
+              "extra"
+            ],
+            [
+              "x",
+              "b",
+              "extra"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b"
+            ],
+            [
+              "x",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b",
+              "extra"
+            ],
+            [
+              "x",
+              "b",
+              "extra"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b"
+            ],
+            [
+              "x",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "extra"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "extra"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "extra"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "extra"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b",
+              "extra"
+            ],
+            [
+              "x",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b"
+            ],
+            [
+              "x",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b",
+              "extra"
+            ],
+            [
+              "x",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "x",
+              "b"
+            ],
+            [
+              "x",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "f8954d572c7e592d6b2ab248b213c6c7f2e1ffc9fd365f349c4ee5a65cf79dec",
+        "source": "e2b31ea6e2cb082f2a88fd8233873c363006f169279b5e136c460ab533a8d593"
+      },
+      "fixed": {
+        "blob": "6054ef0719792f7414e9dc2b57d4fcec2a3bd13a25f61e2f4d86789ff46c8c86",
+        "source": "4380028e473e0ea55ffaec2a08a17a79ed8229d859bace555cc983ede55c007e"
+      },
+      "public": [
+        0,
+        2,
+        1
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "C06": {
+      "before": [
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          "/data/found"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          null
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "/data/found"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ]
+      ],
+      "parent": {
+        "blob": "736bf21d410763e7d1165a59809a49aed760a2c2a739074d6c4236cb84b188eb",
+        "source": "9efc3b99c36c23aa65cf5f8fd1fcb8c7981bb2cc4b5347c2e325534013fbed79"
+      },
+      "fixed": {
+        "blob": "75431ec128b424a24655dc610816971754f7cc48800026feaddff8239eeaee66",
+        "source": "a4103d65de5d341a32a6f9fe22e0f74487a3175795664740cc8990a9032b2143"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  }
+}

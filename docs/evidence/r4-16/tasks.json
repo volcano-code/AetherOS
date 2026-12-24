@@ -1,0 +1,80 @@
+[
+  {
+    "id": "C01",
+    "repo": "AutoResearchClaw",
+    "fixed": "a9b38d7207ed4c18a97a22e07cb54471e386097c",
+    "parent": "a2763b28af21451c5e5d89a2d23600b287f7fa73",
+    "path": "researchclaw/pipeline/code_agent.py",
+    "symbol": "_parse_json",
+    "lines": [
+      614,
+      614
+    ],
+    "subject": "fix: BUG-12/14/17/20/22/23/24/25/26/27/28/29 — 12 pipeline bugs from Run 18v3"
+  },
+  {
+    "id": "C02",
+    "repo": "ComfyUI",
+    "fixed": "3a56201da58c24d7b8048b200ef01e285b5f2b8a",
+    "parent": "6a2cdb817dfee967c02f65eddd9fd85a1d7bf53e",
+    "path": "comfy/model_base.py",
+    "symbol": "encode_adm",
+    "lines": [
+      892,
+      892
+    ],
+    "subject": "Allow flux conditioning without a pooled output. (#13198)"
+  },
+  {
+    "id": "C03",
+    "repo": "ComfyUI",
+    "fixed": "e1630391d6d190c3dd9ef4609f0c84af72be54af",
+    "parent": "99458e8aca3c48c7b2de3c404f66536991c37182",
+    "path": "app/frontend_management.py",
+    "symbol": "parse_version_string",
+    "lines": [
+      115,
+      115
+    ],
+    "subject": "Allow version names like v0.0.1 for the FrontendManager."
+  },
+  {
+    "id": "C04",
+    "repo": "ComfyUI",
+    "fixed": "8d04978298d8bb2bcb969608a994fe4ef39be3ee",
+    "parent": "3fcab0c642de3d1762883940ae8bc1a2797b3a50",
+    "path": "folder_paths.py",
+    "symbol": "filter_files_extensions",
+    "lines": [
+      148,
+      148
+    ],
+    "subject": "Allow all extensions if extension list is empty"
+  },
+  {
+    "id": "C05",
+    "repo": "ComfyUI",
+    "fixed": "d200fa131420a8871633b7321664db419aab2712",
+    "parent": "b06c5259db6bce3d4c4a871c25af6ab13b62b3fe",
+    "path": "folder_paths.py",
+    "symbol": "get_filename_list",
+    "lines": [
+      178,
+      178
+    ],
+    "subject": "Prevent callers from mutating folder lists"
+  },
+  {
+    "id": "C06",
+    "repo": "ComfyUI",
+    "fixed": "2260802d90c41f1475a7bf2960aa018dc25f1001",
+    "parent": "9af7033c5ecd203415d4c6d256e2709e141f6930",
+    "path": "folder_paths.py",
+    "symbol": "get_full_path",
+    "lines": [
+      126,
+      126
+    ],
+    "subject": "Check if folder_name is valid instead of just throwing exception."
+  }
+]
