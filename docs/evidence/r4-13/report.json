@@ -1,0 +1,287 @@
+{
+  "scope": "given_function",
+  "totals": {
+    "calls": 36,
+    "executable": 17,
+    "prompt_tokens": 19581,
+    "completion_tokens": 1587,
+    "total_tokens": 21168,
+    "tasks": 20,
+    "valid_first": 14,
+    "any_valid": 14,
+    "public_pass": 4,
+    "corrective_calls": 16,
+    "after_execution": 10,
+    "passed": 4,
+    "first_pass": 4,
+    "recovered_execution": 0,
+    "recovered_invalid": 0
+  },
+  "repositories": {
+    "Comfy-Org/ComfyUI": {
+      "tasks": 14,
+      "passed": 4
+    },
+    "aiming-lab/AutoResearchClaw": {
+      "tasks": 1,
+      "passed": 0
+    },
+    "Imbad0202/academic-research-skills": {
+      "tasks": 5,
+      "passed": 0
+    }
+  },
+  "reasons": {
+    "wrong_result": 13,
+    "duplicate": 7,
+    "public_pass": 4,
+    "unchanged": 4,
+    "unbound_local": 4,
+    "protected_effect": 2,
+    "compile_error": 1,
+    "unknown_name": 1
+  },
+  "inference_ms": {
+    "total": 936908,
+    "median_call": 19781.0,
+    "max_call": 128216
+  },
+  "outcomes": {
+    "F01": {
+      "symbol": "unet_prefix_from_state_dict",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 997,
+      "latency_ms": 42234
+    },
+    "F02": {
+      "symbol": "set_range",
+      "rounds": [
+        "public_pass"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": 0,
+      "passed": true,
+      "tokens": 545,
+      "latency_ms": 15455
+    },
+    "F03": {
+      "symbol": "random_divisor",
+      "rounds": [
+        "public_pass"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": 0,
+      "passed": true,
+      "tokens": 455,
+      "latency_ms": 21856
+    },
+    "F04": {
+      "symbol": "get_input_data",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1414,
+      "latency_ms": 36020
+    },
+    "F05": {
+      "symbol": "map_node_over_list",
+      "rounds": [
+        "unchanged",
+        "unchanged"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1257,
+      "latency_ms": 30007
+    },
+    "F06": {
+      "symbol": "reshape_mask",
+      "rounds": [
+        "unbound_local",
+        "unbound_local"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1272,
+      "latency_ms": 53243
+    },
+    "F07": {
+      "symbol": "validate_string",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1239,
+      "latency_ms": 230426
+    },
+    "F08": {
+      "symbol": "dynamic_slice",
+      "rounds": [
+        "public_pass"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": 0,
+      "passed": true,
+      "tokens": 362,
+      "latency_ms": 12848
+    },
+    "F09": {
+      "symbol": "map_filename",
+      "rounds": [
+        "wrong_result",
+        "wrong_result"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 979,
+      "latency_ms": 52552
+    },
+    "F10": {
+      "symbol": "validate_prompt",
+      "rounds": [
+        "protected_effect",
+        "protected_effect"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1548,
+      "latency_ms": 57480
+    },
+    "F11": {
+      "symbol": "get_video_url_from_task_status",
+      "rounds": [
+        "wrong_result",
+        "wrong_result"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 779,
+      "latency_ms": 27130
+    },
+    "F12": {
+      "symbol": "get_parts_by_type",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1270,
+      "latency_ms": 26607
+    },
+    "F13": {
+      "symbol": "_default_quality_report",
+      "rounds": [
+        "wrong_result",
+        "wrong_result"
+      ],
+      "hidden_rows": 8,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1966,
+      "latency_ms": 81181
+    },
+    "F14": {
+      "symbol": "render_human",
+      "rounds": [
+        "unbound_local",
+        "unbound_local"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1169,
+      "latency_ms": 37095
+    },
+    "F15": {
+      "symbol": "failed_tasks",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1171,
+      "latency_ms": 41295
+    },
+    "F16": {
+      "symbol": "_build_manifest_constraint_index",
+      "rounds": [
+        "unchanged",
+        "compile_error"
+      ],
+      "hidden_rows": 8,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1284,
+      "latency_ms": 45678
+    },
+    "F17": {
+      "symbol": "_build_manifest_index",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 953,
+      "latency_ms": 22830
+    },
+    "F18": {
+      "symbol": "parse_frontmatter",
+      "rounds": [
+        "wrong_result",
+        "duplicate"
+      ],
+      "hidden_rows": 7,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 1256,
+      "latency_ms": 53246
+    },
+    "F19": {
+      "symbol": "handle_converted_lists",
+      "rounds": [
+        "public_pass"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": 0,
+      "passed": true,
+      "tokens": 382,
+      "latency_ms": 12414
+    },
+    "F20": {
+      "symbol": "get_message_content_from_response",
+      "rounds": [
+        "unknown_name",
+        "unchanged"
+      ],
+      "hidden_rows": 9,
+      "hidden_failed": null,
+      "passed": false,
+      "tokens": 870,
+      "latency_ms": 37311
+    }
+  }
+}

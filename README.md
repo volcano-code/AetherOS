@@ -21,6 +21,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-13 · 20 个历史函数的编辑评测与逐题复盘](docs/evidence/r4-13/README.md) · Qwen3 8B 在给定函数和公开样例后通过 4/20。第二轮未救回失败题，整仓自主修复率仍待验证。
+
 [R4-12 · 在工作台修复本地 Git 仓库](docs/evidence/r4-12/README.md) ·
 [浏览器审核截图](docs/evidence/r4-12/review.png) · [离线复验脚本](scripts/aetheros_projects_verify.py)
 
