@@ -54,9 +54,10 @@ def explain(roots, directory, key, arm):
     task = next(t for t in run.tasks() if t["id"] == key)
     item = run.public(roots, task, plan["controls"][key])
     row = arms[arm]["runs"][key]
-    diffs = []
+    diffs, sources = [], []
 
     def replay(candidate, index):
+        sources.append(candidate.code)
         diff = unified_diff(
             item.source.splitlines(),
             candidate.code.splitlines(),
@@ -73,7 +74,7 @@ def explain(roots, directory, key, arm):
     else:
         profile = next(p for p in profiles if p.arm == arm)
         checked, _ = run.solve(item, run.models.transport(profile), arm, row["turn"], replay)
-    score.same(checked, row)
+    score.match_replay(checked, row, sources)
     print(task["repo"], task["parent"], task["path"], task["symbol"])
     print(item.issue)
     for idx in run.ft.failures(item.trace, item.expected):

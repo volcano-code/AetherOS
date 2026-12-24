@@ -1,7 +1,9 @@
 """Frozen candidate audit, grammar-only ablation and held-out scoring."""
 
+import ast
 from collections import Counter
 import re
+import sys
 from statistics import median
 
 from . import fourteen as run
@@ -13,6 +15,19 @@ CONTROL = "grammar_only"
 
 def same(a, b):
     require(fingerprint(a) == fingerprint(b), "evidence mismatch")
+
+
+def match_replay(replayed, recorded, sources):
+    """Verify the exact source under either native or 3.12 AST serialization."""
+    attempts = []
+    for new, old, source in zip(replayed["attempts"], recorded["attempts"], sources, strict=True):
+        require(new["module"] == run.digest(source.encode()), "candidate source mismatch")
+        if new["ast"] != old["ast"] and sys.version_info >= (3, 13):
+            # Python 3.13 stopped including empty lists in ast.dump by default.
+            legacy = ast.dump(ast.parse(source), show_empty=True)
+            new = dict(new, ast=run.digest(legacy.encode()))
+        attempts.append(new)
+    same(dict(replayed, attempts=attempts), recorded)
 
 
 def baseline(item, execute):
@@ -106,8 +121,10 @@ def rebuild(roots, plan, frozen, control, execute=False):
         item = run.public(roots, task, ctl)
         for arm, group in arms.items():
             row = group["runs"][k]
+            sources = []
 
             def probe(opt, index):
+                sources.append(opt.code)
                 return (
                     run.ft.trace(opt.code, item.driver, item.rows)
                     if execute
@@ -118,7 +135,7 @@ def rebuild(roots, plan, frozen, control, execute=False):
                 replay, winner = baseline(item, probe)
             else:
                 replay, winner = run.solve(item, clients[arm], arm, row["turn"], probe)
-            same(replay, row)
+            match_replay(replay, row, sources)
             if winner is not None:
                 winners[arm][k] = winner
     return winners

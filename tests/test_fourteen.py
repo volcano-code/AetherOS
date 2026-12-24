@@ -103,6 +103,24 @@ class TraceTests(unittest.TestCase):
 
 
 class SearchTests(unittest.TestCase):
+    def test_replay_accepts_312_empty_lists_but_rejects_changed_evidence(self):
+        source = "def f(x):\n    return x"
+        tree = (
+            "Module(body=[FunctionDef(name='f', args=arguments(posonlyargs=[], "
+            "args=[arg(arg='x')], kwonlyargs=[], kw_defaults=[], defaults=[]), "
+            "body=[Return(value=Name(id='x', ctx=Load()))], decorator_list=[], "
+            "type_params=[])], type_ignores=[])"
+        )
+        current = dict(ast=Option(2, "identity", source).key, module=run.digest(source.encode()))
+        old = dict(current, ast=run.digest(tree.encode()))
+        row = dict(attempts=[current])
+        record = dict(attempts=[old])
+        score.match_replay(row, record, [source])
+        with self.assertRaises(ValueError):
+            score.match_replay(row, record, [source + " "])
+        with self.assertRaises(ValueError):
+            score.match_replay(row, dict(attempts=[dict(old, ast="e" * 64)]), [source])
+
     def test_only_executed_lines_generate_patches(self):
         self.assertEqual(generate(SRC, "", [], []), [])
         choices = item().pool()
