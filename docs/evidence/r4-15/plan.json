@@ -1,0 +1,682 @@
+{
+  "strategy": {
+    "model": {
+      "arm": "q8",
+      "name": "qwen3:8b-q4_K_M",
+      "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "tasks": "3284a59c3234f95d821042af1757b1b6e57b7bdb2e459f2776660e4955749e72",
+    "policy": "945d680c0cbd3253da242aa1c7233ce85cb048e7a02c38a34483600f1c729854",
+    "files": {
+      "history/fifteen": "2659a5eeb91185ae13abe5ee186fd56fe5ef13c941652e7b05fdbf274815b273",
+      "history/fifteen_cases": "ba80ade8872de2f97bb81fc22ddb5e405af18cac5ac8921e7efd916bfdd1c162",
+      "history/fourteen": "3928971b9dc0852fd806c3131feb371beac1311a1b09fb7d7408d63333678ff8",
+      "history/fourteen_trace": "d60a6883a459955aeb19d88e087f279a894959758aec34f8a1b4140702f80899",
+      "history/fourteen_search": "0e994915bda7d903a90ffa49a211e45b63cbbcd90a06742764fd8305d0ab84ac",
+      "history/fourteen_model": "0b4d7e4f1fee2545c0d1bb5645703ea0e42f6c60d44c55d2f0b9bfdd338587db",
+      "history/fourteen_worker": "0f94f94eb796b6163d1cf3d5bf9afcada25580cc6cba5843185d694b7e1856dc",
+      "history/eleven_model": "567cdbc43a0dd3ceeee69264e994ef7273251291a98acd9a26976b58a063f10c",
+      "history/eleven_worker": "0c27c8364548807d7cfbd05d685a1f3e78d14ae85265cb169125177b5fcfae47",
+      "history/eleven_patch": "af8a2772aee518141b32b01da3d9be3ffb240002f96fab7f184f0d38ffc4da40",
+      "history/ten_patch": "d76a69bdfd181029c144824a18140aac712edea0881bc44c8edd263105f58691",
+      "history/thirteen_oracle": "04d00d9d30d7c65265d13813a194ece325514e2ef8826f3876f37ace2cd6b57c",
+      "workbench/autopilot": "add9f2581662c9f849d63e624169144fc55a1b71f924a4b9632ff2836ca993a6",
+      "workbench/public_trace": "08232c9ba36f6c1bb634551b5a8ba40fe2b3d578f1c35f67f213912f4519da23",
+      "workbench/local_repository": "81765b7df6f3d50b7c3a0e94f108c6a2fb29338ba41236ae82abe6fac72e0a3d",
+      "workbench/local_execution": "15901c59e24981b5823bcf0271df23a1ff2c47f39a365fd82465aa647bd7a2be",
+      "workbench/return_edit": "893d2bccfaa3305b42bace3287950d822acedf55135bd7862e0f276dc9675d77",
+      "workbench/anchored": "ec0311352095c1e92752be149ade4cb4e28458c57a77bb03a8790f53ddd71929",
+      "testing/backend": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663"
+    }
+  },
+  "controls": {
+    "B01": {
+      "before": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "──────────────────────"
+        ],
+        [
+          "value",
+          "────────────────────────────────────────────────────────────────────────────────"
+        ],
+        [
+          "value",
+          "─"
+        ],
+        [
+          "value",
+          "─────────────────"
+        ],
+        [
+          "value",
+          "────────────────────────────────────────────────────────────────"
+        ],
+        [
+          "value",
+          "───────────────────────────────────────────────────────────────────────────────"
+        ],
+        [
+          "value",
+          "────────────────────────────────────────────────────────────────────────────────"
+        ],
+        [
+          "value",
+          "────────────────────────────────────────────────────────────────────────────────"
+        ],
+        [
+          "value",
+          "────────────────────────────────────────────────────────────────────────────────"
+        ],
+        [
+          "value",
+          "────────────────────────────────────────────────────────────────────────────────"
+        ]
+      ],
+      "parent": {
+        "blob": "23058e3ee8ee2add0df14e15d4c6a03b9d74faea18572c7e5d05028a86453640",
+        "source": "27da2ddb257fbc2d9c6b5e60cd1c9e0dca32eeb27aaad1b7b811fa0228528881"
+      },
+      "fixed": {
+        "blob": "43d65b1cd812aba6cc8f56720f5fe8db83f4f9970514023c55680273ca5d870f",
+        "source": "6dd27e9d2df1f0b22848ffeee7fe4fb7aec22ce13ab514089e4508373159919f"
+      },
+      "public": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "B02": {
+      "before": [
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          0
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          0
+        ]
+      ],
+      "parent": {
+        "blob": "985630d62067c03b68b2d12ced4b94612948b215b3825a37d95212b5d50213f5",
+        "source": "369a43b3888703146e7ac50a22744d159431273564e009848f381f919c95f812"
+      },
+      "fixed": {
+        "blob": "6f5890c91b0cc434080ae0765786c4db522e88fbb5b4e8adea796205c119a94c",
+        "source": "f5ddc9b466ab56e169ceaab77cbaa260538f1c9291783bb024a7b7c929cbb671"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "B03": {
+      "before": [
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "parent": {
+        "blob": "2cbfc122116406b1256793e79f2856b71815a09332d0bdf052e37531d7a6a06f",
+        "source": "b1a1aa1b2d55cbb590517ea0482e52f6baef932b501c477bb3a367397084613d"
+      },
+      "fixed": {
+        "blob": "cf3e09a6093909e15cff1ffbd31ae971753fb425abdacd70e8be6038a7918bce",
+        "source": "54b443a700ee4906306060d8fa937a069e593bc9c1639cf07114223faff0ac1c"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "B04": {
+      "before": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "error",
+          "TypeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ]
+      ],
+      "parent": {
+        "blob": "53f0c9fc9937af229f75a3ed0c831d6aefe746c451a4d616cff2d6544b7cb0d5",
+        "source": "8d86b4557cceeb9a1b1256ff4d743494acf079d643c7491ce93022f31f982b26"
+      },
+      "fixed": {
+        "blob": "b5d9cbd0bc4d807c6bb78b9e8265aab0a0ab0d0b0570b526a1346eae07139261",
+        "source": "0c5978237d5ca8f233440139b66e2567743fe635245382af7b52d6e4e1e1500e"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "B05": {
+      "before": [
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "L:[7, 1]"
+        ],
+        [
+          "value",
+          "L:[9, 2]"
+        ],
+        [
+          "value",
+          "L:[0, 1]"
+        ],
+        [
+          "value",
+          "L:[3, 0]"
+        ],
+        [
+          "value",
+          "L:[4, -1]"
+        ],
+        [
+          "value",
+          "L:[9, 1]"
+        ],
+        [
+          "value",
+          "L:[77, 2]"
+        ],
+        [
+          "value",
+          "L:[8, 3]"
+        ],
+        [
+          "value",
+          "L:[1, 1]"
+        ],
+        [
+          "value",
+          "L:[999, 1]"
+        ]
+      ],
+      "parent": {
+        "blob": "256c3327e80751b75aba4f7fc5ae4702e51daa6c34ee1b823b01196e5a860187",
+        "source": "14ddf4a9753802e7181abdc665978d52738f6d557c37069d72167bd23e3315ad"
+      },
+      "fixed": {
+        "blob": "3077539cf0aa9c5b146774b96d722b49ac45393d8be0675556b0fde8114269ea",
+        "source": "a6813f7a26cd430396b68b8b07ab9fd7086d135f51acd7bec20b5f04edc3f4d8"
+      },
+      "public": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "B06": {
+      "before": [
+        [
+          "value",
+          20
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          60
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          60
+        ],
+        [
+          "value",
+          10
+        ],
+        [
+          "value",
+          50
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          70
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          40
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          60
+        ],
+        [
+          "value",
+          100
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          10
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          9
+        ],
+        [
+          "value",
+          70
+        ]
+      ],
+      "parent": {
+        "blob": "c5f8d12b451d7b3b60914cc00b9d5e7d4bdf892bcf116d4588cac63f43b418f9",
+        "source": "77edb11b8a61cb186e0288f182df7be4015053b17646b225aec5a2db7ea02710"
+      },
+      "fixed": {
+        "blob": "a5ac40d6e03864cdc49c53b15ea495264b1330dd24addb2a3cac044d2bcb9621",
+        "source": "d45c644d292148ab6df67ebcc651b7be601109a094c632e5a1997f091755f332"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  }
+}

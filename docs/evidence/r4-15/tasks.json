@@ -1,0 +1,80 @@
+[
+  {
+    "id": "B01",
+    "repo": "AutoResearchClaw",
+    "fixed": "08d9d2cf9a64104b4f8936ba05cabea83983a609",
+    "parent": "42dae520ff0656c70dbc9da2f22c0713bbaf8d0c",
+    "path": "researchclaw/hitl/adapters/cli_adapter.py",
+    "symbol": "_hr",
+    "lines": [
+      56,
+      57
+    ],
+    "subject": "fix: use shutil.get_terminal_size for Windows HITL compatibility"
+  },
+  {
+    "id": "B02",
+    "repo": "academic-research-skills",
+    "fixed": "b893b525811395f38062035ab3ad154c14a6d490",
+    "parent": "77672ffcfcee3a943b6b1c8a596f36d8901c6be7",
+    "path": "scripts/check_literature_corpus_schema.py",
+    "symbol": "validate_passport",
+    "lines": [
+      74,
+      87
+    ],
+    "subject": "fix(v3.6.4): T4-T6 patch \u2014 codex review P1 + 2\u00d7P2"
+  },
+  {
+    "id": "B03",
+    "repo": "ComfyUI",
+    "fixed": "4f4f8659c205069f74da8ac47378a5b1c0e142ca",
+    "parent": "3365008dfe5a7a46cbe76d8ad0d7efb054617733",
+    "path": "comfy/model_management.py",
+    "symbol": "is_oom",
+    "lines": [
+      273,
+      278
+    ],
+    "subject": "fix: guard torch.AcceleratorError for compatibility with torch < 2.8.0 (#12874)"
+  },
+  {
+    "id": "B04",
+    "repo": "ComfyUI",
+    "fixed": "55ad9d5f8c8b906102313e894e471d2f5e833577",
+    "parent": "a9f04edc5887095f312bc16d9a6617e08c764678",
+    "path": "comfy/model_management.py",
+    "symbol": "should_reload_model",
+    "lines": [
+      327,
+      327
+    ],
+    "subject": "Fix regression."
+  },
+  {
+    "id": "B05",
+    "repo": "ComfyUI",
+    "fixed": "ce9ac2fe0581288d4a24869dae2e04a3c2b67061",
+    "parent": "e638f2858a93ea3b94edc2938b213ebc1fcf4e20",
+    "path": "comfy/text_encoders/flux.py",
+    "symbol": "untokenize",
+    "lines": [
+      30,
+      30
+    ],
+    "subject": "Fix clip_g/clip_l mixup (#4168)"
+  },
+  {
+    "id": "B06",
+    "repo": "ComfyUI",
+    "fixed": "b334605a6631c12bbe7b3aff6d77526f47acdf42",
+    "parent": "de17a9755ecb8419cb167fe8504791df5b07246f",
+    "path": "comfy/model_management.py",
+    "symbol": "model_memory_required",
+    "lines": [
+      276,
+      276
+    ],
+    "subject": "Fix OOMs happening in some cases."
+  }
+]
