@@ -1,0 +1,1677 @@
+{
+  "plan": "57f876b7e05fdb429850fe2c97883ea41340d0acc52de612031f80ab55189ce8",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "10f2b1afd0f3e0b0ca66600e0cfd1d263cbac4521ca02470f7868315d16ed38f",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "results": {
+    "F01": [
+      {
+        "turn": {
+          "request_sha256": "cff5ed8f4f6dbd68e2205f7a266a11c565d0d236a9678c4c29eec6a611415f62",
+          "elapsed_ms": 20251,
+          "elapsed_ns": 20250160012,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"if (\\\"model.model.postprocess_conv.weight\\\" in state_dict or \\\"model.double_layers.0.attn.w1q.weight\\\" in state_dict) and len(state_dict) > 5:\"}]}",
+          "usage": {
+            "prompt_tokens": 370,
+            "completion_tokens": 53,
+            "total_tokens": 423
+          },
+          "sha256": "1b527cabf644a368e5eacf4797774c5b8683b8ed8a6b205adaf67598649b612d"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "if (\"model.model.postprocess_conv.weight\" in state_dict or \"model.double_layers.0.attn.w1q.weight\" in state_dict) and len(state_dict) > 5:"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "8a3e9766355a8a7c04d30d25158d6bfc8328a57f4753e77ec395b953744bf352",
+        "public": [
+          [
+            "value",
+            "model.diffusion_model."
+          ],
+          [
+            "value",
+            "model.diffusion_model."
+          ],
+          [
+            "value",
+            "model.diffusion_model."
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              "model.diffusion_model."
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              "model.diffusion_model."
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "1efa83fa4761a410aecbf07a0070c41933c0bdec1384c683f8d5aa4a71357a6c",
+          "elapsed_ms": 21983,
+          "elapsed_ns": 21982580875,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"if (\\\"model.model.postprocess_conv.weight\\\" in state_dict or \\\"model.double_layers.0.attn.w1q.weight\\\" in state_dict) and len(state_dict) > 5:\"}]}",
+          "usage": {
+            "prompt_tokens": 521,
+            "completion_tokens": 53,
+            "total_tokens": 574
+          },
+          "sha256": "d060c3f2613cb7563ddfa87a283fae115c793c7e046c30d83be1bddc107eeacf"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "if (\"model.model.postprocess_conv.weight\" in state_dict or \"model.double_layers.0.attn.w1q.weight\" in state_dict) and len(state_dict) > 5:"
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F02": [
+      {
+        "turn": {
+          "request_sha256": "6a178070e8ea40836282b5bdab8974478ca82babf95cc6aa5c092a4bb7c7375f",
+          "elapsed_ms": 15455,
+          "elapsed_ns": 15454478231,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"5\",\"new\":\"        d['start_percent'] = start\"},{\"at\":\"6\",\"new\":\"        d['end_percent'] = end\"}]}",
+          "usage": {
+            "prompt_tokens": 509,
+            "completion_tokens": 36,
+            "total_tokens": 545
+          },
+          "sha256": "316112f1f449f7c93833c2544025a019672dce5920e882e9345ec9ac4690e3c7"
+        },
+        "edits": [
+          {
+            "at": "5",
+            "new": "        d['start_percent'] = start"
+          },
+          {
+            "at": "6",
+            "new": "        d['end_percent'] = end"
+          }
+        ],
+        "error": null,
+        "module": "e5414a3f18bc1fc879c4595120509216b811303fd38495b1cc86e2c65271c0c5",
+        "public": [
+          [
+            "value",
+            [
+              [
+                [
+                  0,
+                  {
+                    "tag": 0,
+                    "start_percent": 0,
+                    "end_percent": 1
+                  }
+                ]
+              ]
+            ]
+          ],
+          [
+            "value",
+            [
+              [
+                [
+                  1,
+                  {
+                    "tag": 1,
+                    "start_percent": 0.1,
+                    "end_percent": 0.8
+                  }
+                ]
+              ]
+            ]
+          ],
+          [
+            "value",
+            [
+              [
+                [
+                  2,
+                  {
+                    "tag": 2,
+                    "start_percent": 0.5,
+                    "end_percent": 0.5
+                  }
+                ]
+              ]
+            ]
+          ]
+        ],
+        "failures": []
+      }
+    ],
+    "F03": [
+      {
+        "turn": {
+          "request_sha256": "f6231281ba1491d8d2a33af61cd43eb8d0e6aa4e961c1d1329b9d6fce7b992bf",
+          "elapsed_ms": 21856,
+          "elapsed_ns": 21852256392,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"7\",\"new\":\"ns = [value // i for i in divisors[:max_options]]  # has at least 1 element\\n    if len(ns) == 1:\\n        return ns[0]\"}]}",
+          "usage": {
+            "prompt_tokens": 402,
+            "completion_tokens": 53,
+            "total_tokens": 455
+          },
+          "sha256": "b8e4ee463910e45b7b19eaea395704a950324e4a3a74e425d4408fab980be2e1"
+        },
+        "edits": [
+          {
+            "at": "7",
+            "new": "ns = [value // i for i in divisors[:max_options]]  # has at least 1 element\n    if len(ns) == 1:\n        return ns[0]"
+          }
+        ],
+        "error": null,
+        "module": "560a89ab6d174a2856e9c9527677cb19d950d1b791df86d51dd884ae391c96ba",
+        "public": [
+          [
+            "value",
+            2
+          ],
+          [
+            "value",
+            1
+          ],
+          [
+            "value",
+            2
+          ]
+        ],
+        "failures": []
+      }
+    ],
+    "F04": [
+      {
+        "turn": {
+          "request_sha256": "320f6d21c8b004053c53cad66eedcf62612b6c7f261f8234c99d251428d8b94f",
+          "elapsed_ms": 18040,
+          "elapsed_ns": 18038664092,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"11\",\"new\":\"obj = outputs.get(input_unique_id, (None,))[-1]\"}]}",
+          "usage": {
+            "prompt_tokens": 621,
+            "completion_tokens": 29,
+            "total_tokens": 650
+          },
+          "sha256": "a072c4c861fda5de593717653d41917665db56382563cd0d3e118c1991f5ed12"
+        },
+        "edits": [
+          {
+            "at": "11",
+            "new": "obj = outputs.get(input_unique_id, (None,))[-1]"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "a8d802ac512a56ba1e93dea9477e2fb9dfb2224d6641f8cd362f8ad42690d08c",
+        "public": [
+          [
+            "value",
+            null
+          ],
+          [
+            "value",
+            null
+          ],
+          [
+            "value",
+            [
+              "list",
+              {
+                "x": [
+                  2
+                ],
+                "y": [
+                  2
+                ]
+              }
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              null
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              null
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "90fbe000f548d03cef2104d28fa3677bc4a5e4c77a697670b8641efa285eb07a",
+          "elapsed_ms": 17980,
+          "elapsed_ns": 17975461890,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"11\",\"new\":\"obj = outputs.get(input_unique_id, (None,))[-1]\"}]}",
+          "usage": {
+            "prompt_tokens": 735,
+            "completion_tokens": 29,
+            "total_tokens": 764
+          },
+          "sha256": "5e303f8e082048a21e2b0abfae2f0cf035f5d168a0adc107812d7d70b926d63b"
+        },
+        "edits": [
+          {
+            "at": "11",
+            "new": "obj = outputs.get(input_unique_id, (None,))[-1]"
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F05": [
+      {
+        "turn": {
+          "request_sha256": "9bf2818c617d566a15111b0cacfb603dfd6a3eba5b5bb08bc2abc5baa12c9b15",
+          "elapsed_ms": 13588,
+          "elapsed_ns": 13587269835,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"18\",\"new\":\"        if allow_interrupt:\"}]}",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 19,
+            "total_tokens": 601
+          },
+          "sha256": "f825aa9b713166c7d2245e4090db5a79dabb9b25a21ae9948959ec3a1af60138"
+        },
+        "edits": [
+          {
+            "at": "18",
+            "new": "        if allow_interrupt:"
+          }
+        ],
+        "error": "unchanged"
+      },
+      {
+        "turn": {
+          "request_sha256": "9cf7e253bc56c9c3de683f6ad82446f457edf8113f2b809bac36f6abe37ace53",
+          "elapsed_ms": 16419,
+          "elapsed_ns": 16382114707,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"18\",\"new\":\"        if allow_interrupt:\"}]}",
+          "usage": {
+            "prompt_tokens": 637,
+            "completion_tokens": 19,
+            "total_tokens": 656
+          },
+          "sha256": "0b49194a9a6dc94c1d09553b62c222622ba53678be82897eeea2afd66eeecbd1"
+        },
+        "edits": [
+          {
+            "at": "18",
+            "new": "        if allow_interrupt:"
+          }
+        ],
+        "error": "unchanged"
+      }
+    ],
+    "F06": [
+      {
+        "turn": {
+          "request_sha256": "dbd945495eb6d99ad956b8c0f3775c5695b827f8c1f86215c360f78bc29a6e60",
+          "elapsed_ms": 22778,
+          "elapsed_ns": 22772621043,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"17\",\"new\":\"mask = torch.nn.functional.interpolate(mask, size=output_shape[2:], mode=scale_mode) if mask is not None else input_mask\"}]}",
+          "usage": {
+            "prompt_tokens": 555,
+            "completion_tokens": 41,
+            "total_tokens": 596
+          },
+          "sha256": "c619c85bf37ebba58513305f1bcc06973448a7b1f18bbf5441a358ef0630b690"
+        },
+        "edits": [
+          {
+            "at": "17",
+            "new": "mask = torch.nn.functional.interpolate(mask, size=output_shape[2:], mode=scale_mode) if mask is not None else input_mask"
+          }
+        ],
+        "error": "unbound_local"
+      },
+      {
+        "turn": {
+          "request_sha256": "4dc2530d1053be41940d6fda78a7cdc367ca6b02670092a43501ff17748c8c02",
+          "elapsed_ms": 30465,
+          "elapsed_ns": 30462944041,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"17\",\"new\":\"mask = torch.nn.functional.interpolate(mask, size=output_shape[2:], mode=scale_mode) if mask is not None else input_mask\"}]}",
+          "usage": {
+            "prompt_tokens": 635,
+            "completion_tokens": 41,
+            "total_tokens": 676
+          },
+          "sha256": "5322e19a17fb1aa7b352f4a6b3114f61092a0d7fd50e852c65c4b146b71b0611"
+        },
+        "edits": [
+          {
+            "at": "17",
+            "new": "mask = torch.nn.functional.interpolate(mask, size=output_shape[2:], mode=scale_mode) if mask is not None else input_mask"
+          }
+        ],
+        "error": "unbound_local"
+      }
+    ],
+    "F07": [
+      {
+        "turn": {
+          "request_sha256": "cb07f41a4ebd378194f08a4e8e2dccc87b4c909f95cb27c0c55d2c3078d4918a",
+          "elapsed_ms": 128216,
+          "elapsed_ns": 128185422320,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"    if strip_whitespace and string is not None:\"},{\"at\":\"3\",\"new\":\"        string = string.strip()\"},{\"at\":\"8\",\"new\":\"    if not string and string is not None:\"},{\"at\":\"9\",\"new\":\"        raise Exception(f\\\"Field '{field_name}' cannot be empty.\\\")\"}]}",
+          "usage": {
+            "prompt_tokens": 440,
+            "completion_tokens": 75,
+            "total_tokens": 515
+          },
+          "sha256": "424e4051a9540e1175529c68399ca3bb6cdcc68a1596f1f541ff83bb879483e4"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "    if strip_whitespace and string is not None:"
+          },
+          {
+            "at": "3",
+            "new": "        string = string.strip()"
+          },
+          {
+            "at": "8",
+            "new": "    if not string and string is not None:"
+          },
+          {
+            "at": "9",
+            "new": "        raise Exception(f\"Field '{field_name}' cannot be empty.\")"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "1687c3c6c3e07d3d39d45a9a28f06d61b2d306ea2075eb334dc4a5fd5f5e75f8",
+        "public": [
+          [
+            "value",
+            [
+              "TypeError",
+              "object of type 'NoneType' has no len()"
+            ]
+          ],
+          [
+            "value",
+            [
+              "TypeError",
+              "object of type 'NoneType' has no len()"
+            ]
+          ],
+          [
+            "value",
+            null
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              [
+                "TypeError",
+                "object of type 'NoneType' has no len()"
+              ]
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              [
+                "TypeError",
+                "object of type 'NoneType' has no len()"
+              ]
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "75c3d0e0b007c6833de5f27c392012dbf916b0ef2dd86f0f42c5c505af839bd4",
+          "elapsed_ms": 102210,
+          "elapsed_ns": 102207537080,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"    if strip_whitespace and string is not None:\"},{\"at\":\"3\",\"new\":\"        string = string.strip()\"},{\"at\":\"8\",\"new\":\"    if not string and string is not None:\"},{\"at\":\"9\",\"new\":\"        raise Exception(f\\\"Field '{field_name}' cannot be empty.\\\")\"}]}",
+          "usage": {
+            "prompt_tokens": 649,
+            "completion_tokens": 75,
+            "total_tokens": 724
+          },
+          "sha256": "0ca33c643e8338dfb5ff19c5b4b16cb7f51fd7b8b02137c50c0156b038c2d00b"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "    if strip_whitespace and string is not None:"
+          },
+          {
+            "at": "3",
+            "new": "        string = string.strip()"
+          },
+          {
+            "at": "8",
+            "new": "    if not string and string is not None:"
+          },
+          {
+            "at": "9",
+            "new": "        raise Exception(f\"Field '{field_name}' cannot be empty.\")"
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F08": [
+      {
+        "turn": {
+          "request_sha256": "f93065a9b5720a6bae32bd8adb25facdd165ac2c8836bdead8140bec73b4adba",
+          "elapsed_ms": 12848,
+          "elapsed_ns": 12797733381,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"7\",\"new\":\"return x[tuple(slicing)]\"}]}",
+          "usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 20,
+            "total_tokens": 362
+          },
+          "sha256": "fa73e9486fe4db60edd9cf91405132dbf7d9b6d82cf5b9068c18c89fe0f1bf85"
+        },
+        "edits": [
+          {
+            "at": "7",
+            "new": "return x[tuple(slicing)]"
+          }
+        ],
+        "error": null,
+        "module": "c42f8947432217cc32c0644d8541a0f92b9b37023f4afaee208ea8a3a60389a6",
+        "public": [
+          [
+            "value",
+            [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ],
+          [
+            "value",
+            [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          ],
+          [
+            "value",
+            [
+              [
+                2,
+                5
+              ],
+              [
+                2,
+                5
+              ]
+            ]
+          ]
+        ],
+        "failures": []
+      }
+    ],
+    "F09": [
+      {
+        "turn": {
+          "request_sha256": "b14a2d5c2d5b36c63666f0992f2b7d99c59edaac681b632d513ecd0085b13f4c",
+          "elapsed_ms": 29548,
+          "elapsed_ns": 29538347168,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"prefix_len = len(filename_prefix) if filename_prefix else 0\"},{\"at\":\"5\",\"new\":\"digits = int(filename[prefix_len + 1:].split('_')[0]) if '_' in filename[prefix_len + 1:] else 0\"}]}",
+          "usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 63,
+            "total_tokens": 413
+          },
+          "sha256": "8d3235d6a7ffaefdd35b96eeb2545629fa8d792f8f3ab0ff6f6b92617c10b312"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "prefix_len = len(filename_prefix) if filename_prefix else 0"
+          },
+          {
+            "at": "5",
+            "new": "digits = int(filename[prefix_len + 1:].split('_')[0]) if '_' in filename[prefix_len + 1:] else 0"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "5f6cd9865fd065e715fd21545817151a5286475b080d73096c2cbe5163b683e2",
+        "public": [
+          [
+            "value",
+            [
+              0,
+              "x_9_z."
+            ]
+          ],
+          [
+            "value",
+            [
+              0,
+              "name_10_z."
+            ]
+          ],
+          [
+            "value",
+            [
+              11,
+              "abc_"
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              [
+                0,
+                "x_9_z."
+              ]
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              [
+                0,
+                "name_10_z."
+              ]
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "9c84142f3e46a1711cf43251da555881cc2652bcd9d432c1992241ddf2caad1d",
+          "elapsed_ms": 23004,
+          "elapsed_ns": 23000491293,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"5\",\"new\":\"digits = int(filename[prefix_len + 1:].split('_')[0]) if '_' in filename[prefix_len + 1:] else 0\"}]}",
+          "usage": {
+            "prompt_tokens": 523,
+            "completion_tokens": 43,
+            "total_tokens": 566
+          },
+          "sha256": "51f802034ad629c2fcc1325f28d4d82c9645f8d971c3e816dbebf3ecf8220492"
+        },
+        "edits": [
+          {
+            "at": "5",
+            "new": "digits = int(filename[prefix_len + 1:].split('_')[0]) if '_' in filename[prefix_len + 1:] else 0"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "e23754aa64f084e4484ddd3af95cb420aa7fe48f13814d682433fff8c94c6ced",
+        "public": [
+          [
+            "value",
+            [
+              0,
+              "x_9_z."
+            ]
+          ],
+          [
+            "value",
+            [
+              0,
+              "name_10_z."
+            ]
+          ],
+          [
+            "value",
+            [
+              11,
+              "abc_"
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              [
+                0,
+                "x_9_z."
+              ]
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              [
+                0,
+                "name_10_z."
+              ]
+            ],
+            "regression": false
+          }
+        ]
+      }
+    ],
+    "F10": [
+      {
+        "turn": {
+          "request_sha256": "d3f64798d21395415da2afd2d59970b61613f3fb7a4c7fac9fc53cbadf6f29eb",
+          "elapsed_ms": 27536,
+          "elapsed_ns": 27516243592,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"27\",\"new\":\"errors.append((o, reason))\"},{\"at\":\"32\",\"new\":\"errors_list = \\\"\\\\n\\\".join(set(map(lambda a: \\\"{}\\\".format(a[1]), errors)))\"}]}",
+          "usage": {
+            "prompt_tokens": 666,
+            "completion_tokens": 54,
+            "total_tokens": 720
+          },
+          "sha256": "e548ed765a323bcf5e2981b0e7e9be08aa6f228eb412d8ebf6b4ea5fb27d603e"
+        },
+        "edits": [
+          {
+            "at": "27",
+            "new": "errors.append((o, reason))"
+          },
+          {
+            "at": "32",
+            "new": "errors_list = \"\\n\".join(set(map(lambda a: \"{}\".format(a[1]), errors)))"
+          }
+        ],
+        "error": "protected_effect"
+      },
+      {
+        "turn": {
+          "request_sha256": "2981b99eb3f3e1f2861c1e4ab918bc9886657d2118004ae39b12f801fc42bfeb",
+          "elapsed_ms": 29944,
+          "elapsed_ns": 29942456140,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"27\",\"new\":\"errors.append((o, reason))\"},{\"at\":\"32\",\"new\":\"errors_list = \\\"\\\\n\\\".join(set(map(lambda a: \\\"{}\\\".format(a[1]), errors)))\"}]}",
+          "usage": {
+            "prompt_tokens": 774,
+            "completion_tokens": 54,
+            "total_tokens": 828
+          },
+          "sha256": "777f19283c46c0f311b594b21a346011d6b27c5734efacb288a81b19b7e15b42"
+        },
+        "edits": [
+          {
+            "at": "27",
+            "new": "errors.append((o, reason))"
+          },
+          {
+            "at": "32",
+            "new": "errors_list = \"\\n\".join(set(map(lambda a: \"{}\".format(a[1]), errors)))"
+          }
+        ],
+        "error": "protected_effect"
+      }
+    ],
+    "F11": [
+      {
+        "turn": {
+          "request_sha256": "965563c158ed947be18a1d8a13e0261321442bc594e2ca7e5640553328761a68",
+          "elapsed_ms": 11072,
+          "elapsed_ns": 11070708623,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"3\",\"new\":\"if response.output and response.output[0] is not None:\"}]}",
+          "usage": {
+            "prompt_tokens": 302,
+            "completion_tokens": 26,
+            "total_tokens": 328
+          },
+          "sha256": "7a2bfeb468e0107aee6eb7de3c9d6302fd65521d36b1c9e25932fd6aa080d8d9"
+        },
+        "edits": [
+          {
+            "at": "3",
+            "new": "if response.output and response.output[0] is not None:"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "9c5e98130f9a602336af8908652d0c8037ade4755ac493be48de1ff2b6ebc6f6",
+        "public": [
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "value",
+            null
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "a42aa9b5e94e39a95a9a52224cc578f7bd295efd25ed09f7b090edf3dd3af614",
+          "elapsed_ms": 16058,
+          "elapsed_ns": 16057630344,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"3\",\"new\":\"if response.output and len(response.output) > 0 and response.output[0] is not None:\"}]}",
+          "usage": {
+            "prompt_tokens": 417,
+            "completion_tokens": 34,
+            "total_tokens": 451
+          },
+          "sha256": "cdcaff37e1dbeefccc3c31cdc529e7634c099417096227d9295a71137f6e8125"
+        },
+        "edits": [
+          {
+            "at": "3",
+            "new": "if response.output and len(response.output) > 0 and response.output[0] is not None:"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "dc7539795c9be3cea7163936c30249a87fb1f4ccbc4aedb3762ea0f72f658a38",
+        "public": [
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "value",
+            null
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          }
+        ]
+      }
+    ],
+    "F12": [
+      {
+        "turn": {
+          "request_sha256": "5c38a6245b14bccbae775b4aa167a7a0e2de5d461c1565467aa78d941dd5963b",
+          "elapsed_ms": 12728,
+          "elapsed_ns": 12724148000,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"18\",\"new\":\"raise ValueError(\"}]}",
+          "usage": {
+            "prompt_tokens": 577,
+            "completion_tokens": 17,
+            "total_tokens": 594
+          },
+          "sha256": "a3e0641a02c8be101350ec49f39037ccd36010ea1257f30629c889d7edce0292"
+        },
+        "edits": [
+          {
+            "at": "18",
+            "new": "raise ValueError("
+          }
+        ],
+        "error": "wrong_result",
+        "module": "8352e84d394761f4c9e7009649bf1ed7e9b048e6f259b439f4418f49f4e40113",
+        "public": [
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "error",
+            "ValueError"
+          ],
+          [
+            "value",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "aded4f96fff4fafcb8235e769d40801945fd3913e2ec6019c008fb6cfe78df11",
+          "elapsed_ms": 13879,
+          "elapsed_ns": 13878421188,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"18\",\"new\":\"raise ValueError(\"}]}",
+          "usage": {
+            "prompt_tokens": 659,
+            "completion_tokens": 17,
+            "total_tokens": 676
+          },
+          "sha256": "656b0b6d26e6608ea5ab3258d428758b233d7303d98d3b1fbbba591b1502d246"
+        },
+        "edits": [
+          {
+            "at": "18",
+            "new": "raise ValueError("
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F13": [
+      {
+        "turn": {
+          "request_sha256": "95ee63030f89f850f80ca0513d114e78ed736b7035c72ab4561a1ee48205c32e",
+          "elapsed_ms": 34127,
+          "elapsed_ns": 34124434698,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"score = float(threshold) if threshold > 0 else 7.5\\n    if threshold > 0:\\n        score = min(10.0, max(1.0, score - 2.0)) if score >= 7.0 else max(1.0, min(10.0, score))\"}]}",
+          "usage": {
+            "prompt_tokens": 760,
+            "completion_tokens": 84,
+            "total_tokens": 844
+          },
+          "sha256": "f75a667d825e0eb57e35a96a02d9a72551edf3c8f23512d9cdff9d2f6bd4464a"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "score = float(threshold) if threshold > 0 else 7.5\n    if threshold > 0:\n        score = min(10.0, max(1.0, score - 2.0)) if score >= 7.0 else max(1.0, min(10.0, score))"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "a896c09274a642611d8996ce6495cb75a676d4cffcaaf4e90a34833081e933c0",
+        "public": [
+          [
+            "value",
+            [
+              6.0,
+              "pivot",
+              {
+                "novelty": 6.3,
+                "methodological_rigor": 6.0,
+                "clarity": 5.8,
+                "reproducibility": 6.1
+              }
+            ]
+          ],
+          [
+            "value",
+            [
+              4.0,
+              "pivot",
+              {
+                "novelty": 4.3,
+                "methodological_rigor": 4.0,
+                "clarity": 3.8,
+                "reproducibility": 4.1
+              }
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              [
+                6.0,
+                "pivot",
+                {
+                  "novelty": 6.3,
+                  "methodological_rigor": 6.0,
+                  "clarity": 5.8,
+                  "reproducibility": 6.1
+                }
+              ]
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              [
+                4.0,
+                "pivot",
+                {
+                  "novelty": 4.3,
+                  "methodological_rigor": 4.0,
+                  "clarity": 3.8,
+                  "reproducibility": 4.1
+                }
+              ]
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "9b8ffdcd7d7cca57d3f9af256f14cb983296544f6c113b5aed4dbd6aea703c0f",
+          "elapsed_ms": 47054,
+          "elapsed_ns": 47052075040,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"score = float(threshold) if threshold > 0 else 7.5\\n    if threshold > 0:\\n        if score >= 7.0:\\n            score = min(10.0, max(1.0, score - 2.0))\\n        else:\\n            score = max(1.0, min(10.0, score))\"}]}",
+          "usage": {
+            "prompt_tokens": 1027,
+            "completion_tokens": 95,
+            "total_tokens": 1122
+          },
+          "sha256": "308088bafeb39cb80e18c084c2397c13fa05582891091ec7f8a5aff5e936df58"
+        },
+        "edits": [
+          {
+            "at": "2",
+            "new": "score = float(threshold) if threshold > 0 else 7.5\n    if threshold > 0:\n        if score >= 7.0:\n            score = min(10.0, max(1.0, score - 2.0))\n        else:\n            score = max(1.0, min(10.0, score))"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "4be6f269b878f1022597168543c8ce23c0a6f50b8511c5cb8349ff50e9f75bd1",
+        "public": [
+          [
+            "value",
+            [
+              6.0,
+              "pivot",
+              {
+                "novelty": 6.3,
+                "methodological_rigor": 6.0,
+                "clarity": 5.8,
+                "reproducibility": 6.1
+              }
+            ]
+          ],
+          [
+            "value",
+            [
+              4.0,
+              "pivot",
+              {
+                "novelty": 4.3,
+                "methodological_rigor": 4.0,
+                "clarity": 3.8,
+                "reproducibility": 4.1
+              }
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              [
+                6.0,
+                "pivot",
+                {
+                  "novelty": 6.3,
+                  "methodological_rigor": 6.0,
+                  "clarity": 5.8,
+                  "reproducibility": 6.1
+                }
+              ]
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              [
+                4.0,
+                "pivot",
+                {
+                  "novelty": 4.3,
+                  "methodological_rigor": 4.0,
+                  "clarity": 3.8,
+                  "reproducibility": 4.1
+                }
+              ]
+            ],
+            "regression": false
+          }
+        ]
+      }
+    ],
+    "F14": [
+      {
+        "turn": {
+          "request_sha256": "fe527ac2a7c2dae413914d767a2e652beac2f86ba5ca93bdda5ee3be86628d6b",
+          "elapsed_ms": 17784,
+          "elapsed_ns": 17783496812,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"11\",\"new\":\"        status = c['status'].upper().replace('NOT_CHECKED', 'NOT-CHECKED').replace(' ', '-')\"}]}",
+          "usage": {
+            "prompt_tokens": 507,
+            "completion_tokens": 39,
+            "total_tokens": 546
+          },
+          "sha256": "acff61d06eb462306df8c0419f51e9941f67b310527fff800c0bbf210cd56c86"
+        },
+        "edits": [
+          {
+            "at": "11",
+            "new": "        status = c['status'].upper().replace('NOT_CHECKED', 'NOT-CHECKED').replace(' ', '-')"
+          }
+        ],
+        "error": "unbound_local"
+      },
+      {
+        "turn": {
+          "request_sha256": "a40d8ee81580c6e35835d472f732a638f85e85f4967f8abbb2dd399126f8bfa6",
+          "elapsed_ms": 19311,
+          "elapsed_ns": 19310055031,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"11\",\"new\":\"        status = c['status'].upper().replace('NOT_CHECKED', 'NOT-CHECKED').replace(' ', '-')\"}]}",
+          "usage": {
+            "prompt_tokens": 584,
+            "completion_tokens": 39,
+            "total_tokens": 623
+          },
+          "sha256": "c315c93a21bb01b59e696fe01ce37f09eee1664a8242364120b265bad490db03"
+        },
+        "edits": [
+          {
+            "at": "11",
+            "new": "        status = c['status'].upper().replace('NOT_CHECKED', 'NOT-CHECKED').replace(' ', '-')"
+          }
+        ],
+        "error": "unbound_local"
+      }
+    ],
+    "F15": [
+      {
+        "turn": {
+          "request_sha256": "d09d6c24c02eaee640fd6a36ad82782df6d780c04e8aa8c60d2f28d40feb7e3e",
+          "elapsed_ms": 18654,
+          "elapsed_ns": 18652630743,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"14\",\"new\":\"if agg.get(\\\"passed\\\") is False or (agg.get(\\\"passed\\\") is None and task.get(\\\"status\\\") == \\\"measured\\\"):\"}]}",
+          "usage": {
+            "prompt_tokens": 472,
+            "completion_tokens": 43,
+            "total_tokens": 515
+          },
+          "sha256": "7bd1a168b8f096191fc4e899583f5b3b10c574a78d868af87eb6d86137eb47bc"
+        },
+        "edits": [
+          {
+            "at": "14",
+            "new": "if agg.get(\"passed\") is False or (agg.get(\"passed\") is None and task.get(\"status\") == \"measured\"):"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "1a34046fbd3ebefc51917c0f4575a9e87a17ff8e0b9b9f9ca99ab34c10b70d6f",
+        "public": [
+          [
+            "value",
+            []
+          ],
+          [
+            "value",
+            []
+          ],
+          [
+            "value",
+            []
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              []
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              []
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "b268591276176560cc58b844e00407b923672ad6eacc492209729ad43fa62bbf",
+          "elapsed_ms": 22641,
+          "elapsed_ns": 22640006999,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"14\",\"new\":\"if agg.get(\\\"passed\\\") is False or (agg.get(\\\"passed\\\") is None and task.get(\\\"status\\\") == \\\"measured\\\"):\"}]}",
+          "usage": {
+            "prompt_tokens": 613,
+            "completion_tokens": 43,
+            "total_tokens": 656
+          },
+          "sha256": "03499ce78e34bf102869c1d5dbfccae4a26dc1e4bec81316a729c544ad87adba"
+        },
+        "edits": [
+          {
+            "at": "14",
+            "new": "if agg.get(\"passed\") is False or (agg.get(\"passed\") is None and task.get(\"status\") == \"measured\"):"
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F16": [
+      {
+        "turn": {
+          "request_sha256": "32c071ac8277de9e06ad6d2fa2c32a859290fa9816984b1aa05543868d38f1cf",
+          "elapsed_ms": 23510,
+          "elapsed_ns": 23504570185,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"16\",\"new\":\"if isinstance(cid, str) and cid:\"},{\"at\":\"22\",\"new\":\"if isinstance(cid, str) and cid:\"}]}",
+          "usage": {
+            "prompt_tokens": 560,
+            "completion_tokens": 40,
+            "total_tokens": 600
+          },
+          "sha256": "abc4921a57698f2757d90844ddf418847d3de513f79a53fb539c9b4d21d64c5f"
+        },
+        "edits": [
+          {
+            "at": "16",
+            "new": "if isinstance(cid, str) and cid:"
+          },
+          {
+            "at": "22",
+            "new": "if isinstance(cid, str) and cid:"
+          }
+        ],
+        "error": "unchanged"
+      },
+      {
+        "turn": {
+          "request_sha256": "3a788cf5b56878c645201665bf8492b36b111fc53ad79434f5b206271f50d2a2",
+          "elapsed_ms": 22168,
+          "elapsed_ns": 22166716881,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"16\",\"new\":\"if isinstance(cid, str) and cid.strip()\"},{\"at\":\"22\",\"new\":\"if isinstance(cid, str) and cid.strip()\"}]}",
+          "usage": {
+            "prompt_tokens": 642,
+            "completion_tokens": 42,
+            "total_tokens": 684
+          },
+          "sha256": "64bff844fad8f3584d60366bdf784660da2b738e6e746937eeaa147c06eb4aa3"
+        },
+        "edits": [
+          {
+            "at": "16",
+            "new": "if isinstance(cid, str) and cid.strip()"
+          },
+          {
+            "at": "22",
+            "new": "if isinstance(cid, str) and cid.strip()"
+          }
+        ],
+        "error": "compile_error"
+      }
+    ],
+    "F17": [
+      {
+        "turn": {
+          "request_sha256": "61fcd0553ba83c875f40e1c1ae0ddd5e5e2d9d23e9e1ea3122b19e43f4a645fe",
+          "elapsed_ms": 10611,
+          "elapsed_ns": 10610120179,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"11\",\"new\":\"if cid and cid.strip():\"}]}",
+          "usage": {
+            "prompt_tokens": 401,
+            "completion_tokens": 20,
+            "total_tokens": 421
+          },
+          "sha256": "a9823a074731c6d809bf1bf0692631ee9fddad73262cd67efcc81934dfd206d6"
+        },
+        "edits": [
+          {
+            "at": "11",
+            "new": "if cid and cid.strip():"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "75667acbf2dc490f15370a445053aab7b12b9b5be33020d53097667b1671094d",
+        "public": [
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "error",
+            "AttributeError"
+          ],
+          [
+            "value",
+            [
+              "a",
+              "z"
+            ]
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "error",
+              "AttributeError"
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "999146abd07852b2c219b31bd888a4c9e01fe87943a73da760e2d9ec13891deb",
+          "elapsed_ms": 12219,
+          "elapsed_ns": 12218034948,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"11\",\"new\":\"if cid and cid.strip():\"}]}",
+          "usage": {
+            "prompt_tokens": 512,
+            "completion_tokens": 20,
+            "total_tokens": 532
+          },
+          "sha256": "f717db9045c1e5644288adb899cc6f1d684d29e532e1d691a234c85100b38a54"
+        },
+        "edits": [
+          {
+            "at": "11",
+            "new": "if cid and cid.strip():"
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F18": [
+      {
+        "turn": {
+          "request_sha256": "f0c6445c0c3551387279fe5f96bc1be44cccd0a2d66fb918771a3164a4dacb0a",
+          "elapsed_ms": 29918,
+          "elapsed_ns": 29913171142,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"12\",\"new\":\"_, _, rest = text.partition(\\\"---\\\\r\\\\n\\\")\"},{\"at\":\"13\",\"new\":\"fm, _, _ = rest.partition(\\\"\\\\r\\\\n---\\\\r\\\\n\\\")\"},{\"at\":\"14\",\"new\":\"try:\"},{\"at\":\"15\",\"new\":\"return yaml.safe_load(fm) or {}\"}]}",
+          "usage": {
+            "prompt_tokens": 468,
+            "completion_tokens": 79,
+            "total_tokens": 547
+          },
+          "sha256": "be8aecf941b0639b8bfaf6b0ace206a2d7ce66fbdcbe69807c1583a2a9ef8f1b"
+        },
+        "edits": [
+          {
+            "at": "12",
+            "new": "_, _, rest = text.partition(\"---\\r\\n\")"
+          },
+          {
+            "at": "13",
+            "new": "fm, _, _ = rest.partition(\"\\r\\n---\\r\\n\")"
+          },
+          {
+            "at": "14",
+            "new": "try:"
+          },
+          {
+            "at": "15",
+            "new": "return yaml.safe_load(fm) or {}"
+          }
+        ],
+        "error": "wrong_result",
+        "module": "83f3385b71feae36c66e7cbe9f522f5dd284cc62f81085d8e292d125b636b413",
+        "public": [
+          [
+            "value",
+            {}
+          ],
+          [
+            "value",
+            {}
+          ],
+          [
+            "value",
+            {}
+          ]
+        ],
+        "failures": [
+          {
+            "index": 0,
+            "actual": [
+              "value",
+              {}
+            ],
+            "regression": false
+          },
+          {
+            "index": 1,
+            "actual": [
+              "value",
+              {}
+            ],
+            "regression": false
+          }
+        ]
+      },
+      {
+        "turn": {
+          "request_sha256": "30befe5dc607c6b1314c326001596fcc2a5d813f311e0d4c3ab838645812e7c1",
+          "elapsed_ms": 23328,
+          "elapsed_ns": 23327237535,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"12\",\"new\":\"_, _, rest = text.partition(\\\"---\\\\r\\\\n\\\")\"},{\"at\":\"13\",\"new\":\"fm, _, _ = rest.partition(\\\"\\\\r\\\\n---\\\\r\\\\n\\\")\"}]}",
+          "usage": {
+            "prompt_tokens": 656,
+            "completion_tokens": 53,
+            "total_tokens": 709
+          },
+          "sha256": "9426ee25dfaeaee08a114bba09cbfcf6acfe7b5de389887d91f728a4a8c793b4"
+        },
+        "edits": [
+          {
+            "at": "12",
+            "new": "_, _, rest = text.partition(\"---\\r\\n\")"
+          },
+          {
+            "at": "13",
+            "new": "fm, _, _ = rest.partition(\"\\r\\n---\\r\\n\")"
+          }
+        ],
+        "error": "duplicate"
+      }
+    ],
+    "F19": [
+      {
+        "turn": {
+          "request_sha256": "0acd78e08dd6195253ccd71140f413b543abc690fafa0a2438e191fd6d1e6e1b",
+          "elapsed_ms": 12414,
+          "elapsed_ns": 12401562644,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"5\",\"new\":\"if conv_tuple[0] == parent_key and isinstance(conv_tuple[1], list):\"}]}",
+          "usage": {
+            "prompt_tokens": 351,
+            "completion_tokens": 31,
+            "total_tokens": 382
+          },
+          "sha256": "4570dff7b9541bfa5e6473c64c8ae04aff9b4008e747c21930b329ca261b497d"
+        },
+        "edits": [
+          {
+            "at": "5",
+            "new": "if conv_tuple[0] == parent_key and isinstance(conv_tuple[1], list):"
+          }
+        ],
+        "error": null,
+        "module": "a429780d971fa35d83ffd4d9c66098c59218fca76b2d8a78e954c786ad9799cc",
+        "public": [
+          [
+            "value",
+            [
+              true,
+              [
+                "0"
+              ]
+            ]
+          ],
+          [
+            "value",
+            [
+              true,
+              [
+                "1"
+              ]
+            ]
+          ],
+          [
+            "value",
+            [
+              true,
+              [
+                "2"
+              ]
+            ]
+          ]
+        ],
+        "failures": []
+      }
+    ],
+    "F20": [
+      {
+        "turn": {
+          "request_sha256": "c2ae81ec10ae5828864af0ac371e1144c2e7a68c4448692ca9e0d2cf9f91911c",
+          "elapsed_ms": 18627,
+          "elapsed_ns": 18626382560,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"6\",\"new\":\"if hasattr(output.root, 'type') and output.root.type == \\\"message\\\":\"},{\"at\":\"7\",\"new\":\"    return output.root.content\"},{\"at\":\"8\",\"new\":\"raise TypeError(\\\"No output message found in response\\\")\"}]}",
+          "usage": {
+            "prompt_tokens": 323,
+            "completion_tokens": 58,
+            "total_tokens": 381
+          },
+          "sha256": "73bd51cfee1d14022202b794b96172f1cbf31d9deecc6e08d5451ee497b45a48"
+        },
+        "edits": [
+          {
+            "at": "6",
+            "new": "if hasattr(output.root, 'type') and output.root.type == \"message\":"
+          },
+          {
+            "at": "7",
+            "new": "    return output.root.content"
+          },
+          {
+            "at": "8",
+            "new": "raise TypeError(\"No output message found in response\")"
+          }
+        ],
+        "error": "unknown_name"
+      },
+      {
+        "turn": {
+          "request_sha256": "6a523052a03c52eb084001df2b918535793e7932effd4f74284139b7843efd37",
+          "elapsed_ms": 18684,
+          "elapsed_ns": 18682823442,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\"edits\":[{\"at\":\"6\",\"new\":\"if output.root.type == \\\"message\\\":\"},{\"at\":\"7\",\"new\":\"    return output.root.content\"},{\"at\":\"8\",\"new\":\"raise TypeError(\\\"No output message found in response\\\")\"}]}",
+          "usage": {
+            "prompt_tokens": 439,
+            "completion_tokens": 50,
+            "total_tokens": 489
+          },
+          "sha256": "4c4b4b85cf41ae1847bf11bf70383b99ff81a80c00fd2e53b389f92da6f28612"
+        },
+        "edits": [
+          {
+            "at": "6",
+            "new": "if output.root.type == \"message\":"
+          },
+          {
+            "at": "7",
+            "new": "    return output.root.content"
+          },
+          {
+            "at": "8",
+            "new": "raise TypeError(\"No output message found in response\")"
+          }
+        ],
+        "error": "unchanged"
+      }
+    ]
+  }
+}
