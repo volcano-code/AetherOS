@@ -1,0 +1,216 @@
+{
+  "seal": "4008877576c46757afdc6c4e8df76c99ea1eb1ffbf83f781a39089c0b879b674",
+  "grades": {
+    "C01": {
+      "located": true,
+      "hidden": 9,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "C02": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              0
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        }
+      }
+    },
+    "C03": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                "a",
+                "b",
+                "v1.0.0"
+              ]
+            ],
+            [
+              "value",
+              [
+                "a",
+                "b",
+                "7.8.9"
+              ]
+            ],
+            [
+              "value",
+              [
+                "c",
+                "proj",
+                "v9.8.0"
+              ]
+            ],
+            [
+              "value",
+              [
+                "team",
+                "ui",
+                "1.0.0"
+              ]
+            ],
+            [
+              "value",
+              [
+                "x",
+                "abc-d",
+                "v2.10.11"
+              ]
+            ],
+            [
+              "value",
+              [
+                "demo",
+                "gui",
+                "latest"
+              ]
+            ],
+            [
+              "value",
+              [
+                "team",
+                "ui",
+                "v1.2.4"
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "C04": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "C05": {
+      "located": true,
+      "hidden": 9,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    },
+    "C06": {
+      "located": true,
+      "hidden": 7,
+      "arms": {
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      }
+    }
+  },
+  "summary": {
+    "tasks": 6,
+    "located": 6,
+    "rules": 0,
+    "agent": 2,
+    "direct": [
+      "C02",
+      "C03"
+    ],
+    "agent_only": [
+      "C02",
+      "C03"
+    ],
+    "rules_only": [],
+    "both": [],
+    "neither": [
+      "C01",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "delta_pp": 33.33,
+    "calls": 16,
+    "tokens": 6044,
+    "model_ms": 429106
+  }
+}

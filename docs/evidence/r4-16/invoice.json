@@ -1,0 +1,111 @@
+{
+  "attempts": [
+    {
+      "after": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "",
+        "duration_ms": 1639,
+        "exit": 0,
+        "failed": 0,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "941fb261d9e4740274f446e3c936dd5bfaff0012fa30e7b80a8593abfa8375dd",
+        "modules": {
+          "fees.py": "b101c593f20418a073b63a88fef7d467fac5b2a6449b1f563763dbf74ff236dc",
+          "orders.py": "941fb261d9e4740274f446e3c936dd5bfaff0012fa30e7b80a8593abfa8375dd"
+        },
+        "run": "65714779-b2b2-4a64-9732-cd6992d0d207",
+        "skipped": 0,
+        "suite": "3d9a4c804ad0183a2ba3016766ab02698a1fa04e61055779d8db3fd2370a213b",
+        "total": 2
+      },
+      "before": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "tests/test_invoice.py::test_invoice def test_invoice():\n>       assert invoice(7) == 28\n               ^^^^^^^^^^^^^^^^\nE       AssertionError\n\ntests/test_invoice.py:5: AssertionError",
+        "duration_ms": 1905,
+        "exit": 1,
+        "failed": 2,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "60d546c0e1d4bdac09d66d571826d0c81d134663aa2f6764edb2cfc72d053817",
+        "run": "af45a73b-3684-4114-815e-0fe445b1cd40",
+        "skipped": 0,
+        "suite": "3d9a4c804ad0183a2ba3016766ab02698a1fa04e61055779d8db3fd2370a213b",
+        "total": 2
+      },
+      "calls": 4,
+      "diff": "--- a/fees.py\n+++ b/fees.py\n@@ -1,2 +1,2 @@\n def fee(amount):\n-    return amount * 2\n+    return amount * 3\n--- a/orders.py\n+++ b/orders.py\n@@ -1,4 +1,4 @@\n from fees import fee as cost\n \n def invoice(amount):\n-    return amount - cost(amount)\n+    return amount + cost(amount)\n",
+      "elapsed_ms": 120778,
+      "error": null,
+      "receipt": "7ffbc3d404ad6b1c2af09c9bf08e6fb7342abb93b40cc73f7a33dc6efd1681cb",
+      "summary": {
+        "errors": [
+          "wrong_result"
+        ],
+        "lines": [
+          4
+        ],
+        "probes": 2,
+        "semantic": 2,
+        "status": "public_pass",
+        "tool": "inspect_branch",
+        "trials": [
+          {
+            "failures": 1,
+            "functions": [
+              "A"
+            ],
+            "origin": "model"
+          },
+          {
+            "failures": 0,
+            "functions": [
+              "A",
+              "B"
+            ],
+            "origin": "model"
+          }
+        ],
+        "turns": 3
+      },
+      "tokens": 722
+    }
+  ],
+  "auto": true,
+  "binding": "18099d59ce2694ea2547ba14e0b38a38bee201b8314e29bb77898c4d106bc0b1",
+  "citation": {
+    "end": 4,
+    "function_start": 3,
+    "path": "orders.py",
+    "revision": "53edebb566bc161fec5b97dd4816567f244cbb33",
+    "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+    "start": 3,
+    "symbol": "invoice"
+  },
+  "id": "0318b05c3ddc43b399f1f9a23f127f32",
+  "issue": "Invoice total is negative. The invoice should add the fee to the original amount, and the fee itself should be three times the amount instead of double. Correct both calculations.",
+  "linked": true,
+  "model": "q8",
+  "repo": "17c99519aaec2a9459aeeaf9cbc1a7a74ea2c21a6973058e7fabeeb9e09a2997",
+  "revision": "53edebb566bc161fec5b97dd4816567f244cbb33",
+  "round": 1,
+  "sites": {
+    "A": {
+      "end": 4,
+      "function_start": 3,
+      "path": "orders.py",
+      "revision": "53edebb566bc161fec5b97dd4816567f244cbb33",
+      "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+      "start": 3,
+      "symbol": "invoice"
+    },
+    "B": {
+      "end": 2,
+      "function_start": 1,
+      "path": "fees.py",
+      "revision": "53edebb566bc161fec5b97dd4816567f244cbb33",
+      "sha256": "425e79dda123f2441b0b2f0477b0f96ee6daf2cb84f3b92a9e349f831c169866",
+      "start": 1,
+      "symbol": "fee"
+    }
+  },
+  "status": "passed"
+}

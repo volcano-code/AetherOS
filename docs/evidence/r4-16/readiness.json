@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "session": {
+    "arm": "q8",
+    "session_sha256": "44a13b97c6f8ebfcf91f27a9bee251d592082cb3abb4e36d3606904df250f2d4",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "turn": {
+    "request_sha256": "43b75750bb1851aa0c57101d716806d5078b8549bbbba6a90cde186cb02b73b5",
+    "elapsed_ms": 18773,
+    "elapsed_ns": 18772822809,
+    "version": "0.13.4",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "finish": "stop",
+    "response": "{\n  \"value\": \"9\"\n}",
+    "usage": {
+      "prompt_tokens": 37,
+      "completion_tokens": 11,
+      "total_tokens": 48
+    },
+    "sha256": "5cf01878b45ebfabd6f12e74fddb1e3befa8715a942c6208cf472eb10dbbcc46"
+  }
+}

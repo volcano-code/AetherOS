@@ -244,3 +244,26 @@ class ReviewTests(TestCase):
             self.assertIn(b"+ cost", files["orders.py"])
             self.assertIn(b"* 3", files["fees.py"])
             self.assertEqual((self.path / "fees.py").read_bytes(), FILES["fees.py"])
+
+
+class GradingTests(TestCase):
+    def test_wrong_target_and_wrong_hidden_value_both_fail(self):
+        from aetheros.history import sixteen_score as scoring
+
+        task = dict(id="C01", path="target.py", parent="a" * 40, symbol="parse", lines=[4, 4])
+        ctrl = dict(hidden=[0], after=[["value", 3]])
+        cite = dict(revision=task["parent"], path="other.py", symbol="parse", start=4)
+        audit = dict(
+            location=dict(choice=0, probes=[dict(sites=dict(A=cite))]),
+            arms=dict(
+                agent=dict(status="public_pass", selected=0, attempts=[dict(origin="model")])
+            ),
+        )
+        with mock.patch.object(scoring, "observe", return_value=[["value", 4]]) as hidden:
+            wrong = scoring.grade(task, ctrl, audit, {"agent": "candidate"})
+            self.assertEqual(wrong["arms"]["agent"]["status"], "wrong_location")
+            hidden.assert_not_called()
+            cite["path"] = task["path"]
+            missed = scoring.grade(task, ctrl, audit, {"agent": "candidate"})
+            self.assertEqual(missed["arms"]["agent"]["status"], "hidden_failed")
+            hidden.assert_called_once()
