@@ -1,0 +1,232 @@
+{
+  "name": "checkout",
+  "revision": "083ee276ad5ddc854d07a8db4eb2fa2dd0d6c9af",
+  "files": {
+    "inventory.py": "def add_units(current, extra):\n    return current - extra\n",
+    "tests/test_inventory.py": "from inventory import add_units\n\ndef test_stock():\n    assert add_units(3, 2) == 5\n\ndef test_zero():\n    assert add_units(4, 0) == 4\n"
+  },
+  "sample": [
+    {
+      "attempts": [
+        {
+          "after": {
+            "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "detail": "",
+            "duration_ms": 2513,
+            "exit": 0,
+            "failed": 0,
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "module": "712a1cfcf193323ac408c085b37d4ed728098e1b0d60768fe52d0e252b9f1355",
+            "run": "8060fd12-e207-44a9-a394-b84eee4c1175",
+            "skipped": 0,
+            "suite": "deb280cea95ad1f6922786de2d9337e704e58fdfb3f2b0d65b5ae27ef9e018a4",
+            "total": 2
+          },
+          "before": {
+            "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "detail": "tests/test_inventory.py::test_stock def test_stock():\n>       assert add_units(3, 2) == 5\n               ^^^^^^^^^^^^^^^^^^^^\nE       AssertionError\n\ntests/test_inventory.py:4: AssertionError",
+            "duration_ms": 3462,
+            "exit": 1,
+            "failed": 1,
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "module": "0743b95dd9d551171101a2dac8564a1bbe6d7228592268ef6c7ba782fc969f4c",
+            "run": "a0e79d58-7b4d-4681-859a-9ce266083afe",
+            "skipped": 0,
+            "suite": "deb280cea95ad1f6922786de2d9337e704e58fdfb3f2b0d65b5ae27ef9e018a4",
+            "total": 2
+          },
+          "calls": 2,
+          "diff": "--- a/inventory.py\n+++ b/inventory.py\n@@ -1,2 +1,2 @@\n def add_units(current, extra):\n-    return current - extra\n+    return current + extra\n",
+          "edits": [
+            {
+              "at": "2",
+              "new": "    return current + extra"
+            }
+          ],
+          "elapsed_ms": 53694,
+          "error": null,
+          "proofs": [
+            [
+              {
+                "args_sha256": "9083abc0a065b7f5d56b112b0d0a9fee1c2cc856e168eed6e0c4b9f1468a1804",
+                "receipt": {
+                  "action_sha256": "sha256:f29d9cdc340b6dd11f69b309252cc1244efc0494524102a172f3095cc09d2b87",
+                  "effect_id": "f083ca43-a0ec-48e6-80cf-8372d57765e2",
+                  "elapsed_ns": 79315653
+                },
+                "result_sha256": "c40942ce5dd595ef89f9e77d48f495f17070eb7e9e992f0efc4c6cc1fa1a681c",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "940963bf9d02557cbfafa81c127efd792a7171b556530a917a76e28a4d035349",
+                "receipt": {
+                  "action_sha256": "sha256:773ac75010ffb061d92c15035aa18b183ebadf2331ef15235005b0c51e760571",
+                  "effect_id": "d64332b6-1482-468e-83d5-3d5c2844b2d7",
+                  "elapsed_ns": 2639246
+                },
+                "result_sha256": "c40942ce5dd595ef89f9e77d48f495f17070eb7e9e992f0efc4c6cc1fa1a681c",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "3548b1ff84d8776501421bde2fde76f5377b08502663732c0cec55649ced11ed",
+          "tokens": 154,
+          "turn": {
+            "elapsed_ms": 53694,
+            "elapsed_ns": 53526886363,
+            "finish": "stop",
+            "model": "edba8017331d15236e57480eb45406c0d721db77a4cdcf234df500fc2ad3960c",
+            "request_sha256": "d297a3f4815dc1fab30f451dc93114d23b430f05dc6716b84e07da357375e882",
+            "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"    return current + extra\"}]}",
+            "sha256": "3548b1ff84d8776501421bde2fde76f5377b08502663732c0cec55649ced11ed",
+            "usage": {
+              "completion_tokens": 18,
+              "prompt_tokens": 136,
+              "total_tokens": 154
+            },
+            "version": "0.13.4"
+          }
+        }
+      ],
+      "binding": "664f455cc23eb34b673a9cdbc2b425a254f0850f8c8349da9157066287e73fb7",
+      "citation": {
+        "end": 2,
+        "function_start": 1,
+        "path": "inventory.py",
+        "revision": "083ee276ad5ddc854d07a8db4eb2fa2dd0d6c9af",
+        "sha256": "fbd58f1990e00c5c053ae9b211149fe9973069c8b1fcd64b87c4c2b3ace00591",
+        "start": 1,
+        "symbol": "add_units"
+      },
+      "id": "c5d680ae508b4b8682f47199ae2e0705",
+      "issue": "The inventory function add_units subtracts deliveries. Add the extra units to current stock and return their sum.",
+      "model": "r32",
+      "repo": "8dfd58b48b1c31f11a0791c19717d9ae9340ae6e83e3d5ce95a072f33a0b9a52",
+      "revision": "083ee276ad5ddc854d07a8db4eb2fa2dd0d6c9af",
+      "round": 1,
+      "status": "passed"
+    },
+    {
+      "attempts": [
+        {
+          "after": {
+            "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "detail": "",
+            "duration_ms": 2043,
+            "exit": 0,
+            "failed": 0,
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "module": "712a1cfcf193323ac408c085b37d4ed728098e1b0d60768fe52d0e252b9f1355",
+            "run": "64c97c9d-4432-42a3-9e86-6f36e178922e",
+            "skipped": 0,
+            "suite": "deb280cea95ad1f6922786de2d9337e704e58fdfb3f2b0d65b5ae27ef9e018a4",
+            "total": 2
+          },
+          "before": {
+            "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+            "detail": "tests/test_inventory.py::test_stock def test_stock():\n>       assert add_units(3, 2) == 5\n               ^^^^^^^^^^^^^^^^^^^^\nE       AssertionError\n\ntests/test_inventory.py:4: AssertionError",
+            "duration_ms": 2006,
+            "exit": 1,
+            "failed": 1,
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "module": "0743b95dd9d551171101a2dac8564a1bbe6d7228592268ef6c7ba782fc969f4c",
+            "run": "55b871e4-43c3-4d9b-91f5-e34c3db26a1b",
+            "skipped": 0,
+            "suite": "deb280cea95ad1f6922786de2d9337e704e58fdfb3f2b0d65b5ae27ef9e018a4",
+            "total": 2
+          },
+          "calls": 2,
+          "diff": "--- a/inventory.py\n+++ b/inventory.py\n@@ -1,2 +1,2 @@\n def add_units(current, extra):\n-    return current - extra\n+    return current + extra\n",
+          "edits": [
+            {
+              "at": "2",
+              "new": "    return current + extra"
+            }
+          ],
+          "elapsed_ms": 12452,
+          "error": null,
+          "proofs": [
+            [
+              {
+                "args_sha256": "9083abc0a065b7f5d56b112b0d0a9fee1c2cc856e168eed6e0c4b9f1468a1804",
+                "receipt": {
+                  "action_sha256": "sha256:65357e18049b4cba19c9ee012b0e1414b044cd265b7bcc07e42f40b31ee74b80",
+                  "effect_id": "1c4c8d0f-b01d-4641-b333-c67389dc20d8",
+                  "elapsed_ns": 46194039
+                },
+                "result_sha256": "c40942ce5dd595ef89f9e77d48f495f17070eb7e9e992f0efc4c6cc1fa1a681c",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "940963bf9d02557cbfafa81c127efd792a7171b556530a917a76e28a4d035349",
+                "receipt": {
+                  "action_sha256": "sha256:ab6dc3e73adcdce488c6917ec7b7bd91d762699a6f136becc7b680cfcc69c843",
+                  "effect_id": "4b5ba32a-bb87-467a-abe8-b5681e020097",
+                  "elapsed_ns": 3606275
+                },
+                "result_sha256": "c40942ce5dd595ef89f9e77d48f495f17070eb7e9e992f0efc4c6cc1fa1a681c",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "c4ed2a688866b05a5d980af53c9d1c9067a252f7043e1aa113670b38b209f7d2",
+          "tokens": 168,
+          "turn": {
+            "elapsed_ms": 12452,
+            "elapsed_ns": 12444141211,
+            "finish": "stop",
+            "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "request_sha256": "51b421f39bd53f77fe0c94575b70886a15c1e2ce5670a3a58e1cba879dcc348d",
+            "response": "{\"edits\":[{\"at\":\"2\",\"new\":\"    return current + extra\"}]}",
+            "sha256": "c4ed2a688866b05a5d980af53c9d1c9067a252f7043e1aa113670b38b209f7d2",
+            "usage": {
+              "completion_tokens": 18,
+              "prompt_tokens": 150,
+              "total_tokens": 168
+            },
+            "version": "0.13.4"
+          }
+        }
+      ],
+      "binding": "d1b3523aeefefa576f3eb4db40daf0f05e262f85d963019e9d7d46564461ed73",
+      "citation": {
+        "end": 2,
+        "function_start": 1,
+        "path": "inventory.py",
+        "revision": "083ee276ad5ddc854d07a8db4eb2fa2dd0d6c9af",
+        "sha256": "fbd58f1990e00c5c053ae9b211149fe9973069c8b1fcd64b87c4c2b3ace00591",
+        "start": 1,
+        "symbol": "add_units"
+      },
+      "id": "ee8f1711d53d4050900331e0cf0dcd8c",
+      "issue": "The inventory function add_units subtracts deliveries. Add the extra units to current stock and return their sum.",
+      "model": "q8",
+      "repo": "8dfd58b48b1c31f11a0791c19717d9ae9340ae6e83e3d5ce95a072f33a0b9a52",
+      "revision": "083ee276ad5ddc854d07a8db4eb2fa2dd0d6c9af",
+      "round": 1,
+      "status": "passed"
+    }
+  ],
+  "humanize": {
+    "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+    "symbol": "fractional",
+    "model": "q8",
+    "status": "invalid",
+    "attempts": [
+      {
+        "tokens": 966,
+        "elapsed_ms": 81809,
+        "mcp": 6,
+        "error": "invalid_code",
+        "receipt": "790126e6af8eecf45361c8f5f40888caf293513ab45ffa8c801e0aa88f029d4c"
+      },
+      {
+        "tokens": 1055,
+        "elapsed_ms": 97859,
+        "mcp": 6,
+        "error": "invalid_code",
+        "receipt": "64880cb4b86703b6446f7d90edca336f7115b44e037d429a684ed290a6458507"
+      }
+    ]
+  }
+}

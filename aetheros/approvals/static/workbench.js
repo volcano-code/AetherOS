@@ -281,10 +281,11 @@
     if (root.hidden) return;
     document.querySelector(".mode").textContent = root.dataset.previous;
     $("show-repair-runs").setAttribute("aria-pressed", "false");
+    $("show-projects").setAttribute("aria-pressed", "false");
     root.hidden = true;
     root.replaceChildren();
   }
-  async function openReplay() {
+  async function openReplay(projects = false) {
     if (busy || !token) return;
     const root = $("repair-runs"), identity = session;
     const mode = document.querySelector(".mode");
@@ -297,14 +298,22 @@
     clearDetail();
     renderList();
     $("intake").hidden = $("loading").hidden = true;
-    $("show-repair-runs").setAttribute("aria-pressed", "true");
-    history.replaceState(null, "", "#repair-runs");
-    mode.textContent = "跨仓修复";
+    $("show-repair-runs").setAttribute("aria-pressed", String(!projects));
+    $("show-projects").setAttribute("aria-pressed", String(projects));
+    history.replaceState(null, "", projects ? "#projects" : "#repair-runs");
+    mode.textContent = projects ? "本地仓库" : "跨仓修复";
+    root.setAttribute("aria-label", projects ? "本地仓库修复" : "跨仓修复复盘");
     const loading = el("p", "", "正在核对离线记录…");
     loading.setAttribute("role", "status");
     root.hidden = false;
     root.replaceChildren(loading);
     try {
+      if (projects) {
+        const [data, view] = await Promise.all([api("projects"), import("/projects.js")]);
+        if (identity !== session || !loading.isConnected) return;
+        return view.render(root, data, {el, fold, diff, errorMessage,
+          request: body => api("projects", body), benchmark: () => api("projects/benchmark")});
+      }
       const [data, view] = await Promise.all([api("repair-runs"), import("/repair-runs.js")]);
       if (identity !== session || !loading.isConnected) return;
       view.render(root, data, {
@@ -314,7 +323,7 @@
     } catch (error) {
       if (identity !== session || !loading.isConnected) return;
       if (error.status === 401) return errorMessage(error);
-      loading.textContent = "无法核验本地复盘记录。请检查版本和安装包后重新打开。";
+      loading.textContent = projects ? "无法读取本地仓库，请检查主机配置或当前身份。" : "无法核验本地复盘记录。请检查版本和安装包后重新打开。";
     }
   }
   function renderList() {
@@ -323,7 +332,7 @@
     listKey = key;
     const list = $("task-list");
     list.replaceChildren();
-    if (!workflows.length) list.append(el("p", "empty", "创建任务后，可在这里查看进度。"));
+    if (!workflows.length) list.append(el("p", "empty", "暂无样例任务。仓库任务请在「本地仓库修复」中查看。"));
     for (const t of workflows) {
       const b = el("button", "entry");
       b.type = "button";
@@ -701,6 +710,7 @@
         updateIssue();
       }
       if (initial && location.hash === "#repair-runs") return openReplay();
+      if (initial && location.hash === "#projects") return openReplay(true);
       if (initial || (!selected && $("intake").hidden && $("repair-runs").hidden)) {
         const saved = workflows.find(t => "#task-" + t.id === location.hash);
         selectTask(saved?.id || workflows[0]?.id || "");
@@ -780,7 +790,8 @@
       }
     }
   };
-  $("show-repair-runs").onclick = openReplay;
+  $("show-repair-runs").onclick = () => openReplay();
+  $("show-projects").onclick = () => openReplay(true);
   $("new-task").onclick = () => {
     refreshId++;
     polling = false;

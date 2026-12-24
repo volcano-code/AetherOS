@@ -39,6 +39,12 @@ class HostCommands(unittest.TestCase):
         self.invoke("init", *self.args, "--token-file", str(self.secret), expected=1)
         self.assertEqual(self.secret.read_text().strip(), token)
 
+    def test_project_snapshots_forwarded_to_supervisor(self):
+        specs = ["/repo with space", "/another::" + "a"*40]
+        with patch.object(cli, "supervise") as session:
+            self.invoke("demo", *self.args, "--repository", specs[0], "--repository", specs[1])
+        self.assertEqual(session.call_args.args[3:], (None, specs))
+
     def test_feedback_directory_is_forwarded_only_when_explicitly_requested(self):
         root = self.folder / "offline repos"
         with patch.object(cli, "supervise") as session:

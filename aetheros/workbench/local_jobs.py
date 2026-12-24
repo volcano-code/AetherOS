@@ -1,0 +1,206 @@
+"""Single-operator, opt-in Git repair. Every costly action has a durable reservation."""
+from copy import deepcopy
+import json
+import re
+from threading import Lock, Thread
+
+from aetheros.approvals import ApprovalError
+from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, canonical_json
+from . import local_execution as engine
+from .local_repository import Repository, fingerprint
+
+STREAM = "workbench:local-repository:v1"
+RUNNING = {"generating", "testing"}
+
+
+def fields(body, *keys):
+    if (type(body) is not dict or set(body) != set(keys)
+            or any(type(x) is not str or not x.strip() for x in body.values())):
+        raise ApprovalError("invalid_project_request", 400)
+
+
+def public(job):
+    result = deepcopy(job)
+    for attempt in result["attempts"]:
+        attempt.pop("edits", None)
+        attempt.pop("proofs", None)
+        attempt.pop("turn", None)
+    result.pop("feedback", None)
+    return result
+
+
+class LocalJobs:
+    def __init__(self, queue, specs):
+        self.queue = queue
+        self.lock = Lock()
+        self.active = None
+        self.repos = {}
+        for spec in specs:
+            repo = Repository.open(spec)
+            self.repos[repo.key] = repo
+        if not 1 <= len(self.repos) <= 8:
+            raise ValueError("choose 1–8 distinct local repositories")
+        self.models = engine.models()
+
+    def _guard(self, who):
+        self.queue.credentials.guard(who)
+        if who.owner_id != "demo:operator":
+            raise ApprovalError("forbidden", 403)
+
+    def history(self):
+        jobs = {}
+        events = self.queue.store.verify_stream(STREAM)
+        for event in events:
+            job = json.loads(canonical_json(event.payload))
+            jobs[job["id"]] = job
+        return jobs, events[-1].event_hash if events else GENESIS_HASH
+
+    def snapshot(self, who):
+        self._guard(who)
+        with self.lock:
+            jobs, _ = self.history()
+            visible = []
+            for key in reversed(jobs):
+                job = jobs[key]
+                if job["repo"] not in self.repos:
+                    continue
+                item = public(job)
+                if item["status"] in RUNNING and key != self.active:
+                    item["status"] = "interrupted"
+                visible.append(item)
+                if len(visible) == 20:
+                    break
+            return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
+                        models=self.models, jobs=visible, busy=self.active is not None)
+
+    def _search(self, body):
+        repo = self.repos.get(body["repo"])
+        issue = body["issue"].strip()
+        if (not repo or re.search(r"[\x00-\x09\x0b-\x1f\x7f\ud800-\udfff]", issue)
+                or len(issue.encode()) > 1200):
+            raise ApprovalError("invalid_project_issue", 400)
+        hits = repo.search(issue)
+        return repo, issue, hits
+
+    def submit(self, who, body):
+        self._guard(who)
+        if type(body) is not dict:
+            raise ApprovalError("invalid_project_request", 400)
+        action = body.get("action")
+        if action == "search":
+            fields(body, "action", "repo", "issue")
+            repo, issue, hits = self._search(body)
+            return dict(hits=[dict(c, code=repo.excerpt(c), choice=fingerprint([repo.key, issue, c]))
+                              for c in hits])
+        with self.lock:
+            jobs, head = self.history()
+            if action == "generate":
+                fields(body, "action", "repo", "issue", "model", "choice", "id")
+                repo, issue, hits = self._search(body)
+                chosen = next((c for c in hits if fingerprint([repo.key, issue, c]) == body["choice"]), None)
+                if (not chosen or not re.fullmatch("[a-f0-9]{32}", body["id"])
+                        or body["model"] not in {m["id"] for m in self.models if m["ready"]}):
+                    raise ApprovalError("invalid_project_choice", 400)
+                if body["id"] in jobs:
+                    raise ApprovalError("duplicate_request", 409)
+                job = dict(id=body["id"], repo=repo.key, revision=repo.revision, issue=issue, citation=chosen,
+                           model=body["model"], attempts=[], round=1, status="generating")
+            else:
+                fields(body, "action", "id", "binding")
+                job = jobs.get(body["id"])
+                if (not job or job["repo"] not in self.repos or job.get("binding") != body["binding"]
+                        or job["status"] not in {"review", "failed", "invalid"}):
+                    raise ApprovalError("stale_project_review", 409)
+                if action == "reject":
+                    job["status"] = "denied"
+                elif action == "test" and job["status"] == "review" and self.repos[job["repo"]].tests:
+                    self._candidate(job)
+                    job["status"] = "testing"
+                elif action == "correct" and job["status"] in {"failed", "invalid"} and job["round"] == 1:
+                    last = job["attempts"][-1]
+                    job.update(status="generating", round=2,
+                               feedback=dict(error=last["error"], previous=str(last["edits"])[:340],
+                                             test=last.get("after", {}).get("detail", "")[:380]))
+                else:
+                    raise ApprovalError("invalid_project_decision", 409)
+            if self.active is not None:
+                raise ApprovalError("project_busy", 409)
+            try:
+                self.queue._command(who, [EventAppend(STREAM, "project."+action, who.owner_id, job)],
+                                    {STREAM: head})
+            except ConcurrentAppendError:
+                raise ApprovalError("project_busy", 409) from None
+            if job["status"] in RUNNING:
+                self.active = job["id"]
+                worker = Thread(target=self._work, args=(who, deepcopy(job)), name="project-worker", daemon=False)
+                try:
+                    worker.start()
+                except RuntimeError:
+                    self.active = None
+                    raise ApprovalError("project_start_failed", 503) from None
+            return public(job)
+
+    def _candidate(self, job):
+        repo = self.repos[job["repo"]]
+        last = job["attempts"][-1]
+        module, diff = engine.render(repo, job["citation"], last["edits"])
+        if last["diff"] != diff or job["binding"] != engine.binding(repo, job, module, diff):
+            raise ApprovalError("project_candidate_changed", 409)
+        return module
+
+    def _generate(self, job, repo):
+        attempt = engine.propose(repo, job)
+        turn = attempt["turn"]
+        attempt.update(tokens=turn["usage"]["total_tokens"], elapsed_ms=turn["elapsed_ms"],
+                       calls=sum(len(p) for p in attempt["proofs"]), receipt=turn["sha256"])
+        job["attempts"].append(attempt)
+        if not attempt["error"]:
+            try:
+                module, diff = engine.render(repo, job["citation"], attempt["edits"])
+            except ValueError as exc:
+                attempt["error"] = str(exc)[:80]
+            else:
+                if any(a.get("diff") == diff for a in job["attempts"][:-1]):
+                    attempt["error"] = "duplicate"
+                else:
+                    attempt["diff"] = diff
+                    job.update(binding=engine.binding(repo, job, module, diff), status="review")
+                    return
+        job.update(status="invalid", binding=fingerprint([job["id"], job["round"], turn["sha256"]]))
+
+    def _test(self, who, job, repo):
+        last = job["attempts"][-1]
+        module = self._candidate(job)
+        path = job["citation"]["path"]
+        before = last["before"] = engine.run_tests(repo, path, repo.files[path])
+        self._guard(who)
+        after = last["after"] = engine.run_tests(repo, path, module)
+        if (before["suite"] != after["suite"] or before["total"] != after["total"]
+                or before["skipped"] != after["skipped"] or before["run"] == after["run"]):
+            job["status"] = "inconclusive"
+        elif after["failed"]:
+            last["error"] = "test_failed"
+            job["status"] = "failed"
+        else:
+            job["status"] = "passed" if before["failed"] else "unreproduced"
+
+    def _work(self, who, job):
+        try:
+            self._guard(who)
+            repo = self.repos[job["repo"]]
+            if job["status"] == "generating":
+                self._generate(job, repo)
+            else:
+                self._test(who, job, repo)
+        except Exception:
+            job["status"] = "unconfirmed"
+        finally:
+            with self.lock:
+                try:
+                    jobs, head = self.history()
+                    if jobs[job["id"]]["status"] in RUNNING:
+                        self.queue.store.append(stream_id=STREAM, event_type="project.settled",
+                                                actor_id="project-worker", payload=job,
+                                                expected_previous_hash=head)
+                finally:
+                    self.active = None

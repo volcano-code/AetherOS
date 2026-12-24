@@ -6,6 +6,7 @@
   <title>AetherOS · 修复工作台</title>
   <link rel="stylesheet" href="/workbench.css">
   <link rel="stylesheet" href="/repair-runs.css">
+  <link rel="stylesheet" href="/projects.css">
   <script src="/workbench.js" defer></script>
 </head>
 <body>
@@ -98,8 +99,9 @@
         </button>
       </div>
       <button id="new-task" class="primary" type="button"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>新建修复任务</button>
+      <button id="show-projects" type="button" aria-controls="repair-runs" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg>本地仓库修复</button>
       <button id="show-repair-runs" type="button" aria-controls="repair-runs" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg>跨仓修复复盘</button>
-      <nav id="task-list" aria-label="我的任务"></nav>
+      <nav id="task-list" aria-label="样例任务"></nav>
     </aside>
     <div id="content">
       <section id="intake" hidden>

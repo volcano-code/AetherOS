@@ -32,6 +32,8 @@ _ASSETS = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
 _WORKBENCH_ASSETS = {
+    "/projects.js": ("projects.js", "text/javascript; charset=utf-8"),
+    "/projects.css": ("projects.css", "text/css; charset=utf-8"),
     "/": ("workbench.html", "text/html; charset=utf-8"),
     "/repair-runs.js": ("repair-runs.js", "text/javascript; charset=utf-8"),
     "/repair-runs.css": ("repair-runs.css", "text/css; charset=utf-8"),
@@ -68,7 +70,7 @@ class ApprovalWebApp:
     """Serve authenticated decisions and optional host-configured task intake."""
 
     def __init__(self, inbox, *, origin: str, allow_loopback_http: bool = False,
-                 workflows=None, repair_live=None):
+                 workflows=None, repair_live=None, projects=None):
         if type(origin) is not str or not origin.isascii():
             raise ValueError("origin must be an exact ASCII HTTP(S) origin")
         try:
@@ -95,6 +97,9 @@ class ApprovalWebApp:
             raise ValueError("workflows and reviews must share credentials")
         self.workflows = workflows
         self.repair_live = repair_live
+        if projects is not None and (workflows is None or projects.queue is not workflows):
+            raise ValueError("projects must use the authenticated queue")
+        self.projects = projects
         self._assets = _WORKBENCH_ASSETS if workflows is not None else _ASSETS
         self.inbox = inbox
         self.origin = origin
@@ -279,6 +284,25 @@ class ApprovalWebApp:
                 "owner_id": principal.owner_id, "credential_id": principal.credential_id,
                 "expires_at": principal.expires_at.isoformat(),
             }
+        elif self.workflows is not None and path == "/api/projects/benchmark" and method == "GET":
+            from aetheros.history.eleven_recount import checked
+            try:
+                _, _, report = await asyncio.to_thread(checked)
+            except (ValueError, OSError, KeyError):
+                raise ApprovalError("benchmark_unavailable", 503) from None
+            value = {"summary": report["summary"], "rows": report["rows"]}
+            await asyncio.to_thread(self.inbox.credentials.guard, principal)
+        elif self.workflows is not None and path == "/api/projects":
+            if self.projects is None:
+                if method != "GET":
+                    raise ApprovalError("projects_disabled", 403)
+                value = {"enabled": False}
+            elif method == "GET":
+                value = await asyncio.to_thread(self.projects.snapshot, principal)
+            else:
+                data = await self._json_body(headers, receive)
+                value = await asyncio.to_thread(self.projects.submit, principal, data)
+            await asyncio.to_thread(self.inbox.credentials.guard, principal)
         elif self.workflows is not None and path == "/api/repair-live":
             value = await self._live_repair(principal, method, headers, receive)
             await asyncio.to_thread(self.inbox.credentials.guard, principal)

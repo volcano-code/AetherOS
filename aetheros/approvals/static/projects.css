@@ -1,0 +1,40 @@
+#show-projects {width:100%; margin:0 0 8px; background:white; color:var(--blue)}
+#show-projects[aria-pressed=true] {background:#142e53; border-color:#142e53; color:white}
+#show-projects:hover {border-color:#2857c3}
+#show-projects + #show-repair-runs {margin-top:0}
+.projects {min-width:0; color:var(--ink)}
+.projects[inert] {cursor:progress}
+.projects .project-tabs {display:flex; gap:24px; border-bottom:1px solid var(--line); margin:16px 0 24px}
+.projects .project-tabs button {border:0; color:var(--muted); border-radius:0; padding:12px 0; border-bottom:3px solid transparent}
+.projects .project-tabs button[aria-pressed=true] {color:var(--blue); border-color:var(--blue)}
+.project-layout {display:grid; grid-template-columns:minmax(0,1fr) clamp(215px,21vw,300px); gap:clamp(24px,3vw,48px); margin-top:24px; align-items:start}
+.project-options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.project-options > div,.project-layout > div {min-width:0}
+.project-meta {font-size:13px; margin:6px 0 20px}
+.project-notice:not(:empty) {color:#843b19; background:#fff6e9; padding:10px; margin-bottom:16px}
+.project-field textarea {width:100%; padding:14px; min-height:120px; resize:vertical; font:inherit; border:1px solid #bccbdd; border-radius:7px; color:inherit; margin-bottom:10px}
+.project-field textarea::placeholder {color:#596c84}
+.project-guide {padding:0 0 12px 24px; border-left:1px solid var(--line); display:grid; gap:12px; grid-template-columns:minmax(0,1fr)}
+.project-guide h3 {margin-top:10px}
+.project-guide p {font-size:14px}
+.projects code {font-size:13px; color:#26496b; overflow-wrap:anywhere}
+.project-state {color:#086453; padding:4px 12px; background:#e6f6f2; border-radius:5px}
+.project-path {display:block; margin-top:12px}
+.projects .source {color:#e3efff; background:#142744; padding:16px; margin:12px 0 16px; max-height:360px; overflow:auto; border-radius:6px; font-size:13px; white-space:pre; tab-size:4}
+.project-results:not(:empty) {margin-top:24px}
+.project-attempt {margin:12px 0}
+.projects details {margin-top:12px; padding:10px 0; border-top:1px solid var(--line); font-size:14px}
+.projects details summary {color:#36577e; margin-bottom:5px}
+.projects .project-row,.project-score {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,27%) minmax(0,21%); align-items:center; width:100%; text-align:left; padding:16px 8px; border:0; border-bottom:1px solid var(--line); border-radius:0; gap:16px}
+.project-row p {margin-top:6px; font-weight:400}
+.project-score b {color:#086453; font:600 22px/1.4 monospace}
+.project-score span {font-size:14px}
+@media(min-width:821px) {#task-list {max-height:calc(100vh - var(--top) - 276px)}}
+@media(max-width:1140px) {.project-layout {grid-template-columns:minmax(0,1fr)} .project-guide {border:0; border-top:1px solid var(--line); padding:18px 0}}
+@media(max-width:820px) {#show-projects {grid-column:1/-1; margin:0}}
+@media(max-width:620px) {
+  .project-options,.projects .project-row,.project-score {grid-template-columns:minmax(0,1fr); gap:6px}
+  .projects .project-tabs {gap:14px; justify-content:space-between}
+  .projects .project-tabs button {font-size:13px}
+  .project-composer > button,.project-results button {width:100%}
+}

@@ -1,0 +1,230 @@
+// The workbench owns the session. Never cache a credential or repository in the browser.
+const states = {
+  generating:"正在取证与生成补丁", testing:"正在测试原版与候选", review:"等待审核",
+  denied:"已拒绝", invalid:"编辑未通过校验", failed:"测试未通过", passed:"仓库测试通过",
+  unconfirmed:"结果未确认", unreproduced:"原版也已通过", inconclusive:"用例集合发生变化",
+  interrupted:"上次执行中断"
+};
+const models = {q8:"Qwen3 8B", r32:"DeepSeek-R1 32B"};
+const errors = {invalid_code:"替换中包含不允许的代码格式", unknown_name:"使用了未定义的名称",
+  line_range:"替换行号超出可编辑范围", protected_effect:"改变了受保护的操作",
+  output_truncated:"回答超出长度限制", test_failed:"仍有失败用例", duplicate:"与上一轮补丁相同",
+  compile_error:"无法编译修改后的模块", unchanged:"修改未改变语法树"};
+
+export function render(root, data, {el, fold, diff, request, benchmark, errorMessage}) {
+  const panel = el("div", "projects"), view = el("div"), tabs = el("div","project-tabs");
+  const status = el("p","project-notice");
+  status.setAttribute("role","status");
+  root.replaceChildren(panel);
+  panel.append(el("h1","","本地仓库修复"), tabs, status, view);
+  let version = 0, busy = false, timer;
+  const repositories = new Map((data.repositories || []).map(r => [r.id,r]));
+  const button = (label, action, cls="") => {
+    const b = el("button",cls,label);
+    b.type="button";
+    b.onclick=action;
+    return b;
+  };
+  const box = (cls,...children) => {
+    const div=el("div",cls);
+    div.append(...children);
+    return div;
+  };
+  const label = (text, field, id) => {
+    const name=el("label","",text);
+    field.id=id;
+    name.htmlFor=id;
+    return box("project-field",name,field);
+  };
+  function reset(index) {
+    clearTimeout(timer);
+    version++;
+    status.textContent="";
+    view.replaceChildren();
+    Array.from(tabs.children).forEach((item,i)=>item.setAttribute("aria-pressed",String(i===index)));
+  }
+  async function load(operation, done, write=false) {
+    if (busy || !panel.isConnected) return;
+    const v=version;
+    busy=true;
+    panel.inert=true;
+    try {
+      const value=await operation();
+      if (v===version && panel.isConnected) done(value);
+    } catch (error) {
+      if (!panel.isConnected || v!==version) return;
+      if (error.status===401) errorMessage(error);
+      else status.textContent = error.status===409 ? "任务状态已变化，请到修复记录核对结果。" :
+        error.status===400 ? "请核对仓库、模型和问题描述，描述上限为 1,200 字节。" :
+        write ? "请求结果待核实，请打开修复记录，勿重复提交。" : "读取失败，请检查服务与本地证据文件。";
+    } finally {
+      busy=false;
+      panel.inert=false;
+    }
+  }
+  function refresh(next) {
+    return load(()=>request(), value=>{data=value; next();});
+  }
+  function action(body) {
+    load(()=>request(body), job=>{
+      reset(1);
+      view.append(el("p","","正在读取任务…"));
+      timer=setTimeout(()=>refresh(()=>detail(job.id)),30);
+    },true);
+  }
+  function intake() {
+    reset(0);
+    if (!data.enabled) {
+      view.append(el("h2","","尚未授权本地仓库"),
+        el("p","","在启动工作台的命令后追加仓库参数，再重新登录。仅选择你信任的 Python 项目。"),
+        el("pre","source","--repository /path/to/project"),
+        el("p","","可以重复指定仓库，或在路径后追加 :: 和完整提交号。模型不会访问云端。"));
+      return;
+    }
+    const repo=el("select"), model=el("select"), issue=el("textarea"), meta=el("p","project-meta");
+    const results=el("div","project-results"), guide=el("div","project-guide");
+    for (const r of repositories.values()) repo.add(new Option(r.name+"  ·  "+r.revision.slice(0,9),r.id));
+    for (const m of data.models) {
+      const option=new Option(models[m.id]+(m.ready?"":" · 缺少本机文件"),m.id);
+      option.disabled=!m.ready;
+      model.add(option);
+    }
+    model.value=data.models.find(m=>m.ready)?.id || "";
+    issue.rows=4;
+    issue.maxLength=1200;
+    issue.placeholder="描述实际行为和预期结果。请包含函数名、文件名或英文关键词。";
+    const budget=el("p","project-meta");
+    function update() {
+      const r=repositories.get(repo.value);
+      meta.textContent=r.files+" 个 Python 文件 · "+r.functions+" 个函数 · "+
+        (r.tests ? r.tests+" 个测试文件（"+r.framework+"）" : "未找到 tests/test_*.py");
+      budget.textContent=model.value ? "单轮最多 224 个输出 token · 断网推理" : "本机暂不可推理，可先定位函数";
+      results.replaceChildren();
+      status.textContent="";
+      guide.replaceChildren(el("h2","","本次快照"), el("strong","",r.name),el("code","",r.revision),
+        el("p","","只读已提交的 Python 文件，不含工作区改动。"),
+        el("h3","","执行范围"),el("p","","一次修改一个函数，支持四处替换。先核对差异，再决定是否在两个断网副本中运行测试。"),
+        el("p","","每次生成单独授权，失败后可再改一次。原仓库保持不变。"));
+    }
+    repo.onchange=model.onchange=issue.oninput=update;
+    update();
+    const search=button("定位相关函数",()=>{
+      const input={repo:repo.value,issue:issue.value.trim()};
+      if (!input.issue) {issue.focus();status.textContent="请先填写问题描述。";return;}
+      load(()=>request({action:"search",...input}),({hits})=>{
+        results.replaceChildren();
+        status.textContent="";
+        if (!hits.length) {
+          results.append(el("p","","没有命中可编辑函数。请补充准确的 Python 标识符，或检查函数是否超过 3,072 字节。"));
+          return;
+        }
+        const picker=el("select"),source=el("pre","source");
+        hits.forEach((hit,i)=>picker.add(new Option(hit.symbol+"  ·  "+hit.path+"  L"+hit.start,String(i))));
+        const preview=()=>{
+          const item=hits[Number(picker.value)];
+          source.textContent=item.code.split("\n").map((line,n)=>String(n+item.start).padStart(4)+"   "+line).join("\n");
+        };
+        picker.onchange=preview;
+        preview();
+        const submit=button("用 "+models[model.value]+" 生成补丁",()=>{
+          action({...input,action:"generate",choice:hits[Number(picker.value)].choice,model:model.value,
+                  id:crypto.randomUUID().replaceAll("-","")});
+        },"primary");
+        if (!model.value || data.busy) {
+          submit.disabled=true;
+          submit.textContent=data.busy?"已有任务执行中":"本机模型未就绪";
+        }
+        results.append(label("候选函数 · "+hits.length,picker,"project-symbol"),source,submit);
+      });
+    },"primary");
+    const form=box("project-composer",
+      box("project-options",box("",label("仓库与提交",repo,"project-repo"),meta),
+        box("",label("本地模型",model,"project-model"),budget)),
+      label("问题描述",issue,"project-issue"),search,results);
+    if (data.busy) status.textContent="已有任务执行中，请在修复记录中查看。";
+    view.append(box("project-layout",form,guide));
+  }
+  function history() {
+    reset(1);
+    if (!data.jobs?.length) view.append(el("p","","还没有仓库修复记录。"));
+    for (const j of data.jobs||[]) {
+      const row=button("",()=>detail(j.id),"project-row");
+      row.append(box("",el("strong","",j.citation.symbol),el("p","",j.issue)),
+        el("code","",repositories.get(j.repo).name+" · "+models[j.model]),el("span","",states[j.status]));
+      view.append(row);
+    }
+    if (data.busy) timer=setTimeout(()=>refresh(history),2500);
+  }
+  function detail(id) {
+    reset(1);
+    const j=data.jobs.find(item=>item.id===id);
+    if (!j) return history();
+    const repo=repositories.get(j.repo), cite=j.citation;
+    const header=box("heading",button("‹ 修复记录",()=>refresh(history)),el("strong","project-state",states[j.status]));
+    const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
+      el("code","project-path",cite.path+" · L"+cite.start+"–"+cite.end));
+    const right=box("project-guide",el("h2","",models[j.model]),el("strong","",repo.name),
+      el("code","",j.revision),el("h3","","第 "+j.round+" 轮"));
+    view.append(header,box("project-layout",left,right));
+    j.attempts.forEach((a,i)=>{
+      const part=box("project-attempt");
+      right.append(el("p","","第 "+(i+1)+" 轮 · MCP "+a.calls+" 次 · "+a.tokens+" token · "+(a.elapsed_ms/1000).toFixed(1)+" 秒"));
+      if (a.error) part.append(el("p","error",(errors[a.error]||"未通过校验")+" · "+a.error));
+      if (a.diff) part.append(diff(a.diff,false));
+      if (a.before && a.after) {
+        const score=t=>(t.total-t.failed)+"/"+t.total;
+        part.append(el("strong","","原版 "+score(a.before)+" → 候选 "+score(a.after)+" · 跳过 "+a.after.skipped));
+        if (a.after.detail || a.before.detail) part.append(fold("测试反馈",el("pre","source",a.after.detail||a.before.detail)));
+      }
+      part.append(fold("模型回执摘要",el("code","",a.receipt)));
+      left.append(i===j.attempts.length-1 ? part : fold("上一轮",part));
+    });
+    const command=(title,op,cls="primary")=>{
+      const b=button(title,()=>action({action:op,id,binding:j.binding}),cls);
+      b.disabled=data.busy;
+      return b;
+    };
+    const last=j.attempts.at(-1);
+    if (["generating","testing"].includes(j.status)) {
+      right.append(el("p","","可以离开此页，稍后从修复记录查看。"));
+      timer=setTimeout(()=>refresh(()=>detail(id)),2200);
+    } else if (j.status==="review") {
+      if (repo.tests) {
+        right.append(el("p","","将分别执行原版与候选的 tests/ 测试。只批准你信任的代码。"),command("批准断网测试","test"));
+      } else right.append(el("p","","缺少 tests/test_*.py，仅可导出未验证的提案。"));
+    } else if (["invalid","failed"].includes(j.status)&&j.round===1) {
+      right.append(command("根据反馈再改一次","correct"));
+    } else if (["unconfirmed","interrupted"].includes(j.status)) {
+      right.append(el("p","","请核对本机模型、测试依赖和容器状态。系统不会自动重放。"));
+    } else if (j.status==="passed") right.append(el("p","","仓库样例通过，尚未独立判题。"));
+    if (["review","invalid","failed"].includes(j.status)) right.append(command("拒绝并结束","reject","danger"));
+    if (j.status==="passed" || (j.status==="review"&&!repo.tests)) {
+      right.append(button(j.status==="passed"?"下载补丁":"下载未验证提案",()=>{
+        const a=el("a");
+        a.download="aetheros-"+j.id+".patch";
+        a.href=URL.createObjectURL(new Blob([last.diff],{type:"text/plain;charset=utf-8"}));
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+      },"primary"));
+    }
+    if (j.binding) right.append(fold("提案绑定摘要",el("code","",j.binding)));
+  }
+  function scores() {
+    reset(2);
+    load(benchmark,({summary,rows})=>{
+      view.append(el("h2","","R4-11 · 10 道开源历史缺陷"),
+        el("p","","两组使用同一批任务。下表列出独立验收结果，不含本地仓库新任务或事后开发回放。"));
+      for (const [id,name] of Object.entries(models)) {
+        const m=summary[id];
+        view.append(box("project-score",el("strong","",name),el("b","",m.passed+" / "+m.tasks),
+          el("span","",m.total_tokens+" token · "+(m.model_ms/1000).toFixed(1)+" 秒")));
+      }
+      rows.slice(0,10).forEach((r,i)=>{
+        const pair=[r,rows[i+10]].map(item=>models[item.arm]+" · "+item.status+" · "+item.total_tokens+" token");
+        view.append(fold(r.case+"  "+r.selected,el("p","",pair.join(" ｜ "))));
+      });
+    });
+  }
+  tabs.append(button("创建任务",()=>refresh(intake)),button("修复记录",()=>refresh(history)),button("双模型评测",scores));
+  intake();
+}

@@ -21,6 +21,11 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-12 · 在工作台修复本地 Git 仓库](docs/evidence/r4-12/README.md) ·
+[浏览器审核截图](docs/evidence/r4-12/review.png) · [离线复验脚本](scripts/aetheros_projects_verify.py)
+
+启动工作台时追加 `--repository /path/to/repo`，登录后选择「本地仓库修复」。选定已提交的 Python 快照与本机模型，输入 Issue 并确认函数，检查差异后可批准原版和候选的断网测试。原工作区保持不变。Qwen3 8B 与 DeepSeek-R1 32B 在同一合成库存样例均从 1/2 到 2/2。humanize 历史快照定位成功，8B 两次编辑均被校验器拦截。以上是工作台联调，不计入 R4-11。
+
 [R4-11 · 同题双模型对照、编辑校验与执行纠错](docs/evidence/r4-11/README.md) ·
 [逐题结果](docs/evidence/r4-11/report.json) · [独立复算](docs/evidence/r4-11/recount.py) ·
 [离线交互报告](scripts/aetheros_eleven_html.py)
