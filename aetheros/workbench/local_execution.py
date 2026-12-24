@@ -6,13 +6,13 @@ from subprocess import TimeoutExpired
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from aetheros.history import eleven_agent, eleven_model, eleven_patch, evidence_read, ten_model
+from aetheros.history import eleven_agent, eleven_model, evidence_read, ten_model
 from aetheros.history.admit_catalog import PYTEST_IMAGE
 from aetheros.history.admit_runner import fingerprint
 from aetheros.history.snapshot import digest
 from aetheros.integrations.hermes.proposal_runtime import AdmissionError, _control
 from aetheros.testing.backend import DockerTestBackend
-from . import anchored
+from . import anchored, return_edit
 
 
 def models():
@@ -87,7 +87,7 @@ def render(repo, cite, edits):
     # The frozen editor expects a src/ prefix. Only change the two generated
     # diff headers back to the real Git path, never rewrite user code.
     path = cite["path"]
-    module, diff, _ = eleven_patch.render(repo.files[path], dict(cite, path="src/"+path), edits)
+    module, diff, _ = return_edit.render(repo.files[path], dict(cite, path="src/"+path), edits)
     _, _, body = diff.decode().split("\n", 2)
     return module, f"--- a/{path}\n+++ b/{path}\n"+body
 

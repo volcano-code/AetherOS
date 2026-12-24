@@ -1,0 +1,203 @@
+{
+  "issue": "fractional prints two minus signs for negative mixed fractions. Only the whole part of a mixed number carries the sign. Preserve proper fractions, integers and positive numbers.",
+  "citation": {
+    "path": "src/humanize/number.py",
+    "revision": "976484a655df046aa6849f440a4f0cd44fc4918c",
+    "symbol": "fractional",
+    "function_start": 309,
+    "start": 309,
+    "end": 370,
+    "sha256": "ba38426a6ad9b26894a6e638f2d6d70e1863bcc5ab9730fa72e03ea486728fca"
+  },
+  "arm": "q8",
+  "attempts": [
+    {
+      "proofs": [
+        [
+          {
+            "tool": "search",
+            "args_sha256": "b0669ce52c8fa30955937e9f9bdedec1e6baa8deab538113fdcb20cfe22b9e9a",
+            "result_sha256": "19c8218ad9e73c9150a0358316d2166135bd029fbac3d4cc207de507c84b3e5a",
+            "receipt": {
+              "effect_id": "8b1336a9-a7df-43a6-b3a1-969a43793f03",
+              "action_sha256": "sha256:f9a0894df20997959ed3d7f961929819c9d844bedd9ae98a3ffb5d35b34abf27",
+              "elapsed_ns": 64711417
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "7c51c65cee115c1c7a54718117aa84e99fb581a7e3222b5a5f41ce8d3be70e98",
+            "result_sha256": "3d9d84ca04de6cc3185b1a954cadb36d4d7d7c80d6c20a4716e21aef64f08708",
+            "receipt": {
+              "effect_id": "98bf1d79-5679-428a-89ca-99d8b4219168",
+              "action_sha256": "sha256:2c2cc2e11eee392fdabd90e05560c42e1883d25604578e7c28146fa56e160fef",
+              "elapsed_ns": 1559715
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "86eb17080398b6de4d35c1644cfb902262567babea009cf85d3904a29cbbe260",
+            "result_sha256": "9b967d35f808adafdccedcd5d0f4abf0b5fa22090099bb92caf4f129469e942d",
+            "receipt": {
+              "effect_id": "a8434667-3560-492f-926e-02aeed155548",
+              "action_sha256": "sha256:59c72b44af076db4c3015e6770c484659334e151b4d2f59c8dae4e100ba82d60",
+              "elapsed_ns": 2513101
+            }
+          }
+        ],
+        [
+          {
+            "tool": "search",
+            "args_sha256": "3b6be6f071d790ec378094935cbbd0e7ac47f0b8ef7fbf5db76b1a201c0caba0",
+            "result_sha256": "9b0022f8e0f925f75aa90f55db8ca93f393c8051be1f7228a90522423ae0a915",
+            "receipt": {
+              "effect_id": "7a5fd31b-c8b0-49a9-bbf0-02ad5780807a",
+              "action_sha256": "sha256:ce16976632699e3e7d2aa7e3a4f63c819ccd5add448010b4bee9e6958800cea6",
+              "elapsed_ns": 80858064
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "fdc6ee52e55d458c77093a7065176dba021a73df5a743ad89dd48f3391e6a6e3",
+            "result_sha256": "aec723a006ebd191fa772c8a4964348fc7b6af154185f30f6d8dc13020b6f653",
+            "receipt": {
+              "effect_id": "6edb9a38-8bb6-4ce9-8e7e-796db3ce2468",
+              "action_sha256": "sha256:6de3137552279f3a13ebc122d035a8e7c3014da29a45bce3ce7d756702e829df",
+              "elapsed_ns": 2725752
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "1da028aba4dc64acec6ad9f6c85dd6709039d46ccfcc732ff331d8349bd2964d",
+            "result_sha256": "45e33743eb5b19ff809cc663e20fd6adff432456e99fe69dc7a957cc7325843e",
+            "receipt": {
+              "effect_id": "758e0eb1-c3e0-41aa-8c9c-d035d66be1e4",
+              "action_sha256": "sha256:1d44f3c226818a281a67e3ea24f7eef4d619022d330f0a89eed3f13edcc5de2a",
+              "elapsed_ns": 8882868
+            }
+          }
+        ]
+      ],
+      "turn": {
+        "request_sha256": "3d7d5d450560b455a4c4cd1cd2127fc30bf5fcfa2cd061a6a4628eb0dfdfb20d",
+        "elapsed_ms": 108394,
+        "elapsed_ns": 108335309940,
+        "version": "0.13.4",
+        "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "finish": "stop",
+        "response": "{\"edits\":[{\"at\":\"62\",\"new\":\"        return f\\\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\\\"\"}]}",
+        "usage": {
+          "prompt_tokens": 772,
+          "completion_tokens": 38,
+          "total_tokens": 810
+        },
+        "sha256": "fcd3c7e6f85f8ed1d54e6ca6fe75d73f5b828a3b9f9c0a160f9c3a787eae658f"
+      },
+      "edits": [
+        {
+          "at": "62",
+          "new": "        return f\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\""
+        }
+      ],
+      "error": "unchanged"
+    },
+    {
+      "proofs": [
+        [
+          {
+            "tool": "search",
+            "args_sha256": "b0669ce52c8fa30955937e9f9bdedec1e6baa8deab538113fdcb20cfe22b9e9a",
+            "result_sha256": "19c8218ad9e73c9150a0358316d2166135bd029fbac3d4cc207de507c84b3e5a",
+            "receipt": {
+              "effect_id": "1de3ebd2-af92-4b7d-b3fd-6a3d270bde24",
+              "action_sha256": "sha256:abade3bd99d643527d3b6fba487ff90226302005fb4fc3dca999ed853f906c92",
+              "elapsed_ns": 71060303
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "7c51c65cee115c1c7a54718117aa84e99fb581a7e3222b5a5f41ce8d3be70e98",
+            "result_sha256": "3d9d84ca04de6cc3185b1a954cadb36d4d7d7c80d6c20a4716e21aef64f08708",
+            "receipt": {
+              "effect_id": "a8e2e5ca-e7e0-4c35-9e94-2d53ccd33180",
+              "action_sha256": "sha256:f3e3715399a80b6cb4572fc7ee10f8f1c6349c67f2eda929b2368f29622023b1",
+              "elapsed_ns": 7892689
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "86eb17080398b6de4d35c1644cfb902262567babea009cf85d3904a29cbbe260",
+            "result_sha256": "9b967d35f808adafdccedcd5d0f4abf0b5fa22090099bb92caf4f129469e942d",
+            "receipt": {
+              "effect_id": "5a1e4dc2-7533-491b-9453-cc2949442e50",
+              "action_sha256": "sha256:3ab4272d8449aa58f36fe50d9b2493d0a3f2f00bc6087f5199fea3274cd053a9",
+              "elapsed_ns": 4570429
+            }
+          }
+        ],
+        [
+          {
+            "tool": "search",
+            "args_sha256": "3b6be6f071d790ec378094935cbbd0e7ac47f0b8ef7fbf5db76b1a201c0caba0",
+            "result_sha256": "9b0022f8e0f925f75aa90f55db8ca93f393c8051be1f7228a90522423ae0a915",
+            "receipt": {
+              "effect_id": "7b3a138d-c797-4235-99cd-6096f80eab8d",
+              "action_sha256": "sha256:9139ef3599f782d4e2372dab5b48068b8387d6cd60866a724a55a3844bf3c0c5",
+              "elapsed_ns": 57507013
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "fdc6ee52e55d458c77093a7065176dba021a73df5a743ad89dd48f3391e6a6e3",
+            "result_sha256": "aec723a006ebd191fa772c8a4964348fc7b6af154185f30f6d8dc13020b6f653",
+            "receipt": {
+              "effect_id": "762b75e2-0031-45e3-9706-93414557bc37",
+              "action_sha256": "sha256:9e918689cecbde4f624d5fa18e88454c3874b4c2879d4a239efb576322a3f8ad",
+              "elapsed_ns": 5461702
+            }
+          },
+          {
+            "tool": "read",
+            "args_sha256": "1da028aba4dc64acec6ad9f6c85dd6709039d46ccfcc732ff331d8349bd2964d",
+            "result_sha256": "45e33743eb5b19ff809cc663e20fd6adff432456e99fe69dc7a957cc7325843e",
+            "receipt": {
+              "effect_id": "00af6d83-547c-4ef1-a02c-190b6928777f",
+              "action_sha256": "sha256:abb74590f29826fd5a5f5583f562b3957a4c076bca546307857279e745ff9b89",
+              "elapsed_ns": 4475505
+            }
+          }
+        ]
+      ],
+      "turn": {
+        "request_sha256": "9b80d9681a1d9742a88b0edb6ca03d76899dec95069a99e1125467ed595000f3",
+        "elapsed_ms": 77184,
+        "elapsed_ns": 77183678030,
+        "version": "0.13.4",
+        "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "finish": "stop",
+        "response": "{\"edits\":[{\"at\":\"62\",\"new\":\"        return f\\\"{whole_number} {numerator}/{denominator}\\\"\"}]}",
+        "usage": {
+          "prompt_tokens": 843,
+          "completion_tokens": 29,
+          "total_tokens": 872
+        },
+        "sha256": "31752d642dcb1149bd8d67d748f291e6e316ce59af4452841a0da74175a41dd7"
+      },
+      "edits": [
+        {
+          "at": "62",
+          "new": "        return f\"{whole_number} {numerator}/{denominator}\""
+        }
+      ],
+      "error": "unbound_local"
+    }
+  ],
+  "development": {
+    "before": 18,
+    "total": 20
+  },
+  "independent": {
+    "before": 7,
+    "total": 12
+  }
+}
