@@ -12,6 +12,7 @@ from aetheros.history.admit_runner import fingerprint
 from aetheros.history.snapshot import digest
 from aetheros.integrations.hermes.proposal_runtime import AdmissionError, _control
 from aetheros.testing.backend import DockerTestBackend
+from . import anchored
 
 
 def models():
@@ -76,10 +77,10 @@ def propose(repo, job):
     cite = job["citation"]
     text = repo.excerpt(cite)
     proofs = read(cite, text)
-    prompt = request(job["issue"], text, job.get("feedback"))
+    prompt = anchored.request(job["issue"], repo.files[cite["path"]], cite, job.get("feedback"))
     turn = asyncio.run(infer(prompt, job["model"]))
-    answer, error = eleven_model.verify(prompt, turn, job["model"])
-    return dict(proofs=proofs, turn=turn, edits=answer["edits"] if answer else [], error=error)
+    edits, error = anchored.response(prompt, turn, job["model"])
+    return dict(proofs=proofs, turn=turn, edits=edits, error=error, editor="anchored-v1")
 
 
 def render(repo, cite, edits):
