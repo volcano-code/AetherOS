@@ -1,0 +1,158 @@
+[
+  {
+    "id": "E01",
+    "repo": "CLIP",
+    "fixed": "ebd0e35aac063855694a1e6d2f6b2181acb7af0b",
+    "parent": "c89e0c16de96ad24dca82f77de244317613cd679",
+    "path": "clip.py",
+    "symbol": "tokenize",
+    "lines": [
+      120,
+      120
+    ],
+    "subject": "correctly tokenizing SOT/EOT tokens (fixes #8)"
+  },
+  {
+    "id": "E02",
+    "repo": "academic-research-skills",
+    "fixed": "a4cc661e4c2cc4dfd539278b6b11f8804528da95",
+    "parent": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+    "path": "scripts/adapters/obsidian.py",
+    "symbol": "split_frontmatter",
+    "lines": [
+      52,
+      59
+    ],
+    "subject": "fix(v3.6.4): T9 obsidian patch \u2014 codex review P1 + 2\u00d7P2 + P3 coverage"
+  },
+  {
+    "id": "E03",
+    "repo": "academic-research-skills",
+    "fixed": "09eeecc3f354c655a6120d189cd8572affda494f",
+    "parent": "7e124c74b69289ae3b535c751adcdfa068a3aade",
+    "path": "scripts/claim_audit_pipeline.py",
+    "symbol": "_constraint_violation_entry",
+    "lines": [
+      620,
+      658
+    ],
+    "subject": "fix(citation-gate): bound judge-supplied rationale on success-path rows (#360) (#362)"
+  },
+  {
+    "id": "E04",
+    "repo": "AutoResearchClaw",
+    "fixed": "116023394b58e0856c85a8f2d5615c30489260da",
+    "parent": "cf7afb75c5d2337150a424a9325165c4d1fd847f",
+    "path": "researchclaw/pipeline/stage_impls/_analysis.py",
+    "symbol": "_parse_decision",
+    "lines": [
+      760,
+      760
+    ],
+    "subject": "Fix downstream silent fallback gates"
+  },
+  {
+    "id": "E05",
+    "repo": "AutoResearchClaw",
+    "fixed": "2004757c5d94906662a0adcac67457294b6ab982",
+    "parent": "9d34d6a99b422d3f6a01c41b9af8e6a5f7f0ebaf",
+    "path": "researchclaw/config.py",
+    "symbol": "_parse_metaclaw_bridge_config",
+    "lines": [
+      581,
+      581
+    ],
+    "subject": "fix: lesson-to-skill conversion \u2014 JSON parse, severity filter, runner wiring"
+  },
+  {
+    "id": "E06",
+    "repo": "AutoResearchClaw",
+    "fixed": "1ba638444efcb9b7f09d3ef492310719f9de143c",
+    "parent": "a9b38d7207ed4c18a97a22e07cb54471e386097c",
+    "path": "researchclaw/literature/openalex_client.py",
+    "symbol": "_parse_openalex_work",
+    "lines": [
+      217,
+      217
+    ],
+    "subject": "fix: BUG-30/31/32/33 \u2014 BST ordering, raw metrics, bracket citations, arXiv categories"
+  },
+  {
+    "id": "E07",
+    "repo": "ComfyUI",
+    "fixed": "6e28a46454f2188844d60d54e5f3400a8ec0b81e",
+    "parent": "c7b25784b141a298d8ee5f0d830a29da6e8a3d54",
+    "path": "comfy/model_management.py",
+    "symbol": "force_upcast_attention_dtype",
+    "lines": [
+      1067,
+      1067
+    ],
+    "subject": "Apple most likely is never fixing the fp16 attention bug. (#8485)"
+  },
+  {
+    "id": "E08",
+    "repo": "ComfyUI",
+    "fixed": "dfa791eb4bfcaac3eb9b2b33fa15ae5a25589bb8",
+    "parent": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+    "path": "comfy/text_encoders/llama.py",
+    "symbol": "apply_rope",
+    "lines": [
+      118,
+      130
+    ],
+    "subject": "Rope fix for qwen vl. (#9435)"
+  },
+  {
+    "id": "E09",
+    "repo": "ComfyUI",
+    "fixed": "258dbc06c34ebf723ae17fa23207407e2e05fad1",
+    "parent": "744ac944db24795881cf41fc4ea015e5ea07a444",
+    "path": "comfy/model_management.py",
+    "symbol": "device_supports_non_blocking",
+    "lines": [
+      617,
+      617
+    ],
+    "subject": "Fix some memory related issues."
+  },
+  {
+    "id": "E10",
+    "repo": "ComfyUI",
+    "fixed": "0f5768e038343a8eb96074c8c7f3911abf12461e",
+    "parent": "1f4fc9ea0ccceba2e86668a22d86e63b3d262b83",
+    "path": "comfy/samplers.py",
+    "symbol": "sampling_function",
+    "lines": [
+      251,
+      251
+    ],
+    "subject": "Fix missing arguments in cfg_function."
+  },
+  {
+    "id": "E11",
+    "repo": "ComfyUI",
+    "fixed": "ac0758a1a4a276da7e6f787e8a98d1b9722b927d",
+    "parent": "c28db1f315ccaef45cf710be06e71694db573d2e",
+    "path": "comfy/sample.py",
+    "symbol": "get_additional_models",
+    "lines": [
+      54,
+      54
+    ],
+    "subject": "Fix bug with lowvram and controlnet advanced node."
+  },
+  {
+    "id": "E12",
+    "repo": "ComfyUI",
+    "fixed": "2f642d5d9b48ad7cad13bbdd5f8adcf506f565a7",
+    "parent": "cd912963f17c9ae00ec12e1869293edb78720831",
+    "path": "comfy/text_encoders/genmo.py",
+    "symbol": "mochi_te",
+    "lines": [
+      29,
+      29
+    ],
+    "subject": "Fix chroma fp8 te being treated as fp16. (#11795)"
+  }
+]
