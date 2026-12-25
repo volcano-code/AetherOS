@@ -1,0 +1,710 @@
+{
+  "strategy": {
+    "base": {
+      "model": {
+        "arm": "q8",
+        "name": "qwen3:8b-q4_K_M",
+        "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      "limit": 384,
+      "rounds": 3,
+      "runs": 6,
+      "encoder": {
+        "model": "bge-m3:latest",
+        "artifacts": {
+          "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+          "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+          "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+          "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+        },
+        "dimension": 1024,
+        "options": {
+          "num_thread": 8,
+          "num_gpu": 0,
+          "num_ctx": 2048
+        },
+        "truncate": false,
+        "network": "none",
+        "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+        "workers_sha256": "28a022aa70780850f7ff1c38ff6c076ed9fd9618fa5f9c6e4c4b95c17cc40468",
+        "cpu_stack_sha256": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+        "limit": 512,
+        "batch": 8,
+        "scale": 1000000000,
+        "embedding": "issue vs qualified function name LF excerpt, float32 cosine",
+        "fusion": "equal RRF over reranked sparse hybrid and positive dense ranks",
+        "depth": 24,
+        "offset": 8
+      },
+      "tasks": "855616dcaf48c83e8847e46c363429165e6cdefc0c85090784fe33bcca5c9373",
+      "policy": "74688ca56715b1ef3ebfb3e872b380dcd129a7ffc0bee60f3e8c2639ed47705f",
+      "files": {
+        "history/seventeen": "e752d3a71d1d9576303a333e3367a7f31a6253cfa17e5756618ac382435addff",
+        "history/seventeen_cases": "03b9b8dd40e507bd8d3e9c413efe8f38610a75c5832421c988b9896eebfaca1d",
+        "history/fourteen": "3928971b9dc0852fd806c3131feb371beac1311a1b09fb7d7408d63333678ff8",
+        "history/fourteen_trace": "d60a6883a459955aeb19d88e087f279a894959758aec34f8a1b4140702f80899",
+        "history/fourteen_search": "0e994915bda7d903a90ffa49a211e45b63cbbcd90a06742764fd8305d0ab84ac",
+        "history/search_v3": "109d9cdc9581a606224588ce81ddea9a0bfc1eef4eee1184a75355a82b845720",
+        "history/fourteen_model": "0b4d7e4f1fee2545c0d1bb5645703ea0e42f6c60d44c55d2f0b9bfdd338587db",
+        "history/fourteen_worker": "0f94f94eb796b6163d1cf3d5bf9afcada25580cc6cba5843185d694b7e1856dc",
+        "history/eleven_model": "567cdbc43a0dd3ceeee69264e994ef7273251291a98acd9a26976b58a063f10c",
+        "history/eleven_worker": "0c27c8364548807d7cfbd05d685a1f3e78d14ae85265cb169125177b5fcfae47",
+        "history/eleven_patch": "af8a2772aee518141b32b01da3d9be3ffb240002f96fab7f184f0d38ffc4da40",
+        "history/ten_patch": "d76a69bdfd181029c144824a18140aac712edea0881bc44c8edd263105f58691",
+        "history/thirteen_oracle": "04d00d9d30d7c65265d13813a194ece325514e2ef8826f3876f37ace2cd6b57c",
+        "workbench/autopilot": "add9f2581662c9f849d63e624169144fc55a1b71f924a4b9632ff2836ca993a6",
+        "workbench/coedit": "31696f32632d15479125a382c1ce0ab034ad7c88c0cc0edfd369981d66ce81ae",
+        "workbench/execution_context": "acf57403bb69ee68d5edeec38dcd4dc9bde15bb20417d80d27a2c70a46e0323b",
+        "workbench/linked_agent": "8b0e71d719af37d7f04b05c71a5e72400bf83ca401844c39d03596e20eb6f355",
+        "workbench/long_agent": "513f31126d62cd014ae10513613eee053cad77cf285a50732902c06b701eab35",
+        "workbench/long_edit": "913d6275bea0c29b35b038e58f3096f24ae9615d2eb8eca102f2e877507fe3dc",
+        "workbench/repair_rules": "1ca576f6257adb21210116ad8c67c3af34a7b0102831f010a88bca8e0046bdbd",
+        "workbench/call_search": "ccb7e067ad804c898534389a6373f68cd86f78ae9305a7df5d4dd401b8af90b4",
+        "workbench/guided": "3f21fcfde4b5607e06b34b66956d7ff3c6807d7c2a9465ceb6ae0ba186130905",
+        "workbench/public_trace": "08232c9ba36f6c1bb634551b5a8ba40fe2b3d578f1c35f67f213912f4519da23",
+        "workbench/local_repository": "81765b7df6f3d50b7c3a0e94f108c6a2fb29338ba41236ae82abe6fac72e0a3d",
+        "workbench/local_execution": "15901c59e24981b5823bcf0271df23a1ff2c47f39a365fd82465aa647bd7a2be",
+        "workbench/return_edit": "893d2bccfaa3305b42bace3287950d822acedf55135bd7862e0f276dc9675d77",
+        "workbench/anchored": "ec0311352095c1e92752be149ade4cb4e28458c57a77bb03a8790f53ddd71929",
+        "testing/backend": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663"
+      }
+    },
+    "driver": "8acf0bfa1de328a738ea5d2a5c8858b5c17909a673fca97f9f0094ca5acbfc9e",
+    "extra": "fba248ce91b28e4d8b9d021f459da9bf6636ed4f57863ebcbe4f78be267bd206",
+    "excluded": [
+      "D03",
+      "D06",
+      "D09"
+    ]
+  },
+  "controls": {
+    "D11": {
+      "before": [
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ]
+      ],
+      "parent": {
+        "blob": "0b5c0fa3fe9590d1f7f3f680f31b39e95c09dda480818bf3be980786f40dd782",
+        "source": "74ed3b98cbf4a358771abd98364709de771a66c446894e2dbc05cedfca285b9a"
+      },
+      "fixed": {
+        "blob": "be2e5766726d9cf3a886b610a986a548f1c05f74d788f328c022ca0c56b7b9b0",
+        "source": "b219861b404ad72d76b0b758e73f0e87ed132f9f38dc1d19ab4d0f573b3721a3"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "D12": {
+      "before": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          0.3
+        ],
+        [
+          "value",
+          0.7
+        ],
+        [
+          "value",
+          0.15
+        ],
+        [
+          "value",
+          0.35
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          0.3
+        ],
+        [
+          "value",
+          0.7
+        ],
+        [
+          "value",
+          0.3
+        ],
+        [
+          "value",
+          0.7
+        ],
+        [
+          "value",
+          0.3
+        ],
+        [
+          "value",
+          0.7
+        ],
+        [
+          "value",
+          0.15
+        ],
+        [
+          "value",
+          0.35
+        ],
+        [
+          "value",
+          0.3
+        ],
+        [
+          "value",
+          0.7
+        ],
+        [
+          "value",
+          0.3
+        ],
+        [
+          "value",
+          0.7
+        ]
+      ],
+      "parent": {
+        "blob": "ef7f6e811f77614b92ec53f61e73e685f0b651186b87b145bba01af95b97359f",
+        "source": "97b09f0b0b7d44e983ca2f9ba9d2bba258926f9a9b227c7430a2f627b6ae5d34"
+      },
+      "fixed": {
+        "blob": "170edb68feb53fa735572ae3119515c54d27f72f23087a319dd739930ebd779a",
+        "source": "f682a0ba4e41ded995bf727744eeaa034ded879fdd85261f5fb102be836e585a"
+      },
+      "public": [
+        0,
+        1,
+        4
+      ],
+      "hidden": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "D13": {
+      "before": [
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              5
+            ],
+            "half",
+            "dense",
+            "cpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              5
+            ],
+            "float",
+            "dense",
+            "cpu"
+          ]
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              4
+            ],
+            "half",
+            "dense",
+            "cpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              4
+            ],
+            "float",
+            "dense",
+            "cpu"
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  2
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  2
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  1
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  3
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  2
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  1
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  3
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  2
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              5
+            ],
+            "half",
+            "dense",
+            "cpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              5
+            ],
+            "float",
+            "dense",
+            "cpu"
+          ]
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  2
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  2
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  2
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  2
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  7
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                "half",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "parts": [
+              [
+                [
+                  1,
+                  7
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                "float",
+                "dense",
+                "cpu"
+              ]
+            ]
+          }
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              4
+            ],
+            "half",
+            "dense",
+            "cpu"
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              4
+            ],
+            "float",
+            "dense",
+            "cpu"
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "d9833263f6990a665d8f327f285a5ee10e6bbe848bcae4494e44b4e7e2d2fd17",
+        "source": "91b962a53e3504e6a8129fe8c02475ef61e245ef42d5df73c992ede48354b1ca"
+      },
+      "fixed": {
+        "blob": "14d0ad7a00dda4ea33ff52e2e75b36030647975130b1de3356d29eec57742226",
+        "source": "f220a4ea9d2b952c59e343e5b10ef6072aab75277f457beba6a7423611c48042"
+      },
+      "public": [
+        0,
+        1,
+        4
+      ],
+      "hidden": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  }
+}

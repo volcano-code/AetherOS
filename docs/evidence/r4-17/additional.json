@@ -1,0 +1,41 @@
+[
+  {
+    "id": "D11",
+    "repo": "ComfyUI",
+    "fixed": "84f9759424ccbd8de710960c79f0f1d28eef2776",
+    "parent": "7991341e89cab521441641505ac4b0eea292a829",
+    "path": "comfy/conds.py",
+    "symbol": "can_concat",
+    "lines": [
+      43,
+      47
+    ],
+    "subject": "Add some warnings and prevent crash when cond devices don't match. (#9169)"
+  },
+  {
+    "id": "D12",
+    "repo": "ComfyUI",
+    "fixed": "1883e70b4374a3317e0463a0bef292fc21182bad",
+    "parent": "31ca603ccbc45ab4db1279aa485c715b96b2aae8",
+    "path": "comfy/model_base.py",
+    "symbol": "process_timestep",
+    "lines": [
+      1024,
+      1024
+    ],
+    "subject": "Fix exception when using a noise mask with cosmos predict2. (#8621)"
+  },
+  {
+    "id": "D13",
+    "repo": "ComfyUI",
+    "fixed": "ad53e78f11aba710166e6658f4ad508ee52beb58",
+    "parent": "29011ba87eb2131c7943bf0eaf9ac8c0a6ff3c7f",
+    "path": "comfy_extras/nodes_custom_sampler.py",
+    "symbol": "generate_noise",
+    "lines": [
+      702,
+      702
+    ],
+    "subject": "Fix Noise_EmptyNoise when using nested latents (#12089)"
+  }
+]
