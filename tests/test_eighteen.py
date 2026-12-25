@@ -70,6 +70,20 @@ class RevisionTests(TestCase):
     setUp = fixtures.LinkedTests.setUp
     trace = staticmethod(earlier.Feedback.trace)
 
+    def test_alias_grounding_only_after_location(self):
+        hit = agent.prior.ctx.options(self.repo, agent.prior.call_search.graph(self.repo), 0)
+        before = self.ticket.issue
+        enriched = linked_jobs.grounded_revision.ground(self.ticket, hit)
+        self.assertIn("call name cost(...)", enriched.issue)
+        self.assertIn("fee is the definition", enriched.issue)
+        self.assertEqual(self.ticket.issue, before)
+        self.assertEqual(enriched.inputs, self.ticket.inputs)
+        self.assertIs(linked_jobs.grounded_revision.ground(self.ticket, {}), self.ticket)
+        self.assertIs(
+            linked_jobs.grounded_revision.ground(self.ticket, dict(hit, edge=dict(name="fee"))),
+            self.ticket,
+        )
+
     def run_repairs(self, second):
         prompts = []
         replies = iter(
@@ -148,7 +162,7 @@ class Workflow(TestCase):
         )
         response = (dict(probes=[{}], search={}), audit, changes)
         with (
-            mock.patch.object(agent, "generate", return_value=response),
+            mock.patch.object(linked_jobs.grounded_revision, "generate", return_value=response),
             mock.patch.object(
                 agent.prior.autopilot.engine,
                 "run_tests",

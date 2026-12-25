@@ -208,6 +208,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         part.append(el("h3","","自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
         if (j.linked) {
           part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
+          if (s.alias_grounded) part.append(el("p","","已向模型说明调用方使用的导入别名。"));
           for (const [key,site] of Object.entries(j.sites||{})) {
             part.append(el("code","project-path",key+" · "+site.symbol+" · "+site.path+" L"+site.start+"–"+site.end));
           }

@@ -11,7 +11,7 @@ from . import (
     linked_agent,
     long_agent,
     long_edit,
-    revision_agent,
+    grounded_revision,
     statement_edit,
     local_execution as engine,
 )
@@ -27,7 +27,7 @@ def binding(repo, job, modules, patch):
     )
 
     if job.get("statement"):
-        return fingerprint(["statement-v1", base])
+        return fingerprint(["statement-v2", base])
     return fingerprint(["long-v1", base]) if job.get("extended") else base
 
 
@@ -41,7 +41,7 @@ def generate(job, repo, profile):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
     agent = long_agent if job.get("extended") else linked_agent
     if job.get("statement"):
-        agent = revision_agent
+        agent = grounded_revision
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
@@ -83,6 +83,7 @@ def generate(job, repo, profile):
         exceptions=frames[:2],
     )
     if job.get("statement"):
+        summary["alias_grounded"] = audit.get("alias_grounded", False)
         summary["revisions"] = [
             dict(
                 strategy=r["strategy"],

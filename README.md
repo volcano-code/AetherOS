@@ -21,6 +21,8 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-18 · 完整语句编辑与跨仓库盲测](docs/evidence/r4-18/README.md) · 四个仓库共 12 题。Qwen3 8B 加规则通过 **2/12**，其中模型首改和规则回退各 1 题。两个规则基线均通过 1/12。未达到 50% 目标，缺少本地编程专用权重，双模型对照待测。
+
 [R4-17 · 长补丁、纠错与三组离线盲测](docs/evidence/r4-17/README.md) · 跨历史查重后 10 道新题，三组均定位 9 题。纯规则和 BGE-M3 加规则各执行 42 个候选，均通过 0 题。Qwen3 8B 直接修复 2 题，**20%**，未达到 50% 目标。
 
 [R4-16 · 跨文件定位、协同编辑与独立盲测](docs/evidence/r4-16/README.md) · 6 个新缺陷全部定位，Qwen3 8B 直接修复 2 个。当前规则组未生成候选，增益只适用于该对照。[本地部署与试用](docs/evidence/r4-16/workbench.md)

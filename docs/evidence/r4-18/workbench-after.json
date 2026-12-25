@@ -1,0 +1,106 @@
+{
+  "attempts": [
+    {
+      "after": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "",
+        "duration_ms": 1416,
+        "exit": 0,
+        "failed": 0,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "941fb261d9e4740274f446e3c936dd5bfaff0012fa30e7b80a8593abfa8375dd",
+        "modules": {
+          "fees.py": "b101c593f20418a073b63a88fef7d467fac5b2a6449b1f563763dbf74ff236dc",
+          "orders.py": "941fb261d9e4740274f446e3c936dd5bfaff0012fa30e7b80a8593abfa8375dd"
+        },
+        "run": "1881da8a-dfea-4aa3-b754-7763916fbddc",
+        "skipped": 0,
+        "suite": "3d9a4c804ad0183a2ba3016766ab02698a1fa04e61055779d8db3fd2370a213b",
+        "total": 2
+      },
+      "before": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "tests/test_invoice.py::test_invoice def test_invoice():\n>       assert invoice(7) == 28\n               ^^^^^^^^^^^^^^^^\nE       AssertionError\n\ntests/test_invoice.py:5: AssertionError",
+        "duration_ms": 1405,
+        "exit": 1,
+        "failed": 2,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "60d546c0e1d4bdac09d66d571826d0c81d134663aa2f6764edb2cfc72d053817",
+        "run": "f8d18984-7d71-416a-ab3d-442c2efda820",
+        "skipped": 0,
+        "suite": "3d9a4c804ad0183a2ba3016766ab02698a1fa04e61055779d8db3fd2370a213b",
+        "total": 2
+      },
+      "calls": 4,
+      "diff": "--- a/fees.py\n+++ b/fees.py\n@@ -1,2 +1,2 @@\n def fee(amount):\n-    return amount * 2\n+    return amount * 3\n--- a/orders.py\n+++ b/orders.py\n@@ -1,4 +1,4 @@\n from fees import fee as cost\n \n def invoice(amount):\n-    return amount - cost(amount)\n+    return amount + cost(amount)\n",
+      "elapsed_ms": 36887,
+      "error": null,
+      "receipt": "84da07f1635f74f01025d5247463be8a8b73dc125059072c002358a08f5a7054",
+      "summary": {
+        "alias_grounded": true,
+        "errors": [],
+        "exceptions": [],
+        "lines": [
+          4
+        ],
+        "probes": 2,
+        "revisions": [],
+        "semantic": 2,
+        "status": "public_pass",
+        "tool": "inspect_callee",
+        "trials": [
+          {
+            "failures": 0,
+            "functions": [
+              "A",
+              "B"
+            ],
+            "origin": "model"
+          }
+        ],
+        "turns": 2
+      },
+      "tokens": 504
+    }
+  ],
+  "auto": true,
+  "binding": "7c958f3fbab7e6a8c450af64a35afa0afc73c51d5e868d808cb1bac6aa60ba7d",
+  "citation": {
+    "end": 4,
+    "function_start": 3,
+    "path": "orders.py",
+    "revision": "7f63085b92e974e08ccc41ecda6477a29bf47856",
+    "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+    "start": 3,
+    "symbol": "invoice"
+  },
+  "id": "44c07fd1730b4c1eb86aff59b6fb6113",
+  "issue": "Invoice total is negative. The invoice should add the fee to the original amount, and the fee itself should be three times the amount instead of double. Correct both calculations.",
+  "linked": true,
+  "model": "q8",
+  "repo": "803a52bb1b98ce142f0f6d4502b54df8bb40af584bbea4f7af776c92457e3d5a",
+  "revision": "7f63085b92e974e08ccc41ecda6477a29bf47856",
+  "round": 1,
+  "sites": {
+    "A": {
+      "end": 4,
+      "function_start": 3,
+      "path": "orders.py",
+      "revision": "7f63085b92e974e08ccc41ecda6477a29bf47856",
+      "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+      "start": 3,
+      "symbol": "invoice"
+    },
+    "B": {
+      "end": 2,
+      "function_start": 1,
+      "path": "fees.py",
+      "revision": "7f63085b92e974e08ccc41ecda6477a29bf47856",
+      "sha256": "425e79dda123f2441b0b2f0477b0f96ee6daf2cb84f3b92a9e349f831c169866",
+      "start": 1,
+      "symbol": "fee"
+    }
+  },
+  "statement": true,
+  "status": "passed"
+}

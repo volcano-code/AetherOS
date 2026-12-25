@@ -1,0 +1,106 @@
+{
+  "attempts": [
+    {
+      "calls": 4,
+      "elapsed_ms": 82868,
+      "error": "no_pass",
+      "receipt": "81df6b46328cff51850a93c0b128536de2b09fb465e479b8543d1f9f92dcec7f",
+      "summary": {
+        "errors": [
+          "unknown_name",
+          "duplicate_ast",
+          "duplicate_ast"
+        ],
+        "exceptions": [],
+        "lines": [
+          4
+        ],
+        "probes": 2,
+        "revisions": [
+          {
+            "error": "unknown_name",
+            "failed": 0,
+            "regressed": 0,
+            "repeated": false,
+            "strategy": "condition"
+          },
+          {
+            "error": "duplicate_ast",
+            "failed": 0,
+            "regressed": 0,
+            "repeated": true,
+            "strategy": "transform"
+          },
+          {
+            "error": "duplicate_ast",
+            "failed": 0,
+            "regressed": 0,
+            "repeated": true,
+            "strategy": "boundary"
+          }
+        ],
+        "semantic": 2,
+        "status": "no_pass",
+        "tool": "inspect_branch",
+        "trials": [
+          {
+            "failures": 1,
+            "functions": [
+              "A"
+            ],
+            "origin": "grammar"
+          },
+          {
+            "failures": 1,
+            "functions": [
+              "A"
+            ],
+            "origin": "grammar"
+          }
+        ],
+        "turns": 4
+      },
+      "tokens": 1524
+    }
+  ],
+  "auto": true,
+  "binding": "9df235e35fc0167ccfd18535add9d04471e2e0783787cc1cf6ebaa5b7bd5f701",
+  "citation": {
+    "end": 4,
+    "function_start": 3,
+    "path": "orders.py",
+    "revision": "9f2c6392414dba0bd3b396ec4b171621e6001a18",
+    "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+    "start": 3,
+    "symbol": "invoice"
+  },
+  "id": "bbc7f6bf530e4f2ead2c60bff05339a9",
+  "issue": "Invoice total is negative. The invoice should add the fee to the original amount, and the fee itself should be three times the amount instead of double. Correct both calculations.",
+  "linked": true,
+  "model": "q8",
+  "repo": "4ae526abf7fd66a8a6c7af1edc90c46224fa9026105acc491c72883b095d2b5a",
+  "revision": "9f2c6392414dba0bd3b396ec4b171621e6001a18",
+  "round": 1,
+  "sites": {
+    "A": {
+      "end": 4,
+      "function_start": 3,
+      "path": "orders.py",
+      "revision": "9f2c6392414dba0bd3b396ec4b171621e6001a18",
+      "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+      "start": 3,
+      "symbol": "invoice"
+    },
+    "B": {
+      "end": 2,
+      "function_start": 1,
+      "path": "fees.py",
+      "revision": "9f2c6392414dba0bd3b396ec4b171621e6001a18",
+      "sha256": "425e79dda123f2441b0b2f0477b0f96ee6daf2cb84f3b92a9e349f831c169866",
+      "start": 1,
+      "symbol": "fee"
+    }
+  },
+  "statement": true,
+  "status": "invalid"
+}
