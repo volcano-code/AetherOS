@@ -5,7 +5,16 @@ from dataclasses import replace
 
 from aetheros.approvals import ApprovalError
 from aetheros.history.snapshot import digest
-from . import auto_jobs, coedit, linked_agent, long_agent, long_edit, local_execution as engine
+from . import (
+    auto_jobs,
+    coedit,
+    linked_agent,
+    long_agent,
+    long_edit,
+    revision_agent,
+    statement_edit,
+    local_execution as engine,
+)
 from .local_repository import fingerprint
 
 
@@ -17,16 +26,22 @@ def binding(repo, job, modules, patch):
         )
     )
 
+    if job.get("statement"):
+        return fingerprint(["statement-v1", base])
     return fingerprint(["long-v1", base]) if job.get("extended") else base
 
 
 def renderer(job):
+    if job.get("statement"):
+        return statement_edit
     return long_edit if job.get("extended") else coedit
 
 
 def generate(job, repo, profile):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
     agent = long_agent if job.get("extended") else linked_agent
+    if job.get("statement"):
+        agent = revision_agent
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
@@ -67,6 +82,18 @@ def generate(job, repo, profile):
         semantic=len(location["search"].get("order", [])),
         exceptions=frames[:2],
     )
+    if job.get("statement"):
+        summary["revisions"] = [
+            dict(
+                strategy=r["strategy"],
+                error=r["error"],
+                repeated=r["repeated"],
+                failed=len(r.get("failed_rows", [])),
+                regressed=len(r.get("regressed", [])),
+            )
+            for r in audit["rejected"]
+            if "strategy" in r
+        ]
     attempt = dict(
         error=None if changes else audit["status"],
         summary=summary,

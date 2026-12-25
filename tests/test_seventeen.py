@@ -290,6 +290,8 @@ class Interface(TestCase):
                 for width, selection, budget, limit in [
                     (1440, "linked", 96, 4),
                     (390, "auto", 96, 4),
+                    (1440, "statement", 384, 6),
+                    (390, "statement", 384, 6),
                     (390, "extended", 384, 6),
                 ]:
                     page.set_viewport_size(dict(width=width, height=860))
@@ -297,6 +299,8 @@ class Interface(TestCase):
                     content = page.locator("main").inner_text()
                     self.assertIn(f"{budget} 个输出 token", content)
                     self.assertIn(f"最多 {limit} 个候选", content)
+                    if selection == "statement":
+                        self.assertIn("排除已尝试的策略", content)
                 page.fill("#project-issue", "invoice")
                 page.get_by_role("button", name="授权自主定位与修复").click()
                 self.assertEqual(page.evaluate("window.sent.action"), "extended")

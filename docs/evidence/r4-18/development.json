@@ -1,0 +1,26 @@
+{
+  "development_only": true,
+  "records": {
+    "D02": {
+      "original": "29c975e4bc253af76b7fad49f3b0a2dee5855d76bd48e73cc539a6d3ef8b6e21",
+      "previous": "expected one predicate",
+      "diagnostic": "protected_effect"
+    },
+    "D06": {
+      "original": "d60dca69089d4898eb52c0fdda442841f47415df5e4b62c8ff94fe55fa001ec4",
+      "previous": "compile_error",
+      "range": [
+        2,
+        7
+      ],
+      "diff_sha256": "fcd461decbf9980cd5427e859a2e531ca18e5628a0725d255dcf5f612172a00f",
+      "matched": 10
+    },
+    "D07": {
+      "original": "2090c41ec33a8ed46fba29b2993e9883e1c09326a94b815bd14b2b99ae1f8866",
+      "previous": "passed",
+      "diff_sha256": "2f9e0f9ac4416527f8df6a7b62675aa96ee4041343decad84745eee2030d77aa",
+      "matched": 12
+    }
+  }
+}
