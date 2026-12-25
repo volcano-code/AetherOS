@@ -1,0 +1,132 @@
+{
+  "seal": "0ec7833ef1b3afd1660c7b92b5bf9b0b8e16b0c389b3793cbf455098dd9593a4",
+  "grades": {
+    "D11": {
+      "hidden": 9,
+      "arms": {
+        "pure": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "D12": {
+      "hidden": 9,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "D13": {
+      "hidden": 9,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    }
+  },
+  "summary": {
+    "tasks": 3,
+    "located": 2,
+    "rules": 0,
+    "agent": 0,
+    "direct": [],
+    "agent_only": [],
+    "rules_only": [],
+    "both": [],
+    "neither": [
+      "D11",
+      "D12",
+      "D13"
+    ],
+    "delta_pp": 0.0,
+    "calls": 8,
+    "tokens": 4776,
+    "model_ms": 141652,
+    "pure_located": 2,
+    "coverage": {
+      "pure": {
+        "executed": 2,
+        "rule_pool_present": 2,
+        "trials": 7,
+        "public": 0,
+        "passed": 0
+      },
+      "rules": {
+        "executed": 2,
+        "rule_pool_present": 2,
+        "trials": 7,
+        "public": 0,
+        "passed": 0
+      },
+      "agent": {
+        "executed": 2,
+        "rule_pool_present": 2,
+        "trials": 7,
+        "public": 0,
+        "passed": 0
+      }
+    },
+    "pure": 0,
+    "agent_over_pure": [],
+    "pure_over_agent": [],
+    "delta_from_pure_pp": 0.0,
+    "revised": [],
+    "recovered_after_execution": [],
+    "fallback": [],
+    "generation": {
+      "input_tokens": 4007,
+      "output_tokens": 769,
+      "over_96": 3,
+      "truncated": 0,
+      "errors": {
+        "wrong_result": 3,
+        "unknown_attribute": 1,
+        "unchanged": 2
+      }
+    }
+  }
+}

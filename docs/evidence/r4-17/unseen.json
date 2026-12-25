@@ -1,0 +1,101 @@
+{
+  "original": "e16b4ac182c0f91b38799b4c15d50d8093757293a6d4196240ad0f22ca04ff91",
+  "supplemental": "0ec7833ef1b3afd1660c7b92b5bf9b0b8e16b0c389b3793cbf455098dd9593a4",
+  "included": [
+    "D01",
+    "D02",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D10",
+    "D11",
+    "D12",
+    "D13"
+  ],
+  "excluded": [
+    "D03",
+    "D06",
+    "D09"
+  ],
+  "summary": {
+    "tasks": 10,
+    "located": 9,
+    "rules": 0,
+    "agent": 2,
+    "direct": [
+      "D07",
+      "D10"
+    ],
+    "agent_only": [
+      "D07",
+      "D10"
+    ],
+    "rules_only": [],
+    "both": [],
+    "neither": [
+      "D01",
+      "D02",
+      "D04",
+      "D05",
+      "D08",
+      "D11",
+      "D12",
+      "D13"
+    ],
+    "delta_pp": 20.0,
+    "calls": 33,
+    "tokens": 17964,
+    "model_ms": 485852,
+    "pure_located": 9,
+    "coverage": {
+      "pure": {
+        "executed": 9,
+        "rule_pool_present": 9,
+        "trials": 42,
+        "public": 0,
+        "passed": 0
+      },
+      "rules": {
+        "executed": 9,
+        "rule_pool_present": 9,
+        "trials": 42,
+        "public": 0,
+        "passed": 0
+      },
+      "agent": {
+        "executed": 9,
+        "rule_pool_present": 7,
+        "trials": 32,
+        "public": 2,
+        "passed": 2
+      }
+    },
+    "pure": 0,
+    "agent_over_pure": [
+      "D07",
+      "D10"
+    ],
+    "pure_over_agent": [],
+    "delta_from_pure_pp": 20.0,
+    "revised": [
+      "D10"
+    ],
+    "recovered_after_execution": [],
+    "fallback": [],
+    "generation": {
+      "input_tokens": 15730,
+      "output_tokens": 2234,
+      "over_96": 7,
+      "truncated": 0,
+      "errors": {
+        "new_call": 3,
+        "duplicate_ast": 7,
+        "expected one predicate": 2,
+        "wrong_result": 6,
+        "unchanged": 3,
+        "unknown_attribute": 1
+      }
+    }
+  }
+}
