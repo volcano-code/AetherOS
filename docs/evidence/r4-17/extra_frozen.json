@@ -1,0 +1,6356 @@
+{
+  "plan": "3fe4f061ecc80f6eeffc2e37d1a4576d90539122b3a94a014585e754cf01a54c",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "704ea05af7e8cd83315832c518527b70b39b131acc4ed0fef7ef4b60e148eac9",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "records": {
+    "D11": {
+      "audit": {
+        "pure_location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/cosmos/predict2.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "torch_attention_op",
+                  "function_start": 46,
+                  "start": 46,
+                  "end": 73,
+                  "sha256": "b3e9171cca24a9dee20355ba0bd107a6c70007751eb860e34af44dd66b4a8ed3"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/pixart/blocks.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "MultiHeadCrossAttention.forward",
+                  "function_start": 40,
+                  "start": 40,
+                  "end": 77,
+                  "sha256": "eb2e00a2936d984c9483c6e525241185a8ea9f98421609885deb30b8b2faaf19"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/hydit/attn_layers.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttention.forward",
+                  "function_start": 134,
+                  "start": 134,
+                  "end": 171,
+                  "sha256": "f759b8865ee73cf28c705d8c44370f421027487f84d5c7105de94ab9a7f06ac0"
+                },
+                "B": {
+                  "path": "comfy/ldm/hydit/attn_layers.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "apply_rotary_emb",
+                  "function_start": 54,
+                  "start": 54,
+                  "end": 92,
+                  "sha256": "9101dd2ccee66a6043ab94449ca6a7e4eea2f57153a9040127013e7bfbef69a3"
+                }
+              },
+              "edge": {
+                "to": 1024,
+                "name": "apply_rotary_emb",
+                "line": 156
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/ace/lyric_encoder.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "RelPositionMultiHeadedAttention.rel_shift",
+                  "function_start": 357,
+                  "start": 357,
+                  "end": 379,
+                  "sha256": "1326c599828bdf9d0fbcdc2ca93cefe699c6ff2297171fff174deb51939719f8"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      12,
+                      "line",
+                      ""
+                    ],
+                    [
+                      12,
+                      "exception",
+                      "NameError"
+                    ],
+                    [
+                      12,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "NameError"
+                  ],
+                  "frames": [
+                    [
+                      12,
+                      {
+                        "self": "SimpleNamespace",
+                        "x": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      12,
+                      "line",
+                      ""
+                    ],
+                    [
+                      12,
+                      "exception",
+                      "NameError"
+                    ],
+                    [
+                      12,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "NameError"
+                  ],
+                  "frames": [
+                    [
+                      12,
+                      {
+                        "self": "SimpleNamespace",
+                        "x": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      12,
+                      "line",
+                      ""
+                    ],
+                    [
+                      12,
+                      "exception",
+                      "NameError"
+                    ],
+                    [
+                      12,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "NameError"
+                  ],
+                  "frames": [
+                    [
+                      12,
+                      {
+                        "self": "SimpleNamespace",
+                        "x": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/hunyuan3d/vae.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttentionProcessor.__call__",
+                  "function_start": 180,
+                  "start": 180,
+                  "end": 182,
+                  "sha256": "e189a2114858b7e0de8ed9cc4fc8a5773fbd27d8348dc73e70d178a3596585ef"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/ace/lyric_encoder.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "ConformerEncoder.forward",
+                  "function_start": 1018,
+                  "start": 1018,
+                  "end": 1066,
+                  "sha256": "9893e17cbdbe40630d217e6d4c9875be3b2effe20bb280cddecf92e4c330d27f"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/gligen.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "GatedCrossAttentionDense.forward",
+                  "function_start": 32,
+                  "start": 32,
+                  "end": 39,
+                  "sha256": "46923f2b47e137ef3f0c15f2aef0799a6701a566a8abbd5660f8aab89d6336c2"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "nodes.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "StyleModelApply.apply_stylemodel",
+                  "function_start": 1047,
+                  "start": 1047,
+                  "end": 1092,
+                  "sha256": "db535bd9e54332f36ee851c98ec6f66274f0af0ed6bc45b4ee378fc3b6dc0276"
+                }
+              },
+              "skip": "no_trace"
+            }
+          ],
+          "choice": null,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              495,
+              1349,
+              1026,
+              485,
+              823,
+              4033,
+              483,
+              614,
+              222,
+              223,
+              987,
+              993,
+              994,
+              995,
+              996,
+              997,
+              998,
+              1007,
+              1008,
+              1025,
+              1068,
+              1069,
+              1165,
+              1166,
+              481,
+              482,
+              1024,
+              494,
+              597
+            ],
+            "encoder": {
+              "method": "term_cosine",
+              "input_sha256": "36467509fd4cca1c2f64e3b35fb137a27271e118037964a493bb3929f75fde43",
+              "cosines": [
+                31083494,
+                84348234,
+                90289390,
+                92231319,
+                114566630,
+                82137852,
+                68559117,
+                32174473,
+                54292529,
+                93250481,
+                101144347,
+                70490738,
+                68559117,
+                65128961,
+                76138699,
+                62166987,
+                93250481,
+                56750435,
+                68559117,
+                61487546,
+                67651009,
+                71519854,
+                67651009,
+                80257235,
+                73720978,
+                64348945,
+                0,
+                0,
+                0
+              ]
+            },
+            "top": [
+              4,
+              1,
+              2,
+              3,
+              10,
+              0,
+              9,
+              5
+            ]
+          }
+        },
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/pixart/blocks.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "MultiHeadCrossAttention.forward",
+                  "function_start": 40,
+                  "start": 40,
+                  "end": 77,
+                  "sha256": "eb2e00a2936d984c9483c6e525241185a8ea9f98421609885deb30b8b2faaf19"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/hydit/attn_layers.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttention.forward",
+                  "function_start": 134,
+                  "start": 134,
+                  "end": 171,
+                  "sha256": "f759b8865ee73cf28c705d8c44370f421027487f84d5c7105de94ab9a7f06ac0"
+                },
+                "B": {
+                  "path": "comfy/ldm/hydit/attn_layers.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "apply_rotary_emb",
+                  "function_start": 54,
+                  "start": 54,
+                  "end": 92,
+                  "sha256": "9101dd2ccee66a6043ab94449ca6a7e4eea2f57153a9040127013e7bfbef69a3"
+                }
+              },
+              "edge": {
+                "to": 1024,
+                "name": "apply_rotary_emb",
+                "line": 156
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/ace/lyric_encoder.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "ConformerEncoder.forward",
+                  "function_start": 1018,
+                  "start": 1018,
+                  "end": 1066,
+                  "sha256": "9893e17cbdbe40630d217e6d4c9875be3b2effe20bb280cddecf92e4c330d27f"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/modules/attention.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttention.__init__",
+                  "function_start": 617,
+                  "start": 617,
+                  "end": 630,
+                  "sha256": "78f8289f00e8b77f76c9996224da15740f2adaea11df77b8d25f7267138d89d6"
+                },
+                "B": {
+                  "path": "comfy/ldm/modules/attention.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "default",
+                  "function_start": 55,
+                  "start": 55,
+                  "end": 58,
+                  "sha256": "8bd3a303dee739ee2b479fb6e5b448d3778c52f44a1f6dff27e2ca8b7f50f63c"
+                }
+              },
+              "edge": {
+                "to": 1152,
+                "name": "default",
+                "line": 620
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/hunyuan3d/vae.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttentionDecoder.__init__",
+                  "function_start": 472,
+                  "start": 472,
+                  "end": 508,
+                  "sha256": "a5b11a2734b64fb3a5009a88349ebc82a7e4e7aa4163125e6bd6d876c60e75b0"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/hydit/attn_layers.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttention.__init__",
+                  "function_start": 100,
+                  "start": 100,
+                  "end": 132,
+                  "sha256": "809a2150ace30f460115786946ecc2e0e8f2a63d56de5e72b268a90db5f7a480"
+                }
+              },
+              "skip": "no_trace"
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/lightricks/model.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "CrossAttention.__init__",
+                  "function_start": 255,
+                  "start": 255,
+                  "end": 271,
+                  "sha256": "ced109f5d5ec90afa3e78317bbfb4799e9e6cd22feb2a1ccb8e70f4d573335c7"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "exception",
+                      "RuntimeError"
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "RuntimeError"
+                  ],
+                  "frames": [
+                    [
+                      2,
+                      {
+                        "self": "SimpleNamespace",
+                        "query_dim": "SimpleNamespace",
+                        "context_dim": "NoneType",
+                        "heads": "int",
+                        "dim_head": "int",
+                        "dropout": "float"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "exception",
+                      "RuntimeError"
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "RuntimeError"
+                  ],
+                  "frames": [
+                    [
+                      2,
+                      {
+                        "self": "SimpleNamespace",
+                        "query_dim": "SimpleNamespace",
+                        "context_dim": "NoneType",
+                        "heads": "int",
+                        "dim_head": "int",
+                        "dropout": "float"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      2,
+                      "exception",
+                      "RuntimeError"
+                    ],
+                    [
+                      2,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "RuntimeError"
+                  ],
+                  "frames": [
+                    [
+                      2,
+                      {
+                        "self": "SimpleNamespace",
+                        "query_dim": "SimpleNamespace",
+                        "context_dim": "NoneType",
+                        "heads": "int",
+                        "dim_head": "int",
+                        "dropout": "float"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/ldm/hunyuan3d/vae.py",
+                  "revision": "7991341e89cab521441641505ac4b0eea292a829",
+                  "symbol": "ResidualCrossAttentionBlock.__init__",
+                  "function_start": 311,
+                  "start": 311,
+                  "end": 338,
+                  "sha256": "413c80e0cbe9627775cc225bb8e4c880136aeaf2ef73fd0f64b18915353f5c7f"
+                }
+              },
+              "skip": "no_trace"
+            }
+          ],
+          "choice": null,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              495,
+              1349,
+              1026,
+              485,
+              823,
+              4033,
+              483,
+              614,
+              222,
+              223,
+              987,
+              993,
+              994,
+              995,
+              996,
+              997,
+              998,
+              1007,
+              1008,
+              1025,
+              1068,
+              1069,
+              1165,
+              1166,
+              481,
+              482,
+              1024,
+              494,
+              597
+            ],
+            "encoder": {
+              "cosines": [
+                500627764,
+                567357975,
+                571965180,
+                467063949,
+                506247515,
+                511843953,
+                519014998,
+                534983532,
+                542660000,
+                510654182,
+                559277516,
+                564900652,
+                524855912,
+                559807117,
+                570636428,
+                580813654,
+                491533852,
+                597039870,
+                575754039,
+                583263003,
+                581228263,
+                556067361,
+                608663596,
+                562352696,
+                443771052,
+                514478286,
+                462435490,
+                445251461,
+                474163026
+              ],
+              "vectors_sha256": "dca07439bde79a0c62962810de9049c3d84623ebc14f7c6d64e7cb37d6aebf06",
+              "encode_ms": 7601,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "36467509fd4cca1c2f64e3b35fb137a27271e118037964a493bb3929f75fde43"
+            },
+            "top": [
+              1,
+              2,
+              0,
+              22,
+              17,
+              19,
+              20,
+              15
+            ]
+          }
+        },
+        "arms": {
+          "pure": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "not_located"
+          },
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "not_located"
+          },
+          "agent": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "not_located"
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "067d60a1033e5d816e8d54008468c2aaab85662a0b475d11de07eb4393c96f47",
+          "result": null
+        },
+        {
+          "request": "44379aff8e9c88dbce3e63566e0605f4cc8d474401ae817ce1f2a10875dd64d0",
+          "result": null
+        },
+        {
+          "request": "eb98d7da39a496c54f6fe2018d227ea80e869c00fd4a81390b13374f8f2358c2",
+          "result": null
+        },
+        {
+          "request": "2cdf7436a2dafc6837f7962ec7a174142dfe8396a6c1277d929270b36acba677",
+          "result": [
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  12,
+                  "exception",
+                  "NameError"
+                ],
+                [
+                  12,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "NameError"
+              ],
+              "frames": [
+                [
+                  12,
+                  {
+                    "self": "SimpleNamespace",
+                    "x": "SimpleNamespace"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  12,
+                  "exception",
+                  "NameError"
+                ],
+                [
+                  12,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "NameError"
+              ],
+              "frames": [
+                [
+                  12,
+                  {
+                    "self": "SimpleNamespace",
+                    "x": "SimpleNamespace"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  12,
+                  "line",
+                  ""
+                ],
+                [
+                  12,
+                  "exception",
+                  "NameError"
+                ],
+                [
+                  12,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "NameError"
+              ],
+              "frames": [
+                [
+                  12,
+                  {
+                    "self": "SimpleNamespace",
+                    "x": "SimpleNamespace"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "4d64f404080b24748039507744ea7fe0db7feccc15a240455e94c993570d36df",
+          "result": null
+        },
+        {
+          "request": "a794ad335601028e69b1837b6e2e9cf3370364201c3b9fcc5c265360ec3eb73b",
+          "result": null
+        },
+        {
+          "request": "fa843653d42fb64b1002445764c1a62ac28899aa83db084c8a250154a6d54215",
+          "result": null
+        },
+        {
+          "request": "a33ec110d71fac530edcc04125c6d01043afdbe5197a2a4856063eea309bc1a7",
+          "result": null
+        },
+        {
+          "request": "7a5a672b7b5f68fcf23988c1f0de824200cf1c86a392545b4e51b4545c6a1165",
+          "result": null
+        },
+        {
+          "request": "5186676301101a230dfc5b700e05c62ad27d6f6c3d74a469510b708e88234e91",
+          "result": null
+        },
+        {
+          "request": "c37f6dd5cf71245e3e3dbe8dc86581d52d56240ca9a55936c244f68258a6ae78",
+          "result": null
+        },
+        {
+          "request": "226704f94db58aed042ec97cda92ce00ec755eebd38b2f43180610f994fb37a5",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "RuntimeError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "RuntimeError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "query_dim": "SimpleNamespace",
+                    "context_dim": "NoneType",
+                    "heads": "int",
+                    "dim_head": "int",
+                    "dropout": "float"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "RuntimeError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "RuntimeError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "query_dim": "SimpleNamespace",
+                    "context_dim": "NoneType",
+                    "heads": "int",
+                    "dim_head": "int",
+                    "dropout": "float"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "RuntimeError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "RuntimeError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "self": "SimpleNamespace",
+                    "query_dim": "SimpleNamespace",
+                    "context_dim": "NoneType",
+                    "heads": "int",
+                    "dim_head": "int",
+                    "dropout": "float"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "6056f6faaac35a515d9c3d23daed481d003bace2e92ff22b6eb46d1a30c2942e",
+          "result": null
+        }
+      ]
+    },
+    "D12": {
+      "audit": {
+        "pure_location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/model_base.py",
+                  "revision": "31ca603ccbc45ab4db1279aa485c715b96b2aae8",
+                  "symbol": "CosmosPredict2.process_timestep",
+                  "function_start": 1024,
+                  "start": 1024,
+                  "end": 1030,
+                  "sha256": "94a8174c22fb848ccf19dbb1ec241228f961996b63c9bf1d5e51c0af774ea7cf"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "exception",
+                      "IndexError"
+                    ],
+                    [
+                      4,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "IndexError"
+                  ],
+                  "frames": [
+                    [
+                      4,
+                      {
+                        "self": "NoneType",
+                        "timestep": "Time",
+                        "x": "NoneType",
+                        "denoise_mask": "Mask",
+                        "kwargs": "dict"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "exception",
+                      "IndexError"
+                    ],
+                    [
+                      4,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "IndexError"
+                  ],
+                  "frames": [
+                    [
+                      4,
+                      {
+                        "self": "NoneType",
+                        "timestep": "Time",
+                        "x": "NoneType",
+                        "denoise_mask": "Mask",
+                        "kwargs": "dict"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    0.3
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              1494,
+              2923,
+              1489,
+              2925,
+              1317,
+              2922,
+              1490,
+              767,
+              1167,
+              3477,
+              1491,
+              2924,
+              1492,
+              2397,
+              2356,
+              2361,
+              2735,
+              1636,
+              1311,
+              1313,
+              1321,
+              1479,
+              1766,
+              2732,
+              1318,
+              1269,
+              2919,
+              796,
+              797,
+              1147
+            ],
+            "encoder": {
+              "method": "term_cosine",
+              "input_sha256": "af732007f8a9d607afe84193592f1ada768f8d54937e44456b5f01d817e013f6",
+              "cosines": [
+                215165741,
+                139686059,
+                158113883,
+                138013112,
+                136398868,
+                115044748,
+                124568220,
+                103509834,
+                70710678,
+                38924947,
+                115044748,
+                113389342,
+                151185789,
+                100000000,
+                97590007,
+                67419986,
+                68199434,
+                119522861,
+                95831485,
+                124568220,
+                115044748,
+                150000000,
+                141421356,
+                87705802,
+                80321933,
+                31311215,
+                73521462,
+                52704628,
+                55901699,
+                0
+              ]
+            },
+            "top": [
+              0,
+              2,
+              1,
+              3,
+              12,
+              4,
+              6,
+              5
+            ]
+          }
+        },
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/model_base.py",
+                  "revision": "31ca603ccbc45ab4db1279aa485c715b96b2aae8",
+                  "symbol": "CosmosPredict2.process_timestep",
+                  "function_start": 1024,
+                  "start": 1024,
+                  "end": 1030,
+                  "sha256": "94a8174c22fb848ccf19dbb1ec241228f961996b63c9bf1d5e51c0af774ea7cf"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "exception",
+                      "IndexError"
+                    ],
+                    [
+                      4,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "IndexError"
+                  ],
+                  "frames": [
+                    [
+                      4,
+                      {
+                        "self": "NoneType",
+                        "timestep": "Time",
+                        "x": "NoneType",
+                        "denoise_mask": "Mask",
+                        "kwargs": "dict"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "exception",
+                      "IndexError"
+                    ],
+                    [
+                      4,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "IndexError"
+                  ],
+                  "frames": [
+                    [
+                      4,
+                      {
+                        "self": "NoneType",
+                        "timestep": "Time",
+                        "x": "NoneType",
+                        "denoise_mask": "Mask",
+                        "kwargs": "dict"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    0.3
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              1494,
+              2923,
+              1489,
+              2925,
+              1317,
+              2922,
+              1490,
+              767,
+              1167,
+              3477,
+              1491,
+              2924,
+              1492,
+              2397,
+              2356,
+              2361,
+              2735,
+              1636,
+              1311,
+              1313,
+              1321,
+              1479,
+              1766,
+              2732,
+              1318,
+              1269,
+              2919,
+              796,
+              797,
+              1147
+            ],
+            "encoder": {
+              "cosines": [
+                702993253,
+                580757281,
+                557714823,
+                606031169,
+                542025832,
+                538117722,
+                565944615,
+                528411613,
+                576108392,
+                463090783,
+                533768844,
+                572320872,
+                588158391,
+                565640346,
+                479608107,
+                452760972,
+                522279124,
+                523187948,
+                526843660,
+                572740691,
+                543649232,
+                628988903,
+                505809878,
+                544937453,
+                435112231,
+                518978427,
+                539955810,
+                456433699,
+                462997910,
+                407664389
+              ],
+              "vectors_sha256": "44052cf2a7f7254537f3c8b35798c842786c76d6af6f68be4a0dc7e329e3f5b8",
+              "encode_ms": 6598,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "af732007f8a9d607afe84193592f1ada768f8d54937e44456b5f01d817e013f6"
+            },
+            "top": [
+              0,
+              1,
+              3,
+              2,
+              21,
+              12,
+              8,
+              6
+            ]
+          }
+        },
+        "arms": {
+          "pure": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "b405eb59cb5948e54c8a00c7c693c97944f5cd319be3366e87be9e036d98bad3",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  2
+                ],
+                "regressed": [
+                  2
+                ],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.7
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "NoneType",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "boundary"
+              },
+              {
+                "origin": "grammar",
+                "patch": "335f7bc332ebed732b37a0b5e73ce8256e1fe162dea0760f3b080701795dfcb6",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "flag"
+              },
+              {
+                "origin": "grammar",
+                "patch": "c097cc63c4e5df815ae2296c059402309ff4fea7b41c18cd4acca68c2af63d10",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              },
+              {
+                "origin": "grammar",
+                "patch": "328c50ee406ecc991792e7ddc39aa630eb836c5596d0bbbad3f99dc0b6846012",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  2
+                ],
+                "regressed": [
+                  2
+                ],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.7
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "NoneType",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "invert_guard"
+              },
+              {
+                "origin": "grammar",
+                "patch": "4ce0008e61f1bcce4ba2fb7fcf29520ed38d01a510d596a491ccfde34d27438d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "16d11f2cb152bfdf7bae6bdff6d998e8c6d68af46fd67e7bca67a52fe38d2d63",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              }
+            ],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/model_base.py",
+                "revision": "31ca603ccbc45ab4db1279aa485c715b96b2aae8",
+                "symbol": "CosmosPredict2.process_timestep",
+                "function_start": 1024,
+                "start": 1024,
+                "end": 1030,
+                "sha256": "94a8174c22fb848ccf19dbb1ec241228f961996b63c9bf1d5e51c0af774ea7cf"
+              }
+            },
+            "rank": [
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "eb5cecd5c501f37dfb46a3eb03e8b1ae1dda27701dc63e865e1ff52d3eca86c4",
+                    "result_sha256": "bd618759289cb86dd387d88a35a3045f665ecc689d888b7b254d1c4c4910f70c",
+                    "receipt": {
+                      "effect_id": "27a0274b-5aa8-41de-9008-991f2d0f7c05",
+                      "action_sha256": "sha256:c37e6d1c08abe2987c13f22ec3d749334c3b9a014f29747afde38ccded82c7d9",
+                      "elapsed_ns": 24458853
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "85e1c6eb3193c903e1bda48b7875e5510d2d1de991710eb764919bc7b5ce070e",
+                    "result_sha256": "bd618759289cb86dd387d88a35a3045f665ecc689d888b7b254d1c4c4910f70c",
+                    "receipt": {
+                      "effect_id": "db627d3f-4c13-475b-a02d-19dac7313d91",
+                      "action_sha256": "sha256:2b51acd20131c994d9a860058b88efef49b95b3f98a7ea836df370cdf3345d37",
+                      "elapsed_ns": 760247
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "pool": 48,
+            "invalid_rules": 10,
+            "runs": 6
+          },
+          "rules": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "b405eb59cb5948e54c8a00c7c693c97944f5cd319be3366e87be9e036d98bad3",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  2
+                ],
+                "regressed": [
+                  2
+                ],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.7
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "NoneType",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "boundary"
+              },
+              {
+                "origin": "grammar",
+                "patch": "335f7bc332ebed732b37a0b5e73ce8256e1fe162dea0760f3b080701795dfcb6",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "flag"
+              },
+              {
+                "origin": "grammar",
+                "patch": "c097cc63c4e5df815ae2296c059402309ff4fea7b41c18cd4acca68c2af63d10",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              },
+              {
+                "origin": "grammar",
+                "patch": "328c50ee406ecc991792e7ddc39aa630eb836c5596d0bbbad3f99dc0b6846012",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  2
+                ],
+                "regressed": [
+                  2
+                ],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.7
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "NoneType",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "invert_guard"
+              },
+              {
+                "origin": "grammar",
+                "patch": "4ce0008e61f1bcce4ba2fb7fcf29520ed38d01a510d596a491ccfde34d27438d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "16d11f2cb152bfdf7bae6bdff6d998e8c6d68af46fd67e7bca67a52fe38d2d63",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              }
+            ],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/model_base.py",
+                "revision": "31ca603ccbc45ab4db1279aa485c715b96b2aae8",
+                "symbol": "CosmosPredict2.process_timestep",
+                "function_start": 1024,
+                "start": 1024,
+                "end": 1030,
+                "sha256": "94a8174c22fb848ccf19dbb1ec241228f961996b63c9bf1d5e51c0af774ea7cf"
+              }
+            },
+            "rank": [
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "eb5cecd5c501f37dfb46a3eb03e8b1ae1dda27701dc63e865e1ff52d3eca86c4",
+                    "result_sha256": "bd618759289cb86dd387d88a35a3045f665ecc689d888b7b254d1c4c4910f70c",
+                    "receipt": {
+                      "effect_id": "54954684-386a-476d-9d92-8d9b11c6d2c6",
+                      "action_sha256": "sha256:ee61435af8161baf9e8e27dce06622a5793a696acbff644a21f5c1d4fb19ee4e",
+                      "elapsed_ns": 36521778
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "85e1c6eb3193c903e1bda48b7875e5510d2d1de991710eb764919bc7b5ce070e",
+                    "result_sha256": "bd618759289cb86dd387d88a35a3045f665ecc689d888b7b254d1c4c4910f70c",
+                    "receipt": {
+                      "effect_id": "c3b415a6-c9af-46a9-b178-c3c7475f7b14",
+                      "action_sha256": "sha256:36e416bf24ed9456592e642f67d72435be57c94d1355e31ba787ac29a05aa108",
+                      "elapsed_ns": 1058135
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "pool": 48,
+            "invalid_rules": 10,
+            "runs": 6
+          },
+          "agent": {
+            "attempts": [
+              {
+                "origin": "model",
+                "patch": "77e69744642460a61093621eada519bcd37ff6ba5371402e5286c8c15a87cd33",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        6,
+                        "line",
+                        ""
+                      ],
+                      [
+                        6,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        6,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        6,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict",
+                          "condition_video_mask_B_1_T_1_1": "NoneType"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        6,
+                        "line",
+                        ""
+                      ],
+                      [
+                        6,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        6,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        6,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict",
+                          "condition_video_mask_B_1_T_1_1": "NoneType"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "model",
+                "patch": "0ca168b5762aae0642dc2f154267c2fb9aa5dcbf3a222d5878c29a1196ebfc1d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict",
+                          "condition_video_mask_B_1_T_1_1": "NoneType"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict",
+                          "condition_video_mask_B_1_T_1_1": "NoneType"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "model",
+                "patch": "a2428abcdd6275b3f0fc5b0d9b553379265bf8ab8a8cc5f5deeece08ba79250e",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict",
+                          "condition_video_mask_B_1_T_1_1": "NoneType"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict",
+                          "condition_video_mask_B_1_T_1_1": "NoneType"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "grammar",
+                "patch": "b405eb59cb5948e54c8a00c7c693c97944f5cd319be3366e87be9e036d98bad3",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  2
+                ],
+                "regressed": [
+                  2
+                ],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.7
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "NoneType",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "boundary"
+              },
+              {
+                "origin": "grammar",
+                "patch": "335f7bc332ebed732b37a0b5e73ce8256e1fe162dea0760f3b080701795dfcb6",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "flag"
+              },
+              {
+                "origin": "grammar",
+                "patch": "c097cc63c4e5df815ae2296c059402309ff4fea7b41c18cd4acca68c2af63d10",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "IndexError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "IndexError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "self": "NoneType",
+                          "timestep": "Time",
+                          "x": "NoneType",
+                          "denoise_mask": "Mask",
+                          "kwargs": "dict"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      0.3
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              }
+            ],
+            "turns": [
+              {
+                "request_sha256": "cde138686d0347d8144de8334584199a8409a03c2438eb44b7aba8e80e663cd8",
+                "elapsed_ms": 6112,
+                "elapsed_ns": 6111144585,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"inspect_exception\"\n}",
+                "usage": {
+                  "prompt_tokens": 247,
+                  "completion_tokens": 13,
+                  "total_tokens": 260
+                },
+                "sha256": "8e8780818c00017fae882aafc9d302f49cc57b4c12a84d57285e6f165a913be8"
+              },
+              {
+                "request_sha256": "97e4333bab0e01fe994434b3f15c59e79e7985746767f2d57a671ba2fd437f13",
+                "elapsed_ms": 33519,
+                "elapsed_ns": 33518682874,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:3\",\n      \"new\": \"        return timestep if denoise_mask is None else timestep\"\n    },\n    {\n      \"at\": \"A:4\",\n      \"new\": \"    condition_video_mask_B_1_T_1_1 = denoise_mask.mean(dim=[1, 3, 4], keepdim=True) if denoise_mask.ndim > 4 else None\"\n    },\n    {\n      \"at\": \"A:5\",\n      \"new\": \"    c_noise_B_1_T_1_1 = 0.0 * (1.0 - condition_video_mask_B_1_T_1_1) + timestep.reshape(timestep.shape[0], 1, 1, 1, 1) * condition_video_mask_B_1_T_1_1 if condition_video_mask_B_1_T_1_1 is not None else timestep\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 499,
+                  "completion_tokens": 207,
+                  "total_tokens": 706
+                },
+                "sha256": "a84922253cc70952e2ce85371d1a971124dbc2d4f285ed94b026cb541b231993"
+              },
+              {
+                "request_sha256": "06b5519e189d8fb0d003102ea87aacbc6f1ce6c687061a81c5f3a18d1dea957b",
+                "elapsed_ms": 34086,
+                "elapsed_ns": 34086037562,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:3\",\n      \"new\": \"        return timestep if denoise_mask is None else timestep\"\n    },\n    {\n      \"at\": \"A:4\",\n      \"new\": \"    condition_video_mask_B_1_T_1_1 = denoise_mask.mean(dim=[1, 3, 4], keepdim=True) if denoise_mask.ndim > 4 else None\"\n    },\n    {\n      \"at\": \"A:5\",\n      \"new\": \"    c_noise_B_1_T_1_1 = 0.0 * (1.0 - condition_video_mask_B_1_T_1_1) + timestep.reshape(timestep.shape[0], 1, 1, 1, 1) * condition_video_mask_B_1_T_1_1\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 755,
+                  "completion_tokens": 190,
+                  "total_tokens": 945
+                },
+                "sha256": "58e8941233d83716cca75ef9f290b13194120f5a1cc4cb74e8f78ac1a50215cf"
+              },
+              {
+                "request_sha256": "dd187491a301824df6d4749463292c88b27be84ca71ee7eb48e33e2e507a34e5",
+                "elapsed_ms": 26721,
+                "elapsed_ns": 26720335115,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:4\",\n      \"new\": \"    condition_video_mask_B_1_T_1_1 = denoise_mask.mean(dim=[1, 3, 4], keepdim=True) if denoise_mask.ndim > 4 else None\"\n    },\n    {\n      \"at\": \"A:5\",\n      \"new\": \"    c_noise_B_1_T_1_1 = 0.0 * (1.0 - condition_video_mask_B_1_T_1_1) + timestep.reshape(timestep.shape[0], 1, 1, 1, 1) * condition_video_mask_B_1_T_1_1\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 868,
+                  "completion_tokens": 159,
+                  "total_tokens": 1027
+                },
+                "sha256": "ce0a163fa48845ef5f850e296020ffd2b9e9dfdd6bb995d58a882e9990322523"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "wrong_result",
+                "anchors": [
+                  "A:3",
+                  "A:4",
+                  "A:5"
+                ],
+                "avoid": [
+                  "        return timestep if denoise_mask is None else timestep",
+                  "    condition_video_mask_B_1_T_1_1 = denoise_mask.mean(dim=[1, 3, 4], keepdim=True) if denoise_mask.ndim > 4 else N",
+                  "    c_noise_B_1_T_1_1 = 0.0 * (1.0 - condition_video_mask_B_1_T_1_1) + timestep.reshape(timestep.shape[0], 1, 1, 1,"
+                ],
+                "actual": [
+                  "error",
+                  "AttributeError"
+                ],
+                "expected": [
+                  "value",
+                  0.3
+                ],
+                "frames": [
+                  [
+                    6,
+                    {
+                      "self": "NoneType",
+                      "timestep": "Time",
+                      "x": "NoneType",
+                      "denoise_mask": "Mask",
+                      "kwargs": "dict",
+                      "condition_video_mask_B_1_T_1_1": "NoneType"
+                    }
+                  ]
+                ],
+                "regressed": [],
+                "failed_rows": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "error": "wrong_result",
+                "anchors": [
+                  "A:3",
+                  "A:4",
+                  "A:5"
+                ],
+                "avoid": [
+                  "        return timestep if denoise_mask is None else timestep",
+                  "    condition_video_mask_B_1_T_1_1 = denoise_mask.mean(dim=[1, 3, 4], keepdim=True) if denoise_mask.ndim > 4 else N",
+                  "    c_noise_B_1_T_1_1 = 0.0 * (1.0 - condition_video_mask_B_1_T_1_1) + timestep.reshape(timestep.shape[0], 1, 1, 1,"
+                ],
+                "actual": [
+                  "error",
+                  "TypeError"
+                ],
+                "expected": [
+                  "value",
+                  0.3
+                ],
+                "frames": [
+                  [
+                    5,
+                    {
+                      "self": "NoneType",
+                      "timestep": "Time",
+                      "x": "NoneType",
+                      "denoise_mask": "Mask",
+                      "kwargs": "dict",
+                      "condition_video_mask_B_1_T_1_1": "NoneType"
+                    }
+                  ]
+                ],
+                "regressed": [],
+                "failed_rows": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "error": "wrong_result",
+                "anchors": [
+                  "A:4",
+                  "A:5"
+                ],
+                "avoid": [
+                  "    condition_video_mask_B_1_T_1_1 = denoise_mask.mean(dim=[1, 3, 4], keepdim=True) if denoise_mask.ndim > 4 else N",
+                  "    c_noise_B_1_T_1_1 = 0.0 * (1.0 - condition_video_mask_B_1_T_1_1) + timestep.reshape(timestep.shape[0], 1, 1, 1,"
+                ],
+                "actual": [
+                  "error",
+                  "TypeError"
+                ],
+                "expected": [
+                  "value",
+                  0.3
+                ],
+                "frames": [
+                  [
+                    5,
+                    {
+                      "self": "NoneType",
+                      "timestep": "Time",
+                      "x": "NoneType",
+                      "denoise_mask": "Mask",
+                      "kwargs": "dict",
+                      "condition_video_mask_B_1_T_1_1": "NoneType"
+                    }
+                  ]
+                ],
+                "regressed": [],
+                "failed_rows": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/model_base.py",
+                "revision": "31ca603ccbc45ab4db1279aa485c715b96b2aae8",
+                "symbol": "CosmosPredict2.process_timestep",
+                "function_start": 1024,
+                "start": 1024,
+                "end": 1030,
+                "sha256": "94a8174c22fb848ccf19dbb1ec241228f961996b63c9bf1d5e51c0af774ea7cf"
+              }
+            },
+            "rank": [
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "eb5cecd5c501f37dfb46a3eb03e8b1ae1dda27701dc63e865e1ff52d3eca86c4",
+                    "result_sha256": "bd618759289cb86dd387d88a35a3045f665ecc689d888b7b254d1c4c4910f70c",
+                    "receipt": {
+                      "effect_id": "15ab13fe-2267-428e-b405-da21d7435b66",
+                      "action_sha256": "sha256:b3c3b30471a72b559392e200e658d3083d08abd3c60aa24bf0b09b1d2c7f2ca7",
+                      "elapsed_ns": 25701007
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "85e1c6eb3193c903e1bda48b7875e5510d2d1de991710eb764919bc7b5ce070e",
+                    "result_sha256": "bd618759289cb86dd387d88a35a3045f665ecc689d888b7b254d1c4c4910f70c",
+                    "receipt": {
+                      "effect_id": "812a0322-74ec-41b8-b826-6f2e12db9d8a",
+                      "action_sha256": "sha256:a07e24655545efc7f296610cd00cbd3eded4ee790002bb8e0229561612668550",
+                      "elapsed_ns": 913050
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_exception",
+            "evidence": [
+              [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ],
+              [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            ],
+            "pool": 48,
+            "invalid_rules": 0,
+            "runs": 6
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "2ea2564a458acb879332be89a5da9c0e8f2981e1b0d00f6b0a6ab7e4b4332cb5",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "2a1c336665c79c8aecb02f4b889d8904028295ac2a5ed501c900b0f37522f8e4",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.7
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "NoneType",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "bb148c5348337972685e6c8ca2de81bcb3e7277ee5588483a374e2fb1cab9adc",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "eacad82695db910ba791f62f1e6fe84a888016f6011e063fc3612b17a9605226",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "6df164b6c60d7d18afe68fc02683b6a14108d448f3f1d8aeb673d4cd75dc7acf",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.7
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "NoneType",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "063999c767c20e581500842fc864254826a4d2597deea49eb2161015f1dcf4cb",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "88985013b3df539586a8e4295c685eda31ea15f4316445004f879f7971498f5d",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "IndexError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "IndexError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "90c7a7f517de8a2d03947b2ebe6d9fa3d4132048c679d059f37e6b56931bf907",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  6,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  6,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict",
+                    "condition_video_mask_B_1_T_1_1": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  6,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  6,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict",
+                    "condition_video_mask_B_1_T_1_1": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "a182e392469425276db9d224b64e6ef130e4ee50f96a1dc874dfe51fda329b45",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict",
+                    "condition_video_mask_B_1_T_1_1": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict",
+                    "condition_video_mask_B_1_T_1_1": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "request": "0611514479f4af5537e52688f6d80f331761531e8d76e15989ad761d4efcacd5",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict",
+                    "condition_video_mask_B_1_T_1_1": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "self": "NoneType",
+                    "timestep": "Time",
+                    "x": "NoneType",
+                    "denoise_mask": "Mask",
+                    "kwargs": "dict",
+                    "condition_video_mask_B_1_T_1_1": "NoneType"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                0.3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "D13": {
+      "audit": {
+        "pure_location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy_extras/nodes_custom_sampler.py",
+                  "revision": "29011ba87eb2131c7943bf0eaf9ac8c0a6ff3c7f",
+                  "symbol": "Noise_EmptyNoise.generate_noise",
+                  "function_start": 702,
+                  "start": 702,
+                  "end": 704,
+                  "sha256": "014db69ad338cc84e2fb8805d7878e2a6b80f8c504ea25821058dba1a7db317b"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "exception",
+                      "AttributeError"
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "AttributeError"
+                  ],
+                  "frames": [
+                    [
+                      3,
+                      {
+                        "self": "NoneType",
+                        "input_latent": "dict",
+                        "latent_image": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "exception",
+                      "AttributeError"
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "AttributeError"
+                  ],
+                  "frames": [
+                    [
+                      3,
+                      {
+                        "self": "NoneType",
+                        "input_latent": "dict",
+                        "latent_image": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        1,
+                        5
+                      ],
+                      "half",
+                      "dense",
+                      "cpu"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              4447,
+              5478,
+              4780,
+              4451,
+              4467,
+              2249,
+              4779,
+              4885,
+              4880,
+              5257,
+              2592,
+              4246,
+              4283,
+              4347,
+              4387,
+              4671,
+              4687,
+              4694,
+              4927,
+              5132,
+              5188,
+              5572,
+              2594,
+              396,
+              2288,
+              3318,
+              5597,
+              3327,
+              5450,
+              2276,
+              2303,
+              5595
+            ],
+            "encoder": {
+              "method": "term_cosine",
+              "input_sha256": "4db3f036a0a10ec62c3200bb78157a4e8eb60b2baae559713772c425f8ddaa12",
+              "cosines": [
+                362620334,
+                220192753,
+                150755672,
+                114991915,
+                142450721,
+                199778147,
+                113066754,
+                87038828,
+                107443062,
+                138781845,
+                191459895,
+                146254485,
+                150755672,
+                148453924,
+                150755672,
+                150755672,
+                153167916,
+                153167916,
+                150755672,
+                148453924,
+                150755672,
+                190692518,
+                133185432,
+                197951896,
+                31098521,
+                130558242,
+                65025609,
+                80582296,
+                33296358,
+                37688918,
+                51708769,
+                47673129
+              ]
+            },
+            "top": [
+              0,
+              1,
+              5,
+              2,
+              10,
+              3,
+              23,
+              4
+            ]
+          }
+        },
+        "location": {
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy_extras/nodes_custom_sampler.py",
+                  "revision": "29011ba87eb2131c7943bf0eaf9ac8c0a6ff3c7f",
+                  "symbol": "Noise_EmptyNoise.generate_noise",
+                  "function_start": 702,
+                  "start": 702,
+                  "end": 704,
+                  "sha256": "014db69ad338cc84e2fb8805d7878e2a6b80f8c504ea25821058dba1a7db317b"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "exception",
+                      "AttributeError"
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "AttributeError"
+                  ],
+                  "frames": [
+                    [
+                      3,
+                      {
+                        "self": "NoneType",
+                        "input_latent": "dict",
+                        "latent_image": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "exception",
+                      "AttributeError"
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "error",
+                    "AttributeError"
+                  ],
+                  "frames": [
+                    [
+                      3,
+                      {
+                        "self": "NoneType",
+                        "input_latent": "dict",
+                        "latent_image": "SimpleNamespace"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        1,
+                        5
+                      ],
+                      "half",
+                      "dense",
+                      "cpu"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "choice": 0,
+          "ambiguous": false,
+          "search": {
+            "order": [
+              4447,
+              5478,
+              4780,
+              4451,
+              4467,
+              2249,
+              4779,
+              4885,
+              4880,
+              5257,
+              2592,
+              4246,
+              4283,
+              4347,
+              4387,
+              4671,
+              4687,
+              4694,
+              4927,
+              5132,
+              5188,
+              5572,
+              2594,
+              396,
+              2288,
+              3318,
+              5597,
+              3327,
+              5450,
+              2276,
+              2303,
+              5595
+            ],
+            "encoder": {
+              "cosines": [
+                706041890,
+                669358657,
+                566598331,
+                647832270,
+                598075245,
+                560085451,
+                483028473,
+                552001023,
+                575951153,
+                565815718,
+                601810852,
+                580552594,
+                581183525,
+                569952107,
+                582501488,
+                552212553,
+                555774088,
+                585491202,
+                574227515,
+                581102794,
+                568007016,
+                621441128,
+                610559299,
+                582576688,
+                513306619,
+                506004042,
+                622819853,
+                478698690,
+                508959024,
+                413969381,
+                451039242,
+                573604186
+              ],
+              "vectors_sha256": "4a8c3996c4a83e50f493755a8043170f9cdc01a98501b96123955727bab77c36",
+              "encode_ms": 7001,
+              "version": "0.13.4",
+              "calls": 5,
+              "input_sha256": "4db3f036a0a10ec62c3200bb78157a4e8eb60b2baae559713772c425f8ddaa12"
+            },
+            "top": [
+              0,
+              1,
+              3,
+              4,
+              2,
+              26,
+              10,
+              21
+            ]
+          }
+        },
+        "arms": {
+          "pure": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "4fb352256b013296a19eda346fe3193faba7fb542596cec919c5b9e53e3d43f0",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "self": "NoneType",
+                          "input_latent": "dict",
+                          "latent_image": "SimpleNamespace"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "self": "NoneType",
+                          "input_latent": "dict",
+                          "latent_image": "SimpleNamespace"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      [
+                        [
+                          1,
+                          5
+                        ],
+                        "half",
+                        "dense",
+                        "cpu"
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              }
+            ],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy_extras/nodes_custom_sampler.py",
+                "revision": "29011ba87eb2131c7943bf0eaf9ac8c0a6ff3c7f",
+                "symbol": "Noise_EmptyNoise.generate_noise",
+                "function_start": 702,
+                "start": 702,
+                "end": 704,
+                "sha256": "014db69ad338cc84e2fb8805d7878e2a6b80f8c504ea25821058dba1a7db317b"
+              }
+            },
+            "rank": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "2b6244d1b805a06130b013588302e892dcc546701fd2ff76ba17170d755d6d44",
+                    "result_sha256": "b5fe0da1847d718c7e5d208dc7c8ef96503c3c4a2fa357cf4c69e729b75fecc4",
+                    "receipt": {
+                      "effect_id": "ed7cebd9-715f-4812-84ae-b6d135766d19",
+                      "action_sha256": "sha256:d93ec4df8e35a62543a673e19cbd3175da1b733be838ea70650c7d600a12e581",
+                      "elapsed_ns": 29548344
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "ead9f6e5766c0dd786fd2df2e4a45821ca71962336f4fce18015f1f670f0bc1f",
+                    "result_sha256": "b5fe0da1847d718c7e5d208dc7c8ef96503c3c4a2fa357cf4c69e729b75fecc4",
+                    "receipt": {
+                      "effect_id": "2efc8f7d-e68d-4e10-989b-770a9b2835f7",
+                      "action_sha256": "sha256:5504a1d9c1fa6bc48493cafc20bc2413c0ea9bbdf9aea0c4b71864be30f9b4e9",
+                      "elapsed_ns": 833959
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "pool": 1,
+            "invalid_rules": 0,
+            "runs": 1
+          },
+          "rules": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "4fb352256b013296a19eda346fe3193faba7fb542596cec919c5b9e53e3d43f0",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "self": "NoneType",
+                          "input_latent": "dict",
+                          "latent_image": "SimpleNamespace"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "self": "NoneType",
+                          "input_latent": "dict",
+                          "latent_image": "SimpleNamespace"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      [
+                        [
+                          1,
+                          5
+                        ],
+                        "half",
+                        "dense",
+                        "cpu"
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              }
+            ],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy_extras/nodes_custom_sampler.py",
+                "revision": "29011ba87eb2131c7943bf0eaf9ac8c0a6ff3c7f",
+                "symbol": "Noise_EmptyNoise.generate_noise",
+                "function_start": 702,
+                "start": 702,
+                "end": 704,
+                "sha256": "014db69ad338cc84e2fb8805d7878e2a6b80f8c504ea25821058dba1a7db317b"
+              }
+            },
+            "rank": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "2b6244d1b805a06130b013588302e892dcc546701fd2ff76ba17170d755d6d44",
+                    "result_sha256": "b5fe0da1847d718c7e5d208dc7c8ef96503c3c4a2fa357cf4c69e729b75fecc4",
+                    "receipt": {
+                      "effect_id": "ec5c9c07-491d-4d7d-91ec-1b1d91fae70b",
+                      "action_sha256": "sha256:e07c77ccd64f9d014f7c4787f0e758a55d27cfc9e38d636d55b438e5a2a3feaa",
+                      "elapsed_ns": 24971041
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "ead9f6e5766c0dd786fd2df2e4a45821ca71962336f4fce18015f1f670f0bc1f",
+                    "result_sha256": "b5fe0da1847d718c7e5d208dc7c8ef96503c3c4a2fa357cf4c69e729b75fecc4",
+                    "receipt": {
+                      "effect_id": "dda55d27-0a3a-4802-9519-52214b7d8c42",
+                      "action_sha256": "sha256:66284b778689a13cabbcf2c419edf4514f79060efecda5dbf64efa6236999bcd",
+                      "elapsed_ns": 819520
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "pool": 1,
+            "invalid_rules": 0,
+            "runs": 1
+          },
+          "agent": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "4fb352256b013296a19eda346fe3193faba7fb542596cec919c5b9e53e3d43f0",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "self": "NoneType",
+                          "input_latent": "dict",
+                          "latent_image": "SimpleNamespace"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "self": "NoneType",
+                          "input_latent": "dict",
+                          "latent_image": "SimpleNamespace"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "value",
+                      [
+                        [
+                          1,
+                          5
+                        ],
+                        "half",
+                        "dense",
+                        "cpu"
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              }
+            ],
+            "turns": [
+              {
+                "request_sha256": "363edc72489b99167ccf21283a9b2460dc09af6bb7dfa4fa880483d06bdbd682",
+                "elapsed_ms": 3386,
+                "elapsed_ns": 3386200315,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"inspect_exception\"\n}",
+                "usage": {
+                  "prompt_tokens": 130,
+                  "completion_tokens": 13,
+                  "total_tokens": 143
+                },
+                "sha256": "7d6fccfa540564655d354c92bb17986891adbc41598fc2fad24db3dfccb4ba60"
+              },
+              {
+                "request_sha256": "c58c3f72039f2518b94e6cc0e393d889dd78e9e3f3d2c3ef4754652779b3bc7f",
+                "elapsed_ms": 15382,
+                "elapsed_ns": 15381709901,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A:3\", \"new\": \"    return torch.zeros(latent_image.shape, dtype=latent_image.dtype, layout=latent_image.layout, device='cpu') if isinstance(latent_image, torch.Tensor) else torch.zeros(tuple(latent_image), dtype=torch.float16, layout=torch.strided, device='cpu')\"}]}",
+                "usage": {
+                  "prompt_tokens": 425,
+                  "completion_tokens": 77,
+                  "total_tokens": 502
+                },
+                "sha256": "14689e09389a2603ec763c38992e91646583be34f5d933d83a97b19884e2ef94"
+              },
+              {
+                "request_sha256": "7674cc6a64d8d2363f04bfd70f9a1e9c0cd0d693dcf522546b769e4125ef86fa",
+                "elapsed_ms": 12268,
+                "elapsed_ns": 12267556613,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:3\",\n      \"new\": \"    return torch.zeros(latent_image.shape, dtype=latent_image.dtype, layout=latent_image.layout, device='cpu')\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 509,
+                  "completion_tokens": 55,
+                  "total_tokens": 564
+                },
+                "sha256": "1e66bb77a071b4734a44d4433ed7b7f8943322cc4fcd9a99041db48c9c364442"
+              },
+              {
+                "request_sha256": "9dd7ba3635dec4b49d0b095587fa24aa7ebd9a933e62506faf75bffbcd959dd6",
+                "elapsed_ms": 10178,
+                "elapsed_ns": 10177440060,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"edits\": [\n    {\n      \"at\": \"A:3\",\n      \"new\": \"    return torch.zeros(latent_image.shape, dtype=latent_image.dtype, layout=latent_image.layout, device='cpu')\"\n    }\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 574,
+                  "completion_tokens": 55,
+                  "total_tokens": 629
+                },
+                "sha256": "41461ddd0941e8c3a82d57b60079b1d88e20e943270b0682f2123552528a95d0"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "unknown_attribute",
+                "anchors": [
+                  "A:3"
+                ],
+                "avoid": [
+                  "    return torch.zeros(latent_image.shape, dtype=latent_image.dtype, layout=latent_image.layout, device='cpu') if i"
+                ],
+                "hint": "Use only attributes already read by this function."
+              },
+              {
+                "error": "unchanged",
+                "anchors": [
+                  "A:3"
+                ],
+                "avoid": [
+                  "    return torch.zeros(latent_image.shape, dtype=latent_image.dtype, layout=latent_image.layout, device='cpu')"
+                ],
+                "hint": "Your edit made no semantic change. Fix a different operation."
+              },
+              {
+                "error": "unchanged",
+                "anchors": [
+                  "A:3"
+                ],
+                "avoid": [
+                  "    return torch.zeros(latent_image.shape, dtype=latent_image.dtype, layout=latent_image.layout, device='cpu')"
+                ],
+                "hint": "Your edit made no semantic change. Fix a different operation."
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy_extras/nodes_custom_sampler.py",
+                "revision": "29011ba87eb2131c7943bf0eaf9ac8c0a6ff3c7f",
+                "symbol": "Noise_EmptyNoise.generate_noise",
+                "function_start": 702,
+                "start": 702,
+                "end": 704,
+                "sha256": "014db69ad338cc84e2fb8805d7878e2a6b80f8c504ea25821058dba1a7db317b"
+              }
+            },
+            "rank": [
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 2,
+                "exits": 2,
+                "score": 0.816497
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "2b6244d1b805a06130b013588302e892dcc546701fd2ff76ba17170d755d6d44",
+                    "result_sha256": "b5fe0da1847d718c7e5d208dc7c8ef96503c3c4a2fa357cf4c69e729b75fecc4",
+                    "receipt": {
+                      "effect_id": "908e6d7f-f3c7-4d34-9da8-67016cb59cef",
+                      "action_sha256": "sha256:bd88d706dedc1d2245ed12db0045c5ab3b498df8daff5e320043b56f32fa050c",
+                      "elapsed_ns": 26185271
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "ead9f6e5766c0dd786fd2df2e4a45821ca71962336f4fce18015f1f670f0bc1f",
+                    "result_sha256": "b5fe0da1847d718c7e5d208dc7c8ef96503c3c4a2fa357cf4c69e729b75fecc4",
+                    "receipt": {
+                      "effect_id": "57c99efd-04aa-4edb-96c6-48163f65d5a8",
+                      "action_sha256": "sha256:c6407b7f5ba33c36d8657ea76c0c15a35bdb519ce2fa1a32046e2a156a59aeff",
+                      "elapsed_ns": 610415
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_exception",
+            "evidence": [
+              [
+                [
+                  3,
+                  {
+                    "self": "NoneType",
+                    "input_latent": "dict",
+                    "latent_image": "SimpleNamespace"
+                  }
+                ]
+              ],
+              [
+                [
+                  3,
+                  {
+                    "self": "NoneType",
+                    "input_latent": "dict",
+                    "latent_image": "SimpleNamespace"
+                  }
+                ]
+              ]
+            ],
+            "pool": 1,
+            "invalid_rules": 0,
+            "runs": 1
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "be50bb761392a87581dcd146be9118977a4805a522e61ebe9efb788858026506",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "self": "NoneType",
+                    "input_latent": "dict",
+                    "latent_image": "SimpleNamespace"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "self": "NoneType",
+                    "input_latent": "dict",
+                    "latent_image": "SimpleNamespace"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    1,
+                    5
+                  ],
+                  "half",
+                  "dense",
+                  "cpu"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "95bdd1382636e84d767497bef5d699c1972256929fd1bc1cc1ab98ea0ae23eae",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "self": "NoneType",
+                    "input_latent": "dict",
+                    "latent_image": "SimpleNamespace"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "self": "NoneType",
+                    "input_latent": "dict",
+                    "latent_image": "SimpleNamespace"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    1,
+                    5
+                  ],
+                  "half",
+                  "dense",
+                  "cpu"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
