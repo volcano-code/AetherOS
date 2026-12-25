@@ -1,0 +1,2716 @@
+{
+  "strategy": {
+    "model": {
+      "arm": "q8",
+      "name": "qwen3:8b-q4_K_M",
+      "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "limit": 384,
+    "rounds": 3,
+    "runs": 6,
+    "encoder": {
+      "model": "bge-m3:latest",
+      "artifacts": {
+        "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+        "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+        "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+      },
+      "dimension": 1024,
+      "options": {
+        "num_thread": 8,
+        "num_gpu": 0,
+        "num_ctx": 2048
+      },
+      "truncate": false,
+      "network": "none",
+      "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "workers_sha256": "28a022aa70780850f7ff1c38ff6c076ed9fd9618fa5f9c6e4c4b95c17cc40468",
+      "cpu_stack_sha256": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+      "limit": 512,
+      "batch": 8,
+      "scale": 1000000000,
+      "embedding": "issue vs qualified function name LF excerpt, float32 cosine",
+      "fusion": "equal RRF over reranked sparse hybrid and positive dense ranks",
+      "depth": 24,
+      "offset": 8
+    },
+    "tasks": "855616dcaf48c83e8847e46c363429165e6cdefc0c85090784fe33bcca5c9373",
+    "policy": "74688ca56715b1ef3ebfb3e872b380dcd129a7ffc0bee60f3e8c2639ed47705f",
+    "files": {
+      "history/seventeen": "e752d3a71d1d9576303a333e3367a7f31a6253cfa17e5756618ac382435addff",
+      "history/seventeen_cases": "03b9b8dd40e507bd8d3e9c413efe8f38610a75c5832421c988b9896eebfaca1d",
+      "history/fourteen": "3928971b9dc0852fd806c3131feb371beac1311a1b09fb7d7408d63333678ff8",
+      "history/fourteen_trace": "d60a6883a459955aeb19d88e087f279a894959758aec34f8a1b4140702f80899",
+      "history/fourteen_search": "0e994915bda7d903a90ffa49a211e45b63cbbcd90a06742764fd8305d0ab84ac",
+      "history/search_v3": "109d9cdc9581a606224588ce81ddea9a0bfc1eef4eee1184a75355a82b845720",
+      "history/fourteen_model": "0b4d7e4f1fee2545c0d1bb5645703ea0e42f6c60d44c55d2f0b9bfdd338587db",
+      "history/fourteen_worker": "0f94f94eb796b6163d1cf3d5bf9afcada25580cc6cba5843185d694b7e1856dc",
+      "history/eleven_model": "567cdbc43a0dd3ceeee69264e994ef7273251291a98acd9a26976b58a063f10c",
+      "history/eleven_worker": "0c27c8364548807d7cfbd05d685a1f3e78d14ae85265cb169125177b5fcfae47",
+      "history/eleven_patch": "af8a2772aee518141b32b01da3d9be3ffb240002f96fab7f184f0d38ffc4da40",
+      "history/ten_patch": "d76a69bdfd181029c144824a18140aac712edea0881bc44c8edd263105f58691",
+      "history/thirteen_oracle": "04d00d9d30d7c65265d13813a194ece325514e2ef8826f3876f37ace2cd6b57c",
+      "workbench/autopilot": "add9f2581662c9f849d63e624169144fc55a1b71f924a4b9632ff2836ca993a6",
+      "workbench/coedit": "31696f32632d15479125a382c1ce0ab034ad7c88c0cc0edfd369981d66ce81ae",
+      "workbench/execution_context": "acf57403bb69ee68d5edeec38dcd4dc9bde15bb20417d80d27a2c70a46e0323b",
+      "workbench/linked_agent": "8b0e71d719af37d7f04b05c71a5e72400bf83ca401844c39d03596e20eb6f355",
+      "workbench/long_agent": "513f31126d62cd014ae10513613eee053cad77cf285a50732902c06b701eab35",
+      "workbench/long_edit": "913d6275bea0c29b35b038e58f3096f24ae9615d2eb8eca102f2e877507fe3dc",
+      "workbench/repair_rules": "1ca576f6257adb21210116ad8c67c3af34a7b0102831f010a88bca8e0046bdbd",
+      "workbench/call_search": "ccb7e067ad804c898534389a6373f68cd86f78ae9305a7df5d4dd401b8af90b4",
+      "workbench/guided": "3f21fcfde4b5607e06b34b66956d7ff3c6807d7c2a9465ceb6ae0ba186130905",
+      "workbench/public_trace": "08232c9ba36f6c1bb634551b5a8ba40fe2b3d578f1c35f67f213912f4519da23",
+      "workbench/local_repository": "81765b7df6f3d50b7c3a0e94f108c6a2fb29338ba41236ae82abe6fac72e0a3d",
+      "workbench/local_execution": "15901c59e24981b5823bcf0271df23a1ff2c47f39a365fd82465aa647bd7a2be",
+      "workbench/return_edit": "893d2bccfaa3305b42bace3287950d822acedf55135bd7862e0f276dc9675d77",
+      "workbench/anchored": "ec0311352095c1e92752be149ade4cb4e28458c57a77bb03a8790f53ddd71929",
+      "testing/backend": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663"
+    }
+  },
+  "controls": {
+    "D01": {
+      "before": [
+        [
+          "value",
+          [
+            "/job/python",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/python",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/python",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/bin/python",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/bin/python",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/bin/python",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/opt/bin/python",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/opt/bin/python",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/opt/bin/python",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/venv/py",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/venv/py",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/venv/py",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/py",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/py",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/py",
+            "-u",
+            "dir/c.py"
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "python",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "python",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "python",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/bin/python",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/bin/python",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/bin/python",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/opt/bin/python",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/opt/bin/python",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/opt/bin/python",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/venv/py",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/venv/py",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/venv/py",
+            "-u",
+            "dir/c.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/py",
+            "-u",
+            "a.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/py",
+            "-u",
+            "b.py"
+          ]
+        ],
+        [
+          "value",
+          [
+            "/job/py",
+            "-u",
+            "dir/c.py"
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "803fddf0464de136f01fb45c4628f177d41f46b4d6801e2b715c72286273b005",
+        "source": "b006fc4bcd5bf7f7e7094470449e79a87a7db2943eb8ca08f7173cebca7586f2"
+      },
+      "fixed": {
+        "blob": "dcb1a2c66e91eee2345ea28ddcd676a694133958d2b8017af8df01f3c47d86eb",
+        "source": "c8d07d7699d284215b01a4da28d03716186c957c325eae66799d4f359b6ac9ec"
+      },
+      "public": [
+        0,
+        1,
+        3
+      ],
+      "hidden": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "D02": {
+      "before": [
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "value",
+          [
+            "one"
+          ]
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "value",
+          [
+            "two"
+          ]
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "value",
+          [
+            "three"
+          ]
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ],
+        [
+          "value",
+          [
+            "four"
+          ]
+        ],
+        [
+          "error",
+          "JSONDecodeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "one"
+          ]
+        ],
+        [
+          "value",
+          [
+            "one"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "two"
+          ]
+        ],
+        [
+          "value",
+          [
+            "two"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "three"
+          ]
+        ],
+        [
+          "value",
+          [
+            "three"
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "four"
+          ]
+        ],
+        [
+          "value",
+          [
+            "four"
+          ]
+        ],
+        [
+          "value",
+          []
+        ]
+      ],
+      "parent": {
+        "blob": "e6f4b4139d627a377da7c3e5aa200cde2a1a8a1d0bb835af81ce7f87fcb89e4d",
+        "source": "574b2d82dc1b79609c9d781a2fa60a6a755f5b3a059640c66eb63c8683f7fed0"
+      },
+      "fixed": {
+        "blob": "f8b434eb95a560bfad84787c0cd3e34d2cbc69af50c6ba8b5ff6bcbfa5e7e5e2",
+        "source": "8c080a3898b099b84ee162525b1d338c77c8acc0b168afff393f02522fa4e460"
+      },
+      "public": [
+        0,
+        2,
+        1
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "D03": {
+      "before": [
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              1,
+              0,
+              9,
+              8
+            ],
+            [
+              2,
+              0,
+              10,
+              8
+            ],
+            [
+              3,
+              0,
+              11,
+              8
+            ],
+            [
+              4,
+              0,
+              12,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              0,
+              1,
+              8,
+              9
+            ],
+            [
+              0,
+              2,
+              8,
+              10
+            ],
+            [
+              0,
+              3,
+              8,
+              11
+            ],
+            [
+              0,
+              4,
+              8,
+              12
+            ],
+            [
+              0,
+              5,
+              8,
+              13
+            ],
+            [
+              0,
+              6,
+              8,
+              14
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              8,
+              0,
+              16,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              12,
+              10
+            ],
+            [
+              1,
+              0,
+              13,
+              10
+            ],
+            [
+              2,
+              0,
+              14,
+              10
+            ],
+            [
+              3,
+              0,
+              15,
+              10
+            ],
+            [
+              4,
+              0,
+              16,
+              10
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              0,
+              1,
+              8,
+              9
+            ],
+            [
+              0,
+              2,
+              8,
+              10
+            ],
+            [
+              0,
+              3,
+              8,
+              11
+            ],
+            [
+              0,
+              4,
+              8,
+              12
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              14,
+              12
+            ],
+            [
+              1,
+              0,
+              15,
+              12
+            ],
+            [
+              2,
+              0,
+              16,
+              12
+            ],
+            [
+              3,
+              0,
+              17,
+              12
+            ],
+            [
+              4,
+              0,
+              18,
+              12
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              4,
+              0,
+              12,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              10,
+              12
+            ],
+            [
+              5,
+              0,
+              15,
+              12
+            ],
+            [
+              10,
+              0,
+              20,
+              12
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              1,
+              0,
+              9,
+              8
+            ],
+            [
+              2,
+              0,
+              10,
+              8
+            ],
+            [
+              3,
+              0,
+              11,
+              8
+            ],
+            [
+              4,
+              0,
+              12,
+              8
+            ],
+            [
+              5,
+              0,
+              13,
+              8
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              2,
+              0,
+              10,
+              8
+            ],
+            [
+              4,
+              0,
+              12,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              0,
+              2,
+              8,
+              10
+            ],
+            [
+              0,
+              4,
+              8,
+              12
+            ],
+            [
+              0,
+              6,
+              8,
+              14
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              8,
+              0,
+              16,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              12,
+              10
+            ],
+            [
+              3,
+              0,
+              15,
+              10
+            ],
+            [
+              4,
+              0,
+              16,
+              10
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              0,
+              2,
+              8,
+              10
+            ],
+            [
+              0,
+              4,
+              8,
+              12
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              14,
+              12
+            ],
+            [
+              4,
+              0,
+              18,
+              12
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              4,
+              0,
+              12,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              10,
+              12
+            ],
+            [
+              5,
+              0,
+              15,
+              12
+            ],
+            [
+              10,
+              0,
+              20,
+              12
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0,
+              8,
+              8
+            ],
+            [
+              2,
+              0,
+              10,
+              8
+            ],
+            [
+              4,
+              0,
+              12,
+              8
+            ],
+            [
+              5,
+              0,
+              13,
+              8
+            ]
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "d61b9ea369fd3b1c94d0d9e26235e4b27f6413fb9837a4f32d0b416a38446c5b",
+        "source": "9e70c67ecb25817ce9732d3672a959570b4a442ccce771012736e0803983826e"
+      },
+      "fixed": {
+        "blob": "40f22183dcbc9f871030145ca33d52f3dd9d8f64b21ceb071c2fdf6cd49ff501",
+        "source": "1be5c56a295bc6efafd3c7bd85e0e50582849ccbff697b1f17f7c6e941fe50f3"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "D04": {
+      "before": [
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              4,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              6,
+              8,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              2,
+              4,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              1,
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              7,
+              9,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              3,
+              4,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              9,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              1,
+              8,
+              8,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              4,
+              2,
+              2,
+              3
+            ]
+          }
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          {
+            "wrapped": true,
+            "shape": [
+              4,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": true,
+            "shape": [
+              6,
+              8,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              2,
+              4,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": true,
+            "shape": [
+              1,
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": true,
+            "shape": [
+              7,
+              9,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              3,
+              4,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": true,
+            "shape": [
+              9,
+              5,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              1,
+              8,
+              8,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": true,
+            "shape": [
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        [
+          "value",
+          {
+            "wrapped": false,
+            "shape": [
+              4,
+              2,
+              2,
+              3
+            ]
+          }
+        ]
+      ],
+      "parent": {
+        "blob": "a6bc5d9d9e795d7ae7670a7b30292954b2d81881f307ce83cfa85fdc013ec863",
+        "source": "c434725411b82fc675a9683e9db9c58ef77c95c9731c54ed97c047c839a3df93"
+      },
+      "fixed": {
+        "blob": "766a67515cf1fd6e40ed1dd5884438714aa1210129536f3e899ecb0f4d7cc490",
+        "source": "4a9868008269088b062b8cf30aed9fd69ab2f190448b3c6e3c5067826c750b21"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "D05": {
+      "before": [
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          "cuda:0 GPU : native"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          "cuda:1 GPU : native"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          "cuda:2 GPU : native"
+        ],
+        [
+          "value",
+          "mps"
+        ],
+        [
+          "value",
+          "mps"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "cuda:0 GPU : "
+        ],
+        [
+          "value",
+          "cuda:0 GPU : native"
+        ],
+        [
+          "value",
+          "cuda:1 GPU : "
+        ],
+        [
+          "value",
+          "cuda:1 GPU : native"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cpu"
+        ],
+        [
+          "value",
+          "cuda:2 GPU : "
+        ],
+        [
+          "value",
+          "cuda:2 GPU : native"
+        ],
+        [
+          "value",
+          "mps"
+        ],
+        [
+          "value",
+          "mps"
+        ]
+      ],
+      "parent": {
+        "blob": "3479c1e201b7b59f36aee8f0cdc70f1afadca5193e6340630e8fe7395ceafa65",
+        "source": "bbd3f00deb81fa3b341fa84069d1706eff0d162da5e77b1f69d512f993e4921a"
+      },
+      "fixed": {
+        "blob": "0c8265309e0e277747ce59f53e805d533ea70ac7046410cc359a0e7a097e338f",
+        "source": "8a890ea0cb8b5c1ce0220a1ea013bb081f1cc0cf9bba575d9161f93f45e0bd86"
+      },
+      "public": [
+        0,
+        2,
+        1
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "D06": {
+      "before": [
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 1.25,
+            "created": 2.5
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 0.7778,
+            "created": 1.3335
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 0.0,
+            "created": 0.0
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 3.5,
+            "created": 7.9
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 1.23456,
+            "created": 0.0019
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 80.0,
+            "created": 32.0
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 17.125,
+            "created": 3.75
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 0.0021,
+            "created": 0.9001
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 5.4321,
+            "created": 9.8765
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 1700000000.25,
+            "created": 1234.5
+          }
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 1250,
+            "created": 2500
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 777,
+            "created": 1333
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 0,
+            "created": 0
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 3500,
+            "created": 7900
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 1234,
+            "created": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 80000,
+            "created": 32000
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 17125,
+            "created": 3750
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 2,
+            "created": 900
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 5432,
+            "created": 9876
+          }
+        ],
+        [
+          "value",
+          {
+            "path": "sub/file",
+            "size": 30,
+            "modified": 1700000000250,
+            "created": 1234500
+          }
+        ]
+      ],
+      "parent": {
+        "blob": "65b2fa13c31950f123e514820e2552aa6cfe556ed6b4840c27ce57c2e2603bdc",
+        "source": "d7f8b61367bbfcf5d534587a95f0c2791dcb0202376ae02d3f6ff2268694cb5e"
+      },
+      "fixed": {
+        "blob": "779dfdbee5f83a6908982090bc9b34fc903fd81a8805849a0abf4fb9a327e449",
+        "source": "7c2eff545f2f748b0b05cede977c9c90e277912803adfb684c92e732c33c13b7"
+      },
+      "public": [
+        0,
+        1
+      ],
+      "hidden": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "D07": {
+      "before": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 1
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 1,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 2
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 2,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 3
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 3,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 4
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 4,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 1,
+                  "pooled_output": null
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 1
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 1,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 2,
+                  "pooled_output": null
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 2
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 2,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 3,
+                  "pooled_output": null
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 3
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 3,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 4,
+                  "pooled_output": null
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 4
+                }
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0,
+                {
+                  "tag": 4,
+                  "pooled_output": 0
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "10cfafbf5177aadd62e707619270775a7f08eded1f89635b032e229e227906c7",
+        "source": "7258a836bc182bdbee0d342742e3ac79e05cb87f35cb16b19e2ebf0e0454c6b7"
+      },
+      "fixed": {
+        "blob": "81cdff92a17631c5fa9b937e944138e5aa42d145a642a878eb833e0b78744976",
+        "source": "6a66e1284f6ca5bc43d758c27214cf42149e1ebced6a150a9918e3c36fa78024"
+      },
+      "public": [
+        0,
+        3,
+        1
+      ],
+      "hidden": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "D08": {
+      "before": [
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            1.0
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.5
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            1.0
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.25
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.75
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.125
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.875
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.375
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.625
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            1.0
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.5
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.75
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.25
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.875
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.125
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.625
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            0.375
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "063049988d6e0b42886e49ebb90212e3b7bb2b06b764d54a21acf8a0ed70834a",
+        "source": "81ffd6e321ebb4c53423cde84e845625ffeafe22e6e500b80efa0fe229f82ee6"
+      },
+      "fixed": {
+        "blob": "e33693565661906602f56db613552d56ce9506ef99678fbe6f02c74d6c661e45",
+        "source": "daeffb2f4ba020bd47739c6fafc7ee843929524950cc1202f7e0b61a23848ee8"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "D09": {
+      "before": [
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.2
+            ],
+            [
+              0.2,
+              0.2,
+              0.2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4
+            ],
+            [
+              0.2,
+              0.2,
+              0.2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4
+            ],
+            [
+              0.85,
+              0.85,
+              0.85
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.75
+            ],
+            [
+              0.75,
+              0.75,
+              0.75
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            [
+              0.3,
+              0.3,
+              0.3,
+              0.3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.8
+            ],
+            [
+              0.8,
+              0.8,
+              0.8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.125
+            ],
+            [
+              0.125,
+              0.125,
+              0.125
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              0.2,
+              0.2,
+              0.2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4
+            ],
+            [
+              0.2,
+              0.2,
+              0.2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4
+            ],
+            [
+              0.85,
+              0.85,
+              0.85
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              0.75,
+              0.75,
+              0.75
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            [
+              0.3,
+              0.3,
+              0.3,
+              0.3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              0.8,
+              0.8,
+              0.8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              1.0
+            ],
+            [
+              0.125,
+              0.125,
+              0.125
+            ]
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "5b5e6a65251fb030aeb25fbaec189a4b45f73cdc0e617f1409d56117bc3e0283",
+        "source": "dd557051b8ef26fed432403d5fc3bc8307a49d846c80afb726bc56441b3bcf2f"
+      },
+      "fixed": {
+        "blob": "e9a9a3de0cce6fb774b0bcb03f5f00b7626d1a3620286e000e58b6ba40e3cb5f",
+        "source": "d3a6e3411ffe800beeed5ed2f4ac822041a6c77091fb8dfede957f8bc13906f0"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "D10": {
+      "before": [
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          [
+            7.0,
+            5.0,
+            3.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          [
+            3.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          [
+            3.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          [
+            5.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            5.0,
+            3.0,
+            1.0,
+            0.0
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            3.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            7.0,
+            5.0,
+            3.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            4.0,
+            3.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            3.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            5.0,
+            4.0,
+            3.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            3.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            6.0,
+            5.0,
+            4.0,
+            3.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            5.0,
+            1.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            5.0,
+            3.0,
+            1.0,
+            0.0
+          ]
+        ]
+      ],
+      "parent": {
+        "blob": "ceea9e62181ef5de4e55597612289315b602eecc11a540f43aa368f0256e2cca",
+        "source": "eb6a7cf4bfdb406a3ccf50a2de18aa6650d19f1944ac8c3bbbd8e4a03d81e252"
+      },
+      "fixed": {
+        "blob": "cfbd24f11c440415d9f16a9c64b3dd15a27b18fd1df0e218ae08d22b1dbf7bc9",
+        "source": "8cff9b3817ab97e63869638d20a2d6826d562cb0ce93e52e0034cc71285a7386"
+      },
+      "public": [
+        0,
+        1,
+        2
+      ],
+      "hidden": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  }
+}

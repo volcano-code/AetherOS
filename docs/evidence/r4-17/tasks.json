@@ -1,0 +1,132 @@
+[
+  {
+    "id": "D01",
+    "repo": "AutoResearchClaw",
+    "fixed": "ca77967c197396b11508742033c9193e4acd6089",
+    "parent": "01c4df9f37b633720fb0ab87a34fd370c1bdfdf2",
+    "path": "researchclaw/experiment/sandbox.py",
+    "symbol": "_build_command",
+    "lines": [
+      460,
+      460
+    ],
+    "subject": "fix: resolve python_path alias issue in sandbox on Windows (#173)"
+  },
+  {
+    "id": "D02",
+    "repo": "academic-research-skills",
+    "fixed": "2236bed19f95ad72f7ecd6e2c80123e60e0374c6",
+    "parent": "6655bf2ea3acf885792591e8db777a310779f329",
+    "path": "scripts/ars_mark_read.py",
+    "symbol": "_load_corpus_keys",
+    "lines": [
+      96,
+      106
+    ],
+    "subject": "fix(#195): /ars-mark-read crashed on real YAML passports (json.load → yaml.safe_load) (#196)"
+  },
+  {
+    "id": "D03",
+    "repo": "ComfyUI",
+    "fixed": "94f1a1cc9df69cbc75fe6d0f78a4de5d1d857d9d",
+    "parent": "e721e24136b5480c396bf0e37a114f6e4083482b",
+    "path": "comfy_extras/nodes_images.py",
+    "symbol": "get_grid_coords",
+    "lines": [
+      707,
+      707
+    ],
+    "subject": "Limit overlap in image tile and combine nodes to prevent issues. (#12688)"
+  },
+  {
+    "id": "D04",
+    "repo": "ComfyUI",
+    "fixed": "ae270f79bcb0da0efe09094eddc488a17a900913",
+    "parent": "27b87c25a11927850dba00cb89c7974ab72e6f6d",
+    "path": "comfy/clip_vision.py",
+    "symbol": "encode_image",
+    "lines": [
+      26,
+      26
+    ],
+    "subject": "Fix potential issue with batch size and clip vision."
+  },
+  {
+    "id": "D05",
+    "repo": "ComfyUI",
+    "fixed": "ff6b047a74745f93d528df19cc3b40c6f185808c",
+    "parent": "9871a15cf9cccb6b477ff86964209de1fc174007",
+    "path": "comfy/model_management.py",
+    "symbol": "get_torch_device_name",
+    "lines": [
+      204,
+      204
+    ],
+    "subject": "Fix device print on old torch version."
+  },
+  {
+    "id": "D06",
+    "repo": "ComfyUI",
+    "fixed": "2b63add0ad975d5f2f0cdc3d4fd8e71ae6553cbf",
+    "parent": "160b95f75c9cf60b04fbbf4ec0b8f35f474ffb2a",
+    "path": "app/user_manager.py",
+    "symbol": "get_file_info",
+    "lines": [
+      27,
+      27
+    ],
+    "subject": "fix: return millisecond timestamps from get_file_info() (#12996)"
+  },
+  {
+    "id": "D07",
+    "repo": "ComfyUI",
+    "fixed": "c3db344746163f9ab942591020043d47ca34e4f0",
+    "parent": "d160073829b836fce97046ebb5f145fa1c677ae3",
+    "path": "nodes.py",
+    "symbol": "zero_out",
+    "lines": [
+      231,
+      231
+    ],
+    "subject": "Fix ConditioningZeroOut when there is no pooled output."
+  },
+  {
+    "id": "D08",
+    "repo": "ComfyUI",
+    "fixed": "c16f5744e306fb042363767d771da68929f088d8",
+    "parent": "1f2f4eaa6f04660a7df7d71eede3118d09b1c2c2",
+    "path": "comfy_extras/nodes_compositing.py",
+    "symbol": "split_image_with_alpha",
+    "lines": [
+      158,
+      158
+    ],
+    "subject": "Fix SplitImageWithAlpha and JoinImageWithAlpha."
+  },
+  {
+    "id": "D09",
+    "repo": "ComfyUI",
+    "fixed": "721253cb0527e0476f12bd20835b4fff5961508e",
+    "parent": "3d2e3a6f29670809aa97b41505fa4e93ce11b98d",
+    "path": "node_helpers.py",
+    "symbol": "image_alpha_fix",
+    "lines": [
+      48,
+      48
+    ],
+    "subject": "Fix problem."
+  },
+  {
+    "id": "D10",
+    "repo": "ComfyUI",
+    "fixed": "f44225fd5f433daf78484b9c21b9b777bea04220",
+    "parent": "25a4805e519ea97110651ae5bb1d7c0e6644b26f",
+    "path": "comfy/samplers.py",
+    "symbol": "ddim_scheduler",
+    "lines": [
+      295,
+      295
+    ],
+    "subject": "Fix infinite while loop being possible in ddim_scheduler"
+  }
+]
