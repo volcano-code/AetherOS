@@ -98,7 +98,7 @@ class LocalJobs:
                               for c in hits])
         with self.lock:
             jobs, head = self.history()
-            if action in ("generate", "auto", "linked"):
+            if action in ("generate", "auto", "linked", "extended"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue, hits = self._search(body)
@@ -117,8 +117,10 @@ class LocalJobs:
                            model=body["model"], attempts=[], round=1, status="generating")
                 if auto:
                     job.update(auto=True, examples=body["examples"])
-                    if action == "linked":
+                    if action in ("linked", "extended"):
                         job["linked"] = True
+                        if action == "extended":
+                            job["extended"] = True
             else:
                 fields(body, "action", "id", "binding")
                 job = jobs.get(body["id"])

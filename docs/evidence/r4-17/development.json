@@ -1,0 +1,92 @@
+{
+  "development_only": true,
+  "records": {
+    "C01": {
+      "previous_attempts": 0,
+      "pool": 11,
+      "accepted": 11,
+      "families": [
+        "invert_guard",
+        "offset",
+        "presence",
+        "type_guard"
+      ]
+    },
+    "C02": {
+      "previous_attempts": 0,
+      "pool": 10,
+      "accepted": 10,
+      "families": [
+        "convert_bool",
+        "convert_dict",
+        "convert_int",
+        "convert_list",
+        "convert_sorted",
+        "convert_str",
+        "normalize",
+        "optional_key"
+      ]
+    },
+    "C03": {
+      "previous_attempts": 0,
+      "pool": 11,
+      "accepted": 11,
+      "families": [
+        "boundary",
+        "invert_guard",
+        "offset"
+      ]
+    },
+    "C04": {
+      "previous_attempts": 0,
+      "pool": 6,
+      "accepted": 1,
+      "families": [
+        "empty_filter"
+      ],
+      "previously_rejected": {
+        "receipt": "dfad6222ae1d1e70f74fa4c6bb428be979da9a0fa388e568d36e511dc5c27069",
+        "patch": "154eefe1e921949bf1298ca348f30b26a6b51588f190d0f6f0a2498ce84884d0",
+        "public": 3,
+        "withheld": 7,
+        "all_matched": true
+      }
+    },
+    "C05": {
+      "previous_attempts": 0,
+      "pool": 15,
+      "accepted": 15,
+      "families": [
+        "argument",
+        "boundary",
+        "convert_bool",
+        "convert_dict",
+        "convert_int",
+        "convert_list",
+        "convert_sorted",
+        "convert_str",
+        "index",
+        "invert_guard",
+        "normalize",
+        "optional_key"
+      ]
+    },
+    "C06": {
+      "previous_attempts": 0,
+      "pool": 16,
+      "accepted": 13,
+      "families": [
+        "argument",
+        "convert_bool",
+        "convert_dict",
+        "convert_int",
+        "convert_list",
+        "convert_sorted",
+        "convert_str",
+        "invert_guard",
+        "normalize",
+        "optional_key"
+      ]
+    }
+  }
+}

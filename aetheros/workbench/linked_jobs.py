@@ -5,22 +5,29 @@ from dataclasses import replace
 
 from aetheros.approvals import ApprovalError
 from aetheros.history.snapshot import digest
-from . import auto_jobs, coedit, linked_agent, local_execution as engine
+from . import auto_jobs, coedit, linked_agent, long_agent, long_edit, local_execution as engine
 from .local_repository import fingerprint
 
 
 def binding(repo, job, modules, patch):
-    return fingerprint(
+    base = fingerprint(
         dict(
             sites=job["sites"],
             files={path: engine.binding(repo, job, data, patch) for path, data in modules.items()},
         )
     )
 
+    return fingerprint(["long-v1", base]) if job.get("extended") else base
+
+
+def renderer(job):
+    return long_edit if job.get("extended") else coedit
+
 
 def generate(job, repo, profile):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
-    location, audit, changes = asyncio.run(linked_agent.generate(repo, ticket, *profile))
+    agent = long_agent if job.get("extended") else linked_agent
+    location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
         attempts=[],
@@ -72,14 +79,14 @@ def generate(job, repo, profile):
     if not changes:
         job.update(status="invalid", binding=fingerprint([job["id"], receipt]))
         return
-    modules, diff = coedit.render(repo, job["sites"], changes)
+    modules, diff = renderer(job).render(repo, job["sites"], changes)
     attempt.update(code=changes, diff=diff)
     job.update(binding=binding(repo, job, modules, diff), status="review")
 
 
 def candidate(repo, job):
     last = job["attempts"][-1]
-    modules, diff = coedit.render(repo, job["sites"], last["code"])
+    modules, diff = renderer(job).render(repo, job["sites"], last["code"])
     if last["diff"] != diff or binding(repo, job, modules, diff) != job["binding"]:
         raise ApprovalError("project_candidate_changed", 409)
     return modules

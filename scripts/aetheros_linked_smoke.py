@@ -47,7 +47,7 @@ def fixture(path):
     (path / "fees.py").write_text("uncommitted\n")
 
 
-def exercise(root, model):
+def exercise(root, model, extended=False):
     path = root / "billing"
     fixture(path)
     private = root / "private"
@@ -65,7 +65,7 @@ def exercise(root, model):
             return jobs.snapshot(who)["jobs"][0]
 
         req = dict(
-            action="linked",
+            action="extended" if extended else "linked",
             repo=repo.key,
             issue=ISSUE,
             id=uuid4().hex,
@@ -88,11 +88,12 @@ def exercise(root, model):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["q8", "r32", "coder"], default="q8")
+    parser.add_argument("--extended", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     require(not args.output.exists(), "use a new output path")
     with TemporaryDirectory() as tmp:
-        job = exercise(Path(tmp), args.model)
+        job = exercise(Path(tmp), args.model, args.extended)
     save_new(args.output, job)
     print(job["status"])
     require(job["status"] == "passed", "fixture not repaired")

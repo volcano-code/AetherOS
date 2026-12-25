@@ -11,6 +11,8 @@ const errors = {invalid_code:"替换中包含不允许的代码格式", unknown_
   line_range:"替换行号超出可编辑范围", protected_effect:"改变了受保护的操作",
   output_truncated:"回答超出长度限制", test_failed:"仍有失败用例", duplicate:"与上一轮补丁相同",
   ambiguous:"多个函数符合现象，请补充区分样例", not_located:"未找到符合现象的函数", no_pass:"未得到合格的提案", wrong_result:"执行结果不符",
+  overlapping_edits:"改动的语句范围重叠", invalid_anchor:"编辑位置不在可替换的语句内",
+  unknown_attribute:"使用了原函数中未读取的属性", incomplete_execution:"未获得完整执行结果",
   duplicate_ast:"重复的修改", compile_error:"无法编译修改后的模块", unchanged:"修改未改变语法树"};
 
 export function render(root, data, {el, fold, diff, request, benchmark, errorMessage}) {
@@ -99,6 +101,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
     const mode=el("select");
+    mode.add(new Option("长补丁 · 跨函数协同与两次纠错","extended"));
     mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
     mode.add(new Option("单函数 · 关键词检索","auto"));
     examples.rows=3;
@@ -120,16 +123,17 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       meta.textContent=r.files+" 个 Python 文件 · "+r.functions+" 个函数 · "+
         (r.tests ? r.tests+" 个测试文件（"+r.framework+"）" : "未找到 tests/test_*.py");
       auto.disabled=!model.value||data.busy;
-      budget.textContent=model.value ? "自主模式最多 3 轮，每轮 96 个输出 token" : "本机暂不可推理，可先定位函数";
+      const extended=mode.value==="extended";
+      budget.textContent=model.value ? (extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token") : "本机暂不可推理，可先定位函数";
       results.replaceChildren();
       status.textContent="";
       guide.replaceChildren(el("h2","","本次快照"), el("strong","",r.name),el("code","",r.revision),
         el("p","","只读已提交的 Python 文件，不含工作区改动。"),
-        el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 8 个函数、执行最多 4 个候选。模型可修正一次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
+        el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 8 个函数、执行最多 "+(extended?6:4)+" 个候选。模型可修正"+(extended?"两":"一")+"次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
         el("p","","协同模式需要本地 BGE-M3，可同时修改调用方和一个直接依赖。样例留空仅做静态定位和提案。仓库测试需另行批准。原仓库保持不变。"),
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
     }
-    repo.onchange=model.onchange=issue.oninput=update;
+    mode.onchange=repo.onchange=model.onchange=issue.oninput=update;
     update();
     const search=button("定位相关函数",()=>{
       const input={repo:repo.value,issue:issue.value.trim()};
@@ -191,7 +195,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
       const part=box("project-attempt");
@@ -212,7 +216,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         if (s.tool) part.append(el("p","",tools[s.tool]+
           (s.lines.length?" · 可疑行 "+s.lines.join("、"):" · 仅静态检查")));
         for (const t of s.trials) part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · "+(t.functions?t.functions.join(" + "):"L"+t.line)+
-          (t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过")));
+          (s.status==="unverified"?" · 未提供样例，仅静态校验":t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过")));
         if (s.errors.length) part.append(fold("排除的假设",el("p","",s.errors.map(e=>errors[e]||e).join("、"))));
       }
       if (a.error) part.append(el("p","error",(errors[a.error]||"未通过校验")+" · "+a.error));
