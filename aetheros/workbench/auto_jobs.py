@@ -7,6 +7,7 @@ import re
 from dataclasses import replace
 
 from aetheros.approvals import ApprovalError
+from aetheros.integrations.hermes.workspace_client import parse_protocol_json
 
 from . import autopilot, guided, local_deployment, local_execution as engine
 from .local_repository import fingerprint
@@ -46,9 +47,17 @@ def choices(profiles, manual):
     return available
 
 
+def issue_text(raw):
+    issue = raw.strip() if type(raw) is str else ""
+    if (not issue or re.search(r"[\x00-\x09\x0b-\x1f\x7f\ud800-\udfff]", issue)
+            or len(issue.encode()) > 1200):
+        raise ValueError("invalid_project_issue")
+    return issue
+
+
 def ticket(issue, raw):
     try:
-        rows = json.loads(raw)
+        rows = parse_protocol_json(raw.encode())
         exceptions = {}
         if isinstance(rows, list):
             for idx, row in enumerate(rows):

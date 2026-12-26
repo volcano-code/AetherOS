@@ -2,10 +2,10 @@
 
 import argparse
 import json
-from pathlib import Path
 import sys
-from tempfile import TemporaryDirectory
 import time
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -14,7 +14,6 @@ from aetheros.history.admission import require, save_new
 from aetheros.workbench.local_jobs import LocalJobs
 from aetheros.workbench.local_repository import git
 from aetheros.workbench.queue import WorkQueue
-
 
 FILES = {
     "orders.py": "from fees import fee as cost\n\ndef invoice(amount):\n    return amount - cost(amount)\n",
@@ -25,6 +24,7 @@ ISSUE = (
     "Invoice total is negative. The invoice should add the fee to the original amount, "
     "and the fee itself should be three times the amount instead of double. Correct both calculations."
 )
+EXAMPLES = [dict(args=[2], actual=-2, expected=8), dict(args=[0], actual=0, expected=0)]
 
 
 def fixture(path):
@@ -70,9 +70,7 @@ def exercise(root, model, extended=False, statement=False):
             issue=ISSUE,
             id=uuid4().hex,
             model=model,
-            examples=json.dumps(
-                [dict(args=[2], actual=-2, expected=8), dict(args=[0], actual=0, expected=0)]
-            ),
+            examples=json.dumps(EXAMPLES),
         )
         job = wait(req)
         if job["status"] == "review":

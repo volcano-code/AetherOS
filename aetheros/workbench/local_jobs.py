@@ -26,6 +26,7 @@ def public(job):
         attempt.pop("edits", None)
         attempt.pop("proofs", None)
         attempt.pop("turn", None)
+        attempt.pop("events", None)
     result.pop("feedback", None)
     result.pop("examples", None)
     return result
@@ -75,16 +76,18 @@ class LocalJobs:
                 if len(visible) == 20:
                     break
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
+                        statement_policy=linked_jobs.grounded_revision.descriptor(),
                         models=self.models, auto_models=self.auto_models, jobs=visible, busy=self.active is not None)
 
-    def _search(self, body):
+    def _input(self, body):
         repo = self.repos.get(body["repo"])
-        issue = body["issue"].strip()
-        if (not repo or re.search(r"[\x00-\x09\x0b-\x1f\x7f\ud800-\udfff]", issue)
-                or len(issue.encode()) > 1200):
+        try:
+            issue = auto_jobs.issue_text(body["issue"])
+        except ValueError:
+            raise ApprovalError("invalid_project_issue", 400) from None
+        if not repo:
             raise ApprovalError("invalid_project_issue", 400)
-        hits = repo.search(issue)
-        return repo, issue, hits
+        return repo, issue
 
     def submit(self, who, body):
         self._guard(who)
@@ -93,19 +96,20 @@ class LocalJobs:
         action = body.get("action")
         if action == "search":
             fields(body, "action", "repo", "issue")
-            repo, issue, hits = self._search(body)
+            repo, issue = self._input(body)
             return dict(hits=[dict(c, code=repo.excerpt(c), choice=fingerprint([repo.key, issue, c]))
-                              for c in hits])
+                              for c in repo.search(issue)])
         with self.lock:
             jobs, head = self.history()
             if action in ("generate", "auto", "linked", "extended", "statement"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
-                repo, issue, hits = self._search(body)
+                repo, issue = self._input(body)
                 if auto:
                     auto_jobs.ticket(issue, body["examples"])
                     chosen = dict(symbol="自主定位")
                 else:
+                    hits = repo.search(issue)
                     chosen = next((c for c in hits if fingerprint([repo.key, issue, c]) == body["choice"]), None)
                 models = self.auto_models if auto else self.models
                 if (not chosen or not re.fullmatch("[a-f0-9]{32}", body["id"])

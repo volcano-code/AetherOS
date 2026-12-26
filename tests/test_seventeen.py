@@ -304,5 +304,56 @@ class Interface(TestCase):
                 page.fill("#project-issue", "invoice")
                 page.get_by_role("button", name="授权自主定位与修复").click()
                 self.assertEqual(page.evaluate("window.sent.action"), "extended")
+                # A server advertising the shared policy must use it on first submission.
+                from aetheros.workbench.grounded_revision import descriptor
+
+                page.evaluate(
+                    """policy => {
+                    const el=(tag,cls="",value="")=>{
+                        const node=document.createElement(tag);
+                        node.className=cls;node.textContent=value;return node;
+                    };
+                    window.sent=null;
+                    render(document.querySelector("main"),{enabled:true,models:[{id:"q8",ready:true}],
+                        statement_policy:policy,
+                        repositories:[{id:"snap",name:"billing",files:2,functions:2,tests:1,framework:"pytest",revision:"abcd"}]},
+                        {el,request:body=>{window.sent=body;return new Promise(()=>{});}});
+                }""",
+                    descriptor(),
+                )
+                self.assertEqual(mode.input_value(), "statement")
+                self.assertIn("R4-19", page.locator("main").inner_text())
+                page.fill("#project-issue", "invoice")
+                page.get_by_role("button", name="授权自主定位与修复").click()
+                self.assertEqual(page.evaluate("window.sent.action"), "statement")
+                # Open the exported paired smoke through the same history view as a saved job.
+                job = json.loads(
+                    (static.parents[2] / "docs/evidence/r4-19/workbench.json").read_bytes()
+                )
+                page.evaluate(
+                    """([policy,job]) => {
+                    const el=(tag,cls="",value="")=>{
+                        const node=document.createElement(tag);
+                        node.className=cls;node.textContent=value;return node;
+                    };
+                    const data={enabled:true,models:[{id:"q8",ready:true}],jobs:[job],
+                        statement_policy:policy,
+                        repositories:[{id:job.repo,name:"billing",files:2,functions:2,tests:1,
+                          framework:"pytest",revision:job.revision}]};
+                    render(document.querySelector("main"),data,
+                        {el,request:async()=>data,fold:(_,node)=>node,diff:text=>el("pre","",text)});
+                }""",
+                    [descriptor(), job],
+                )
+                page.get_by_role("button", name="修复记录", exact=True).click()
+                page.locator(".project-row").click()
+                for width in (390, 1440):
+                    page.set_viewport_size(dict(width=width, height=860))
+                    detail = page.locator("main").inner_text()
+                    self.assertIn("R4-19 · 诊断 1 次 · 编辑 1 次", detail)
+                    self.assertIn("模型补丁执行 1 次 · 规则补丁执行 0 次", detail)
+                    self.assertIn("候选来源 · 模型编辑", detail)
+                    self.assertIn("原版 0/2 → 候选 2/2", detail)
+                    self.assertIn("尚未独立判题", detail)
             finally:
                 browser.close()

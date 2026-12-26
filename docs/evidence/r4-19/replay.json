@@ -1,0 +1,315 @@
+{
+  "scope": "development_replay",
+  "batch": "326303a605deb48c0b9a8ec5f9e45c22a5b21e2e11a82a82b05872976e3ec3f6",
+  "decisions": {
+    "E01": {
+      "policy": "R4-19",
+      "input_sha256": "19d38aa23c7b4589b80ace54fb613098809d339145717a7d6b3eaa070ad776c4",
+      "location_sha256": "4db886e2fb5e53f5d8fc413fbed818b88a956f452c2f71d5b91c966ec17ad622",
+      "tool_sha256": "eefafed7fa8f950ca33a9afbeeaed6e261bf7bb9fcecef7ca6b4e83ed52573ff",
+      "prompts": [
+        "c2baadc305d440ab66b2bf8649667561a0fc6c539423db2a5955fc44ad1c70ff",
+        "305a9751cf45451ab7d3f37cae1cf4510f36917bcc8486283d3ab1267769a06e",
+        "017c5cce5631db8607f499add50cd579aa486443079e9305af111a6fe6862834",
+        "1908f2d1e38834f4c06154d35e533343cd7dcc971d8c18edb7cb0fbd7c834f38"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "compile_error",
+        "compile_error",
+        "compile_error"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6
+      }
+    },
+    "E02": {
+      "policy": "R4-19",
+      "input_sha256": "e7bfd92a4fb625d806a93b3d26447b68a4984a3c193b409d21ecebd78e99a8ca",
+      "location_sha256": "37fde3b075030f9eb9453c784f0bcffb882338e1cb6fe34568d226dc4284746b",
+      "tool_sha256": "1b4632c20bc916d84ba4dd70bfcf4fdcdb356276089b022bf826c4c80b1d2c19",
+      "prompts": [
+        "b3966ad11774587040fa8ced6ad418a0def45294b71cacd4d99e5451422e0484",
+        "4bb8f89106d20e1cf8b1fcc9d33d13cdc40c75cf8cae76909bb203e067021d7d",
+        "04ed6467abd01efbcfa4f12f02eea05706045061ef1e5cda74a004bdd761a0d7",
+        "fc7119ea88410b17b6286676bc9ff4671207c6ab28c0a38ad8c9154538fe4af7"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "overlapping_edits",
+        "overlapping_edits",
+        "overlapping_edits"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 0
+      }
+    },
+    "E03": {
+      "policy": "R4-19",
+      "input_sha256": "485a4970d208f976c4be31f789fa6d50645eb6d095a47ff6554250b69fe1eea8",
+      "location_sha256": "d262063e3d5f85c078d97085e66a76d70eb9c68f647c82bb93cbe90005908488",
+      "tool_sha256": "ebb0f893ed665497916fcd2c6e906281625b3f07eb5ae4ea4a9ffc5a557b0ee6",
+      "prompts": [
+        "b07b0d323f831d593ebe2e6e455bf8cd78204e5b6857160866d5e12879e08f7f",
+        "98c5373d68cb8b246ee36ed5227f0e8a07ab368913f7339e73a3682ae30d4ca2",
+        "6b380f52bef280139e2498add65332978105563155004cae4027f323d940e7d7",
+        "a643052a6a4435dbadf992cae89caf1a9023792eccfa957f98c39ee1ea36c97a"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "unsafe_lookup",
+        "unsafe_lookup",
+        "unsafe_lookup"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6
+      }
+    },
+    "E04": {
+      "policy": "R4-19",
+      "input_sha256": "98ee095c83bd35ea2422b904415eac8f9d33d395214e4ba9de98537f0ce9ca46",
+      "location_sha256": "8cd6f887b15b0845876ad4907ad53bb5cfef4c653bc8b7b6179a0d9410e7c8e1",
+      "tool_sha256": "600d360f8cca6b5fe4e4e91a166940cec9ff304eb97a0d8e17a48a66ed76a9c8",
+      "prompts": [
+        "47b85c17c9f1bbcf1edef6562ccf74b8d2f88379367bb33990b02f5a8bf1c9e3",
+        "d9354c2baeba73d871208ab6f1809fd62223b1ec2bc69fe3ee1bbb5bc44b4918",
+        "2cc07be980bd2f32f060f21a31cc75b8ffc80274699ebff95360266a8b4767db",
+        "ccaf579954e6dbe4490121f5b5299c79ca9e6692fa3199eaa655b34a9164d2e6"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "wrong_result",
+        "output_truncated",
+        "output_truncated"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 5
+      }
+    },
+    "E05": {
+      "policy": "R4-19",
+      "input_sha256": "c0dcd800224169106fa9e3fe5011ce162b8559a589e60a4aff65679905272ee9",
+      "location_sha256": "6b0864226c9a51e0e46bf54375b018dfb991c61aa1c545ad7ee65950d591ec6d",
+      "tool_sha256": "b9792cc3d541618462ebd46c4f63ad21abe849d8f33abedfc63d3f225ee630f7",
+      "prompts": [
+        "1766af1c2c6934538b89bfd883755a3da6cd640efd2ee05cd931d5feca0f9594",
+        "999ff34bc6cc8b534647de49065050e89631aa7c3046ef9a21adb6db63e46ec5",
+        "6622b5e9a5169c0171237b6d6adc6ce5fdeacae962bf97ae5a68c3c3b307529e",
+        "c24f9f3c7d817aa5edb952a035753a1facbd553f26cf07d0fb2b7d99ca46f5df"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "wrong_result",
+        "duplicate_ast",
+        "duplicate_ast"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 5
+      }
+    },
+    "E06": {
+      "policy": "R4-19",
+      "input_sha256": "769d769ab45f7f7cf9e466cb73c41524aa48dbd020faf63c3c758563d11d2853",
+      "location_sha256": "3706a2a2e7134ff573f0d88f5bddb7b8c7ec3d9fca69b11a87b5523acf7fee1f",
+      "tool_sha256": "c3ca7f11d7d160905c322cda972d9f1c8b65ee2163c251651919ac5fc97048a5",
+      "prompts": [
+        "0e312376cf124559faa01536b35eac67dc096f91937fc1872a089f63a69fd1fa",
+        "4c2ada594605e1295dc6ffe2fae96c80f1a9ae328b3335467c31f22d68620c46",
+        "7c11a466841cbb62e2c4f33f3c8f764b6b531aad99138c27eb891c3990b4733d",
+        "132fe988bffe48181a65eab305eb15bc22195698464f6934267b8842f688c8b0"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "unbound_local",
+        "wrong_result",
+        "wrong_result"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 2,
+        "rule_executions": 4
+      }
+    },
+    "E07": {
+      "policy": "R4-19",
+      "input_sha256": "fb00670745c8e896a98afe6a277f55586c2c339be9a5239b2a61ec272c9650b4",
+      "location_sha256": "d4002e9c0f798cd03ced96bdb0c3328678f68c0be9795b4630431ff10c583e6a",
+      "tool_sha256": "e854a183cebbf3539f12917d2e0cc599babf87e2df1bb3a4c608e50e21caa1e1",
+      "prompts": [
+        "790a598db9abfd2fd4d9160dacb49446790402d11917074ab9e92b8bacc34c8e",
+        "a298687600b2b00e432951a360b9c9ba67d35a2e79298871b083635fcd130640",
+        "11f5142075f239631886db4a7c8d4e2f6aa5320b924f87f0bd2fe70449bab8f7",
+        "ec3144b81fe564e3e568bfc7fe660b7f1b4fb78140cc983b7779ababc5ff7625"
+      ],
+      "alias_grounded": false,
+      "status": "public_pass",
+      "origin": "grammar",
+      "patch": "4e33c05612d5135754fec2665eddcb60c1d7710a3c876169b1e401aacd0fea0b",
+      "errors": [
+        "compile_error",
+        "compile_error",
+        "overlapping_edits"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 1
+      }
+    },
+    "E08": {
+      "policy": "R4-19",
+      "input_sha256": "9f46efb065f49c668e17be09e8eaa66847f4b892f5ebc52467269cec607c8123",
+      "location_sha256": "18dcb5d50690bde2c8c9054fd9741e05423725672eae070b12813b7bf9768790",
+      "tool_sha256": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+      "prompts": [],
+      "alias_grounded": false,
+      "status": "not_located",
+      "origin": null,
+      "patch": null,
+      "errors": [],
+      "counts": {
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 0
+      }
+    },
+    "E09": {
+      "policy": "R4-19",
+      "input_sha256": "a3e9418b78c2a597949d27f3b5ddf06831d25874d9941bb1dff1163d5b48ad27",
+      "location_sha256": "757ed030125dd30cd5dab7c94323d635efc3d36f1a90c2142bece044900c6cb4",
+      "tool_sha256": "1146c52f155473924fdef5c7463e590e7961fdb58c28299b06d825e65e388003",
+      "prompts": [
+        "be130ef3b8ae6d258f2d5fe9853bdd24aac07b6e5ec235fd70b57294583745ef",
+        "c348ce15bf0de4a02cdff7c23490c42fc736647ab6e30cfc6e6286d70fd84000",
+        "15fd938d90f5ce72b57c961829682ed8f43629d5442f87dbb0e1ca950efb1597",
+        "1511e1b1845e4972e13d488754a5d90633f1ad63b04c899824ea7ac495b08b25"
+      ],
+      "alias_grounded": false,
+      "status": "public_pass",
+      "origin": "grammar",
+      "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+      "errors": [
+        "unknown_name",
+        "unknown_name",
+        "unknown_name"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 1
+      }
+    },
+    "E10": {
+      "policy": "R4-19",
+      "input_sha256": "f0fbd8682c9dd15ae922c9055c26716b9d48cb96bbe27873b856583259fdc113",
+      "location_sha256": "e69d09e359473ab86baacfb51addd639021b62d2695e5f262502f2a80f5c2016",
+      "tool_sha256": "4f70d40ad69c0d7281129fbe293378d016e4ced6e3b26c197424ebf9a0dd2a0f",
+      "prompts": [
+        "f6e27ec3d7a354ec8b32caf59e4da9eb1fbd3858538f1081832b5536d3d2d66c",
+        "2d4f153442a2788cc72113e3d38d58b99207d556cc940d23eeeb77ef1f9639bd",
+        "e17a68af6c9a0a5452cd65ee4b10318c70ac8a65adc2d8bdf158458774173c29",
+        "ca0eaa342edbc25697823157eab9d58c504ecb29ed3dbf6aaf5dbaa5b3b54374"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "unsafe_lookup",
+        "compile_error",
+        "compile_error"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6
+      }
+    },
+    "E11": {
+      "policy": "R4-19",
+      "input_sha256": "20e7475529454c6d4ea2188e7f1b8fd3d0928e21efb2879563bb9324012c2014",
+      "location_sha256": "6bb7e3410f22ef2e87d8f942f12d9d23acf23375e9d3414724bb5dd331a51ab5",
+      "tool_sha256": "c6a3f06cac7a8b76ee13a56954259d92a8a8becd89a9273933ecd13240a9a14f",
+      "prompts": [
+        "a63d47cca994f02fc7107bdd14a40a76700f9d24a853cca5493749b4899dc462",
+        "eca8e5ff0a20a3071455b37f163bb2e1760c066b5a8115a7f1ebcdce3c007638"
+      ],
+      "alias_grounded": false,
+      "status": "public_pass",
+      "origin": "model",
+      "patch": "21a17a039928fd85cf4a343ee2a67a7cb2f4f150ecf0fe7c1d4c8a5571dc74ce",
+      "errors": [],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0
+      }
+    },
+    "E12": {
+      "policy": "R4-19",
+      "input_sha256": "6a61bcebcbce0725f11cf59c6f3211e78c3640034f0c0e777a4c3b6b1dff7c50",
+      "location_sha256": "10ded4880f4da1271a0592057bdb513246af64b09743491089a3add58cd04224",
+      "tool_sha256": "6e84fe7362859291bcb972122de05a5b9f30dca7209fbf635833b21ec7f90a9f",
+      "prompts": [
+        "22d0efe279f981c4abd085c012e153e3ba0fa10e575fca2da797f87e8a6f748a",
+        "b2b722af5db2ea9d49b03cb411a3a01551136ca9f9d2eea77674c99b29a5847d",
+        "d2bfbb9e4c19bad5c3509993c78618ae32ec185e090ba4256deb200f867afb97",
+        "5984100365741af874e3b8ec4c15eabec5096b3f0731abcaf02e393c32cc41ae"
+      ],
+      "alias_grounded": false,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "unchanged",
+        "new_call",
+        "duplicate_ast"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "policy": {
+    "version": "R4-19",
+    "probes": 8,
+    "executions": 6,
+    "diagnostics": 1,
+    "edits": 3,
+    "output_tokens": 384
+  },
+  "q8": {
+    "model": "qwen3:8b-q4_K_M",
+    "manifest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "verified": true
+  },
+  "coder": {
+    "status": "not_run",
+    "local_manifests": 0
+  },
+  "encoder": {
+    "model": "bge-m3:latest",
+    "verified": true
+  },
+  "images": {
+    "model": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "encoder": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "test": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+    "mcp": "sha256:4620d567d93f1efdbffa941f6969c8f42d94c79c22dbe0385f8dc2cc18093d57"
+  },
+  "missing_images": [],
+  "paid_calls": 0,
+  "downloads": 0
+}

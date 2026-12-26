@@ -5,16 +5,17 @@ from dataclasses import replace
 
 from aetheros.approvals import ApprovalError
 from aetheros.history.snapshot import digest
+
 from . import (
     auto_jobs,
     coedit,
+    grounded_revision,
     linked_agent,
     long_agent,
     long_edit,
-    grounded_revision,
     statement_edit,
-    local_execution as engine,
 )
+from . import local_execution as engine
 from .local_repository import fingerprint
 
 
@@ -27,7 +28,18 @@ def binding(repo, job, modules, patch):
     )
 
     if job.get("statement"):
-        return fingerprint(["statement-v2", base])
+        last = job["attempts"][-1]
+        if job.get("policy") != grounded_revision.VERSION:
+            raise ApprovalError("project_candidate_changed", 409)
+        return fingerprint(
+            [
+                job["policy"],
+                base,
+                last["receipt"],
+                last["summary"].get("decision"),
+                last.get("events"),
+            ]
+        )
     return fingerprint(["long-v1", base]) if job.get("extended") else base
 
 
@@ -42,6 +54,7 @@ def generate(job, repo, profile):
     agent = long_agent if job.get("extended") else linked_agent
     if job.get("statement"):
         agent = grounded_revision
+        job["policy"] = agent.VERSION
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
@@ -83,6 +96,8 @@ def generate(job, repo, profile):
         exceptions=frames[:2],
     )
     if job.get("statement"):
+        if "decision" in audit:
+            summary["decision"] = audit["decision"]
         summary["alias_grounded"] = audit.get("alias_grounded", False)
         summary["revisions"] = [
             dict(
@@ -103,6 +118,8 @@ def generate(job, repo, profile):
         tokens=sum(t["usage"]["total_tokens"] for t in turns),
         elapsed_ms=sum(t["elapsed_ms"] for t in turns),
     )
+    if "events" in audit:
+        attempt["events"] = audit["events"]
     job["attempts"].append(attempt)
     if not changes:
         job.update(status="invalid", binding=fingerprint([job["id"], receipt]))

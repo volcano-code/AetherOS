@@ -106,6 +106,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     mode.add(new Option("完整语句 · 反馈纠错与替代方案","statement"));
     mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
     mode.add(new Option("单函数 · 关键词检索","auto"));
+    const policy=data.statement_policy;
+    if (policy) mode.value="statement";
     examples.rows=3;
     examples.placeholder='[{"args":[3,2],"expected":5,"actual":1}]';
     const auto=button("授权自主定位与修复",()=>{
@@ -126,12 +128,15 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         (r.tests ? r.tests+" 个测试文件（"+r.framework+"）" : "未找到 tests/test_*.py");
       auto.disabled=!model.value||data.busy;
       const extended=["extended","statement"].includes(mode.value);
-      budget.textContent=model.value ? (extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token") : "本机暂不可推理，可先定位函数";
+      const active=mode.value==="statement" && policy;
+      const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
+        extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
+      budget.textContent=model.value ? limits : "本机暂不可推理，可先定位函数";
       results.replaceChildren();
       status.textContent="";
       guide.replaceChildren(el("h2","","本次快照"), el("strong","",r.name),el("code","",r.revision),
         el("p","","只读已提交的 Python 文件，不含工作区改动。"),
-        el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 8 个函数、执行最多 "+(extended?6:4)+" 个候选。模型可修正"+(extended?"两":"一")+"次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
+        el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 "+(active?active.probes:8)+" 个函数、执行最多 "+(active?active.executions:extended?6:4)+" 个候选。模型可修正"+(active?active.edits-1:extended?"两":"一")+"次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
         el("p","","协同模式需要本地 BGE-M3，可同时修改调用方和一个直接依赖。样例留空仅做静态定位和提案。仓库测试需另行批准。原仓库保持不变。"),
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
       if (mode.value==="statement") guide.append(el("h3","","完整语句修复"),el("p","","按原始语句边界替换。若补丁失败，下一轮会排除已尝试的策略，并参考失败和回归样例。"));
@@ -206,6 +211,13 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       if (a.summary) {
         const s=a.summary;
         part.append(el("h3","","自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
+        if (s.decision) {
+          const d=s.decision, c=d.counts;
+          part.append(el("p","",d.policy+" · 诊断 "+c.diagnostics+" 次 · 编辑 "+c.edits+
+            " 次 · 模型补丁执行 "+c.model_executions+" 次 · 规则补丁执行 "+c.rule_executions+" 次"));
+          if (d.status==="unverified") part.append(el("strong","","未提供复现样例，仅有静态提案。"));
+          if (d.origin) part.append(el("p","","候选来源 · "+(d.origin==="model"?"模型编辑":"规则回退")));
+        }
         if (j.linked) {
           part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
           if (s.alias_grounded) part.append(el("p","","已向模型说明调用方使用的导入别名。"));
