@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from aetheros.history import eighteen_score, twenty, twenty_score
+from aetheros.history import eighteen_score, twenty, twenty_audit, twenty_score
 from aetheros.history.admission import require, save_new
 from aetheros.history.admit_runner import fingerprint
 from aetheros.history.fourteen_score import same
@@ -103,7 +103,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "mode",
-        choices=["register", "run", "score", "check", "replay", "verify", "evaluate", "smoke"],
+        choices=[
+            "register",
+            "run",
+            "score",
+            "check",
+            "replay",
+            "verify",
+            "evaluate",
+            "smoke",
+            "regression",
+            "compare",
+        ],
     )
     parser.add_argument("repositories", nargs="*", type=Path)
     parser.add_argument("--scope", choices=["primary", "diagnostic"], default="primary")
@@ -142,6 +153,17 @@ async def batch(args):
             and set(roots) == {t["repo"] for t in twenty.base.tasks()},
             "provide the four pinned local Git roots",
         )
+    if args.mode == "regression":
+        from aetheros.history import twenty_regression
+        from scripts.aetheros_seventeen import check, trial
+
+        require(not args.output or not args.output.exists(), "existing diagnostic report")
+        results = twenty_regression.check(roots, old, check(trial, ""), execute=True)
+        if args.output:
+            save_new(args.output, results)
+        else:
+            same(results, twenty.load(args.folder / "regression.json"))
+        return results
     if args.mode == "run":
         require(args.output and not args.output.exists(), "choose a new batch directory")
         if args.scope == "diagnostic":
@@ -158,6 +180,16 @@ async def batch(args):
         result = await twenty_score.score(roots, old, plan, data, args.scope)
         save_new(output, result)
         return result["metrics"]
+    if args.mode == "compare":
+        require(args.output and not args.output.exists(), "choose a new comparison file")
+        primary = twenty.load(args.folder / "primary" / "frozen.json")
+        report = twenty.load(args.folder / "primary" / "report.json")
+        same(report, twenty_score.summarize(old, plan, primary, report["grades"], "primary"))
+        comparison = twenty_audit.comparison(
+            old, plan, primary, report, twenty_audit.index(roots, old)
+        )
+        save_new(args.output, comparison)
+        return comparison["paired"]
     execute = args.mode == "verify"
     if args.mode != "check":
         await eighteen_score.score(roots, old.plan, old.frozen, old.report, execute=execute)
