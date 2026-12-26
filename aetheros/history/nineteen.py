@@ -10,7 +10,7 @@ from .fifteen_score import verify_read
 from .fourteen_score import same
 
 
-async def pair(repo, ticket, ask, read, trace, encode):
+async def pair(repo, ticket, ask, read, trace, encode, *, solver=None, locator=None):
     """Cache identical public probes within one task, count logical runs per arm."""
     traced, encoded = {}, {}
 
@@ -32,13 +32,20 @@ async def pair(repo, ticket, ask, read, trace, encode):
         ("agent", ask, dense),
     ):
         locations[arm], arms[arm], changes[arm] = await policy.decide(
-            repo, ticket, model, read, shared, encoder
+            repo,
+            ticket,
+            model,
+            read,
+            shared,
+            encoder,
+            solver=solver if arm == "agent" else None,
+            locator=locator,
         )
     require(locations["rules"] == locations["agent"], "unpaired location")
     return dict(pure_location=locations["pure"], location=locations["agent"], arms=arms), changes
 
 
-async def evaluate(repo, ticket, profile, root=None):
+async def evaluate(repo, ticket, profile, root=None, *, solver=None):
     """Same public inputs and lazy model lifecycle as the workbench, with two controls."""
     async with policy.local_model(profile, root) as ask:
         return await pair(
@@ -48,6 +55,7 @@ async def evaluate(repo, ticket, profile, root=None):
             long_agent.autopilot.engine.read,
             long_agent.ctx.spectrum,
             long_agent.call_search.bge._run,
+            solver=solver,
         )
 
 

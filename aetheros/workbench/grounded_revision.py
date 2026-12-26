@@ -65,9 +65,9 @@ async def local_model(profile, root=None):
         require(session["removed"] and session["exited"], "incomplete session")
 
 
-async def decide(repo, ticket, ask, read, trace, encode):
+async def decide(repo, ticket, ask, read, trace, encode, *, solver=None, locator=None):
     """Only a parent snapshot and public evidence enter here. No grader or approval rights."""
-    location = prior.ctx.locate(repo, ticket, encode, trace)
+    location = (locator or prior.ctx.locate)(repo, ticket, encode, trace)
     require(len(location["probes"]) <= descriptor()["probes"], "probe budget")
     choice = location["choice"]
     enriched = ground(ticket, location["probes"][choice]) if choice is not None else ticket
@@ -84,7 +84,9 @@ async def decide(repo, ticket, ask, read, trace, encode):
         executions.append(result is not None)
         return result
 
-    audit, changes = await agent.solve(repo, enriched, location, issue if ask else None, run, read)
+    audit, changes = await (solver or agent).solve(
+        repo, enriched, location, issue if ask else None, run, read
+    )
     if location["ambiguous"]:
         audit["status"] = "ambiguous"
     require(len(executions) == audit.get("runs", 0), "incomplete execution audit")
@@ -104,7 +106,7 @@ async def decide(repo, ticket, ask, read, trace, encode):
     )
     audit["events"] = rows
     audit["decision"] = dict(
-        policy=VERSION,
+        policy=solver.VERSION if solver else VERSION,
         input_sha256=fingerprint([repo.key, asdict(ticket)]),
         location_sha256=fingerprint(evidence),
         tool_sha256=fingerprint([audit.get("tool"), audit.get("evidence")]),

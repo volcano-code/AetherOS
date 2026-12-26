@@ -1,0 +1,62 @@
+{
+  "scope": "fixed_development_only",
+  "baseline": "326303a605deb48c0b9a8ec5f9e45c22a5b21e2e11a82a82b05872976e3ec3f6",
+  "baseline_grades": "fa648e32b492f49915ea3aaa168ff6acbeadc6513190cd34a2a0191c2292380c",
+  "development": "d657fc7b5b69bb96d89f1e41d440132b7ed11904bf8cf873081a84b50b82c4e5",
+  "recount": "fd9b4c4763294ff575792f099a972631eb076103e0ac66bdce97389b8e093b75",
+  "protocol": "29ebd358c48cfde61e018bb53189d53ab4b6c7fdd5cce479d6fbd1f8bf10e0c3",
+  "primary": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "diagnostic": [
+    "E02",
+    "E08"
+  ],
+  "public": 33,
+  "held_out": 102,
+  "shared_strategy": "47899d27c00ddd3c096f1c963a6098f3e33355ea8afd961aec9498902dfaaae5",
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "version": "0.13.4",
+  "limits": {
+    "version": "R4-20",
+    "probes": 8,
+    "executions": 6,
+    "diagnostics": 1,
+    "edits": 3,
+    "output_tokens": 384
+  },
+  "sources": {
+    "history/twenty": "4dc47d3f3cf478cbf9be944b554d192ced88376e24ad619128ab9efe438d278d",
+    "history/twenty_score": "5523a72e7073996dcd6d1130741ebbe751a2993d5d556b6ff929d9ee6305d155",
+    "history/seventeen_score": "44e36d11ee2156c184b90ee3da8a7fc0861a06ce5df2d01da001c5a7bd0b4a88",
+    "history/eighteen_score": "6df1ccb5a78c506aee3ee1921a5f5700124434666cbf4d800d4738847882b1d9",
+    "history/fifteen_score": "4a148fb11027797f858abac093f54c36935964570c2cbb358345f5410cc164ef",
+    "history/fourteen_score": "0953344e46f9eccccc22d368ebb43d79f4d788015240bdcfc387df9e272797f0",
+    "history/nineteen": "f814c85bb7cb72fa9194fda22b97a441953c286b0c498ec5d1ca19ca500affd1",
+    "history/nineteen_audit": "b8cd3cff0ff30c89319781e3c0c40e50fc16b154ee4f10637a041e6a32f31500",
+    "history/path_patch": "9ced3f79475859878aa8078148c4fe08b056cd467844da928a96cb1006f39ac2",
+    "history/patch_v2": "bf32ae99eb4ae1e37f5c8f4d0830dc81db99375141abe162355ddad101d4e718",
+    "history/ten_model": "7aa776ddcbd45155ab8f54e8bca6ba69b622c5ccbb01b48633653215187032b8",
+    "workbench/grounded_revision": "fd1bdc9e4fb7812d11e593a784e1fab57e1f11ac7fb87b3155efa46f51dec8ba",
+    "workbench/decision_events": "b46fa62dd79be35fad0c85c8b9cce4c1b2303566cbed1c9840fac94d9c4d3d13",
+    "workbench/expression_edit": "6f54251e81c36df0aa325b7de7220efa2d278df45c1a32497e961739e0316c59",
+    "workbench/expression_scope": "a66f56ebda5ddbc92d5207a3eedf2068d3ff60ed2be8ead5d7e2ab05b3682319",
+    "workbench/expression_prompt": "f69bd3ec91e9f88a75741fcc5930a2d54a23fde871787af988c82be08487aff8",
+    "workbench/expression_agent": "4c935f83da8c25878609305ad3e4e6c84ac76445be7292a361dff9c90346a49c"
+  }
+}
