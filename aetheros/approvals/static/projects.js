@@ -114,12 +114,14 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
     const mode=el("select");
+    if (data.compact_policy) mode.add(new Option("表达式填空 · 自动选择修改位置","compact"));
     if (data.expression_policy) mode.add(new Option("表达式 · 精准编辑与校验反馈","expression"));
     mode.add(new Option("长补丁 · 跨函数协同与两次纠错","extended"));
     mode.add(new Option("完整语句 · 反馈纠错与替代方案","statement"));
     mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
     mode.add(new Option("单函数 · 关键词检索","auto"));
-    if (data.expression_policy) mode.value="expression";
+    if (data.compact_policy && data.preferred_policy==="compact") mode.value="compact";
+    else if (data.expression_policy) mode.value="expression";
     else if (data.statement_policy) mode.value="statement";
     examples.rows=3;
     examples.placeholder='[{"args":[3,2],"expected":5,"actual":1}]';
@@ -140,8 +142,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       meta.textContent=r.files+" 个 Python 文件 · "+r.functions+" 个函数 · "+
         (r.tests ? r.tests+" 个测试文件（"+r.framework+"）" : "未找到 tests/test_*.py");
       auto.disabled=!model.value||data.busy;
-      const extended=["extended","statement","expression"].includes(mode.value);
-      const active=mode.value==="expression" ? data.expression_policy : mode.value==="statement" && data.statement_policy;
+      const extended=["extended","statement","expression","compact"].includes(mode.value);
+      const active={compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
       const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       budget.textContent=model.value ? limits : "本机暂不可推理，可先定位函数";
@@ -154,6 +156,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
       if (mode.value==="statement") guide.append(el("h3","","完整语句修复"),el("p","","按原始语句边界替换。若补丁失败，下一轮会排除已尝试的策略，并参考失败和回归样例。"));
       if (mode.value==="expression") guide.append(el("h3","","表达式修复"),el("p","","可修改条件、返回值、参数、字典值和下标。系统保留其余源码，检查作用域和调用签名，并把拒绝原因或失败样例交给下一轮。"));
+      if (mode.value==="compact") guide.append(el("h3","","表达式填空"),el("p","","系统根据问题和样例选定一至两处位置。模型只填写替换内容。每轮核对作用域、参数和原有调用，失败时反馈错误和样例差异。"));
     }
     mode.onchange=repo.onchange=model.onchange=issue.oninput=update;
     update();
@@ -217,7 +220,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
       const part=box("project-attempt");

@@ -47,7 +47,7 @@ def fixture(path):
     (path / "fees.py").write_text("uncommitted\n")
 
 
-def exercise(root, model, extended=False, statement=False, expression=False):
+def exercise(root, model, extended=False, statement=False, expression=False, *, compact=False):
     path = root / "billing"
     fixture(path)
     private = root / "private"
@@ -65,7 +65,9 @@ def exercise(root, model, extended=False, statement=False, expression=False):
             return jobs.snapshot(who)["jobs"][0]
 
         req = dict(
-            action="expression"
+            action="compact"
+            if compact
+            else "expression"
             if expression
             else "statement"
             if statement
@@ -95,12 +97,20 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--statement", action="store_true")
     modes.add_argument("--expression", action="store_true")
+    modes.add_argument("--compact", action="store_true")
     modes.add_argument("--extended", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     require(not args.output.exists(), "use a new output path")
     with TemporaryDirectory() as tmp:
-        job = exercise(Path(tmp), args.model, args.extended, args.statement, args.expression)
+        job = exercise(
+            Path(tmp),
+            args.model,
+            args.extended,
+            args.statement,
+            args.expression,
+            compact=args.compact,
+        )
     save_new(args.output, job)
     print(job["status"])
     require(job["status"] == "passed", "fixture not repaired")

@@ -1,0 +1,39 @@
+{
+  "scope": "compact",
+  "primary_plan": "30aa003460ee1ef2e6fc79219957ebadab931a0bb6f1d945c893d1767c464b81",
+  "cases": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "limits": {
+    "version": "R4-20.1",
+    "probes": 8,
+    "executions": 6,
+    "diagnostics": 1,
+    "edits": 3,
+    "output_tokens": 384
+  },
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "version": "0.13.4",
+  "protocol": "529fc9dff16dab2ceaaf1f6549121d5d3259c1c96d041ce78ba43cb1d5f534a9",
+  "sources": {
+    "workbench/compact_agent": "99e9a7ec9376976695f9730ac3c9c75505b3ad49a791a68bb7244c403c177031",
+    "workbench/compact_edit": "d9178841eacfb2b7baf15871263e94b148dfdb8049d6a0229ebc061974b056a6",
+    "history/compact_trial": "0bc40afed7bc10a382650608d36dd9c8510300797ae23b84303b415fcadc4627",
+    "history/twenty_audit": "be437a6abc1e3d168919c1b95e31391ae3c263fee0572252cc2bf52cc646adce"
+  }
+}

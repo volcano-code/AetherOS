@@ -9,24 +9,27 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from aetheros.history import eighteen_score, twenty, twenty_audit, twenty_score
+from aetheros.history import compact_trial, eighteen_score, twenty, twenty_audit, twenty_score
 from aetheros.history.admission import require, save_new
 from aetheros.history.admit_runner import fingerprint
 from aetheros.history.fourteen_score import same
-from aetheros.workbench import decision_events, grounded_revision
+from aetheros.workbench import compact_agent, decision_events, grounded_revision
 from aetheros.workbench.local_repository import Repository
 from scripts import aetheros_nineteen as controls
 
 
-def evaluate(repo, ticket_file, output):
-    return controls.evaluate(repo, ticket_file, output, solver=twenty.model)
+def evaluate(repo, ticket_file, output, *, compact=False):
+    return controls.evaluate(
+        repo, ticket_file, output, solver=compact_agent if compact else twenty.model
+    )
 
 
-def compare_smoke(job, report):
+def compare_smoke(job, report, *, compact=False):
     """Separate synthetic smoke test. Neither arm contributes to development scores."""
     require(
         job.get("expression")
-        and job["policy"] == twenty.model.VERSION
+        and job.get("compact", False) is compact
+        and job["policy"] == (compact_agent if compact else twenty.model).VERSION
         and job["status"] == "passed"
         and report["scope"] == "public_only"
         and job["revision"] == report["revision"]
@@ -84,18 +87,20 @@ def compare_smoke(job, report):
     )
 
 
-def smoke(folder):
+def smoke(folder, *, compact=False):
     from scripts import aetheros_linked_smoke as fixture
 
     folder.mkdir(mode=0o700)
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        job = fixture.exercise(root, "q8", expression=True)
+        job = fixture.exercise(root, "q8", expression=not compact, compact=compact)
         save_new(folder / "workbench.json", job)
         ticket = root / "ticket.json"
         save_new(ticket, dict(issue=fixture.ISSUE, examples=fixture.EXAMPLES))
-        result = evaluate(Repository.open(root / "billing"), ticket, folder / "evaluation.json")
-        compare_smoke(job, result)
+        result = evaluate(
+            Repository.open(root / "billing"), ticket, folder / "evaluation.json", compact=compact
+        )
+        compare_smoke(job, result, compact=compact)
         return dict(scope="synthetic_only", matched=True, revision=job["revision"])
 
 
@@ -117,35 +122,46 @@ def main():
         ],
     )
     parser.add_argument("repositories", nargs="*", type=Path)
-    parser.add_argument("--scope", choices=["primary", "diagnostic"], default="primary")
+    parser.add_argument("--scope", choices=["primary", "diagnostic", "compact"], default="primary")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--folder", type=Path, default=twenty.EV)
     parser.add_argument("--ticket", type=Path)
     args = parser.parse_args()
+    if args.scope == "diagnostic" and args.mode not in ("run", "score"):
+        parser.error("diagnostic scope applies only to run and score")
+    if args.scope == "compact" and args.mode in ("check", "replay", "verify", "regression"):
+        parser.error("this command checks all registered groups")
+    compact = args.scope == "compact"
     if args.mode == "smoke":
         require(
             args.output and not args.repositories and not args.ticket,
             "provide a new output directory only",
         )
-        return smoke(args.output)
+        return smoke(args.output, compact=compact)
     if args.mode == "evaluate":
         require(
             len(args.repositories) == 1 and args.output and args.ticket,
             "provide one repository, a public --ticket and a new --output",
         )
-        return evaluate(Repository.open(args.repositories[0]), args.ticket, args.output)
+        return evaluate(
+            Repository.open(args.repositories[0]), args.ticket, args.output, compact=compact
+        )
     return asyncio.run(batch(args))
 
 
 async def batch(args):
     old = twenty.legacy()
+    compact = args.scope == "compact"
     if args.mode == "register":
         require(args.output, "choose a new registration file")
-        registration = twenty.register(old)
+        registration = (compact_trial if compact else twenty).register(old)
         save_new(args.output, registration)
         return dict(registration=fingerprint(registration))
     plan = twenty.load(twenty.EV / "plan.json")
     twenty.validate(plan, old)
+    if compact:
+        supplement = twenty.load(compact_trial.EV / "plan.json")
+        compact_trial.validate(old, supplement)
     roots = {p.name.removesuffix(".git"): p for p in args.repositories}
     if args.mode != "check":
         require(
@@ -166,6 +182,10 @@ async def batch(args):
         return results
     if args.mode == "run":
         require(args.output and not args.output.exists(), "choose a new batch directory")
+        if compact:
+            return dict(
+                seal=await compact_trial.run(roots, old, supplement, args.folder, args.output)
+            )
         if args.scope == "diagnostic":
             # The given-target diagnosis cannot silently replace or precede the primary run.
             primary = twenty.load(args.folder / "primary" / "frozen.json")
@@ -177,17 +197,23 @@ async def batch(args):
         output = folder / "report.json"
         require(not output.exists(), "existing grades")
         data = twenty.load(folder / "frozen.json")
-        result = await twenty_score.score(roots, old, plan, data, args.scope)
+        result = (
+            await compact_trial.score(roots, old, supplement, data)
+            if compact
+            else await twenty_score.score(roots, old, plan, data, args.scope)
+        )
         save_new(output, result)
         return result["metrics"]
     if args.mode == "compare":
         require(args.output and not args.output.exists(), "choose a new comparison file")
-        primary = twenty.load(args.folder / "primary" / "frozen.json")
-        report = twenty.load(args.folder / "primary" / "report.json")
-        same(report, twenty_score.summarize(old, plan, primary, report["grades"], "primary"))
-        comparison = twenty_audit.comparison(
-            old, plan, primary, report, twenty_audit.index(roots, old)
-        )
+        data = twenty.load(args.folder / args.scope / "frozen.json")
+        report = twenty.load(args.folder / args.scope / "report.json")
+        index = twenty_audit.index(roots, old)
+        if compact:
+            comparison = compact_trial.comparison(old, supplement, data, report, index)
+        else:
+            same(report, twenty_score.summarize(old, plan, data, report["grades"], "primary"))
+            comparison = twenty_audit.comparison(old, plan, data, report, index)
         save_new(args.output, comparison)
         return comparison["paired"]
     execute = args.mode == "verify"
@@ -201,6 +227,13 @@ async def batch(args):
         if args.mode != "check":
             await twenty_score.score(roots, old, plan, data, scope, recorded, execute)
         metrics[scope] = recorded["metrics"]
+    supplement = twenty.load(compact_trial.EV / "plan.json")
+    data = twenty.load(args.folder / "compact" / "frozen.json")
+    recorded = twenty.load(args.folder / "compact" / "report.json")
+    same(recorded, compact_trial.summarize(old, supplement, data, recorded["grades"]))
+    if args.mode != "check":
+        await compact_trial.score(roots, old, supplement, data, recorded, execute)
+    metrics["compact"] = recorded["metrics"]
     return metrics
 
 

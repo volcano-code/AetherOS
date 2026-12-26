@@ -9,6 +9,8 @@ from aetheros.history.snapshot import digest
 from . import (
     auto_jobs,
     coedit,
+    compact_agent,
+    compact_edit,
     expression_agent,
     expression_edit,
     grounded_revision,
@@ -21,6 +23,13 @@ from . import local_execution as engine
 from .local_repository import fingerprint
 
 
+PREFERRED_POLICY = "expression"
+
+
+def expression_policy(job):
+    return compact_agent if job.get("compact") else expression_agent
+
+
 def binding(repo, job, modules, patch):
     base = fingerprint(
         dict(
@@ -31,7 +40,7 @@ def binding(repo, job, modules, patch):
 
     if job.get("expression"):
         last = job["attempts"][-1]
-        if job.get("policy") != expression_agent.VERSION:
+        if job.get("policy") != expression_policy(job).VERSION:
             raise ApprovalError("project_candidate_changed", 409)
         return fingerprint(
             [
@@ -69,15 +78,21 @@ def renderer(job):
 def rebuild(repo, job):
     """Re-parse the approval snapshot. A missing expression plan is never a rule patch."""
     last = job["attempts"][-1]
+    if job.get("compact") and not job.get("expression"):
+        raise ApprovalError("project_candidate_changed", 409)
     if not job.get("expression"):
         return renderer(job).render(repo, job["sites"], last["code"])
     decision = last["summary"]["decision"]
-    if decision["policy"] != expression_agent.VERSION:
+    if (
+        decision["policy"] != expression_policy(job).VERSION
+        or job.get("policy") != decision["policy"]
+    ):
         raise ApprovalError("project_candidate_changed", 409)
     if decision["origin"] == "grammar" and "edits" not in last:
         modules, diff = statement_edit.render(repo, job["sites"], last["code"])
     elif decision["origin"] == "model" and last.get("edits"):
-        changes, modules, diff = expression_edit.apply(repo, job["sites"], last["edits"])
+        editor = compact_edit if job.get("compact") else expression_edit
+        changes, modules, diff = editor.apply(repo, job["sites"], last["edits"])
         if changes != last["code"]:
             raise ApprovalError("project_candidate_changed", 409)
     else:
@@ -91,7 +106,7 @@ def generate(job, repo, profile):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
     agent = long_agent if job.get("extended") else linked_agent
     if job.get("statement") or job.get("expression"):
-        agent = expression_agent if job.get("expression") else grounded_revision
+        agent = expression_policy(job) if job.get("expression") else grounded_revision
         job["policy"] = agent.VERSION
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
     audit = audit or dict(

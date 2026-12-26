@@ -14,7 +14,7 @@ from test_twenty_agent import proposal, BOTH, FIX
 
 from aetheros.approvals import ApprovalError
 from aetheros.history import eighteen
-from aetheros.workbench import expression_agent, linked_jobs, local_execution
+from aetheros.workbench import compact_agent, expression_agent, linked_jobs, local_execution
 from aetheros.workbench.local_jobs import LocalJobs, public
 from scripts import aetheros_nineteen as controls
 from scripts import aetheros_twenty as cli
@@ -33,7 +33,7 @@ def setUpModule():
     addModuleCleanup(guard.stop)
 
 
-def paired():
+def paired(compact=False):
     repo = fixtures.snapshot(fixtures.FILES)
     job = dict(
         id="0" * 32,
@@ -50,6 +50,12 @@ def paired():
         repo=repo.key,
     )
     replies = [prior.DIAG, proposal(("A1", "amount + fee(amount)")), BOTH]
+    if compact:
+        job["compact"] = True
+        replies = [
+            prior.DIAG,
+            dict(expression="return amount + cost(amount)", second="return amount * 3"),
+        ]
     with prior.offline(replies) as prompts:
         linked_jobs.generate(job, repo, (eighteen.MODEL, None))
     return repo, job, replies, prompts
@@ -60,9 +66,9 @@ class Review(TestCase):
     send = projects.LocalProjects.send
     wait = projects.LocalProjects.wait
 
-    def submit(self, replies):
+    def submit(self, replies, action="expression"):
         body = dict(
-            action="expression",
+            action=action,
             issue="add_units",
             model="q8",
             repo=self.repo.key,
@@ -152,8 +158,58 @@ class Review(TestCase):
         with self.assertRaises(ApprovalError):
             linked_jobs.candidate(self.repo, job)
 
+    def test_compact_approval_requires_the_original_mode_and_normalized_expression(self):
+        state = self.send()
+        self.assertEqual(state["compact_policy"], compact_agent.descriptor())
+        self.assertIn(state["preferred_policy"], ("expression", "compact"))
+        review, job = self.submit(
+            [prior.DIAG, dict(expression="return current + extra")], "compact"
+        )
+        self.assertTrue(job["compact"] and job["expression"] and job["linked"])
+        self.assertEqual(job["attempts"][0]["edits"][0]["new"], "current + extra")
+        self.assertEqual(job["policy"], compact_agent.VERSION)
+        self.assertIn(b"current + extra", linked_jobs.candidate(self.repo, job)["stock.py"])
+        for field in ("expression", "compact", "policy"):
+            forged = deepcopy(job)
+            del forged[field]
+            with self.subTest(field=field), self.assertRaises(ApprovalError):
+                linked_jobs.candidate(self.repo, forged)
+        self.service = self.app.projects = LocalJobs(self.queue, [self.path])
+        with mock.patch.object(
+            local_execution, "run_tests", side_effect=[projects.result(1), projects.result()]
+        ) as runner:
+            self.send(dict(review, action="test"))
+            self.wait("passed")
+            self.assertEqual(runner.call_count, 2)
+            self.assertEqual((self.path / "stock.py").read_text(), "uncommitted\n")
+
 
 class Parity(TestCase):
+    def test_short_form_replays_the_same_decision_and_smoke_never_swaps_groups(self):
+        repo, job, replies, prompts = paired(compact=True)
+        self.assertEqual(job["policy"], compact_agent.VERSION)
+        with TemporaryDirectory() as tmp, prior.offline(replies) as cli_prompts:
+            path = Path(tmp) / "public.json"
+            path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
+            events = cli.evaluate(repo, path, Path(tmp) / "output.json", compact=True)
+            self.assertEqual(prompts, cli_prompts)
+        job = public(job)
+        job["status"] = "passed"
+        job["attempts"][0].update(before=projects.result(2), after=projects.result())
+        for key in ("before", "after"):
+            job["attempts"][0][key].update(
+                total=2,
+                run=key,
+                suite="suite",
+                image="local",
+                backend="offline",
+                skipped=0,
+                modules={"orders.py": "a", "fees.py": "b"},
+            )
+        cli.compare_smoke(job, events, compact=True)
+        with self.assertRaises(ValueError):
+            cli.compare_smoke(job, events)
+
     def test_public_ticket_cli_uses_same_prompt_and_decision_as_approval(self):
         repo, job, replies, prompts = paired()
         self.assertEqual(job["status"], "review")
@@ -207,7 +263,12 @@ class ProjectMenu(TestCase):
                 ],
             )
             try:
-                for width in (390, 1440):
+                for width, preferred in (
+                    (390, "expression"),
+                    (390, "compact"),
+                    (1440, "compact"),
+                    (1440, None),
+                ):
                     page = browser.new_page(offline=True, viewport=dict(width=width, height=920))
                     errors = []
                     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -217,7 +278,7 @@ class ProjectMenu(TestCase):
                     page.add_style_tag(path=str(static / "projects.css"))
                     page.add_script_tag(content=script)
                     page.evaluate(
-                        """([policy,job])=>{
+                        """([policy,job,preferred])=>{
                        const el=(tag,cls="",value="")=>{
                            const node=document.createElement(tag);
                            node.className=cls;node.textContent=value;return node;
@@ -227,25 +288,38 @@ class ProjectMenu(TestCase):
                            statement_policy:{...policy,version:"R4-19"},expression_policy:policy,
                            repositories:[{id:job.repo,name:"billing",files:2,functions:2,tests:1,
                            framework:"pytest",revision:job.revision}]};
+                       if(preferred){
+                           data.preferred_policy=preferred;
+                           data.compact_policy={...policy,version:"R4-20.1"};
+                       }
                        render(document.querySelector("main"),data,
                           {el,fold:(_,node)=>node,diff:s=>el("pre","",s),request:async body=>{
                               if(body){window.sent=body;return job;}
                               return data;
                           }});
                     }""",
-                        [expression_agent.descriptor(), public(job)],
+                        [expression_agent.descriptor(), public(job), preferred],
                     )
                     mode = page.locator("#project-mode")
-                    self.assertEqual(mode.input_value(), "expression")
+                    self.assertEqual(mode.input_value(), preferred or "expression")
+                    if preferred:
+                        self.assertEqual(mode.locator('option[value="compact"]').count(), 1)
+                        mode.select_option("compact")
+                        self.assertIn("R4-20.1", page.locator("main").inner_text())
+                        self.assertIn("填空", page.locator("main").inner_text())
+                    else:
+                        self.assertEqual(mode.locator('option[value="compact"]').count(), 0)
                     for action, version in [("statement", "R4-19"), ("expression", "R4-20")]:
                         mode.select_option(action)
                         content = page.locator("main").inner_text()
                         self.assertIn(version, content)
                         self.assertIn("最多 6 个候选", content)
                     self.assertIn("表达式", content)
+                    if preferred:
+                        mode.select_option(preferred)
                     page.fill("#project-issue", "invoice")
                     page.get_by_role("button", name="授权自主定位与修复").click()
-                    self.assertEqual(page.evaluate("window.sent.action"), "expression")
+                    self.assertEqual(page.evaluate("window.sent.action"), preferred or "expression")
                     page.get_by_role("button", name="修复记录", exact=True).click()
                     page.locator(".project-row").click()
                     content = page.locator("main").inner_text()

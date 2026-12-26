@@ -175,10 +175,16 @@ def quality(rows):
 def comparison(old, plan, primary, report, search):
     trial.validate(plan, old)
     trial.seal(plan, primary, "primary")
+    return paired_results(old, plan, primary, report, search, "primary")
+
+
+def paired_results(old, plan, primary, report, search, name):
+    """Both registered experiments share attribution but retain distinct seals and groups."""
     require(
-        report["scope"] == "primary"
+        name in ("primary", "compact")
+        and report["scope"] == primary["scope"] == name
         and report["seal"] == fingerprint(primary)
-        and list(search) == plan["primary"],
+        and list(search) == list(primary["records"]) == [c["id"] for c in old.development["cases"]],
         "incorrect input",
     )
     before = cases(old.frozen, old.recount)
@@ -220,9 +226,10 @@ def comparison(old, plan, primary, report, search):
         )
     return dict(
         scope="fixed_development_only",
+        group=name,
         registration=fingerprint(plan),
         old=trial.prior.BATCH,
-        primary=fingerprint(primary),
+        batch=fingerprint(primary),
         baseline=old.recount["metrics"],
         current=report["metrics"],
         paired=delta(old.recount["metrics"], report["metrics"]),
