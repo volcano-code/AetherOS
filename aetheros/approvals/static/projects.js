@@ -13,8 +13,20 @@ const errors = {invalid_code:"替换中包含不允许的代码格式", unknown_
   ambiguous:"多个函数符合现象，请补充区分样例", not_located:"未找到符合现象的函数", no_pass:"未得到合格的提案", wrong_result:"执行结果不符",
   incomplete_block:"语句块不完整", no_statement:"没有可编辑的完整语句", new_call:"引入了未获准的调用", unsafe_lookup:"改动超出允许的表达式范围",
   overlapping_edits:"改动的语句范围重叠", invalid_anchor:"编辑位置不在可替换的语句内",
+  duplicate_anchor:"重复选择同一位置", stale_anchor:"位置或依赖文件已变化", outside_expression:"修改越过表达式边界",
+  signature_mismatch:"实参与父版函数签名不匹配", duplicate_keyword:"关键字参数重复", unbound_local:"局部变量尚未赋值",
+  nested_scope:"内层方法的作用域不明确或修改超过一处", empty_edit:"未返回编辑内容",
   unknown_attribute:"使用了原函数中未读取的属性", incomplete_execution:"未获得完整执行结果",
   duplicate_ast:"重复的修改", compile_error:"无法编译修改后的模块", unchanged:"修改未改变语法树"};
+const roles = {condition:"分支条件",return:"返回值",value:"赋值右侧",dict_value:"字典值",
+  element:"推导式元素",argument:"位置参数",keyword:"关键字值",keywords:"新增关键字参数",
+  index:"下标",iterable:"迭代对象",transform:"结果计算",guard:"异常保护",producer:"上游赋值",
+  boundary:"边界检查",undecoded:"未解析"};
+const corrections = {compile_error:"只返回一条有效表达式",unknown_name:"核对当前可用名称",
+  unbound_local:"检查赋值前可见的变量",protected_effect:"保留受保护的调用和写操作",
+  signature_mismatch:"核对父版签名及已传入的参数",duplicate_keyword:"修改原参数的值",
+  unchanged:"选择不同操作",duplicate_ast:"排除已尝试的修改",wrong_result:"对照失败样例与原本通过的样例",
+  new_call:"沿用原调用名和已有依赖",output_truncated:"缩短替换内容"};
 
 export function render(root, data, {el, fold, diff, request, benchmark, errorMessage}) {
   const panel = el("div", "projects"), view = el("div"), tabs = el("div","project-tabs");
@@ -102,12 +114,13 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
     const mode=el("select");
+    if (data.expression_policy) mode.add(new Option("表达式 · 精准编辑与校验反馈","expression"));
     mode.add(new Option("长补丁 · 跨函数协同与两次纠错","extended"));
     mode.add(new Option("完整语句 · 反馈纠错与替代方案","statement"));
     mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
     mode.add(new Option("单函数 · 关键词检索","auto"));
-    const policy=data.statement_policy;
-    if (policy) mode.value="statement";
+    if (data.expression_policy) mode.value="expression";
+    else if (data.statement_policy) mode.value="statement";
     examples.rows=3;
     examples.placeholder='[{"args":[3,2],"expected":5,"actual":1}]';
     const auto=button("授权自主定位与修复",()=>{
@@ -127,8 +140,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       meta.textContent=r.files+" 个 Python 文件 · "+r.functions+" 个函数 · "+
         (r.tests ? r.tests+" 个测试文件（"+r.framework+"）" : "未找到 tests/test_*.py");
       auto.disabled=!model.value||data.busy;
-      const extended=["extended","statement"].includes(mode.value);
-      const active=mode.value==="statement" && policy;
+      const extended=["extended","statement","expression"].includes(mode.value);
+      const active=mode.value==="expression" ? data.expression_policy : mode.value==="statement" && data.statement_policy;
       const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       budget.textContent=model.value ? limits : "本机暂不可推理，可先定位函数";
@@ -140,6 +153,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         el("p","","协同模式需要本地 BGE-M3，可同时修改调用方和一个直接依赖。样例留空仅做静态定位和提案。仓库测试需另行批准。原仓库保持不变。"),
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
       if (mode.value==="statement") guide.append(el("h3","","完整语句修复"),el("p","","按原始语句边界替换。若补丁失败，下一轮会排除已尝试的策略，并参考失败和回归样例。"));
+      if (mode.value==="expression") guide.append(el("h3","","表达式修复"),el("p","","可修改条件、返回值、参数、字典值和下标。系统保留其余源码，检查作用域和调用签名，并把拒绝原因或失败样例交给下一轮。"));
     }
     mode.onchange=repo.onchange=model.onchange=issue.oninput=update;
     update();
@@ -203,7 +217,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
       const part=box("project-attempt");
@@ -217,6 +231,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
             " 次 · 模型补丁执行 "+c.model_executions+" 次 · 规则补丁执行 "+c.rule_executions+" 次"));
           if (d.status==="unverified") part.append(el("strong","","未提供复现样例，仅有静态提案。"));
           if (d.origin) part.append(el("p","","候选来源 · "+(d.origin==="model"?"模型编辑":"规则回退")));
+        }
+        for (const site of s.anchors||[]) {
+          const [start,col,end,stop]=site.position;
+          part.append(el("code","project-path",site.at+" · "+(roles[site.role]||site.role)+" · "+site.scope+
+            " · L"+start+":"+col+"–L"+end+":"+stop+"（UTF-8 字节列，起点为 0）"));
         }
         if (j.linked) {
           part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
@@ -234,8 +253,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         for (const t of s.trials) part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · "+(t.functions?t.functions.join(" + "):"L"+t.line)+
           (s.status==="unverified"?" · 未提供样例，仅静态校验":t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过")));
         if (s.revisions?.length) {
-          const names={condition:"分支条件",transform:"结果计算",guard:"异常保护",producer:"上游赋值",boundary:"边界检查",undecoded:"未解析"};
-          for (const r of s.revisions) part.append(el("p","",names[r.strategy]+" · "+(errors[r.error]||r.error)+(r.repeated?" · 重复失败":"")+(r.failed?" · 失败 "+r.failed+" 项，新增失败 "+r.regressed+" 项":"")));
+          for (const r of s.revisions) {
+            const hint=j.expression && corrections[r.error];
+            part.append(el("p","",(roles[r.strategy]||r.strategy)+" · "+(errors[r.error]||r.error)+(r.repeated?" · 重复失败":"")+
+              (r.failed?" · 失败 "+r.failed+" 项，新增失败 "+r.regressed+" 项":"")+(hint?" · "+hint:"")));
+          }
         } else if (s.errors.length) part.append(fold("排除的假设",el("p","",s.errors.map(e=>errors[e]||e).join("、"))));
       }
       if (a.error) part.append(el("p","error",(errors[a.error]||"未通过校验")+" · "+a.error));

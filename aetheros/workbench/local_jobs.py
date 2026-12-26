@@ -77,6 +77,7 @@ class LocalJobs:
                     break
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
+                        expression_policy=linked_jobs.expression_agent.descriptor(),
                         models=self.models, auto_models=self.auto_models, jobs=visible, busy=self.active is not None)
 
     def _input(self, body):
@@ -101,7 +102,7 @@ class LocalJobs:
                               for c in repo.search(issue)])
         with self.lock:
             jobs, head = self.history()
-            if action in ("generate", "auto", "linked", "extended", "statement"):
+            if action in ("generate", "auto", "linked", "extended", "statement", "expression"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue = self._input(body)
@@ -121,12 +122,10 @@ class LocalJobs:
                            model=body["model"], attempts=[], round=1, status="generating")
                 if auto:
                     job.update(auto=True, examples=body["examples"])
-                    if action in ("linked", "extended", "statement"):
+                    if action in ("linked", "extended", "statement", "expression"):
                         job["linked"] = True
-                        if action == "extended":
-                            job["extended"] = True
-                        elif action == "statement":
-                            job["statement"] = True
+                        if action != "linked":
+                            job[action] = True
             else:
                 fields(body, "action", "id", "binding")
                 job = jobs.get(body["id"])

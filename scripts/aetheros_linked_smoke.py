@@ -47,7 +47,7 @@ def fixture(path):
     (path / "fees.py").write_text("uncommitted\n")
 
 
-def exercise(root, model, extended=False, statement=False):
+def exercise(root, model, extended=False, statement=False, expression=False):
     path = root / "billing"
     fixture(path)
     private = root / "private"
@@ -65,7 +65,13 @@ def exercise(root, model, extended=False, statement=False):
             return jobs.snapshot(who)["jobs"][0]
 
         req = dict(
-            action="statement" if statement else "extended" if extended else "linked",
+            action="expression"
+            if expression
+            else "statement"
+            if statement
+            else "extended"
+            if extended
+            else "linked",
             repo=repo.key,
             issue=ISSUE,
             id=uuid4().hex,
@@ -88,12 +94,13 @@ if __name__ == "__main__":
     parser.add_argument("--model", choices=["q8", "r32", "coder"], default="q8")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--statement", action="store_true")
+    modes.add_argument("--expression", action="store_true")
     modes.add_argument("--extended", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     require(not args.output.exists(), "use a new output path")
     with TemporaryDirectory() as tmp:
-        job = exercise(Path(tmp), args.model, args.extended, args.statement)
+        job = exercise(Path(tmp), args.model, args.extended, args.statement, args.expression)
     save_new(args.output, job)
     print(job["status"])
     require(job["status"] == "passed", "fixture not repaired")

@@ -25,14 +25,14 @@ def load(path):
     return parse_protocol_json(path.read_bytes())
 
 
-def evaluate(repo, ticket_file, output):
+def evaluate(repo, ticket_file, output, *, solver=None):
     """Run a user-supplied public JSON ticket, never a reserve ID or a grading adapter."""
     require(not output.exists(), "choose a new output file")
     data = load(ticket_file)
     require(type(data) is dict and set(data) == {"issue", "examples"}, "public ticket required")
     issue = auto_jobs.issue_text(data["issue"])
     ticket = auto_jobs.ticket(issue, json.dumps(data["examples"], allow_nan=False))
-    audit, _ = asyncio.run(nineteen.evaluate(repo, ticket, eighteen.MODEL))
+    audit, _ = asyncio.run(nineteen.evaluate(repo, ticket, eighteen.MODEL, solver=solver))
     result = dict(
         scope="public_only",
         revision=repo.revision,

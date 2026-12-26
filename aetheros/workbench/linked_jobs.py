@@ -9,6 +9,8 @@ from aetheros.history.snapshot import digest
 from . import (
     auto_jobs,
     coedit,
+    expression_agent,
+    expression_edit,
     grounded_revision,
     linked_agent,
     long_agent,
@@ -27,6 +29,21 @@ def binding(repo, job, modules, patch):
         )
     )
 
+    if job.get("expression"):
+        last = job["attempts"][-1]
+        if job.get("policy") != expression_agent.VERSION:
+            raise ApprovalError("project_candidate_changed", 409)
+        return fingerprint(
+            [
+                job["policy"],
+                base,
+                last["receipt"],
+                last["summary"],
+                last.get("events"),
+                last.get("edits"),
+                last["code"],
+            ]
+        )
     if job.get("statement"):
         last = job["attempts"][-1]
         if job.get("policy") != grounded_revision.VERSION:
@@ -49,11 +66,32 @@ def renderer(job):
     return long_edit if job.get("extended") else coedit
 
 
+def rebuild(repo, job):
+    """Re-parse the approval snapshot. A missing expression plan is never a rule patch."""
+    last = job["attempts"][-1]
+    if not job.get("expression"):
+        return renderer(job).render(repo, job["sites"], last["code"])
+    decision = last["summary"]["decision"]
+    if decision["policy"] != expression_agent.VERSION:
+        raise ApprovalError("project_candidate_changed", 409)
+    if decision["origin"] == "grammar" and "edits" not in last:
+        modules, diff = statement_edit.render(repo, job["sites"], last["code"])
+    elif decision["origin"] == "model" and last.get("edits"):
+        changes, modules, diff = expression_edit.apply(repo, job["sites"], last["edits"])
+        if changes != last["code"]:
+            raise ApprovalError("project_candidate_changed", 409)
+    else:
+        raise ApprovalError("project_candidate_changed", 409)
+    if fingerprint(diff) != decision["patch"]:
+        raise ApprovalError("project_candidate_changed", 409)
+    return modules, diff
+
+
 def generate(job, repo, profile):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
     agent = long_agent if job.get("extended") else linked_agent
-    if job.get("statement"):
-        agent = grounded_revision
+    if job.get("statement") or job.get("expression"):
+        agent = expression_agent if job.get("expression") else grounded_revision
         job["policy"] = agent.VERSION
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
     audit = audit or dict(
@@ -95,7 +133,7 @@ def generate(job, repo, profile):
         semantic=len(location["search"].get("order", [])),
         exceptions=frames[:2],
     )
-    if job.get("statement"):
+    if job.get("statement") or job.get("expression"):
         if "decision" in audit:
             summary["decision"] = audit["decision"]
         summary["alias_grounded"] = audit.get("alias_grounded", False)
@@ -124,14 +162,30 @@ def generate(job, repo, profile):
     if not changes:
         job.update(status="invalid", binding=fingerprint([job["id"], receipt]))
         return
-    modules, diff = renderer(job).render(repo, job["sites"], changes)
-    attempt.update(code=changes, diff=diff)
+    attempt["code"] = changes
+    if job.get("expression") and audit["decision"]["origin"] == "model":
+        attempt["edits"] = audit["attempts"][audit["selected"]]["edits"]
+        summary["anchors"] = [
+            dict(
+                at=e["at"],
+                role=e["proof"]["role"],
+                scope=e["proof"]["scope"],
+                kind=e["proof"]["kind"],
+                position=e["proof"]["position"],
+            )
+            for e in attempt["edits"]
+        ]
+    modules, diff = rebuild(repo, job)
+    attempt["diff"] = diff
     job.update(binding=binding(repo, job, modules, diff), status="review")
 
 
 def candidate(repo, job):
     last = job["attempts"][-1]
-    modules, diff = renderer(job).render(repo, job["sites"], last["code"])
+    try:
+        modules, diff = rebuild(repo, job)
+    except (KeyError, ValueError, TypeError, SyntaxError, OverflowError, RecursionError):
+        raise ApprovalError("project_candidate_changed", 409) from None
     if last["diff"] != diff or binding(repo, job, modules, diff) != job["binding"]:
         raise ApprovalError("project_candidate_changed", 409)
     return modules
