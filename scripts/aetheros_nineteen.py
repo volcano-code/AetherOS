@@ -205,7 +205,7 @@ def check():
         require(digest((EV / name).read_bytes()) == checksum, "changed R4-19 evidence " + name)
     dev = load(EV / "development.json")
     record = load(EV / "recount.json")
-    ledger.check(dev, record, *historical.validate_artifacts())
+    breakdown = ledger.check(dev, record, *historical.validate_artifacts())
     ledger.check_replay(load(EV / "replay.json"), record)
     resources = load(EV / "resources.json")
     require(resources["policy"] == descriptor(), "policy drift")
@@ -224,6 +224,7 @@ def check():
     pool.check_public(summary, dev["cases_sha256"])
     return dict(
         metrics=record["metrics"],
+        breakdown=breakdown,
         fixed_reply_checks=len(parity),
         development_cases=len(dev["cases"]),
         reserve=summary,

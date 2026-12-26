@@ -199,6 +199,8 @@ class ReplayTests(TestCase):
         with mock.patch.object(long_agent, "transport", side_effect=AssertionError("no model")):
             summary = cli.check()
         self.assertEqual(summary["metrics"]["model_executions"], 5)
+        self.assertEqual(summary["breakdown"]["paired"]["agent_only"], ["E11"])
+        self.assertEqual(summary["breakdown"]["controlled_drivers"], 12)
         self.assertEqual(summary["fixed_reply_checks"], 7)
         self.assertEqual(summary["development_cases"], 12)
         self.assertEqual(summary["reserve"]["eligible_for_blind_test"], 0)

@@ -1,5 +1,6 @@
 """Recount the immutable R4-18 experiment. No new generation, grading or task selection."""
 
+import ast
 from collections import Counter
 
 from aetheros.workbench.decision_events import counts, events
@@ -141,6 +142,60 @@ def recount(plan, frozen, report):
 def check(dev, record, plan, frozen, report):
     require(fingerprint(dev) == fingerprint(development(plan)), "development drift")
     require(fingerprint(record) == fingerprint(recount(plan, frozen, report)), "metrics drift")
+    return _breakdown(dev, record, plan["strategy"]["rounds"], report["summary"])
+
+
+def _breakdown(dev, record, rounds, published):
+    """Derive paired outcomes and correction opportunities only after verifying the ledger."""
+    index = {(r["task"], r["arm"]): r for r in record["rows"]}
+    paired = dict(agent_only=[], rules_only=[], both=[], neither=[])
+    repos, with_globals = {}, []
+    retry = dict(
+        failed=[],
+        remaining_edits={},
+        executed_another_model_patch=[],
+        model_recovered=[],
+        rule_recovered=[],
+    )
+    for case in dev["cases"]:
+        k = case["id"]
+        driver = baseline.CASES[k].driver
+        if any(isinstance(n, ast.Global) for n in ast.walk(ast.parse(driver))):
+            with_globals.append(k)
+        totals = repos.setdefault(case["repo"], dict(tasks=0, pure=0, rules=0, agent=0))
+        totals["tasks"] += 1
+        for arm in ARMS:
+            totals[arm] += index[k, arm]["passed"]
+        agent = index[k, "agent"]
+        rules = index[k, "rules"]
+        if agent["passed"] == rules["passed"]:
+            group = "both" if agent["passed"] else "neither"
+        else:
+            group = "agent_only" if agent["passed"] else "rules_only"
+        paired[group].append(k)
+        trials = [e for e in agent["events"] if e["origin"] == "model" and e["executed"]]
+        if not trials or trials[0]["error"] != "wrong_result":
+            continue
+        retry["failed"].append(k)
+        remaining = rounds - trials[0]["round"]
+        if remaining:
+            retry["remaining_edits"][k] = remaining
+        if len(trials) > 1:
+            retry["executed_another_model_patch"].append(k)
+        if agent["passed"]:
+            key = "model_recovered" if agent["origin"] == "model" else "rule_recovered"
+            retry[key].append(k)
+    require(all(paired[k] == published[k] for k in paired), "paired outcome mismatch")
+    require(retry["model_recovered"] == published["recovered_after_execution"], "recovery mismatch")
+    m = record["metrics"]
+    return dict(
+        controlled_drivers=len(dev["cases"]),
+        drivers_with_globals=with_globals,
+        paired=paired,
+        by_repository=repos,
+        edit_execution_percent=round(100 * m["model_executions"] / m["edits"], 2),
+        after_first_failed_execution=retry,
+    )
 
 
 def check_smoke(job):

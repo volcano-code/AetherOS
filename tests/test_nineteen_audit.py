@@ -72,6 +72,34 @@ class Denominators(TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 ledger.recount(plan, frozen, report)
 
+    def test_same_retrieval_wins_are_paired_and_report_controlled_driver_scope(self):
+        dev = ledger.development(self.batch[0])
+        view = ledger.check(dev, self.record, *self.batch)
+        paired = view["paired"]
+        self.assertEqual(paired["agent_only"], ["E11"])
+        self.assertEqual(paired["rules_only"], [])
+        self.assertEqual(paired["both"], ["E09"])
+        self.assertEqual(len(paired["neither"]), 10)
+        self.assertEqual(sorted(sum(paired.values(), [])), list(ledger.baseline.CASES))
+        repos = view["by_repository"]
+        self.assertEqual(sorted(r["tasks"] for r in repos.values()), [1, 2, 3, 6])
+        self.assertEqual(repos["ComfyUI"], dict(tasks=6, pure=1, rules=1, agent=2))
+        self.assertEqual(sum(r["agent"] for r in repos.values()), 2)
+        self.assertEqual(view["controlled_drivers"], 12)
+        self.assertEqual(len(view["drivers_with_globals"]), 11)
+        self.assertTrue({"E09", "E11"} <= set(view["drivers_with_globals"]))
+        self.assertEqual(view["edit_execution_percent"], 16.13)
+
+    def test_rule_success_after_static_rejection_is_not_a_post_execution_recovery(self):
+        dev = ledger.development(self.batch[0])
+        retries = ledger.check(dev, self.record, *self.batch)["after_first_failed_execution"]
+        self.assertEqual(retries["failed"], ["E04", "E05", "E06"])
+        self.assertEqual(retries["remaining_edits"], {"E04": 2, "E05": 2, "E06": 1})
+        self.assertEqual(retries["executed_another_model_patch"], ["E06"])
+        self.assertEqual(retries["model_recovered"], [])
+        self.assertEqual(retries["rule_recovered"], [])
+        self.assertEqual(self.record["metrics"]["fallback"], ["E09"])
+
     def test_changed_held_out_results_and_swapped_controls_are_not_accepted(self):
         plan, frozen, report = deepcopy(self.batch)
         report["grades"]["E09"]["arms"]["agent"]["observations"][0] = ["value", 1]
