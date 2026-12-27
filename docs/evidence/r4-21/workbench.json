@@ -1,0 +1,1051 @@
+{
+  "scope": "synthetic_workbench_walkthrough",
+  "entry": "Chromium on network-isolated loopback and disposable worktrees",
+  "human_participants": 0,
+  "pages": [
+    {
+      "width": 375,
+      "tasks": {
+        "static": {
+          "state": "static_only",
+          "role": "bge",
+          "revision": "8361dbd9c28ba6fc873a8fb5a3a8f4410041e721",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "static_only",
+          "receipt": "ad593b57656b11afd013d39e031734c34008530f5fcea1ff09b6b4da5f15e49a",
+          "binding": "2e40cd742282ebbbb62969157eb3754d9e67ac46f6a229ea9f31c70c2547fded",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": false,
+                "path": "units.py",
+                "result": "static",
+                "selected": true,
+                "start": 1,
+                "symbol": "add_units"
+              }
+            ],
+            "documents": "b99adef16488718a9b82f06d9515ab3c3968d391061fb0b655e57d39162e3168",
+            "functions": 1,
+            "hits": 1,
+            "index_ms": 4964,
+            "input_sha256": "fdd3cab7623ad0dbe7d33c1c33164379eb59a73431d9a3f172a67fa2be9cfb25",
+            "matched": 0,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 0,
+            "ranking_ms": 0,
+            "reason": "static_only",
+            "routes": {
+              "dense": 1,
+              "full": 1,
+              "graph": 1,
+              "lexical": 1,
+              "merged": 1,
+              "structural": 1
+            },
+            "unseen_peers": 0
+          }
+        },
+        "supplement": {
+          "state": "ambiguous",
+          "role": "bge",
+          "revision": "3391ff78173eeca240986b5cae873eb61f3841de",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "ambiguous",
+          "receipt": "fb1e52c52654833b57081955b3dd78488c8564ca980c3061010d047fdfb4309b",
+          "binding": "4f170130a3db84919ef2de47786a822e657e98657e05fa482bd75e7e5d371a88",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": true,
+                "path": "a.py",
+                "result": "matched",
+                "selected": false,
+                "start": 1,
+                "symbol": "parse"
+              },
+              {
+                "observed": true,
+                "path": "b.py",
+                "result": "matched",
+                "selected": false,
+                "start": 1,
+                "symbol": "parse"
+              }
+            ],
+            "documents": "c2dde2978625b58136f01a170c3b1b09f4498e5515877e4e8c2ed6b343f4f3ec",
+            "functions": 2,
+            "hits": 2,
+            "index_ms": 6275,
+            "input_sha256": "be84b1c974563a9b0594e26fa1bdc06062e206dcf07151090ab7762caa262eab",
+            "matched": 2,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 2272,
+            "ranking_ms": 0,
+            "reason": "ambiguous",
+            "routes": {
+              "dense": 2,
+              "full": 2,
+              "graph": 2,
+              "lexical": 2,
+              "merged": 2,
+              "structural": 2
+            },
+            "unseen_peers": 0
+          }
+        },
+        "clear": {
+          "state": "located",
+          "role": "bge",
+          "revision": "3391ff78173eeca240986b5cae873eb61f3841de",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "located",
+          "receipt": "0cd05a0c03ed0cd6fdd06103509530b14d58040369049dbf539495fdfa5163b1",
+          "binding": "3089b734ca23bcb0ac074a20336beb63226f232905b701f9af39ceb78978cad0",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": true,
+                "path": "a.py",
+                "result": "different_actual",
+                "selected": false,
+                "start": 1,
+                "symbol": "parse"
+              },
+              {
+                "observed": true,
+                "path": "b.py",
+                "result": "matched",
+                "selected": true,
+                "start": 1,
+                "symbol": "parse"
+              }
+            ],
+            "documents": "c2dde2978625b58136f01a170c3b1b09f4498e5515877e4e8c2ed6b343f4f3ec",
+            "functions": 2,
+            "hits": 2,
+            "index_ms": 6143,
+            "input_sha256": "ca582d37f92675d5cabeec4fbbbdf9938c1df35b9d798fd0312c66c23a182429",
+            "matched": 1,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 2284,
+            "ranking_ms": 0,
+            "reason": "observed",
+            "routes": {
+              "dense": 2,
+              "full": 2,
+              "graph": 2,
+              "lexical": 2,
+              "merged": 2,
+              "structural": 2
+            },
+            "unseen_peers": 0
+          }
+        },
+        "unlocated": {
+          "state": "not_located",
+          "role": "bge",
+          "revision": "33da53371fe95d9f8c8b4d0cee85e7d8011cc251",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "not_located",
+          "receipt": "a573e2e152bd693dd9e295a2d85ee14abed8b1637e489ef8fbc1c5684239c58d",
+          "binding": "c25d5bc4385ce34b605ed645504b1b9a57e1897f523da445ecd71e32408c7062",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": false,
+                "path": "units.py",
+                "result": "signature",
+                "selected": false,
+                "start": 1,
+                "symbol": "add_units"
+              }
+            ],
+            "documents": "b99adef16488718a9b82f06d9515ab3c3968d391061fb0b655e57d39162e3168",
+            "functions": 1,
+            "hits": 1,
+            "index_ms": 6313,
+            "input_sha256": "df6ba9bf87f27788c0bf27dcdbceaddde83dce2a926c7f12119e4961c0489d2a",
+            "matched": 0,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 0,
+            "ranking_ms": 0,
+            "reason": "not_located",
+            "routes": {
+              "dense": 1,
+              "full": 1,
+              "graph": 1,
+              "lexical": 1,
+              "merged": 1,
+              "structural": 1
+            },
+            "unseen_peers": 0
+          }
+        },
+        "no-tests": {
+          "state": "review",
+          "role": "q8",
+          "revision": "d69dd8567c9298a9ad396dd35e784b4ecc70aada",
+          "policy": "R4-21",
+          "locator_only": false,
+          "decision": {
+            "alias_grounded": false,
+            "counts": {
+              "diagnostics": 1,
+              "edits": 1,
+              "model_executions": 1,
+              "rule_executions": 0
+            },
+            "errors": [],
+            "input_sha256": "ffbc443a26452d510c7f03cf82a0da5cde6e068c84d5ba2768c00a96920b8d4d",
+            "location_sha256": "4311c8e6792aaf95c975edfb2a6bf89764d201a71680646a39886a2c7ffc827b",
+            "origin": "model",
+            "patch": "7d71623f66f1b22c24555c4eef7318861af9dddb6a4f166cc9bcb7a1ccf77514",
+            "policy": "R4-21",
+            "prompts": [
+              "9624b984c11dae037db92c28cf2241f63ed7da1f8d5344db95886ce4558364a2",
+              "ae62ee6005dac453dad5a1b982ee29c439516607b83b1fdf9d0e9782cc52e73a"
+            ],
+            "status": "public_pass",
+            "tool_sha256": "a19f63ae32767d18e4167b4e5e0e62ad39a47acfd4c0136af79a5928698d85d4"
+          },
+          "signal": "public_pass",
+          "receipt": "104b4a3edfe3adf8e43a98bd3c6d830c189dff1b84a9e38cc027d54694b81e86",
+          "binding": "19d51733ac3f2fe67c11d0b9f16a6ad4baabd2ba4b8d30672542acf98cfbc50d",
+          "test_problem": "no_tests",
+          "approval": null,
+          "mcp_calls": 2,
+          "tokens": 310,
+          "elapsed_ms": 13737,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": true,
+                "path": "units.py",
+                "result": "matched",
+                "selected": true,
+                "start": 1,
+                "symbol": "add_units"
+              }
+            ],
+            "documents": "b99adef16488718a9b82f06d9515ab3c3968d391061fb0b655e57d39162e3168",
+            "functions": 1,
+            "hits": 1,
+            "index_ms": 6249,
+            "input_sha256": "ffbc443a26452d510c7f03cf82a0da5cde6e068c84d5ba2768c00a96920b8d4d",
+            "matched": 1,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 851,
+            "ranking_ms": 0,
+            "reason": "observed",
+            "routes": {
+              "dense": 1,
+              "full": 1,
+              "graph": 1,
+              "lexical": 1,
+              "merged": 1,
+              "structural": 1
+            },
+            "unseen_peers": 0
+          }
+        }
+      },
+      "single": {
+        "timed_out": {
+          "width": 375,
+          "plan": {
+            "binding": "e732314b2c6cd81a289e9b16c5c078d7d86d85290a92d5d72de5290ca3df970d",
+            "catalogs": 0,
+            "comparison": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "config": [
+              "pytest.ini"
+            ],
+            "dependencies": [],
+            "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "entries": {},
+            "environment": "cbb811f3190596dce9066ebad08d69ebf5a11ddd9b44f275bf21ac09efd6383b",
+            "fixtures": 1,
+            "generated": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "original": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "parent_revision": "9000a6ff615c1df22909d0f39990411bf8c22efa",
+            "reference": "64037c24be2a9b6b000750f66849d22ea4361809dd8385a1f65058f1572973df",
+            "repo": "64037c24be2a9b6b000750f66849d22ea4361809dd8385a1f65058f1572973df",
+            "revision": "9000a6ff615c1df22909d0f39990411bf8c22efa",
+            "runs": 1,
+            "suite": "tests/unit/test_units.py::TestUnits::test_slow",
+            "tests": "b667408faffc301ef24c11ecc2e33db824ee0ef3e5fe5ea6b894b51669746a8d"
+          },
+          "status": "timed_out",
+          "attempt": {
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "duration_ms": 30438,
+              "environment": "cbb811f3190596dce9066ebad08d69ebf5a11ddd9b44f275bf21ac09efd6383b",
+              "exited": true,
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "run": "4d0ea39d-b5d2-40dd-8208-108e6e85cd2d",
+              "source": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+              "status": "timed_out"
+            },
+            "receipt": "5ec4b9d50978d616a2daf83f98451401db1e680dc6e07758767acd08426abb3c"
+          }
+        },
+        "unreproduced": {
+          "width": 375,
+          "plan": {
+            "binding": "3b832e4528693569614f32a65eb778ff1215441e924ec3069ca2743163755e10",
+            "catalogs": 0,
+            "comparison": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "config": [
+              "pytest.ini"
+            ],
+            "dependencies": [],
+            "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "entries": {},
+            "environment": "b2abd0f7f272a90906426019c1750059da5116bb08658e906f004eed1d6e2bf3",
+            "fixtures": 1,
+            "generated": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "original": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "parent_revision": "9000a6ff615c1df22909d0f39990411bf8c22efa",
+            "reference": "64037c24be2a9b6b000750f66849d22ea4361809dd8385a1f65058f1572973df",
+            "repo": "64037c24be2a9b6b000750f66849d22ea4361809dd8385a1f65058f1572973df",
+            "revision": "9000a6ff615c1df22909d0f39990411bf8c22efa",
+            "runs": 1,
+            "suite": "tests/unit/test_units.py::TestUnits::test_quantity",
+            "tests": "b667408faffc301ef24c11ecc2e33db824ee0ef3e5fe5ea6b894b51669746a8d"
+          },
+          "status": "unreproduced",
+          "attempt": {
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "duration_ms": 1332,
+              "environment": "b2abd0f7f272a90906426019c1750059da5116bb08658e906f004eed1d6e2bf3",
+              "exited": true,
+              "failed": 0,
+              "failures": [],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "",
+              "outcomes": "a5d9c524d89ff17b82251ae4744d2a0f13bd0fd01d3654c209d572d9f31db429",
+              "pytest": "9.2.0",
+              "run": "a76e54f0-a633-40d1-a469-6b07625fd301",
+              "skipped": 0,
+              "source": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+              "status": "completed",
+              "suite": "439430ffaa1bb7d5c89b67e03b8ecf4f54b12c5448786b00495f44110912b9d1",
+              "total": 1
+            },
+            "receipt": "620732f92f15b3c326ccfa67976e56f8085042892876bbba2291141edc4a9a8d"
+          }
+        }
+      },
+      "exit_after_no_tests": "denied",
+      "supplement_created_new_record": true,
+      "original_tree_preserved": true,
+      "normal_layout": true,
+      "incorrect_fix_claims": 0
+    },
+    {
+      "width": 1440,
+      "tasks": {
+        "static": {
+          "state": "static_only",
+          "role": "bge",
+          "revision": "d065fbaf3c1056675eaa9551a73a0400c9b7b155",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "static_only",
+          "receipt": "2104be155e5c7decf14cc97ba9e3f9b373df7fdd71243f409612792d9106387a",
+          "binding": "b5de6e5914b1d2cb3eb85ea100e9a273e079f3734d42bc04f47879417dd61493",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": false,
+                "path": "units.py",
+                "result": "static",
+                "selected": true,
+                "start": 1,
+                "symbol": "add_units"
+              }
+            ],
+            "documents": "b99adef16488718a9b82f06d9515ab3c3968d391061fb0b655e57d39162e3168",
+            "functions": 1,
+            "hits": 1,
+            "index_ms": 4311,
+            "input_sha256": "d7f079337132d06945cb1c362885c0dda25ebcf54f19877e88d20686057f4dd3",
+            "matched": 0,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 0,
+            "ranking_ms": 0,
+            "reason": "static_only",
+            "routes": {
+              "dense": 1,
+              "full": 1,
+              "graph": 1,
+              "lexical": 1,
+              "merged": 1,
+              "structural": 1
+            },
+            "unseen_peers": 0
+          }
+        },
+        "supplement": {
+          "state": "ambiguous",
+          "role": "bge",
+          "revision": "6a19f3947b8f4a8b0b0eb1004af8f5e1fe91aa2a",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "ambiguous",
+          "receipt": "1f1af9ae01f7a36f50a657d453e3f3d974e6f859d0b2990b311c27a0da715ad9",
+          "binding": "e7cdb4f5306700ff7f516614792cb53c89da2d87c22c74bd7e864ef721d1b8ef",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": true,
+                "path": "a.py",
+                "result": "matched",
+                "selected": false,
+                "start": 1,
+                "symbol": "parse"
+              },
+              {
+                "observed": true,
+                "path": "b.py",
+                "result": "matched",
+                "selected": false,
+                "start": 1,
+                "symbol": "parse"
+              }
+            ],
+            "documents": "c2dde2978625b58136f01a170c3b1b09f4498e5515877e4e8c2ed6b343f4f3ec",
+            "functions": 2,
+            "hits": 2,
+            "index_ms": 4289,
+            "input_sha256": "4e11470584e234a6e5fc8ac43bf602dbc6bcf7e01d4bf874c5347f6e16cf8655",
+            "matched": 2,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 1244,
+            "ranking_ms": 0,
+            "reason": "ambiguous",
+            "routes": {
+              "dense": 2,
+              "full": 2,
+              "graph": 2,
+              "lexical": 2,
+              "merged": 2,
+              "structural": 2
+            },
+            "unseen_peers": 0
+          }
+        },
+        "clear": {
+          "state": "located",
+          "role": "bge",
+          "revision": "6a19f3947b8f4a8b0b0eb1004af8f5e1fe91aa2a",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "located",
+          "receipt": "0bfe528d720c6585ebe9b6e90125162e01154abe2e0dda097c171959ddda409e",
+          "binding": "81c999795b8dfdb1773ac580398c7f5af2cdd15a626ec324ea57a95540f95b54",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": true,
+                "path": "a.py",
+                "result": "different_actual",
+                "selected": false,
+                "start": 1,
+                "symbol": "parse"
+              },
+              {
+                "observed": true,
+                "path": "b.py",
+                "result": "matched",
+                "selected": true,
+                "start": 1,
+                "symbol": "parse"
+              }
+            ],
+            "documents": "c2dde2978625b58136f01a170c3b1b09f4498e5515877e4e8c2ed6b343f4f3ec",
+            "functions": 2,
+            "hits": 2,
+            "index_ms": 3956,
+            "input_sha256": "57d5848e7267761f4c1529c4cefeb06a892fe19928cc9476da0af83ac21a0f03",
+            "matched": 1,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 1352,
+            "ranking_ms": 0,
+            "reason": "observed",
+            "routes": {
+              "dense": 2,
+              "full": 2,
+              "graph": 2,
+              "lexical": 2,
+              "merged": 2,
+              "structural": 2
+            },
+            "unseen_peers": 0
+          }
+        },
+        "unlocated": {
+          "state": "not_located",
+          "role": "bge",
+          "revision": "7ce82051e711d611b7ec0e51895e5d728bc2fff2",
+          "policy": "R4-21",
+          "locator_only": true,
+          "decision": null,
+          "signal": "not_located",
+          "receipt": "51833c7a5121d6445397fa9f8e3058402a0fbe0a66dd7740565b92d319f4cdf8",
+          "binding": "8c3ba3fc28340d2d260c312c63cd68ae602c2fe596119e16935d9911038d0b60",
+          "test_problem": null,
+          "approval": null,
+          "mcp_calls": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": false,
+                "path": "units.py",
+                "result": "signature",
+                "selected": false,
+                "start": 1,
+                "symbol": "add_units"
+              }
+            ],
+            "documents": "b99adef16488718a9b82f06d9515ab3c3968d391061fb0b655e57d39162e3168",
+            "functions": 1,
+            "hits": 1,
+            "index_ms": 6025,
+            "input_sha256": "ecc2607b05834a9c3fba6750471672d1d066a2c9ec8afd1871b48354cb778688",
+            "matched": 0,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 0,
+            "ranking_ms": 0,
+            "reason": "not_located",
+            "routes": {
+              "dense": 1,
+              "full": 1,
+              "graph": 1,
+              "lexical": 1,
+              "merged": 1,
+              "structural": 1
+            },
+            "unseen_peers": 0
+          }
+        },
+        "no-tests": {
+          "state": "review",
+          "role": "q8",
+          "revision": "0f6bf2c07769e9dbf419d6404fe6e0faa88dcbcd",
+          "policy": "R4-21",
+          "locator_only": false,
+          "decision": {
+            "alias_grounded": false,
+            "counts": {
+              "diagnostics": 1,
+              "edits": 1,
+              "model_executions": 1,
+              "rule_executions": 0
+            },
+            "errors": [],
+            "input_sha256": "4430a2e022a8fa38966c7460e9cc313b56cb7a926c872a41827315441ae7410a",
+            "location_sha256": "879e840e1fb85d47344a5b4384f4c1726f4681d6a2cba211fee7f1b80ef11f17",
+            "origin": "model",
+            "patch": "7d71623f66f1b22c24555c4eef7318861af9dddb6a4f166cc9bcb7a1ccf77514",
+            "policy": "R4-21",
+            "prompts": [
+              "9624b984c11dae037db92c28cf2241f63ed7da1f8d5344db95886ce4558364a2",
+              "ae62ee6005dac453dad5a1b982ee29c439516607b83b1fdf9d0e9782cc52e73a"
+            ],
+            "status": "public_pass",
+            "tool_sha256": "a19f63ae32767d18e4167b4e5e0e62ad39a47acfd4c0136af79a5928698d85d4"
+          },
+          "signal": "public_pass",
+          "receipt": "e467ffc89061b2d614b5a33cfb944f10384374292196ea4897f3164fdf96039b",
+          "binding": "99bc68c811f903efeba6a93d88055008ebe3734a55a8e9a6d393a99fdc17059b",
+          "test_problem": "no_tests",
+          "approval": null,
+          "mcp_calls": 2,
+          "tokens": 310,
+          "elapsed_ms": 14113,
+          "resolution": {
+            "batches": 1,
+            "candidates": [
+              {
+                "observed": true,
+                "path": "units.py",
+                "result": "matched",
+                "selected": true,
+                "start": 1,
+                "symbol": "add_units"
+              }
+            ],
+            "documents": "b99adef16488718a9b82f06d9515ab3c3968d391061fb0b655e57d39162e3168",
+            "functions": 1,
+            "hits": 1,
+            "index_ms": 5753,
+            "input_sha256": "4430a2e022a8fa38966c7460e9cc313b56cb7a926c872a41827315441ae7410a",
+            "matched": 1,
+            "misses": 0,
+            "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+            "probe_ms": 890,
+            "ranking_ms": 0,
+            "reason": "observed",
+            "routes": {
+              "dense": 1,
+              "full": 1,
+              "graph": 1,
+              "lexical": 1,
+              "merged": 1,
+              "structural": 1
+            },
+            "unseen_peers": 0
+          }
+        }
+      },
+      "single": {
+        "timed_out": {
+          "width": 1440,
+          "plan": {
+            "binding": "4ce7c65074d9191f3ef0ed7dcdd3ae492a683c13ba0012cd76def2d26728f416",
+            "catalogs": 0,
+            "comparison": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "config": [
+              "pytest.ini"
+            ],
+            "dependencies": [],
+            "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "entries": {},
+            "environment": "cbb811f3190596dce9066ebad08d69ebf5a11ddd9b44f275bf21ac09efd6383b",
+            "fixtures": 1,
+            "generated": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "original": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "parent_revision": "a162e51bd67437ac79855b8f2d4124bfa6e77843",
+            "reference": "9efc9517a6e25f2a161cf8ac9e5f691baf2e761d48daed6f910ef411836b2adc",
+            "repo": "9efc9517a6e25f2a161cf8ac9e5f691baf2e761d48daed6f910ef411836b2adc",
+            "revision": "a162e51bd67437ac79855b8f2d4124bfa6e77843",
+            "runs": 1,
+            "suite": "tests/unit/test_units.py::TestUnits::test_slow",
+            "tests": "b667408faffc301ef24c11ecc2e33db824ee0ef3e5fe5ea6b894b51669746a8d"
+          },
+          "status": "timed_out",
+          "attempt": {
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "duration_ms": 30550,
+              "environment": "cbb811f3190596dce9066ebad08d69ebf5a11ddd9b44f275bf21ac09efd6383b",
+              "exited": true,
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "run": "66a67932-c6a3-4102-98f0-ae8b681b8ac2",
+              "source": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+              "status": "timed_out"
+            },
+            "receipt": "5076a69f0d63ae1dd6ff9a1abde234b7d533753f67ea8e28e959dc7e7dbf96d5"
+          }
+        },
+        "unreproduced": {
+          "width": 1440,
+          "plan": {
+            "binding": "6ffcf5ca2c14e85f0907869b656d9ab4da85cb8ef8c390add0c100fddef95fdc",
+            "catalogs": 0,
+            "comparison": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "config": [
+              "pytest.ini"
+            ],
+            "dependencies": [],
+            "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "entries": {},
+            "environment": "b2abd0f7f272a90906426019c1750059da5116bb08658e906f004eed1d6e2bf3",
+            "fixtures": 1,
+            "generated": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "original": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+            "parent_revision": "a162e51bd67437ac79855b8f2d4124bfa6e77843",
+            "reference": "9efc9517a6e25f2a161cf8ac9e5f691baf2e761d48daed6f910ef411836b2adc",
+            "repo": "9efc9517a6e25f2a161cf8ac9e5f691baf2e761d48daed6f910ef411836b2adc",
+            "revision": "a162e51bd67437ac79855b8f2d4124bfa6e77843",
+            "runs": 1,
+            "suite": "tests/unit/test_units.py::TestUnits::test_quantity",
+            "tests": "b667408faffc301ef24c11ecc2e33db824ee0ef3e5fe5ea6b894b51669746a8d"
+          },
+          "status": "unreproduced",
+          "attempt": {
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "duration_ms": 1083,
+              "environment": "b2abd0f7f272a90906426019c1750059da5116bb08658e906f004eed1d6e2bf3",
+              "exited": true,
+              "failed": 0,
+              "failures": [],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "",
+              "outcomes": "a5d9c524d89ff17b82251ae4744d2a0f13bd0fd01d3654c209d572d9f31db429",
+              "pytest": "9.2.0",
+              "run": "a4afd63b-0c16-4e4e-9327-59ea877fe52c",
+              "skipped": 0,
+              "source": "831ae06a15cdcdcc56752cede0b96a13068c069c4c7fb9eeabc03b2087e38431",
+              "status": "completed",
+              "suite": "439430ffaa1bb7d5c89b67e03b8ecf4f54b12c5448786b00495f44110912b9d1",
+              "total": 1
+            },
+            "receipt": "58cc5c5016fb2745067d652f5fc2c2c19f76d13ad92608e707aa37949623ea1e"
+          }
+        }
+      },
+      "exit_after_no_tests": "denied",
+      "supplement_created_new_record": true,
+      "original_tree_preserved": true,
+      "normal_layout": true,
+      "incorrect_fix_claims": 0
+    }
+  ],
+  "invoice": {
+    "review": {
+      "state": "review",
+      "role": "q8",
+      "revision": "a019e316878e66bc246a54acd995df38ec2adfe5",
+      "policy": "R4-21",
+      "locator_only": false,
+      "decision": {
+        "alias_grounded": true,
+        "counts": {
+          "diagnostics": 1,
+          "edits": 2,
+          "model_executions": 1,
+          "rule_executions": 0
+        },
+        "errors": [
+          "unchanged"
+        ],
+        "input_sha256": "d871496de5445dca5c36a6c8e829b820dc6ae557d854743617ce32e153b35f1b",
+        "location_sha256": "ed8fb40a65b9bd48a814ee13ca0967ca3e7df8dd6d372c92ae862c40792e94ea",
+        "origin": "model",
+        "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+        "policy": "R4-21",
+        "prompts": [
+          "b89c57502851612aa5cec22d9061231e8298abe782980ffc692c70c36a6033cb",
+          "b88785423783409414bee8ce427b3472b0444a4377c285a63e8e13fea9cdc541",
+          "397ea8b04095b22f39eb221ff9b22d06a1ba18a67a188161eb5913c1afb8e13d"
+        ],
+        "status": "public_pass",
+        "tool_sha256": "e9cbe5fa6990d4c7573b742bb06ed45dce5a9470023571dc104aa8765d128a49"
+      },
+      "signal": "public_pass",
+      "receipt": "7706b1f2a43d343138c76872727853845901798056081e01a69f9563f8bf86ec",
+      "binding": "9c189b5fa2028d86932be111fac3ee463e57d5904eaa8ff85e020cadb7173fa3",
+      "test_problem": null,
+      "approval": "6e853a9c7956295e45b84f1dd130f57371f3c4f7f427f15772115faa6e75534f",
+      "mcp_calls": 4,
+      "tokens": 932,
+      "elapsed_ms": 35083,
+      "resolution": {
+        "batches": 1,
+        "candidates": [
+          {
+            "observed": true,
+            "path": "fees.py",
+            "result": "different_actual",
+            "selected": false,
+            "start": 1,
+            "symbol": "fee"
+          },
+          {
+            "observed": true,
+            "path": "orders.py",
+            "result": "matched",
+            "selected": true,
+            "start": 3,
+            "symbol": "invoice"
+          }
+        ],
+        "documents": "91ded79248689b15529ca521c1500f533cefe59741fa34dd404659d28be32a79",
+        "functions": 2,
+        "hits": 2,
+        "index_ms": 6512,
+        "input_sha256": "d871496de5445dca5c36a6c8e829b820dc6ae557d854743617ce32e153b35f1b",
+        "matched": 1,
+        "misses": 0,
+        "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+        "probe_ms": 2264,
+        "ranking_ms": 1,
+        "reason": "observed",
+        "routes": {
+          "dense": 2,
+          "full": 2,
+          "graph": 2,
+          "lexical": 2,
+          "merged": 2,
+          "structural": 2
+        },
+        "unseen_peers": 0
+      }
+    },
+    "status": "passed",
+    "before": {
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "cleaned": true,
+      "duration_ms": 1646,
+      "environment": "6e853a9c7956295e45b84f1dd130f57371f3c4f7f427f15772115faa6e75534f",
+      "exited": true,
+      "failed": 2,
+      "failures": [
+        "tests/test_invoice.py::test_fee",
+        "tests/test_invoice.py::test_invoice"
+      ],
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "kind": "AssertionError",
+      "outcomes": "b599da266f185e91f0fb93626ae0f97a47ea429f087ff2a92787b1c5c980e98f",
+      "pytest": "9.2.0",
+      "run": "b82a9138-be55-480d-9fa7-1d09d1f6b6b7",
+      "skipped": 0,
+      "source": "7f0dc359fc7094ba0f615d27429babd8152ba42131e863c2200099cd91edb00a",
+      "status": "completed",
+      "suite": "0b6c67c118d2a1323ca2f05bd85c6c65542d8c1785c5cfdb921c0ff2bc287fbc",
+      "total": 2
+    },
+    "after": {
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "cleaned": true,
+      "duration_ms": 1171,
+      "environment": "6e853a9c7956295e45b84f1dd130f57371f3c4f7f427f15772115faa6e75534f",
+      "exited": true,
+      "failed": 0,
+      "failures": [],
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "kind": "",
+      "outcomes": "d2ec85bfbaf0abde6e801772998fa0acf7254affa18484d23e5905447b1513d2",
+      "pytest": "9.2.0",
+      "run": "7c71e11e-8b61-4764-a92b-f7ac625b9373",
+      "skipped": 0,
+      "source": "26eff057f0385b825cf7efd3e7b3e41e5c8adacff0d49293c9da698b92b5e260",
+      "status": "completed",
+      "suite": "0b6c67c118d2a1323ca2f05bd85c6c65542d8c1785c5cfdb921c0ff2bc287fbc",
+      "total": 2
+    },
+    "diff": "--- a/fees.py\n+++ b/fees.py\n@@ -1,2 +1,2 @@\n def fee(amount):\n-    return amount * 2\n+    return amount * 3\n--- a/orders.py\n+++ b/orders.py\n@@ -1,4 +1,4 @@\n from fees import fee as cost\n \n def invoice(amount):\n-    return amount - cost(amount)\n+    return amount + cost(amount)\n",
+    "cli": {
+      "scope": "public_only",
+      "revision": "a019e316878e66bc246a54acd995df38ec2adfe5",
+      "policy": "R4-21",
+      "decision": {
+        "policy": "R4-21",
+        "input_sha256": "d871496de5445dca5c36a6c8e829b820dc6ae557d854743617ce32e153b35f1b",
+        "location_sha256": "ed8fb40a65b9bd48a814ee13ca0967ca3e7df8dd6d372c92ae862c40792e94ea",
+        "tool_sha256": "e9cbe5fa6990d4c7573b742bb06ed45dce5a9470023571dc104aa8765d128a49",
+        "prompts": [
+          "b89c57502851612aa5cec22d9061231e8298abe782980ffc692c70c36a6033cb",
+          "b88785423783409414bee8ce427b3472b0444a4377c285a63e8e13fea9cdc541",
+          "397ea8b04095b22f39eb221ff9b22d06a1ba18a67a188161eb5913c1afb8e13d"
+        ],
+        "alias_grounded": true,
+        "status": "public_pass",
+        "origin": "model",
+        "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+        "errors": [
+          "unchanged"
+        ],
+        "counts": {
+          "diagnostics": 1,
+          "edits": 2,
+          "model_executions": 1,
+          "rule_executions": 0
+        }
+      },
+      "events": [
+        {
+          "origin": "model",
+          "round": 0,
+          "stage": "diagnose",
+          "request": "41fd7c5a9e5459df99d5b9e70bddd78f08abb830b5bea05d2cdff5adcaf4b309",
+          "receipt": "e94c73f6ed662626c2b8ff3be75a85610ce88b2f258fdb4b7ec2ef96b0c0a2ec",
+          "usage": {
+            "prompt_tokens": 130,
+            "completion_tokens": 14,
+            "total_tokens": 144
+          },
+          "elapsed_ms": 9098,
+          "executed": false,
+          "error": null
+        },
+        {
+          "origin": "model",
+          "round": 1,
+          "stage": "edit",
+          "request": "a71c2c122da7a4d9e626011cb4df4b142ea9583262be8bd51ec48b095c65f864",
+          "receipt": "fc872eae67f04d316481ed5ee490c6d4d085c6fe29bc0cea3ec6900d8fdd3669",
+          "usage": {
+            "prompt_tokens": 356,
+            "completion_tokens": 19,
+            "total_tokens": 375
+          },
+          "elapsed_ms": 13521,
+          "executed": false,
+          "error": "unchanged",
+          "strategy": "return"
+        },
+        {
+          "origin": "model",
+          "round": 2,
+          "stage": "correct",
+          "request": "71633e7c474c6a24579c211e812b5df950cdb8f760d7750da74064db377ca139",
+          "receipt": "96bee581ee3de58f92d8ec63c9a4af4168ca3bc73474aa37dd7839a2ba8ec593",
+          "usage": {
+            "prompt_tokens": 394,
+            "completion_tokens": 19,
+            "total_tokens": 413
+          },
+          "elapsed_ms": 4446,
+          "executed": true,
+          "error": null,
+          "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+          "failed": 0,
+          "regressed": 0
+        }
+      ],
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "resolution": {
+        "functions": 2,
+        "routes": {
+          "lexical": 2,
+          "graph": 2,
+          "dense": 2,
+          "merged": 2,
+          "structural": 2,
+          "full": 2
+        },
+        "documents": "91ded79248689b15529ca521c1500f533cefe59741fa34dd404659d28be32a79",
+        "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+        "hits": 2,
+        "misses": 0,
+        "batches": 1,
+        "index_ms": 4690,
+        "ranking_ms": 0,
+        "probe_ms": 1577,
+        "input_sha256": "d871496de5445dca5c36a6c8e829b820dc6ae557d854743617ce32e153b35f1b",
+        "reason": "observed",
+        "matched": 1,
+        "unseen_peers": 0,
+        "candidates": [
+          {
+            "path": "fees.py",
+            "symbol": "fee",
+            "start": 1,
+            "selected": false,
+            "observed": true,
+            "result": "different_actual"
+          },
+          {
+            "path": "orders.py",
+            "symbol": "invoice",
+            "start": 3,
+            "selected": true,
+            "observed": true,
+            "result": "matched"
+          }
+        ]
+      }
+    },
+    "download_equal": true,
+    "original_tree_preserved": true,
+    "independent_assessment": false
+  },
+  "screenshots": {
+    "hand-static.png": "d297036f83e2613a3b661347ae410c1dac2917d28aebb27304d350bb8e30d057",
+    "hand-supplement.png": "3d3c287bfd08f48b1e19c06ed5c7ee6014a73bbee9a1bd1edb4f8a276e6d295f",
+    "hand-clear.png": "4191be19dd0d3b25d85dab3029dde2afc714603c920dba168e49c21265b8ab9e",
+    "hand-unlocated.png": "a65233e15536fe040dd00ee1630909397285b07cff411f101fecb116e9bb3d4e",
+    "hand-no-tests.png": "049f413a5c8ecdd3efc3c0aba5099c61ac753d10a6b2a032b43209eb267547c6",
+    "hand-denied.png": "6d3e1b5f1c2c689c1d4083b73766b94a8e874ddc17708d2133c026ca032c5fa5",
+    "hand-missing-click.png": "d8803edf0d9c6fd4525efa0804d1a5a602131b0e450899d1dbb4d630cb10ff84",
+    "hand-timed_out.png": "bc165c1aaf25127f39dd950799dc589cf5c87754d5f8ba23034719c44931a542",
+    "hand-unreproduced.png": "adfe19ae97fa2b6ed606f3662bc11e88e680c40bce8c1e95b7f7ee618c3872ca",
+    "desk-static.png": "898932c6015d62c09b4053362e4ed73e1bb3ccbaa95e268d7cde5b0e84c02a7e",
+    "desk-supplement.png": "e7df05e7f98438f3ea0a292256a93910befc63181436f2bd50b21e2b91aeffd3",
+    "desk-clear.png": "ef8c131c0796e99b864370ccb74c91c7ed6bb0320670c0fab05575b296494c56",
+    "desk-unlocated.png": "5b0404431519a8ed2b3195c6070f1bc74029b49fe2367995d23a8c66160be0a9",
+    "desk-no-tests.png": "1e7bd9307dafdcb02655eec005089e7fa9ec8d9697d78570eb2105adb40ffd6b",
+    "desk-denied.png": "1bf8724c7f1a32e022927a8f161ec1e6f1dcef76eba23f7dbf0806a149157d0f",
+    "desk-missing-click.png": "d31aae7c6cd9ec40cd9e21f32ba5f5fbd8649c83f52b410ce398e6183a7bb34e",
+    "desk-timed_out.png": "b9b81c1e74cf18f8b92804c01fb0eb277761a5ca6fab94c7cb78c18df9e892e7",
+    "desk-unreproduced.png": "e859ed298bbea695b47a99d81684e63f833a31c1a5ed3a052fc5fa5475808c3a",
+    "invoice-review.png": "9238fa2c1a62ef8a4d3d99bfd171503c5331b225022a29f24b0ecd56efbe0635",
+    "invoice-tested.png": "ea3e88fc7cd3a8c90f4ec06e0d13ecc6df06c60ee201eb7e2eb65015d7b49271",
+    "archive-independent.png": "e3da122798a6b15ad44ad780f7c6b53509f77f718d5d783187b56d53c986fac5",
+    "humanize-approval.png": "67a60861037af92c44b543c47d82bed600254961e55b4df21e7abd99ab9fef07",
+    "humanize-reproduced.png": "4e8bae2e6191c538f7b2f37c12e7483ba069a7ed42e0d8743a002b0369a0e39c",
+    "humanize-missing-benchmark.png": "63125ba9b44b86e717442ea1f886c1f82aafe966bff2c7e7f85d88629b8f3776",
+    "dotenv-directory.png": "966d6f47279ac7abbb5d697ce2d553d7398cd246479ca9ad6594e5491b7ee2ee",
+    "dotenv-file.png": "432e8d2e71583d67ef4de5d6a3c9f3dd75b2bd878cf9e1b80f798fec6f8236ff"
+  }
+}

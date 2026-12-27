@@ -18,7 +18,7 @@ def descriptor():
     return dict(guided_agent.descriptor(), version=VERSION, editor=guided_agent.VERSION)
 
 
-def locate(repo, ticket, vectors, trace=None):
+def locate(repo, ticket, vectors, trace=None, *, record=None):
     start = monotonic_ns()
     try:
         result = vectors.score(repo, ticket.issue)
@@ -32,7 +32,8 @@ def locate(repo, ticket, vectors, trace=None):
         raise IndexUnavailable("encoder_unavailable") from exc
     encoded = monotonic_ns()
     scores = result["cosines"]
-    routes, links = evidence_search.ranks(repo, ticket.issue, scores)
+    elapsed = {} if record is not None else None
+    routes, links = evidence_search.ranks(repo, ticket.issue, scores, elapsed=elapsed)
     route = routes["full"]
     ranked = monotonic_ns()
     point = evidence_search.inspect(repo, ticket, route, links, trace or execution_context.spectrum)
@@ -50,6 +51,9 @@ def locate(repo, ticket, vectors, trace=None):
         probe_ms=(monotonic_ns() - ranked) // 1_000_000,
         input_sha256=fingerprint([repo.key, asdict(ticket)]),
     )
+    if record is not None:
+        # Observe the exact serving pass after selection. No addresses or labels are supplied.
+        record(result, routes, links, elapsed)
     return point
 
 

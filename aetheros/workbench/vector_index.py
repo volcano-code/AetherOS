@@ -58,6 +58,16 @@ def document(repo, cite):
     return f"{cite['path']} {name[:160]}\n{body}"
 
 
+def documents(repo, namespace):
+    keys, docs = [], {}
+    for cite, *_ in repo.index:
+        text = document(repo, cite)
+        key = fingerprint([namespace, cite["sha256"], text])
+        docs[key] = text
+        keys.append(key)
+    return keys, docs
+
+
 def _vector(raw):
     require(type(raw) is bytes and len(raw) == bge.FORMAT.size, "invalid vector")
     row = bge.FORMAT.unpack(raw)
@@ -150,12 +160,7 @@ class VectorIndex:
 
     def _score(self, repo, issue, cache):
         require(0 < len(repo.index) <= MAX_ROWS, "unsupported index size")
-        keys, docs = [], {}
-        for cite, *_ in repo.index:
-            text = document(repo, cite)
-            key = fingerprint([self.namespace, cite["sha256"], text])
-            docs[key] = text
-            keys.append(key)
+        keys, docs = documents(repo, self.namespace)
         rows = {k: cache.get(k) for k in docs}
         missing = [k for k, raw in rows.items() if raw is None]
         # Query vectors are ephemeral, even for an explicitly persisted index.
