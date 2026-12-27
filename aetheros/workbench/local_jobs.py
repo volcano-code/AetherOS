@@ -10,7 +10,7 @@ from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, ca
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .vector_index import VectorIndex
-from . import acceptance, delivery_agent, recovery_agent, review_cycle
+from . import acceptance, delivery_agent, delivery_bundle, recovery_agent, review_cycle
 
 STREAM = "workbench:local-repository:v1"
 RUNNING = {"generating", "testing", "accepting"}
@@ -152,6 +152,15 @@ class LocalJobs:
         with self.lock:
             jobs, head = self.history()
             events=[]
+            if action == "bundle":
+                fields(body, "action", "id", "binding")
+                job = jobs.get(body["id"])
+                if not job or job.get("binding") != body["binding"] or job.get("status") != "verified":
+                    raise ApprovalError("stale_project_review", 409)
+                try:
+                    return delivery_bundle.export(self._contract(job), job, self._candidate(job))
+                except (KeyError, TypeError, ValueError, AttributeError) as exc:
+                    raise ApprovalError("stale_project_review", 409) from exc
             if action in ("deliver", "propose"):
                 extra = ("choice", "edits") if action == "propose" else ()
                 fields(body, "action", "id", "repo", "issue", "model", *extra)

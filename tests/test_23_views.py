@@ -1,5 +1,6 @@
 """Reviewers see the difference between a repository check and an independent verdict."""
 
+import json
 from unittest.mock import patch
 import test_21_views as base
 from test_22_views import views
@@ -23,7 +24,11 @@ SETUP = """
 
 class DeliveryViews(base.StopViews):
     def test_stop_states_evidence_and_explicit_native_approval(self):
-        with patch.object(base, "FIXTURE", views("waiting-a5", SETUP)):
+        setup = views("waiting-a5", SETUP).replace(
+            "posts.push(body);",
+            'posts.push(body);if(body.action==="bundle")return {digest:"7".repeat(64),package:{version:"r4-23.delivery.v1"}};',
+        )
+        with patch.object(base, "FIXTURE", setup):
             super().test_stop_states_evidence_and_explicit_native_approval()
 
     def exercise(self, page):
@@ -51,6 +56,14 @@ class DeliveryViews(base.StopViews):
             self.assertFalse(btn("批准独立验收").count())
             if name != "cleared-a3":
                 self.assertFalse(btn("下载补丁").count())
+                self.assertFalse(btn("下载交付包").count())
+            else:
+                with page.expect_download() as download:
+                    btn("下载交付包").click()
+                self.assertIn("cleared-a3", download.value.suggested_filename)
+                self.assertEqual(json.loads(download.value.path().read_text())["digest"], "7" * 64)
+                self.assertIn("7" * 64, page.locator("main").inner_text())
+                self.assertEqual(page.evaluate("posts.shift().action"), "bundle")
             if name != "drift-a4":
                 self.assertNotIn("独立验收尚未执行", text)
         self.assertIn("尚未独立判题", pick("waiting-a5"))

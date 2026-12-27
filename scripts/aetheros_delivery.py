@@ -8,8 +8,8 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from aetheros.history.admission import require  # noqa: E402
-from aetheros.workbench import acceptance, native_partition  # noqa: E402
+from aetheros.history.admission import require, save_new  # noqa: E402
+from aetheros.workbench import acceptance, delivery_bundle, native_partition  # noqa: E402
 
 
 def prepare(args):
@@ -33,6 +33,18 @@ def prepare(args):
     )
 
 
+def rehearse(args):
+    require(
+        not args.output.exists() and not args.output.is_symlink() and args.output.parent.is_dir(),
+        "use a fresh output file",
+    )
+    result = delivery_bundle.rehearse(
+        args.repository, args.test_dependency, delivery_bundle.load(args.bundle), args.expected
+    )
+    save_new(args.output, result)
+    return {key: v for key, v in result.items() if key != "runs"}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -48,6 +60,17 @@ def main(argv=None):
     )
     cmd.add_argument("--output", type=Path, required=True)
     cmd.set_defaults(action=prepare)
+    trial = commands.add_parser(
+        "rehearse", help="Apply and reverse an approved delivery on a fresh snapshot"
+    )
+    trial.add_argument("--repository", required=True, metavar="PATH::PARENT")
+    trial.add_argument("--test-dependency", action="append", default=[])
+    trial.add_argument("--bundle", type=Path, required=True)
+    trial.add_argument(
+        "--expected", required=True, help="Package digest from the authenticated review screen"
+    )
+    trial.add_argument("--output", type=Path, required=True)
+    trial.set_defaults(action=rehearse)
     args = parser.parse_args(argv)
     try:
         result = args.action(args)

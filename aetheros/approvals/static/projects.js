@@ -620,6 +620,21 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       right.append(el("p","","请核对本机模型、测试依赖和容器状态。系统不会自动重放。"));
     }
     if (["review","invalid","failed"].includes(j.status)) right.append(command("拒绝并结束","reject","danger"));
+    if (j.status==="verified" && bundle) {
+      const receipt=el("div","project-export");
+      right.append(button("下载交付包",()=>{
+        load(()=>request({action:"bundle",id,binding:j.binding}),value=>{
+          if (!/^[0-9a-f]{64}$/.test(value.digest) || !value.package) throw Error();
+          receipt.replaceChildren(el("p","","复验时请核对下方交付包摘要，并将它传给 --expected。"),
+            el("code","project-path",value.digest));
+          const link=el("a");
+          link.download="aetheros-"+j.id+".delivery.json";
+          link.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}));
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+        });
+      },"primary"),receipt);
+    }
     if ((!j.contract && (j.status==="passed" || (j.status==="review"&&(j.resolve ? j.test_problem : !repo.tests)))) ||
         (j.status==="verified" && bundle)) {
       right.append(button(["verified","passed"].includes(j.status)?"下载补丁":"下载未验证提案",()=>{
