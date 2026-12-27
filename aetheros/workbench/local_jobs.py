@@ -10,7 +10,7 @@ from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, ca
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .progress import Cancelled, SessionIndex, Timer
-from . import acceptance, delivery_agent, delivery_bundle, recovery_agent, review_cycle
+from . import acceptance, delivery_agent, delivery_bundle, recovery_agent, review_cycle, rule_search
 
 STREAM = "workbench:local-repository:v1"
 RUNNING = {"generating", "testing", "accepting"}
@@ -132,6 +132,7 @@ class LocalJobs:
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
                         native=deepcopy(self.native_menu),
                         contracts={k: c.summary() for k, c in self.contracts.items()},
+                        rule_policy=rule_search.descriptor(),
                         resolution_policy=resolution.descriptor(),
                         recovery_policy=recovery_agent.descriptor(),
                         delivery_policy=delivery_agent.descriptor(),
@@ -206,6 +207,10 @@ class LocalJobs:
             elif action == "reproduce":
                 fields(body, "action", "id", "binding", "repo", "reference", "suite")
                 job = native_jobs.reserve(self.native, body, jobs)
+            elif action in rule_search.ROUTES:
+                fields(body, "action", "repo", "issue", "examples", "id")
+                repo, issue = self._input(body)
+                job = rule_search.reserve(repo, issue, body, jobs, self.native, self.contracts)
             elif action == "locate":
                 fields(body, "action", "repo", "issue", "examples", "id")
                 repo, issue = self._input(body)
@@ -379,6 +384,8 @@ class LocalJobs:
                 resolution.preview(job, repo, ticket, self.vectors)
             elif job["status"] == "generating" and job.get("delivery"):
                 delivery_agent.generate(job, repo, self.profiles[job["model"]], self.vectors, self._effect(who))
+            elif job["status"] == "generating" and job.get("rules_only"):
+                linked_jobs.generate(job, repo, (), vectors=self.vectors, effect=self._effect(who))
             elif job["status"] == "generating" and job.get("resolve"):
                 if not job.get("recover"):
                     self._checkpoint(who, "generate")

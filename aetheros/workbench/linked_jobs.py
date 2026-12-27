@@ -21,6 +21,7 @@ from . import (
     long_edit,
     recovery_agent,
     resolution,
+    rule_search,
     statement_edit,
 )
 from . import local_execution as engine
@@ -31,6 +32,12 @@ PREFERRED_POLICY = "guided"
 
 
 def expression_policy(job):
+    if job.get("rules_only"):
+        if (job.get("model") not in rule_search.ROUTES
+                or any(job.get(k) for k in ("compact", "recover", "delivery"))
+                or not all(job.get(k) for k in ("linked", "guided", "expression", "resolve", "auto"))):
+            raise ApprovalError("project_candidate_changed", 409)
+        return rule_search
     if job.get("recover"):
         if not all(
             job.get(k) for k in ("linked", "guided", "expression", "resolve", "auto")
@@ -89,6 +96,8 @@ def binding(repo, job, modules, patch):
         last = job["attempts"][-1]
         if job.get("resolve"):
             base = fingerprint([base, job["native_binding"], job["test_problem"]])
+        if job.get("rules_only"):
+            base = fingerprint([base, job["model"], job["public_examples"], job.get("contract")])
         if job.get("recover"):
             base = fingerprint(
                 [
@@ -147,6 +156,8 @@ def rebuild(repo, job):
         or job.get("policy") != decision["policy"]
     ):
         raise ApprovalError("project_candidate_changed", 409)
+    if job.get("rules_only") and decision["origin"] != "grammar":
+        raise ApprovalError("project_candidate_changed", 409)
     if decision["origin"] == "grammar" and "edits" not in last:
         modules, diff = statement_edit.render(repo, job["sites"], last["code"])
     elif decision["origin"] == "model" and last.get("edits"):
@@ -168,6 +179,8 @@ def generate(job, repo, profile, *, vectors=None, effect=None):
         agent = expression_policy(job) if job.get("expression") else grounded_revision
         job["policy"] = agent.VERSION
     options = dict(vectors=vectors) if job.get("resolve") else {}
+    if job.get("rules_only"):
+        options.update(route=job["model"], effect=effect)
     if job.get("recover"):
         options.update(native=job.get("native_feedback"), effect=effect)
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile, **options))
