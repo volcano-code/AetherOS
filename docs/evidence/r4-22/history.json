@@ -1,0 +1,164 @@
+{
+  "original": {
+    "E04": {
+      "first_run": 1,
+      "patch": "429c5968aedc32de6245fc498197e4b696e7f6c31359a237d704a0ce579f92e8",
+      "turn": "b3589a8bb79c0d6421eb6736b9aad6805c0d46d4c4cd58fb1c0688a4c890d796",
+      "broken": [
+        0,
+        1
+      ],
+      "regressed": [],
+      "trace": "432f712541037a444cf2f75e26199623864717e6a21c28ee65e7fd9eb54883eb",
+      "sites": "448ead0336bd80a372de86ab11e7924610b4931698a5badd1bfc7f234301b2a4",
+      "receipt": "942a010eb4be3158f6cc40d021e13d57dacb9947e1f07eae66aef749d9dd2b71",
+      "batch": "2e12b7bd1cf5f2ab3b80a5686127a719ae8403ff1209a6f86030ce7b8f27786b",
+      "syntax": "93ea2ff0a41ee813d315efcc220e3b2e6c15c45aed103bd6394c605834c66690",
+      "paths": "bd4e2c3796468a753dfcec4ae35487b799dee1ce9f71bc6288de4d40f2187d32",
+      "exits": [
+        51,
+        51
+      ],
+      "passing": [
+        2
+      ]
+    },
+    "E05": {
+      "first_run": 1,
+      "patch": "eed4f1421303ae89a9456575135b8cac34686ae71fc9e0612bf05ee1aef6546e",
+      "turn": "849b280ead94f838fcbfc869c5feb6db6d759b626b0e37c758ac03b264a5700c",
+      "broken": [
+        0,
+        1,
+        2
+      ],
+      "regressed": [
+        2
+      ],
+      "trace": "eee18ce781760dec9449a21f1abc2f17807adde255ba87053df6dbea52741788",
+      "sites": "a8c01a63df34bc9e88ce0bc4d0f36f75fb2250990d1a54320bcec1e3556b5abe",
+      "receipt": "96a33c958ec22bdf291794dad77c1bec674fa1e481bfe9cf5949b4870c94bf53",
+      "batch": "6fbd6729c95effdb3529348e109c4863f3706555ddcbf0e18c94cc995f97ebdb",
+      "syntax": "757273a8ea103f1590b20890f7d139cb851cc59443cfc579ab903bc32e156ea4",
+      "paths": "555932c0cff07c3138f7ffb546a3256e063b6127f85390e41fb115207f2d1982",
+      "exits": [
+        4,
+        4,
+        4
+      ],
+      "passing": []
+    },
+    "E06": {
+      "first_run": 2,
+      "patch": "eebdda9a09ca3846af4477043941c8aa17bb8b2e5db684e0471412b6df92f6fd",
+      "turn": "c3d5b4da71319b5bc2e2fca9ee31190c3ff5f9284fccf8b9e1598312aef7d590",
+      "broken": [
+        1
+      ],
+      "regressed": [],
+      "trace": "b33b13cc1cb0630a3e61656364b236a40fd7a49e5afed4a042cceebe63232882",
+      "sites": "7951095c1b517b577e15cb3901efdd89d1124d0549284ec02f6bd828bf2fb051",
+      "receipt": "7482c9edc210849a014977ea312392a6b516b0417eacc64e77b0547f92d86821",
+      "batch": "de92ac5be9c38618142afd86095c681f17e6d46a8f98251ee2658042e37d005d",
+      "syntax": "2b6fcdb8bd6212cfbc97c9208c5789aadbc0c906266be126b37b3032e15fc998",
+      "paths": "aa1fae7cd06fbcb5233219b34d1741ce2fea0d09c0cbc1cabf0e5a3b9361e560",
+      "exits": [
+        68
+      ],
+      "passing": [
+        0,
+        2
+      ]
+    }
+  },
+  "guided": {
+    "E01": {
+      "first_run": 1,
+      "patch": "5e191d7075e6d7f12a8174393abe192d9729ee5ba6a834d03f24bfbfe382c33f",
+      "turn": "3bc68409036a50c96c4c7dbfd02c4594e61d9df5cc82186605ac365d909e5655",
+      "broken": [
+        0,
+        1
+      ],
+      "regressed": [],
+      "trace": "2923db86509ecb93521981e23bf380028fefef5ce0aa5f9e8400f42a1e12e6e3",
+      "sites": "e5380aca9f5f34e4a9c57a41b92e2033a8df23ca62af8c2844abfd7423bf1ce5",
+      "receipt": "14454d4490371076806f9a11c536d4c5e99c3a54c99ca7697ef041e08b2577b1",
+      "batch": "6c20f96e5808b5783fa505363eddbfb6dc183606f25767d4c60a47a1f39c7bfa",
+      "syntax": "36e3e4e7690585dcf37105992e037ced695d71537f2748096fe4de2cec888b60",
+      "paths": "ded1a8ff8f47426a33dcb0b99808d9fbb56e2fca3f51dee154a9370969ace968",
+      "exits": [
+        10,
+        10
+      ],
+      "passing": []
+    },
+    "E03": {
+      "first_run": 1,
+      "patch": "d87b66493c0d8029529c48dc5ac1f145dbba0f164692796dee4823e1c0eaa72c",
+      "turn": "9ea725f1a77efa26d612c0b3e14f975c35ee668c0558f7feec9e61dbbb2aa03b",
+      "broken": [
+        1
+      ],
+      "regressed": [],
+      "trace": "76674ac6962025165943ee7c22426f3f8d130998fd95a374f0580d0044781afd",
+      "sites": "195df7f5c87adc67284ca6dbe0b81d465be0aea784d601600dca69c1cd33d559",
+      "receipt": "199ad4cf698081a98e7c17855733a8156440a392eda946aba7fe07d717aad29d",
+      "batch": "5b6fe24982d5144c2ed5725bf485f528deb60ef3265d3b57a76b62d9673641bc",
+      "syntax": "476a89c2b7a065934483a21d325ddad3f93ef9da9635902f588daeb43741bb02",
+      "paths": "3a6aec75a2df28099d2fbb93f209fff2903af6ac5bc1a9411e9bbc4578f45fd1",
+      "exits": [
+        17
+      ],
+      "passing": [
+        0,
+        2
+      ]
+    },
+    "E06": {
+      "first_run": 1,
+      "patch": "199a1129f5ac8b7982cb430ee9a0c071e1a4cf972bfaf4f54a565a1ee4fde854",
+      "turn": "59d13c91947f074bfeb5af2ec4580956dcea780440120e3d5a42ea76ef383d42",
+      "broken": [
+        1
+      ],
+      "regressed": [],
+      "trace": "ba694ef1c85f5de6912413e5acb3390662a55eb1242c922c793a69640f93248e",
+      "sites": "7951095c1b517b577e15cb3901efdd89d1124d0549284ec02f6bd828bf2fb051",
+      "receipt": "c6c6d2ce4e9a66e4df9c9e990bb4f3824523175ef3a530f2fa37068e99257f95",
+      "batch": "de92ac5be9c38618142afd86095c681f17e6d46a8f98251ee2658042e37d005d",
+      "syntax": "725793d2224ce466d84411f8135ab7eaeee6e7740aa1a31b8815e134fcef9b92",
+      "paths": "6bac400e78ac85d73a7468a6aec4ded159b7ec09613b3de7ddd711c6999ec059",
+      "exits": [
+        65
+      ],
+      "passing": [
+        0,
+        2
+      ]
+    },
+    "E07": {
+      "first_run": 2,
+      "patch": "e29bdcd24c9b5cbec834ba013d507993862ee7fb7abb78d25f5060a82778ec21",
+      "turn": "028dc5473cf4988a574f6051381b408492ec1bec2a9e8bc9b018d858aacdc389",
+      "broken": [
+        0,
+        1
+      ],
+      "regressed": [],
+      "trace": "f62ffc994e56047f0388744c1320d228f035f4220c57fc8ad7065fc1f94e5202",
+      "sites": "47708a13fdbd55d478e1c1ed660114838e78a88c91e17e3007e3143b9fb52b4a",
+      "receipt": "29e2a37e7ecd3dcf80fdf146b868f87776108f5f17e4838ed6d3173b49d8b0ba",
+      "batch": "d80d077b2b98b4a63bd32341a3fb6ae9b5b1efb566da90b6ebc318cb7fe274c9",
+      "syntax": "69c17e46c50e3b84d805e273de64c773aa82ce54626c0994bb808d66ad7eee38",
+      "paths": "554c858e31df096700bdc032cb39e36fd52157b47bec7c6acba951f9724c60d5",
+      "exits": [
+        11,
+        11
+      ],
+      "passing": [
+        2
+      ]
+    }
+  }
+}
