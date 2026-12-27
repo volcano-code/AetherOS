@@ -1,0 +1,274 @@
+{
+  "package": {
+    "version": "r4-23.delivery.v1",
+    "contract": {
+      "parent": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 3,
+        "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+        "duration_ms": 2264,
+        "environment": "be00dc439c910298e1b024ee6b04ed22fd43550b5f9f9b2e955296897abc68f4",
+        "exited": true,
+        "failed": 2,
+        "failed_indices": [
+          0,
+          1
+        ],
+        "failures": [
+          "tests/test_stock.py::test_deduction",
+          "tests/test_stock.py::test_receive"
+        ],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "AssertionError",
+        "nodes": [
+          {
+            "digest": "2eb85418415afaa3b9ff5a634e0a4985d82093d5cbb0bb0a3dd8470a8397b683",
+            "name": "tests/test_stock.py::test_receive",
+            "sub": []
+          },
+          {
+            "digest": "5fcca0c78bfcf212686b67f98fcd6867772c1c0dd75049dba36e8ca0ed0359f2",
+            "name": "tests/test_stock.py::test_deduction",
+            "sub": []
+          },
+          {
+            "digest": "8ae222901301b372d614a3ad56dae4e49dc9bba10910bcf1d423fb5602cafa7d",
+            "name": "tests/test_stock.py::test_no_change",
+            "sub": []
+          }
+        ],
+        "outcomes": "1d81d1a591d1956fba2b4a4d536e14eccca79719edfe1fca5280a62559c4e3d1",
+        "pytest": "9.2.0",
+        "run": "7e01ad6f-8b52-40b8-a103-c748a313e0ed",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "skipped": 0,
+        "source": "ad39c7660c7d212ec6561e30d12e09f45b03c8579575e13a23f457ca3590fb50",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "c38d1193c48c09008a4b53d4ced8e78b25351d89d48fa2716c648cddb99c9135",
+        "total": 3
+      },
+      "plan": {
+        "catalogs": 0,
+        "comparison": "ad39c7660c7d212ec6561e30d12e09f45b03c8579575e13a23f457ca3590fb50",
+        "config": [],
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "entries": {},
+        "fixtures": 0,
+        "generated": [],
+        "original": "ad39c7660c7d212ec6561e30d12e09f45b03c8579575e13a23f457ca3590fb50",
+        "parent_revision": "fee5120113081d296e2bc0c45f6dee7c4cb15cd4",
+        "reference": "fbc65293de3e2a28ff8730589193c4d7f7eab35e2dcd983fb3dfc36b83504c18",
+        "repo": "fbc65293de3e2a28ff8730589193c4d7f7eab35e2dcd983fb3dfc36b83504c18",
+        "revision": "fee5120113081d296e2bc0c45f6dee7c4cb15cd4",
+        "suite": "tests/test_stock.py",
+        "tests": "121073cf929b68421773accabd51262a7c2b885fd7be952cc1d8c1214e65e3ed"
+      },
+      "public": [
+        0
+      ],
+      "reference": null,
+      "version": "r4-23.1"
+    },
+    "patch": "--- a/stock.py\n+++ b/stock.py\n@@ -1,2 +1,2 @@\n def add_units(current, extra):\n-    return current - extra\n+    return (current + extra)\n",
+    "acceptance": "7ad7d92c6b8ae3a94bbe41b423049abcbeb647aaabcd783cc7af99da77268b55",
+    "files": {
+      "stock.py": {
+        "before": "0743b95dd9d551171101a2dac8564a1bbe6d7228592268ef6c7ba782fc969f4c",
+        "after": "c789473cc9cb7eb7492a29590f1bba4af9e7dfe66a67202d6ac2c7257b703d07"
+      }
+    },
+    "proposal": {
+      "policy": "R4-19",
+      "origin": "grammar",
+      "round": 1,
+      "parent": null,
+      "prior_failure": null,
+      "model": null,
+      "receipt": "fff7256cb9556f5f91772ed93883af25418bc15bba0c70f333d3c3559569c3e9",
+      "tokens": 0,
+      "elapsed_ms": 0
+    },
+    "job": {
+      "id": "5fed9bde30594aeb98f1a43cbc3e1ad2",
+      "repo": "fbc65293de3e2a28ff8730589193c4d7f7eab35e2dcd983fb3dfc36b83504c18",
+      "revision": "fee5120113081d296e2bc0c45f6dee7c4cb15cd4",
+      "status": "verified",
+      "binding": "a2afe73427ffa0b83fe770af9d691b56bd6a95399563a127bc886007680195cb",
+      "contract": "625e7a0dcbf27144ba08cb045da4861ac370b72a9a3b9e4e1f98b4be29936731",
+      "checks": {
+        "independent": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 3,
+            "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+            "duration_ms": 827,
+            "environment": "3655117123a7be22235b2e680c38e40b89cb262f7a52a466b16e5c0166364b10",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "5fcca0c78bfcf212686b67f98fcd6867772c1c0dd75049dba36e8ca0ed0359f2",
+                "name": "tests/test_stock.py::test_deduction",
+                "sub": []
+              },
+              {
+                "digest": "8ae222901301b372d614a3ad56dae4e49dc9bba10910bcf1d423fb5602cafa7d",
+                "name": "tests/test_stock.py::test_no_change",
+                "sub": []
+              }
+            ],
+            "outcomes": "ba4d1c5e02021a76876732547f79be1dfff6a9f4c7bf66275324451e47a4d768",
+            "pytest": "9.2.0",
+            "run": "a68037fb-3092-411d-b368-12bbd398603d",
+            "selected": [
+              1,
+              2
+            ],
+            "skipped": 0,
+            "source": "214c6913ea403e3cb702a4bff96110e4b6945fa3f6ff5d53720f47abee744e86",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "98bada2203442e42abd36ff4a99054ae78c3b7228d974d85d182c24b4e6b9419",
+            "total": 2
+          },
+          "approval": "bdf120b757ca6af9bed0efe84bfef4dfae6ff54c7e49aa14bc49893db13cf7be",
+          "at": "2026-12-27T16:02:30.322713+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 3,
+            "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+            "duration_ms": 853,
+            "environment": "3655117123a7be22235b2e680c38e40b89cb262f7a52a466b16e5c0166364b10",
+            "exited": true,
+            "failed": 1,
+            "failed_indices": [
+              1
+            ],
+            "failures": [
+              "tests/test_stock.py::test_deduction"
+            ],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "AssertionError",
+            "nodes": [
+              {
+                "digest": "5fcca0c78bfcf212686b67f98fcd6867772c1c0dd75049dba36e8ca0ed0359f2",
+                "name": "tests/test_stock.py::test_deduction",
+                "sub": []
+              },
+              {
+                "digest": "8ae222901301b372d614a3ad56dae4e49dc9bba10910bcf1d423fb5602cafa7d",
+                "name": "tests/test_stock.py::test_no_change",
+                "sub": []
+              }
+            ],
+            "outcomes": "1d983f9aac465f59c05fd79b7f50d6647d72de82ec3c8b9720da5b165fcc5e06",
+            "pytest": "9.2.0",
+            "run": "98a87eb9-630f-42b0-a1f7-399542c4629a",
+            "selected": [
+              1,
+              2
+            ],
+            "skipped": 0,
+            "source": "ad39c7660c7d212ec6561e30d12e09f45b03c8579575e13a23f457ca3590fb50",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "98bada2203442e42abd36ff4a99054ae78c3b7228d974d85d182c24b4e6b9419",
+            "total": 2
+          },
+          "seal": "7ad7d92c6b8ae3a94bbe41b423049abcbeb647aaabcd783cc7af99da77268b55",
+          "verdict": "verified"
+        },
+        "public": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 3,
+            "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+            "duration_ms": 899,
+            "environment": "ec3fdb89cbd3fcae5927d3cebfb9da6a0969228320469513870dbaa3ca66e9e6",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "2eb85418415afaa3b9ff5a634e0a4985d82093d5cbb0bb0a3dd8470a8397b683",
+                "name": "tests/test_stock.py::test_receive",
+                "sub": []
+              }
+            ],
+            "outcomes": "429c76a663907fae833b4d6de63fbc500c6846d9de93d11955dc060b732e4eda",
+            "pytest": "9.2.0",
+            "run": "44a02d09-ad48-4a0b-9158-9efb227a79b8",
+            "selected": [
+              0
+            ],
+            "skipped": 0,
+            "source": "214c6913ea403e3cb702a4bff96110e4b6945fa3f6ff5d53720f47abee744e86",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "1c9bd97aecc3d6a79ad0b6f5d54d6ecd5332e31db2127a33ee33f2a6446030c9",
+            "total": 1
+          },
+          "approval": "6ca5f263a20d0cf37cd709af5e22cd077b2eae08886fb81c03083039a5044912",
+          "at": "2026-12-27T16:02:27.805837+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 3,
+            "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+            "duration_ms": 871,
+            "environment": "ec3fdb89cbd3fcae5927d3cebfb9da6a0969228320469513870dbaa3ca66e9e6",
+            "exited": true,
+            "failed": 1,
+            "failed_indices": [
+              0
+            ],
+            "failures": [
+              "tests/test_stock.py::test_receive"
+            ],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "AssertionError",
+            "nodes": [
+              {
+                "digest": "2eb85418415afaa3b9ff5a634e0a4985d82093d5cbb0bb0a3dd8470a8397b683",
+                "name": "tests/test_stock.py::test_receive",
+                "sub": []
+              }
+            ],
+            "outcomes": "fea1f6464fcc22f0826b1d1f022824421953268b01c89ccddf01b08ab9253ef0",
+            "pytest": "9.2.0",
+            "run": "af774552-9938-4e5e-8683-bbd1bcae30b9",
+            "selected": [
+              0
+            ],
+            "skipped": 0,
+            "source": "ad39c7660c7d212ec6561e30d12e09f45b03c8579575e13a23f457ca3590fb50",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "1c9bd97aecc3d6a79ad0b6f5d54d6ecd5332e31db2127a33ee33f2a6446030c9",
+            "total": 1
+          },
+          "seal": "6352e762d70bdc1172773a26cd9a72d30d4225fd0cf034451f8cdcc248b8a777",
+          "verdict": "passed"
+        }
+      }
+    }
+  },
+  "digest": "69198e71a77038c42abc3bf1448345100945e6a8195958524fd263de9e96582c"
+}

@@ -24,7 +24,7 @@ CARDS = {"A": 13, "B": 14}
 
 
 @contextmanager
-def private_host(args):
+def private_host(args, *, project=None):
     with TemporaryDirectory(prefix="aetheros-trial-") as name:
         folder = Path(name)
         root = folder / "state"
@@ -45,7 +45,7 @@ def private_host(args):
                 sock.bind(("127.0.0.1", 0))
                 peer = HTTPPeer(sock.getsockname()[1])
             with (
-                server(peer, root, token),
+                server(peer, root, token, project=project),
                 running([sys.executable, str(APP), "worker", "--data-dir", root], token),
             ):
                 status, _, initial = peer.request("GET", "/api/workflows", token=token)

@@ -90,8 +90,11 @@ def running(command, token):
 
 
 @contextmanager
-def server(peer, root, token):
+def server(peer, root, token, *, project=None):
     args = [sys.executable, str(APP), "serve", "--data-dir", root, "--port", str(peer.port)]
+    if project is not None:
+        repository, contract = project
+        args.extend(["--repository", repository, "--delivery-contract", contract])
     with running(args, token) as process:
         end = time.monotonic() + 20
         while time.monotonic() < end:

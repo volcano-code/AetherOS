@@ -1,0 +1,226 @@
+{
+  "version": "r4-23.delivery.v1",
+  "digest": "fb29af489199bc7180f7466389a477b4ebcf46ab1c9db4cb5b59f95a9874f172",
+  "status": "verified",
+  "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+  "original": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+  "applied": "459bcec20090ed8ce7bde3cf4e90e05407940d0a7872867831452315e82e45df",
+  "restored": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+  "changed": [
+    "src/humanize/lists.py"
+  ],
+  "runs": {
+    "public": {
+      "before": {
+        "status": "completed",
+        "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+        "outcomes": "cf7e3550dac2e0f0c94685f097206db0f684e1fadb5dc561dc64c0b2fb7c0a40",
+        "total": 1,
+        "failed": 1,
+        "skipped": 0,
+        "failures": [
+          "tests/test_lists.py::test_natural_list"
+        ],
+        "kind": "IndexError",
+        "pytest": "9.2.0",
+        "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+        "nodes": [
+          {
+            "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          }
+        ],
+        "selected": [
+          4
+        ],
+        "collected": 8,
+        "failed_indices": [
+          4
+        ],
+        "subtests": 0,
+        "run": "d9aff9ef-a62f-4409-9fe3-d78dba183e8f",
+        "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+        "duration_ms": 801,
+        "cleaned": true,
+        "exited": true
+      },
+      "after": {
+        "status": "completed",
+        "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+        "outcomes": "3d22064a485a0e94cc2465ae010c6a1200b60c03103b777b3d9f8835f2fca98d",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+        "nodes": [
+          {
+            "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          }
+        ],
+        "selected": [
+          4
+        ],
+        "collected": 8,
+        "failed_indices": [],
+        "subtests": 0,
+        "run": "45fb35bc-fc94-4464-b55e-6c6f0e16a97f",
+        "source": "459bcec20090ed8ce7bde3cf4e90e05407940d0a7872867831452315e82e45df",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+        "duration_ms": 831,
+        "cleaned": true,
+        "exited": true
+      }
+    },
+    "independent": {
+      "before": {
+        "status": "completed",
+        "suite": "d0dfeb0d667072d81f560c9d3c7ea6ab913d496da62cc8b1ebed94a24a9e6e93",
+        "outcomes": "b6d37c33419be4035e39baab74db6d6913ef921c860bfe4096e683f5afff2fa0",
+        "total": 7,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+        "nodes": [
+          {
+            "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          }
+        ],
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "collected": 8,
+        "failed_indices": [],
+        "subtests": 0,
+        "run": "38c04d3c-3f2f-44af-95df-0d8f5a96f30d",
+        "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "environment": "f7c87ec39cb111458d0d161189b076a879ff060c4b25a0fe6fa975808cc9c55e",
+        "duration_ms": 829,
+        "cleaned": true,
+        "exited": true
+      },
+      "after": {
+        "status": "completed",
+        "suite": "d0dfeb0d667072d81f560c9d3c7ea6ab913d496da62cc8b1ebed94a24a9e6e93",
+        "outcomes": "b6d37c33419be4035e39baab74db6d6913ef921c860bfe4096e683f5afff2fa0",
+        "total": 7,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+        "nodes": [
+          {
+            "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          }
+        ],
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "collected": 8,
+        "failed_indices": [],
+        "subtests": 0,
+        "run": "364ed8fc-d564-46a2-aae4-cee10b1d5a16",
+        "source": "459bcec20090ed8ce7bde3cf4e90e05407940d0a7872867831452315e82e45df",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "environment": "f7c87ec39cb111458d0d161189b076a879ff060c4b25a0fe6fa975808cc9c55e",
+        "duration_ms": 872,
+        "cleaned": true,
+        "exited": true
+      }
+    }
+  }
+}
