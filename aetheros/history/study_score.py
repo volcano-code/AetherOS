@@ -1,6 +1,10 @@
 """Independent scoring after the last seal. Summaries derive from all registered rows."""
 
+from dataclasses import asdict
 from math import ceil, sqrt
+import re
+
+from aetheros.workbench import autopilot, repair_feedback as feedback
 from statistics import median
 
 from . import eighteen, repair_study as study, study_protocol as protocol, twentyone
@@ -22,6 +26,67 @@ def wilson(yes, n):
     return [
         round(min(1.0, max(0.0, (mid + sign * margin) / (1 + z * z / n))), 4) for sign in (-1, 1)
     ]
+
+
+def check_feedback(ticket, audit):
+    """Rebuild model-visible feedback, including the facts omitted from the public summary.
+
+    Program and AST digests are commitments here. Full replay also rebuilds those from Git.
+    """
+    arm = audit["arms"]["agent"]
+    study.validate_recovery(arm)
+    steps = arm.get("correction", {}).get("records", [])
+    if not steps:
+        return
+    location = audit["location"]
+    hit = location["probes"][location["choice"]]
+    before = hit["observations"]
+    batch = fingerprint([asdict(ticket), hit["sites"], before])
+    broken = set(feedback.failures(before, ticket.expected))
+    history = []
+    model = [t for t in arm["attempts"] if t["origin"] == "model"]
+    for step, trial in zip(steps, model, strict=True):
+        after = trial["events"]
+        paths = [feedback._path(r) for r in after]
+        require(
+            len(paths) == len(ticket.inputs)
+            and all(re.fullmatch(r"[a-f0-9]{64}", step[f]) for f in ("program", "syntax")),
+            "incomplete trace",
+        )
+        failed = feedback.failures(after, ticket.expected)
+        facts = dict(
+            batch=batch,
+            patch=trial["patch"],
+            edit=fingerprint(trial["edits"]),
+            program=step["program"],
+            syntax=step["syntax"],
+            edits=[
+                dict(at=feedback.short(e["at"], 32), new=feedback.short(e["new"], 196))
+                for e in trial["edits"]
+            ],
+            outputs=fingerprint([r["value"] for r in after]),
+            paths=fingerprint(paths),
+            trace=fingerprint(after),
+            broken=failed,
+            passing=sorted(set(range(len(after))) - set(failed)),
+            regressed=sorted(set(failed) - broken),
+            repaired=sorted(broken - set(failed)),
+            cases=[feedback._case(ticket, i, after[i], paths[i]) for i in failed],
+        )
+        receipt = fingerprint(facts)
+        same(
+            step,
+            dict(
+                feedback.public_summary(facts),
+                receipt=receipt,
+                round=step["round"],
+                request=step["request"],
+                uses=history[-1]["receipt"] if history else None,
+                progress=feedback.progress(history, facts),
+                focus=arm["focus"][step["round"] - 1]["axis"],
+            ),
+        )
+        history.append(dict(facts, receipt=receipt))
 
 
 def item(a, g, correct):
@@ -74,6 +139,8 @@ def item(a, g, correct):
         remaining=failed and executed[0]["round"] < study.runtime.ROUNDS,
         recovered=recovered,
         rule_recovery=rule and failed,
+        first_execution_won=bool(model and executed and not executed[0]["error"]),
+        direct_free=model and not constrained,
         constrained=constrained,
         constrained_recovery=constrained and recovered,
         static_rejects=len(edits) - len(executed),
@@ -113,6 +180,8 @@ def totals(rows):
         "remaining",
         "recovered",
         "rule_recovery",
+        "first_execution_won",
+        "direct_free",
         "constrained",
         "constrained_recovery",
         "static_rejects",
@@ -125,6 +194,7 @@ def totals(rows):
     data = {k: sum(row[k] for row in rows) for k in keys}
     require(
         data["independent"] == data["model"] + data["rules"]
+        and data["direct_free"] + data["constrained"] == data["model"]
         and data["edit_requests"] == data["model_executions"] + data["static_rejects"]
         and data["total_tokens"] == data["prompt_tokens"] + data["completion_tokens"],
         "incomplete accounting",
@@ -165,6 +235,11 @@ def summarize(data, plan, batch, grades):
     arms = plan["arms"]
     for key, g in grades.items():
         entry = batch["records"][key]
+        t = data["tickets"][key]
+        check_feedback(
+            autopilot.Ticket(**{k: v for k, v in t.items() if k not in ("repo", "parent")}),
+            entry["audit"],
+        )
         audit = entry["audit"]["arms"]
         require(list(g["arms"]) == arms, "incomplete treatment")
         results = {

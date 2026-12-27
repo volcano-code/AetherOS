@@ -82,3 +82,49 @@ class Metrics(TestCase):
         self.assertIsNone(s.wilson(0, 0))
         with self.assertRaises(ValueError):
             s.wilson(2, 1)
+
+    def test_feedback_is_bound_to_the_actual_observations_even_without_git_or_ollama(self):
+        from copy import deepcopy
+        from dataclasses import replace
+        from aetheros.history import study_score as s
+
+        _, ticket, record, _, _, _ = example()
+        audit = record["audit"]
+        s.check_feedback(ticket, audit)
+        with self.assertRaises(ValueError):
+            s.check_feedback(replace(ticket, issue="a different issue"), audit)
+        for field, changed in {
+            "program": "0" * 64,
+            "receipt": "f" * 64,
+            "batch": "1" * 64,
+            "regressed": [10],
+            "outputs": "",
+            "progress": "same_output",
+            "focus": "other",
+        }.items():
+            other = deepcopy(audit)
+            other["arms"]["agent"]["correction"]["records"][-1][field] = changed
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                s.check_feedback(ticket, other)
+
+    def test_do_not_drop_corrections_at_the_last_round_or_credit_earlier_static_failure(self):
+        from aetheros.history import study_score as s
+
+        for replies, expected in (
+            ([prior.DIAG, None, BAD, GOOD], (True, True, True, False)),
+            ([prior.DIAG, None, None, BAD], (True, False, False, False)),
+            ([prior.DIAG, None, GOOD], (False, False, False, True)),
+        ):
+            _, _, record, _, _, _ = example(replies)
+            arm = record["audit"]["arms"]["agent"]
+            result = s.item(arm, dict(status="passed", origin=arm["decision"]["origin"]), True)
+            self.assertEqual(
+                (
+                    result["first_failed"],
+                    result["remaining"],
+                    result["recovered"],
+                    result["first_execution_won"],
+                ),
+                expected,
+            )
+            self.assertEqual(result["direct_free"] + result["constrained"], result["model"])
