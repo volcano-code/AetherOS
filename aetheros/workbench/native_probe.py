@@ -39,7 +39,12 @@ class Capture:
             kind = type(error).__name__
             if isinstance(error, ImportError) or kind == "FixtureLookupError":
                 self.problem = "dependency_missing"
-                self.missing = (getattr(error, "name", "") or "")[:100]
+                name = getattr(error, "name", "") or getattr(error, "argname", "")
+                self.missing = (
+                    name
+                    if isinstance(name, str) and re.fullmatch(r"[\w.]{1,100}", name, re.ASCII)
+                    else ""
+                )
             elif isinstance(error, FileNotFoundError):
                 self.problem = "missing_data"
             if not self.kind:

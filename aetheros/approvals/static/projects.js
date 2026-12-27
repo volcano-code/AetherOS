@@ -244,10 +244,15 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
   }
   function planInfo(plan) {
     const info=box("project-readout",el("h3","","测试环境"));
-    const deps=(plan.dependencies||[]).map(p=>p.packages.join(", ")+" @ "+p.revision.slice(0,10));
+    const deps=(plan.dependencies||[]).map(p=>(p.releases?
+      Object.keys(p.releases).length+" 个已核验的本地发行包":p.packages.join(", "))+" @ "+p.revision.slice(0,10));
     info.append(el("p","","只读快照，禁用网络。每版独立运行，最多 30 秒。"),
       fold("测试镜像指纹",el("code","",plan.image)),
       el("p","",deps.length?"固定依赖 "+deps.join("、"):"使用镜像内依赖"));
+    for (const dep of plan.dependencies||[]) if (dep.releases)
+      info.append(fold("本地发行包与摘要",box("project-readout",el("p","",Object.keys(dep.releases).join(" · ")),
+        el("code","",dep.revision))));
+    if (plan.catalogs) info.append(el("p","","已核对 "+plan.catalogs+" 个翻译文件的来源。"));
     if (plan.generated?.length) info.append(el("p","","装配版本文件 "+plan.generated.join("、")+"（0+offline）"));
     if (plan.entries && Object.keys(plan.entries).length) info.append(el("p","","本地命令 "+Object.keys(plan.entries).join("、")));
     if (plan.fixtures) info.append(el("p","","测试数据文件 "+plan.fixtures+" 个"));
@@ -377,7 +382,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       if (row?.failures?.length) panel.append(el("code","project-path",row.failures.join(" · ")));
       if (row?.kind) panel.append(el("p","project-meta",row.kind));
     }
-    if (last?.before?.suite) panel.append(fold("测试节点摘要",box("",el("code","",last.before.suite),
+    if (last?.before?.suite) panel.append(fold("测试节点摘要",box("project-readout",el("code","",last.before.suite),
       ...(last.after?.suite?[el("code","",last.after.suite)]:[]))));
     if (last?.receipt) panel.append(fold("复现回执",el("code","",last.receipt)));
     view.append(box("project-layout",panel,box("project-guide",el("h2","",repositories.get(j.repo).name),planInfo(plan))));

@@ -8,6 +8,8 @@ import tomllib
 
 from aetheros.history.admission import require
 from aetheros.history.admit_runner import fingerprint, hashes
+from aetheros.history.snapshot import digest
+from . import native_bundle
 from .local_repository import EXCLUDE, Repository, git
 
 CONFIG = {"pyproject.toml", "pytest.ini", "setup.cfg", "tox.ini"}
@@ -24,7 +26,7 @@ ENTRY = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*:[A-Za-z_]\w*", re.ASCII)
 VERSION_FILE = re.compile(r"src/(?:[A-Za-z_]\w*/)+_version\.py", re.ASCII)
 
 
-def _extras(root, revision):
+def _extras(root, revision, catalogs):
     """Only small regular config and fixture blobs from the pinned tree."""
     selected = {}
     total = 0
@@ -33,6 +35,19 @@ def _extras(root, revision):
             continue
         meta, name = raw.split(b"\t", 1)
         key = name.decode("utf-8", errors="replace")
+        if key in catalogs:
+            mode, kind, oid, size = meta.split()
+            checksum, compiled = catalogs[key]
+            require(
+                mode == b"100644"
+                and kind == b"blob"
+                and int(size) <= 256 * 1024
+                and digest(git(root, "cat-file", "blob", oid.decode())) == checksum,
+                "translation source changed",
+            )
+            selected[key[:-2] + "mo"] = compiled
+            total += len(compiled)
+            continue
         if key not in CONFIG and (
             not DATA.fullmatch(key)
             or len(key) > 220
@@ -46,6 +61,12 @@ def _extras(root, revision):
         total += int(size)
         require(int(size) <= 256 * 1024 and total <= 2**21 and len(selected) < 128, "fixture limit")
         selected[key] = git(root, "cat-file", "blob", oid.decode())
+    require(
+        sum(p.endswith(".mo") for p in selected) == len(catalogs)
+        and total <= 2**21
+        and len(selected) <= 128,
+        "missing or oversized translations",
+    )
     return selected
 
 
@@ -96,21 +117,35 @@ def _selectors(files):
 
 def _dependencies(specs):
     require(len(specs) <= 4, "too many test dependencies")
-    data, pins = {}, []
+    data, pins, catalogs, claimed = {}, [], {}, set()
     for spec in specs:
         require("::" in str(spec), "use an immutable commit for each test dependency")
-        dep = Repository.open(spec)
-        packages = {p.split("/")[1] for p in dep.files if re.fullmatch(r"src/\w+/__init__\.py", p)}
-        require(
-            packages and not packages.intersection(p.split("/")[0] for p in data),
-            "package conflict",
-        )
-        for path, raw in dep.files.items():
-            if path.startswith("src/") and path.split("/")[1] in packages:
-                data[path[4:]] = raw
-        pins.append(dict(packages=sorted(packages), revision=dep.revision))
-    require(sum(map(len, data.values())) <= 8 * 1024**2, "dependency limit")
-    return data, pins
+        path, sep, checksum = str(spec).rpartition("::sha256:")
+        if sep:
+            modules, locale, metadata = native_bundle.read(path, checksum)
+            require(not catalogs.keys() & locale.keys(), "duplicate translations")
+            catalogs.update(locale)
+            pin = dict(revision=checksum, **metadata)
+        else:
+            dep = Repository.open(spec)
+            src = {p.split("/")[1] for p in dep.files if re.fullmatch(r"src/\w+/__init__\.py", p)}
+            modules = {
+                p[4:]: data
+                for p, data in dep.files.items()
+                if p.startswith("src/") and p.split("/")[1] in src
+            }
+            pin = dict(revision=dep.revision)
+        packages = {p.split("/")[0].removesuffix(".py") for p in modules}
+        require(packages and not packages & claimed, "package conflict")
+        claimed.update(packages)
+        data.update(modules)
+        pins.append(dict(packages=sorted(packages), **pin))
+    require(
+        sum(map(len, data.values())) <= native_bundle.MAX_BYTES
+        and len(data) <= native_bundle.MAX_MODULES,
+        "dependency limit",
+    )
+    return data, pins, catalogs
 
 
 @dataclass(frozen=True)
@@ -138,7 +173,7 @@ class Registry:
 
     def __init__(self, specs, repos, dependencies=()):
         self.repos = {r.key: r for r in repos}
-        self.deps, self.pins = _dependencies(dependencies)
+        self.deps, self.pins, catalogs = _dependencies(dependencies)
         self.parents, self.extras, self.choices, self.blocked = {}, {}, {}, {}
         roots = {
             key: Path(str(spec).split("::")[0]).expanduser().resolve(strict=True)
@@ -154,7 +189,7 @@ class Registry:
                     if roots[other] == root and entry.revision == match[1].decode():
                         self.parents[key] = other
             try:
-                self.extras[key] = _extras(root, repo.revision)
+                self.extras[key] = _extras(root, repo.revision, catalogs)
                 _metadata({**repo.files, **self.extras[key]})
             except (ValueError, RecursionError, AttributeError, TypeError):
                 self.blocked[key] = "unsupported_config"
@@ -186,7 +221,7 @@ class Registry:
         if version and version not in reference and version not in parent:
             common[version] = b'__version__ = "0+offline"\n'
             generated.append(version)
-        packages = {p.split("/")[0] for p in self.deps}
+        packages = {p.split("/")[0].removesuffix(".py") for p in self.deps}
         for sources in (parent, reference):
             require(not sources.keys() & common.keys(), "overlapping input sets")
             names = {p.removeprefix("src/").split("/")[0].removesuffix(".py") for p in sources}
@@ -203,6 +238,7 @@ class Registry:
             generated=generated,
             config=sorted(CONFIG.intersection(common)),
             fixtures=sum(bool(DATA.fullmatch(p)) for p in common),
+            catalogs=sum(p.endswith(".mo") for p in common),
             entries=entries,
             original=fingerprint(hashes(parent)),
             comparison=fingerprint(hashes(reference)),

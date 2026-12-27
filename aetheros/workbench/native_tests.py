@@ -11,10 +11,11 @@ from aetheros.history.admit_runner import fingerprint, hashes
 from aetheros.history.snapshot import digest
 from aetheros.integrations.hermes.workspace_client import parse_protocol_json
 from aetheros.ledger import canonical_json
-from aetheros.testing.backend import BackendUnavailable, DockerTestBackend
+from aetheros.testing.backend import BackendUnavailable, DockerTestBackend, TestLimits
 
 from .native_snapshot import ENTRY
 
+LIMITS = TestLimits(output_bytes=512 * 1024)
 HARNESS = Path(__file__).with_name("native_probe.py").read_bytes()
 SCRIPT = """#!/usr/local/bin/python -IB
 import sys
@@ -27,16 +28,21 @@ PROBLEMS = {"collection_error", "dependency_missing", "missing_data", "setup_err
 
 
 def environment(plan):
+    return environment_id(plan.description)
+
+
+def environment_id(description):
     return fingerprint(
         dict(
             image=PYTEST_IMAGE,
-            backend=DockerTestBackend(PYTEST_IMAGE).digest,
+            backend=DockerTestBackend(PYTEST_IMAGE, limits=LIMITS).digest,
             harness=digest(HARNESS),
             wrapper=digest(SCRIPT.encode()),
-            suite=plan.description["suite"],
-            tests=plan.description["tests"],
-            dependencies=plan.description["dependency_digest"],
-            entries=plan.entries,
+            suite=description["suite"],
+            tests=description["tests"],
+            dependencies=description["dependency_digest"],
+            pins=description["dependencies"],
+            entries=description["entries"],
         )
     )
 
@@ -170,7 +176,7 @@ def stage(plan, sources, root):
 
 
 def run(plan, sources):
-    backend = DockerTestBackend(PYTEST_IMAGE)
+    backend = DockerTestBackend(PYTEST_IMAGE, limits=LIMITS)
     with TemporaryDirectory(prefix="native-test-") as tmp:
         root = Path(tmp) / "input"
         stage(plan, sources, root)

@@ -16,6 +16,8 @@ artifacts/private/
 runs/*.sqlite
 runs/*.sqlite-shm
 runs/*.sqlite-wal
+*.aetheros-deps.json
+*.aetheros-vectors.sqlite*
 
 # Private evaluation fixtures must live outside this checkout.
 evals/private/

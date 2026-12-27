@@ -187,7 +187,7 @@ def main(argv=None):
         command.add_argument("--repository", action="append", default=[], metavar="PATH[::SHA]",
                              help="allow the local operator to inspect a trusted Git snapshot and request offline edits")
         command.add_argument("--test-dependency", action="append", default=[], metavar="PATH::SHA",
-                             help="mount a trusted pinned src-layout package only inside native repository tests")
+                             help="pinned src-layout Git package or private FILE::sha256:DIGEST test bundle")
         command.add_argument("--vector-cache", type=Path,
                              help="optional private SQLite file for local BGE function embeddings")
         command.add_argument("--feedback-repos", type=Path,
