@@ -21,9 +21,15 @@ AetherOS uses Hermes as its sole agent runtime. The workbench separates proposal
 
 ## R4 · 真人试用准备与真实仓库接入
 
+[R4-21 · 全仓函数定位与原生测试复现](docs/evidence/r4-21/README.md) · [离线逐题看板](docs/evidence/r4-21/report.html) · [工作台操作](docs/evidence/r4-21/workbench.md)
+
+固定 12 道开发题上，定位正确从 **10/12 提升至 11/12**。12 个目标均进入前八。E08 从漏召回升至第 5，E02 的两个同名函数都匹配公开现象，系统请求补充样例并计一次失败。通过工作台在 humanize 和 python-dotenv 复现 4 个历史缺陷。humanize 整目录仍缺 `benchmark` 夹具。定位成绩和上游参考修复均不计入自主修复率。
+
+使用 `python -IB scripts/aetheros_twentyone.py check` 复算定位结果，`python -IB scripts/aetheros_twentyone.py check-product` 核对工作台与仓库测试记录。两条命令均不需要模型。
+
 [R4-20 · 表达式精准编辑与校验反馈](docs/evidence/r4-20/README.md) · [离线逐轮看板](docs/evidence/r4-20/report.html) · 固定 12 道开发题，旧版、主组、填空组和约束组独立通过数依次为 **2、2、4、5**。约束组模型编辑执行率为 **13/23（56.52%）**，其中 11 次在全部公开样例上正常返回。5 题均由模型首次编辑修好，执行后继续纠错尚未挽回失败题。各组分开计分，结论限于已公开的受控开发集。
 
-运行 `python -IB scripts/aetheros_twenty.py check` 可以离线核对归档、分母、逐题结果与默认策略，无需本地模型。
+运行 `python -IB scripts/aetheros_twenty.py check` 可以离线核对 R4-20 归档、分母、逐题结果与该阶段的默认策略，无需本地模型。
 
 [R4-19 · 工作台与评测共用策略、指标复核和任务池](docs/evidence/r4-19/README.md) · 7 组固定输入和 1 组合成仓库本地模型联调中，两条入口的决策一致。已将 R4-18 的 12 题冻结为开发集，复算独立通过 **2/12**。新登记 41 项静态候选，受控题按仓库配额仍缺至少 5 项，正式准入 0 题。本轮没有新盲测成绩。
 
