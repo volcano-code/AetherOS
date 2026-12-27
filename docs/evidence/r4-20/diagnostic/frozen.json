@@ -1,0 +1,4851 @@
+{
+  "scope": "diagnostic",
+  "plan": "30aa003460ee1ef2e6fc79219957ebadab931a0bb6f1d945c893d1767c464b81",
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "session": {
+    "arm": "q8",
+    "session_sha256": "03e1ca18b50eed7bb25c86c6ee5b300bc1f7966dca4d8b159676b4c71b030775",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "records": {
+    "E02": {
+      "audit": {
+        "pure_location": {
+          "choice": 0,
+          "ambiguous": false,
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "scripts/adapters/obsidian.py",
+                  "revision": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+                  "symbol": "split_frontmatter",
+                  "function_start": 52,
+                  "start": 52,
+                  "end": 62,
+                  "sha256": "403125f249692d2edd9a3fdc780ca8c7b1a50ff298bdeb03102d1bb392ad228c"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "exception",
+                      "JSONDecodeError"
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      null,
+                      "---\n[\n---\nnotes"
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "exception",
+                      "JSONDecodeError"
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      null,
+                      "---\n{\n---\nnotes"
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      null,
+                      "plain"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "search": {
+            "given": true,
+            "order": [
+              22
+            ],
+            "top": [
+              0
+            ]
+          }
+        },
+        "location": {
+          "choice": 0,
+          "ambiguous": false,
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "scripts/adapters/obsidian.py",
+                  "revision": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+                  "symbol": "split_frontmatter",
+                  "function_start": 52,
+                  "start": 52,
+                  "end": 62,
+                  "sha256": "403125f249692d2edd9a3fdc780ca8c7b1a50ff298bdeb03102d1bb392ad228c"
+                }
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "exception",
+                      "JSONDecodeError"
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      null,
+                      "---\n[\n---\nnotes"
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "exception",
+                      "JSONDecodeError"
+                    ],
+                    [
+                      7,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "line",
+                      ""
+                    ],
+                    [
+                      8,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      null,
+                      "---\n{\n---\nnotes"
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      null,
+                      "plain"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "search": {
+            "given": true,
+            "order": [
+              22
+            ],
+            "top": [
+              0
+            ]
+          }
+        },
+        "arms": {
+          "pure": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "scripts/adapters/obsidian.py",
+                "revision": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+                "symbol": "split_frontmatter",
+                "function_start": 52,
+                "start": 52,
+                "end": 62,
+                "sha256": "403125f249692d2edd9a3fdc780ca8c7b1a50ff298bdeb03102d1bb392ad228c"
+              }
+            },
+            "rank": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 8,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "bb0a4211b023d71dd87912e7a3096ff806b0fc5ce3f8f94b0efb94caa1cfcbcb",
+                    "result_sha256": "537b28238cd8f8050b66f9a869dc6e7ab84bcf5a128adfc38dc64048957324f3",
+                    "receipt": {
+                      "effect_id": "89c7c274-2b6d-4c61-be91-e32885a523a6",
+                      "action_sha256": "sha256:36bf5feb234a8708d5095279868df3953184f7dd5bdeb7044ffab9a9188e81ac",
+                      "elapsed_ns": 29327375
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "3a87c16923493f4e910c191b12880a407de3c60328aea5eb9c2729e1669089ba",
+                    "result_sha256": "537b28238cd8f8050b66f9a869dc6e7ab84bcf5a128adfc38dc64048957324f3",
+                    "receipt": {
+                      "effect_id": "47dc249f-7a7b-4790-9580-9a9e932a3fae",
+                      "action_sha256": "sha256:6b4210db269f6292b675a91146fe01ba6a380913125d3155bff725647bd52167",
+                      "elapsed_ns": 1416357
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 8,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "pool": 12,
+            "invalid_rules": 12,
+            "runs": 0,
+            "alias_grounded": false,
+            "events": [],
+            "decision": {
+              "policy": "R4-19",
+              "input_sha256": "e7bfd92a4fb625d806a93b3d26447b68a4984a3c193b409d21ecebd78e99a8ca",
+              "location_sha256": "3f8f8780921aadf9607b1fad791db5d319b2770b82d8a10f65f291f680add844",
+              "tool_sha256": "095727aa9d5950a5b62fbd5f19fa2dbfe1d612a813904a882c71d91397677deb",
+              "prompts": [],
+              "alias_grounded": false,
+              "status": "no_pass",
+              "origin": null,
+              "patch": null,
+              "errors": [],
+              "counts": {
+                "diagnostics": 0,
+                "edits": 0,
+                "model_executions": 0,
+                "rule_executions": 0
+              }
+            }
+          },
+          "rules": {
+            "attempts": [],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "scripts/adapters/obsidian.py",
+                "revision": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+                "symbol": "split_frontmatter",
+                "function_start": 52,
+                "start": 52,
+                "end": 62,
+                "sha256": "403125f249692d2edd9a3fdc780ca8c7b1a50ff298bdeb03102d1bb392ad228c"
+              }
+            },
+            "rank": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 8,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "bb0a4211b023d71dd87912e7a3096ff806b0fc5ce3f8f94b0efb94caa1cfcbcb",
+                    "result_sha256": "537b28238cd8f8050b66f9a869dc6e7ab84bcf5a128adfc38dc64048957324f3",
+                    "receipt": {
+                      "effect_id": "66eecbde-07fb-4c30-8326-795433ad62a5",
+                      "action_sha256": "sha256:6fcbe257559515e8571595b50cbd8d4188e11df1bbfec57abd958fa85b4279dc",
+                      "elapsed_ns": 26141035
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "3a87c16923493f4e910c191b12880a407de3c60328aea5eb9c2729e1669089ba",
+                    "result_sha256": "537b28238cd8f8050b66f9a869dc6e7ab84bcf5a128adfc38dc64048957324f3",
+                    "receipt": {
+                      "effect_id": "0cd7dea5-b981-44e7-8a6a-3431f82a4531",
+                      "action_sha256": "sha256:030b65e31cc57e2a6160e1518e54c150d29182b3480d0f1a8d25004ed039a724",
+                      "elapsed_ns": 632400
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 8,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "pool": 12,
+            "invalid_rules": 12,
+            "runs": 0,
+            "alias_grounded": false,
+            "events": [],
+            "decision": {
+              "policy": "R4-19",
+              "input_sha256": "e7bfd92a4fb625d806a93b3d26447b68a4984a3c193b409d21ecebd78e99a8ca",
+              "location_sha256": "3f8f8780921aadf9607b1fad791db5d319b2770b82d8a10f65f291f680add844",
+              "tool_sha256": "095727aa9d5950a5b62fbd5f19fa2dbfe1d612a813904a882c71d91397677deb",
+              "prompts": [],
+              "alias_grounded": false,
+              "status": "no_pass",
+              "origin": null,
+              "patch": null,
+              "errors": [],
+              "counts": {
+                "diagnostics": 0,
+                "edits": 0,
+                "model_executions": 0,
+                "rule_executions": 0
+              }
+            }
+          },
+          "agent": {
+            "attempts": [],
+            "turns": [
+              {
+                "request_sha256": "6601f758a0ea251aff7a0bcfb318efa09dd692ad4f8bf2b084d47c3c724e0c5e",
+                "elapsed_ms": 6470,
+                "elapsed_ns": 6469369195,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"compare_paths\"\n}",
+                "usage": {
+                  "prompt_tokens": 184,
+                  "completion_tokens": 14,
+                  "total_tokens": 198
+                },
+                "sha256": "c79d2c99ccef36f19a6a0130ebb946a3a0e81dba11f8535035f73f3dae0f5853"
+              },
+              {
+                "request_sha256": "7a9153ba98542c503b299a521c50efc0582bd96fc7fecb60206ab831c7ac20a8",
+                "elapsed_ms": 18273,
+                "elapsed_ns": 18273111725,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A6\", \"new\": \"return None, content if not m else yaml.safe_load(m.group(1)) or {}\"}]}",
+                "usage": {
+                  "prompt_tokens": 649,
+                  "completion_tokens": 36,
+                  "total_tokens": 685
+                },
+                "sha256": "bfa3f13835cdea5b287e12d45a51aca622cece868336c874af93047d28af051b"
+              },
+              {
+                "request_sha256": "d3b9fab07020d490e104645bcfcc3726bc429dad01bd26047632c8d76462fe35",
+                "elapsed_ms": 14126,
+                "elapsed_ns": 14124590735,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A6\", \"new\": \"return None, content if not m else yaml.safe_load(m.group(1)) or {}\"}]}",
+                "usage": {
+                  "prompt_tokens": 793,
+                  "completion_tokens": 36,
+                  "total_tokens": 829
+                },
+                "sha256": "378ae0ef7c8a5a1b3d577a833c40fb36d5162d8d8eafccbe0dc9a7df09460cee"
+              },
+              {
+                "request_sha256": "43d6aa0aab45bb2e4f9f25ae34c1d504217829fb13885c8416648ef0e3b946fe",
+                "elapsed_ms": 11069,
+                "elapsed_ns": 11067122245,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A6\", \"new\": \"return None, content\"}]}",
+                "usage": {
+                  "prompt_tokens": 833,
+                  "completion_tokens": 22,
+                  "total_tokens": 855
+                },
+                "sha256": "ddde3cae6dd15466e48dbd9b89abb09eeb7ac9c08ef91ea1eedfa3ba43852ed9"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A6"
+                ],
+                "avoid": [
+                  "return None, content if not m else yaml.safe_load(m.group(1)) or {}"
+                ],
+                "hint": "Use one valid Python expression. No return, assignment, colon, comment or newline. Quote string literals.",
+                "strategy": "return",
+                "signature": "1ddc0b6f17148fa8b89b94d2d1539d42adb0d252a304f95823621ac92c8170c0",
+                "repeated": false,
+                "available": [
+                  "RE_FRONTMATTER",
+                  "content",
+                  "dict",
+                  "isinstance",
+                  "m",
+                  "re",
+                  "yaml"
+                ],
+                "role": "return"
+              },
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A6"
+                ],
+                "avoid": [
+                  "return None, content if not m else yaml.safe_load(m.group(1)) or {}"
+                ],
+                "hint": "Use one valid Python expression. No return, assignment, colon, comment or newline. Quote string literals.",
+                "strategy": "return",
+                "signature": "1ddc0b6f17148fa8b89b94d2d1539d42adb0d252a304f95823621ac92c8170c0",
+                "repeated": true,
+                "available": [
+                  "RE_FRONTMATTER",
+                  "content",
+                  "dict",
+                  "isinstance",
+                  "m",
+                  "re",
+                  "yaml"
+                ],
+                "role": "return"
+              },
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A6"
+                ],
+                "avoid": [
+                  "return None, content"
+                ],
+                "hint": "Use one valid Python expression. No return, assignment, colon, comment or newline. Quote string literals.",
+                "strategy": "return",
+                "signature": "1ddc0b6f17148fa8b89b94d2d1539d42adb0d252a304f95823621ac92c8170c0",
+                "repeated": true,
+                "available": [
+                  "RE_FRONTMATTER",
+                  "content",
+                  "dict",
+                  "isinstance",
+                  "m",
+                  "re",
+                  "yaml"
+                ],
+                "role": "return"
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "scripts/adapters/obsidian.py",
+                "revision": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+                "symbol": "split_frontmatter",
+                "function_start": 52,
+                "start": 52,
+                "end": 62,
+                "sha256": "403125f249692d2edd9a3fdc780ca8c7b1a50ff298bdeb03102d1bb392ad228c"
+              }
+            },
+            "rank": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 2,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 8,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 1,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 0.816497
+              }
+            ],
+            "runs": 0,
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "bb0a4211b023d71dd87912e7a3096ff806b0fc5ce3f8f94b0efb94caa1cfcbcb",
+                    "result_sha256": "537b28238cd8f8050b66f9a869dc6e7ab84bcf5a128adfc38dc64048957324f3",
+                    "receipt": {
+                      "effect_id": "15c4b875-2ff8-4c9d-bb07-619ededec215",
+                      "action_sha256": "sha256:f25563cf63b292b382601f6591bafcea60dce3548535fc1fe5fc532b04a66619",
+                      "elapsed_ns": 25977196
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "3a87c16923493f4e910c191b12880a407de3c60328aea5eb9c2729e1669089ba",
+                    "result_sha256": "537b28238cd8f8050b66f9a869dc6e7ab84bcf5a128adfc38dc64048957324f3",
+                    "receipt": {
+                      "effect_id": "08cdff95-9658-4f18-bde7-cb38e2f54c75",
+                      "action_sha256": "sha256:a73e5b74de104f4c5dd1180054fdd131097439c562596d95749b0f03a878d328",
+                      "elapsed_ns": 805998
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "compare_paths",
+            "evidence": [
+              {
+                "row": 0,
+                "lines": [
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              },
+              {
+                "row": 1,
+                "lines": [
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              },
+              {
+                "row": 2,
+                "lines": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "pool": 12,
+            "invalid_rules": 12,
+            "alias_grounded": false,
+            "events": [
+              {
+                "origin": "model",
+                "round": 0,
+                "stage": "diagnose",
+                "request": "6601f758a0ea251aff7a0bcfb318efa09dd692ad4f8bf2b084d47c3c724e0c5e",
+                "receipt": "c79d2c99ccef36f19a6a0130ebb946a3a0e81dba11f8535035f73f3dae0f5853",
+                "usage": {
+                  "prompt_tokens": 184,
+                  "completion_tokens": 14,
+                  "total_tokens": 198
+                },
+                "elapsed_ms": 6470,
+                "executed": false,
+                "error": null
+              },
+              {
+                "origin": "model",
+                "round": 1,
+                "stage": "edit",
+                "request": "7a9153ba98542c503b299a521c50efc0582bd96fc7fecb60206ab831c7ac20a8",
+                "receipt": "bfa3f13835cdea5b287e12d45a51aca622cece868336c874af93047d28af051b",
+                "usage": {
+                  "prompt_tokens": 649,
+                  "completion_tokens": 36,
+                  "total_tokens": 685
+                },
+                "elapsed_ms": 18273,
+                "executed": false,
+                "error": "compile_error",
+                "strategy": "return"
+              },
+              {
+                "origin": "model",
+                "round": 2,
+                "stage": "correct",
+                "request": "d3b9fab07020d490e104645bcfcc3726bc429dad01bd26047632c8d76462fe35",
+                "receipt": "378ae0ef7c8a5a1b3d577a833c40fb36d5162d8d8eafccbe0dc9a7df09460cee",
+                "usage": {
+                  "prompt_tokens": 793,
+                  "completion_tokens": 36,
+                  "total_tokens": 829
+                },
+                "elapsed_ms": 14126,
+                "executed": false,
+                "error": "compile_error",
+                "strategy": "return"
+              },
+              {
+                "origin": "model",
+                "round": 3,
+                "stage": "correct",
+                "request": "43d6aa0aab45bb2e4f9f25ae34c1d504217829fb13885c8416648ef0e3b946fe",
+                "receipt": "ddde3cae6dd15466e48dbd9b89abb09eeb7ac9c08ef91ea1eedfa3ba43852ed9",
+                "usage": {
+                  "prompt_tokens": 833,
+                  "completion_tokens": 22,
+                  "total_tokens": 855
+                },
+                "elapsed_ms": 11069,
+                "executed": false,
+                "error": "compile_error",
+                "strategy": "return"
+              }
+            ],
+            "decision": {
+              "policy": "R4-20",
+              "input_sha256": "e7bfd92a4fb625d806a93b3d26447b68a4984a3c193b409d21ecebd78e99a8ca",
+              "location_sha256": "3f8f8780921aadf9607b1fad791db5d319b2770b82d8a10f65f291f680add844",
+              "tool_sha256": "0e997ecbe5515589decd7f253bb4c512cc24d9793daa86a05f9e5082fe736e70",
+              "prompts": [
+                "f5ffd2654c96e7539cb5aa70bd4fdbd597589e89cbb14e98166e3a7047fda7ab",
+                "39871e24924654e677350baf920511cc519d0c082c0abda849c00919001ce34b",
+                "db999f7ae3ef0d20eaab203da0ebdd891786ff35c8079576e127f606a450f3b7",
+                "ab2a6b84d0346949a710d2b5fffe3cc9b344e6498590998cea73cad7d71b6f15"
+              ],
+              "alias_grounded": false,
+              "status": "no_pass",
+              "origin": null,
+              "patch": null,
+              "errors": [
+                "compile_error",
+                "compile_error",
+                "compile_error"
+              ],
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              }
+            }
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "f7b78475e474a9b929b543ad9490563cfe364821b12641656bc59838d9f02376",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "exception",
+                  "JSONDecodeError"
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  8,
+                  "line",
+                  ""
+                ],
+                [
+                  8,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  null,
+                  "---\n[\n---\nnotes"
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "exception",
+                  "JSONDecodeError"
+                ],
+                [
+                  7,
+                  "line",
+                  ""
+                ],
+                [
+                  8,
+                  "line",
+                  ""
+                ],
+                [
+                  8,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  null,
+                  "---\n{\n---\nnotes"
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  null,
+                  "plain"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E08": {
+      "audit": {
+        "pure_location": {
+          "choice": 0,
+          "ambiguous": false,
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/text_encoders/llama.py",
+                  "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                  "symbol": "apply_rope",
+                  "function_start": 118,
+                  "start": 118,
+                  "end": 123,
+                  "sha256": "dcfce598e5d266d5fddbd751b5ccee655ddb5b73e71f5fefea9e067d9ca3743f"
+                },
+                "B": {
+                  "path": "comfy/text_encoders/llama.py",
+                  "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                  "symbol": "rotate_half",
+                  "function_start": 98,
+                  "start": 98,
+                  "end": 102,
+                  "sha256": "c3e95bb5f330fa3c5a0d67232589e9f0bb975722d4347a04a1ab8379bddc1e31"
+                }
+              },
+              "edge": {
+                "to": 2335,
+                "name": "rotate_half",
+                "line": 121
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        [
+                          1
+                        ]
+                      ],
+                      [
+                        [
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        [
+                          -1
+                        ]
+                      ],
+                      [
+                        [
+                          -2
+                        ]
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "search": {
+            "given": true,
+            "order": [
+              2337
+            ],
+            "top": [
+              0
+            ]
+          }
+        },
+        "location": {
+          "choice": 0,
+          "ambiguous": false,
+          "probes": [
+            {
+              "sites": {
+                "A": {
+                  "path": "comfy/text_encoders/llama.py",
+                  "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                  "symbol": "apply_rope",
+                  "function_start": 118,
+                  "start": 118,
+                  "end": 123,
+                  "sha256": "dcfce598e5d266d5fddbd751b5ccee655ddb5b73e71f5fefea9e067d9ca3743f"
+                },
+                "B": {
+                  "path": "comfy/text_encoders/llama.py",
+                  "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                  "symbol": "rotate_half",
+                  "function_start": 98,
+                  "start": 98,
+                  "end": 102,
+                  "sha256": "c3e95bb5f330fa3c5a0d67232589e9f0bb975722d4347a04a1ab8379bddc1e31"
+                }
+              },
+              "edge": {
+                "to": 2335,
+                "name": "rotate_half",
+                "line": 121
+              },
+              "observations": [
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        [
+                          1
+                        ]
+                      ],
+                      [
+                        [
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "events": [
+                    [
+                      2,
+                      "line",
+                      ""
+                    ],
+                    [
+                      3,
+                      "line",
+                      ""
+                    ],
+                    [
+                      4,
+                      "line",
+                      ""
+                    ],
+                    [
+                      5,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "line",
+                      ""
+                    ],
+                    [
+                      6,
+                      "return",
+                      ""
+                    ]
+                  ],
+                  "value": [
+                    "value",
+                    [
+                      [
+                        [
+                          -1
+                        ]
+                      ],
+                      [
+                        [
+                          -2
+                        ]
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "search": {
+            "given": true,
+            "order": [
+              2337
+            ],
+            "top": [
+              0
+            ]
+          }
+        },
+        "arms": {
+          "pure": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "a36eaff5e69f0d757c50c301b5ee3f863389eda219f8a9ab44c791af9390783d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        2,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        2,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              },
+              {
+                "origin": "grammar",
+                "patch": "2e4473cc14cdd97eaa2bf0579e0067bce084dce04aa6920fb06e6fa97775e87d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              },
+              {
+                "origin": "grammar",
+                "patch": "5d6fbe001e17a060352acd48804f52e695ca0c830f613fe382391c63549773a7",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "bcde4fdb3db337ab1166241e9d9dd182275ab6793be8f4a64637a6ce26a0c4a1",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "adee5564c96aa5d1509cdb9400d929267b885f7306189e7e6268eafe847e845d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "1b44061d3158fb31618805e4e4941cb2395e7e867892243423ef07f63f45052c",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              }
+            ],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/text_encoders/llama.py",
+                "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                "symbol": "apply_rope",
+                "function_start": 118,
+                "start": 118,
+                "end": 123,
+                "sha256": "dcfce598e5d266d5fddbd751b5ccee655ddb5b73e71f5fefea9e067d9ca3743f"
+              },
+              "B": {
+                "path": "comfy/text_encoders/llama.py",
+                "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                "symbol": "rotate_half",
+                "function_start": 98,
+                "start": 98,
+                "end": 102,
+                "sha256": "c3e95bb5f330fa3c5a0d67232589e9f0bb975722d4347a04a1ab8379bddc1e31"
+              }
+            },
+            "rank": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "3e700bb8e6986cfdc4c337f1d7fd83632bf5570465773cccd63deee0e1ce1067",
+                    "result_sha256": "6c66af632d94a30a937afed81c617d5e267806e923b61695583081ddd6e25415",
+                    "receipt": {
+                      "effect_id": "530383a5-9f80-423e-8641-d31b6bbda85e",
+                      "action_sha256": "sha256:ddd70daeab721a3301358719c420071b1f5167476214d0e21b8f7a5e299ab902",
+                      "elapsed_ns": 29143624
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "6d82508b4290c4b460ccd2268809e1dc7fedc7011ae11e6e8bcfcf1efb62a077",
+                    "result_sha256": "6c66af632d94a30a937afed81c617d5e267806e923b61695583081ddd6e25415",
+                    "receipt": {
+                      "effect_id": "1861899d-2f34-421d-84f9-9e22775a42d4",
+                      "action_sha256": "sha256:c5e8b232600c1a25b228fcd466b5b0ed7383d53cbb7d852378f9f21012e4dac6",
+                      "elapsed_ns": 974036
+                    }
+                  }
+                ]
+              ],
+              "B": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "d7cf17bde38273e14c952933054eae4cc00312caaf02e3be3ad906f7fdf28f1e",
+                    "result_sha256": "365ea0af1e50309948624fde859672313e9156a9f187581ad1efd2e6c6933a4a",
+                    "receipt": {
+                      "effect_id": "d1e81747-be38-4000-b961-9c9c5fb3fb69",
+                      "action_sha256": "sha256:5852244d6f6f7eb02a54a78284c34ff0c6d49fe9db3323b72abe1dee3a40d316",
+                      "elapsed_ns": 41609862
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "034694ac9ed4a0c34b13fdd9b3d50f55b9249b852cb7ac9d252e452d9470f4d0",
+                    "result_sha256": "365ea0af1e50309948624fde859672313e9156a9f187581ad1efd2e6c6933a4a",
+                    "receipt": {
+                      "effect_id": "57412852-e1eb-4c34-8d7e-b92e0fce30af",
+                      "action_sha256": "sha256:200b942ceea1bed6ac63b41208180b960fb9ce960e81da8d91009fa23360b0b3",
+                      "elapsed_ns": 1783434
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              }
+            ],
+            "pool": 17,
+            "invalid_rules": 0,
+            "runs": 6,
+            "alias_grounded": false,
+            "events": [
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 1,
+                "error": "wrong_result",
+                "patch": "a36eaff5e69f0d757c50c301b5ee3f863389eda219f8a9ab44c791af9390783d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 2,
+                "error": "wrong_result",
+                "patch": "2e4473cc14cdd97eaa2bf0579e0067bce084dce04aa6920fb06e6fa97775e87d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 3,
+                "error": "wrong_result",
+                "patch": "5d6fbe001e17a060352acd48804f52e695ca0c830f613fe382391c63549773a7",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 4,
+                "error": "wrong_result",
+                "patch": "bcde4fdb3db337ab1166241e9d9dd182275ab6793be8f4a64637a6ce26a0c4a1",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 5,
+                "error": "wrong_result",
+                "patch": "adee5564c96aa5d1509cdb9400d929267b885f7306189e7e6268eafe847e845d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 6,
+                "error": "wrong_result",
+                "patch": "1b44061d3158fb31618805e4e4941cb2395e7e867892243423ef07f63f45052c",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              }
+            ],
+            "decision": {
+              "policy": "R4-19",
+              "input_sha256": "9f46efb065f49c668e17be09e8eaa66847f4b892f5ebc52467269cec607c8123",
+              "location_sha256": "3b6c73671ad99cc3eaa8da7f7a830822838ab79cbccc82437a7302b397665604",
+              "tool_sha256": "562d960be91cfa21dc699c0652876d7535afbb4e43cac562f3fbb5b48997772e",
+              "prompts": [],
+              "alias_grounded": false,
+              "status": "no_pass",
+              "origin": null,
+              "patch": null,
+              "errors": [],
+              "counts": {
+                "diagnostics": 0,
+                "edits": 0,
+                "model_executions": 0,
+                "rule_executions": 6
+              }
+            }
+          },
+          "rules": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "a36eaff5e69f0d757c50c301b5ee3f863389eda219f8a9ab44c791af9390783d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        2,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        2,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              },
+              {
+                "origin": "grammar",
+                "patch": "2e4473cc14cdd97eaa2bf0579e0067bce084dce04aa6920fb06e6fa97775e87d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "optional_key"
+              },
+              {
+                "origin": "grammar",
+                "patch": "5d6fbe001e17a060352acd48804f52e695ca0c830f613fe382391c63549773a7",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "bcde4fdb3db337ab1166241e9d9dd182275ab6793be8f4a64637a6ce26a0c4a1",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "adee5564c96aa5d1509cdb9400d929267b885f7306189e7e6268eafe847e845d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              },
+              {
+                "origin": "grammar",
+                "patch": "1b44061d3158fb31618805e4e4941cb2395e7e867892243423ef07f63f45052c",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "family": "arithmetic"
+              }
+            ],
+            "turns": [],
+            "rejected": [],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/text_encoders/llama.py",
+                "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                "symbol": "apply_rope",
+                "function_start": 118,
+                "start": 118,
+                "end": 123,
+                "sha256": "dcfce598e5d266d5fddbd751b5ccee655ddb5b73e71f5fefea9e067d9ca3743f"
+              },
+              "B": {
+                "path": "comfy/text_encoders/llama.py",
+                "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                "symbol": "rotate_half",
+                "function_start": 98,
+                "start": 98,
+                "end": 102,
+                "sha256": "c3e95bb5f330fa3c5a0d67232589e9f0bb975722d4347a04a1ab8379bddc1e31"
+              }
+            },
+            "rank": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              }
+            ],
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "3e700bb8e6986cfdc4c337f1d7fd83632bf5570465773cccd63deee0e1ce1067",
+                    "result_sha256": "6c66af632d94a30a937afed81c617d5e267806e923b61695583081ddd6e25415",
+                    "receipt": {
+                      "effect_id": "d848bef8-d181-4121-8c34-a20b8f4d537c",
+                      "action_sha256": "sha256:5ba44f60a4ed424cf1cab77b456e2f170994ad0ea793179a550196c990997a84",
+                      "elapsed_ns": 34353340
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "6d82508b4290c4b460ccd2268809e1dc7fedc7011ae11e6e8bcfcf1efb62a077",
+                    "result_sha256": "6c66af632d94a30a937afed81c617d5e267806e923b61695583081ddd6e25415",
+                    "receipt": {
+                      "effect_id": "4aacfe50-7543-4fac-892e-3484530d1ddc",
+                      "action_sha256": "sha256:7008403c666f605c22d343789504ce972394453f2810818185542b07b6cf13c1",
+                      "elapsed_ns": 1107902
+                    }
+                  }
+                ]
+              ],
+              "B": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "d7cf17bde38273e14c952933054eae4cc00312caaf02e3be3ad906f7fdf28f1e",
+                    "result_sha256": "365ea0af1e50309948624fde859672313e9156a9f187581ad1efd2e6c6933a4a",
+                    "receipt": {
+                      "effect_id": "76490899-2a8c-4eeb-aeb9-25c4f7f52635",
+                      "action_sha256": "sha256:9cd0c190dabf1845d7106ed23c242bbe5cbf6e729fac4d8177451318ed19065c",
+                      "elapsed_ns": 46803476
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "034694ac9ed4a0c34b13fdd9b3d50f55b9249b852cb7ac9d252e452d9470f4d0",
+                    "result_sha256": "365ea0af1e50309948624fde859672313e9156a9f187581ad1efd2e6c6933a4a",
+                    "receipt": {
+                      "effect_id": "f4d5aaf0-e964-46cc-9e39-cb82a1182078",
+                      "action_sha256": "sha256:e013f75ff68e9acb517b632ab217f952e36d909ac5eed585a7c5fa69ec3aeee4",
+                      "elapsed_ns": 1372265
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              }
+            ],
+            "pool": 17,
+            "invalid_rules": 0,
+            "runs": 6,
+            "alias_grounded": false,
+            "events": [
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 1,
+                "error": "wrong_result",
+                "patch": "a36eaff5e69f0d757c50c301b5ee3f863389eda219f8a9ab44c791af9390783d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 2,
+                "error": "wrong_result",
+                "patch": "2e4473cc14cdd97eaa2bf0579e0067bce084dce04aa6920fb06e6fa97775e87d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 3,
+                "error": "wrong_result",
+                "patch": "5d6fbe001e17a060352acd48804f52e695ca0c830f613fe382391c63549773a7",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 4,
+                "error": "wrong_result",
+                "patch": "bcde4fdb3db337ab1166241e9d9dd182275ab6793be8f4a64637a6ce26a0c4a1",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 5,
+                "error": "wrong_result",
+                "patch": "adee5564c96aa5d1509cdb9400d929267b885f7306189e7e6268eafe847e845d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 6,
+                "error": "wrong_result",
+                "patch": "1b44061d3158fb31618805e4e4941cb2395e7e867892243423ef07f63f45052c",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              }
+            ],
+            "decision": {
+              "policy": "R4-19",
+              "input_sha256": "9f46efb065f49c668e17be09e8eaa66847f4b892f5ebc52467269cec607c8123",
+              "location_sha256": "3b6c73671ad99cc3eaa8da7f7a830822838ab79cbccc82437a7302b397665604",
+              "tool_sha256": "562d960be91cfa21dc699c0652876d7535afbb4e43cac562f3fbb5b48997772e",
+              "prompts": [],
+              "alias_grounded": false,
+              "status": "no_pass",
+              "origin": null,
+              "patch": null,
+              "errors": [],
+              "counts": {
+                "diagnostics": 0,
+                "edits": 0,
+                "model_executions": 0,
+                "rule_executions": 6
+              }
+            }
+          },
+          "agent": {
+            "attempts": [
+              {
+                "origin": "grammar",
+                "patch": "a36eaff5e69f0d757c50c301b5ee3f863389eda219f8a9ab44c791af9390783d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "family": "optional_key",
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        2,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        2,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        2,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        2,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "grammar",
+                "patch": "2e4473cc14cdd97eaa2bf0579e0067bce084dce04aa6920fb06e6fa97775e87d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "family": "optional_key",
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "exception",
+                        "AttributeError"
+                      ],
+                      [
+                        3,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "AttributeError"
+                    ],
+                    "frames": [
+                      [
+                        3,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "grammar",
+                "patch": "5d6fbe001e17a060352acd48804f52e695ca0c830f613fe382391c63549773a7",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "family": "arithmetic",
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "grammar",
+                "patch": "bcde4fdb3db337ab1166241e9d9dd182275ab6793be8f4a64637a6ce26a0c4a1",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "family": "arithmetic",
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        4,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        4,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "grammar",
+                "patch": "adee5564c96aa5d1509cdb9400d929267b885f7306189e7e6268eafe847e845d",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "family": "arithmetic",
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "origin": "grammar",
+                "patch": "1b44061d3158fb31618805e4e4941cb2395e7e867892243423ef07f63f45052c",
+                "functions": [
+                  "A"
+                ],
+                "failed": [
+                  0,
+                  1
+                ],
+                "regressed": [],
+                "family": "arithmetic",
+                "events": [
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "events": [
+                      [
+                        2,
+                        "line",
+                        ""
+                      ],
+                      [
+                        3,
+                        "line",
+                        ""
+                      ],
+                      [
+                        4,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "line",
+                        ""
+                      ],
+                      [
+                        5,
+                        "exception",
+                        "TypeError"
+                      ],
+                      [
+                        5,
+                        "return",
+                        ""
+                      ]
+                    ],
+                    "value": [
+                      "error",
+                      "TypeError"
+                    ],
+                    "frames": [
+                      [
+                        5,
+                        {
+                          "xq": "int",
+                          "xk": "int",
+                          "freqs_cis": "list",
+                          "cos": "Column",
+                          "sin": "Column",
+                          "q_embed": "Column"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "turns": [
+              {
+                "request_sha256": "83fdfb19ff4388bd26f958a2cde8ceea3fd2c6fb8d554145ceaf13b837fcf1ad",
+                "elapsed_ms": 8950,
+                "elapsed_ns": 8947753736,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\n  \"tool\": \"inspect_branch\"\n}",
+                "usage": {
+                  "prompt_tokens": 185,
+                  "completion_tokens": 15,
+                  "total_tokens": 200
+                },
+                "sha256": "a644ff6861bac0ed3c576fe0572e192b71eb3d1477853f05e8da92c6c7a667b4"
+              },
+              {
+                "request_sha256": "e16fe37ab1b1383adc351bb7b2624c6bad1c17bd2247bc6563c4a42c9fd9a6db",
+                "elapsed_ms": 26481,
+                "elapsed_ns": 26480097387,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A5\", \"new\": \"q_embed = (xq * cos) + (rotate_half(xq) * sin)\"}\n]}",
+                "usage": {
+                  "prompt_tokens": 739,
+                  "completion_tokens": 37,
+                  "total_tokens": 776
+                },
+                "sha256": "748b85032380b6f860994fa6885c6b9a275188aa0eec4e364aa4b34b439a6f83"
+              },
+              {
+                "request_sha256": "16f248d311ef12add6abdac5746c3bf6301ddeb3475692d66a79412cb04e2283",
+                "elapsed_ms": 20750,
+                "elapsed_ns": 20747539367,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A5\", \"new\": \"q_embed = (xq * cos) + (rotate_half(xq) * sin)\"}]}",
+                "usage": {
+                  "prompt_tokens": 886,
+                  "completion_tokens": 37,
+                  "total_tokens": 923
+                },
+                "sha256": "e083410f8ef221931b16242d09f35d62948409f42967559aafbd0298fb2be577"
+              },
+              {
+                "request_sha256": "f4a62a0de0f12d9d78eccaed2911d62e5cd5a9ccbffa302a5fbe7811dc4fceff",
+                "elapsed_ms": 23239,
+                "elapsed_ns": 23237402721,
+                "version": "0.13.4",
+                "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+                "finish": "stop",
+                "response": "{\"edits\": [{\"at\": \"A5\", \"new\": \"q_embed = (xq * cos) + (rotate_half(xq) * sin)\"}]}",
+                "usage": {
+                  "prompt_tokens": 927,
+                  "completion_tokens": 37,
+                  "total_tokens": 964
+                },
+                "sha256": "6a9ca1761a8b944d589b65e55742cca054a662d2918d75ea3ec7ef9fe5714adc"
+              }
+            ],
+            "rejected": [
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A5"
+                ],
+                "avoid": [
+                  "q_embed = (xq * cos) + (rotate_half(xq) * sin)"
+                ],
+                "hint": "Use one valid Python expression. No return, assignment, colon, comment or newline. Quote string literals.",
+                "strategy": "value",
+                "signature": "1ddc0b6f17148fa8b89b94d2d1539d42adb0d252a304f95823621ac92c8170c0",
+                "repeated": false,
+                "available": [
+                  "cos",
+                  "freqs_cis",
+                  "math",
+                  "rotate_half",
+                  "sin",
+                  "xk",
+                  "xq"
+                ],
+                "role": "value"
+              },
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A5"
+                ],
+                "avoid": [
+                  "q_embed = (xq * cos) + (rotate_half(xq) * sin)"
+                ],
+                "hint": "Use one valid Python expression. No return, assignment, colon, comment or newline. Quote string literals.",
+                "strategy": "value",
+                "signature": "1ddc0b6f17148fa8b89b94d2d1539d42adb0d252a304f95823621ac92c8170c0",
+                "repeated": true,
+                "available": [
+                  "cos",
+                  "freqs_cis",
+                  "math",
+                  "rotate_half",
+                  "sin",
+                  "xk",
+                  "xq"
+                ],
+                "role": "value"
+              },
+              {
+                "error": "compile_error",
+                "anchors": [
+                  "A5"
+                ],
+                "avoid": [
+                  "q_embed = (xq * cos) + (rotate_half(xq) * sin)"
+                ],
+                "hint": "Use one valid Python expression. No return, assignment, colon, comment or newline. Quote string literals.",
+                "strategy": "value",
+                "signature": "1ddc0b6f17148fa8b89b94d2d1539d42adb0d252a304f95823621ac92c8170c0",
+                "repeated": true,
+                "available": [
+                  "cos",
+                  "freqs_cis",
+                  "math",
+                  "rotate_half",
+                  "sin",
+                  "xk",
+                  "xq"
+                ],
+                "role": "value"
+              }
+            ],
+            "selected": null,
+            "status": "no_pass",
+            "sites": {
+              "A": {
+                "path": "comfy/text_encoders/llama.py",
+                "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                "symbol": "apply_rope",
+                "function_start": 118,
+                "start": 118,
+                "end": 123,
+                "sha256": "dcfce598e5d266d5fddbd751b5ccee655ddb5b73e71f5fefea9e067d9ca3743f"
+              },
+              "B": {
+                "path": "comfy/text_encoders/llama.py",
+                "revision": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+                "symbol": "rotate_half",
+                "function_start": 98,
+                "start": 98,
+                "end": 102,
+                "sha256": "c3e95bb5f330fa3c5a0d67232589e9f0bb975722d4347a04a1ab8379bddc1e31"
+              }
+            },
+            "rank": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 5,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              }
+            ],
+            "runs": 6,
+            "proofs": {
+              "A": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "3e700bb8e6986cfdc4c337f1d7fd83632bf5570465773cccd63deee0e1ce1067",
+                    "result_sha256": "6c66af632d94a30a937afed81c617d5e267806e923b61695583081ddd6e25415",
+                    "receipt": {
+                      "effect_id": "1e447ee3-4df4-4d1c-8a5e-307563f19f82",
+                      "action_sha256": "sha256:be8f1d11127a7aea6ba88444e0f3997e9f525f30be4239316797bcb8527754e1",
+                      "elapsed_ns": 30909807
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "6d82508b4290c4b460ccd2268809e1dc7fedc7011ae11e6e8bcfcf1efb62a077",
+                    "result_sha256": "6c66af632d94a30a937afed81c617d5e267806e923b61695583081ddd6e25415",
+                    "receipt": {
+                      "effect_id": "2c3d5a73-2571-494b-8af5-92968bb9f362",
+                      "action_sha256": "sha256:579a401523b03b5f4d19e06df5450c3b8a63f0edca5cd76462a7dc55747cc971",
+                      "elapsed_ns": 1167125
+                    }
+                  }
+                ]
+              ],
+              "B": [
+                [
+                  {
+                    "tool": "search",
+                    "args_sha256": "d7cf17bde38273e14c952933054eae4cc00312caaf02e3be3ad906f7fdf28f1e",
+                    "result_sha256": "365ea0af1e50309948624fde859672313e9156a9f187581ad1efd2e6c6933a4a",
+                    "receipt": {
+                      "effect_id": "5255bb53-a43a-49de-b370-2eb90d3d2a98",
+                      "action_sha256": "sha256:feb760ca5a9c85466ee3f3e0a1e0c73afb9f612d6bead16923ef8175ecfb9072",
+                      "elapsed_ns": 54479067
+                    }
+                  },
+                  {
+                    "tool": "read",
+                    "args_sha256": "034694ac9ed4a0c34b13fdd9b3d50f55b9249b852cb7ac9d252e452d9470f4d0",
+                    "result_sha256": "365ea0af1e50309948624fde859672313e9156a9f187581ad1efd2e6c6933a4a",
+                    "receipt": {
+                      "effect_id": "4a2e1aba-f721-4232-bc18-32f71ec144d3",
+                      "action_sha256": "sha256:5cb4a313ece4bf8420ea8024d0d220b612915fe1ed45406aca1ae4a6ffbf08a0",
+                      "elapsed_ns": 2012445
+                    }
+                  }
+                ]
+              ]
+            },
+            "tool": "inspect_branch",
+            "evidence": [
+              {
+                "at": 6,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 2,
+                "score": 1.0
+              },
+              {
+                "at": 2,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 3,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              },
+              {
+                "at": 4,
+                "failing": 2,
+                "passing": 0,
+                "exceptions": 0,
+                "exits": 0,
+                "score": 1.0
+              }
+            ],
+            "pool": 17,
+            "invalid_rules": 0,
+            "alias_grounded": false,
+            "events": [
+              {
+                "origin": "model",
+                "round": 0,
+                "stage": "diagnose",
+                "request": "83fdfb19ff4388bd26f958a2cde8ceea3fd2c6fb8d554145ceaf13b837fcf1ad",
+                "receipt": "a644ff6861bac0ed3c576fe0572e192b71eb3d1477853f05e8da92c6c7a667b4",
+                "usage": {
+                  "prompt_tokens": 185,
+                  "completion_tokens": 15,
+                  "total_tokens": 200
+                },
+                "elapsed_ms": 8950,
+                "executed": false,
+                "error": null
+              },
+              {
+                "origin": "model",
+                "round": 1,
+                "stage": "edit",
+                "request": "e16fe37ab1b1383adc351bb7b2624c6bad1c17bd2247bc6563c4a42c9fd9a6db",
+                "receipt": "748b85032380b6f860994fa6885c6b9a275188aa0eec4e364aa4b34b439a6f83",
+                "usage": {
+                  "prompt_tokens": 739,
+                  "completion_tokens": 37,
+                  "total_tokens": 776
+                },
+                "elapsed_ms": 26481,
+                "executed": false,
+                "error": "compile_error",
+                "strategy": "value"
+              },
+              {
+                "origin": "model",
+                "round": 2,
+                "stage": "correct",
+                "request": "16f248d311ef12add6abdac5746c3bf6301ddeb3475692d66a79412cb04e2283",
+                "receipt": "e083410f8ef221931b16242d09f35d62948409f42967559aafbd0298fb2be577",
+                "usage": {
+                  "prompt_tokens": 886,
+                  "completion_tokens": 37,
+                  "total_tokens": 923
+                },
+                "elapsed_ms": 20750,
+                "executed": false,
+                "error": "compile_error",
+                "strategy": "value"
+              },
+              {
+                "origin": "model",
+                "round": 3,
+                "stage": "correct",
+                "request": "f4a62a0de0f12d9d78eccaed2911d62e5cd5a9ccbffa302a5fbe7811dc4fceff",
+                "receipt": "6a9ca1761a8b944d589b65e55742cca054a662d2918d75ea3ec7ef9fe5714adc",
+                "usage": {
+                  "prompt_tokens": 927,
+                  "completion_tokens": 37,
+                  "total_tokens": 964
+                },
+                "elapsed_ms": 23239,
+                "executed": false,
+                "error": "compile_error",
+                "strategy": "value"
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 1,
+                "error": "wrong_result",
+                "patch": "a36eaff5e69f0d757c50c301b5ee3f863389eda219f8a9ab44c791af9390783d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 2,
+                "error": "wrong_result",
+                "patch": "2e4473cc14cdd97eaa2bf0579e0067bce084dce04aa6920fb06e6fa97775e87d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 3,
+                "error": "wrong_result",
+                "patch": "5d6fbe001e17a060352acd48804f52e695ca0c830f613fe382391c63549773a7",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 4,
+                "error": "wrong_result",
+                "patch": "bcde4fdb3db337ab1166241e9d9dd182275ab6793be8f4a64637a6ce26a0c4a1",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 5,
+                "error": "wrong_result",
+                "patch": "adee5564c96aa5d1509cdb9400d929267b885f7306189e7e6268eafe847e845d",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              },
+              {
+                "origin": "grammar",
+                "stage": "rule",
+                "round": 6,
+                "error": "wrong_result",
+                "patch": "1b44061d3158fb31618805e4e4941cb2395e7e867892243423ef07f63f45052c",
+                "executed": true,
+                "failed": 2,
+                "regressed": 0
+              }
+            ],
+            "decision": {
+              "policy": "R4-20",
+              "input_sha256": "9f46efb065f49c668e17be09e8eaa66847f4b892f5ebc52467269cec607c8123",
+              "location_sha256": "3b6c73671ad99cc3eaa8da7f7a830822838ab79cbccc82437a7302b397665604",
+              "tool_sha256": "562d960be91cfa21dc699c0652876d7535afbb4e43cac562f3fbb5b48997772e",
+              "prompts": [
+                "7915da8ff180f7c468dba94f3c677aa100b9a3700475ddb70b0748e14eda0a67",
+                "b5357c7f7682de8894bd583704689900fcb62c000d93d742a2bcbd8b80cc5b6b",
+                "0c3dbff10ced7c2776dd579bf8fce998366b50a1f5780fc228626492fd13e44c",
+                "0651023b611e856dd32762ceab863656ca941bfe3e7d0e3384452673b6614cec"
+              ],
+              "alias_grounded": false,
+              "status": "no_pass",
+              "origin": null,
+              "patch": null,
+              "errors": [
+                "compile_error",
+                "compile_error",
+                "compile_error"
+              ],
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 6
+              }
+            }
+          }
+        }
+      },
+      "stream": [
+        {
+          "request": "07737aec6be2d33a1c9f06c9e439c211a7412cdd7d7d74cae608f3a958209947",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    [
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "line",
+                  ""
+                ],
+                [
+                  6,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                [
+                  [
+                    [
+                      -1
+                    ]
+                  ],
+                  [
+                    [
+                      -2
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "173a42439239c317bb01da4dfa790e5925f662d7767b1e72eb4741a3eebda1b4",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  2,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "b2845bcd8684de6c01a7a00e8ce31a03f2d56e58a3fc687953224dbab7af4007",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "exception",
+                  "AttributeError"
+                ],
+                [
+                  3,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "AttributeError"
+              ],
+              "frames": [
+                [
+                  3,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "3bb6f0c7c1f55a7f799526d58ce380ed1f21587f8979108acc75473511f1435b",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "631d23ae398e16a177dd95bd94cd20b78d7eda1554459fb8fcb841315dd7fa00",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  4,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "9632b217392b10b729f73cb3798b057ebdc7cad067983a86805fb2a01303f5ed",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column",
+                    "q_embed": "Column"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column",
+                    "q_embed": "Column"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "request": "7a90900f44097aacde7b82c9a169c78bd7ccb8d2f36e7752bd042d63511ddf52",
+          "result": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column",
+                    "q_embed": "Column"
+                  }
+                ]
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  3,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "line",
+                  ""
+                ],
+                [
+                  5,
+                  "exception",
+                  "TypeError"
+                ],
+                [
+                  5,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "error",
+                "TypeError"
+              ],
+              "frames": [
+                [
+                  5,
+                  {
+                    "xq": "int",
+                    "xk": "int",
+                    "freqs_cis": "list",
+                    "cos": "Column",
+                    "sin": "Column",
+                    "q_embed": "Column"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
