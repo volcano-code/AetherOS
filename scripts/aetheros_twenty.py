@@ -9,27 +9,65 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from aetheros.history import compact_trial, eighteen_score, twenty, twenty_audit, twenty_score
+from aetheros.history import (
+    eighteen_score,
+    twenty,
+    twenty_audit,
+    twenty_review,
+    twenty_score,
+)
 from aetheros.history.admission import require, save_new
 from aetheros.history.admit_runner import fingerprint
 from aetheros.history.fourteen_score import same
-from aetheros.workbench import compact_agent, decision_events, grounded_revision
+from aetheros.workbench import (
+    compact_agent,
+    decision_events,
+    grounded_revision,
+    guided_agent,
+    linked_jobs,
+)
 from aetheros.workbench.local_repository import Repository
 from scripts import aetheros_nineteen as controls
 
 
-def evaluate(repo, ticket_file, output, *, compact=False):
-    return controls.evaluate(
-        repo, ticket_file, output, solver=compact_agent if compact else twenty.model
-    )
+SUPPLEMENTS = twenty_review.SUPPLEMENTS
 
 
-def compare_smoke(job, report, *, compact=False):
+def solver(compact, guided):
+    require(not (compact and guided), "choose one expression policy")
+    if guided:
+        return guided_agent
+    return compact_agent if compact else twenty.model
+
+
+def evaluate(repo, ticket_file, output, *, compact=None, guided=False):
+    if compact is None and not guided:
+        guided = linked_jobs.PREFERRED_POLICY == "guided"
+        compact = linked_jobs.PREFERRED_POLICY == "compact"
+    return controls.evaluate(repo, ticket_file, output, solver=solver(compact, guided))
+
+
+def verify_steps(summary, events):
+    """The portable timeline omits raw proposals but must match every scored action."""
+    edits = [e for e in events if e["origin"] == "model" and e["round"]]
+    steps = summary.get("steps", [])
+    require(len(steps) == len(edits), "missing edit outcome")
+    for s, e in zip(steps, edits, strict=True):
+        same(
+            [s[name] for name in ("round", "executed", "error", "failed", "regressed")],
+            [e["round"], e["executed"], e["error"], e.get("failed", 0), e.get("regressed", 0)],
+        )
+    if summary["decision"]["origin"] == "model":
+        same(steps[-1]["anchors"], [a["at"] for a in summary["anchors"]])
+
+
+def compare_smoke(job, report, *, compact=False, guided=False):
     """Separate synthetic smoke test. Neither arm contributes to development scores."""
     require(
         job.get("expression")
         and job.get("compact", False) is compact
-        and job["policy"] == (compact_agent if compact else twenty.model).VERSION
+        and job.get("guided", False) is guided
+        and job["policy"] == solver(compact, guided).VERSION
         and job["status"] == "passed"
         and report["scope"] == "public_only"
         and job["revision"] == report["revision"]
@@ -64,6 +102,7 @@ def compare_smoke(job, report, *, compact=False):
                 "changed control",
             )
     turns = events["agent"]
+    verify_steps(summary, turns)
     require(
         decisions["rules"]["location_sha256"] == d["location_sha256"]
         and len(turns) == len(d["prompts"]) == len({e["receipt"] for e in turns})
@@ -87,21 +126,69 @@ def compare_smoke(job, report, *, compact=False):
     )
 
 
-def smoke(folder, *, compact=False):
+def smoke(folder, *, compact=False, guided=False):
     from scripts import aetheros_linked_smoke as fixture
 
+    solver(compact, guided)
     folder.mkdir(mode=0o700)
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        job = fixture.exercise(root, "q8", expression=not compact, compact=compact)
+        job = fixture.exercise(
+            root, "q8", expression=not (compact or guided), compact=compact, guided=guided
+        )
         save_new(folder / "workbench.json", job)
         ticket = root / "ticket.json"
         save_new(ticket, dict(issue=fixture.ISSUE, examples=fixture.EXAMPLES))
-        result = evaluate(
-            Repository.open(root / "billing"), ticket, folder / "evaluation.json", compact=compact
+        evaluate(
+            Repository.open(root / "billing"),
+            ticket,
+            folder / "evaluation.json",
+            compact=compact,
+            guided=guided,
         )
-        compare_smoke(job, result, compact=compact)
-        return dict(scope="synthetic_only", matched=True, revision=job["revision"])
+        return observed_smoke(folder, compact, guided=guided)
+
+
+def observed_smoke(folder, compact, *, guided=False):
+    """Record an actual failure separately. A matching refusal cannot promote the policy."""
+    job = twenty.load(folder / "workbench.json")
+    report = twenty.load(folder / "evaluation.json")
+    decision = report["arms"]["agent"]
+    (attempt,) = job["attempts"]
+    same(attempt["summary"]["decision"], decision)
+    require(
+        job["revision"] == report["revision"]
+        and job["policy"] == decision["policy"]
+        and job["policy"] == solver(compact, guided).VERSION
+        and bool(job.get("compact")) == compact
+        and bool(job.get("guided")) == guided
+        and job.get("expression")
+        and report["scope"] == "public_only"
+        and report["model"] == twenty.base.MODEL.pin
+        and set(report["arms"]) == set(report["events"]) == set(twenty.prior.ARMS),
+        "smoke receipt mismatch",
+    )
+    for name, arm in report["arms"].items():
+        same(arm["counts"], decision_events.counts(report["events"][name]))
+    passed = job["status"] == "passed"
+    if passed:
+        compare_smoke(job, report, compact=compact, guided=guided)
+    else:
+        require(job["status"] in ("failed", "invalid"), "unfinished smoke")
+        verify_steps(attempt["summary"], report["events"]["agent"])
+        if job["status"] == "invalid":
+            require(not decision["patch"] and "after" not in attempt, "invalid smoke status")
+    return dict(
+        scope="synthetic_only",
+        policy=decision["policy"],
+        passed=passed,
+        matched=True,
+        status=job["status"],
+        origin=decision["origin"],
+        counts=decision["counts"],
+        patch=decision["patch"],
+        revision=job["revision"],
+    )
 
 
 def main():
@@ -122,46 +209,60 @@ def main():
         ],
     )
     parser.add_argument("repositories", nargs="*", type=Path)
-    parser.add_argument("--scope", choices=["primary", "diagnostic", "compact"], default="primary")
+    parser.add_argument(
+        "--scope",
+        choices=["primary", "diagnostic", *SUPPLEMENTS],
+        help="evaluate and smoke use the workbench default. Experiments default to primary.",
+    )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--folder", type=Path, default=twenty.EV)
     parser.add_argument("--ticket", type=Path)
     args = parser.parse_args()
+    if args.scope is None:
+        args.scope = (
+            linked_jobs.PREFERRED_POLICY
+            if args.mode in ("evaluate", "smoke") and linked_jobs.PREFERRED_POLICY in SUPPLEMENTS
+            else "primary"
+        )
     if args.scope == "diagnostic" and args.mode not in ("run", "score"):
         parser.error("diagnostic scope applies only to run and score")
-    if args.scope == "compact" and args.mode in ("check", "replay", "verify", "regression"):
+    if args.scope in SUPPLEMENTS and args.mode in ("check", "replay", "verify", "regression"):
         parser.error("this command checks all registered groups")
-    compact = args.scope == "compact"
+    compact, guided = args.scope == "compact", args.scope == "guided"
     if args.mode == "smoke":
         require(
             args.output and not args.repositories and not args.ticket,
             "provide a new output directory only",
         )
-        return smoke(args.output, compact=compact)
+        return smoke(args.output, compact=compact, guided=guided)
     if args.mode == "evaluate":
         require(
             len(args.repositories) == 1 and args.output and args.ticket,
             "provide one repository, a public --ticket and a new --output",
         )
         return evaluate(
-            Repository.open(args.repositories[0]), args.ticket, args.output, compact=compact
+            Repository.open(args.repositories[0]),
+            args.ticket,
+            args.output,
+            compact=compact,
+            guided=guided,
         )
     return asyncio.run(batch(args))
 
 
 async def batch(args):
     old = twenty.legacy()
-    compact = args.scope == "compact"
+    supplement_driver = SUPPLEMENTS.get(args.scope)
     if args.mode == "register":
         require(args.output, "choose a new registration file")
-        registration = (compact_trial if compact else twenty).register(old)
+        registration = (supplement_driver or twenty).register(old)
         save_new(args.output, registration)
         return dict(registration=fingerprint(registration))
     plan = twenty.load(twenty.EV / "plan.json")
     twenty.validate(plan, old)
-    if compact:
-        supplement = twenty.load(compact_trial.EV / "plan.json")
-        compact_trial.validate(old, supplement)
+    if supplement_driver:
+        supplement = twenty.load(supplement_driver.EV / "plan.json")
+        supplement_driver.validate(old, supplement)
     roots = {p.name.removesuffix(".git"): p for p in args.repositories}
     if args.mode != "check":
         require(
@@ -182,9 +283,9 @@ async def batch(args):
         return results
     if args.mode == "run":
         require(args.output and not args.output.exists(), "choose a new batch directory")
-        if compact:
+        if supplement_driver:
             return dict(
-                seal=await compact_trial.run(roots, old, supplement, args.folder, args.output)
+                seal=await supplement_driver.run(roots, old, supplement, args.folder, args.output)
             )
         if args.scope == "diagnostic":
             # The given-target diagnosis cannot silently replace or precede the primary run.
@@ -198,8 +299,8 @@ async def batch(args):
         require(not output.exists(), "existing grades")
         data = twenty.load(folder / "frozen.json")
         result = (
-            await compact_trial.score(roots, old, supplement, data)
-            if compact
+            await supplement_driver.score(roots, old, supplement, data)
+            if supplement_driver
             else await twenty_score.score(roots, old, plan, data, args.scope)
         )
         save_new(output, result)
@@ -209,33 +310,57 @@ async def batch(args):
         data = twenty.load(args.folder / args.scope / "frozen.json")
         report = twenty.load(args.folder / args.scope / "report.json")
         index = twenty_audit.index(roots, old)
-        if compact:
-            comparison = compact_trial.comparison(old, supplement, data, report, index)
+        if supplement_driver:
+            comparison = supplement_driver.comparison(old, supplement, data, report, index)
         else:
             same(report, twenty_score.summarize(old, plan, data, report["grades"], "primary"))
             comparison = twenty_audit.comparison(old, plan, data, report, index)
         save_new(args.output, comparison)
         return comparison["paired"]
+    twenty_review.check_files(args.folder)
     execute = args.mode == "verify"
-    if args.mode != "check":
+    replay = args.mode != "check"
+    search = twenty_audit.index(roots, old) if replay else None
+    review = twenty_review.derived(old, args.folder, observed_smoke, search)
+    same(review, twenty.load(args.folder / "review.json"))
+    require(review["preferred_policy"] == linked_jobs.PREFERRED_POLICY, "default drift")
+    if replay:
         await eighteen_score.score(roots, old.plan, old.frozen, old.report, execute=execute)
     metrics = {}
-    for scope in ("primary", "diagnostic"):
-        data = twenty.load(args.folder / scope / "frozen.json")
+    for scope in twenty_review.GROUPS:
         recorded = twenty.load(args.folder / scope / "report.json")
-        same(recorded, twenty_score.summarize(old, plan, data, recorded["grades"], scope))
-        if args.mode != "check":
-            await twenty_score.score(roots, old, plan, data, scope, recorded, execute)
+        if replay:
+            data = twenty.load(args.folder / scope / "frozen.json")
+            if scope in SUPPLEMENTS:
+                supplement = twenty.load(args.folder / scope / "plan.json")
+                await SUPPLEMENTS[scope].score(roots, old, supplement, data, recorded, execute)
+            else:
+                await twenty_score.score(roots, old, plan, data, scope, recorded, execute)
         metrics[scope] = recorded["metrics"]
-    supplement = twenty.load(compact_trial.EV / "plan.json")
-    data = twenty.load(args.folder / "compact" / "frozen.json")
-    recorded = twenty.load(args.folder / "compact" / "report.json")
-    same(recorded, compact_trial.summarize(old, supplement, data, recorded["grades"]))
-    if args.mode != "check":
-        await compact_trial.score(roots, old, supplement, data, recorded, execute)
-    metrics["compact"] = recorded["metrics"]
-    return metrics
+    if replay:
+        from aetheros.history import twenty_regression
+        from scripts.aetheros_seventeen import check, trial
+
+        results = twenty_regression.check(roots, old, check(trial, ""), execute=execute)
+        archived = twenty.load(args.folder / "regression.json")
+        if not execute:
+            for row in archived["mapping"]:
+                row.pop("public", None)
+                row.pop("hidden", None)
+        same(results, archived)
+    return dict(
+        mode=args.mode,
+        preferred_policy=review["preferred_policy"],
+        metrics=metrics,
+        funnel=review["funnel"],
+        synthetic={name: review["groups"][name]["smoke"] for name in twenty_review.PAIRED},
+        compact_gates=review["compact_decision"]["gates"],
+        gates=review["decision"]["gates"],
+    )
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), ensure_ascii=False))
+    result = main()
+    print(json.dumps(result, ensure_ascii=False))
+    if result.get("scope") == "synthetic_only" and not result["passed"]:
+        raise SystemExit(1)

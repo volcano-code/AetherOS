@@ -23,6 +23,11 @@
 .projects .source {color:#e3efff; background:#142744; padding:16px; margin:12px 0 16px; max-height:360px; overflow:auto; border-radius:6px; font-size:13px; white-space:pre; tab-size:4}
 .project-results:not(:empty) {margin-top:24px}
 .project-attempt {margin:12px 0}
+.project-edit-step {margin:12px 0; padding:2px 0 2px 12px; border-left:3px solid #93a7c4; overflow-wrap:anywhere}
+.project-edit-step[data-result=failed] {border-color:#ac581e}
+.project-edit-step[data-result=passed] {border-color:#128167}
+.project-edit-step strong {font-size:14px; font-weight:600}
+.project-edit-step p {margin:4px 0 0; color:var(--muted); font-size:14px; line-height:1.6}
 .projects details {margin-top:12px; padding:10px 0; border-top:1px solid var(--line); font-size:14px}
 .projects details summary {color:#36577e; margin-bottom:5px}
 .projects .project-row,.project-score {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,27%) minmax(0,21%); align-items:center; width:100%; text-align:left; padding:16px 8px; border:0; border-bottom:1px solid var(--line); border-radius:0; gap:16px}

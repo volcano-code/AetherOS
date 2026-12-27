@@ -1,0 +1,164 @@
+{
+  "scope": "public_only",
+  "revision": "645bf252ff599621c919141fe67663d85e9ddd64",
+  "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "events": {
+    "pure": [
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 1,
+        "error": "wrong_result",
+        "patch": "68f87a6bd809c67fa234ce170670bfcabc32133e0c3e0a325e1dbfe9a2020144",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      },
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 2,
+        "error": "wrong_result",
+        "patch": "2ab5270d76e5536e203495619099da88f7ae1ab31c26f98c88adc3fe6d6caa0c",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      }
+    ],
+    "rules": [
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 1,
+        "error": "wrong_result",
+        "patch": "68f87a6bd809c67fa234ce170670bfcabc32133e0c3e0a325e1dbfe9a2020144",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      },
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 2,
+        "error": "wrong_result",
+        "patch": "2ab5270d76e5536e203495619099da88f7ae1ab31c26f98c88adc3fe6d6caa0c",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      }
+    ],
+    "agent": [
+      {
+        "origin": "model",
+        "round": 0,
+        "stage": "diagnose",
+        "request": "41fd7c5a9e5459df99d5b9e70bddd78f08abb830b5bea05d2cdff5adcaf4b309",
+        "receipt": "7a2eafdc6c46e9bdb77c0c00914049bafb7efdca686a96078b4554f41158f7c1",
+        "usage": {
+          "prompt_tokens": 130,
+          "completion_tokens": 14,
+          "total_tokens": 144
+        },
+        "elapsed_ms": 7112,
+        "executed": false,
+        "error": null
+      },
+      {
+        "origin": "model",
+        "round": 1,
+        "stage": "edit",
+        "request": "a71c2c122da7a4d9e626011cb4df4b142ea9583262be8bd51ec48b095c65f864",
+        "receipt": "d00116c138838b3f1667177ce212816349f6a39be6d5a0f16cd30d7bd2c3b6e0",
+        "usage": {
+          "prompt_tokens": 356,
+          "completion_tokens": 19,
+          "total_tokens": 375
+        },
+        "elapsed_ms": 8529,
+        "executed": false,
+        "error": "unchanged",
+        "strategy": "return"
+      },
+      {
+        "origin": "model",
+        "round": 2,
+        "stage": "correct",
+        "request": "71633e7c474c6a24579c211e812b5df950cdb8f760d7750da74064db377ca139",
+        "receipt": "1c4e9e0b8c28561d9761a37eab47595d74be6cd4f70e2e212fb5a29a4a58f2d4",
+        "usage": {
+          "prompt_tokens": 394,
+          "completion_tokens": 19,
+          "total_tokens": 413
+        },
+        "elapsed_ms": 7985,
+        "executed": true,
+        "error": null,
+        "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+        "failed": 0,
+        "regressed": 0
+      }
+    ]
+  },
+  "arms": {
+    "pure": {
+      "policy": "R4-19",
+      "input_sha256": "739b6eb9b9027e9c4683082e4b48f46edd98c6863d170ea3e47651cd0685d3ab",
+      "location_sha256": "69a322eb26c0656789dcbbebffc38190ad19367e565b4c4efbf45fb944049dbc",
+      "tool_sha256": "a19f63ae32767d18e4167b4e5e0e62ad39a47acfd4c0136af79a5928698d85d4",
+      "prompts": [],
+      "alias_grounded": true,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [],
+      "counts": {
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 2
+      }
+    },
+    "rules": {
+      "policy": "R4-19",
+      "input_sha256": "739b6eb9b9027e9c4683082e4b48f46edd98c6863d170ea3e47651cd0685d3ab",
+      "location_sha256": "25de79f519b1470fc6d96b8c006afc4165920b03d6e4c06b697dab6f80f1b666",
+      "tool_sha256": "a19f63ae32767d18e4167b4e5e0e62ad39a47acfd4c0136af79a5928698d85d4",
+      "prompts": [],
+      "alias_grounded": true,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [],
+      "counts": {
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 2
+      }
+    },
+    "agent": {
+      "policy": "R4-20.2",
+      "input_sha256": "739b6eb9b9027e9c4683082e4b48f46edd98c6863d170ea3e47651cd0685d3ab",
+      "location_sha256": "25de79f519b1470fc6d96b8c006afc4165920b03d6e4c06b697dab6f80f1b666",
+      "tool_sha256": "e9cbe5fa6990d4c7573b742bb06ed45dce5a9470023571dc104aa8765d128a49",
+      "prompts": [
+        "b89c57502851612aa5cec22d9061231e8298abe782980ffc692c70c36a6033cb",
+        "b88785423783409414bee8ce427b3472b0444a4377c285a63e8e13fea9cdc541",
+        "397ea8b04095b22f39eb221ff9b22d06a1ba18a67a188161eb5913c1afb8e13d"
+      ],
+      "alias_grounded": true,
+      "status": "public_pass",
+      "origin": "model",
+      "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+      "errors": [
+        "unchanged"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 2,
+        "model_executions": 1,
+        "rule_executions": 0
+      }
+    }
+  }
+}

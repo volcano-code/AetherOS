@@ -79,6 +79,7 @@ class LocalJobs:
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
+                        guided_policy=linked_jobs.guided_agent.descriptor(),
                         preferred_policy=linked_jobs.PREFERRED_POLICY,
                         models=self.models, auto_models=self.auto_models, jobs=visible, busy=self.active is not None)
 
@@ -104,7 +105,7 @@ class LocalJobs:
                               for c in repo.search(issue)])
         with self.lock:
             jobs, head = self.history()
-            if action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact"):
+            if action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue = self._input(body)
@@ -124,9 +125,9 @@ class LocalJobs:
                            model=body["model"], attempts=[], round=1, status="generating")
                 if auto:
                     job.update(auto=True, examples=body["examples"])
-                    if action in ("linked", "extended", "statement", "expression", "compact"):
+                    if action in ("linked", "extended", "statement", "expression", "compact", "guided"):
                         job["linked"] = True
-                        if action == "compact":
+                        if action in ("compact", "guided"):
                             job["expression"] = True
                         if action != "linked":
                             job[action] = True

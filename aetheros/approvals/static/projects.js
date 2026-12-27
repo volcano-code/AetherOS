@@ -114,13 +114,15 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
     const mode=el("select");
+    if (data.guided_policy) mode.add(new Option("表达式填空 · 约束与纠错","guided"));
     if (data.compact_policy) mode.add(new Option("表达式填空 · 自动选择修改位置","compact"));
     if (data.expression_policy) mode.add(new Option("表达式 · 精准编辑与校验反馈","expression"));
     mode.add(new Option("长补丁 · 跨函数协同与两次纠错","extended"));
     mode.add(new Option("完整语句 · 反馈纠错与替代方案","statement"));
     mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
     mode.add(new Option("单函数 · 关键词检索","auto"));
-    if (data.compact_policy && data.preferred_policy==="compact") mode.value="compact";
+    if (data.guided_policy && data.preferred_policy==="guided") mode.value="guided";
+    else if (data.compact_policy && data.preferred_policy==="compact") mode.value="compact";
     else if (data.expression_policy) mode.value="expression";
     else if (data.statement_policy) mode.value="statement";
     examples.rows=3;
@@ -142,8 +144,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       meta.textContent=r.files+" 个 Python 文件 · "+r.functions+" 个函数 · "+
         (r.tests ? r.tests+" 个测试文件（"+r.framework+"）" : "未找到 tests/test_*.py");
       auto.disabled=!model.value||data.busy;
-      const extended=["extended","statement","expression","compact"].includes(mode.value);
-      const active={compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
+      const extended=["extended","statement","expression","compact","guided"].includes(mode.value);
+      const active={guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
       const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       budget.textContent=model.value ? limits : "本机暂不可推理，可先定位函数";
@@ -156,6 +158,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
       if (mode.value==="statement") guide.append(el("h3","","完整语句修复"),el("p","","按原始语句边界替换。若补丁失败，下一轮会排除已尝试的策略，并参考失败和回归样例。"));
       if (mode.value==="expression") guide.append(el("h3","","表达式修复"),el("p","","可修改条件、返回值、参数、字典值和下标。系统保留其余源码，检查作用域和调用签名，并把拒绝原因或失败样例交给下一轮。"));
+      if (mode.value==="guided") guide.append(el("h3","","带约束的表达式填空"),el("p","","系统选定一至两处位置，说明原有条件、值类型和参数限制。模型填写表达式。修改失败时，下一轮会收到具体原因和失败样例。"));
       if (mode.value==="compact") guide.append(el("h3","","表达式填空"),el("p","","系统根据问题和样例选定一至两处位置。模型只填写替换内容。每轮核对作用域、参数和原有调用，失败时反馈错误和样例差异。"));
     }
     mode.onchange=repo.onchange=model.onchange=issue.oninput=update;
@@ -220,7 +223,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
       const part=box("project-attempt");
@@ -253,15 +256,33 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         const tools={compare_paths:"比较执行路径",inspect_callee:"检查调用关系",inspect_exception:"检查异常栈",inspect_branch:"检查分支"};
         if (s.tool) part.append(el("p","",tools[s.tool]+
           (s.lines.length?" · 可疑行 "+s.lines.join("、"):" · 仅静态检查")));
-        for (const t of s.trials) part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · "+(t.functions?t.functions.join(" + "):"L"+t.line)+
+        for (const step of s.steps||[]) {
+          const anchors=step.anchors.length?step.anchors.join(" + "):"未选定位置";
+          const outcome=step.executed?(step.error?"已执行":"公开样例通过"):(step.error?"未执行":"仅静态校验");
+          const record=el("div","project-edit-step");
+          record.dataset.result=!step.executed?"static":step.error?"failed":"passed";
+          record.append(el("strong","","编辑 "+step.round+" · "+anchors+" · "+outcome));
+          const details=[];
+          const revision=s.revisions?.[step.round-1];
+          if (step.error && revision && roles[revision.strategy]) details.push(roles[revision.strategy]);
+          if (step.normalized) details.push("已规范化表达式");
+          if (step.error) details.push(errors[step.error]||step.error);
+          if (step.repeated) details.push("重复失败");
+          if (step.failed) details.push("失败 "+step.failed+" 项，新增失败 "+step.regressed+" 项");
+          const hint=corrections[step.error];
+          if (hint) details.push(hint);
+          if (details.length) record.append(el("p","",details.join(" · ")));
+          part.append(record);
+        }
+        for (const t of s.trials) if (!s.steps?.length||t.origin!=="model") part.append(el("p","", (t.origin==="model"?"模型":"规则")+" · "+(t.functions?t.functions.join(" + "):"L"+t.line)+
           (s.status==="unverified"?" · 未提供样例，仅静态校验":t.failures?" · "+t.failures+" 个样例失败":" · 公开样例通过")));
-        if (s.revisions?.length) {
+        if (!s.steps?.length && s.revisions?.length) {
           for (const r of s.revisions) {
             const hint=j.expression && corrections[r.error];
             part.append(el("p","",(roles[r.strategy]||r.strategy)+" · "+(errors[r.error]||r.error)+(r.repeated?" · 重复失败":"")+
               (r.failed?" · 失败 "+r.failed+" 项，新增失败 "+r.regressed+" 项":"")+(hint?" · "+hint:"")));
           }
-        } else if (s.errors.length) part.append(fold("排除的假设",el("p","",s.errors.map(e=>errors[e]||e).join("、"))));
+        } else if (!s.steps?.length && s.errors.length) part.append(fold("排除的假设",el("p","",s.errors.map(e=>errors[e]||e).join("、"))));
       }
       if (a.error) part.append(el("p","error",(errors[a.error]||"未通过校验")+" · "+a.error));
       if (a.diff) part.append(diff(a.diff,false));

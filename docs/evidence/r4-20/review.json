@@ -1,0 +1,667 @@
+{
+  "scope": "fixed_development_only",
+  "groups": {
+    "primary": {
+      "checked_tasks": [
+        "E05",
+        "E07",
+        "E09"
+      ],
+      "checked_inputs": 29,
+      "independent_mismatches": {
+        "E07": 2
+      },
+      "by_repo": {
+        "CLIP": {
+          "tasks": 1,
+          "located": 1,
+          "executed": 1,
+          "public": 0,
+          "passed": 0,
+          "direct": 0,
+          "rules": 0
+        },
+        "academic-research-skills": {
+          "tasks": 2,
+          "located": 1,
+          "executed": 1,
+          "public": 0,
+          "passed": 0,
+          "direct": 0,
+          "rules": 0
+        },
+        "AutoResearchClaw": {
+          "tasks": 3,
+          "located": 3,
+          "executed": 1,
+          "public": 1,
+          "passed": 1,
+          "direct": 1,
+          "rules": 0
+        },
+        "ComfyUI": {
+          "tasks": 6,
+          "located": 5,
+          "executed": 1,
+          "public": 2,
+          "passed": 1,
+          "direct": 0,
+          "rules": 1
+        }
+      },
+      "feedback": {
+        "retried_after_execution": [
+          "E01",
+          "E03",
+          "E07"
+        ],
+        "executed_again": [
+          "E01",
+          "E03"
+        ],
+        "model_recovered_after_rejection": [
+          "E05"
+        ],
+        "model_recovered_after_execution": [],
+        "rule_after_failed_execution": []
+      },
+      "located_only": {
+        "tasks": 10,
+        "edits": 29,
+        "executions": 6,
+        "clean": 2,
+        "passed": 2,
+        "refused": {
+          "duplicate_ast": 2,
+          "compile_error": 16,
+          "new_call": 1,
+          "signature_mismatch": 3,
+          "unchanged": 1
+        }
+      },
+      "paired_with_rules": {
+        "agent_only": [
+          "E05"
+        ],
+        "rules_only": [],
+        "both": [
+          "E09"
+        ],
+        "neither": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E06",
+          "E07",
+          "E08",
+          "E10",
+          "E11",
+          "E12"
+        ]
+      },
+      "coverage": {
+        "tasks": 12,
+        "model": 4,
+        "public": 3,
+        "passed": 2
+      },
+      "smoke": {
+        "scope": "synthetic_only",
+        "policy": "R4-20",
+        "passed": false,
+        "matched": true,
+        "status": "invalid",
+        "origin": null,
+        "counts": {
+          "diagnostics": 1,
+          "edits": 3,
+          "model_executions": 0,
+          "rule_executions": 2
+        },
+        "patch": null,
+        "revision": "ab29259c283fc0b21a635f318e0fdb954771a531"
+      }
+    },
+    "diagnostic": {
+      "scope": "given_location_only",
+      "tasks": [
+        "E02",
+        "E08"
+      ],
+      "qualified_for_paired_credit": false,
+      "metrics": {
+        "independent": {
+          "pure": 0,
+          "rules": 0,
+          "agent": 0
+        },
+        "public": {
+          "pure": 0,
+          "rules": 0,
+          "agent": 0
+        },
+        "executions": {
+          "pure": 6,
+          "rules": 6,
+          "agent": 6
+        },
+        "located": {
+          "pure": 2,
+          "rules": 2,
+          "agent": 2
+        },
+        "diagnostics": 2,
+        "edits": 6,
+        "model_executions": 0,
+        "rule_executions": 6,
+        "tasks": 2,
+        "calls": 8,
+        "tokens": 5430,
+        "input_tokens": 5196,
+        "output_tokens": 234,
+        "model_ms": 129358,
+        "before_execution": 6,
+        "edit_errors": {
+          "compile_error": 6
+        },
+        "delta_pp": 0.0,
+        "model_tasks": [],
+        "failed_execution_tasks": [],
+        "direct": [],
+        "fallback": [],
+        "recovered": [],
+        "execution_pct": 0.0,
+        "pass_pct": 0.0,
+        "not_executed": {
+          "compile_error": 6
+        }
+      }
+    },
+    "compact": {
+      "checked_tasks": [
+        "E05",
+        "E07",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "checked_inputs": 45,
+      "independent_mismatches": {
+        "E07": 2
+      },
+      "by_repo": {
+        "CLIP": {
+          "tasks": 1,
+          "located": 1,
+          "executed": 1,
+          "public": 0,
+          "passed": 0,
+          "direct": 0,
+          "rules": 0
+        },
+        "academic-research-skills": {
+          "tasks": 2,
+          "located": 1,
+          "executed": 1,
+          "public": 0,
+          "passed": 0,
+          "direct": 0,
+          "rules": 0
+        },
+        "AutoResearchClaw": {
+          "tasks": 3,
+          "located": 3,
+          "executed": 2,
+          "public": 1,
+          "passed": 1,
+          "direct": 1,
+          "rules": 0
+        },
+        "ComfyUI": {
+          "tasks": 6,
+          "located": 5,
+          "executed": 4,
+          "public": 4,
+          "passed": 3,
+          "direct": 3,
+          "rules": 1
+        }
+      },
+      "feedback": {
+        "retried_after_execution": [
+          "E01",
+          "E03",
+          "E07"
+        ],
+        "executed_again": [
+          "E03",
+          "E07"
+        ],
+        "model_recovered_after_rejection": [],
+        "model_recovered_after_execution": [],
+        "rule_after_failed_execution": []
+      },
+      "located_only": {
+        "tasks": 10,
+        "edits": 22,
+        "executions": 10,
+        "clean": 8,
+        "passed": 4,
+        "refused": {
+          "duplicate_ast": 3,
+          "unknown_name": 1,
+          "protected_effect": 4,
+          "compile_error": 1,
+          "signature_mismatch": 3
+        }
+      },
+      "paired_with_rules": {
+        "agent_only": [
+          "E05",
+          "E11",
+          "E12"
+        ],
+        "rules_only": [],
+        "both": [
+          "E09"
+        ],
+        "neither": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E06",
+          "E07",
+          "E08",
+          "E10"
+        ]
+      },
+      "coverage": {
+        "tasks": 12,
+        "model": 8,
+        "public": 5,
+        "passed": 4
+      },
+      "smoke": {
+        "scope": "synthetic_only",
+        "policy": "R4-20.1",
+        "passed": true,
+        "matched": true,
+        "status": "passed",
+        "origin": "model",
+        "counts": {
+          "diagnostics": 1,
+          "edits": 3,
+          "model_executions": 1,
+          "rule_executions": 0
+        },
+        "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+        "revision": "c68b9a30c876dca2cfa123880449bcba9542a0e0"
+      }
+    },
+    "guided": {
+      "checked_tasks": [
+        "E04",
+        "E05",
+        "E07",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "checked_inputs": 52,
+      "independent_mismatches": {
+        "E07": 2
+      },
+      "by_repo": {
+        "CLIP": {
+          "tasks": 1,
+          "located": 1,
+          "executed": 1,
+          "public": 0,
+          "passed": 0,
+          "direct": 0,
+          "rules": 0
+        },
+        "academic-research-skills": {
+          "tasks": 2,
+          "located": 1,
+          "executed": 2,
+          "public": 0,
+          "passed": 0,
+          "direct": 0,
+          "rules": 0
+        },
+        "AutoResearchClaw": {
+          "tasks": 3,
+          "located": 3,
+          "executed": 3,
+          "public": 2,
+          "passed": 2,
+          "direct": 2,
+          "rules": 0
+        },
+        "ComfyUI": {
+          "tasks": 6,
+          "located": 5,
+          "executed": 4,
+          "public": 4,
+          "passed": 3,
+          "direct": 3,
+          "rules": 1
+        }
+      },
+      "feedback": {
+        "retried_after_execution": [
+          "E01",
+          "E03",
+          "E06",
+          "E07"
+        ],
+        "executed_again": [
+          "E06"
+        ],
+        "model_recovered_after_rejection": [],
+        "model_recovered_after_execution": [],
+        "rule_after_failed_execution": []
+      },
+      "located_only": {
+        "tasks": 10,
+        "edits": 20,
+        "executions": 11,
+        "clean": 10,
+        "passed": 5,
+        "refused": {
+          "duplicate_ast": 3,
+          "compile_error": 1,
+          "unchanged": 2,
+          "signature_mismatch": 3
+        }
+      },
+      "paired_with_rules": {
+        "agent_only": [
+          "E04",
+          "E05",
+          "E11",
+          "E12"
+        ],
+        "rules_only": [],
+        "both": [
+          "E09"
+        ],
+        "neither": [
+          "E01",
+          "E02",
+          "E03",
+          "E06",
+          "E07",
+          "E08",
+          "E10"
+        ]
+      },
+      "coverage": {
+        "tasks": 12,
+        "model": 10,
+        "public": 6,
+        "passed": 5
+      },
+      "smoke": {
+        "scope": "synthetic_only",
+        "policy": "R4-20.2",
+        "passed": true,
+        "matched": true,
+        "status": "passed",
+        "origin": "model",
+        "counts": {
+          "diagnostics": 1,
+          "edits": 2,
+          "model_executions": 1,
+          "rule_executions": 0
+        },
+        "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+        "revision": "645bf252ff599621c919141fe67663d85e9ddd64"
+      }
+    }
+  },
+  "funnel": {
+    "baseline": {
+      "edits": {
+        "requested": 31,
+        "not_executed": 26,
+        "incomplete": 0,
+        "exceptional": 1,
+        "wrong_value": 3,
+        "public_pass": 1
+      },
+      "tasks": {
+        "model_executed": 4,
+        "model_clean": 3,
+        "model_public": 1,
+        "system_public": 3,
+        "model_independent": 1,
+        "rule_independent": 1,
+        "system_independent": 2
+      },
+      "not_executed": {
+        "compile_error": 7,
+        "overlapping_edits": 4,
+        "unsafe_lookup": 4,
+        "output_truncated": 2,
+        "duplicate_ast": 3,
+        "unbound_local": 1,
+        "unknown_name": 3,
+        "unchanged": 1,
+        "new_call": 1
+      },
+      "without_model": [
+        "E08"
+      ],
+      "incomplete": []
+    },
+    "primary": {
+      "edits": {
+        "requested": 32,
+        "not_executed": 26,
+        "incomplete": 0,
+        "exceptional": 4,
+        "wrong_value": 1,
+        "public_pass": 1
+      },
+      "tasks": {
+        "model_executed": 4,
+        "model_clean": 2,
+        "model_public": 1,
+        "system_public": 3,
+        "model_independent": 1,
+        "rule_independent": 1,
+        "system_independent": 2
+      },
+      "not_executed": {
+        "duplicate_ast": 2,
+        "compile_error": 19,
+        "new_call": 1,
+        "signature_mismatch": 3,
+        "unchanged": 1
+      },
+      "without_model": [
+        "E08"
+      ],
+      "incomplete": []
+    },
+    "compact": {
+      "edits": {
+        "requested": 25,
+        "not_executed": 15,
+        "incomplete": 1,
+        "exceptional": 1,
+        "wrong_value": 4,
+        "public_pass": 4
+      },
+      "tasks": {
+        "model_executed": 8,
+        "model_clean": 6,
+        "model_public": 4,
+        "system_public": 5,
+        "model_independent": 4,
+        "rule_independent": 0,
+        "system_independent": 4
+      },
+      "not_executed": {
+        "duplicate_ast": 3,
+        "unknown_name": 1,
+        "compile_error": 4,
+        "protected_effect": 4,
+        "signature_mismatch": 3
+      },
+      "without_model": [
+        "E08"
+      ],
+      "incomplete": [
+        "E06"
+      ]
+    },
+    "guided": {
+      "edits": {
+        "requested": 23,
+        "not_executed": 10,
+        "incomplete": 1,
+        "exceptional": 1,
+        "wrong_value": 6,
+        "public_pass": 5
+      },
+      "tasks": {
+        "model_executed": 10,
+        "model_clean": 9,
+        "model_public": 5,
+        "system_public": 6,
+        "model_independent": 5,
+        "rule_independent": 0,
+        "system_independent": 5
+      },
+      "not_executed": {
+        "duplicate_ast": 4,
+        "compile_error": 1,
+        "unchanged": 2,
+        "signature_mismatch": 3
+      },
+      "without_model": [
+        "E08"
+      ],
+      "incomplete": [
+        "E02"
+      ]
+    }
+  },
+  "compact_decision": {
+    "gates": {
+      "majority_executable": false,
+      "seven_tasks": true,
+      "no_regression": true,
+      "more_repairs": true,
+      "at_least_primary": true,
+      "clean_rate": true,
+      "paired_smoke": true
+    },
+    "promote": false,
+    "against_primary": {
+      "retained": [
+        "E05",
+        "E09"
+      ],
+      "gains": [
+        "E11",
+        "E12"
+      ],
+      "losses": [],
+      "neither": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "E07",
+        "E08",
+        "E10"
+      ],
+      "execution_delta_pp": 21.25,
+      "success_delta_pp": 16.67,
+      "goals": {
+        "majority_executable": false,
+        "seven_tasks": true,
+        "no_regression": true
+      }
+    }
+  },
+  "decision": {
+    "gates": {
+      "majority_executable": true,
+      "seven_tasks": true,
+      "no_regression": true,
+      "more_repairs": true,
+      "at_least_primary": true,
+      "clean_rate": true,
+      "paired_smoke": true,
+      "retained_compact": true,
+      "at_least_compact": true,
+      "clean_vs_compact": true
+    },
+    "promote": true,
+    "against_primary": {
+      "retained": [
+        "E05",
+        "E09"
+      ],
+      "gains": [
+        "E04",
+        "E11",
+        "E12"
+      ],
+      "losses": [],
+      "neither": [
+        "E01",
+        "E02",
+        "E03",
+        "E06",
+        "E07",
+        "E08",
+        "E10"
+      ],
+      "execution_delta_pp": 37.77,
+      "success_delta_pp": 25.0,
+      "goals": {
+        "majority_executable": true,
+        "seven_tasks": true,
+        "no_regression": true
+      }
+    },
+    "against_compact": {
+      "retained": [
+        "E05",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "gains": [
+        "E04"
+      ],
+      "losses": [],
+      "neither": [
+        "E01",
+        "E02",
+        "E03",
+        "E06",
+        "E07",
+        "E08",
+        "E10"
+      ],
+      "execution_delta_pp": 16.52,
+      "success_delta_pp": 8.33,
+      "goals": {
+        "majority_executable": true,
+        "seven_tasks": true,
+        "no_regression": true
+      }
+    }
+  },
+  "preferred_policy": "guided"
+}

@@ -33,7 +33,7 @@ def setUpModule():
     addModuleCleanup(guard.stop)
 
 
-def paired(compact=False):
+def paired(compact=False, *, guided=False):
     repo = fixtures.snapshot(fixtures.FILES)
     job = dict(
         id="0" * 32,
@@ -50,8 +50,8 @@ def paired(compact=False):
         repo=repo.key,
     )
     replies = [prior.DIAG, proposal(("A1", "amount + fee(amount)")), BOTH]
-    if compact:
-        job["compact"] = True
+    if compact or guided:
+        job["guided" if guided else "compact"] = True
         replies = [
             prior.DIAG,
             dict(expression="return amount + cost(amount)", second="return amount * 3"),
@@ -158,10 +158,41 @@ class Review(TestCase):
         with self.assertRaises(ApprovalError):
             linked_jobs.candidate(self.repo, job)
 
+    def test_edit_timeline_distinguishes_refusal_wrong_result_and_recovery(self):
+        _, job = self.submit(
+            [
+                prior.DIAG,
+                dict(expression="private_guess"),
+                dict(expression="extra - current"),
+                dict(expression="return current + extra"),
+            ],
+            "compact",
+        )
+        timeline = public(job)["attempts"][0]["summary"]["steps"]
+        self.assertEqual([s["round"] for s in timeline], [1, 2, 3])
+        self.assertEqual([s["error"] for s in timeline], ["unknown_name", "wrong_result", None])
+        self.assertEqual([s["executed"] for s in timeline], [False, True, True])
+        self.assertEqual([s["normalized"] for s in timeline], [False, False, True])
+        self.assertEqual([s["anchors"] for s in timeline], [["A1"]] * 3)
+        self.assertEqual(timeline[1]["failed"], 1)
+        for private in (
+            "private_guess",
+            "extra - current",
+            "actual",
+            "expected",
+            "proof",
+            "request",
+            "response",
+        ):
+            self.assertNotIn(private, str(timeline))
+        job["attempts"][0]["summary"]["steps"][0]["executed"] = True
+        with self.assertRaises(ApprovalError):
+            linked_jobs.candidate(self.repo, job)
+
     def test_compact_approval_requires_the_original_mode_and_normalized_expression(self):
         state = self.send()
         self.assertEqual(state["compact_policy"], compact_agent.descriptor())
-        self.assertIn(state["preferred_policy"], ("expression", "compact"))
+        self.assertIn(state["preferred_policy"], ("expression", "compact", "guided"))
         review, job = self.submit(
             [prior.DIAG, dict(expression="return current + extra")], "compact"
         )
@@ -183,8 +214,47 @@ class Review(TestCase):
             self.assertEqual(runner.call_count, 2)
             self.assertEqual((self.path / "stock.py").read_text(), "uncommitted\n")
 
+    def test_guided_policy_approval_and_restart(self):
+        state = self.send()
+        self.assertEqual(state["guided_policy"]["version"], "R4-20.2")
+        review, job = self.submit([prior.DIAG, dict(expression="current + extra")], "guided")
+        self.assertTrue(job["guided"] and job["expression"] and job["linked"])
+        self.assertNotIn("compact", job)
+        self.assertEqual(job["policy"], state["guided_policy"]["version"])
+        self.service = self.app.projects = LocalJobs(self.queue, [self.path])
+        with mock.patch.object(
+            local_execution, "run_tests", side_effect=[projects.result(1), projects.result()]
+        ) as run:
+            self.send(dict(review, action="test"))
+            self.wait("passed")
+            self.assertEqual(run.call_count, 2)
+            self.assertEqual((self.path / "stock.py").read_text(), "uncommitted\n")
+
 
 class Parity(TestCase):
+    def test_evaluation_follows_workbench_default_with_an_explicit_primary_override(self):
+        for selected in ("expression", "compact", "guided"):
+            repo, job, replies, prompts = paired(selected == "compact", guided=selected == "guided")
+            with (
+                TemporaryDirectory() as tmp,
+                prior.offline(replies) as observed,
+                mock.patch.object(linked_jobs, "PREFERRED_POLICY", selected),
+            ):
+                path = Path(tmp) / "public.json"
+                path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
+                events = cli.evaluate(repo, path, Path(tmp) / "result.json")
+                self.assertEqual(observed, prompts)
+                self.assertEqual(events["arms"]["agent"]["policy"], job["policy"])
+            with (
+                TemporaryDirectory() as tmp,
+                prior.offline(paired(False)[2]),
+                mock.patch.object(linked_jobs, "PREFERRED_POLICY", selected),
+            ):
+                path = Path(tmp) / "public.json"
+                path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
+                events = cli.evaluate(repo, path, Path(tmp) / "primary.json", compact=False)
+                self.assertEqual(events["arms"]["agent"]["policy"], "R4-20")
+
     def test_short_form_replays_the_same_decision_and_smoke_never_swaps_groups(self):
         repo, job, replies, prompts = paired(compact=True)
         self.assertEqual(job["policy"], compact_agent.VERSION)
@@ -219,7 +289,7 @@ class Parity(TestCase):
             path = Path(tmp) / "task.json"
             path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
             output = Path(tmp) / "events.json"
-            result = cli.evaluate(repo, path, output)
+            result = cli.evaluate(repo, path, output, compact=False)
             self.assertEqual(result, json.loads(output.read_bytes()))
             self.assertEqual(prompts, cli_prompts)
             self.assertEqual(result["arms"]["agent"], job["attempts"][0]["summary"]["decision"])
@@ -267,6 +337,8 @@ class ProjectMenu(TestCase):
                     (390, "expression"),
                     (390, "compact"),
                     (1440, "compact"),
+                    (390, "guided"),
+                    (1440, "guided"),
                     (1440, None),
                 ):
                     page = browser.new_page(offline=True, viewport=dict(width=width, height=920))
@@ -291,6 +363,7 @@ class ProjectMenu(TestCase):
                        if(preferred){
                            data.preferred_policy=preferred;
                            data.compact_policy={...policy,version:"R4-20.1"};
+                           data.guided_policy={...policy,version:"R4-20.2"};
                        }
                        render(document.querySelector("main"),data,
                           {el,fold:(_,node)=>node,diff:s=>el("pre","",s),request:async body=>{
@@ -304,6 +377,9 @@ class ProjectMenu(TestCase):
                     self.assertEqual(mode.input_value(), preferred or "expression")
                     if preferred:
                         self.assertEqual(mode.locator('option[value="compact"]').count(), 1)
+                        mode.select_option("guided")
+                        self.assertIn("R4-20.2", page.locator("main").inner_text())
+                        self.assertIn("约束", page.locator("main").inner_text())
                         mode.select_option("compact")
                         self.assertIn("R4-20.1", page.locator("main").inner_text())
                         self.assertIn("填空", page.locator("main").inner_text())
@@ -327,6 +403,8 @@ class ProjectMenu(TestCase):
                         "表达式修复记录",
                         "R4-20 · 诊断 1 次 · 编辑 2 次",
                         "模型补丁执行 1 次",
+                        "编辑 1 · A1 · 未执行",
+                        "编辑 2 · A1 + B1 · 公开样例通过",
                         "A1",
                         "B1",
                         "返回值",
@@ -346,12 +424,48 @@ class ProjectMenu(TestCase):
 
 
 class SmokeEvidence(TestCase):
+    def test_guided_decision_and_proof_cannot_be_relabelled_as_a_compact_edit(self):
+        repo, job, replies, _ = paired(guided=True)
+        self.assertEqual(job["policy"], "R4-20.2")
+        linked_jobs.rebuild(repo, job)
+        for modified in (
+            dict(job, compact=True),
+            dict(job, guided=False),
+            dict(job, expression=False),
+        ):
+            with self.assertRaises(ApprovalError):
+                linked_jobs.rebuild(repo, modified)
+        with TemporaryDirectory() as tmp, prior.offline(replies):
+            path = Path(tmp) / "public.json"
+            path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
+            result = cli.evaluate(repo, path, Path(tmp) / "evaluation.json", guided=True)
+        self.assertEqual(result["arms"]["agent"], job["attempts"][0]["summary"]["decision"])
+
+    def test_a_matching_refusal_is_not_a_successful_smoke(self):
+        repo, job, _, _ = paired(compact=True)
+        replies = [prior.DIAG, None, None, None]
+        job.update(attempts=[], status="generating", examples=json.dumps(prior.INVOICE))
+        with prior.offline(replies):
+            linked_jobs.generate(job, repo, (eighteen.MODEL, None))
+        self.assertEqual(job["status"], "invalid")
+        with TemporaryDirectory() as tmp, prior.offline(replies):
+            path = Path(tmp) / "public.json"
+            path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
+            cli.evaluate(repo, path, Path(tmp) / "evaluation.json", compact=True)
+            (Path(tmp) / "workbench.json").write_text(json.dumps(public(job)))
+            evidence = cli.observed_smoke(Path(tmp), True)
+            self.assertTrue(evidence["matched"])
+            self.assertFalse(evidence["passed"])
+            self.assertIsNone(evidence["patch"])
+            with self.assertRaises(ValueError):
+                cli.observed_smoke(Path(tmp), False)
+
     def test_observed_cli_patch_matches_approved_two_file_job_not_just_counts(self):
         repo, job, replies, _ = paired()
         with TemporaryDirectory() as tmp, prior.offline(replies):
             path = Path(tmp) / "public.json"
             path.write_text(json.dumps(dict(issue=job["issue"], examples=prior.INVOICE)))
-            events = cli.evaluate(repo, path, Path(tmp) / "new.json")
+            events = cli.evaluate(repo, path, Path(tmp) / "new.json", compact=False)
         job = public(job)
         job["status"] = "passed"
         attempt = job["attempts"][0]
@@ -363,7 +477,17 @@ class SmokeEvidence(TestCase):
             modules={"fees.py": "a" * 64, "orders.py": "b" * 64},
         )
         cli.compare_smoke(job, events)
-        for kind in ("diff", "decision", "event", "tests", "scope", "policy", "role"):
+        for kind in (
+            "diff",
+            "decision",
+            "event",
+            "tests",
+            "scope",
+            "policy",
+            "role",
+            "steps",
+            "outcome",
+        ):
             a, b = deepcopy(job), deepcopy(events)
             review = a["attempts"][0]
             if kind == "diff":
@@ -378,6 +502,10 @@ class SmokeEvidence(TestCase):
                 b["scope"] = "benchmark"
             elif kind == "role":
                 review["summary"]["anchors"].pop()
+            elif kind == "steps":
+                review["summary"]["steps"].pop()
+            elif kind == "outcome":
+                review["summary"]["steps"][0]["executed"] = True
             else:
                 b["arms"]["pure"]["policy"] = "invalid"
             with self.subTest(kind=kind), self.assertRaises(ValueError):

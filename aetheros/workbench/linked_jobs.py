@@ -2,6 +2,7 @@
 
 import asyncio
 from dataclasses import replace
+import re
 
 from aetheros.approvals import ApprovalError
 from aetheros.history.snapshot import digest
@@ -14,6 +15,7 @@ from . import (
     expression_agent,
     expression_edit,
     grounded_revision,
+    guided_agent,
     linked_agent,
     long_agent,
     long_edit,
@@ -23,11 +25,46 @@ from . import local_execution as engine
 from .local_repository import fingerprint
 
 
-PREFERRED_POLICY = "expression"
+PREFERRED_POLICY = "guided"
 
 
 def expression_policy(job):
+    if job.get("guided"):
+        if job.get("compact") or not job.get("expression"):
+            raise ApprovalError("project_candidate_changed", 409)
+        return guided_agent
     return compact_agent if job.get("compact") else expression_agent
+
+
+def edit_steps(audit):
+    """Release the ordered edit outcomes without exporting examples, raw answers or tool data."""
+    corrections = [r for r in audit["rejected"] if "strategy" in r]
+    focus = audit.get("focus", [])
+    steps = []
+    for event in audit["events"]:
+        if event["origin"] != "model" or not event["round"]:
+            continue
+        i = event["round"] - 1
+        rejected = corrections[i] if i < len(corrections) else {}
+        detail = focus[i] if i < len(focus) else rejected
+        if not rejected:
+            chosen = audit["attempts"][audit["selected"]]
+            anchors = [e["at"] for e in chosen["edits"]]
+        else:
+            anchors = detail.get("anchors", [])
+        steps.append(
+            dict(
+                round=event["round"],
+                anchors=[k for k in anchors if re.fullmatch(r"[AB][1-9][0-9]{0,5}", k)],
+                normalized=detail.get("normalized", False),
+                executed=event["executed"],
+                error=event["error"],
+                failed=event.get("failed", 0),
+                regressed=event.get("regressed", 0),
+                repeated=rejected.get("repeated", False),
+            )
+        )
+    return steps
 
 
 def binding(repo, job, modules, patch):
@@ -78,7 +115,7 @@ def renderer(job):
 def rebuild(repo, job):
     """Re-parse the approval snapshot. A missing expression plan is never a rule patch."""
     last = job["attempts"][-1]
-    if job.get("compact") and not job.get("expression"):
+    if (job.get("guided") or job.get("compact")) and not job.get("expression"):
         raise ApprovalError("project_candidate_changed", 409)
     if not job.get("expression"):
         return renderer(job).render(repo, job["sites"], last["code"])
@@ -91,7 +128,7 @@ def rebuild(repo, job):
     if decision["origin"] == "grammar" and "edits" not in last:
         modules, diff = statement_edit.render(repo, job["sites"], last["code"])
     elif decision["origin"] == "model" and last.get("edits"):
-        editor = compact_edit if job.get("compact") else expression_edit
+        editor = compact_edit if job.get("compact") or job.get("guided") else expression_edit
         changes, modules, diff = editor.apply(repo, job["sites"], last["edits"])
         if changes != last["code"]:
             raise ApprovalError("project_candidate_changed", 409)
@@ -151,6 +188,8 @@ def generate(job, repo, profile):
     if job.get("statement") or job.get("expression"):
         if "decision" in audit:
             summary["decision"] = audit["decision"]
+        if job.get("expression"):
+            summary["steps"] = edit_steps(audit)
         summary["alias_grounded"] = audit.get("alias_grounded", False)
         summary["revisions"] = [
             dict(
