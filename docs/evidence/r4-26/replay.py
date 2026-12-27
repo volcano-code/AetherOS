@@ -150,8 +150,8 @@ def recount(data):
 
 def main():
     root = Path(__file__).resolve().parent
+    check(all(not (root / k).is_symlink() for k in (*ASSETS, "manifest.json")))
     manifest = json.loads((root / "manifest.json").read_bytes())
-    check(all(not (root / k).is_symlink() for k in ASSETS))
     files = {k: (root / k).read_bytes() for k in ASSETS}
     integrity(manifest, files)
     print(

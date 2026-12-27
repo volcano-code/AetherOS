@@ -47,3 +47,38 @@ class Portable(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 rc.replay.integrity(manifest, bad)
+
+    def test_archive_is_bound_to_checkout_even_when_inner_manifest_is_rebuilt(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+        from scripts import aetheros_candidate as rc
+
+        files = {name: b"{}" for name in rc.replay.ASSETS}
+
+        def pack(entries, *, link=False, commit="a" * 40):
+            stream = BytesIO()
+            with ZipFile(stream, "w") as archive:
+                data = {**entries, "manifest.json": rc.encode(rc.manifest(commit, entries))}
+                for name, value in data.items():
+                    item = ZipInfo(name, (2026, 12, 27, 0, 0, 0))
+                    item.create_system = 3
+                    item.external_attr = (
+                        0o120777 if link and name == "index.html" else 0o100644
+                    ) << 16
+                    archive.writestr(item, value, compress_type=ZIP_DEFLATED)
+            return stream
+
+        def verify(stream):
+            return rc.check_archive(stream, expected_files=files, expected_source="a" * 40)
+
+        with patch.object(rc.replay, "recount", return_value={}):
+            self.assertEqual(verify(pack(files)), {"source": "a" * 40})
+            for bad in [
+                pack(dict(files, **{"index.html": b"replaced"})),
+                pack(files, link=True),
+                pack(files, commit="f" * 40),
+                pack(dict(files, **{"../extra": b"extra"})),
+            ]:
+                with self.assertRaises(ValueError):
+                    verify(bad)

@@ -105,16 +105,34 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT).decode().strip()
 
 
-def check_archive(path):
+def check_archive(path, *, expected_files=None, expected_source=None):
+    """Compare the payload to this checkout, independently of the enclosed manifest."""
+    if expected_files is None:
+        from aetheros.history.closeout import collect
+
+        expected_files = assets(collect())
     with ZipFile(path) as archive:
         require(
             sorted(archive.namelist()) == sorted([*replay.ASSETS, "manifest.json"])
-            and sum(i.file_size for i in archive.infolist()) <= 4 * 1024**2,
+            and sum(i.file_size for i in archive.infolist()) <= 4 * 1024**2
+            and all(
+                i.create_system == 3
+                and (i.external_attr >> 16) == 0o100644
+                and i.compress_type == ZIP_DEFLATED
+                and not i.flag_bits & 1
+                for i in archive.infolist()
+            ),
             "unexpected archive",
         )
-        info = json.loads(archive.read("manifest.json"))
+        body = archive.read("manifest.json")
+        info = json.loads(body)
         files = {name: archive.read(name) for name in replay.ASSETS}
     replay.integrity(info, files)
+    source = info["source"] if expected_source is None else expected_source
+    require(
+        body == encode(manifest(source, expected_files)) and files == expected_files,
+        "archive differs from expected source",
+    )
     data = json.loads(files["evidence.json"])
     return dict(source=info["source"], **replay.recount(data))
 
@@ -129,18 +147,18 @@ def build(folder):
     files = assets(data)
     info = manifest(source, files)
     replay.integrity(info, files)
-    files["manifest.json"] = encode(info)
+    payload = dict(files, **{"manifest.json": encode(info)})
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / NAME
     checksum = folder / (NAME + ".sha256")
     require(not checksum.exists() and not checksum.is_symlink(), "use a fresh output directory")
     with ZipFile(path, "x", compression=ZIP_DEFLATED) as archive:
-        for name, body in sorted(files.items()):
+        for name, body in sorted(payload.items()):
             item = ZipInfo(name, (2026, 12, 27, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             archive.writestr(item, body, compress_type=ZIP_DEFLATED, compresslevel=9)
-    result = check_archive(path)
+    result = check_archive(path, expected_files=files, expected_source=source)
     digest = sha256(path.read_bytes()).hexdigest()
     with checksum.open("x", encoding="ascii", newline="\n") as output:
         output.write(f"{digest}  {NAME}\n")
