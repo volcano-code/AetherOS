@@ -87,7 +87,7 @@ python -IB scripts/aetheros_blind.py verify --task F09
 python -IB scripts/aetheros_editor_diagnosis.py verify
 ```
 
-补充复验要求六个受信任的本地仓库，以项目名或项目名加 `.git` 命名，且持有登记的完整对象。以下命令均不调用生成模型。replay 验证模型请求与封存响应、公共轨迹、补丁和已有独立观测。regrade 会在固定隔离容器中重新判定已提交的候选，calibrate 重跑控制组。最后一条使用已有 BGE-M3 权重和隔离容器实际执行公开探测。向量缓存放在仓库外。
+补充复验要求六个受信任的本地仓库，以项目名或项目名加 `.git` 命名，且持有登记的完整对象。以下命令均不调用生成模型。replay 验证模型请求与封存响应、公共轨迹、补丁和已有独立观测。regrade 会在固定隔离容器中重新判定已提交的候选，calibrate 重跑控制组。最后一条使用已有 BGE-M3 权重和隔离容器实际执行公开探测。向量缓存放在仓库外。两版 Python 均按封存时的 3.12 语法树格式重建纠错回执，所有摘要必须逐项一致。`--execute` 重跑公开探测，`--cache` 用本机 BGE-M3 核对检索结果。
 
 ```bash
 roots=("$GIT_ROOT"/{humanize,python-dotenv,click,packaging,more-itertools,boltons}.git)
@@ -95,7 +95,7 @@ python -IB scripts/aetheros_blind.py replay --roots "${roots[@]}"
 python -IB scripts/aetheros_blind.py regrade --roots "${roots[@]}"
 python -IB scripts/aetheros_blind.py calibrate --roots "${roots[@]}"
 python -IB scripts/aetheros_editor_diagnosis.py replay --roots "${roots[@]}"
-python -IB scripts/aetheros_study.py replay docs/evidence/r4-25 --execute \
+python -IB scripts/aetheros_blind.py replay --execute \
   --cache "$PRIVATE/check.sqlite" --roots "${roots[@]}"
 ```
 

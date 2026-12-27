@@ -173,10 +173,13 @@ def _cases(answer):
     )
 
 
-async def score(data, plan, batch, answer, roots, recorded=None):
+async def score(data, plan, batch, answer, roots, recorded=None, *, execute=False, cache=None):
     # Verify the complete public transcript, including every prompt and edit,
     # before submitting even the first surviving program to the held-out runner.
-    programs = {k: v async for k, v in protocol.replay(data, plan, batch, roots)}
+    programs = {
+        k: v
+        async for k, v in protocol.replay(data, plan, batch, roots, execute=execute, cache=cache)
+    }
     check_history(answer, roots)
     results = {}
     cohort = _cases(answer)

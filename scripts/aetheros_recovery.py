@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aetheros.history import recovery_cases as history  # noqa: E402
+from scripts._r4_receipts import archived_format  # noqa: E402
 
 
 def main():
@@ -21,7 +22,8 @@ def main():
     roots = {path.name.removesuffix(".git"): path for path in args.roots or []}
     if len(roots) != len(args.roots or []) or args.execute and not roots:
         cli.error("provide distinct repository roots for execution")
-    receipt = history.verify(history.published(), roots, args.execute)
+    with archived_format():
+        receipt = history.verify(history.published(), roots, args.execute)
     print("executed" if args.execute else "reconstructed" if roots else "archived", receipt)
 
 

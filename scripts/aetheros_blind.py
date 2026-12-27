@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aetheros.history import blind_score as blind  # noqa: E402
 from aetheros.history.admission import save_new  # noqa: E402
+from scripts._r4_receipts import archived_format, replay_options  # noqa: E402
 
 
 def main():
@@ -17,7 +18,7 @@ def main():
     parser.add_argument("command", choices=("verify", "replay", "calibrate", "grade", "regrade"))
     parser.add_argument("--roots", nargs="+", type=Path)
     parser.add_argument("--task", help="show public decision trace for one registered task")
-    args = parser.parse_args()
+    args = replay_options(parser)
     if args.task and args.command != "verify":
         parser.error("--task requires verify")
     inputs = blind.open_seal()
@@ -44,9 +45,16 @@ def main():
     if args.command == "grade" and path.exists():
         parser.error("use regrade to check an existing report")
     recorded = None if args.command == "grade" else blind.read(path)
-    report = asyncio.run(
-        blind.score(*inputs, roots, recorded if args.command == "replay" else None)
-    )
+    with archived_format():
+        report = asyncio.run(
+            blind.score(
+                *inputs,
+                roots,
+                recorded if args.command == "replay" else None,
+                execute=args.execute,
+                cache=args.cache,
+            )
+        )
     if recorded is None:
         save_new(path, report)
     else:

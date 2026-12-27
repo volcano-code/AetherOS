@@ -414,10 +414,15 @@ def dev_verification(data, plan, batch, report):
     return fingerprint(report)
 
 
-async def development(data, plan, batch, roots, recorded=None):
+async def development(data, plan, batch, roots, recorded=None, *, execute=False, cache=None):
     require(data["scope"] == "development", "not disclosed cohort")
     # Complete the public decision replay before entering the independent runner.
-    programs = {k: values async for k, values in protocol.replay(data, plan, batch, roots)}
+    programs = {
+        k: values
+        async for k, values in protocol.replay(
+            data, plan, batch, roots, execute=execute, cache=cache
+        )
+    }
     controls = load(eighteen.EV / "plan.json")["controls"]
     results = {}
     for task in eighteen.tasks():

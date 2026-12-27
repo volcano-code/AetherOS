@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aetheros.history import study_protocol as protocol, study_score as scores  # noqa: E402
 from aetheros.history.admission import save_new  # noqa: E402
 from aetheros.history.twenty import load  # noqa: E402
+from scripts._r4_receipts import archived_format, replay_options  # noqa: E402
 
 
 def main():
@@ -18,7 +19,7 @@ def main():
     parser.add_argument("command", choices=["grade", "verify", "replay", "regrade"])
     parser.add_argument("--roots", nargs="+", type=Path)
     parser.add_argument("--task", help="explain a verified public decision, e.g. E01")
-    args = parser.parse_args()
+    args = replay_options(parser)
     if args.task and args.command != "verify":
         parser.error("--task requires verify")
     root = protocol.EV
@@ -45,9 +46,16 @@ def main():
     old = load(path) if args.command != "grade" else None
     if old is None and path.exists():
         parser.error("use regrade to compare with the existing report")
-    report = asyncio.run(
-        scores.development(*inputs, roots, old if args.command == "replay" else None)
-    )
+    with archived_format():
+        report = asyncio.run(
+            scores.development(
+                *inputs,
+                roots,
+                old if args.command == "replay" else None,
+                execute=args.execute,
+                cache=args.cache,
+            )
+        )
     if old is None:
         save_new(path, report)
     else:

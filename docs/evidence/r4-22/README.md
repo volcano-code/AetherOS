@@ -70,12 +70,12 @@ python -IB scripts/aetheros_study_grade.py verify
 python -IB scripts/aetheros_study_grade.py verify --task E07
 ```
 
-较强的复核需要本地已获授权、包含对应父提交的 Git 库。把下列示意路径换成实际目录。命令不拉取上游或模型。第 1 条核对冻结响应与输入，使用已存执行回执。第 2、3 条需要预置的断网容器环境。第 2 条同时重算 BGE-M3 向量及公开执行，缓存应为当前用户专用文件。第 3 条重新运行独立输入。上述操作都不向生成模型发新请求。
+较强的复核需要本地已获授权、包含对应父提交的 Git 库。把下列示意路径换成实际目录。以下命令兼容 Python 3.12 和 3.13。Python 3.13 默认省略空列表，复验命令会在计算纠错记录时显式保留它们，严格比较原始摘要。封存时的原始生成入口仍固定为 Python 3.12。命令不拉取上游或模型。第 1 条核对冻结响应与输入，使用已存执行回执。第 2、3 条需要预置的断网容器环境。第 2 条同时重算 BGE-M3 向量及公开执行，缓存应为当前用户专用文件。第 3 条重新运行独立输入。上述操作都不向生成模型发新请求。
 
 ```bash
 roots=(/local/ComfyUI /local/AutoResearchClaw /local/academic-research-skills /local/CLIP)
 python -IB scripts/aetheros_study_grade.py replay --roots "${roots[@]}"
-python -IB scripts/aetheros_study.py replay docs/evidence/r4-22 --roots "${roots[@]}" --execute --cache "$HOME/.aetheros-replay.sqlite"
+python -IB scripts/aetheros_study_grade.py replay --roots "${roots[@]}" --execute --cache "$HOME/.aetheros-replay.sqlite"
 python -IB scripts/aetheros_study_grade.py regrade --roots "${roots[@]}"
 ```
 
