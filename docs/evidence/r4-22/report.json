@@ -1,0 +1,4694 @@
+{
+  "plan": "39929392fa5d778d4e746837c4cd4997f1640138320d9511255187383d9939e9",
+  "seal": "5e06f52d61c0ee94b4f919dee7d4dbeef19ca1bcdca9947def105088c1417c1f",
+  "scope": "development",
+  "tasks": 12,
+  "target": 12,
+  "registered": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "hidden": 102,
+  "coverage_complete": true,
+  "target_size_met": true,
+  "goal_met": true,
+  "historical": {
+    "prior": [
+      "E04",
+      "E05",
+      "E09",
+      "E11",
+      "E12"
+    ],
+    "lost": [],
+    "new": [
+      "E01",
+      "E03",
+      "E06",
+      "E07",
+      "E08"
+    ]
+  },
+  "per_repo": {
+    "AutoResearchClaw": {
+      "tasks": 3,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "original": 0,
+        "guided": 2,
+        "agent": 3
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [],
+        "left_only": [
+          "E04",
+          "E05",
+          "E06"
+        ],
+        "right_only": [],
+        "net": 3,
+        "direct_left_only": [
+          "E04",
+          "E05",
+          "E06"
+        ]
+      }
+    },
+    "CLIP": {
+      "tasks": 1,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "original": 0,
+        "guided": 0,
+        "agent": 1
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [],
+        "left_only": [
+          "E01"
+        ],
+        "right_only": [],
+        "net": 1,
+        "direct_left_only": [
+          "E01"
+        ]
+      }
+    },
+    "ComfyUI": {
+      "tasks": 6,
+      "wins": {
+        "pure": 1,
+        "rules": 1,
+        "original": 3,
+        "guided": 3,
+        "agent": 5
+      },
+      "agent_rules": {
+        "both": [
+          "E09"
+        ],
+        "neither": [
+          "E10"
+        ],
+        "left_only": [
+          "E07",
+          "E08",
+          "E11",
+          "E12"
+        ],
+        "right_only": [],
+        "net": 4,
+        "direct_left_only": [
+          "E07",
+          "E08",
+          "E11",
+          "E12"
+        ]
+      }
+    },
+    "academic-research-skills": {
+      "tasks": 2,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "original": 0,
+        "guided": 0,
+        "agent": 1
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "E02"
+        ],
+        "left_only": [
+          "E03"
+        ],
+        "right_only": [],
+        "net": 1,
+        "direct_left_only": [
+          "E03"
+        ]
+      }
+    }
+  },
+  "paired": {
+    "rules_pure": {
+      "both": [
+        "E09"
+      ],
+      "neither": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "left_only": [],
+      "right_only": [],
+      "net": 0,
+      "direct_left_only": []
+    },
+    "agent_pure": {
+      "both": [
+        "E09"
+      ],
+      "neither": [
+        "E02",
+        "E10"
+      ],
+      "left_only": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E11",
+        "E12"
+      ],
+      "right_only": [],
+      "net": 9,
+      "direct_left_only": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E11",
+        "E12"
+      ]
+    },
+    "agent_rules": {
+      "both": [
+        "E09"
+      ],
+      "neither": [
+        "E02",
+        "E10"
+      ],
+      "left_only": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E11",
+        "E12"
+      ],
+      "right_only": [],
+      "net": 9,
+      "direct_left_only": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E11",
+        "E12"
+      ]
+    },
+    "agent_original": {
+      "both": [
+        "E08",
+        "E09",
+        "E11"
+      ],
+      "neither": [
+        "E02",
+        "E10"
+      ],
+      "left_only": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E12"
+      ],
+      "right_only": [],
+      "net": 7,
+      "direct_left_only": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E12"
+      ]
+    },
+    "agent_guided": {
+      "both": [
+        "E04",
+        "E05",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "neither": [
+        "E02",
+        "E10"
+      ],
+      "left_only": [
+        "E01",
+        "E03",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "right_only": [],
+      "net": 5,
+      "direct_left_only": [
+        "E01",
+        "E03",
+        "E06",
+        "E07",
+        "E08"
+      ]
+    }
+  },
+  "metrics": {
+    "pure": {
+      "located": 9,
+      "public": 2,
+      "independent": 1,
+      "model": 0,
+      "rules": 1,
+      "requests": 0,
+      "edit_requests": 0,
+      "model_executions": 0,
+      "executed_tasks": 0,
+      "incomplete": 0,
+      "first_failed": 0,
+      "remaining": 0,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 0,
+      "direct_free": 0,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 0,
+      "rule_executions": 44,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "model_ms": 0,
+      "tasks": 12,
+      "execution_rate": null,
+      "wilson95": [
+        0.0149,
+        0.3539
+      ],
+      "timed_tasks": 0,
+      "model_median_ms": null,
+      "model_p95_ms": null
+    },
+    "rules": {
+      "located": 11,
+      "public": 2,
+      "independent": 1,
+      "model": 0,
+      "rules": 1,
+      "requests": 0,
+      "edit_requests": 0,
+      "model_executions": 0,
+      "executed_tasks": 0,
+      "incomplete": 0,
+      "first_failed": 0,
+      "remaining": 0,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 0,
+      "direct_free": 0,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 0,
+      "rule_executions": 56,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "model_ms": 0,
+      "tasks": 12,
+      "execution_rate": null,
+      "wilson95": [
+        0.0149,
+        0.3539
+      ],
+      "timed_tasks": 0,
+      "model_median_ms": null,
+      "model_p95_ms": null
+    },
+    "original": {
+      "located": 11,
+      "public": 4,
+      "independent": 3,
+      "model": 2,
+      "rules": 1,
+      "requests": 40,
+      "edit_requests": 29,
+      "model_executions": 6,
+      "executed_tasks": 5,
+      "incomplete": 0,
+      "first_failed": 3,
+      "remaining": 3,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 2,
+      "direct_free": 2,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 23,
+      "rule_executions": 40,
+      "prompt_tokens": 29833,
+      "completion_tokens": 5247,
+      "total_tokens": 35080,
+      "model_ms": 1002945,
+      "tasks": 12,
+      "execution_rate": 0.2069,
+      "wilson95": [
+        0.0889,
+        0.5323
+      ],
+      "timed_tasks": 11,
+      "model_median_ms": 91617,
+      "model_p95_ms": 182782
+    },
+    "guided": {
+      "located": 11,
+      "public": 6,
+      "independent": 5,
+      "model": 5,
+      "rules": 0,
+      "requests": 34,
+      "edit_requests": 23,
+      "model_executions": 11,
+      "executed_tasks": 9,
+      "incomplete": 0,
+      "first_failed": 4,
+      "remaining": 4,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 5,
+      "direct_free": 5,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 12,
+      "rule_executions": 26,
+      "prompt_tokens": 12755,
+      "completion_tokens": 792,
+      "total_tokens": 13547,
+      "model_ms": 208946,
+      "tasks": 12,
+      "execution_rate": 0.4783,
+      "wilson95": [
+        0.1933,
+        0.6805
+      ],
+      "timed_tasks": 11,
+      "model_median_ms": 15703,
+      "model_p95_ms": 43413
+    },
+    "agent": {
+      "located": 11,
+      "public": 10,
+      "independent": 10,
+      "model": 10,
+      "rules": 0,
+      "requests": 29,
+      "edit_requests": 18,
+      "model_executions": 14,
+      "executed_tasks": 10,
+      "incomplete": 0,
+      "first_failed": 4,
+      "remaining": 4,
+      "recovered": 4,
+      "rule_recovery": 0,
+      "first_execution_won": 6,
+      "direct_free": 6,
+      "constrained": 4,
+      "constrained_recovery": 4,
+      "static_rejects": 4,
+      "rule_executions": 6,
+      "prompt_tokens": 10969,
+      "completion_tokens": 610,
+      "total_tokens": 11579,
+      "model_ms": 212798,
+      "tasks": 12,
+      "execution_rate": 0.7778,
+      "wilson95": [
+        0.552,
+        0.953
+      ],
+      "timed_tasks": 11,
+      "model_median_ms": 15026,
+      "model_p95_ms": 44945
+    }
+  },
+  "rows": {
+    "E01": {
+      "repo": "CLIP",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "compile_error",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "compile_error",
+            "compile_error",
+            "compile_error"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 3182,
+          "completion_tokens": 414,
+          "total_tokens": 3596,
+          "model_ms": 94875
+        },
+        "guided": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "compile_error",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "compile_error"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 2601,
+          "completion_tokens": 156,
+          "total_tokens": 2757,
+          "model_ms": 43413
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "1b69a14891e32c71cd1ff7b824b9fe8f8023a7436569adcc3b09340795197233",
+          "status": "passed",
+          "failure": null,
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 2,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": true,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": true,
+          "constrained_recovery": true,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "14454d4490371076806f9a11c536d4c5e99c3a54c99ca7697ef041e08b2577b1",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 2
+            },
+            {
+              "round": 2,
+              "uses": "14454d4490371076806f9a11c536d4c5e99c3a54c99ca7697ef041e08b2577b1",
+              "receipt": "16a348a8c5cd8393b8189996bef96c72d9ec17c4bf9b18d9ebee4461c3cbd30d",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [
+            "wrong_result"
+          ],
+          "rule_executions": 0,
+          "prompt_tokens": 2355,
+          "completion_tokens": 60,
+          "total_tokens": 2415,
+          "model_ms": 44945
+        }
+      },
+      "hidden": 8,
+      "public": 2,
+      "total_ms": 208629
+    },
+    "E02": {
+      "repo": "academic-research-skills",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        }
+      },
+      "hidden": 7,
+      "public": 3,
+      "total_ms": 8826
+    },
+    "E03": {
+      "repo": "academic-research-skills",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "unsafe_lookup",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unsafe_lookup",
+            "unsafe_lookup",
+            "unsafe_lookup"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 2933,
+          "completion_tokens": 720,
+          "total_tokens": 3653,
+          "model_ms": 137434
+        },
+        "guided": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "unchanged",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "unchanged"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1626,
+          "completion_tokens": 106,
+          "total_tokens": 1732,
+          "model_ms": 25533
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "ce906f8fdbd2185592f6b6cc087163129fd0bad5a02fc903e49f2951ebbe45b5",
+          "status": "passed",
+          "failure": null,
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 2,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": true,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": true,
+          "constrained_recovery": true,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "199ad4cf698081a98e7c17855733a8156440a392eda946aba7fe07d717aad29d",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 1
+            },
+            {
+              "round": 2,
+              "uses": "199ad4cf698081a98e7c17855733a8156440a392eda946aba7fe07d717aad29d",
+              "receipt": "2fcb7a3f6b1cd6c538090db1ba09bb1ae28c26ebc5b4bee8830271af7f446a8f",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [
+            "wrong_result"
+          ],
+          "rule_executions": 0,
+          "prompt_tokens": 1345,
+          "completion_tokens": 139,
+          "total_tokens": 1484,
+          "model_ms": 32835
+        }
+      },
+      "hidden": 8,
+      "public": 3,
+      "total_ms": 235814
+    },
+    "E04": {
+      "repo": "AutoResearchClaw",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "protected_effect",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "wrong_result",
+            "output_truncated",
+            "protected_effect"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 4531,
+          "completion_tokens": 1027,
+          "total_tokens": 5558,
+          "model_ms": 182782
+        },
+        "guided": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "a42f954447e08aac7f10c11351b0769225dd3139893b666d59724b60892602f8",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 457,
+          "completion_tokens": 34,
+          "total_tokens": 491,
+          "model_ms": 10436
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "a42f954447e08aac7f10c11351b0769225dd3139893b666d59724b60892602f8",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "69f606b1378d114151954c907466803c1734e8b2dee416f2a5b595a40fe85c77",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 457,
+          "completion_tokens": 34,
+          "total_tokens": 491,
+          "model_ms": 10813
+        }
+      },
+      "hidden": 7,
+      "public": 3,
+      "total_ms": 248829
+    },
+    "E05": {
+      "repo": "AutoResearchClaw",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "duplicate_ast",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "duplicate_ast"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 2995,
+          "completion_tokens": 359,
+          "total_tokens": 3354,
+          "model_ms": 80748
+        },
+        "guided": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "0769068b21a6634cc4acbb2dd31302e4d3200b48ceaf82a2487d7ddd0586754b",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 631,
+          "completion_tokens": 22,
+          "total_tokens": 653,
+          "model_ms": 10512
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "0769068b21a6634cc4acbb2dd31302e4d3200b48ceaf82a2487d7ddd0586754b",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "20bdc8e387a07789b246de05711243fc1f3845058d2f890af2d396c4b737f5da",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 631,
+          "completion_tokens": 22,
+          "total_tokens": 653,
+          "model_ms": 11210
+        }
+      },
+      "hidden": 9,
+      "public": 3,
+      "total_ms": 140297
+    },
+    "E06": {
+      "repo": "AutoResearchClaw",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "wrong_result",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 2,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 1,
+          "execution_chain": [],
+          "errors": [
+            "unbound_local",
+            "wrong_result",
+            "wrong_result"
+          ],
+          "rule_executions": 4,
+          "prompt_tokens": 5038,
+          "completion_tokens": 384,
+          "total_tokens": 5422,
+          "model_ms": 108384
+        },
+        "guided": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "wrong_result",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 3,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [
+            "wrong_result",
+            "wrong_result",
+            "wrong_result"
+          ],
+          "rule_executions": 3,
+          "prompt_tokens": 1497,
+          "completion_tokens": 141,
+          "total_tokens": 1638,
+          "model_ms": 31980
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "a88453d677dbd702b63b2beb77ee95301deea1bb1efaf14d5f55086aabc75a3e",
+          "status": "passed",
+          "failure": null,
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 2,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": true,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": true,
+          "constrained_recovery": true,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "c6c6d2ce4e9a66e4df9c9e990bb4f3824523175ef3a530f2fa37068e99257f95",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 1
+            },
+            {
+              "round": 2,
+              "uses": "c6c6d2ce4e9a66e4df9c9e990bb4f3824523175ef3a530f2fa37068e99257f95",
+              "receipt": "333798ae0993ccc3e760625c4c8f968e21fd3e75066d637f29a28b9140d2ffa4",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [
+            "wrong_result"
+          ],
+          "rule_executions": 0,
+          "prompt_tokens": 1036,
+          "completion_tokens": 64,
+          "total_tokens": 1100,
+          "model_ms": 21571
+        }
+      },
+      "hidden": 9,
+      "public": 3,
+      "total_ms": 218371
+    },
+    "E07": {
+      "repo": "ComfyUI",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "4e33c05612d5135754fec2665eddcb60c1d7710a3c876169b1e401aacd0fea0b",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "4e33c05612d5135754fec2665eddcb60c1d7710a3c876169b1e401aacd0fea0b",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "4e33c05612d5135754fec2665eddcb60c1d7710a3c876169b1e401aacd0fea0b",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "compile_error",
+            "compile_error",
+            "overlapping_edits"
+          ],
+          "rule_executions": 1,
+          "prompt_tokens": 2393,
+          "completion_tokens": 578,
+          "total_tokens": 2971,
+          "model_ms": 91617
+        },
+        "guided": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "4e33c05612d5135754fec2665eddcb60c1d7710a3c876169b1e401aacd0fea0b",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "wrong_result",
+            "duplicate_ast"
+          ],
+          "rule_executions": 1,
+          "prompt_tokens": 1609,
+          "completion_tokens": 113,
+          "total_tokens": 1722,
+          "model_ms": 25576
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "067cc81cda963c0ff82c7d87b3ee00d1f04862ec345a8fcee1bc29b24d4dd0c2",
+          "status": "passed",
+          "failure": null,
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 2,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": true,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": true,
+          "constrained_recovery": true,
+          "static_rejects": 1,
+          "execution_chain": [
+            {
+              "round": 2,
+              "uses": null,
+              "receipt": "29e2a37e7ecd3dcf80fdf146b868f87776108f5f17e4838ed6d3173b49d8b0ba",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 2
+            },
+            {
+              "round": 3,
+              "uses": "29e2a37e7ecd3dcf80fdf146b868f87776108f5f17e4838ed6d3173b49d8b0ba",
+              "receipt": "be900bbecb0c7d83fa42f616082bd41af44a32037e5c4d5d1670ce37eb4e500b",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [
+            "unchanged",
+            "wrong_result"
+          ],
+          "rule_executions": 0,
+          "prompt_tokens": 1526,
+          "completion_tokens": 95,
+          "total_tokens": 1621,
+          "model_ms": 28112
+        }
+      },
+      "hidden": 13,
+      "public": 3,
+      "total_ms": 181387
+    },
+    "E08": {
+      "repo": "ComfyUI",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "6d43f96ed12969a44cc8fa97cd75561667dd6e28f3a1708d4c15635e51b47710",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 757,
+          "completion_tokens": 195,
+          "total_tokens": 952,
+          "model_ms": 36512
+        },
+        "guided": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "unchanged",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "unchanged",
+            "unchanged"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1222,
+          "completion_tokens": 69,
+          "total_tokens": 1291,
+          "model_ms": 16848
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "6d43f96ed12969a44cc8fa97cd75561667dd6e28f3a1708d4c15635e51b47710",
+          "status": "passed",
+          "failure": null,
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 1,
+          "execution_chain": [
+            {
+              "round": 2,
+              "uses": null,
+              "receipt": "7af60a8a50a2635d8c700dd5806183b695c614b3e4cac1606f6534409fdac610",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [
+            "unchanged"
+          ],
+          "rule_executions": 0,
+          "prompt_tokens": 974,
+          "completion_tokens": 60,
+          "total_tokens": 1034,
+          "model_ms": 19006
+        }
+      },
+      "hidden": 8,
+      "public": 2,
+      "total_ms": 110284
+    },
+    "E09": {
+      "repo": "ComfyUI",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": false,
+          "rules": true,
+          "source": "grammar",
+          "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+          "status": "passed",
+          "failure": null,
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": false,
+          "rules": true,
+          "source": "grammar",
+          "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+          "status": "passed",
+          "failure": null,
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": false,
+          "rules": true,
+          "source": "grammar",
+          "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+          "status": "passed",
+          "failure": null,
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unknown_name",
+            "unknown_name",
+            "unknown_name"
+          ],
+          "rule_executions": 1,
+          "prompt_tokens": 1539,
+          "completion_tokens": 308,
+          "total_tokens": 1847,
+          "model_ms": 53154
+        },
+        "guided": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 300,
+          "completion_tokens": 21,
+          "total_tokens": 321,
+          "model_ms": 6221
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "70738f4106bfb026be20e617996130b9460736d823af16b2d49eb34a2c9395b3",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 300,
+          "completion_tokens": 21,
+          "total_tokens": 321,
+          "model_ms": 6536
+        }
+      },
+      "hidden": 7,
+      "public": 3,
+      "total_ms": 96428
+    },
+    "E10": {
+      "repo": "ComfyUI",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "compile_error",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unsafe_lookup",
+            "compile_error",
+            "compile_error"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 3182,
+          "completion_tokens": 933,
+          "total_tokens": 4115,
+          "model_ms": 146535
+        },
+        "guided": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "signature_mismatch",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "signature_mismatch",
+            "signature_mismatch",
+            "signature_mismatch"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1570,
+          "completion_tokens": 58,
+          "total_tokens": 1628,
+          "model_ms": 15703
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "signature_mismatch",
+            "signature_mismatch"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1103,
+          "completion_tokens": 43,
+          "total_tokens": 1146,
+          "model_ms": 15026
+        }
+      },
+      "hidden": 10,
+      "public": 2,
+      "total_ms": 209467
+    },
+    "E11": {
+      "repo": "ComfyUI",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "21a17a039928fd85cf4a343ee2a67a7cb2f4f150ecf0fe7c1d4c8a5571dc74ce",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 902,
+          "completion_tokens": 127,
+          "total_tokens": 1029,
+          "model_ms": 27364
+        },
+        "guided": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "d2376da87fcd965b31d689b5a10385706a2a765faef207b0a4ab0d8a60bbfd9d",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 593,
+          "completion_tokens": 46,
+          "total_tokens": 639,
+          "model_ms": 12017
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "d2376da87fcd965b31d689b5a10385706a2a765faef207b0a4ab0d8a60bbfd9d",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "93cac3f9446b5c54bcd994e4aaf1692c1b072354a3194350b499a8d3e62c4877",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 593,
+          "completion_tokens": 46,
+          "total_tokens": 639,
+          "model_ms": 12317
+        }
+      },
+      "hidden": 7,
+      "public": 3,
+      "total_ms": 84055
+    },
+    "E12": {
+      "repo": "ComfyUI",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "original": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "duplicate_ast",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "new_call",
+            "duplicate_ast"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 2381,
+          "completion_tokens": 202,
+          "total_tokens": 2583,
+          "model_ms": 43540
+        },
+        "guided": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "f2e809c36ddeb0f06a8544720b8599031a4407375788c28be8e9b8881d958010",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 649,
+          "completion_tokens": 26,
+          "total_tokens": 675,
+          "model_ms": 10707
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": true,
+          "model": true,
+          "rules": false,
+          "source": "model",
+          "patch": "f2e809c36ddeb0f06a8544720b8599031a4407375788c28be8e9b8881d958010",
+          "status": "passed",
+          "failure": null,
+          "requests": 2,
+          "edit_requests": 1,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": true,
+          "direct_free": true,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "f4aaee19cb2296b61c5826062a324ac73e0b7a97bc8c7e55c57d99939ddde571",
+              "progress": "public_pass",
+              "regressions": 0,
+              "failures": 0
+            }
+          ],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 649,
+          "completion_tokens": 26,
+          "total_tokens": 675,
+          "model_ms": 10427
+        }
+      },
+      "hidden": 9,
+      "public": 3,
+      "total_ms": 88586
+    }
+  },
+  "grades": {
+    "E01": {
+      "hidden": 8,
+      "arms": {
+        "pure": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                [
+                  101,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  97,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  101,
+                  98,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  99,
+                  97,
+                  116,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  100,
+                  111,
+                  103,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  114,
+                  101,
+                  100,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  98,
+                  108,
+                  117,
+                  101,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  116,
+                  101,
+                  115,
+                  116,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  101,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  101,
+                  120,
+                  121,
+                  122,
+                  102,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": false,
+      "located": true
+    },
+    "E02": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "E03": {
+      "hidden": 8,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                37,
+                "Constraint violated by uncited claim."
+              ]
+            ],
+            [
+              "value",
+              [
+                37,
+                "Constraint violated by uncited claim."
+              ]
+            ],
+            [
+              "value",
+              [
+                37,
+                "Constraint violated by uncited claim."
+              ]
+            ],
+            [
+              "value",
+              [
+                4,
+                "fine"
+              ]
+            ],
+            [
+              "value",
+              [
+                37,
+                "Constraint violated by uncited claim."
+              ]
+            ],
+            [
+              "value",
+              [
+                37,
+                "Constraint violated by uncited claim."
+              ]
+            ],
+            [
+              "value",
+              [
+                2000,
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxx…[truncated]"
+              ]
+            ],
+            [
+              "value",
+              [
+                2000,
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxx…[truncated]"
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E04": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              "refine"
+            ],
+            [
+              "value",
+              "proceed"
+            ],
+            [
+              "value",
+              "refine"
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              null
+            ]
+          ]
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              "refine"
+            ],
+            [
+              "value",
+              "proceed"
+            ],
+            [
+              "value",
+              "refine"
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              null
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E05": {
+      "hidden": 9,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                "critical",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "error",
+                1
+              ]
+            ],
+            [
+              "value",
+              [
+                "error",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                1
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "info",
+                1
+              ]
+            ],
+            [
+              "value",
+              [
+                "info",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                2
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                8
+              ]
+            ]
+          ]
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                "critical",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "error",
+                1
+              ]
+            ],
+            [
+              "value",
+              [
+                "error",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                1
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "info",
+                1
+              ]
+            ],
+            [
+              "value",
+              [
+                "info",
+                4
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                2
+              ]
+            ],
+            [
+              "value",
+              [
+                "warning",
+                8
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E06": {
+      "hidden": 9,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              ""
+            ],
+            [
+              "value",
+              ""
+            ],
+            [
+              "value",
+              "X"
+            ],
+            [
+              "value",
+              ""
+            ],
+            [
+              "value",
+              "a.BC"
+            ],
+            [
+              "value",
+              ""
+            ],
+            [
+              "value",
+              "JMLR"
+            ],
+            [
+              "value",
+              "CS.LG"
+            ],
+            [
+              "value",
+              ""
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E07": {
+      "hidden": 13,
+      "arms": {
+        "pure": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ]
+          ]
+        },
+        "rules": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ]
+          ]
+        },
+        "original": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ]
+          ]
+        },
+        "guided": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ]
+          ]
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ],
+            [
+              "value",
+              {
+                "half": "single"
+              }
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E08": {
+      "hidden": 8,
+      "arms": {
+        "pure": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -2
+                ],
+                [
+                  -3
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -3
+                ],
+                [
+                  -4
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -4
+                ],
+                [
+                  -5
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  5
+                ],
+                [
+                  6
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -5
+                ],
+                [
+                  -6
+                ]
+              ]
+            ]
+          ]
+        },
+        "guided": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -2
+                ],
+                [
+                  -3
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -3
+                ],
+                [
+                  -4
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -4
+                ],
+                [
+                  -5
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  5
+                ],
+                [
+                  6
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  -5
+                ],
+                [
+                  -6
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": false,
+      "located": true
+    },
+    "E09": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "passed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        },
+        "rules": {
+          "status": "passed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        },
+        "original": {
+          "status": "passed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        },
+        "guided": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E10": {
+      "hidden": 10,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E11": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                1,
+                3,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                1,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                2,
+                3,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                4,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                1,
+                2,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                2,
+                3,
+                10,
+                10
+              ]
+            ]
+          ]
+        },
+        "guided": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                1,
+                3,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                1,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                2,
+                3,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                4,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                1,
+                2,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                2,
+                3,
+                10,
+                10
+              ]
+            ]
+          ]
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                1,
+                3,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                1,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                2,
+                3,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                4,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                1,
+                2,
+                10,
+                10
+              ]
+            ],
+            [
+              "value",
+              [
+                2,
+                3,
+                10,
+                10
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "E12": {
+      "hidden": 9,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "original": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "guided": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                "fp16",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp32",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "half",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                null,
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ]
+          ]
+        },
+        "agent": {
+          "status": "passed",
+          "origin": "model",
+          "observations": [
+            [
+              "value",
+              [
+                "fp16",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp32",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "half",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                null,
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ],
+            [
+              "value",
+              [
+                "fp8",
+                {
+                  "t5xxl_quantization_metadata": "meta"
+                }
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    }
+  }
+}
