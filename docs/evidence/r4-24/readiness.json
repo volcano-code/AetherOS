@@ -1,0 +1,75 @@
+{
+  "tags": {
+    "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "deepseek-r1:32b": "edba8017331d15236e57480eb45406c0d721db77a4cdcf234df500fc2ad3960c",
+    "llama3:8b": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+    "qwen2.5vl:3b": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "qwen3:8b-q4_K_M": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "hardware": {
+    "ram": 64890519552,
+    "available": 47703851008,
+    "model_disk_free": 11862536192,
+    "workspace_free": 6819094528,
+    "container_limit": 32212254720
+  },
+  "readiness": {
+    "profile": {
+      "arm": "q8",
+      "name": "qwen3:8b-q4_K_M",
+      "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "turn": {
+      "request_sha256": "43b75750bb1851aa0c57101d716806d5078b8549bbbba6a90cde186cb02b73b5",
+      "elapsed_ms": 3529,
+      "elapsed_ns": 3528710908,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"value\": \"9\"\n}",
+      "usage": {
+        "prompt_tokens": 37,
+        "completion_tokens": 11,
+        "total_tokens": 48
+      },
+      "sha256": "aa59b58184093add00f78be6331e108fac1ad94f1b2e11e02c596820257d2ab7"
+    },
+    "session": {
+      "arm": "q8",
+      "session_sha256": "6af762955698bb349668c2f3ef15e8c3171517380c9a02d3a3fd6f9130e450e2",
+      "version": "0.13.4",
+      "exited": true,
+      "removed": true
+    }
+  },
+  "layers": {
+    "manifest": "{\"schemaVersion\":2,\"mediaType\":\"application/vnd.docker.distribution.manifest.v2+json\",\"config\":{\"mediaType\":\"application/vnd.docker.container.image.v1+json\",\"digest\":\"sha256:05a61d37b08453e59290add468e3bb2f688e23a01e967fecb0e2fa41218cea76\",\"size\":487},\"layers\":[{\"mediaType\":\"application/vnd.ollama.image.model\",\"digest\":\"sha256:a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f\",\"size\":5225374496},{\"mediaType\":\"application/vnd.ollama.image.template\",\"digest\":\"sha256:ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4\",\"size\":1723},{\"mediaType\":\"application/vnd.ollama.image.license\",\"digest\":\"sha256:d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12\",\"size\":11338},{\"mediaType\":\"application/vnd.ollama.image.params\",\"digest\":\"sha256:cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb\",\"size\":120}]}",
+    "digests": [
+      {
+        "size": 487,
+        "sha256": "05a61d37b08453e59290add468e3bb2f688e23a01e967fecb0e2fa41218cea76"
+      },
+      {
+        "size": 5225374496,
+        "sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+      },
+      {
+        "size": 1723,
+        "sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4"
+      },
+      {
+        "size": 11338,
+        "sha256": "d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12"
+      },
+      {
+        "size": 120,
+        "sha256": "cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb"
+      }
+    ]
+  },
+  "coder_candidates": [],
+  "network": "none",
+  "downloads": 0,
+  "paid_calls": 0
+}
