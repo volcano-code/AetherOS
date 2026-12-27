@@ -1,0 +1,79 @@
+"""Real browser, no network. The rehearsal cannot submit a test or download a patch."""
+
+import os
+from pathlib import Path
+import unittest
+
+
+@unittest.skipUnless(os.getenv("AETHEROS_TEST_CHROMIUM"), "requires local Chromium")
+class EvidenceViews(unittest.TestCase):
+    def test_full_rehearsal_and_queryable_matrix(self):
+        from playwright.sync_api import sync_playwright
+        from aetheros.history import scorecard
+
+        static = Path("aetheros/approvals/static")
+        data = dict(challenge=scorecard.challenge(), development=scorecard.development())
+        with sync_playwright() as client:
+            b = client.chromium.launch(
+                executable_path=os.environ["AETHEROS_TEST_CHROMIUM"],
+                args=[
+                    "--disable-background-networking",
+                    "--disable-sync",
+                    "--disable-default-apps",
+                ],
+            )
+            try:
+                for width in (360, 1440):
+                    with self.subTest(width=width):
+                        p = b.new_page(offline=True, viewport={"width": width, "height": 975})
+                        p.set_default_timeout(2100)
+                        errors = []
+                        p.on("pageerror", lambda exc: errors.append(str(exc)))
+                        p.on("request", lambda _: errors.append("request"))
+                        p.on("download", lambda _: errors.append("download"))
+                        p.set_content('<meta charset="utf-8"><main></main>')
+                        p.add_style_tag(path=str(static / "evidence.css"))
+                        p.add_script_tag(
+                            content=(static / "evidence.js")
+                            .read_text()
+                            .replace("export function ", "function ")
+                        )
+                        p.evaluate(
+                            "(data)=>mountEvidence(document.querySelector('main'), data)", data
+                        )
+
+                        def click(label):
+                            p.get_by_role("button", name=label, exact=True).click()
+
+                        def text():
+                            self.assertTrue(
+                                p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                            )
+                            return p.locator("main").inner_text()
+
+                        click("审批演练")
+                        self.assertIn("len(items) < 2", text())
+                        click("拒绝提案")
+                        self.assertIn("未运行测试", text())
+                        click("重新演练")
+                        click("查看公开测试")
+                        self.assertIn("1 / 1", text())
+                        click("查看独立验收")
+                        self.assertIn("已拦截交付", text())
+                        self.assertNotIn("查看新副本复验", text())
+                        click("候选 B")
+                        click("查看公开测试")
+                        click("查看独立验收")
+                        click("查看新副本复验")
+                        self.assertIn("已撤回并核对原版", text())
+                        click("开发集")
+                        self.assertIn("10 / 12", text())
+                        click("E07")
+                        self.assertIn("受限编辑", text())
+                        click("只看失败")
+                        self.assertIn("E02", text())
+                        self.assertNotIn("E07", p.locator(".ev-tickets").inner_text())
+                        self.assertFalse(errors)
+                        p.close()
+            finally:
+                b.close()
