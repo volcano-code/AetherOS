@@ -1,0 +1,2094 @@
+{
+  "scope": "blind",
+  "tickets": {
+    "F01": {
+      "repo": "more-itertools",
+      "parent": "aa8c480086052d4c2a64490d3214e67b7c6e674b",
+      "issue": "Finding the product index of an element supplied as an iterator raises a length error. Accept one-shot iterators as well as sequences. A value with the wrong number of entries must still be rejected.",
+      "inputs": [
+        [
+          true,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          true,
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          true,
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          false,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          3
+        ],
+        [
+          "value",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          1
+        ]
+      ],
+      "adapter": "value=iter(x[1]) if x[0] else x[1]\nreturn ENTRY(value,[0,1],[2,3])"
+    },
+    "F02": {
+      "repo": "boltons",
+      "parent": "609cabe932a1ea1423b24568644945abb1b8bb84",
+      "issue": "Negative indices below the lower bound of an indexed set wrap around again instead of raising an index error. Reject all out-of-range logical indexes and preserve valid lookups across deleted entries.",
+      "inputs": [
+        [
+          3,
+          -4,
+          []
+        ],
+        [
+          1,
+          -2,
+          []
+        ],
+        [
+          2,
+          -5,
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          1,
+          0,
+          []
+        ]
+      ],
+      "expected": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          -1
+        ],
+        [
+          "value",
+          -1
+        ],
+        [
+          "value",
+          -3
+        ],
+        [
+          "value",
+          0
+        ]
+      ],
+      "adapter": "class View:\n    dead_indices=x[2]\n    def __len__(self):return x[0]\nreturn ENTRY(View(),x[1])"
+    },
+    "F03": {
+      "repo": "boltons",
+      "parent": "895f7c49e2737aad250e51c2d999639536054b64",
+      "issue": "A fixed-width bit sequence loses leading zeros during conversion to a list. Return a boolean for every position, including high zero bits, in the same order as the binary representation.",
+      "inputs": [
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            false,
+            false,
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            false
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            false
+          ]
+        ]
+      ],
+      "adapter": "v,w=x\nvalue=N(val=v,len=w,as_bin=lambda:format(v,'0%db'%w))\nreturn ENTRY(value)"
+    },
+    "F04": {
+      "repo": "boltons",
+      "parent": "1819f52f1ed655772c425057fc3e4a9899fba74d",
+      "issue": "Chunking bytes under Python 3 raises a type error. Keep each group as bytes, including the final partial group, without changing string or ordinary list chunks.",
+      "inputs": [
+        [
+          "bytes",
+          [
+            65,
+            66,
+            67
+          ],
+          2
+        ],
+        [
+          "bytes",
+          [
+            0,
+            255
+          ],
+          1
+        ],
+        [
+          "bytes",
+          [
+            22
+          ],
+          4
+        ],
+        [
+          "list",
+          [
+            1,
+            2,
+            3
+          ],
+          2
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "4142"
+            ],
+            [
+              "bytes",
+              "43"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "00"
+            ],
+            [
+              "bytes",
+              "ff"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "16"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "list",
+              [
+                3
+              ]
+            ]
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "list",
+              [
+                3
+              ]
+            ]
+          ]
+        ]
+      ],
+      "adapter": "global itertools,is_iterable,basestring,_IS_PY3\nimport itertools\nbasestring=(str,bytes)\n_IS_PY3=True\nis_iterable=lambda s:hasattr(s,'__iter__')\nsrc=bytes(x[1]) if x[0]=='bytes' else x[1]\nreturn [[type(group).__name__,group.hex() if isinstance(group,bytes) else group] for group in ENTRY(src,x[2])]"
+    },
+    "F05": {
+      "repo": "boltons",
+      "parent": "ece4a9337bb03a711ea9e3c1ebc9782056a62d4f",
+      "issue": "Function signature defaults omit keyword-only parameters. Include supplied keyword-only defaults alongside the positional ones, never inventing values for required parameters.",
+      "inputs": [
+        [
+          [
+            1
+          ],
+          [
+            "b"
+          ],
+          {
+            "b": 2
+          }
+        ],
+        [
+          [],
+          [
+            "flag"
+          ],
+          {
+            "flag": false
+          }
+        ],
+        [
+          [
+            3
+          ],
+          [
+            "t",
+            "u"
+          ],
+          {
+            "t": 0,
+            "u": 1
+          }
+        ],
+        [
+          [
+            5
+          ],
+          [],
+          {}
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          {
+            "last": 1,
+            "b": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "flag": false
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 3,
+            "t": 0,
+            "u": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 5
+          }
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          {
+            "last": 1
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "last": 3
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 5
+          }
+        ]
+      ],
+      "adapter": "value=N(args=['first','last'],defaults=x[0],kwonlyargs=x[1],kwonlydefaults=x[2])\nreturn ENTRY(value)"
+    },
+    "F06": {
+      "repo": "more-itertools",
+      "parent": "c0780fbbba9655d36de09b872981ffd4a90eb120",
+      "issue": "Even chunking of streaming data yields undersized leading groups for a chunk size of two. Distribute data evenly, larger groups first, without leaving an undersized final group for other chunk sizes.",
+      "inputs": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "adapter": "global _chunked_even_finite\ndef finite(data,total,n):\n    if not total:return\n    count=(total+n-1)//n\n    q,r=divmod(total,count)\n    it=iter(data)\n    for i in range(count):\n        yield [next(it) for j in range(q+(i<r))]\n_chunked_even_finite=finite\nreturn list(ENTRY(iter(range(x[0])),x[1]))"
+    },
+    "F07": {
+      "repo": "packaging",
+      "parent": "2aada00b158feb36109d77dc91d62baa91f7d400",
+      "issue": "The lock file path helper returns extra directory components for paths with mixed Windows and POSIX separators. Return the last component whichever separator appears last. Preserve empty or absent path handling.",
+      "inputs": [
+        "lib/a\\one",
+        "a/b\\c\\d",
+        "./local\\bin\\test.whl",
+        "a/b"
+      ],
+      "expected": [
+        [
+          "value",
+          "one"
+        ],
+        [
+          "value",
+          "d"
+        ],
+        [
+          "value",
+          "test.whl"
+        ],
+        [
+          "value",
+          "b"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          "a\\one"
+        ],
+        [
+          "value",
+          "b\\c\\d"
+        ],
+        [
+          "value",
+          "local\\bin\\test.whl"
+        ],
+        [
+          "value",
+          "b"
+        ]
+      ],
+      "adapter": "return ENTRY(x)"
+    },
+    "F08": {
+      "repo": "python-dotenv",
+      "parent": "d143c897d61ba75cf49454b8174aaaf6c5580272",
+      "issue": "Reading an exported assignment drops legitimate leading letters of the key. Remove just the leading export directive. Keep repeated text in the key and plain assignments intact.",
+      "inputs": [
+        "export port=1",
+        "export extra=blue",
+        "export other=yes",
+        "ABC=1"
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "port",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "extra",
+            "blue"
+          ]
+        ],
+        [
+          "value",
+          [
+            "other",
+            "yes"
+          ]
+        ],
+        [
+          "value",
+          [
+            "ABC",
+            "1"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "blue"
+          ]
+        ],
+        [
+          "value",
+          [
+            "her",
+            "yes"
+          ]
+        ],
+        [
+          "value",
+          [
+            "ABC",
+            "1"
+          ]
+        ]
+      ],
+      "adapter": "return ENTRY(x)"
+    },
+    "F09": {
+      "repo": "boltons",
+      "parent": "37ba6b2a3adde5795dee9195b255a4cb1d342a7b",
+      "issue": "Aligned chunk ranges on empty input include a phantom range. Empty valid inputs must yield nothing. Reject overlap as large as or larger than the chunk; valid nonempty ranges retain their alignment and overlap.",
+      "inputs": [
+        [
+          0,
+          3,
+          0,
+          0,
+          true
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          true
+        ],
+        [
+          0,
+          7,
+          1,
+          1,
+          true
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          false
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      ],
+      "adapter": "global _validate_positive_int\ndef valid(i,name,strictly_positive=True):\n    if i<int(strictly_positive):raise ValueError()\n    return i\n_validate_positive_int=valid\nreturn list(ENTRY(*x))"
+    },
+    "F10": {
+      "repo": "more-itertools",
+      "parent": "7c1b6482a00cb9c1f76061c12be192ed5043e5ea",
+      "issue": "Repeated function application leaks a runtime error when the supplied function signals exhaustion. Stop normally when the callback raises StopIteration. Other exceptions must propagate and the initial value must still be yielded.",
+      "inputs": [
+        [
+          0,
+          0,
+          "stop"
+        ],
+        [
+          1,
+          2,
+          "stop"
+        ],
+        [
+          -1,
+          1,
+          "stop"
+        ],
+        [
+          1,
+          30,
+          "stop"
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "adapter": "from itertools import islice\ndef step(v):\n    if v>=x[1]:\n        if x[2]=='stop':raise StopIteration\n        raise ValueError()\n    return v+1\nreturn list(islice(ENTRY(step,x[0]),8))"
+    },
+    "F11": {
+      "repo": "humanize",
+      "parent": "1795b495453a803062ad5eed1b44f1bae022530d",
+      "issue": "Relative time formatting ignores the caller's months preference. For elapsed or future intervals suppress month units when requested, leave default month formatting enabled, and preserve the wording for short intervals.",
+      "inputs": [
+        [
+          35,
+          false,
+          false
+        ],
+        [
+          62,
+          false,
+          true
+        ],
+        [
+          180,
+          false,
+          false
+        ],
+        [
+          2,
+          true,
+          false
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          "35 days ago"
+        ],
+        [
+          "value",
+          "62 days from now"
+        ],
+        [
+          "value",
+          "180 days ago"
+        ],
+        [
+          "value",
+          "2 days ago"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          "a month ago"
+        ],
+        [
+          "value",
+          "2 months from now"
+        ],
+        [
+          "value",
+          "5 months ago"
+        ],
+        [
+          "value",
+          "2 days ago"
+        ]
+      ],
+      "adapter": "global _now,date_and_delta,datetime,timedelta,_,naturaldelta\nfrom datetime import datetime,timedelta\n_now=lambda: datetime(2000,1,1)\ndate_and_delta=lambda value:(_now()-timedelta(seconds=value),timedelta(seconds=value))\n_=lambda msg:msg\ndef naturaldelta(d,months=True):\n    if not d.days:return 'a moment'\n    m=int(d.days//30.5)\n    if m and months:return 'a month' if m==1 else '%d months'%m\n    return '%d days'%d.days\nreturn ENTRY(x[0]*86400,future=x[2],months=x[1])"
+    },
+    "F12": {
+      "repo": "more-itertools",
+      "parent": "b110a77364ec0ed5bb06194b591f97a54591dbc9",
+      "issue": "Looking up an indexed product fails with a non-reusable input and a repeat count greater than one. Repetition must also work for single-pass iterators. Keep negative indexes and bounds checks.",
+      "inputs": [
+        [
+          0,
+          2,
+          [
+            "ab"
+          ]
+        ],
+        [
+          2,
+          2,
+          [
+            "01"
+          ]
+        ],
+        [
+          5,
+          2,
+          [
+            "ab",
+            "xy"
+          ]
+        ],
+        [
+          1,
+          1,
+          [
+            "ab"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "a",
+            "a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "y",
+            "a",
+            "y"
+          ]
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ]
+      ],
+      "adapter": "global reduce,mul\nfrom functools import reduce\nfrom operator import mul\nreturn ENTRY(x[0],*map(iter,x[2]),repeat=x[1])"
+    },
+    "F13": {
+      "repo": "humanize",
+      "parent": "e7c75efa91dbdec0db33361549c8a9e544e2e2ba",
+      "issue": "Plural translation emits a warning or an error with floating counts. Treat the count as a whole number, dropping the fractional part before grammatical number selection. Keep integer singular and plural forms.",
+      "inputs": [
+        1.4,
+        2.5,
+        0.7,
+        1
+      ],
+      "expected": [
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jour"
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "value",
+          "jour"
+        ]
+      ],
+      "adapter": "global get_translation\nimport gettext, warnings\ntr=gettext.GNUTranslations()\ntr._catalog={('day',0):'jour',('day',1):'jours'}\ntr.plural=gettext.c2py('n != 1')\nget_translation=lambda:tr\nwith warnings.catch_warnings():\n    warnings.simplefilter('error', DeprecationWarning)\n    return ENTRY('day','days',x)"
+    },
+    "F14": {
+      "repo": "boltons",
+      "parent": "51d2f7177dea9c0099304aa74f0ad611038e95b9",
+      "issue": "The default remapping exit step turns sets into sets of index/value pairs. Sets should contain only the transformed values, while mappings must retain their keys and sequences must retain value order.",
+      "inputs": [
+        [
+          "set",
+          [
+            8,
+            4
+          ]
+        ],
+        [
+          "set",
+          [
+            5
+          ]
+        ],
+        [
+          "set",
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          "list",
+          [
+            9,
+            8
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            5
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            9,
+            8
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              5
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            9,
+            8
+          ]
+        ]
+      ],
+      "adapter": "global Mapping,Sequence,Set\nfrom collections.abc import Mapping,Sequence,Set\ntyp={'set':set,'list':list,'dict':dict,'tuple':tuple}[x[0]]\nvalue=ENTRY((),None,typ(),typ(),list(enumerate(x[1])))\nif isinstance(value,dict):return list(value.items())\nreturn sorted(value) if isinstance(value,set) else value"
+    },
+    "F15": {
+      "repo": "click",
+      "parent": "e6f22c652fb537b11f7b51d77b1013d876176512",
+      "issue": "The progress bar's estimated time remaining is one second too high and can include a day for short durations. Display elapsed whole units in the documented clock format, with a day prefix only for full days. An unknown estimate stays blank.",
+      "inputs": [
+        [
+          true,
+          0
+        ],
+        [
+          true,
+          59.8
+        ],
+        [
+          true,
+          3661.5
+        ],
+        [
+          false,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          "00:00:00"
+        ],
+        [
+          "value",
+          "00:00:59"
+        ],
+        [
+          "value",
+          "01:01:01"
+        ],
+        [
+          "value",
+          ""
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          "0d 00:00:01"
+        ],
+        [
+          "value",
+          "0d 00:01:00"
+        ],
+        [
+          "value",
+          "0d 01:01:02"
+        ],
+        [
+          "value",
+          ""
+        ]
+      ],
+      "adapter": "return ENTRY(N(eta_known=x[0],eta=x[1]))"
+    },
+    "F16": {
+      "repo": "click",
+      "parent": "2ab5f7ebe12ee7276a25605af67227e5ffa59dd5",
+      "issue": "Option declarations with multiple aliases silently pick the last long name. The first declared long alias should win, with short aliases used only when needed. Explicit names still take priority.",
+      "inputs": [
+        [
+          "--show",
+          "--list"
+        ],
+        [
+          "--a",
+          "--b",
+          "-c"
+        ],
+        [
+          "--two-words",
+          "--x"
+        ],
+        [
+          "-p"
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "show",
+            [
+              "--show",
+              "--list"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            [
+              "--a",
+              "--b",
+              "-c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "two_words",
+            [
+              "--two-words",
+              "--x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "p",
+            [
+              "-p"
+            ],
+            []
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "list",
+            [
+              "--show",
+              "--list"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "b",
+            [
+              "--a",
+              "--b",
+              "-c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "x",
+            [
+              "--two-words",
+              "--x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "p",
+            [
+              "-p"
+            ],
+            []
+          ]
+        ]
+      ],
+      "adapter": "global isidentifier,split_opt\nisidentifier=str.isidentifier\nsplit_opt=lambda s:(s[:2],s[2:]) if s.startswith('--') else (s[:1],s[1:])\nreturn ENTRY(N(),x,True)"
+    },
+    "F17": {
+      "repo": "click",
+      "parent": "02046e7a19480f85fff7e4577486518abe47e401",
+      "issue": "Choice option help leaks the allowed values when choices should be hidden. Show distinct type labels instead, in declaration order. Retain the original choice listing for visible options and required arguments.",
+      "inputs": [
+        [
+          [
+            "cat",
+            "dog"
+          ],
+          false,
+          "option",
+          false
+        ],
+        [
+          [
+            "on",
+            "off"
+          ],
+          false,
+          "option",
+          true
+        ],
+        [
+          [
+            "red"
+          ],
+          false,
+          "option",
+          false
+        ],
+        [
+          [
+            "yes",
+            "no"
+          ],
+          true,
+          "option",
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[yes|no]"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          "[cat|dog]"
+        ],
+        [
+          "value",
+          "[on|off]"
+        ],
+        [
+          "value",
+          "[red]"
+        ],
+        [
+          "value",
+          "[yes|no]"
+        ]
+      ],
+      "adapter": "global convert_type\nconvert_type=lambda t:N(name={int:'integer',str:'text'}[t])\nreturn ENTRY(N(choices=x[0]),N(show_choices=x[1],param_type_name=x[2],required=x[3]))"
+    },
+    "F18": {
+      "repo": "packaging",
+      "parent": "4b016f0088b201889d7fdff37fff4370075dce7c",
+      "issue": "Letter components of local package versions are not normalized consistently. Use lowercase for textual components and retain integer components and the missing version result.",
+      "inputs": [
+        "ABC",
+        "Flag.Prod",
+        "R7",
+        "abc"
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "flag",
+            "prod"
+          ]
+        ],
+        [
+          "value",
+          [
+            "r7"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "ABC"
+          ]
+        ],
+        [
+          "value",
+          [
+            "Flag",
+            "Prod"
+          ]
+        ],
+        [
+          "value",
+          [
+            "R7"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ]
+      ],
+      "adapter": "return ENTRY(x)"
+    },
+    "F19": {
+      "repo": "click",
+      "parent": "e634d7f78b906294fd21fb8b166fa4a71746b76b",
+      "issue": "Completion mistakes required options for incomplete positional arguments. Only positional arguments may be incomplete in this check. Preserve variadic and partially entered argument handling.",
+      "inputs": [
+        [
+          false,
+          null,
+          1
+        ],
+        [
+          false,
+          null,
+          2
+        ],
+        [
+          false,
+          [
+            "a"
+          ],
+          2
+        ],
+        [
+          false,
+          [
+            "done"
+          ],
+          1
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "adapter": "global collections,Argument\nimport collections.abc as collections\nclass Argument(N):pass\np=(Argument if x[0] else N)(name='v',nargs=x[2])\nreturn ENTRY({'v':x[1]},p)"
+    },
+    "F20": {
+      "repo": "boltons",
+      "parent": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+      "issue": "Timestamp conversion treats some naive dates as aware when a timezone object is present but supplies no offset. Assume UTC for such dates, without dropping the offset of truly aware datetimes.",
+      "inputs": [
+        [
+          1,
+          "empty"
+        ],
+        [
+          2,
+          "empty"
+        ],
+        [
+          -10,
+          "empty"
+        ],
+        [
+          3,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          3600.0
+        ],
+        [
+          "value",
+          7200.0
+        ],
+        [
+          "value",
+          -36000.0
+        ],
+        [
+          "value",
+          10800.0
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          10800.0
+        ]
+      ],
+      "adapter": "global timezone,timedelta,EPOCH_AWARE\nfrom datetime import datetime,tzinfo,timezone,timedelta\nclass Empty(tzinfo):\n    def utcoffset(self,dt):return None\nEPOCH_AWARE=datetime(1970,1,1,tzinfo=timezone.utc)\nh,t=x\ntz=Empty() if t=='empty' else timezone(timedelta(hours=t)) if t is not None else None\nreturn ENTRY((EPOCH_AWARE+timedelta(hours=h)).replace(tzinfo=tz))"
+    },
+    "F21": {
+      "repo": "more-itertools",
+      "parent": "6793bd3e4ed15318746ed2511733f12a9932eb64",
+      "issue": "Splitting after a matching element adds a spurious empty group when the split limit is reached at the last item. Keep any actual remaining data, including a single trailing item, and respect unlimited splits.",
+      "inputs": [
+        [
+          "ab.",
+          1
+        ],
+        [
+          ".",
+          1
+        ],
+        [
+          "a.b.",
+          2
+        ],
+        [
+          "abc",
+          1
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        ]
+      ],
+      "adapter": "return list(ENTRY(x[0],lambda c:c=='.',maxsplit=x[1]))"
+    },
+    "F22": {
+      "repo": "python-dotenv",
+      "parent": "d83c1b65ceab5cf1223c41649a25a142755fe703",
+      "issue": "Interpolation order is reversed when a name occurs both in the process settings and earlier in the same file. Prefer earlier definitions, including empty ones. Keep external and default lookups for undefined names.",
+      "inputs": [
+        [
+          "red",
+          "green"
+        ],
+        [
+          "blue",
+          "white"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "abc",
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          {
+            "COLOR": "red",
+            "LABEL": "red"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "blue"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "1",
+            "LABEL": "1"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "abc",
+            "LABEL": "abc"
+          }
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          {
+            "COLOR": "red",
+            "LABEL": "green"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "white"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "1",
+            "LABEL": "2"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "abc",
+            "LABEL": "abc"
+          }
+        ]
+      ],
+      "adapter": "global os,__posix_variable\n__posix_variable=re.compile(r\"\\$\\{(?P<name>[^}:]*)(?::-((?P<default>[^}]*)))?\\}\")\nlocal,external=x\nenv={} if external is None else {'COLOR':external}\nos=N(getenv=env.get)\nfields={} if local is None else {'COLOR':local}\nfields['LABEL']='$'+'{COLOR:-gray}'\nreturn ENTRY(fields)"
+    },
+    "F23": {
+      "repo": "click",
+      "parent": "3ddc556a9f20267b2c46b5c9ceda6c3d8f26e79b",
+      "issue": "Positional argument unpacking scrambles values when several fixed arguments follow a variable-length group. Preserve declared order and keep false-valued trailing arguments. Fixed arity and leftover handling should not change.",
+      "inputs": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            -1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            -1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            -1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              3,
+              4
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              "a",
+              "b",
+              "c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              [
+                2,
+                3
+              ],
+              4,
+              5
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              4,
+              3
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              "c",
+              "b",
+              "a"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              [
+                2,
+                3
+              ],
+              5,
+              4
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ]
+      ],
+      "adapter": "global deque\nfrom collections import deque\nreturn ENTRY(*x)"
+    },
+    "F24": {
+      "repo": "python-dotenv",
+      "parent": "c68e78fe8dddbe7453f5e14251097f7d0be3beee",
+      "issue": "A line containing only a comment is treated as an invalid key. A leading comment marker should yield no key. Quoted and unquoted keys must remain readable, including quoted keys containing a literal marker.",
+      "inputs": [
+        "# hello",
+        "#",
+        "###",
+        "foo=1"
+      ],
+      "expected": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "foo"
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "value",
+          "foo"
+        ]
+      ],
+      "adapter": "global _single_quoted_key,_unquoted_key\n_single_quoted_key=re.compile(r\"'([^']+)'\")\n_unquoted_key=re.compile(r\"([^=\\#\\s]+)\")\nclass Error(Exception):pass\ndef read(regex):\n    match=regex.match(x)\n    if not match:raise Error()\n    return match.groups()\nreturn ENTRY(N(peek=lambda n:x[:n],read_regex=read))"
+    }
+  },
+  "commitment": "f48f1472fd0bd83adffd045a84114af19bc305d3934c56ac9071d0031290e376"
+}
