@@ -106,3 +106,8 @@ def test_candidate(registry, job, modules, guard):
     if result == "reference_failed":
         last["error"] = "test_failed"
     job["status"] = {"reference_failed": "failed", "reproduced": "passed"}.get(result, result)
+    if job.get("recover") and result in ("reference_failed", "reproduced", "unreproduced"):
+        from .review_cycle import receipt
+
+        guard()
+        last["native_receipt"] = receipt(job, plan, modules)

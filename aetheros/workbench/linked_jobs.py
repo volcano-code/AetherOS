@@ -19,6 +19,7 @@ from . import (
     linked_agent,
     long_agent,
     long_edit,
+    recovery_agent,
     resolution,
     statement_edit,
 )
@@ -30,6 +31,12 @@ PREFERRED_POLICY = "guided"
 
 
 def expression_policy(job):
+    if job.get("recover"):
+        if not all(
+            job.get(k) for k in ("linked", "guided", "expression", "resolve", "auto")
+        ) or job.get("compact"):
+            raise ApprovalError("project_candidate_changed", 409)
+        return recovery_agent
     if job.get("resolve") and not job.get("guided"):
         raise ApprovalError("project_candidate_changed", 409)
     if job.get("guided"):
@@ -82,6 +89,16 @@ def binding(repo, job, modules, patch):
         last = job["attempts"][-1]
         if job.get("resolve"):
             base = fingerprint([base, job["native_binding"], job["test_problem"]])
+        if job.get("recover"):
+            base = fingerprint(
+                [
+                    base,
+                    job["public_examples"],
+                    job.get("parent"),
+                    job.get("parent_binding"),
+                    job.get("native_feedback"),
+                ]
+            )
         if job.get("policy") != expression_policy(job).VERSION:
             raise ApprovalError("project_candidate_changed", 409)
         return fingerprint(
@@ -144,13 +161,15 @@ def rebuild(repo, job):
     return modules, diff
 
 
-def generate(job, repo, profile, *, vectors=None):
+def generate(job, repo, profile, *, vectors=None, effect=None):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
     agent = long_agent if job.get("extended") else linked_agent
     if job.get("statement") or job.get("expression"):
         agent = expression_policy(job) if job.get("expression") else grounded_revision
         job["policy"] = agent.VERSION
     options = dict(vectors=vectors) if job.get("resolve") else {}
+    if job.get("recover"):
+        options.update(native=job.get("native_feedback"), effect=effect)
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile, **options))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
@@ -199,6 +218,8 @@ def generate(job, repo, profile, *, vectors=None):
             summary["decision"] = audit["decision"]
         if job.get("expression"):
             summary["steps"] = edit_steps(audit)
+        if job.get("recover") and audit.get("correction"):
+            summary["correction"] = audit["correction"]
         summary["alias_grounded"] = audit.get("alias_grounded", False)
         summary["revisions"] = [
             dict(

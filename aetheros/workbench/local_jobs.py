@@ -1,5 +1,6 @@
 """Single-operator, opt-in Git repair. Every costly action has a durable reservation."""
 from copy import deepcopy
+from contextlib import contextmanager
 import json
 import re
 from threading import Lock, Thread
@@ -9,6 +10,7 @@ from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, ca
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .vector_index import VectorIndex
+from . import recovery_agent, review_cycle
 
 STREAM = "workbench:local-repository:v1"
 RUNNING = {"generating", "testing"}
@@ -30,6 +32,8 @@ def public(job):
         attempt.pop("events", None)
     result.pop("feedback", None)
     result.pop("examples", None)
+    result.pop("public_examples", None)
+    result.pop("native_feedback", None)
     return result
 
 
@@ -66,6 +70,14 @@ class LocalJobs:
             jobs[job["id"]] = job
         return jobs, events[-1].event_hash if events else GENESIS_HASH
 
+    def _effect(self, who):
+        @contextmanager
+        def authorize(name):
+            self._guard(who)
+            yield
+            self._guard(who)
+        return authorize
+
     def snapshot(self, who):
         self._guard(who)
         with self.lock:
@@ -84,6 +96,7 @@ class LocalJobs:
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
                         native=deepcopy(self.native_menu),
                         resolution_policy=resolution.descriptor(),
+                        recovery_policy=recovery_agent.descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -116,7 +129,14 @@ class LocalJobs:
                               for c in repo.search(issue)])
         with self.lock:
             jobs, head = self.history()
-            if action == "reproduce":
+            events=[]
+            if action == "revise":
+                fields(body,"action","id","binding","proposal")
+                if jobs.get(body["id"],{}).get("repo") not in self.repos:
+                    raise ApprovalError("stale_project_review",409)
+                parent,job=review_cycle.revise(self.native,jobs,body,self._candidate,self.auto_models)
+                events.append(EventAppend(STREAM,"project.supersede",who.owner_id,parent))
+            elif action == "reproduce":
                 fields(body, "action", "id", "binding", "repo", "reference", "suite")
                 job = native_jobs.reserve(self.native, body, jobs)
             elif action == "locate":
@@ -130,7 +150,7 @@ class LocalJobs:
                 job = dict(id=body["id"], repo=repo.key, revision=repo.revision, issue=issue, locate=True,
                            model="bge", examples=body["examples"], attempts=[], round=1, auto=True,
                            status="generating", citation=dict(symbol="自主定位"), policy=resolution.VERSION)
-            elif action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided", "resolve"):
+            elif action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided", "resolve", "recover"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue = self._input(body)
@@ -150,12 +170,14 @@ class LocalJobs:
                            model=body["model"], attempts=[], round=1, status="generating")
                 if auto:
                     job.update(auto=True, examples=body["examples"])
-                    if action in ("linked", "extended", "statement", "expression", "compact", "guided", "resolve"):
+                    if action in ("linked", "extended", "statement", "expression", "compact", "guided", "resolve", "recover"):
                         job["linked"] = True
-                        if action == "resolve":
+                        if action=="recover":
+                            job.update(resolve=True,public_examples=body["examples"])
+                        if action in ("resolve","recover"):
                             job["guided"] = True
                             native_jobs.attach(self.native, job)
-                        if action in ("compact", "guided", "resolve"):
+                        if action in ("compact", "guided", "resolve","recover"):
                             job["expression"] = True
                         if action != "linked":
                             job[action] = True
@@ -184,8 +206,8 @@ class LocalJobs:
             if self.active is not None:
                 raise ApprovalError("project_busy", 409)
             try:
-                self.queue._command(who, [EventAppend(STREAM, "project."+action, who.owner_id, job)],
-                                    {STREAM: head})
+                events.append(EventAppend(STREAM, "project."+action, who.owner_id, job))
+                self.queue._command(who, events, {STREAM: head})
             except ConcurrentAppendError:
                 raise ApprovalError("project_busy", 409) from None
             if job["status"] in RUNNING:
@@ -261,7 +283,8 @@ class LocalJobs:
                 ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
                 resolution.preview(job, repo, ticket, self.vectors)
             elif job["status"] == "generating" and job.get("resolve"):
-                linked_jobs.generate(job, repo, self.profiles[job["model"]], vectors=self.vectors)
+                linked_jobs.generate(job, repo, self.profiles[job["model"]], vectors=self.vectors,
+                                     effect=self._effect(who) if job.get("recover") else None)
             elif job["status"] == "generating" and job.get("linked"):
                 linked_jobs.generate(job, repo, self.profiles[job["model"]])
             elif job["status"] == "generating" and job.get("auto"):

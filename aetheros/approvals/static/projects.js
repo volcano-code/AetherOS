@@ -1,7 +1,7 @@
 // The workbench owns the session. Never cache a credential or repository in the browser.
 const states = {
   generating:"正在取证与生成补丁", testing:"正在测试原版与候选", review:"等待审核",
-  denied:"已拒绝", invalid:"编辑未通过校验", failed:"测试未通过", passed:"仓库测试通过",
+  superseded:"已被新提案替代", denied:"已拒绝", invalid:"编辑未通过校验", failed:"测试未通过", passed:"仓库测试通过",
   unconfirmed:"结果未确认", unreproduced:"未复现故障", inconclusive:"证据不可比",
   interrupted:"上次执行中断", ambiguous:"多个候选", not_located:"未定位", located:"已定位",
   static_only:"仅静态建议", dependency_missing:"缺少测试依赖", missing_data:"缺少数据文件",
@@ -129,6 +129,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
     const mode=el("select");
+    if (data.recovery_policy) mode.add(new Option("全仓定位 · 执行反馈纠错","recover"));
     if (data.resolution_policy) mode.add(new Option("全仓定位与消歧 · 约束表达式修复","resolve"));
     if (data.guided_policy) mode.add(new Option("表达式填空 · 约束与纠错","guided"));
     if (data.compact_policy) mode.add(new Option("表达式填空 · 自动选择修改位置","compact"));
@@ -137,7 +138,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     mode.add(new Option("完整语句 · 反馈纠错与替代方案","statement"));
     mode.add(new Option("跨函数协同 · BGE-M3 语义检索","linked"));
     mode.add(new Option("单函数 · 关键词检索","auto"));
-    if (data.resolution_policy) mode.value="resolve";
+    if (data.recovery_policy) mode.value="recover";
+    else if (data.resolution_policy) mode.value="resolve";
     else if (data.guided_policy && data.preferred_policy==="guided") mode.value="guided";
     else if (data.compact_policy && data.preferred_policy==="compact") mode.value="compact";
     else if (data.expression_policy) mode.value="expression";
@@ -173,7 +175,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         (files ? files+" 个测试文件" : "未找到仓库测试");
       auto.disabled=!model.value||data.busy;
       const extended=["extended","statement","expression","compact","guided"].includes(mode.value);
-      const active={resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
+      const active={recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
       const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       budget.textContent=model.value ? limits : "本机暂不可推理，可先定位函数";
@@ -184,7 +186,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 "+(active?active.probes:8)+" 个函数、执行最多 "+(active?active.executions:extended?6:4)+" 个候选。模型可修正"+(active?active.edits-1:extended?"两":"一")+"次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
         el("p","","协同模式需要本地 BGE-M3，可同时修改调用方和一个直接依赖。样例留空仅做静态定位和提案。仓库测试需另行批准。原仓库保持不变。"),
         el("h3","","手动模式"),el("p","","先选择函数，再生成补丁。支持四处替换，每轮最多 224 个输出 token。Coder 仅用于自主模式。"));
-      if (mode.value==="resolve") guide.append(el("h3","","全仓定位"),
+      if (mode.value==="recover") guide.append(el("h3","","执行反馈纠错"),
+        el("p","","公开样例失败时，下一轮会看到失败位置、实际输出和新出现的回归。相同的修改不会重复执行。"),
+        el("p","","批准的仓库测试失败后，可再请求一次独立提案。新补丁需要重新批准。"));
+      if (["resolve","recover"].includes(mode.value)) guide.append(el("h3","","全仓定位"),
         el("p","","BGE-M3 扫描可索引函数，首次建立缓存可能较慢。仅定位会核对公开样例，不调用生成模型。多个定义无法区分时会停止。"),
         el("p","","JSON 支持独立函数和静态方法。需要实例、类状态或数据文件时，请使用原生复现。"));
       if (mode.value==="statement") guide.append(el("h3","","完整语句修复"),el("p","","按原始语句边界替换。若补丁失败，下一轮会排除已尝试的策略，并参考失败和回归样例。"));
@@ -434,9 +439,13 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     const note=nextStep(j);
     if (note) left.prepend(note);
+    if (j.parent) right.append(el("p","","本提案依据上次获批测试的失败生成。上次的批准已失效。"),
+      fold("上一份提案编号",el("code","",j.parent)));
+    if (j.successor) right.append(el("p","","旧提案已停用。请查看新提案并核对变更。"),
+      fold("新提案编号",el("code","",j.successor)));
     if (j.locate) right.append(el("p","","只做定位，没有调用生成模型或更改仓库。"));
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
@@ -451,6 +460,17 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       if (a.summary) {
         const s=a.summary;
         part.append(el("h3","","自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
+        if (s.correction) {
+          const outcomes={corrected_public:"反馈纠错后通过公开样例",first_pass:"首次执行通过公开样例",
+            rules_public:"规则回退通过公开样例",no_progress:"多次尝试没有进展",budget_exhausted:"已用完候选预算",
+            unsupported:"没有可编辑的位置",unverified:"等待实际测试"};
+          const label=outcomes[s.correction.outcome];
+          if (label) part.append(el("strong","",label));
+          s.correction.records.forEach((r,num)=>{
+            part.append(el("p","","第 "+(num+1)+" 次执行 · 编辑轮次 "+r.round+" · 通过 "+r.passing.length+
+              " 项，失败 "+r.broken.length+" 项，新增回归 "+r.regressed.length+" 项"));
+          });
+        }
         if (s.decision) {
           const d=s.decision, c=d.counts;
           part.append(el("p","",d.policy+" · 诊断 "+c.diagnostics+" 次 · 编辑 "+c.edits+
@@ -511,11 +531,13 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         part.append(el("strong","","原版 "+score(a.before)+" → 候选 "+score(a.after)+" · 跳过 "+a.after.skipped));
         if (a.after.detail || a.before.detail) part.append(fold("测试反馈",el("pre","source",a.after.detail||a.before.detail)));
       }
+      if (a.native_receipt) part.append(fold("仓库测试回执摘要",el("code","",a.native_receipt)));
       part.append(fold("模型回执摘要",el("code","",a.receipt)));
       left.append(i===j.attempts.length-1 ? part : fold("上一轮",part));
     });
     const command=(title,op,cls="primary")=>{
-      const b=button(title,()=>action({action:op,id,binding:j.binding}),cls);
+      const b=button(title,()=>action({action:op,id,binding:j.binding,
+        ...(op==="revise"?{proposal:crypto.randomUUID().replaceAll("-","")}:{})}),cls);
       b.disabled=data.busy;
       return b;
     };
@@ -527,6 +549,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       if (j.resolve ? !j.test_problem && j.native_binding : repo.tests) {
         right.append(el("p","","将分别执行原版与候选的 tests/ 测试。只批准你信任的代码。"),command("批准断网测试","test"));
       } else right.append(el("p","","仓库测试暂不可用，仅可导出未验证的提案。"));
+    } else if (j.recover && j.status==="failed" && j.round===1 && last?.native_receipt) {
+      right.append(el("p","","可再生成一份提案，最多向本地模型发出 4 次请求。新差异需要重新批准，系统不会自行重跑测试。"),
+        command("根据仓库失败重新提案","revise"));
+    } else if (j.recover && j.round===2 && j.status==="failed") {
+      right.append(el("p","","本次修正仍未通过，已停止。请核对失败用例。"));
     } else if (!j.auto&&["invalid","failed"].includes(j.status)&&j.round===1) {
       right.append(command("根据反馈再改一次","correct"));
     } else if (["unconfirmed","interrupted"].includes(j.status)) {
