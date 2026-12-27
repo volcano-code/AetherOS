@@ -1,3 +1,47 @@
+# R4.26.0-rc1　离线回放候选包
+
+[下载固定版本](https://github.com/volcano-code/AetherOS/raw/cd21210f4bc7697bce9fb82efb4b5ef72a7a894c/releases/candidates/AetherOS-R4.26.0-rc1.zip) · [SHA-256](candidates/AetherOS-R4.26.0-rc1.zip.sha256) · [构建清单](candidates/AetherOS-R4.26.0-rc1.zip.json) · [操作说明](../docs/evidence/r4-26/START.md) · [工作台实测](../docs/evidence/r4-26/README.md)
+
+分支 `offline/r4-01-trial-humanize`。源码构建点 [3d226e4e99](https://github.com/volcano-code/AetherOS/tree/3d226e4e99f70442a523b4d5309ba92c41556082)，候选包提交 [cd21210f4b](https://github.com/volcano-code/AetherOS/tree/cd21210f4bc7697bce9fb82efb4b5ef72a7a894c)。候选文件大小 52,412 字节，SHA-256 为 `1992f436ccf37675f25cfbc28a4bc65082e1de7ff0b6d840499d0affb0f4c5f0`。此版本仅用于离线演示与复算，尚未合并主分支或正式发版。
+
+## 先核验再打开
+
+在可信来源获取版本与校验值，把 ZIP 和同名 `.sha256` 文件放在同一目录，在空目录内解压。以下命令使用 Python 3.12 或 3.13 标准库。
+
+```bash
+sha256sum -c AetherOS-R4.26.0-rc1.zip.sha256
+dest=$(mktemp -d)
+python -ISB -m zipfile -e AetherOS-R4.26.0-rc1.zip "$dest"
+cd "$dest"
+python -ISB replay.py
+```
+
+预期开发集 10/12、六仓盲测 0/24、原生交付 0/6，模型相对混合规则净增 0。真人待测。打开 `index.html` 查看审批、检索与纠错记录，在「面试自练」计时。回放只在本地读取归档，模型调用 0 次，页面上的操作不授予工作台执行权限。
+
+## 重建相同文件
+
+在含构建提交的本地仓库，从项目根目录运行下列命令。脚本只读取干净的检出。用第二个目录保存生成物，与包提交中的三份文件逐个比较。构建会把演示、字幕和两份单页 PDF 的摘要写入 JSON，这四份文件保留在源码的 `docs/evidence/r4-26/`。
+
+```bash
+set -eu
+verify=$(mktemp -d)
+git clone --no-local --no-checkout . "$verify/src"
+git -C "$verify/src" checkout --detach 3d226e4e99f70442a523b4d5309ba92c41556082
+(
+  cd "$verify/src"
+  python -ISB scripts/aetheros_candidate.py --out "$verify/out"
+)
+for suffix in "" .sha256 .json; do
+  name="AetherOS-R4.26.0-rc1.zip$suffix"
+  cmp "$verify/out/$name" "releases/candidates/$name"
+done
+python -ISB scripts/aetheros_closeout.py --published
+```
+
+在同机两版 Python 下，三份生成物逐字节相同。压缩库版本可能影响其他机器生成的 ZIP 字节。校验值用于内容比对，不含签名。纯回放包不含服务端、Git 历史、模型、试用表或密钥。许可见包内 `CREDITS.md`。真实测试所需的固定 Git 对象、依赖、容器与已验证的运行时见[本机手册](../docs/evidence/r4-26/local.md)。要回滚演示，关闭回放页并重新解压此前核对过的包。服务端使用独立目录和状态文件。
+
+---
+
 # R3.0.0 · 离线发布演练
 
 **2026-12-18** · [固定 ZIP](https://github.com/volcano-code/AetherOS/raw/e46adeb61de26dd978b41add9d51623ed0c97a63/releases/AetherOS-R3.0.0.zip) · [SHA-256](AetherOS-R3.0.0.zip.sha256) · [运行说明](../docs/evidence/r3-10/README.md) · [构建提交](https://github.com/volcano-code/AetherOS/tree/e46adeb61de26dd978b41add9d51623ed0c97a63)

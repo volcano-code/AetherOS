@@ -2,6 +2,27 @@
 
 **面向 Python 项目维护者的本地代码修复工作台** · Hermes + Qwen3 8B + 只读 MCP
 
+一份修复空列表异常的补丁，把单元素列表也清空了。它通过了公开测试。AetherOS 在单独授权的保留检查里发现回归，阻止导出。换一份候选，维护者可以查看差异、分别批准两组断网测试、下载交付包，再在新副本中复跑和撤回。
+
+**[下载 R4.26.0-rc1 离线回放](https://github.com/volcano-code/AetherOS/raw/cd21210f4bc7697bce9fb82efb4b5ef72a7a894c/releases/candidates/AetherOS-R4.26.0-rc1.zip)** · [校验值](releases/candidates/AetherOS-R4.26.0-rc1.zip.sha256) · [90 秒演示](docs/evidence/r4-26/DEMO.mp4) · [自己运行工作台](docs/evidence/r4-26/local.md) · [结项证据](docs/evidence/r4-26/README.md)
+
+[![审批演练中，人工反例通过公开测试，但保留检查只有六项通过，系统拦截交付](docs/evidence/r4-26/rejected.png)](docs/evidence/r4-26/START.md)
+
+解压并打开 `index.html` 即可比较两份候选。用 Python 3.12 或 3.13 在解压目录运行 `python -IB replay.py`，或在完整源码根目录运行 `python -ISB scripts/aetheros_closeout.py --published`。两者均只读历史证据，不调用模型。候选包不含权重和服务端。
+
+| 评估范围 | 结果 | 解读 |
+| --- | --- | --- |
+| [固定开发集](docs/evidence/r4-22/README.md) | Qwen3 8B 加规则回退 10/12，混合检索加规则 1/12 | 包括 4 次模型执行失败后用受限编辑挽回。题目已用于开发 |
+| [六仓新缺陷](docs/evidence/r4-25/README.md) | 词法规则、混合规则、模型加回退均为 **0/24** | 两次公开通过均为规则回退，均未通过保留检查。未观察到模型增益 |
+| [独立工作台实测](docs/evidence/r4-25/native.md) | 6/6 复现，1/6 形成提案，**0/6 交付** | 只将两个[已复验的历史样板](docs/evidence/r4-23/README.md)用于演示 |
+| [真人试用](docs/evidence/r4-26/trial/README.md)与[专用模型](docs/evidence/r4-24/README.md) | 两项均未测 | 脚本不计入真人，缺少本地 Coder 权重 |
+
+优先试用「词法检索 + 规则」的无模型库存示例。模型修复仍为实验功能，需要逐份审核。当前交付为研发分支上的回放候选包，未正式发版。
+
+**面试材料**　[AI 应用开发](docs/evidence/r4-26/APPLICATION.md)（[单页 PDF](docs/evidence/r4-26/APPLICATION.pdf)）· [Agent 开发](docs/evidence/r4-26/AGENT.md)（[单页 PDF](docs/evidence/r4-26/AGENT.pdf)）· [10 分钟技术追问与四次模拟](docs/evidence/r4-26/INTERVIEW.md)
+
+## R3 历史演示 · 退款工单与 Git 交付
+
 维护者提交一笔被拒的退款工单。模型查询政策、读取原文、提交候选。工作台展示引用与差异，维护者可拒绝，也可依次批准编辑、断网测试和交付。东区样例第一轮仍按 168 小时判断，第二轮改按当地日期计算。冻结后独立检查从 5/6 到 6/6。审批由脚本模拟，补丁交付到本地 Git。真人试用 0 人。
 
 **[下载 R3.0.0 离线包](https://github.com/volcano-code/AetherOS/raw/e46adeb61de26dd978b41add9d51623ed0c97a63/releases/AetherOS-R3.0.0.zip)** ·
@@ -19,7 +40,13 @@
 
 AetherOS uses Hermes as its sole agent runtime. The workbench separates proposals from authorized edits, isolated tests and delivery. The release kit replays recorded local runs and synthetic controls offline.
 
-## R4 · 真人试用准备与真实仓库接入
+## R4 · 仓库接入、执行反馈与独立验收
+
+[R4-26 · 用户试用、发布候选与求职演示](docs/evidence/r4-26/README.md) ·
+[R4-25 · 24 题模型侧盲测](docs/evidence/r4-25/README.md) ·
+[R4-24 · 模型就绪与冻结](docs/evidence/r4-24/README.md) ·
+[R4-23 · 两仓交付和冷暖启动](docs/evidence/r4-23/README.md) ·
+[R4-22 · 失败反馈和重新审批](docs/evidence/r4-22/README.md)
 
 [R4-21 · 全仓函数定位与原生测试复现](docs/evidence/r4-21/README.md) · [离线逐题看板](docs/evidence/r4-21/report.html) · [工作台操作](docs/evidence/r4-21/workbench.md)
 
