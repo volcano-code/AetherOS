@@ -70,6 +70,8 @@ class EvidenceViews(unittest.TestCase):
                         self.assertIn("10 / 12", text())
                         click("E07")
                         self.assertIn("受限编辑", text())
+                        self.assertIn("B 未过", text())
+                        self.assertEqual(p.locator(".ev-segments .current").count(), 3)
                         click("只看失败")
                         self.assertIn("E02", text())
                         self.assertNotIn("E07", p.locator(".ev-tickets").inner_text())

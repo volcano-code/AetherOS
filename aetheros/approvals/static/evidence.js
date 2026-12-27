@@ -101,7 +101,7 @@ function evReview(root, cases) {
     step(0);
   }
   cases.forEach((_,i) => pick.append(evButton("候选 " + "AB"[i], () => select(i))));
-  root.append(evHero("01   /   HUMANIZE", "一次公开通过，足够交付吗？",
+  root.append(evHero("01   /   HUMANIZE", "公开测试通过，就能交付吗？",
     "比较同一缺陷的两份补丁。所有操作均为本地回放，不会执行代码或提交更改。"),
     evBox("ev-split", left, right));
   select(0);
@@ -120,7 +120,8 @@ function evDetail(root, row) {
       step.tokens ? evNum(step.tokens) + " token" : "无模型调用")));
   }
   const status = ok ? "独立通过" : row.submitted ? "公开通过，独立未过" : "没有提交通过公开检查的补丁";
-  root.replaceChildren(line, evText(row.issue,"ev-issue"),
+  const verdicts = row.wins.map((ok,i)=>"ABC"[i]+(ok?" 通过":" 未过")).join("　·　");
+  root.replaceChildren(line, evText(verdicts, "ev-caption"), evText(row.issue,"ev-issue"),
     evText(row.public+" 条公开输入 · "+row.hidden+" 条保留输入","ev-caption"),
     trace, evStage(status, (row.recovered ? "执行失败后修正 · " : "") +
       evNum(row.tokens)+" token · 模型用时 "+evDuration(row.ms), ok));
@@ -152,7 +153,7 @@ function evControlled(root, data, blind) {
     evText("独立通过率的 Wilson 95% 描述区间为 "+data.wilson.map(evPct).join(" – ")+
       "。同仓任务可能相关，不能直接外推到任意仓库。"),
     evNode("code","",data.seal));
-  const left=evBox("ev-pane",evH("三组逐题对照"),diagram,evText("每格代表同一道题，填色表示独立通过。","ev-caption"),stats);
+  const left=evBox("ev-pane",evH("三组逐题对照"),diagram,evText("每列对应一道题，深色表示独立通过，边框标出当前题。","ev-caption"),stats);
   const detail=evBox("ev-pane ev-detail");
   detail.setAttribute("aria-live","polite");
   const tickets=evBox("ev-tickets");
@@ -166,6 +167,9 @@ function evControlled(root, data, blind) {
   const caption=evText("","ev-caption");
   function choose(row,button) {
     for (const b of tickets.children) evSelected(b, b===button);
+    for (const strip of diagram.querySelectorAll(".ev-segments")) {
+      Array.from(strip.children).forEach((bar, i) => bar.classList.toggle("current", data.rows[i] === row));
+    }
     evDetail(detail,row);
   }
   function list() {
@@ -179,6 +183,7 @@ function evControlled(root, data, blind) {
       tickets.append(b);
     }
     if (!shown.length) {
+      diagram.querySelectorAll(".current").forEach(bar=>bar.classList.remove("current"));
       detail.replaceChildren(evText("当前筛选下没有任务。"));
     } else {
       const index=Math.max(0,shown.findIndex(r=>r.recovered));
