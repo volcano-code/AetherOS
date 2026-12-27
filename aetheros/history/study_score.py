@@ -89,6 +89,68 @@ def check_feedback(ticket, audit):
         history.append(dict(facts, receipt=receipt))
 
 
+def timeline(arm):
+    """A compact trace for demos. Hide code, examples, model text and test output."""
+    links = {s["round"]: s for s in arm.get("correction", {}).get("records", [])}
+    steps = []
+    for e in arm["events"]:
+        index = e["round"]
+        link = links.get(index, {}) if e["origin"] == "model" else {}
+        focus = {}
+        if e["stage"] == "diagnose":
+            execution = "diagnosis"
+        elif not e["executed"]:
+            execution = "static_reject"
+        elif e["error"] == "incomplete_execution":
+            execution = "incomplete"
+        else:
+            execution = "public_fail" if e["failed"] else "public_pass"
+        if e["stage"] in ("edit", "correct") and arm.get("correction") and arm["focus"]:
+            focus = arm["focus"][index - 1]
+        steps.append(
+            dict(
+                stage=e["stage"],
+                round=index,
+                origin=e["origin"],
+                execution=execution,
+                error=e["error"],
+                failed=e.get("failed"),
+                regressed=e.get("regressed"),
+                patch=e.get("patch"),
+                strategy=focus.get("axis"),
+                fields=focus.get("fields", []),
+                uses=focus.get("uses"),
+                feedback=link.get("receipt"),
+                progress=link.get("progress"),
+                tokens=e.get("usage", {}).get("total_tokens", 0),
+                elapsed_ms=e.get("elapsed_ms", 0),
+            )
+        )
+    return steps
+
+
+def explain(batch, report, key):
+    require(
+        key in report["registered"] and report["seal"] == fingerprint(batch),
+        "unknown task or wrong archive",
+    )
+    audit = batch["records"][key]["audit"]
+    row = report["rows"][key]
+    return dict(
+        task=key,
+        repo=row["repo"],
+        scope=report["scope"],
+        public=row["public"],
+        hidden=row["hidden"],
+        timing=batch["records"][key]["timing"],
+        comparison={
+            name: dict(status=r["status"], source=r["source"], recovered=r["recovered"])
+            for name, r in row["arms"].items()
+        },
+        agent=timeline(audit["arms"]["agent"]),
+    )
+
+
 def item(a, g, correct):
     decision = a["decision"]
     chosen = decision["origin"]

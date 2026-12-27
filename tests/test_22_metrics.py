@@ -128,3 +128,45 @@ class Metrics(TestCase):
                 expected,
             )
             self.assertEqual(result["direct_free"] + result["constrained"], result["model"])
+
+    def test_review_timeline_shows_decisions_without_prompts_code_or_secret_oracle_rows(self):
+        from aetheros.history import study_score as s
+        import json
+
+        _, _, record, _, _, _ = example([prior.DIAG, None, BAD, GOOD])
+        a = record["audit"]["arms"]["agent"]
+        result = s.item(a, dict(status="passed", origin="model"), True)
+        events = s.timeline(a)
+        self.assertEqual([v["stage"] for v in events], ["diagnose", "edit", "correct", "correct"])
+        self.assertEqual(
+            [v["execution"] for v in events],
+            ["diagnosis", "static_reject", "public_fail", "public_pass"],
+        )
+        self.assertEqual(events[3]["uses"], events[2]["feedback"])
+        self.assertEqual(events[2]["failed"], len(prior.QUANTITY))
+        self.assertEqual(sum(e["tokens"] for e in events), result["total_tokens"])
+        self.assertEqual(sum(e["elapsed_ms"] for e in events), result["model_ms"])
+        for key in (
+            "prompt",
+            "expected",
+            "actual",
+            "response",
+            "code",
+            "observations",
+            "inputs",
+            "sites",
+            "hidden",
+        ):
+            self.assertNotIn('"' + key + '":', json.dumps(events))
+
+    def test_rule_fallback_has_no_model_token_cost_or_invented_feedback(self):
+        from aetheros.history import study_score as s
+
+        _, _, record, _, _, _ = example([prior.DIAG, BAD, None, None])
+        arm = record["audit"]["arms"]["agent"]
+        events = s.timeline(arm)
+        self.assertEqual(events[-1]["stage"], "rule")
+        self.assertEqual(events[-1]["execution"], "public_pass")
+        self.assertEqual(events[-1]["tokens"], 0)
+        self.assertIsNone(events[-1]["uses"])
+        self.assertIsNone(events[-1]["feedback"])
