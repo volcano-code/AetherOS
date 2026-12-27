@@ -1,0 +1,9 @@
+{
+  "binding": "9f83a88ea358d945a9b610362fffa5620e485be56f770e7b64e6cbe2a624ffff",
+  "patch": "--- a/src/humanize/lists.py\n+++ b/src/humanize/lists.py\n@@ -28,6 +28,8 @@\n     Returns:\n         str: A string with commas and 'and' in the right places.\n     \"\"\"\n+    if len(items) < 2:\n+        return \"\"\n     if len(items) == 1:\n         return str(items[0])\n     elif len(items) == 2:\n",
+  "receipt": "fc545bf2d60ec62d2b80d3afa58e2c111c562559c1b4acb1010d790d363fe0a3",
+  "actor": "operator",
+  "files": {
+    "src/humanize/lists.py": "3281d902f840f2bcfcf1c21e7ccf08df1b36588d7c1fb8545d9cca5f6d47a667"
+  }
+}
