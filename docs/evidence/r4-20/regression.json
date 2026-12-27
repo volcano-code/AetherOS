@@ -1,0 +1,107 @@
+{
+  "scope": "historical_diagnostic_only",
+  "model_calls": 0,
+  "paired_credit": 0,
+  "mapping": [
+    {
+      "task": "D06",
+      "round": 1,
+      "receipt": "d60dca69089d4898eb52c0fdda442841f47415df5e4b62c8ff94fe55fa001ec4",
+      "previous": "compile_error",
+      "projection": "same_ast",
+      "roles": [
+        "dict_value",
+        "dict_value"
+      ],
+      "diff": "fcd461decbf9980cd5427e859a2e531ca18e5628a0725d255dcf5f612172a00f",
+      "public": {
+        "matched": 2,
+        "total": 2
+      },
+      "hidden": {
+        "matched": 8,
+        "total": 8
+      }
+    },
+    {
+      "task": "E03",
+      "round": 1,
+      "receipt": "1d29dde0a276a3732936abcec6b50723417820b083bc7a17de935c6845989e2b",
+      "previous": "unsafe_lookup",
+      "projection": "same_ast",
+      "roles": [
+        "dict_value"
+      ],
+      "diff": "0337e9459c053c677efb692191ae666f2147e306a1122d2b7c524d6761cf795c",
+      "public": {
+        "matched": 3,
+        "total": 3
+      },
+      "hidden": {
+        "matched": 4,
+        "total": 8
+      }
+    },
+    {
+      "task": "E03",
+      "round": 2,
+      "receipt": "86083cdd0ec6b8558a76e80074f87b530e44531cd9dfdeddab161df79fcf76bb",
+      "previous": "unsafe_lookup",
+      "projection": "same_ast",
+      "roles": [
+        "dict_value"
+      ],
+      "diff": "7c475411c29fe61e12033e43c58719a09d97ed35ccec3135776fbcf4b0629fe6",
+      "public": {
+        "matched": 3,
+        "total": 3
+      },
+      "hidden": {
+        "matched": 4,
+        "total": 8
+      }
+    },
+    {
+      "task": "E03",
+      "round": 3,
+      "receipt": "6eccf81c72a5d14d39cc8df25348989702f811bd7fc10eef6cd2aecb96410767",
+      "previous": "unsafe_lookup",
+      "projection": "rejected",
+      "reason": "changed surrounding code"
+    }
+  ],
+  "guards": {
+    "D02": {
+      "receipt": "29c975e4bc253af76b7fad49f3b0a2dee5855d76bd48e73cc539a6d3ef8b6e21",
+      "previous": "expected one predicate",
+      "current": "protected_effect",
+      "read_editable": false
+    },
+    "E10": {
+      "parameters": [
+        "model",
+        "cond_pred",
+        "uncond_pred",
+        "cond_scale",
+        "x",
+        "timestep",
+        "model_options"
+      ],
+      "visible": [
+        "cond",
+        "uncond_"
+      ],
+      "site": "A11",
+      "current": "signature_mismatch",
+      "executed": false
+    },
+    "E12": {
+      "scope": "mochi_te.<locals>.MochiTEModel_.__init__",
+      "site": "A2",
+      "line": 7,
+      "old_exposed": false,
+      "current": "condition",
+      "executed": false
+    }
+  }
+}
