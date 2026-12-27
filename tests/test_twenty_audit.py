@@ -22,6 +22,18 @@ class Metrics(TestCase):
         self.assertFalse(result["goals"]["seven_tasks"])
         self.assertTrue(result["goals"]["no_regression"])
 
+    def test_comparison_retains_its_experiment_name_when_checking_location_fields(self):
+        plan = twenty.load(twenty.EV / "plan.json")
+        batch = twenty.load(twenty.EV / "primary/frozen.json")
+        report = twenty.load(twenty.EV / "primary/report.json")
+        published = twenty.load(twenty.EV / "comparison.json")
+        search = {r["task"]: r["search"] for r in published["by_task"]}
+        computed = stats.comparison(self.old, plan, batch, report, search)
+        self.assertEqual(computed["group"], "primary")
+        self.assertEqual(computed, published)
+        with self.assertRaisesRegex(ValueError, "incorrect input"):
+            stats.paired_results(self.old, plan, batch, report, search, "compact")
+
     def test_gains_do_not_mask_lost_passes(self):
         m = deepcopy(self.m)
         m.update(

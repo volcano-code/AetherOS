@@ -204,8 +204,8 @@ def paired_results(old, plan, primary, report, search, name):
             and ranks["reranked"] == (top.index(target) + 1 if target in top else None),
             "rank discrepancy",
         )
-        for name in ("selected", "probes", "located"):
-            same(before[k][name], after[k][name])
+        for field in ("selected", "probes", "located"):
+            same(before[k][field], after[k][field])
         ctrl = old.plan["controls"][k]
         rows.append(
             dict(
