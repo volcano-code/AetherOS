@@ -130,6 +130,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     issue.placeholder="描述实际行为和预期结果。请包含英文业务关键词，无需指定文件或函数。";
     const examples=el("textarea");
     const mode=el("select");
+    const delivery=new Option("仓库原生测试 · 问题描述生成补丁","deliver");
+    if (data.delivery_policy && Object.keys(data.contracts||{}).length) mode.add(delivery);
     if (data.recovery_policy) mode.add(new Option("全仓定位 · 执行反馈纠错","recover"));
     if (data.resolution_policy) mode.add(new Option("全仓定位与消歧 · 约束表达式修复","resolve"));
     if (data.guided_policy) mode.add(new Option("表达式填空 · 约束与纠错","guided"));
@@ -155,7 +157,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     }
     function begin(preview) {
       if (!issue.value.trim()) {issue.focus();status.textContent="请先填写问题描述。";return;}
-      const raw=examples.value.trim()||"[]";
+      if (!preview && mode.value==="deliver") {
+        action({action:"deliver",repo:repo.value,issue:issue.value.trim(),model:model.value,id:crypto.randomUUID().replaceAll("-","")});
+        return;
+      }
+      const raw=mode.value==="deliver"?"[]":examples.value.trim()||"[]";
       try {
         if (!Array.isArray(JSON.parse(raw))) throw Error();
       } catch {
@@ -168,20 +174,43 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const locate=button("仅定位函数",()=>begin(true));
     locate.disabled=data.busy;
     const budget=el("p","project-meta");
+    const exampleField=label("公开复现样例（可选）",examples,"project-examples");
+    const help=el("p","project-meta","最多 8 组不同位置参数。实际结果可填 actual 或异常名 actual_error，也可整批省略。填写样例后会断网执行函数和候选。");
+    const fallback=mode.value;
+    let current;
     function update() {
       const r=repositories.get(repo.value);
+      const planForDelivery=data.contracts?.[r.id];
+      delivery.disabled=!planForDelivery;
+      if (r.id!==current) {
+        if (data.delivery_policy && planForDelivery && !previous) mode.value="deliver";
+        else if (mode.value==="deliver") mode.value=fallback;
+        current=r.id;
+      }
+      const native=mode.value==="deliver";
+      exampleField.style.display=help.style.display=native?"none":"";
       const plan=data.native?.find(p=>p.repo===r.id && p.reference===r.id);
       const files=plan&&!plan.problem ? plan.suites.filter(p=>p.endsWith(".py")).length : r.tests;
       meta.textContent=r.files+" 个 Python 文件 · "+r.functions+" 个函数 · "+
         (files ? files+" 个测试文件" : "未找到仓库测试");
       auto.disabled=!model.value||data.busy;
       const extended=["extended","statement","expression","compact","guided"].includes(mode.value);
-      const active={recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
+      const active={deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
       const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       budget.textContent=model.value ? limits : "本机暂不可推理，可先定位函数";
       results.replaceChildren();
       status.textContent="";
+      if (native) {
+        const plan=planForDelivery;
+        guide.replaceChildren(el("h2","","仓库验收"),el("strong","",r.name),el("code","",r.revision),
+          el("h3","","公开 "+plan.public+" 项 · 独立 "+plan.independent+" 项"),
+          el("code","project-path",plan.suite),
+          el("p","","只需填写问题与预期行为。BGE-M3 从父提交检索候选函数，本地模型选取并读取一个函数，生成可审核的语句修改。"),
+          el("p","","提案不会自动运行仓库代码。请先审核差异，再分别批准公开测试和独立验收。两者都通过后可以下载交付包。"),
+          el("p","","公开测试失败可授权再提案一次。新补丁须重新审核。整个过程不会改写当前工作目录。"));
+        return;
+      }
       guide.replaceChildren(el("h2","","本次快照"), el("strong","",r.name),el("code","",r.revision),
         el("p","","仅索引已提交的 Python 文件，不含工作区改动。"),
         el("h3","","自主模式"),el("p","","提供样例即授权在断网副本中探测最多 "+(active?active.probes:8)+" 个函数、执行最多 "+(active?active.executions:extended?6:4)+" 个候选。模型可修正"+(active?active.edits-1:extended?"两":"一")+"次，也可回退到规则搜索。仅使用可信仓库和无敏感信息的样例。"),
@@ -234,8 +263,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         box("",label("本地模型",model,"project-model"),budget)),
       label("问题描述",issue,"project-issue"),
       label("自主修复范围",mode,"project-mode"),
-      label("公开复现样例（可选）",examples,"project-examples"),
-      el("p","project-meta","最多 8 组不同位置参数。实际结果可填 actual 或异常名 actual_error，也可整批省略。填写样例后会断网执行函数和候选。"),
+      exampleField,help,
       box("project-actions",auto,...(data.resolution_policy?[locate]:[]),search),results);
     if (data.busy) status.textContent="已有任务执行中，请在修复记录中查看。";
     view.append(box("project-layout",form,guide));
@@ -463,7 +491,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     const config=data.contracts?.[j.repo];
     const bundle=j.contract && config?.binding===j.contract ? config : null;
     if (j.contract) checks(j,bundle,right);
@@ -486,7 +514,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       right.append(el("p","",(j.auto?"":"第 "+(i+1)+" 轮 · ")+"MCP "+a.calls+" 次 · "+a.tokens+" token · "+(a.elapsed_ms/1000).toFixed(1)+" 秒"));
       if (a.summary) {
         const s=a.summary;
-        part.append(el("h3","","自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
+        part.append(el("h3","",s.manual?"人工选择与编辑":"自主定位 · "+s.probes+" 个函数 · "+s.turns+" 轮推理"));
         if (s.correction) {
           const outcomes={corrected_public:"反馈纠错后通过公开样例",first_pass:"首次执行通过公开样例",
             rules_public:"规则回退通过公开样例",no_progress:"多次尝试没有进展",budget_exhausted:"已用完候选预算",
@@ -503,7 +531,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
           part.append(el("p","",d.policy+" · 诊断 "+c.diagnostics+" 次 · 编辑 "+c.edits+
             " 次 · 模型补丁执行 "+c.model_executions+" 次 · 规则补丁执行 "+c.rule_executions+" 次"));
           if (d.status==="unverified") part.append(el("strong","","未提供复现样例，仅有静态提案。"));
-          if (d.origin) part.append(el("p","","候选来源 · "+(d.origin==="model"?"模型编辑":"规则回退")));
+          if (d.origin) part.append(el("p","","候选来源 · "+(d.origin==="model"?"模型编辑":d.origin==="operator"?"人工编辑":"规则回退")));
         }
         for (const site of s.anchors||[]) {
           const [start,col,end,stop]=site.position;
@@ -511,7 +539,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
             " · L"+start+":"+col+"–L"+end+":"+stop+"（UTF-8 字节列，起点为 0）"));
         }
         if (j.linked) {
-          if (!s.resolution) part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
+          if (!s.resolution && !s.manual) part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
           if (s.alias_grounded) part.append(el("p","","已向模型说明调用方使用的导入别名。"));
           for (const [key,site] of Object.entries(j.sites||{})) {
             part.append(el("code","project-path",key+" · "+site.symbol+" · "+site.path+" L"+site.start+"–"+site.end));
@@ -559,7 +587,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
         if (a.after.detail || a.before.detail) part.append(fold("测试反馈",el("pre","source",a.after.detail||a.before.detail)));
       }
       if (a.native_receipt) part.append(fold("仓库测试回执摘要",el("code","",a.native_receipt)));
-      part.append(fold("模型回执摘要",el("code","",a.receipt)));
+      part.append(fold(a.summary?.manual?"人工编辑摘要":"模型回执摘要",el("code","",a.receipt)));
       left.append(i===j.attempts.length-1 ? part : fold("上一轮",part));
     });
     const command=(title,op,cls="primary")=>{

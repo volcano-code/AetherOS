@@ -10,7 +10,7 @@ from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, ca
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .vector_index import VectorIndex
-from . import acceptance, recovery_agent, review_cycle
+from . import acceptance, delivery_agent, recovery_agent, review_cycle
 
 STREAM = "workbench:local-repository:v1"
 RUNNING = {"generating", "testing", "accepting"}
@@ -35,6 +35,7 @@ def public(job):
             if key in check:
                 for field in ("nodes", "selected", "failed_indices", "failures", "kind", "missing"):
                     check[key].pop(field, None)
+    result.pop("operator_edits", None)
     result.pop("feedback", None)
     result.pop("examples", None)
     result.pop("public_examples", None)
@@ -104,6 +105,7 @@ class LocalJobs:
                         contracts={k: c.summary() for k, c in self.contracts.items()},
                         resolution_policy=resolution.descriptor(),
                         recovery_policy=recovery_agent.descriptor(),
+                        delivery_policy=delivery_agent.descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -150,7 +152,12 @@ class LocalJobs:
         with self.lock:
             jobs, head = self.history()
             events=[]
-            if action == "revise":
+            if action in ("deliver", "propose"):
+                extra = ("choice", "edits") if action == "propose" else ()
+                fields(body, "action", "id", "repo", "issue", "model", *extra)
+                repo, issue = self._input(body)
+                job = delivery_agent.reserve(repo, issue, body, self.auto_models, self.contracts, jobs)
+            elif action == "revise":
                 fields(body,"action","id","binding","proposal")
                 if jobs.get(body["id"],{}).get("repo") not in self.repos:
                     raise ApprovalError("stale_project_review",409)
@@ -256,6 +263,8 @@ class LocalJobs:
     def _candidate(self, job):
         repo = self.repos[job["repo"]]
         last = job["attempts"][-1]
+        if job.get("delivery"):
+            return delivery_agent.candidate(repo, job)
         if job.get("linked"):
             return linked_jobs.candidate(repo, job)
         if job.get("auto"):
@@ -319,6 +328,8 @@ class LocalJobs:
             elif job.get("locate"):
                 ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
                 resolution.preview(job, repo, ticket, self.vectors)
+            elif job["status"] == "generating" and job.get("delivery"):
+                delivery_agent.generate(job, repo, self.profiles[job["model"]], self.vectors, self._effect(who))
             elif job["status"] == "generating" and job.get("resolve"):
                 linked_jobs.generate(job, repo, self.profiles[job["model"]], vectors=self.vectors,
                                      effect=self._effect(who) if job.get("recover") else None)

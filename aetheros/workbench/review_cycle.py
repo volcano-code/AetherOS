@@ -128,6 +128,8 @@ def revise(registry, jobs, body, candidate, models, contract=None):
             "public_examples",
         )
     }
+    if job.get("delivery"):
+        child["delivery"] = True
     if "contract" in job:
         child["contract"] = job["contract"]
     child.update(
