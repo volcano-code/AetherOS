@@ -1,0 +1,366 @@
+{
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "calls": 1,
+          "code": {},
+          "diff": "",
+          "edits": [],
+          "elapsed_ms": 57005,
+          "error": "unchanged",
+          "events": [
+            {
+              "elapsed_ms": 11102,
+              "elapsed_ns": 11101229581,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "ee148a5d3e73db1ac408dd99cf3ad21e06fec27c93c5a0ec76a9f82c1ecd900d",
+              "sha256": "7e2ae03aaa5d7811e46aec9506bcbd065692f032369484df3d4d6a22b6b41c99",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 402,
+                "total_tokens": 415
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 25694,
+              "elapsed_ns": 25693236394,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "c24ef7943acca36fd6d28bbcd9ffe76e0acdabae7fd93271f0efc9658743dca3",
+              "sha256": "76411423d280b7cd407a35295bc96616d21c7610b90109624d612084c3977dab",
+              "stage": "edit",
+              "usage": {
+                "completion_tokens": 98,
+                "prompt_tokens": 310,
+                "total_tokens": 408
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 12068,
+              "elapsed_ns": 12067295790,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "27cc58e8a5d4eac94815f7e70e7063cc1b891fa149a758d4d8e8196b2519a998",
+              "sha256": "0738685c800b1487dec3ff6fcf249506f51886e74efc73f86e8e333aba3f93d0",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 28,
+                "prompt_tokens": 411,
+                "total_tokens": 439
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 8141,
+              "elapsed_ns": 8139170139,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "6988e05a92de873d1458e9d0aef8dd8f8f6b92138d3d45deca395495be639f66",
+              "sha256": "1b2f77a9d1288202f2d861adc0aefd98340becdb66da6ef04980cd216cd47e95",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 367,
+                "total_tokens": 403
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "proofs": [
+            [
+              {
+                "args_sha256": "868238428fcb6806e75a863951bfe192aad021d5e6b659108c0e8e3ea790c91b",
+                "receipt": {
+                  "action_sha256": "sha256:0280a21b4a41f20efff82ec4a3c3369868251926e2a434565702acc280a2be91",
+                  "effect_id": "768d0d57-123d-456f-918e-54c1ebded90c",
+                  "elapsed_ns": 41700334
+                },
+                "result_sha256": "609aea4da18eec85b3ca953c196b89fca6b22b5f9aab6d880cb64278deb69a67",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "83e17509d11363f98bfd962c07b877dc6cd81c49cefd7a318575f504c61e7c77",
+                "receipt": {
+                  "action_sha256": "sha256:d89c61cab98eb41fbf012fcbc391681039f2ab1abbbab1d32e2b40e6ce581464",
+                  "effect_id": "48ff01d0-4f83-44fa-883d-b0c9c788f1b9",
+                  "elapsed_ns": 2105282
+                },
+                "result_sha256": "48e8d5736fc7c098984660db7a5df52cb503854ab599c884678b810915b43c39",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "613f808cd738cc6d2fa7ad6cded81b47454ea31dbd4f7c3bcf453a5cd29042ec",
+                "receipt": {
+                  "action_sha256": "sha256:0feb80363ee5133ffae62c35ca9ca08effce2ddf660a95eed80180eeed03aad8",
+                  "effect_id": "f917b743-7e5f-438e-9ddd-0b9719d5992b",
+                  "elapsed_ns": 1900765
+                },
+                "result_sha256": "b830a0ed7b8e6eeceb6a9b03bc3416f50a11220a1458dde863456a3bdc9db6ba",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "85b0c903fdbfbfb4a086d1c1a06e2d169d527d85ca58b2754bfe41b05cf1f2f9",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "policy": "R4-23.5",
+              "status": "invalid"
+            },
+            "errors": [
+              "compile_error",
+              "new_iteration",
+              "unchanged"
+            ],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 2,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 4259,
+                  "symbol": "all_unique"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 4817,
+                  "symbol": "classify_unique"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/recipes.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 471,
+                  "symbol": "unique_everseen"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 4721,
+                  "symbol": "unique_in_window"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/recipes.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 507,
+                  "symbol": "unique_justseen"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/recipes.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 522,
+                  "symbol": "unique"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/recipes.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 219,
+                  "symbol": "all_equal"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 1181,
+                  "symbol": "bucket.__init__"
+                }
+              ],
+              "documents": "3e83d0802445b80806b310cf61badf84894814e6aefd6115e3e11743ebf02ebd",
+              "functions": 257,
+              "hits": 0,
+              "index_ms": 60920,
+              "input_sha256": "9ebe080e6792abf2964159ee67eb131c9b1518a6b0f282a300ea2d92057236a7",
+              "matched": 0,
+              "misses": 257,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 3,
+              "ranking_ms": 83,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 34,
+                "graph": 24,
+                "lexical": 24,
+                "merged": 34,
+                "structural": 24
+              },
+              "unseen_peers": 0
+            },
+            "status": "invalid",
+            "steps": [
+              {
+                "anchors": [
+                  "A:24",
+                  "A:25",
+                  "A:26"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 1
+              },
+              {
+                "anchors": [
+                  "A:24"
+                ],
+                "error": "new_iteration",
+                "executed": false,
+                "round": 2
+              },
+              {
+                "anchors": [
+                  "A:24"
+                ],
+                "error": "unchanged",
+                "executed": false,
+                "round": 3
+              }
+            ],
+            "trials": [],
+            "turns": 4
+          },
+          "tokens": 1665
+        }
+      ],
+      "auto": true,
+      "binding": "3dcb9fb193e1791850c72938282b37e956132bf2e43ae21ec0e9d896095056e0",
+      "citation": {
+        "end": 4291,
+        "function_start": 4259,
+        "path": "more_itertools/more.py",
+        "revision": "81c21a8db1c922260cd673841257fb9b112c1318",
+        "sha256": "810549cd7beaf23e36508697b3f129bb37eab05796eec22b7eed048456e2e7f0",
+        "start": 4259,
+        "symbol": "all_unique"
+      },
+      "contract": "5b42c4126b5de9ca9904df53c337390488b3f05ab7f9e63d6be9825271b8bf35",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "5072f9dae61344b3afcc9b60c8505234",
+      "issue": "all_unique ignores my callable key when the callable is falsey. It should still check uniqueness using that key. Without a key it should keep comparing the items themselves.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "5b42c4126b5de9ca9904df53c337390488b3f05ab7f9e63d6be9825271b8bf35",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "6f85dabbd36f3dd3594e1b3c781510e350d5c752c7fb8f77e5a51023b1755ec3",
+      "resolve": true,
+      "revision": "81c21a8db1c922260cd673841257fb9b112c1318",
+      "round": 1,
+      "sites": {
+        "A": {
+          "end": 4291,
+          "function_start": 4259,
+          "path": "more_itertools/more.py",
+          "revision": "81c21a8db1c922260cd673841257fb9b112c1318",
+          "sha256": "810549cd7beaf23e36508697b3f129bb37eab05796eec22b7eed048456e2e7f0",
+          "start": 4259,
+          "symbol": "all_unique"
+        }
+      },
+      "status": "invalid",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "deliver",
+          "cache": "cold",
+          "elapsed_ms": 127582,
+          "finished_ms": 1798386190604,
+          "outcome": "invalid",
+          "reservation": "7d9e284fd19949ce950d08b2cf6b0755",
+          "stages": [
+            {
+              "elapsed_ms": 7,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 61012,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 16927,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 2922,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 25694,
+              "name": "edit"
+            },
+            {
+              "elapsed_ms": 2,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 12069,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 356,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 8145,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 442,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 0
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "deliver",
+      "elapsed": 128.712,
+      "status": "invalid",
+      "id": "5072f9dae61344b3afcc9b60c8505234",
+      "binding": "3dcb9fb193e1791850c72938282b37e956132bf2e43ae21ec0e9d896095056e0"
+    }
+  ],
+  "changed": {},
+  "digest": null,
+  "errors": [],
+  "chrome": "144.0.7559.109",
+  "viewports": [
+    1280,
+    390
+  ],
+  "overflow": [
+    0,
+    0
+  ]
+}

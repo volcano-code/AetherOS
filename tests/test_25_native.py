@@ -103,3 +103,40 @@ class NativeMetrics(TestCase):
         ):
             with self.assertRaises(ValueError):
                 approvals([job], changed)
+
+    def test_archive_rejects_reused_authority_missing_actions_and_mutated_model_receipts(self):
+        from copy import deepcopy
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from shutil import copyfile
+        from aetheros.history import native_score as score
+        from aetheros.history.admission import save_new
+
+        plan = score.registration()
+        task = plan["tickets"]["N02"]
+        folder = score.EV / "native/N02"
+        record = score.load(folder / "walk.json")
+        row = score.workflow(plan, task, folder)
+        self.assertTrue(row["revised"] and row["tested"])
+        self.assertFalse(row["accepted"] or row["exported"])
+        for mutation in ("action", "grant", "usage", "issue", "tests", "export"):
+            with self.subTest(mutation=mutation), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                changed = deepcopy(record)
+                j, child = changed["jobs"]
+                if mutation == "action":
+                    changed["actions"].pop(1)
+                elif mutation == "grant":
+                    child["binding"] = j["binding"]
+                elif mutation == "usage":
+                    child["attempts"][0]["events"][1]["usage"]["completion_tokens"] += 1
+                elif mutation == "issue":
+                    j["issue"] = "other"
+                elif mutation == "tests":
+                    j["checks"]["public"]["after"]["failed"] = 0
+                else:
+                    save_new(root / "bundle.json", {})
+                save_new(root / "walk.json", changed)
+                copyfile(folder / "contract.json", root / "contract.json")
+                with self.assertRaises(ValueError):
+                    score.workflow(plan, task, root)

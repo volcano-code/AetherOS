@@ -1,0 +1,367 @@
+{
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "calls": 1,
+          "code": {},
+          "diff": "",
+          "edits": [],
+          "elapsed_ms": 57546,
+          "error": "expected_guard",
+          "events": [
+            {
+              "elapsed_ms": 12641,
+              "elapsed_ns": 12639476912,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "8f05466879bc79b25360903d14953801c62cf6b9c7203be609bc29880b6b20e3",
+              "sha256": "9f560fcff02911622bd8a25dee9065ddd568cbeee9859b6866cbb488fb600dc3",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 510,
+                "total_tokens": 523
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 28938,
+              "elapsed_ns": 28937128858,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "4aa45a6f5ebfd8ec667e93a03105df7e4e2a17067ab9438f9ac23168548eccb7",
+              "sha256": "72c48df7a001658f56794d7f76b195fed8c4cbfa583c27086b5fb062d43db406",
+              "stage": "edit",
+              "usage": {
+                "completion_tokens": 154,
+                "prompt_tokens": 382,
+                "total_tokens": 536
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 11137,
+              "elapsed_ns": 11135558943,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "273ffdb83f66aa0388843886f51672ef99d0700cc9c0c33e2b8c7df9e8ba045d",
+              "sha256": "08496d6f828ca4f9569dc198e6fc59095079e050ae242008319175e15c822f00",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 28,
+                "prompt_tokens": 530,
+                "total_tokens": 558
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 4830,
+              "elapsed_ns": 4828932157,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "7eac21290d487e7b88860e0b1cb825a233480c8c15bf3da928f752dd92097a2f",
+              "sha256": "5c09b7b3872df7f47761a654acbcd693c0762241113b6c49a1b70de6b9b9362e",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 28,
+                "prompt_tokens": 438,
+                "total_tokens": 466
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "proofs": [
+            [
+              {
+                "args_sha256": "8e9c4d3b0060a8e4c1fb1d3a4288e88bcd08003a88c227c4433540de2e0de7c1",
+                "receipt": {
+                  "action_sha256": "sha256:5bda4527c71ad8b710bfc9c897dd607544629cbd3bc957494f9632cced92f337",
+                  "effect_id": "e4609dc3-f510-4324-bfa0-ac05d8ac4474",
+                  "elapsed_ns": 29162102
+                },
+                "result_sha256": "1ba4fcd88df13a79d25f4b8196cb2e143fe6a9019eea9409d90f34edd905c8db",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "8f088556bb5ab580cb7ffe2773d4cfa39cc544446cab37a6bce05308820b4f0c",
+                "receipt": {
+                  "action_sha256": "sha256:92de26eed362fed8cc9d01af6d5d0714c680789b4c0fded2362003e8f2bb9c18",
+                  "effect_id": "7a83c575-9152-4a9c-9bb2-c4c9fec38f65",
+                  "elapsed_ns": 1049967
+                },
+                "result_sha256": "b316a71c4b2d3b3a972343db7ef0ac361d8fbcf7c68bd01d073baaf3439a9cb4",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "fdc1cd20c5307a719800079c579c38475d3eb59eb3df8dcdc28525a814717cae",
+                "receipt": {
+                  "action_sha256": "sha256:afa1a5bb3f0ac22c7f32cfaf93b638de2f74bba46154224e273ca39976172fd2",
+                  "effect_id": "3481a080-3803-4f84-8454-fad41afdf14a",
+                  "elapsed_ns": 977032
+                },
+                "result_sha256": "e55c7132291d6bd6113d89d7c75f5807e8754707b7cb8a5ed067c4cf666580e0",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "54ad7efa6e74d525b98525b3f29cdc8514d9834b1dbc26ae691e9b95556f2e71",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "policy": "R4-23.5",
+              "status": "invalid"
+            },
+            "errors": [
+              "unchanged",
+              "expected_guard",
+              "expected_guard"
+            ],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 4,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "boltons/strutils.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 201,
+                  "symbol": "singularize"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/strutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 235,
+                  "symbol": "pluralize"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/gcutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 68,
+                  "symbol": "get_all"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/statsutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 605,
+                  "symbol": "Stats.format_histogram"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/strutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 186,
+                  "symbol": "cardinalize"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/strutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 150,
+                  "symbol": "ordinalize"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/urlutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 136,
+                  "symbol": "find_all_links"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/dictutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 1029,
+                  "symbol": "subdict"
+                }
+              ],
+              "documents": "c4073b532461495d034390546a66c2ec3cceadb0b74518e0025eb8145495d7f2",
+              "functions": 871,
+              "hits": 0,
+              "index_ms": 152749,
+              "input_sha256": "21e8609905f617ce8c6590097def3d53a0058e95e2a9400dd5c2eea878c6ae59",
+              "matched": 0,
+              "misses": 871,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 2,
+              "ranking_ms": 167,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 53,
+                "graph": 32,
+                "lexical": 24,
+                "merged": 53,
+                "structural": 32
+              },
+              "unseen_peers": 0
+            },
+            "status": "invalid",
+            "steps": [
+              {
+                "anchors": [
+                  "A:15",
+                  "A:16",
+                  "A:19",
+                  "A:20"
+                ],
+                "error": "unchanged",
+                "executed": false,
+                "round": 1
+              },
+              {
+                "anchors": [
+                  "A:22"
+                ],
+                "error": "expected_guard",
+                "executed": false,
+                "round": 2
+              },
+              {
+                "anchors": [
+                  "A:22"
+                ],
+                "error": "expected_guard",
+                "executed": false,
+                "round": 3
+              }
+            ],
+            "trials": [],
+            "turns": 4
+          },
+          "tokens": 2083
+        }
+      ],
+      "auto": true,
+      "binding": "51977b3ef90b5e4a0376f725e2b546a2e67f796d32414fd72161e0adc92828ce",
+      "citation": {
+        "end": 232,
+        "function_start": 201,
+        "path": "boltons/strutils.py",
+        "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+        "sha256": "7cc60cb9be3c2eb9089b8ab70dc1df2c2b4719136343b651617c5e7e270b67cd",
+        "start": 201,
+        "symbol": "singularize"
+      },
+      "contract": "0b017e7a231b0420807e93cbcdc4fd1642636c057b9b6a1d283c1370c88b6dcd",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "20a5bf556dab45c6a536afd01d310cb0",
+      "issue": "singularize damages words that are already singular and end in double s. These words should be returned unchanged. Ordinary plural nouns should still work.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "0b017e7a231b0420807e93cbcdc4fd1642636c057b9b6a1d283c1370c88b6dcd",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "7638706ae3a151f507382152f093056b84d504c6cb3b1a5aceae3f32511c5834",
+      "resolve": true,
+      "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+      "round": 1,
+      "sites": {
+        "A": {
+          "end": 232,
+          "function_start": 201,
+          "path": "boltons/strutils.py",
+          "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+          "sha256": "7cc60cb9be3c2eb9089b8ab70dc1df2c2b4719136343b651617c5e7e270b67cd",
+          "start": 201,
+          "symbol": "singularize"
+        }
+      },
+      "status": "invalid",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "deliver",
+          "cache": "cold",
+          "elapsed_ms": 217273,
+          "finished_ms": 1798386059424,
+          "outcome": "invalid",
+          "reservation": "9dbf5da6d5184ad59a95aad340dd853c",
+          "stages": [
+            {
+              "elapsed_ms": 3,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 152921,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 16844,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 2090,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 28939,
+              "name": "edit"
+            },
+            {
+              "elapsed_ms": 9,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 11138,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 3,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 4831,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 491,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 0
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "deliver",
+      "elapsed": 218.981,
+      "status": "invalid",
+      "id": "20a5bf556dab45c6a536afd01d310cb0",
+      "binding": "51977b3ef90b5e4a0376f725e2b546a2e67f796d32414fd72161e0adc92828ce"
+    }
+  ],
+  "changed": {},
+  "digest": null,
+  "errors": [],
+  "chrome": "144.0.7559.109",
+  "viewports": [
+    1280,
+    390
+  ],
+  "overflow": [
+    0,
+    0
+  ]
+}

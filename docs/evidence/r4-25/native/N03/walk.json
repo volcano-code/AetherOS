@@ -1,0 +1,365 @@
+{
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "calls": 1,
+          "code": {},
+          "diff": "",
+          "edits": [],
+          "elapsed_ms": 42223,
+          "error": "compile_error",
+          "events": [
+            {
+              "elapsed_ms": 11208,
+              "elapsed_ns": 11206302531,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "a3a10030a4ca26178efd477183d383a55f83b8a8c976c68a5cfe00f92c905dd3",
+              "sha256": "fc0ad19932c765a1a402d9dcf55e6493493cf00f4127c6ad9e06acb02e72ac57",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 428,
+                "total_tokens": 441
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 18978,
+              "elapsed_ns": 18977793183,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "a4ba5d8744deb114dfa8522b2b066c6f07c13f6d86aff5cefa4465e38339eb34",
+              "sha256": "8086bde845e11831845115909a1437f78ee297e9cacb8aeb70a090cb3b19a79d",
+              "stage": "edit",
+              "usage": {
+                "completion_tokens": 94,
+                "prompt_tokens": 295,
+                "total_tokens": 389
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 7874,
+              "elapsed_ns": 7872234611,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "fe1d2fc92fc043d2ed15650dd9ba95aff663cf611d2d882a700d3908bde3c732",
+              "sha256": "69fe8c723aa84c5516984c90d28d60d869792c2faaa5a06f7875b98652089264",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 398,
+                "total_tokens": 424
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 4163,
+              "elapsed_ns": 4161709162,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "b3ed38db067be3e257b3a10747f2b2822b64f0d09a8e43c739bd778785d328c5",
+              "sha256": "a1cd3b6cfb64eaa8646f1e16d98f1795e0b94634d05a54b2970c54ecd00c3132",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 349,
+                "total_tokens": 375
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "proofs": [
+            [
+              {
+                "args_sha256": "70586c58ff82ce7ea9d5ea640d67230d958d5257eef6389f089e3a98a4c0fef0",
+                "receipt": {
+                  "action_sha256": "sha256:1186b5705cb47129397883c8630421ea553830605483a8e00ea8b3a5333ce3a3",
+                  "effect_id": "838dd9cb-afe5-4aef-8ac8-40e473f70710",
+                  "elapsed_ns": 28701456
+                },
+                "result_sha256": "47790b3062e96a10167baaec7e198e3ef2cb340e5c713c2fba155ab2e1fea0c4",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "613ceb7e514f16fc90f61d8c667ab4455ae04b74aee987fb99e5cd55efd46d8d",
+                "receipt": {
+                  "action_sha256": "sha256:99ad260257e3f283696784ad7042bc29c6c8e5916d3fda0d5e29399581d4baec",
+                  "effect_id": "360aea33-a96a-415c-97e0-5045e979258e",
+                  "elapsed_ns": 1081348
+                },
+                "result_sha256": "2a10bb8021a4396c8ce3646fc619dee41adf697e7057f5e279af77e8bbd00e41",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "f17faa8da9b6feaeafe5494bedbd9e1a3c7aab9969863f5e3ff0d494618dbd28",
+                "receipt": {
+                  "action_sha256": "sha256:04b7ead9fb4ad4398c7d69bcf46d791afd4bdb1270e2d1db2f2eec03818979cd",
+                  "effect_id": "f62c113a-b2f9-4253-a9ac-40403ecee729",
+                  "elapsed_ns": 970106
+                },
+                "result_sha256": "e69f8e408c00355a5fa0a3ebe4fcba6173f8dd3430b462b7376f3de45b642383",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "e861cdc1bf33ff43486d003edfc07329220c864c6f87aa1a7682a452c879b55f",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "policy": "R4-23.5",
+              "status": "invalid"
+            },
+            "errors": [
+              "compile_error",
+              "compile_error",
+              "compile_error"
+            ],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 4,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "boltons/strutils.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 551,
+                  "symbol": "bytes2human"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/statsutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 605,
+                  "symbol": "Stats.format_histogram"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/strutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 126,
+                  "symbol": "unit_len"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/statsutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 771,
+                  "symbol": "format_histogram_counts"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/mathutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 211,
+                  "symbol": "Bits.as_hex"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/ioutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 302,
+                  "symbol": "SpooledBytesIO.write"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/statsutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 658,
+                  "symbol": "Stats.describe"
+                },
+                {
+                  "observed": false,
+                  "path": "boltons/statsutils.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 726,
+                  "symbol": "describe"
+                }
+              ],
+              "documents": "b302e07c09fd25983aeea6e52d7ddf61823a9475efcb6e41100fc70ab97b47d1",
+              "functions": 870,
+              "hits": 0,
+              "index_ms": 155295,
+              "input_sha256": "8990bc0ad51e755f6170596b697c611fcc39eff59ee88b43ec6d06332e9a2ce6",
+              "matched": 0,
+              "misses": 870,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 1,
+              "ranking_ms": 186,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 52,
+                "graph": 32,
+                "lexical": 24,
+                "merged": 51,
+                "structural": 33
+              },
+              "unseen_peers": 0
+            },
+            "status": "invalid",
+            "steps": [
+              {
+                "anchors": [
+                  "A:17",
+                  "A:18"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 1
+              },
+              {
+                "anchors": [
+                  "A:17"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 2
+              },
+              {
+                "anchors": [
+                  "A:17"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 3
+              }
+            ],
+            "trials": [],
+            "turns": 4
+          },
+          "tokens": 1629
+        }
+      ],
+      "auto": true,
+      "binding": "0e8d3fd670e142e4e6c8ea0ab096a5e80198f3bb8e18672fb46b58a357b1451f",
+      "citation": {
+        "end": 570,
+        "function_start": 551,
+        "path": "boltons/strutils.py",
+        "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+        "sha256": "5af311db3820f548d9ee7e9801ee557754de684aec0d43ae598561576b93bee4",
+        "start": 551,
+        "symbol": "bytes2human"
+      },
+      "contract": "638ed47b59d700c252dde14f57ad26812ba0ba4f70432cc819dd07fa1c687f96",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "9b08e32addde45b8acc53c2ef21564c9",
+      "issue": "bytes2human formats an exact power of 1024 in the smaller unit. At each unit boundary the output should use the larger unit, and values below the boundary should keep the smaller unit.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "638ed47b59d700c252dde14f57ad26812ba0ba4f70432cc819dd07fa1c687f96",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "cd425252d6d5db2c0147c720d4ef81149fe531e46b4ad60a989bc8fa65a8264f",
+      "resolve": true,
+      "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+      "round": 1,
+      "sites": {
+        "A": {
+          "end": 570,
+          "function_start": 551,
+          "path": "boltons/strutils.py",
+          "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+          "sha256": "5af311db3820f548d9ee7e9801ee557754de684aec0d43ae598561576b93bee4",
+          "start": 551,
+          "symbol": "bytes2human"
+        }
+      },
+      "status": "invalid",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "deliver",
+          "cache": "cold",
+          "elapsed_ms": 204748,
+          "finished_ms": 1798385838998,
+          "outcome": "invalid",
+          "reservation": "1dd1e78ef90a447a81f0ccd5afe76a38",
+          "stages": [
+            {
+              "elapsed_ms": 4,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 155485,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 15519,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 2248,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 18979,
+              "name": "edit"
+            },
+            {
+              "elapsed_ms": 37,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 7876,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 54,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 4164,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 376,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 0
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "deliver",
+      "elapsed": 205.758,
+      "status": "invalid",
+      "id": "9b08e32addde45b8acc53c2ef21564c9",
+      "binding": "0e8d3fd670e142e4e6c8ea0ab096a5e80198f3bb8e18672fb46b58a357b1451f"
+    }
+  ],
+  "changed": {},
+  "digest": null,
+  "errors": [],
+  "chrome": "144.0.7559.109",
+  "viewports": [
+    1280,
+    390
+  ],
+  "overflow": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "calls": 2,
+          "code": {},
+          "diff": "",
+          "edits": [],
+          "elapsed_ms": 58790,
+          "error": "unchanged",
+          "events": [
+            {
+              "elapsed_ms": 13288,
+              "elapsed_ns": 13288145443,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "e89a32c1381f726fd1d9acf3d4b39e03d16cc4ad1f67a29b4542f4c03711ba4d",
+              "sha256": "8ea711295223e609eb4f9673b7358052ad8b4fbac31540091df53721b57ede37",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 544,
+                "total_tokens": 557
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 25972,
+              "elapsed_ns": 25971024223,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "704fb771db438489edd38803ce621f7be1693c40abb19c43feb8c9908fba3a26",
+              "sha256": "e5bc9225bfd80adc58ff4e77d6b930c0a340c95051da13ef56b20f966b822864",
+              "stage": "edit",
+              "usage": {
+                "completion_tokens": 128,
+                "prompt_tokens": 445,
+                "total_tokens": 573
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 13216,
+              "elapsed_ns": 13214255280,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "5f203ccacef7549452d08598b47dee636bca8e4ebb663b63a96854ff2ec89644",
+              "sha256": "7aa534f4f2adc658cba822beb71bdc1cfedf9cf99198f3cb965598a2200719d1",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 576,
+                "total_tokens": 608
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 6314,
+              "elapsed_ns": 6313160808,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "fb69a7a95b202bd435efbcce2f04e7e5c8bd9f0c023623f1469ee121c1992be7",
+              "sha256": "89c7804d959f4814a219068b400938ddaca11bd5a72bc90bcc7e9f0e380311ac",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 506,
+                "total_tokens": 538
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "proofs": [
+            [
+              {
+                "args_sha256": "ebd44e8c931c820a9f4414e47e7a97b5e30765169c938ecb6053cc595ce63322",
+                "receipt": {
+                  "action_sha256": "sha256:a1e730cd8583ec4b4315f8b54f59f4b809ebe4fde6f285e888759a6ec0dd912c",
+                  "effect_id": "1a8acba7-1bcb-481e-b35d-861613d3d519",
+                  "elapsed_ns": 30678483
+                },
+                "result_sha256": "b94ff7253f8302c80fd54b08ee519517214510eb32fb9c0ec7ce94962bc1728c",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "01017d1698f2f8f8799e802639aa64b8332261d88cdb9fc29cd378faa5cffe4f",
+                "receipt": {
+                  "action_sha256": "sha256:ef766666d8bc74e0e9e2677fb47f839846478772cd3e898f0e7a08933fc40eed",
+                  "effect_id": "06ee01cb-9443-45cc-9b8e-711359cce0b4",
+                  "elapsed_ns": 1077923
+                },
+                "result_sha256": "1932e4e566c8fa99c5edb65750de48983f3de38867939a1af84d8a0d12201ae5",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "55b9fd7a10c3df2ed44200422809b6f1f1aee78dd04805c7596ca2b826504244",
+                "receipt": {
+                  "action_sha256": "sha256:b57b8fec2f5a3d08fb92fc5df90ced96a8059ab4af01bd18c961e3c44a06f49d",
+                  "effect_id": "bfc659e5-6dc4-415b-b6a6-53e281ddf667",
+                  "elapsed_ns": 1155677
+                },
+                "result_sha256": "fbad73dcfd2a0f7c5a00671d77d47582373fcae4ed3e93c2e6e11b9ed474f53c",
+                "tool": "read"
+              }
+            ],
+            [
+              {
+                "args_sha256": "dd6b9c940d8ade2e9909269af5efad6f794ec09e1a4c2e0411a1101ffa3f596b",
+                "receipt": {
+                  "action_sha256": "sha256:c33294100856ed27b7edf1839f9a05fa886164ddc923cce6cc0975be55b30b4c",
+                  "effect_id": "d08d302a-0c9d-400b-bc69-b3264d11efea",
+                  "elapsed_ns": 36944665
+                },
+                "result_sha256": "e5acafaa434985b7975b66f7c441e86f64fdb0b8608685bd601472e82428d1d6",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "26199adbad953716f5e06cd9f7e39568e4cf1c4bef0c51334273aad938ec2405",
+                "receipt": {
+                  "action_sha256": "sha256:9e8778bb3c9756c74c5494e261963c2364fb071cde8e9f302ba4af8dd3bcd3ea",
+                  "effect_id": "1e430487-4fb3-48ce-a268-c92c33f06978",
+                  "elapsed_ns": 2206986
+                },
+                "result_sha256": "68e9de0d9d1b47b75aaa96c0f239f41503249cae60accd57078e557f74f045ac",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "03783ccf42d70fddac733c15cd79c4f9d99b283347a2e74fff60bf7fd3e52575",
+                "receipt": {
+                  "action_sha256": "sha256:66ae31c665f4b07be0102fd7ec4868283e1be56dd71a264b90ddd742a4201c83",
+                  "effect_id": "9c0c2d81-cfc5-4e6e-83df-2c7e99f5a678",
+                  "elapsed_ns": 2325056
+                },
+                "result_sha256": "807e28a7fe55459e012fb5935c986e9113efb60f7276160d20f89cdf27229967",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "d682187122fe4f1f57d7151994b8631c89d70b2b02277f4bfe1844ad8c4bc8b1",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "policy": "R4-23.5",
+              "status": "invalid"
+            },
+            "errors": [
+              "unchanged",
+              "unchanged",
+              "unchanged"
+            ],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 1,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 116,
+                  "symbol": "intcomma"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 196,
+                  "symbol": "intword"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/i18n.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 182,
+                  "symbol": "thousands_separator"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 506,
+                  "symbol": "metric"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 382,
+                  "symbol": "scientific"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 53,
+                  "symbol": "_format_not_finite"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 270,
+                  "symbol": "apnumber"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/number.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 311,
+                  "symbol": "fractional"
+                }
+              ],
+              "documents": "e2ea5fbe955d5c4f6d633c5a7c51829cfa5d9d6131d43bd01b2cfbda04b2be1c",
+              "functions": 34,
+              "hits": 0,
+              "index_ms": 11420,
+              "input_sha256": "5a18563be2004fce50d73229ca2f1500bd5d241da9a128b6986dc3ae1a157c9d",
+              "matched": 0,
+              "misses": 34,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 1,
+              "ranking_ms": 13,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 30,
+                "graph": 29,
+                "lexical": 24,
+                "merged": 30,
+                "structural": 29
+              },
+              "unseen_peers": 0
+            },
+            "status": "invalid",
+            "steps": [
+              {
+                "anchors": [
+                  "A:58",
+                  "A:59",
+                  "A:60"
+                ],
+                "error": "unchanged",
+                "executed": false,
+                "round": 1
+              },
+              {
+                "anchors": [
+                  "A:58"
+                ],
+                "error": "unchanged",
+                "executed": false,
+                "round": 2
+              },
+              {
+                "anchors": [
+                  "A:58"
+                ],
+                "error": "unchanged",
+                "executed": false,
+                "round": 3
+              }
+            ],
+            "trials": [],
+            "turns": 4
+          },
+          "tokens": 2276
+        }
+      ],
+      "auto": true,
+      "binding": "89f2e0e020889452ff64bfb054bb289b9edfa6009bf8265a7aae46fe9091c770",
+      "citation": {
+        "end": 176,
+        "function_start": 116,
+        "path": "src/humanize/number.py",
+        "revision": "14965a74953eb5119859975e7c452a04b481cdae",
+        "sha256": "5cb3c4646a7644c3287fa3dd58664be320a63ed3d484daeceab3e874a3af8a38",
+        "start": 116,
+        "symbol": "intcomma"
+      },
+      "contract": "9a6a31c836a5212a3fa2e22df00a47e59ecbd1637f24fee3860d0ef97a57fa72",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "b431cdf419da40e4884b7a6163a73425",
+      "issue": "Calling intcomma on a very large Python integer raises an overflow error. I need the full value with thousands separators and no lost digits.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "9a6a31c836a5212a3fa2e22df00a47e59ecbd1637f24fee3860d0ef97a57fa72",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "e65a2bf4f9274bd10114d4264ceffc9922b40f7ae056c3facab8852f82370102",
+      "resolve": true,
+      "revision": "14965a74953eb5119859975e7c452a04b481cdae",
+      "round": 1,
+      "sites": {
+        "A": {
+          "end": 176,
+          "function_start": 116,
+          "path": "src/humanize/number.py",
+          "revision": "14965a74953eb5119859975e7c452a04b481cdae",
+          "sha256": "5cb3c4646a7644c3287fa3dd58664be320a63ed3d484daeceab3e874a3af8a38",
+          "start": 116,
+          "symbol": "intcomma"
+        }
+      },
+      "status": "invalid",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "deliver",
+          "cache": "cold",
+          "elapsed_ms": 78095,
+          "finished_ms": 1798385523727,
+          "outcome": "invalid",
+          "reservation": "bd47d7cb58914daaad986e69c9b24093",
+          "stages": [
+            {
+              "elapsed_ms": 8,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 11437,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 16454,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 4312,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 25973,
+              "name": "edit"
+            },
+            {
+              "elapsed_ms": 5,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 13217,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 4,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 6315,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 364,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 0
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "deliver",
+      "elapsed": 79.933,
+      "status": "invalid",
+      "id": "b431cdf419da40e4884b7a6163a73425",
+      "binding": "89f2e0e020889452ff64bfb054bb289b9edfa6009bf8265a7aae46fe9091c770"
+    }
+  ],
+  "changed": {},
+  "digest": null,
+  "errors": [],
+  "chrome": "144.0.7559.109",
+  "viewports": [
+    1280,
+    390
+  ],
+  "overflow": [
+    0,
+    0
+  ]
+}

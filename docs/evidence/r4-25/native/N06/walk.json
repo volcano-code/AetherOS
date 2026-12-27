@@ -1,0 +1,418 @@
+{
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "calls": 3,
+          "code": {},
+          "diff": "",
+          "edits": [],
+          "elapsed_ms": 66879,
+          "error": "compile_error",
+          "events": [
+            {
+              "elapsed_ms": 10522,
+              "elapsed_ns": 10520718760,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "9210c24cb0fda8e0091dd42ca8eeab99b4f1e05ea78c37fc20dab1e388887015",
+              "sha256": "136247e64b29c2bf6e0bdff4637f3b9b0f0554dec0f54e6495de25e9e5793d61",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 371,
+                "total_tokens": 384
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 24677,
+              "elapsed_ns": 24676621607,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "cb88fcabdd584db9baee3f176c72eac5b256199a30fce33d713f46121ac14d4a",
+              "sha256": "0dba26873ffc9a6bd05cd843f29849e1e5d65c23cd1dc2abec22e5ef817a48ca",
+              "stage": "edit",
+              "usage": {
+                "completion_tokens": 76,
+                "prompt_tokens": 627,
+                "total_tokens": 703
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 21802,
+              "elapsed_ns": 21799991402,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "0a35e0d4835079600b36a8ecae89ebbcd1d0ebf7e627841b63fe3e8f0958de81",
+              "sha256": "f8635998bde10c7ac891df7a408c6385bdba859ece317f10a62f9c9f04ee2108",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 62,
+                "prompt_tokens": 718,
+                "total_tokens": 780
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 9878,
+              "elapsed_ns": 9877753365,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "0a35e0d4835079600b36a8ecae89ebbcd1d0ebf7e627841b63fe3e8f0958de81",
+              "sha256": "a324b11275047ce30bdaef13dd96787cdbde5a471294d5bbf2428d75b181fc4f",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 62,
+                "prompt_tokens": 718,
+                "total_tokens": 780
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "proofs": [
+            [
+              {
+                "args_sha256": "e873e8771c149ec057bb024f9031e20a4b75e112ad8f88f763d9a71b507b0920",
+                "receipt": {
+                  "action_sha256": "sha256:e273cc46903c6635e1e3f1dc5ebe7fdd6824465e3d13fa9d3a7c77793b354ac6",
+                  "effect_id": "9aadc2a9-64ca-497b-b63f-c2ec74aa0370",
+                  "elapsed_ns": 27557967
+                },
+                "result_sha256": "9f930e5170f6fba72883e819c267ee2b55c6c646010cf81206508ba22ab0acc4",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "b715862a66cef100bb7a8970932d2a28f10b44abd6d6e5c305b03e6a02f7d166",
+                "receipt": {
+                  "action_sha256": "sha256:b0a8af1d896f835b23f4ee514bf5c4641116d87012ec7e4dba562a4242e76e71",
+                  "effect_id": "d1623f54-5a0b-4408-b701-d7e32b4a7b6b",
+                  "elapsed_ns": 1101908
+                },
+                "result_sha256": "0ce05768f1eac96abbbd562b48328ce6e31c83940d62d8c77b1af9622db2638d",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "561504ab64e07c0eeb7d660ddc9a923dc13084fe97088b8090e0a32d0b9b0310",
+                "receipt": {
+                  "action_sha256": "sha256:40e4fcde224c023e9a65de7684393cd5ea581d804fa09792de2a344f7abaabfd",
+                  "effect_id": "20511049-0b43-4ac6-bfd2-74ad4242ca15",
+                  "elapsed_ns": 865952
+                },
+                "result_sha256": "41d47c8c2a8a61d00437dbcbf961c9ba15cd49f56283eeeaf44288334d81ea13",
+                "tool": "read"
+              }
+            ],
+            [
+              {
+                "args_sha256": "0c22a8b8aa1f3af7ccdadbfabefce109067950f9ac56b3c4236312b588806435",
+                "receipt": {
+                  "action_sha256": "sha256:3e9ff81214146c0e1b80d71d4178f6dc3e5539e6b04c47233d9eaabc4969c626",
+                  "effect_id": "50a59516-f7d6-488b-9071-aa8a08a8a865",
+                  "elapsed_ns": 28986888
+                },
+                "result_sha256": "6d7a47c05ef74303a9951915627190f66d9fcde5afe67c804dcd5cb7cdf09292",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "e4c6d7593f1023919b355ae438df1e949fc1e9566645eab3e2be43d5b98cab2d",
+                "receipt": {
+                  "action_sha256": "sha256:5d6100a592118d839e5427eb6de64c6ace1bed0892f5989cc84f5dbec2cc8c1b",
+                  "effect_id": "2197d20f-06a9-4cc1-897c-54504dd2605b",
+                  "elapsed_ns": 1234831
+                },
+                "result_sha256": "37d52593bc5d5e21b20d65f5a27afc1e0434c7f3137820f53170d38782ecd8c6",
+                "tool": "read"
+              },
+              {
+                "args_sha256": "c03f64f0f330f6aeb532f7e9ffa6edcbb07181182dd78b56eb3790fee426f210",
+                "receipt": {
+                  "action_sha256": "sha256:fe962cf49f8eb67040257fb90609214a021011ceb1563ce324590af58f3616f2",
+                  "effect_id": "4230b9f9-c6f5-419c-b819-1aa059c017f8",
+                  "elapsed_ns": 1128858
+                },
+                "result_sha256": "04d4acc25ff8b08515a8b9ec4a11552b6dd30432360ecce9673495890f0e1444",
+                "tool": "read"
+              }
+            ],
+            [
+              {
+                "args_sha256": "26be3526bacb74dc2de76af09952495537049750640887f15127e361fdcf49e2",
+                "receipt": {
+                  "action_sha256": "sha256:66c076199a35fe534e10094a080bcd29a96fefff10dbe823c34dc6b6efd34e43",
+                  "effect_id": "13f20e5a-9b9e-4b0c-9758-232ed0737987",
+                  "elapsed_ns": 34721279
+                },
+                "result_sha256": "4e93e7afedc52c953188fefc22c47d0c2d84a29b94328badbf8d3e705f6d0d97",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "df4f9f9720412cdaaa981814eb85cb789dc1e6b390c287086df8f8e389510f1a",
+                "receipt": {
+                  "action_sha256": "sha256:7a3d3e66abae93a74d80006cc3db7883205c7b182fe5aa770bb94b137da344d8",
+                  "effect_id": "637babce-31e2-4db3-a902-10914c67796c",
+                  "elapsed_ns": 1552667
+                },
+                "result_sha256": "4e93e7afedc52c953188fefc22c47d0c2d84a29b94328badbf8d3e705f6d0d97",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "e78f82bb039b4e243a98cc9d285b8678a8efe24e8f4159db41cbf651f679da20",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "policy": "R4-23.5",
+              "status": "invalid"
+            },
+            "errors": [
+              "compile_error",
+              "compile_error",
+              "compile_error"
+            ],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 1,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 1304,
+                  "symbol": "interleave_evenly"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 1370,
+                  "symbol": "interleave_randomly"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 1272,
+                  "symbol": "interleave"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/recipes.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 541,
+                  "symbol": "iter_except"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 3728,
+                  "symbol": "filter_except"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 1286,
+                  "symbol": "interleave_longest"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 3599,
+                  "symbol": "only"
+                },
+                {
+                  "observed": false,
+                  "path": "more_itertools/more.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 3752,
+                  "symbol": "map_except"
+                }
+              ],
+              "documents": "9f0709f11bb0bc7ee6937d9cde7725b7d1c2d7686f01e6020e4f8caf0d7ec1b3",
+              "functions": 252,
+              "hits": 0,
+              "index_ms": 63403,
+              "input_sha256": "2ddb5c3427619886299674a9efe0eb4f26d828c1ea3f154a3367f07b2a28b8cf",
+              "matched": 0,
+              "misses": 252,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 3,
+              "ranking_ms": 99,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 39,
+                "graph": 27,
+                "lexical": 24,
+                "merged": 39,
+                "structural": 27
+              },
+              "unseen_peers": 0
+            },
+            "status": "invalid",
+            "steps": [
+              {
+                "anchors": [
+                  "A:34"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 1
+              },
+              {
+                "anchors": [
+                  "A:34"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 2
+              },
+              {
+                "anchors": [
+                  "A:34"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 3
+              }
+            ],
+            "trials": [],
+            "turns": 4
+          },
+          "tokens": 2647
+        }
+      ],
+      "auto": true,
+      "binding": "25248db771875e366fbd81e590894a555bb154da24c73869c44bcdfb93a4b802",
+      "citation": {
+        "end": 1367,
+        "function_start": 1304,
+        "path": "more_itertools/more.py",
+        "revision": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+        "sha256": "e074d19e83b86e3766c16ef1b74c93b9c9859c03b0aa1d46f43fabc8f90b6b1c",
+        "start": 1304,
+        "symbol": "interleave_evenly"
+      },
+      "contract": "ccde975ae02eb5f46bd2e16d5228fec1d971cfa7dbe52c72ef3a4fb8e8b11db3",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "61fc93ae829648829fce6bd0d69e0f9c",
+      "issue": "interleave_evenly raises an exception when given an empty collection of iterables. With nothing to interleave I expect no results and no exception.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "ccde975ae02eb5f46bd2e16d5228fec1d971cfa7dbe52c72ef3a4fb8e8b11db3",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "b504e372a0406ea83d2a89f295d058fdf5c84b295b147ff98083f9c87a436585",
+      "resolve": true,
+      "revision": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+      "round": 1,
+      "sites": {
+        "A": {
+          "end": 1367,
+          "function_start": 1304,
+          "path": "more_itertools/more.py",
+          "revision": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+          "sha256": "e074d19e83b86e3766c16ef1b74c93b9c9859c03b0aa1d46f43fabc8f90b6b1c",
+          "start": 1304,
+          "symbol": "interleave_evenly"
+        }
+      },
+      "status": "invalid",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "deliver",
+          "cache": "cold",
+          "elapsed_ms": 141514,
+          "finished_ms": 1798386335233,
+          "outcome": "invalid",
+          "reservation": "2675eb674ae64c9084a967ff41ce9cdd",
+          "stages": [
+            {
+              "elapsed_ms": 7,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 63512,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 14111,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 7066,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 24678,
+              "name": "edit"
+            },
+            {
+              "elapsed_ms": 6,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 21805,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 3,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 9879,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 443,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 0
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "deliver",
+      "elapsed": 142.114,
+      "status": "invalid",
+      "id": "61fc93ae829648829fce6bd0d69e0f9c",
+      "binding": "25248db771875e366fbd81e590894a555bb154da24c73869c44bcdfb93a4b802"
+    }
+  ],
+  "changed": {},
+  "digest": null,
+  "errors": [],
+  "chrome": "144.0.7559.109",
+  "viewports": [
+    1280,
+    390
+  ],
+  "overflow": [
+    0,
+    0
+  ]
+}

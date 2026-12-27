@@ -1,0 +1,762 @@
+{
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "calls": 1,
+          "code": {
+            "A": "def _convert_aware_datetime(\n    value: dt.datetime | dt.timedelta | float | None,\n) -> Any:\n    \"\"\"Convert aware datetime to naive datetime and pass through any other type.\"\"\"\n    import datetime as dt\n\n    if isinstance(value, dt.datetime) and value.tzinfo is not None:\n        value = value.replace(tzinfo=None)\n        value = dt.datetime.fromtimestamp(value.timestamp())\n    return value"
+          },
+          "diff": "--- a/src/humanize/time.py\n+++ b/src/humanize/time.py\n@@ -304,6 +304,7 @@\n     import datetime as dt\n \n     if isinstance(value, dt.datetime) and value.tzinfo is not None:\n+        value = value.replace(tzinfo=None)\n         value = dt.datetime.fromtimestamp(value.timestamp())\n     return value\n \n",
+          "edits": [
+            {
+              "at": "7",
+              "new": "if isinstance(value, dt.datetime) and value.tzinfo is not None:\n        value = value.replace(tzinfo=None)\n        value = dt.datetime.fromtimestamp(value.timestamp())",
+              "op": "replace"
+            }
+          ],
+          "elapsed_ms": 28778,
+          "error": "test_failed",
+          "events": [
+            {
+              "elapsed_ms": 11776,
+              "elapsed_ns": 11775694558,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "a18eb998d1efba12096d95fd816097917ec3107493e041890a51950e7d5007a1",
+              "sha256": "abd01f6039455bca03a4c40636c8a63091704a4ae39fc17eaf483e8be93c8e02",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 445,
+                "total_tokens": 458
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 17002,
+              "elapsed_ns": 17001163661,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "8f2ba2ee9a3119ff65d8f9b6df352bdc1f6a97ea4670b6b623e1146394754717",
+              "sha256": "0f7c8f9578bde30d8b97201e167b0a4b15157c4e473cbbabca3fbd7e3d7f6a2d",
+              "stage": "edit",
+              "usage": {
+                "completion_tokens": 75,
+                "prompt_tokens": 239,
+                "total_tokens": 314
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "native_receipt": "929d5bea135e893929635fd8a10d50e523dfa9533056c410b44d1ce2930b0e7e",
+          "proofs": [
+            [
+              {
+                "args_sha256": "63929469a0c9d5b9ab9f62859d637be34555fcfd60df391e3f7739ac97557e3e",
+                "receipt": {
+                  "action_sha256": "sha256:e46b3e55fd5b862538f24178811211f90c726ffe2566609ac9ead260fe7f93d2",
+                  "effect_id": "83ff1499-3200-4df4-a51c-27e737b9bd63",
+                  "elapsed_ns": 26950918
+                },
+                "result_sha256": "8ec3a4f697868d34948716f4ec4eccb3a3f02eb847d102777d9627ce6fcaad91",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "fbe6aef2cc6611721d484512e27bb6994f589b1583ca1e7ff6ffc9bd31f03bc7",
+                "receipt": {
+                  "action_sha256": "sha256:e79fac1db32503328de3348e0cd6ce9fa37fa412dc9d3bacaf212470e613306a",
+                  "effect_id": "30873dca-df42-4c7d-b9ac-480c185c8432",
+                  "elapsed_ns": 1216716
+                },
+                "result_sha256": "8ec3a4f697868d34948716f4ec4eccb3a3f02eb847d102777d9627ce6fcaad91",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "301847c20f49e66615552f36a5f795d6fa1b13f7116720ac3755f0a229f3f5d8",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 1,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "origin": "model",
+              "patch": "0165054ceaee9e38e810e6374d425b70e2da1e4a0b30232768a65b0c85390a03",
+              "policy": "R4-23.5",
+              "status": "pending"
+            },
+            "errors": [],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 1,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 311,
+                  "symbol": "naturalday"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 343,
+                  "symbol": "naturaldate"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 300,
+                  "symbol": "_convert_aware_datetime"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 249,
+                  "symbol": "naturaltime"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 68,
+                  "symbol": "_date_and_delta"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 47,
+                  "symbol": "_now"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 53,
+                  "symbol": "_abs_timedelta"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/lists.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 12,
+                  "symbol": "natural_list"
+                }
+              ],
+              "documents": "50b8bda9574671e5f9acd4b2bd5c12a958451eeef332ca91293dc0328a58abbe",
+              "functions": 34,
+              "hits": 0,
+              "index_ms": 11738,
+              "input_sha256": "5308ae541660aeafef4b3ce636ec8f24ae80f3e5e7be6436b6c3df63de09cb91",
+              "matched": 0,
+              "misses": 34,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 0,
+              "ranking_ms": 10,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 28,
+                "graph": 16,
+                "lexical": 12,
+                "merged": 28,
+                "structural": 16
+              },
+              "unseen_peers": 0
+            },
+            "status": "pending",
+            "steps": [
+              {
+                "anchors": [
+                  "A:7"
+                ],
+                "executed": false,
+                "round": 1
+              }
+            ],
+            "trials": [],
+            "turns": 2
+          },
+          "tokens": 772
+        }
+      ],
+      "auto": true,
+      "binding": "700fa78e67b4878b0538bd1ae5bbe8304e2ac664ce7383ede2f0504b281b78cc",
+      "checks": {
+        "public": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 383,
+            "collection": "d501939148bf33961fb5bbfd8c7190fc5c88736fd2a6341aa5acb1a59ab5d816",
+            "duration_ms": 1352,
+            "environment": "18acf41e5c8ae57b11922cd19a9b15c6399684f3c92f73f7916334850d22ab16",
+            "exited": true,
+            "failed": 1,
+            "failed_indices": [
+              155
+            ],
+            "failures": [
+              "tests/test_time.py::test_naturaldate_tz_aware"
+            ],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "AssertionError",
+            "nodes": [
+              {
+                "digest": "e3c9599824b240672a5bcca2ae731fcfa41c5bee72657226445b0b0c33bc11cc",
+                "name": "tests/test_time.py::test_naturaldate_tz_aware",
+                "sub": []
+              }
+            ],
+            "outcomes": "8419a0667ab68ec8d48d41e6b32f602c390c12f052afb32c65da4abe976f5bac",
+            "pytest": "9.2.0",
+            "run": "2dc383c0-ca13-4d94-95e3-394d38fd2bb0",
+            "selected": [
+              155
+            ],
+            "skipped": 0,
+            "source": "c5716831bb0c64bcd00e7a19cbbc96ed3eaee1c82b3f7f7c464da683ef3e4c9f",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "0b09a5f15c9c3f5a10a6c2d85feb9ae5494d07ce1a91cd23b44b1a058d2b8839",
+            "total": 1
+          },
+          "approval": "cdde96273ecca6c9a206b476598b9cebf91ca5b7baff26ce8a7e0f0bbb83a28a",
+          "at": "2026-12-27T15:32:54.208383+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 383,
+            "collection": "d501939148bf33961fb5bbfd8c7190fc5c88736fd2a6341aa5acb1a59ab5d816",
+            "duration_ms": 1357,
+            "environment": "18acf41e5c8ae57b11922cd19a9b15c6399684f3c92f73f7916334850d22ab16",
+            "exited": true,
+            "failed": 1,
+            "failed_indices": [
+              155
+            ],
+            "failures": [
+              "tests/test_time.py::test_naturaldate_tz_aware"
+            ],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "AssertionError",
+            "nodes": [
+              {
+                "digest": "e3c9599824b240672a5bcca2ae731fcfa41c5bee72657226445b0b0c33bc11cc",
+                "name": "tests/test_time.py::test_naturaldate_tz_aware",
+                "sub": []
+              }
+            ],
+            "outcomes": "8419a0667ab68ec8d48d41e6b32f602c390c12f052afb32c65da4abe976f5bac",
+            "pytest": "9.2.0",
+            "run": "e2bf742c-3c7a-496d-b6e7-3571de6b4655",
+            "selected": [
+              155
+            ],
+            "skipped": 0,
+            "source": "5365512fa69f0fd6d2f878d8321dbc5b4329c8a0de6fffd14ce2ac994f6b7299",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "0b09a5f15c9c3f5a10a6c2d85feb9ae5494d07ce1a91cd23b44b1a058d2b8839",
+            "total": 1
+          },
+          "seal": "929d5bea135e893929635fd8a10d50e523dfa9533056c410b44d1ce2930b0e7e",
+          "verdict": "failed"
+        }
+      },
+      "citation": {
+        "end": 308,
+        "function_start": 300,
+        "path": "src/humanize/time.py",
+        "revision": "b172d67eac6a623db14020653cb311d29338d01f",
+        "sha256": "7d298f81d2f87ac921a9f1829bc88b23a88691a63b88afa542863fcb1081209d",
+        "start": 300,
+        "symbol": "_convert_aware_datetime"
+      },
+      "contract": "c5cfc2033b1919b3c72e5c407d8a360e150ba2d7b94a43eb88da8064ae8dcee0",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "36f9b2bd0a9e45f2a6ac1f9e766633b8",
+      "issue": "Passing a timezone-aware datetime to naturalday or naturaldate can fail. It should produce a human-readable day or date, as it does for a naive datetime.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "c5cfc2033b1919b3c72e5c407d8a360e150ba2d7b94a43eb88da8064ae8dcee0",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "d53d82e6f7319ed59396f3065cf9c3ff3c82ad5ae7aca9a329bf9d51c759f956",
+      "resolve": true,
+      "revision": "b172d67eac6a623db14020653cb311d29338d01f",
+      "round": 1,
+      "sites": {
+        "A": {
+          "end": 308,
+          "function_start": 300,
+          "path": "src/humanize/time.py",
+          "revision": "b172d67eac6a623db14020653cb311d29338d01f",
+          "sha256": "7d298f81d2f87ac921a9f1829bc88b23a88691a63b88afa542863fcb1081209d",
+          "start": 300,
+          "symbol": "_convert_aware_datetime"
+        }
+      },
+      "status": "superseded",
+      "successor": "7bbc844e435a445f8bc2c97b2c5291aa",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "deliver",
+          "cache": "cold",
+          "elapsed_ms": 45929,
+          "finished_ms": 1798385573423,
+          "outcome": "review",
+          "reservation": "aea43a799531419199cff653907faa5a",
+          "stages": [
+            {
+              "elapsed_ms": 7,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 11751,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 14785,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 1988,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 17002,
+              "name": "edit"
+            },
+            {
+              "elapsed_ms": 393,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 0
+        },
+        {
+          "action": "test",
+          "cache": null,
+          "elapsed_ms": 2765,
+          "finished_ms": 1798385576973,
+          "outcome": "failed",
+          "reservation": "28c9a52cb4b74b4bb7110118519220fb",
+          "stages": [
+            {
+              "elapsed_ms": 24,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 2740,
+              "name": "container"
+            }
+          ],
+          "waiting_ms": 785
+        }
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "calls": 1,
+          "code": {},
+          "diff": "",
+          "edits": [],
+          "elapsed_ms": 45918,
+          "error": "compile_error",
+          "events": [
+            {
+              "elapsed_ms": 11390,
+              "elapsed_ns": 11389743823,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "a18eb998d1efba12096d95fd816097917ec3107493e041890a51950e7d5007a1",
+              "sha256": "b4b350bc909a8578e1ac0a8ba978c1a9585ad315312cf75c5e31e8fc6baf876f",
+              "stage": "diagnose",
+              "usage": {
+                "completion_tokens": 13,
+                "prompt_tokens": 445,
+                "total_tokens": 458
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 13026,
+              "elapsed_ns": 13025534548,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "dd9e1114a8aff7d53b7039c270012977efc1d497bcc3b1f0398aa61316395620",
+              "sha256": "a3cc1ba7375001be7da5dca8b65dd2839b66bac859151681fc7ddbc7d73b0614",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 297,
+                "total_tokens": 346
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 12224,
+              "elapsed_ns": 12223733916,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "00768347bf6a6aa26b919c7b214157ce00cdaeb9c630e78bcf463bdc17fd4879",
+              "sha256": "1e44291ea8ac3ddcf448618ce377f1ebe18eb43d96597a4abb6b8710060b98bd",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 375,
+                "total_tokens": 425
+              },
+              "version": "0.13.4"
+            },
+            {
+              "elapsed_ms": 9278,
+              "elapsed_ns": 9277880382,
+              "finish": "stop",
+              "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "request_sha256": "00768347bf6a6aa26b919c7b214157ce00cdaeb9c630e78bcf463bdc17fd4879",
+              "sha256": "8ebe2116d1d4dfaf84b9a4d6aa9d7b9064f302d218ed1f22a7e6d165c15e4852",
+              "stage": "correct",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 375,
+                "total_tokens": 425
+              },
+              "version": "0.13.4"
+            }
+          ],
+          "proofs": [
+            [
+              {
+                "args_sha256": "63929469a0c9d5b9ab9f62859d637be34555fcfd60df391e3f7739ac97557e3e",
+                "receipt": {
+                  "action_sha256": "sha256:b424fb16821eede0e94c242bc3fbdfb90dcc975ad9f0afc67aee83ac57bfc9de",
+                  "effect_id": "a7d8b562-f6a4-46f6-b1c2-ba47197db577",
+                  "elapsed_ns": 29411596
+                },
+                "result_sha256": "8ec3a4f697868d34948716f4ec4eccb3a3f02eb847d102777d9627ce6fcaad91",
+                "tool": "search"
+              },
+              {
+                "args_sha256": "fbe6aef2cc6611721d484512e27bb6994f589b1583ca1e7ff6ffc9bd31f03bc7",
+                "receipt": {
+                  "action_sha256": "sha256:57d1a3de06fa5142ae1710c38a2d0e7aa79077aa4ad41a1774f5f60d5bb19c1e",
+                  "effect_id": "d1a5044b-52f3-4938-8621-6fe4d10ed2d0",
+                  "elapsed_ns": 1115127
+                },
+                "result_sha256": "8ec3a4f697868d34948716f4ec4eccb3a3f02eb847d102777d9627ce6fcaad91",
+                "tool": "read"
+              }
+            ]
+          ],
+          "receipt": "d7651311058733818859b3f168d2df8b823f0e1e7368ffd1e1c13ad481562205",
+          "summary": {
+            "decision": {
+              "counts": {
+                "diagnostics": 1,
+                "edits": 3,
+                "model_executions": 0,
+                "rule_executions": 0
+              },
+              "policy": "R4-23.5",
+              "status": "invalid"
+            },
+            "errors": [
+              "compile_error",
+              "compile_error",
+              "compile_error"
+            ],
+            "lines": [],
+            "probes": 8,
+            "resolution": {
+              "batches": 0,
+              "candidates": [
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 311,
+                  "symbol": "naturalday"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 343,
+                  "symbol": "naturaldate"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": true,
+                  "start": 300,
+                  "symbol": "_convert_aware_datetime"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 249,
+                  "symbol": "naturaltime"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 68,
+                  "symbol": "_date_and_delta"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 47,
+                  "symbol": "_now"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/time.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 53,
+                  "symbol": "_abs_timedelta"
+                },
+                {
+                  "observed": false,
+                  "path": "src/humanize/lists.py",
+                  "result": "static",
+                  "selected": false,
+                  "start": 12,
+                  "symbol": "natural_list"
+                }
+              ],
+              "documents": "50b8bda9574671e5f9acd4b2bd5c12a958451eeef332ca91293dc0328a58abbe",
+              "functions": 34,
+              "hits": 34,
+              "index_ms": 1,
+              "input_sha256": "5308ae541660aeafef4b3ce636ec8f24ae80f3e5e7be6436b6c3df63de09cb91",
+              "matched": 0,
+              "misses": 0,
+              "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+              "probe_ms": 0,
+              "ranking_ms": 40,
+              "reason": "model",
+              "routes": {
+                "dense": 24,
+                "full": 28,
+                "graph": 16,
+                "lexical": 12,
+                "merged": 28,
+                "structural": 16
+              },
+              "unseen_peers": 0
+            },
+            "status": "invalid",
+            "steps": [
+              {
+                "anchors": [
+                  "A:7"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 1
+              },
+              {
+                "anchors": [
+                  "A:7"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 2
+              },
+              {
+                "anchors": [
+                  "A:7"
+                ],
+                "error": "compile_error",
+                "executed": false,
+                "round": 3
+              }
+            ],
+            "trials": [],
+            "turns": 4
+          },
+          "tokens": 1654
+        }
+      ],
+      "auto": true,
+      "binding": "efd7b567d792165ff64b2894a1ee2b8646b2a99293bfd1a6d56aeade0bc9ac76",
+      "citation": {
+        "end": 308,
+        "function_start": 300,
+        "path": "src/humanize/time.py",
+        "revision": "b172d67eac6a623db14020653cb311d29338d01f",
+        "sha256": "7d298f81d2f87ac921a9f1829bc88b23a88691a63b88afa542863fcb1081209d",
+        "start": 300,
+        "symbol": "_convert_aware_datetime"
+      },
+      "contract": "c5cfc2033b1919b3c72e5c407d8a360e150ba2d7b94a43eb88da8064ae8dcee0",
+      "delivery": true,
+      "expression": false,
+      "guided": false,
+      "id": "7bbc844e435a445f8bc2c97b2c5291aa",
+      "issue": "Passing a timezone-aware datetime to naturalday or naturaldate can fail. It should produce a human-readable day or date, as it does for a naive datetime.",
+      "linked": true,
+      "model": "q8",
+      "native_binding": "c5cfc2033b1919b3c72e5c407d8a360e150ba2d7b94a43eb88da8064ae8dcee0",
+      "native_feedback": {
+        "changes": [
+          "+        value = value.replace(tzinfo=None)"
+        ],
+        "failed": 1,
+        "patch": "0165054ceaee9e38e810e6374d425b70e2da1e4a0b30232768a65b0c85390a03",
+        "receipt": "929d5bea135e893929635fd8a10d50e523dfa9533056c410b44d1ce2930b0e7e",
+        "syntax": "4a5088b3543863d23832391a451929de52c2f975cb78b082dbf9fd425f8a7fd2",
+        "tests": [
+          "tests/test_time.py::test_naturaldate_tz_aware"
+        ],
+        "total": 1
+      },
+      "parent": "36f9b2bd0a9e45f2a6ac1f9e766633b8",
+      "parent_binding": "700fa78e67b4878b0538bd1ae5bbe8304e2ac664ce7383ede2f0504b281b78cc",
+      "public_examples": "[]",
+      "recover": true,
+      "repo": "d53d82e6f7319ed59396f3065cf9c3ff3c82ad5ae7aca9a329bf9d51c759f956",
+      "resolve": true,
+      "revision": "b172d67eac6a623db14020653cb311d29338d01f",
+      "round": 2,
+      "sites": {
+        "A": {
+          "end": 308,
+          "function_start": 300,
+          "path": "src/humanize/time.py",
+          "revision": "b172d67eac6a623db14020653cb311d29338d01f",
+          "sha256": "7d298f81d2f87ac921a9f1829bc88b23a88691a63b88afa542863fcb1081209d",
+          "start": 300,
+          "symbol": "_convert_aware_datetime"
+        }
+      },
+      "status": "invalid",
+      "test_problem": null,
+      "timeline": [
+        {
+          "action": "revise",
+          "cache": "memory",
+          "elapsed_ms": 52031,
+          "finished_ms": 1798385630828,
+          "outcome": "invalid",
+          "reservation": "64165e4d4ec24206bb31c7bf1e83cba1",
+          "stages": [
+            {
+              "elapsed_ms": 5,
+              "name": "queue"
+            },
+            {
+              "elapsed_ms": 45,
+              "name": "index"
+            },
+            {
+              "elapsed_ms": 14674,
+              "name": "diagnose"
+            },
+            {
+              "elapsed_ms": 2347,
+              "name": "read"
+            },
+            {
+              "elapsed_ms": 13026,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 1,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 12226,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 1,
+              "name": "review"
+            },
+            {
+              "elapsed_ms": 9279,
+              "name": "correct"
+            },
+            {
+              "elapsed_ms": 424,
+              "name": "review"
+            }
+          ],
+          "waiting_ms": 1823
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "deliver",
+      "elapsed": 46.677,
+      "status": "review",
+      "id": "36f9b2bd0a9e45f2a6ac1f9e766633b8",
+      "binding": "700fa78e67b4878b0538bd1ae5bbe8304e2ac664ce7383ede2f0504b281b78cc"
+    },
+    {
+      "action": "test",
+      "elapsed": 4.612,
+      "status": "failed",
+      "id": "36f9b2bd0a9e45f2a6ac1f9e766633b8",
+      "binding": "700fa78e67b4878b0538bd1ae5bbe8304e2ac664ce7383ede2f0504b281b78cc"
+    },
+    {
+      "action": "revise",
+      "elapsed": 53.461,
+      "status": "invalid",
+      "id": "7bbc844e435a445f8bc2c97b2c5291aa",
+      "binding": "efd7b567d792165ff64b2894a1ee2b8646b2a99293bfd1a6d56aeade0bc9ac76"
+    }
+  ],
+  "changed": {
+    "36f9b2bd0a9e45f2a6ac1f9e766633b8": {
+      "src/humanize/time.py": "0e1d31c4ff7de6ddebef695c834bc865417115777911ac769077fed36bded2f8"
+    }
+  },
+  "digest": null,
+  "errors": [],
+  "chrome": "144.0.7559.109",
+  "viewports": [
+    1280,
+    390
+  ],
+  "overflow": [
+    0,
+    0
+  ]
+}
