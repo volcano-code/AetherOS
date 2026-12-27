@@ -1,0 +1,164 @@
+{
+  "scope": "post_disclosure_expression_diagnostic",
+  "report": "87b5bc1f7993e9f5ea1d0ff8afc1463ec3ad699a31812bbaae0780e670206be6",
+  "controls": "f48f1472fd0bd83adffd045a84114af19bc305d3934c56ac9071d0031290e376",
+  "counts": {
+    "outside_search": 18,
+    "accepted": 2,
+    "validator_refused": 4
+  },
+  "rows": {
+    "F01": {
+      "result": "outside_search",
+      "anchors": 9,
+      "plans": 0,
+      "failures": []
+    },
+    "F02": {
+      "result": "outside_search",
+      "anchors": 6,
+      "plans": 0,
+      "failures": []
+    },
+    "F03": {
+      "result": "outside_search",
+      "anchors": 1,
+      "plans": 0,
+      "failures": []
+    },
+    "F04": {
+      "result": "outside_search",
+      "anchors": 0,
+      "plans": 0,
+      "failures": []
+    },
+    "F05": {
+      "result": "outside_search",
+      "anchors": 9,
+      "plans": 0,
+      "failures": []
+    },
+    "F06": {
+      "result": "accepted",
+      "anchors": 3,
+      "plans": 1,
+      "failures": []
+    },
+    "F07": {
+      "result": "outside_search",
+      "anchors": 13,
+      "plans": 0,
+      "failures": []
+    },
+    "F08": {
+      "result": "outside_search",
+      "anchors": 13,
+      "plans": 0,
+      "failures": []
+    },
+    "F09": {
+      "result": "outside_search",
+      "anchors": 24,
+      "plans": 0,
+      "failures": []
+    },
+    "F10": {
+      "result": "outside_search",
+      "anchors": 0,
+      "plans": 0,
+      "failures": []
+    },
+    "F11": {
+      "result": "validator_refused",
+      "anchors": 14,
+      "plans": 1,
+      "failures": [
+        "signature_mismatch"
+      ]
+    },
+    "F12": {
+      "result": "validator_refused",
+      "anchors": 10,
+      "plans": 1,
+      "failures": [
+        "protected_effect"
+      ]
+    },
+    "F13": {
+      "result": "validator_refused",
+      "anchors": 1,
+      "plans": 1,
+      "failures": [
+        "protected_effect"
+      ]
+    },
+    "F14": {
+      "result": "outside_search",
+      "anchors": 6,
+      "plans": 0,
+      "failures": []
+    },
+    "F15": {
+      "result": "outside_search",
+      "anchors": 10,
+      "plans": 0,
+      "failures": []
+    },
+    "F16": {
+      "result": "outside_search",
+      "anchors": 13,
+      "plans": 0,
+      "failures": []
+    },
+    "F17": {
+      "result": "outside_search",
+      "anchors": 5,
+      "plans": 0,
+      "failures": []
+    },
+    "F18": {
+      "result": "accepted",
+      "anchors": 3,
+      "plans": 1,
+      "failures": []
+    },
+    "F19": {
+      "result": "outside_search",
+      "anchors": 12,
+      "plans": 0,
+      "failures": []
+    },
+    "F20": {
+      "result": "validator_refused",
+      "anchors": 5,
+      "plans": 1,
+      "failures": [
+        "new_call"
+      ]
+    },
+    "F21": {
+      "result": "outside_search",
+      "anchors": 3,
+      "plans": 0,
+      "failures": []
+    },
+    "F22": {
+      "result": "outside_search",
+      "anchors": 2,
+      "plans": 0,
+      "failures": []
+    },
+    "F23": {
+      "result": "outside_search",
+      "anchors": 0,
+      "plans": 0,
+      "failures": []
+    },
+    "F24": {
+      "result": "outside_search",
+      "anchors": 2,
+      "plans": 0,
+      "failures": []
+    }
+  }
+}

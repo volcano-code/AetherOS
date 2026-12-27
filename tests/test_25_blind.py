@@ -84,3 +84,32 @@ class Blind(unittest.TestCase):
             with self.assertRaises(ValueError):
                 q.check_registration(data, plan, reserve)
             obj.update(original)
+
+
+class Revealed(unittest.TestCase):
+    def test_verify_can_reject_the_two_public_false_positives_without_runner(self):
+        from aetheros.history import blind_score as q
+
+        data, plan, batch, answer = q.open_seal()
+        report = q.read(q.EV / "report.json")
+        self.assertEqual(
+            q.verify(data, plan, batch, answer, report),
+            "87b5bc1f7993e9f5ea1d0ff8afc1463ec3ad699a31812bbaae0780e670206be6",
+        )
+        self.assertFalse(report["goal_met"])
+        self.assertEqual(
+            [k for k, r in report["rows"].items() if r["arms"]["agent"]["public"]], ["F09", "F21"]
+        )
+        for k in ("F09", "F21"):
+            row = report["rows"][k]["arms"]["agent"]
+            self.assertEqual((row["source"], row["status"]), ("grammar", "hidden_failed"))
+            amended = deepcopy(report)
+            amended["grades"][k]["arms"]["agent"]["observations"].pop()
+            with self.assertRaises(ValueError):
+                q.verify(data, plan, batch, answer, amended)
+        with self.assertRaises(ValueError):
+            q.verify(data, plan, batch, answer, dict(report, goal_met=True))
+        reserve = q.read(q.protocol.EV / "reserve.json")
+        answer["controls"]["F21"]["rows"].reverse()
+        with self.assertRaises(ValueError):
+            q.population(data, reserve, answer)
