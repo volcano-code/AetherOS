@@ -168,9 +168,55 @@ def demo(args):
                 credentials.revoke(metadata["credential_id"])
 
 
+# Keep this list import-free so the check can identify an omitted worker module.
+PROJECT_WORKERS = (
+    "scripts/aetheros_vector_worker.py",
+    "scripts/aetheros_bge_worker.py",
+    "scripts/ci/paired_bge.py",
+    "aetheros/history/eleven_worker.py",
+    "aetheros/history/fourteen_worker.py",
+    "aetheros/integrations/hermes/qwen_worker.py",
+)
+
+
+def check_project_files():
+    """Optional packaging check. Never start Docker, issue credentials or change permissions."""
+    import stat
+
+    from scripts.ci import build_retrieval
+
+    issues = {}
+    for name in (*PROJECT_WORKERS, *build_retrieval.SOURCES):
+        path = ROOT / name
+        try:
+            info = path.lstat()
+            if not stat.S_ISREG(info.st_mode):
+                issues[name] = "not_regular"
+            elif name in PROJECT_WORKERS:
+                # Default read-only containers run as 65532:65532, without extra groups.
+                bit = stat.S_IROTH
+                if info.st_uid == 65532:
+                    bit = stat.S_IRUSR
+                elif info.st_gid == 65532:
+                    bit = stat.S_IRGRP
+                if not info.st_mode & bit:
+                    issues[name] = "container_read_permission"
+            else:
+                with path.open("rb"):
+                    pass
+        except FileNotFoundError:
+            issues[name] = "missing"
+        except OSError:
+            issues[name] = "unreadable"
+    return dict(scope="project_files_only", issues=issues,
+                mcp_sha256=None if issues else build_retrieval.source_digest())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("check-project-files",
+                        help="Check packaged project workers and MCP source files offline")
     init = commands.add_parser("init", help="Create a new private state directory and token")
     init.add_argument("--token-file", type=Path, required=True)
     local = commands.add_parser("demo", help="Initialize or resume and run both local processes")
@@ -205,6 +251,10 @@ def main(argv=None):
     if args.command in ("demo", "serve") and not 1024 <= args.port <= 65535:
         parser.error("port must be between 1024 and 65535")
     try:
+        if args.command == "check-project-files":
+            result = check_project_files()
+            print(json.dumps(result))
+            return int(bool(result["issues"]))
         if args.command == "init":
             print(json.dumps(provision(args, args.token_file)))
         elif args.command == "demo":
