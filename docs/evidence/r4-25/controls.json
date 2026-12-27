@@ -1,0 +1,7905 @@
+{
+  "base": "c77836cb0ba81f2b8021ca3acdb83366e7c9d9a4",
+  "sources": {
+    "python-humanize/humanize": "5455ef847853c62582bcb03092e85b042ab45ad8",
+    "theskumar/python-dotenv": "3343253353f8a1a3acef6b2563c8f9a5d3206a4c",
+    "pallets/click": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+    "pypa/packaging": "219904a1428b96bf7031d11738dc45b42c241b2b",
+    "more-itertools/more-itertools": "dee080e17b6f9130c3e381f49578caa258e08a36",
+    "mahmoud/boltons": "d31d821d56c8f7756af9c30a864077f2e5855321"
+  },
+  "tasks": {
+    "F01": {
+      "id": "F01",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "aa8c480086052d4c2a64490d3214e67b7c6e674b",
+      "fixed": "cf186b5de4797602fef76c3391da2d110b88a954",
+      "qualified": "product_index",
+      "symbol": "product_index",
+      "lines": [
+        4319,
+        4319
+      ],
+      "issues": [],
+      "change_sha256": "fe3756773b9da9fa2fd0ed2f6e26955b4cf05dd629a1234ee4f3c9abad8bde6c",
+      "title": "Fix product_index() with iterator input"
+    },
+    "F02": {
+      "id": "F02",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/setutils.py",
+      "parent": "609cabe932a1ea1423b24568644945abb1b8bb84",
+      "fixed": "d0a284fc7ef1aebceb54798600d73be4eeb76ed8",
+      "qualified": "IndexedSet._get_real_index",
+      "symbol": "_get_real_index",
+      "lines": [
+        158,
+        158
+      ],
+      "issues": [],
+      "change_sha256": "da4d56d5d47da92d879c69e63adf5f1607842cce6eaa419a0a6624d96f57c317",
+      "title": "fix IndexedSet out-of-range negative indexing wrapping around (x[-n-k], pop(-n-k))"
+    },
+    "F03": {
+      "id": "F03",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/mathutils.py",
+      "parent": "895f7c49e2737aad250e51c2d999639536054b64",
+      "fixed": "40a7b47c6e8235a1b2a4600d0ceec4f7ea0f9bb0",
+      "qualified": "Bits.as_list",
+      "symbol": "as_list",
+      "lines": [
+        217,
+        217
+      ],
+      "issues": [
+        315
+      ],
+      "change_sha256": "e6247c943f1d04ebff6f0869996e24ab6b9e3d5011f1a0974788039ffb614855",
+      "title": "bugfix in mathutils.Bits.as_list (#315)"
+    },
+    "F04": {
+      "id": "F04",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/iterutils.py",
+      "parent": "1819f52f1ed655772c425057fc3e4a9899fba74d",
+      "fixed": "9b3392a81398d5d12a9faed9102678244cb15d79",
+      "qualified": "chunked_iter",
+      "symbol": "chunked_iter",
+      "lines": [
+        202,
+        203
+      ],
+      "issues": [
+        231
+      ],
+      "change_sha256": "4ec9a01193a7a04d87e39333c01ea8b84ae35d6e1dffc42ba51d8a2d7f31768b",
+      "title": "make chunked bytes work as expected on py3, fixes #231"
+    },
+    "F05": {
+      "id": "F05",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/funcutils.py",
+      "parent": "ece4a9337bb03a711ea9e3c1ebc9782056a62d4f",
+      "fixed": "962b310e5dff65399f6bac4c532077b843447839",
+      "qualified": "FunctionBuilder.get_defaults_dict",
+      "symbol": "get_defaults_dict",
+      "lines": [
+        631,
+        631
+      ],
+      "issues": [],
+      "change_sha256": "88cdbaba5d998287c82c75657cb5746c34888fa9c5f8c6dc0038dacd08b7d617",
+      "title": "fix up functionbuilder get_defaults_dict to support kwonly args"
+    },
+    "F06": {
+      "id": "F06",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "c0780fbbba9655d36de09b872981ffd4a90eb120",
+      "fixed": "49a4b3c94b0d71cc4576df3df9ca90197b5ec9fc",
+      "qualified": "_chunked_even_online",
+      "symbol": "_chunked_even_online",
+      "lines": [
+        3926,
+        3926
+      ],
+      "issues": [],
+      "change_sha256": "cf3e872f0f42dc24b0dae03dcf34d75eff1fc2b950ae23b14f6ca5b2eac7aa3a",
+      "title": "Fix bugs in chunked_even"
+    },
+    "F07": {
+      "id": "F07",
+      "repo": "pypa/packaging",
+      "path": "src/packaging/pylock.py",
+      "parent": "2aada00b158feb36109d77dc91d62baa91f7d400",
+      "fixed": "fa52d7237a74effdadd4ad2627d4ca413234cac2",
+      "qualified": "_path_name",
+      "symbol": "_path_name",
+      "lines": [
+        256,
+        256
+      ],
+      "issues": [
+        1436
+      ],
+      "change_sha256": "630d95550c223aeddee363e5940e6758aa11ec63cdfbda63ee6048cbddfbb598",
+      "title": "Fix pylock filenames with mixed Windows path separators (#1436)"
+    },
+    "F08": {
+      "id": "F08",
+      "repo": "theskumar/python-dotenv",
+      "path": "dotenv/main.py",
+      "parent": "d143c897d61ba75cf49454b8174aaaf6c5580272",
+      "fixed": "4b1686fcef0f54b424a68e9386f3f5377b1df796",
+      "qualified": "parse_line",
+      "symbol": "parse_line",
+      "lines": [
+        24,
+        24
+      ],
+      "issues": [
+        125
+      ],
+      "change_sha256": "b38781e0fe13c464f058e0dc54cff02ab4c207e63124cca325330d110c13b730",
+      "title": "Bugfix: parse_line incorrectly strips \"export \" prefix (#125)"
+    },
+    "F09": {
+      "id": "F09",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/iterutils.py",
+      "parent": "37ba6b2a3adde5795dee9195b255a4cb1d342a7b",
+      "fixed": "6270b5e35ed902859df6188970eec5bee5ab73d1",
+      "qualified": "chunk_ranges",
+      "symbol": "chunk_ranges",
+      "lines": [
+        361,
+        397
+      ],
+      "issues": [
+        491,
+        496,
+        502,
+        552,
+        554,
+        563,
+        569,
+        585
+      ],
+      "change_sha256": "975d9617ccd62f0e80e5a72b0f25b68e492733ef8f39ee9267db1e62edd76642",
+      "title": "iterutils: fix remap namedtuples, chunk_ranges edges, iterator bucketize, falsey keys, key-once untyped_sorted, negative maxsplit, fractional backoff; add chunked_filter (#585, #569, #563, #554, #552, #502, #496, #491)"
+    },
+    "F10": {
+      "id": "F10",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "7c1b6482a00cb9c1f76061c12be192ed5043e5ea",
+      "fixed": "cd0a3a87d231033db06a3c222fe893025e398a86",
+      "qualified": "iterate",
+      "symbol": "iterate",
+      "lines": [
+        468,
+        468
+      ],
+      "issues": [
+        707
+      ],
+      "change_sha256": "15eeeefdceef4f3104a55250e1fe49e791e7ea0e2af458181468123347eb20b7",
+      "title": "Issue #707: fix ``iterate()`` to enable ``func`` to raise StopIteration"
+    },
+    "F11": {
+      "id": "F11",
+      "repo": "python-humanize/humanize",
+      "path": "humanize/time.py",
+      "parent": "1795b495453a803062ad5eed1b44f1bae022530d",
+      "fixed": "17f0780d015b3c13c5c442191c654ce241e81fc5",
+      "qualified": "naturaltime",
+      "symbol": "naturaltime",
+      "lines": [
+        108,
+        108
+      ],
+      "issues": [],
+      "change_sha256": "faef09a43e6af4bb6cc62eeb8c5c56029a7402f698c7f77e273c678298cd5fb8",
+      "title": "Fixed naturaltime ignoring the months parameter + added test cases"
+    },
+    "F12": {
+      "id": "F12",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "b110a77364ec0ed5bb06194b591f97a54591dbc9",
+      "fixed": "073d23421b60e05a99872e7b174902f4aa151f31",
+      "qualified": "nth_product",
+      "symbol": "nth_product",
+      "lines": [
+        4183,
+        4183
+      ],
+      "issues": [],
+      "change_sha256": "d18fe3e11eacce8546f742bf2bc23511177debaa1ee5cc403b80b3e4653495c8",
+      "title": "Fix support for iterators using \"repeat\""
+    },
+    "F13": {
+      "id": "F13",
+      "repo": "python-humanize/humanize",
+      "path": "src/humanize/i18n.py",
+      "parent": "e7c75efa91dbdec0db33361549c8a9e544e2e2ba",
+      "fixed": "cde0a3f63700768c16220e06e9c477e602ccfefd",
+      "qualified": "_ngettext",
+      "symbol": "_ngettext",
+      "lines": [
+        114,
+        114
+      ],
+      "issues": [],
+      "change_sha256": "f73df96d0f1ec35c328389f741732f3ade979b5a6e52c1db612efb57e20de268",
+      "title": "Fix plural float error"
+    },
+    "F14": {
+      "id": "F14",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/iterutils.py",
+      "parent": "51d2f7177dea9c0099304aa74f0ad611038e95b9",
+      "fixed": "f74b7e5a7d6cc985d47540c4437a072da6803851",
+      "qualified": "default_exit",
+      "symbol": "default_exit",
+      "lines": [
+        704,
+        704
+      ],
+      "issues": [
+        84
+      ],
+      "change_sha256": "1d72dfa0d56fdf49eae631029c5196bc6256b7c91e19d21faecaee0c17f520e3",
+      "title": "fix for default remap set support, fixes #84"
+    },
+    "F15": {
+      "id": "F15",
+      "repo": "pallets/click",
+      "path": "click/_termui_impl.py",
+      "parent": "e6f22c652fb537b11f7b51d77b1013d876176512",
+      "fixed": "8780a763aab11f69258acccbcb9d0d97e92ebadb",
+      "qualified": "ProgressBar.format_eta",
+      "symbol": "format_eta",
+      "lines": [
+        131,
+        131
+      ],
+      "issues": [
+        651
+      ],
+      "change_sha256": "9195c0d9ef49808fc350ff9e539362fe654a82996d2fe6161752e9c1ab97b544",
+      "title": "Update progress after iteration (fix #651)"
+    },
+    "F16": {
+      "id": "F16",
+      "repo": "pallets/click",
+      "path": "click/core.py",
+      "parent": "2ab5f7ebe12ee7276a25605af67227e5ffa59dd5",
+      "fixed": "f15f425bc11a69a4dc856d43d25e223dcc15f0f2",
+      "qualified": "Option._parse_decls",
+      "symbol": "_parse_decls",
+      "lines": [
+        1524,
+        1524
+      ],
+      "issues": [
+        793
+      ],
+      "change_sha256": "86448743485285dbd7eb1303a3c226cf85089636bc18fd6305d47bc6323b7c5d",
+      "title": "Bug fix #793; use the first defined long name"
+    },
+    "F17": {
+      "id": "F17",
+      "repo": "pallets/click",
+      "path": "src/click/types.py",
+      "parent": "02046e7a19480f85fff7e4577486518abe47e401",
+      "fixed": "1a4d8c1bb1e8f8e214ede7223bd2c05dc2ce006a",
+      "qualified": "Choice.get_metavar",
+      "symbol": "get_metavar",
+      "lines": [
+        261,
+        261
+      ],
+      "issues": [
+        2365
+      ],
+      "change_sha256": "7d7840bd10911b36e4cb3a92c1b287e68eb0d4543804ae9606efc3084931dbf7",
+      "title": "Fix metavar for Choice options when show_choices=False (#2365)"
+    },
+    "F18": {
+      "id": "F18",
+      "repo": "pypa/packaging",
+      "path": "packaging/version.py",
+      "parent": "4b016f0088b201889d7fdff37fff4370075dce7c",
+      "fixed": "314effac7413d08926fff93f1570897a55dd07f5",
+      "qualified": "_parse_local_version",
+      "symbol": "_parse_local_version",
+      "lines": [
+        195,
+        202
+      ],
+      "issues": [],
+      "change_sha256": "c30e8c4f3e0a36db29c5fb5813eb4ad202cfa17731c2451236e9c3f91268cfd3",
+      "title": "Fix the normalization of letter versions and local versions"
+    },
+    "F19": {
+      "id": "F19",
+      "repo": "pallets/click",
+      "path": "click/_bashcomplete.py",
+      "parent": "e634d7f78b906294fd21fb8b166fa4a71746b76b",
+      "fixed": "65da5cc5c4b2e75037811c76d73f742e7ef033c5",
+      "qualified": "is_incomplete_argument",
+      "symbol": "is_incomplete_argument",
+      "lines": [
+        87,
+        90
+      ],
+      "issues": [],
+      "change_sha256": "7930fe117e5763c0b01d425768d0eb9295ebdce1c90c694edda9c48beb0cefb2",
+      "title": "fix overzealous completion when required options are present"
+    },
+    "F20": {
+      "id": "F20",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/timeutils.py",
+      "parent": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+      "fixed": "1e6c79503e0926a64618b840d009aab58e176abb",
+      "qualified": "dt_to_timestamp",
+      "symbol": "dt_to_timestamp",
+      "lines": [
+        65,
+        66
+      ],
+      "issues": [
+        507,
+        546,
+        548,
+        568,
+        594
+      ],
+      "change_sha256": "dff1e3cc29cbc5abb4f5cfc07d9871308bc7c195428dc0525163a90ea9b448f8",
+      "title": "timeutils: parse isoparse timezone suffixes, fix naive tzinfo, garbage timedeltas, month-end dateranges (#594, #568, #548, #546, #507)"
+    },
+    "F21": {
+      "id": "F21",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "6793bd3e4ed15318746ed2511733f12a9932eb64",
+      "fixed": "9245cd04c043d0d646497934df72549943d5f868",
+      "qualified": "split_after",
+      "symbol": "split_after",
+      "lines": [
+        1366,
+        1366
+      ],
+      "issues": [],
+      "change_sha256": "6252e22f11cef38b1d6019bf2040e67b187939d1bf1d75b0633e6baa9acc2925",
+      "title": "Fix issue 658 for split_after"
+    },
+    "F22": {
+      "id": "F22",
+      "repo": "theskumar/python-dotenv",
+      "path": "src/dotenv/main.py",
+      "parent": "d83c1b65ceab5cf1223c41649a25a142755fe703",
+      "fixed": "6712bc8a12db1e8d3f09b7bf7d3c25338992e422",
+      "qualified": "resolve_nested_variables",
+      "symbol": "resolve_nested_variables",
+      "lines": [
+        213,
+        213
+      ],
+      "issues": [],
+      "change_sha256": "a573fe94014ec48472a34d7ad40d06db94c2b5bcdf3b736a136d6e1df371d2a2",
+      "title": "fix interpolation order"
+    },
+    "F23": {
+      "id": "F23",
+      "repo": "pallets/click",
+      "path": "click/utils.py",
+      "parent": "3ddc556a9f20267b2c46b5c9ceda6c3d8f26e79b",
+      "fixed": "0f20511f41e8d99acd074b063cadaa0b9f8aecf0",
+      "qualified": "unpack_args",
+      "symbol": "unpack_args",
+      "lines": [
+        21,
+        21
+      ],
+      "issues": [],
+      "change_sha256": "6aa0dcdac0d73946b8cbcd28ffa5bc8a3a871425115064267d2d166fa77a9f2c",
+      "title": "Fix bug with multiple args after star arg"
+    },
+    "F24": {
+      "id": "F24",
+      "repo": "theskumar/python-dotenv",
+      "path": "src/dotenv/parser.py",
+      "parent": "c68e78fe8dddbe7453f5e14251097f7d0be3beee",
+      "fixed": "70d0c19cfae688dc333f753f880a8062b43b9333",
+      "qualified": "parse_key",
+      "symbol": "parse_key",
+      "lines": [
+        154,
+        156
+      ],
+      "issues": [],
+      "change_sha256": "d1d6a08dff42ab4e7e6b860b1a1ccb8f9d610df44ad968e1f6d6331a7503809d",
+      "title": "Fix handling of lines with just a comment"
+    }
+  },
+  "controls": {
+    "F01": {
+      "issue": "Finding the product index of an element supplied as an iterator raises a length error. Accept one-shot iterators as well as sequences. A value with the wrong number of entries must still be rejected.",
+      "driver": "value=iter(x[1]) if x[0] else x[1]\nreturn ENTRY(value,[0,1],[2,3])",
+      "rows": [
+        [
+          true,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          true,
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          true,
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          false,
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          false,
+          [
+            0
+          ]
+        ],
+        [
+          true,
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          true,
+          [
+            0
+          ]
+        ],
+        [
+          true,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          false,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          true,
+          [
+            5,
+            2
+          ]
+        ]
+      ],
+      "mutant": [
+        "if len(elements) != len(pools):",
+        "if False:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "a6893ad993f30a3f4e77c7fe1c0208fd0b13f460a9ef2a48cf8488580cf66973",
+          "source": "1ac107336b9b8898a044e9742caef71ba795559e20bf6d418cc7b629ea7c858b"
+        },
+        {
+          "blob": "b4e00e0bb2f1cb9ef8674260ea7336ed548f6e5ccbe546788e1379501f35203e",
+          "source": "dc57e81abc9742fd4d0b7acd1dcd5c1242b062b6268269b8e8a648db6080d2ef"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "error",
+          "TypeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          3
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "error",
+          "ValueError"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          3
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "error",
+          "ValueError"
+        ]
+      ]
+    },
+    "F02": {
+      "issue": "Negative indices below the lower bound of an indexed set wrap around again instead of raising an index error. Reject all out-of-range logical indexes and preserve valid lookups across deleted entries.",
+      "driver": "class View:\n    dead_indices=x[2]\n    def __len__(self):return x[0]\nreturn ENTRY(View(),x[1])",
+      "rows": [
+        [
+          3,
+          -4,
+          []
+        ],
+        [
+          1,
+          -2,
+          []
+        ],
+        [
+          2,
+          -5,
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          1,
+          0,
+          []
+        ],
+        [
+          2,
+          2,
+          []
+        ],
+        [
+          0,
+          0,
+          []
+        ],
+        [
+          3,
+          -3,
+          []
+        ],
+        [
+          3,
+          -1,
+          [
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        [
+          5,
+          3,
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          2,
+          -9,
+          []
+        ]
+      ],
+      "mutant": [
+        "if index < 0 or index >= len(self):",
+        "if index < 0:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "be02f4956128055328b0c32dbd819353692a61d56896a3541203879979d78568",
+          "source": "ed897b970c79432130fdf1111b141b0fb597f19b1012c9b57878647c3dc7eec6"
+        },
+        {
+          "blob": "6f769deb50e40210887c7a90300ccdce6722ecde7a2dd66be17a62c777c5b28b",
+          "source": "ef63facd65cb41f37ca2fbf32b52a4d472c703537f92e2085977636f9c21391d"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          -1
+        ],
+        [
+          "value",
+          -1
+        ],
+        [
+          "value",
+          -3
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "value",
+          -7
+        ]
+      ],
+      "after": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ],
+      "mutated": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "value",
+          4
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ]
+    },
+    "F03": {
+      "issue": "A fixed-width bit sequence loses leading zeros during conversion to a list. Return a boolean for every position, including high zero bits, in the same order as the binary representation.",
+      "driver": "v,w=x\nvalue=N(val=v,len=w,as_bin=lambda:format(v,'0%db'%w))\nreturn ENTRY(value)",
+      "rows": [
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          255,
+          8
+        ],
+        [
+          7,
+          12
+        ]
+      ],
+      "mutant": [
+        "self.as_bin()",
+        "(self.as_bin() if self.val else '')"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "ba6dde651c479cb46ed9ab1fe7aeb8f1c3bee9b59d3387892efefaf1aee347ef",
+          "source": "f3885d11e5164bd1b17f990f1360ce09093ba1b46647a0840d65e8f833d0cc84"
+        },
+        {
+          "blob": "4e1dc94c079230f1dac221bc2e111b23a8c9b6de54f04c3d303b5a08f91f5d41",
+          "source": "5261f251cb88432e157ab8cde066409cb4a433150f3f35efa8619ba3a3a0f19d"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            true
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            false,
+            false,
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            false,
+            false,
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        ]
+      ]
+    },
+    "F04": {
+      "issue": "Chunking bytes under Python 3 raises a type error. Keep each group as bytes, including the final partial group, without changing string or ordinary list chunks.",
+      "driver": "global itertools,is_iterable,basestring,_IS_PY3\nimport itertools\nbasestring=(str,bytes)\n_IS_PY3=True\nis_iterable=lambda s:hasattr(s,'__iter__')\nsrc=bytes(x[1]) if x[0]=='bytes' else x[1]\nreturn [[type(group).__name__,group.hex() if isinstance(group,bytes) else group] for group in ENTRY(src,x[2])]",
+      "rows": [
+        [
+          "bytes",
+          [
+            65,
+            66,
+            67
+          ],
+          2
+        ],
+        [
+          "bytes",
+          [
+            0,
+            255
+          ],
+          1
+        ],
+        [
+          "bytes",
+          [
+            22
+          ],
+          4
+        ],
+        [
+          "list",
+          [
+            1,
+            2,
+            3
+          ],
+          2
+        ],
+        [
+          "str",
+          "test",
+          2
+        ],
+        [
+          "bytes",
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        [
+          "bytes",
+          [],
+          5
+        ],
+        [
+          "str",
+          "wide",
+          3
+        ],
+        [
+          "bytes",
+          [
+            100,
+            9
+          ],
+          2
+        ],
+        [
+          "list",
+          [],
+          1
+        ]
+      ],
+      "mutant": [
+        "if _IS_PY3 and isinstance(src, bytes):",
+        "if _IS_PY3:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "3b9a926dfcf3348fa7c99ed6bdb783b0979ad5249ca836caa712a94362365f85",
+          "source": "8cf955b0d22906983a88d6b5eadebd785c911cd64e27747089ba18b5ea2f3205"
+        },
+        {
+          "blob": "1e73f958b5934fbff8bc77ccbe2508264b93009bd6453ce71c848975cd24ed10",
+          "source": "50ffd6e3eee6a85d42a1de3c4850a09da1e12b92e7ccf5a71ab512365ba8a097"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "list",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "str",
+              "te"
+            ],
+            [
+              "str",
+              "st"
+            ]
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "str",
+              "wid"
+            ],
+            [
+              "str",
+              "e"
+            ]
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          []
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "4142"
+            ],
+            [
+              "bytes",
+              "43"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "00"
+            ],
+            [
+              "bytes",
+              "ff"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "16"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "list",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "str",
+              "te"
+            ],
+            [
+              "str",
+              "st"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "0102"
+            ],
+            [
+              "bytes",
+              "0304"
+            ],
+            [
+              "bytes",
+              "05"
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "str",
+              "wid"
+            ],
+            [
+              "str",
+              "e"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "6409"
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "4142"
+            ],
+            [
+              "bytes",
+              "43"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "00"
+            ],
+            [
+              "bytes",
+              "ff"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "16"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "list",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "0102"
+            ],
+            [
+              "bytes",
+              "0304"
+            ],
+            [
+              "bytes",
+              "05"
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              "bytes",
+              "6409"
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ]
+      ]
+    },
+    "F05": {
+      "issue": "Function signature defaults omit keyword-only parameters. Include supplied keyword-only defaults alongside the positional ones, never inventing values for required parameters.",
+      "driver": "value=N(args=['first','last'],defaults=x[0],kwonlyargs=x[1],kwonlydefaults=x[2])\nreturn ENTRY(value)",
+      "rows": [
+        [
+          [
+            1
+          ],
+          [
+            "b"
+          ],
+          {
+            "b": 2
+          }
+        ],
+        [
+          [],
+          [
+            "flag"
+          ],
+          {
+            "flag": false
+          }
+        ],
+        [
+          [
+            3
+          ],
+          [
+            "t",
+            "u"
+          ],
+          {
+            "t": 0,
+            "u": 1
+          }
+        ],
+        [
+          [
+            5
+          ],
+          [],
+          {}
+        ],
+        [
+          [],
+          [
+            "a",
+            "b"
+          ],
+          {
+            "a": null
+          }
+        ],
+        [
+          [],
+          [
+            "m"
+          ],
+          {}
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            "abc"
+          ],
+          {
+            "abc": 4
+          }
+        ],
+        [
+          [
+            42
+          ],
+          [
+            "y",
+            "z"
+          ],
+          {
+            "z": 1
+          }
+        ],
+        [
+          [],
+          [],
+          {}
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [],
+          {}
+        ]
+      ],
+      "mutant": [
+        "if k in self.kwonlydefaults",
+        "if True"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "4b4219d90763073cf2c7c33c52b50cf1e48f9f8319cdea2f43e4642a78049729",
+          "source": "469e77361de4e4a5e197eab73583b8edaf5ae087874cd43668b561ff690f1e49"
+        },
+        {
+          "blob": "59b4f955fafe6c45922e2ef30bad8f58893b1b5b9b660cbeb8d32b23d11340d2",
+          "source": "decea6e3b831508e3690bdd5e50379947670bef5adf665bc858fd7ec33ff0d30"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          {
+            "last": 1
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "last": 3
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 5
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 1,
+            "last": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 42
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 4,
+            "last": 0
+          }
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          {
+            "last": 1,
+            "b": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "flag": false
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 3,
+            "t": 0,
+            "u": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 5
+          }
+        ],
+        [
+          "value",
+          {
+            "a": null
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 1,
+            "last": 2,
+            "abc": 4
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 42,
+            "z": 1
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 4,
+            "last": 0
+          }
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          {
+            "last": 1,
+            "b": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "flag": false
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 3,
+            "t": 0,
+            "u": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 5
+          }
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          {
+            "first": 1,
+            "last": 2,
+            "abc": 4
+          }
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 4,
+            "last": 0
+          }
+        ]
+      ]
+    },
+    "F06": {
+      "issue": "Even chunking of streaming data yields undersized leading groups for a chunk size of two. Distribute data evenly, larger groups first, without leaving an undersized final group for other chunk sizes.",
+      "driver": "global _chunked_even_finite\ndef finite(data,total,n):\n    if not total:return\n    count=(total+n-1)//n\n    q,r=divmod(total,count)\n    it=iter(data)\n    for i in range(count):\n        yield [next(it) for j in range(q+(i<r))]\n_chunked_even_finite=finite\nreturn list(ENTRY(iter(range(x[0])),x[1]))",
+      "rows": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "mutant": [
+        "maxbuf = n + (n - 2) * (n - 1)",
+        "maxbuf = n"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "abf62456bc08466c44299b2622641b9e908a6c88db028181e6f0f6586443fc46",
+          "source": "e847e818fa92c9f4bf923d2317ca95466516e131cee471934cb00593d93af863"
+        },
+        {
+          "blob": "4ae00a40d75c644b35f86bf291d79145a19a3e5c61ec802be256ab5fae288ead",
+          "source": "353e8fb8af3bed74163a10ec55ecef6aa6529658a27436bb50c43509208f5625"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ]
+      ]
+    },
+    "F07": {
+      "issue": "The lock file path helper returns extra directory components for paths with mixed Windows and POSIX separators. Return the last component whichever separator appears last. Preserve empty or absent path handling.",
+      "driver": "return ENTRY(x)",
+      "rows": [
+        "lib/a\\one",
+        "a/b\\c\\d",
+        "./local\\bin\\test.whl",
+        "a/b",
+        null,
+        "",
+        "src\\a/b",
+        "a/dir\\file.txt",
+        "alpha",
+        "d\\dir\\tail",
+        "a/dir\\"
+      ],
+      "mutant": [
+        "if not path:",
+        "if path is None:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "860b2f11701b93c8b2d4c3d027ae0a2733d93a30d1e51f3959e91c3bc45f9b84",
+          "source": "1ea4124457a7b178e457e3c249e7a021471009089349c5bfae6d30448d04247a"
+        },
+        {
+          "blob": "a10d2871bb4015855a6e894790949189afff40ae7364fe0210efa91e299fa32e",
+          "source": "70108864e03a7c0aa3ebdf7276d779544b4f05de952b94c0fd98be40b8f952fe"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          "a\\one"
+        ],
+        [
+          "value",
+          "b\\c\\d"
+        ],
+        [
+          "value",
+          "local\\bin\\test.whl"
+        ],
+        [
+          "value",
+          "b"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "b"
+        ],
+        [
+          "value",
+          "dir\\file.txt"
+        ],
+        [
+          "value",
+          "alpha"
+        ],
+        [
+          "value",
+          "tail"
+        ],
+        [
+          "value",
+          "dir\\"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "one"
+        ],
+        [
+          "value",
+          "d"
+        ],
+        [
+          "value",
+          "test.whl"
+        ],
+        [
+          "value",
+          "b"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "b"
+        ],
+        [
+          "value",
+          "file.txt"
+        ],
+        [
+          "value",
+          "alpha"
+        ],
+        [
+          "value",
+          "tail"
+        ],
+        [
+          "value",
+          ""
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "one"
+        ],
+        [
+          "value",
+          "d"
+        ],
+        [
+          "value",
+          "test.whl"
+        ],
+        [
+          "value",
+          "b"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "b"
+        ],
+        [
+          "value",
+          "file.txt"
+        ],
+        [
+          "value",
+          "alpha"
+        ],
+        [
+          "value",
+          "tail"
+        ],
+        [
+          "value",
+          ""
+        ]
+      ]
+    },
+    "F08": {
+      "issue": "Reading an exported assignment drops legitimate leading letters of the key. Remove just the leading export directive. Keep repeated text in the key and plain assignments intact.",
+      "driver": "return ENTRY(x)",
+      "rows": [
+        "export port=1",
+        "export extra=blue",
+        "export other=yes",
+        "ABC=1",
+        "export export=2",
+        "export export x=3",
+        "plain=ok",
+        "export robot=2",
+        "export top = 7",
+        "   #a",
+        "export BOX=3",
+        "exported=foo"
+      ],
+      "mutant": [
+        "(_, _, k) = k.partition('export ')",
+        "k = k.replace('export ', '')"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "src": [
+        {
+          "blob": "1f2170c3318e49d9c9ddd7cb49d23fbb4a2e5d347316615d51b05355994ddf23",
+          "source": "2b40c213490c15d3eb71d7dec3c8f9f8d2c54ec730d2f5989ab1eb1eb4f0fa5e"
+        },
+        {
+          "blob": "5f5e68a525dc2d49f4ef8b7e969f50e81b74504d4092991888cd55b04eb4bf8d",
+          "source": "aaeb94c7e1df9dbd2d3b9b3c1511cf29a58346d7a422ab17c719cc6471ee98aa"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            "",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "blue"
+          ]
+        ],
+        [
+          "value",
+          [
+            "her",
+            "yes"
+          ]
+        ],
+        [
+          "value",
+          [
+            "ABC",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "",
+            "3"
+          ]
+        ],
+        [
+          "value",
+          [
+            "plain",
+            "ok"
+          ]
+        ],
+        [
+          "value",
+          [
+            "bot",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "",
+            "7"
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "value",
+          [
+            "BOX",
+            "3"
+          ]
+        ],
+        [
+          "value",
+          [
+            "exported",
+            "foo"
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "port",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "extra",
+            "blue"
+          ]
+        ],
+        [
+          "value",
+          [
+            "other",
+            "yes"
+          ]
+        ],
+        [
+          "value",
+          [
+            "ABC",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "export",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "export x",
+            "3"
+          ]
+        ],
+        [
+          "value",
+          [
+            "plain",
+            "ok"
+          ]
+        ],
+        [
+          "value",
+          [
+            "robot",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "top",
+            "7"
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "value",
+          [
+            "BOX",
+            "3"
+          ]
+        ],
+        [
+          "value",
+          [
+            "exported",
+            "foo"
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            "port",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "extra",
+            "blue"
+          ]
+        ],
+        [
+          "value",
+          [
+            "other",
+            "yes"
+          ]
+        ],
+        [
+          "value",
+          [
+            "ABC",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "export",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "x",
+            "3"
+          ]
+        ],
+        [
+          "value",
+          [
+            "plain",
+            "ok"
+          ]
+        ],
+        [
+          "value",
+          [
+            "robot",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "top",
+            "7"
+          ]
+        ],
+        [
+          "value",
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "value",
+          [
+            "BOX",
+            "3"
+          ]
+        ],
+        [
+          "value",
+          [
+            "exported",
+            "foo"
+          ]
+        ]
+      ]
+    },
+    "F09": {
+      "issue": "Aligned chunk ranges on empty input include a phantom range. Empty valid inputs must yield nothing. Reject overlap as large as or larger than the chunk; valid nonempty ranges retain their alignment and overlap.",
+      "driver": "global _validate_positive_int\ndef valid(i,name,strictly_positive=True):\n    if i<int(strictly_positive):raise ValueError()\n    return i\n_validate_positive_int=valid\nreturn list(ENTRY(*x))",
+      "rows": [
+        [
+          0,
+          3,
+          0,
+          0,
+          true
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          true
+        ],
+        [
+          0,
+          7,
+          1,
+          1,
+          true
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          false
+        ],
+        [
+          4,
+          2,
+          1,
+          3,
+          false
+        ],
+        [
+          5,
+          2,
+          0,
+          2,
+          true
+        ],
+        [
+          8,
+          4,
+          3,
+          1,
+          true
+        ],
+        [
+          0,
+          5,
+          2,
+          0,
+          false
+        ],
+        [
+          0,
+          8,
+          7,
+          0,
+          true
+        ],
+        [
+          1,
+          3,
+          0,
+          1,
+          true
+        ]
+      ],
+      "mutant": [
+        "if input_size == 0:",
+        "if input_size <= overlap_size:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "7fb67f49dc1d895051549b523c2e21161e3c1f4e21590fa7fd09039386d08510",
+          "source": "bd0f9a675d67fd8a0f0e6ed3f835152f51b5da9bd6a2724221836989ac48febc"
+        },
+        {
+          "blob": "8f62bb690159f7d88eb3bbf38caa15df7d0495b4022ba175fc716629c1495241",
+          "source": "30557ba39401ae96823df52c825f7dc9949f3fbbe346b6ce9063eba0cf755e38"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "error",
+          "ZeroDivisionError"
+        ],
+        [
+          "value",
+          [
+            [
+              3,
+              7
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              7,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            [
+              3,
+              7
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            [
+              3,
+              7
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ]
+      ]
+    },
+    "F10": {
+      "issue": "Repeated function application leaks a runtime error when the supplied function signals exhaustion. Stop normally when the callback raises StopIteration. Other exceptions must propagate and the initial value must still be yielded.",
+      "driver": "from itertools import islice\ndef step(v):\n    if v>=x[1]:\n        if x[2]=='stop':raise StopIteration\n        raise ValueError()\n    return v+1\nreturn list(islice(ENTRY(step,x[0]),8))",
+      "rows": [
+        [
+          0,
+          0,
+          "stop"
+        ],
+        [
+          1,
+          2,
+          "stop"
+        ],
+        [
+          -1,
+          1,
+          "stop"
+        ],
+        [
+          1,
+          30,
+          "stop"
+        ],
+        [
+          2,
+          2,
+          "error"
+        ],
+        [
+          3,
+          6,
+          "stop"
+        ],
+        [
+          0,
+          4,
+          "error"
+        ],
+        [
+          0,
+          8,
+          "stop"
+        ],
+        [
+          1,
+          0,
+          "stop"
+        ],
+        [
+          0,
+          2,
+          "error"
+        ]
+      ],
+      "mutant": [
+        "except StopIteration:",
+        "except Exception:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "5cf6ea1b7e4dd750e1649d56a4baed849e8ef8a9f40fd33f4c4acdf431cf7025",
+          "source": "93e14b86f9eaa894d526381667dda85b1e8e373d8890133ee69c65fcd176dd05"
+        },
+        {
+          "blob": "5e31d1b20fac4a6c9fc8f175c17c17a3d0b00f9c1f20979ec3a147b2e4ba9d9b",
+          "source": "a64d6a16e171733fdc2b696fe872c866ae2ca0aff4b8f3d60c09abeda5604a08"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "value",
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            3,
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          "value",
+          [
+            1
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            3,
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          "value",
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "value",
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          "value",
+          [
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "F11": {
+      "issue": "Relative time formatting ignores the caller's months preference. For elapsed or future intervals suppress month units when requested, leave default month formatting enabled, and preserve the wording for short intervals.",
+      "driver": "global _now,date_and_delta,datetime,timedelta,_,naturaldelta\nfrom datetime import datetime,timedelta\n_now=lambda: datetime(2000,1,1)\ndate_and_delta=lambda value:(_now()-timedelta(seconds=value),timedelta(seconds=value))\n_=lambda msg:msg\ndef naturaldelta(d,months=True):\n    if not d.days:return 'a moment'\n    m=int(d.days//30.5)\n    if m and months:return 'a month' if m==1 else '%d months'%m\n    return '%d days'%d.days\nreturn ENTRY(x[0]*86400,future=x[2],months=x[1])",
+      "rows": [
+        [
+          35,
+          false,
+          false
+        ],
+        [
+          62,
+          false,
+          true
+        ],
+        [
+          180,
+          false,
+          false
+        ],
+        [
+          2,
+          true,
+          false
+        ],
+        [
+          31,
+          true,
+          false
+        ],
+        [
+          80,
+          true,
+          true
+        ],
+        [
+          0,
+          false,
+          false
+        ],
+        [
+          33,
+          false,
+          true
+        ],
+        [
+          11,
+          false,
+          false
+        ],
+        [
+          70,
+          false,
+          false
+        ]
+      ],
+      "mutant": [
+        "naturaldelta(delta, months)",
+        "naturaldelta(delta, False)"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "9f92a71e554387a4595162aab6e83a19ca6e08f7e07cbdd83889debd80b9f849",
+          "source": "8a250ee9654844700a89eef75c1c488b0089a74c319bb4380117217e337bc498"
+        },
+        {
+          "blob": "ef505de567cd9c1cbe99667031872423dad54a1564a32f75a63b497a4964191b",
+          "source": "044d8ff7a89dd814506992c5e02ba0daa8f3dc95201194d0762c2f733b9880c8"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          "a month ago"
+        ],
+        [
+          "value",
+          "2 months from now"
+        ],
+        [
+          "value",
+          "5 months ago"
+        ],
+        [
+          "value",
+          "2 days ago"
+        ],
+        [
+          "value",
+          "a month ago"
+        ],
+        [
+          "value",
+          "2 months from now"
+        ],
+        [
+          "value",
+          "now"
+        ],
+        [
+          "value",
+          "a month from now"
+        ],
+        [
+          "value",
+          "11 days ago"
+        ],
+        [
+          "value",
+          "2 months ago"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "35 days ago"
+        ],
+        [
+          "value",
+          "62 days from now"
+        ],
+        [
+          "value",
+          "180 days ago"
+        ],
+        [
+          "value",
+          "2 days ago"
+        ],
+        [
+          "value",
+          "a month ago"
+        ],
+        [
+          "value",
+          "2 months from now"
+        ],
+        [
+          "value",
+          "now"
+        ],
+        [
+          "value",
+          "33 days from now"
+        ],
+        [
+          "value",
+          "11 days ago"
+        ],
+        [
+          "value",
+          "70 days ago"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "35 days ago"
+        ],
+        [
+          "value",
+          "62 days from now"
+        ],
+        [
+          "value",
+          "180 days ago"
+        ],
+        [
+          "value",
+          "2 days ago"
+        ],
+        [
+          "value",
+          "31 days ago"
+        ],
+        [
+          "value",
+          "80 days from now"
+        ],
+        [
+          "value",
+          "now"
+        ],
+        [
+          "value",
+          "33 days from now"
+        ],
+        [
+          "value",
+          "11 days ago"
+        ],
+        [
+          "value",
+          "70 days ago"
+        ]
+      ]
+    },
+    "F12": {
+      "issue": "Looking up an indexed product fails with a non-reusable input and a repeat count greater than one. Repetition must also work for single-pass iterators. Keep negative indexes and bounds checks.",
+      "driver": "global reduce,mul\nfrom functools import reduce\nfrom operator import mul\nreturn ENTRY(x[0],*map(iter,x[2]),repeat=x[1])",
+      "rows": [
+        [
+          0,
+          2,
+          [
+            "ab"
+          ]
+        ],
+        [
+          2,
+          2,
+          [
+            "01"
+          ]
+        ],
+        [
+          5,
+          2,
+          [
+            "ab",
+            "xy"
+          ]
+        ],
+        [
+          1,
+          1,
+          [
+            "ab"
+          ]
+        ],
+        [
+          -1,
+          3,
+          [
+            "01"
+          ]
+        ],
+        [
+          4,
+          2,
+          [
+            "ab"
+          ]
+        ],
+        [
+          0,
+          2,
+          [
+            ""
+          ]
+        ],
+        [
+          -2,
+          1,
+          [
+            "cat"
+          ]
+        ],
+        [
+          7,
+          3,
+          [
+            "ab"
+          ]
+        ],
+        [
+          3,
+          2,
+          [
+            "a",
+            "bc"
+          ]
+        ]
+      ],
+      "mutant": [
+        "if not 0 <= index < c:",
+        "if not c:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "a5bbe17a73596c0176d27b2974d783099aaaf9624606d72358ca27dfa4e2d80b",
+          "source": "442b98a114a4d953a5be5a46878acb8f713846134456219779cfc31017789beb"
+        },
+        {
+          "blob": "85a656270416908206232015435da55d2ace6f22186cc907880c65a972fffe60",
+          "source": "e75800bb260ae9ecd934dcdb26c7e289d7815f8a52ba3d9d897deb419504b6ef"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          [
+            "a"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "a",
+            "a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "y",
+            "a",
+            "y"
+          ]
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          [
+            "a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "b",
+            "b",
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "c",
+            "a",
+            "c"
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            "a",
+            "a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "y",
+            "a",
+            "y"
+          ]
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "a"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          [
+            "a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "b",
+            "b",
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "c",
+            "a",
+            "c"
+          ]
+        ]
+      ]
+    },
+    "F13": {
+      "issue": "Plural translation emits a warning or an error with floating counts. Treat the count as a whole number, dropping the fractional part before grammatical number selection. Keep integer singular and plural forms.",
+      "driver": "global get_translation\nimport gettext, warnings\ntr=gettext.GNUTranslations()\ntr._catalog={('day',0):'jour',('day',1):'jours'}\ntr.plural=gettext.c2py('n != 1')\nget_translation=lambda:tr\nwith warnings.catch_warnings():\n    warnings.simplefilter('error', DeprecationWarning)\n    return ENTRY('day','days',x)",
+      "rows": [
+        1.4,
+        2.5,
+        0.7,
+        1,
+        1.99,
+        0,
+        -1.7,
+        2,
+        9.9,
+        12,
+        17.5
+      ],
+      "mutant": [
+        "int(num)",
+        "abs(int(num))"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "f1d3f3def663089a6bfcfc433a8e7e4535cd8fdb4989e292599ddc36ca1dd9d6",
+          "source": "2abe9bea93d6a82d6543f634b7c361c22905473600f522820e016196419aaeb7"
+        },
+        {
+          "blob": "f92c56a43eb443f78e29f328414feae7ba8aa90e45d7ee6c10d410bd966c93a4",
+          "source": "bf79069423e7376f9dd8dc93435d036f456aa976af3d130aa3b0bd75d3221787"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "error",
+          "DeprecationWarning"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ]
+      ]
+    },
+    "F14": {
+      "issue": "The default remapping exit step turns sets into sets of index/value pairs. Sets should contain only the transformed values, while mappings must retain their keys and sequences must retain value order.",
+      "driver": "global Mapping,Sequence,Set\nfrom collections.abc import Mapping,Sequence,Set\ntyp={'set':set,'list':list,'dict':dict,'tuple':tuple}[x[0]]\nvalue=ENTRY((),None,typ(),typ(),list(enumerate(x[1])))\nif isinstance(value,dict):return list(value.items())\nreturn sorted(value) if isinstance(value,set) else value",
+      "rows": [
+        [
+          "set",
+          [
+            8,
+            4
+          ]
+        ],
+        [
+          "set",
+          [
+            5
+          ]
+        ],
+        [
+          "set",
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          "list",
+          [
+            9,
+            8
+          ]
+        ],
+        [
+          "dict",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          "set",
+          []
+        ],
+        [
+          "set",
+          [
+            0,
+            -1
+          ]
+        ],
+        [
+          "tuple",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "dict",
+          [
+            4
+          ]
+        ],
+        [
+          "set",
+          [
+            6,
+            3,
+            1
+          ]
+        ]
+      ],
+      "mutant": [
+        "new_parent.update(new_items)",
+        "new_parent.update(v for _,v in new_items)"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "605d02dc9137a1d54f52237f8b6d3c4a486db18df14fbfc5669d41e02802d8fa",
+          "source": "f616a8970feddf946dfdf387d2c83107a6f831e5588d64b36d90c93c8bf2b836"
+        },
+        {
+          "blob": "ba4dd7e680abe42e1c0e1b87ca32ee11b70890dc195f75bbb4bb283d4dbe91fb",
+          "source": "0821ad928ab440dfd6ed82d51b46f767ccb5c270bd1ba921175f91f4138dc299"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              5
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            9,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            5
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            9,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            3,
+            6
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          "value",
+          [
+            5
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            9,
+            8
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            1,
+            3,
+            6
+          ]
+        ]
+      ]
+    },
+    "F15": {
+      "issue": "The progress bar's estimated time remaining is one second too high and can include a day for short durations. Display elapsed whole units in the documented clock format, with a day prefix only for full days. An unknown estimate stays blank.",
+      "driver": "return ENTRY(N(eta_known=x[0],eta=x[1]))",
+      "rows": [
+        [
+          true,
+          0
+        ],
+        [
+          true,
+          59.8
+        ],
+        [
+          true,
+          3661.5
+        ],
+        [
+          false,
+          0
+        ],
+        [
+          true,
+          86400
+        ],
+        [
+          true,
+          172804
+        ],
+        [
+          false,
+          60
+        ],
+        [
+          true,
+          3599.99
+        ],
+        [
+          true,
+          60
+        ],
+        [
+          true,
+          86399
+        ],
+        [
+          true,
+          90061
+        ]
+      ],
+      "mutant": [
+        "if t > 0:",
+        "if False:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "7cd71cfb6a8d9b2b58504c8ccc8d91972cbd2c4a0f57b4074162a3b56ae78107",
+          "source": "d2e770c6c8a5461231b5cf468fa3081941832996f7c64c01291d3aa797ca7330"
+        },
+        {
+          "blob": "729d348e5ae6c3b13fe3be56944e4de9bbd96390d3d89cf3678311b68eeb52e9",
+          "source": "d7f959b38b8ec95e8fc84996bcb0bab6ace9f3ff881bfd6103764fc92d11470a"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          "0d 00:00:01"
+        ],
+        [
+          "value",
+          "0d 00:01:00"
+        ],
+        [
+          "value",
+          "0d 01:01:02"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "1d 00:00:01"
+        ],
+        [
+          "value",
+          "2d 00:00:05"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "0d 01:00:00"
+        ],
+        [
+          "value",
+          "0d 00:01:01"
+        ],
+        [
+          "value",
+          "1d 00:00:00"
+        ],
+        [
+          "value",
+          "1d 01:01:02"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "00:00:00"
+        ],
+        [
+          "value",
+          "00:00:59"
+        ],
+        [
+          "value",
+          "01:01:01"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "1d 00:00:00"
+        ],
+        [
+          "value",
+          "2d 00:00:04"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "00:59:59"
+        ],
+        [
+          "value",
+          "00:01:00"
+        ],
+        [
+          "value",
+          "23:59:59"
+        ],
+        [
+          "value",
+          "1d 01:01:01"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "00:00:00"
+        ],
+        [
+          "value",
+          "00:00:59"
+        ],
+        [
+          "value",
+          "01:01:01"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "00:00:00"
+        ],
+        [
+          "value",
+          "00:00:04"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "00:59:59"
+        ],
+        [
+          "value",
+          "00:01:00"
+        ],
+        [
+          "value",
+          "23:59:59"
+        ],
+        [
+          "value",
+          "01:01:01"
+        ]
+      ]
+    },
+    "F16": {
+      "issue": "Option declarations with multiple aliases silently pick the last long name. The first declared long alias should win, with short aliases used only when needed. Explicit names still take priority.",
+      "driver": "global isidentifier,split_opt\nisidentifier=str.isidentifier\nsplit_opt=lambda s:(s[:2],s[2:]) if s.startswith('--') else (s[:1],s[1:])\nreturn ENTRY(N(),x,True)",
+      "rows": [
+        [
+          "--show",
+          "--list"
+        ],
+        [
+          "--a",
+          "--b",
+          "-c"
+        ],
+        [
+          "--two-words",
+          "--x"
+        ],
+        [
+          "-p"
+        ],
+        [
+          "-s",
+          "--quiet",
+          "--loud"
+        ],
+        [
+          "--url",
+          "-u"
+        ],
+        [
+          "-j",
+          "-k"
+        ],
+        [
+          "-v",
+          "--verbose",
+          "--details"
+        ],
+        [
+          "-x",
+          "choice"
+        ],
+        [
+          "-n",
+          "--name"
+        ],
+        [
+          "--debug/--no-debug",
+          "--log"
+        ]
+      ],
+      "mutant": [
+        "possible_names.sort(key=lambda x: -len(x[0]))",
+        "pass"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "3349c9e8a9327bb5d95d81bb1c26e425649fcb5e161d5e9b42618b002ace84ac",
+          "source": "e6c4ad983f94d5ef48480406e9c569ec39c9c17e4af222b7683a34d0687fb12f"
+        },
+        {
+          "blob": "2e12d2c68987e1946368342f3f730eb992772293a615a90c97a8577b3b25033b",
+          "source": "32ff1437a97802a177001d5efabd0e153f7eafbb5915833a65b945d9902df552"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            "list",
+            [
+              "--show",
+              "--list"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "b",
+            [
+              "--a",
+              "--b",
+              "-c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "x",
+            [
+              "--two-words",
+              "--x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "p",
+            [
+              "-p"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "loud",
+            [
+              "-s",
+              "--quiet",
+              "--loud"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "url",
+            [
+              "--url",
+              "-u"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "k",
+            [
+              "-j",
+              "-k"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "details",
+            [
+              "-v",
+              "--verbose",
+              "--details"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "choice",
+            [
+              "-x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "name",
+            [
+              "-n",
+              "--name"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "log",
+            [
+              "--debug",
+              "--log"
+            ],
+            [
+              "--no-debug"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "show",
+            [
+              "--show",
+              "--list"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            [
+              "--a",
+              "--b",
+              "-c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "two_words",
+            [
+              "--two-words",
+              "--x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "p",
+            [
+              "-p"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "quiet",
+            [
+              "-s",
+              "--quiet",
+              "--loud"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "url",
+            [
+              "--url",
+              "-u"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "j",
+            [
+              "-j",
+              "-k"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "verbose",
+            [
+              "-v",
+              "--verbose",
+              "--details"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "choice",
+            [
+              "-x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "name",
+            [
+              "-n",
+              "--name"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "debug",
+            [
+              "--debug",
+              "--log"
+            ],
+            [
+              "--no-debug"
+            ]
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            "show",
+            [
+              "--show",
+              "--list"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            [
+              "--a",
+              "--b",
+              "-c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "two_words",
+            [
+              "--two-words",
+              "--x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "p",
+            [
+              "-p"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "s",
+            [
+              "-s",
+              "--quiet",
+              "--loud"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "url",
+            [
+              "--url",
+              "-u"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "j",
+            [
+              "-j",
+              "-k"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "v",
+            [
+              "-v",
+              "--verbose",
+              "--details"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "choice",
+            [
+              "-x"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "n",
+            [
+              "-n",
+              "--name"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            "debug",
+            [
+              "--debug",
+              "--log"
+            ],
+            [
+              "--no-debug"
+            ]
+          ]
+        ]
+      ]
+    },
+    "F17": {
+      "issue": "Choice option help leaks the allowed values when choices should be hidden. Show distinct type labels instead, in declaration order. Retain the original choice listing for visible options and required arguments.",
+      "driver": "global convert_type\nconvert_type=lambda t:N(name={int:'integer',str:'text'}[t])\nreturn ENTRY(N(choices=x[0]),N(show_choices=x[1],param_type_name=x[2],required=x[3]))",
+      "rows": [
+        [
+          [
+            "cat",
+            "dog"
+          ],
+          false,
+          "option",
+          false
+        ],
+        [
+          [
+            "on",
+            "off"
+          ],
+          false,
+          "option",
+          true
+        ],
+        [
+          [
+            "red"
+          ],
+          false,
+          "option",
+          false
+        ],
+        [
+          [
+            "yes",
+            "no"
+          ],
+          true,
+          "option",
+          true
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          false,
+          "option",
+          true
+        ],
+        [
+          [
+            "red",
+            3
+          ],
+          false,
+          "option",
+          false
+        ],
+        [
+          [
+            "A",
+            "B"
+          ],
+          false,
+          "argument",
+          true
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          true,
+          "option",
+          false
+        ],
+        [
+          [
+            "tiny"
+          ],
+          true,
+          "argument",
+          false
+        ],
+        [
+          [
+            "x",
+            "y"
+          ],
+          false,
+          "option",
+          false
+        ]
+      ],
+      "mutant": [
+        "param.param_type_name == \"option\" and not param.show_choices",
+        "not param.show_choices"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "5430a6c50c956d1721626926c4bcae634a1a5aef2b9d32ce79a442448bf6b029",
+          "source": "8e58e4edf7741934b923dc6bc7b38baf655bd8cb845adcaaffe2438b889cd3bd"
+        },
+        {
+          "blob": "10f66efcdaa56c430b74826f4ae2a88d20cfd463562337c302eeb5f75a6b1e85",
+          "source": "04aad2a3a04ee14ac3071c8428932bbb62c4f92e147a5388bec53eee30ba50f4"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          "[cat|dog]"
+        ],
+        [
+          "value",
+          "[on|off]"
+        ],
+        [
+          "value",
+          "[red]"
+        ],
+        [
+          "value",
+          "[yes|no]"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          "{A|B}"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          "[tiny]"
+        ],
+        [
+          "value",
+          "[x|y]"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[yes|no]"
+        ],
+        [
+          "value",
+          "[INTEGER]"
+        ],
+        [
+          "value",
+          "[TEXT|INTEGER]"
+        ],
+        [
+          "value",
+          "{A|B}"
+        ],
+        [
+          "value",
+          "[1|2]"
+        ],
+        [
+          "value",
+          "[tiny]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ],
+        [
+          "value",
+          "[yes|no]"
+        ],
+        [
+          "value",
+          "[INTEGER]"
+        ],
+        [
+          "value",
+          "[TEXT|INTEGER]"
+        ],
+        [
+          "value",
+          "{TEXT}"
+        ],
+        [
+          "value",
+          "[1|2]"
+        ],
+        [
+          "value",
+          "[tiny]"
+        ],
+        [
+          "value",
+          "[TEXT]"
+        ]
+      ]
+    },
+    "F18": {
+      "issue": "Letter components of local package versions are not normalized consistently. Use lowercase for textual components and retain integer components and the missing version result.",
+      "driver": "return ENTRY(x)",
+      "rows": [
+        "ABC",
+        "Flag.Prod",
+        "R7",
+        "abc",
+        "BUILD.001",
+        "1.2",
+        "One.TWO.0",
+        null,
+        "a.03",
+        "pre.REV",
+        "07"
+      ],
+      "mutant": [
+        "else int(part)",
+        "else part"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "83afe694ce058c889dd936679e2bd65770c2e247e76c7814f0831a6717b68ffb",
+          "source": "e9c73dd2c94e509c1e80c6e8891268b1752b8ffc19efd81e8f150fd160c9efd9"
+        },
+        {
+          "blob": "ba3da112794ca15c2d81ed1b9748e925d168560c67761ccf83dbcf30a7576973",
+          "source": "0552bfe9c35e65ce94ab707f1dc933dc0b8bf9c07fe33f25bfc0123419207712"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            "ABC"
+          ]
+        ],
+        [
+          "value",
+          [
+            "Flag",
+            "Prod"
+          ]
+        ],
+        [
+          "value",
+          [
+            "R7"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "BUILD",
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            "One",
+            "TWO",
+            0
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            "a",
+            3
+          ]
+        ],
+        [
+          "value",
+          [
+            "pre",
+            "REV"
+          ]
+        ],
+        [
+          "value",
+          [
+            7
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "flag",
+            "prod"
+          ]
+        ],
+        [
+          "value",
+          [
+            "r7"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "build",
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            "one",
+            "two",
+            0
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            "a",
+            3
+          ]
+        ],
+        [
+          "value",
+          [
+            "pre",
+            "rev"
+          ]
+        ],
+        [
+          "value",
+          [
+            7
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "flag",
+            "prod"
+          ]
+        ],
+        [
+          "value",
+          [
+            "r7"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abc"
+          ]
+        ],
+        [
+          "value",
+          [
+            "build",
+            "001"
+          ]
+        ],
+        [
+          "value",
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "one",
+            "two",
+            "0"
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            "a",
+            "03"
+          ]
+        ],
+        [
+          "value",
+          [
+            "pre",
+            "rev"
+          ]
+        ],
+        [
+          "value",
+          [
+            "07"
+          ]
+        ]
+      ]
+    },
+    "F19": {
+      "issue": "Completion mistakes required options for incomplete positional arguments. Only positional arguments may be incomplete in this check. Preserve variadic and partially entered argument handling.",
+      "driver": "global collections,Argument\nimport collections.abc as collections\nclass Argument(N):pass\np=(Argument if x[0] else N)(name='v',nargs=x[2])\nreturn ENTRY({'v':x[1]},p)",
+      "rows": [
+        [
+          false,
+          null,
+          1
+        ],
+        [
+          false,
+          null,
+          2
+        ],
+        [
+          false,
+          [
+            "a"
+          ],
+          2
+        ],
+        [
+          false,
+          [
+            "done"
+          ],
+          1
+        ],
+        [
+          true,
+          null,
+          1
+        ],
+        [
+          true,
+          [],
+          2
+        ],
+        [
+          true,
+          [
+            "a",
+            "b"
+          ],
+          2
+        ],
+        [
+          true,
+          "x",
+          1
+        ],
+        [
+          false,
+          "x",
+          -1
+        ],
+        [
+          true,
+          [
+            "x"
+          ],
+          -1
+        ]
+      ],
+      "mutant": [
+        "if not isinstance(cmd_param, Argument):",
+        "if True:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "abe59d223273a3dde48e650f7042314b345c6d919ec418d38b57872aebf2fe98",
+          "source": "fac70ad302c1015280de93c2805f611d29f38054948100901440b28e01b720cb"
+        },
+        {
+          "blob": "73137c8dcc298f18f98a7e178ed551e2a2df14794eaa4e2edf5e982053f64be8",
+          "source": "38a8a876c4ed557deef26d4bc3adf5c5e1e92ee30f551ac715f61bc49c17be31"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ]
+      ]
+    },
+    "F20": {
+      "issue": "Timestamp conversion treats some naive dates as aware when a timezone object is present but supplies no offset. Assume UTC for such dates, without dropping the offset of truly aware datetimes.",
+      "driver": "global timezone,timedelta,EPOCH_AWARE\nfrom datetime import datetime,tzinfo,timezone,timedelta\nclass Empty(tzinfo):\n    def utcoffset(self,dt):return None\nEPOCH_AWARE=datetime(1970,1,1,tzinfo=timezone.utc)\nh,t=x\ntz=Empty() if t=='empty' else timezone(timedelta(hours=t)) if t is not None else None\nreturn ENTRY((EPOCH_AWARE+timedelta(hours=h)).replace(tzinfo=tz))",
+      "rows": [
+        [
+          1,
+          "empty"
+        ],
+        [
+          2,
+          "empty"
+        ],
+        [
+          -10,
+          "empty"
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          5,
+          -7
+        ],
+        [
+          0,
+          "empty"
+        ],
+        [
+          8,
+          null
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          66,
+          "empty"
+        ]
+      ],
+      "mutant": [
+        "if dt.utcoffset() is not None:",
+        "if False:"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "27f8f2999b698a3e6064f24b1ff312ef86358592a503ad2c0c5b4fd265ff430c",
+          "source": "20e7da7e1a492773951e93c914447074641dd43f8cd236e0cc558ca3d9dbcfb5"
+        },
+        {
+          "blob": "0dbfcce519a4b46f3872e1ce2e0ad8e7cee12755341f996ede06cc973f079963",
+          "source": "06a6ae12ad5aad6d12c56866c4e8828a5265679770ff6dd99828a3fc7f7aa828"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          10800.0
+        ],
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          43200.0
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          -3600.0
+        ],
+        [
+          "error",
+          "TypeError"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          3600.0
+        ],
+        [
+          "value",
+          7200.0
+        ],
+        [
+          "value",
+          -36000.0
+        ],
+        [
+          "value",
+          10800.0
+        ],
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          43200.0
+        ],
+        [
+          "value",
+          0.0
+        ],
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          -3600.0
+        ],
+        [
+          "value",
+          237600.0
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          3600.0
+        ],
+        [
+          "value",
+          7200.0
+        ],
+        [
+          "value",
+          -36000.0
+        ],
+        [
+          "value",
+          10800.0
+        ],
+        [
+          "value",
+          36000.0
+        ],
+        [
+          "value",
+          18000.0
+        ],
+        [
+          "value",
+          0.0
+        ],
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          -3600.0
+        ],
+        [
+          "value",
+          237600.0
+        ]
+      ]
+    },
+    "F21": {
+      "issue": "Splitting after a matching element adds a spurious empty group when the split limit is reached at the last item. Keep any actual remaining data, including a single trailing item, and respect unlimited splits.",
+      "driver": "return list(ENTRY(x[0],lambda c:c=='.',maxsplit=x[1]))",
+      "rows": [
+        [
+          "ab.",
+          1
+        ],
+        [
+          ".",
+          1
+        ],
+        [
+          "a.b.",
+          2
+        ],
+        [
+          "abc",
+          1
+        ],
+        [
+          "a.b",
+          1
+        ],
+        [
+          "a.b.cd",
+          1
+        ],
+        [
+          "..",
+          2
+        ],
+        [
+          "a.",
+          0
+        ],
+        [
+          "end.",
+          -1
+        ],
+        [
+          "...",
+          3
+        ],
+        [
+          "a.b.z",
+          2
+        ]
+      ],
+      "mutant": [
+        "buf = list(it)",
+        "buf = []"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "1669ad913fa3ebda882e4c4410b939651a192bc4add5583f7ce196d2c4c577b8",
+          "source": "71b7f332cc3548a1c6fae6fe97ab957df415c468d4233b087e5e9cec8087fd76"
+        },
+        {
+          "blob": "9cdf33c4f23b092d4faaa82dd4d3f2157ee64977d806a60e90a8a224e47bc9b5",
+          "source": "9abae2791bc0744934ed16e920498569c70ce6549876e15a72bb2942294d2792"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              ".",
+              "c",
+              "d"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            [
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "e",
+              "n",
+              "d",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            [
+              "."
+            ],
+            [
+              "."
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ],
+            [
+              "z"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              ".",
+              "c",
+              "d"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "e",
+              "n",
+              "d",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            [
+              "."
+            ],
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ],
+            [
+              "z"
+            ]
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "e",
+              "n",
+              "d",
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "."
+            ],
+            [
+              "."
+            ],
+            [
+              "."
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "a",
+              "."
+            ],
+            [
+              "b",
+              "."
+            ]
+          ]
+        ]
+      ]
+    },
+    "F22": {
+      "issue": "Interpolation order is reversed when a name occurs both in the process settings and earlier in the same file. Prefer earlier definitions, including empty ones. Keep external and default lookups for undefined names.",
+      "driver": "global os,__posix_variable\n__posix_variable=re.compile(r\"\\$\\{(?P<name>[^}:]*)(?::-((?P<default>[^}]*)))?\\}\")\nlocal,external=x\nenv={} if external is None else {'COLOR':external}\nos=N(getenv=env.get)\nfields={} if local is None else {'COLOR':local}\nfields['LABEL']='$'+'{COLOR:-gray}'\nreturn ENTRY(fields)",
+      "rows": [
+        [
+          "red",
+          "green"
+        ],
+        [
+          "blue",
+          "white"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "abc",
+          null
+        ],
+        [
+          "",
+          "z"
+        ],
+        [
+          null,
+          "outside"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "cat",
+          "dog"
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "blue",
+          "blue"
+        ],
+        [
+          null,
+          ""
+        ]
+      ],
+      "mutant": [
+        "new_values.get(name, os.getenv(name, default))",
+        "new_values.get(name) or os.getenv(name, default)"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "18cf893cea04de57a26a2e3f38a5a38a329d4301b7a93cfa5e1e9653b69ace57",
+          "source": "731bc28b40f6d5d77cfa66462a2369910e940df3d8df9345d87dd662bb21b6d2"
+        },
+        {
+          "blob": "3cccd0a4d20d6ae695b217dff71e0fdddca90c08378ff2ccf2cdc80fd432e87f",
+          "source": "54fc7cad40b3e5bca5efbd70f75521412566b5e9884f2ebc6964b36aac8e7d45"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          {
+            "COLOR": "red",
+            "LABEL": "green"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "white"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "1",
+            "LABEL": "2"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "abc",
+            "LABEL": "abc"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "",
+            "LABEL": "z"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": "outside"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": "gray"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "cat",
+            "LABEL": "dog"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "",
+            "LABEL": ""
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "blue"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": ""
+          }
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          {
+            "COLOR": "red",
+            "LABEL": "red"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "blue"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "1",
+            "LABEL": "1"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "abc",
+            "LABEL": "abc"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "",
+            "LABEL": ""
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": "outside"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": "gray"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "cat",
+            "LABEL": "cat"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "",
+            "LABEL": ""
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "blue"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": ""
+          }
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          {
+            "COLOR": "red",
+            "LABEL": "red"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "blue"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "1",
+            "LABEL": "1"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "abc",
+            "LABEL": "abc"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "",
+            "LABEL": "z"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": "outside"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": "gray"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "cat",
+            "LABEL": "cat"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "",
+            "LABEL": "gray"
+          }
+        ],
+        [
+          "value",
+          {
+            "COLOR": "blue",
+            "LABEL": "blue"
+          }
+        ],
+        [
+          "value",
+          {
+            "LABEL": ""
+          }
+        ]
+      ]
+    },
+    "F23": {
+      "issue": "Positional argument unpacking scrambles values when several fixed arguments follow a variable-length group. Preserve declared order and keep false-valued trailing arguments. Fixed arity and leftover handling should not change.",
+      "driver": "global deque\nfrom collections import deque\nreturn ENTRY(*x)",
+      "rows": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            -1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            -1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            -1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            "",
+            2,
+            3
+          ],
+          [
+            -1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            -1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            -1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "mutant": [
+        "return c.pop()",
+        "return c.pop() or c.popleft()"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "src": [
+        {
+          "blob": "745a494e7cd9ba29621bd1afc9578cbbb3dfbca12d8f588015b4a5c7d6118c3b",
+          "source": "6b504e277de172586437d0339eea002a7f1de0197579722cf6fd0f38c859e5d0"
+        },
+        {
+          "blob": "ce9dab16b4c93fcf4a551440d98962751aae866e02f883515b73a95d009d0ea4",
+          "source": "d876b2b9c0d6a1adf99ef9d015ac39a100deeab9d571448a3cad1c852e253b24"
+        }
+      ],
+      "before": [
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              4,
+              3
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              "c",
+              "b",
+              "a"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              [
+                2,
+                3
+              ],
+              5,
+              4
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                2
+              ],
+              1
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              3,
+              2,
+              0
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                5,
+                6
+              ],
+              4
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1
+              ],
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              5,
+              4
+            ],
+            []
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              3,
+              4
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              "a",
+              "b",
+              "c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              [
+                2,
+                3
+              ],
+              4,
+              5
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                0
+              ],
+              "",
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              4,
+              [
+                5,
+                6
+              ]
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1
+              ],
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              4,
+              5
+            ],
+            []
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              3,
+              4
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              "a",
+              "b",
+              "c"
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              [
+                2,
+                3
+              ],
+              4,
+              5
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                2
+              ],
+              1
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              0,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              4,
+              [
+                5,
+                6
+              ]
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1
+              ],
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              4,
+              5
+            ],
+            []
+          ]
+        ]
+      ]
+    },
+    "F24": {
+      "issue": "A line containing only a comment is treated as an invalid key. A leading comment marker should yield no key. Quoted and unquoted keys must remain readable, including quoted keys containing a literal marker.",
+      "driver": "global _single_quoted_key,_unquoted_key\n_single_quoted_key=re.compile(r\"'([^']+)'\")\n_unquoted_key=re.compile(r\"([^=\\#\\s]+)\")\nclass Error(Exception):pass\ndef read(regex):\n    match=regex.match(x)\n    if not match:raise Error()\n    return match.groups()\nreturn ENTRY(N(peek=lambda n:x[:n],read_regex=read))",
+      "rows": [
+        "# hello",
+        "#",
+        "###",
+        "foo=1",
+        "#x=2",
+        "# foo",
+        "'key#2'=3",
+        "ALPHA",
+        "'space bar'=1",
+        "a#tag",
+        "b = value"
+      ],
+      "mutant": [
+        "if char == \"#\":",
+        "if char in (\"#\", \"'\"):"
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "src": [
+        {
+          "blob": "7c6d09224019a674ac7515617d510dac860bd508f0650c501ad293713cf1673b",
+          "source": "9e99da7994bb8222e4948b5ed22295bb86711675577bc4150831f4bce71446d4"
+        },
+        {
+          "blob": "db24abe2599267b17a6c301a63f85dbdc99f3436d52c662559e6e139349028c3",
+          "source": "63c1b21a082d4c323dd8134a4c20b6191a3bb60f062491b9e1ea1a709c36e87d"
+        }
+      ],
+      "before": [
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "value",
+          "foo"
+        ],
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "error",
+          "Error"
+        ],
+        [
+          "value",
+          "key#2"
+        ],
+        [
+          "value",
+          "ALPHA"
+        ],
+        [
+          "value",
+          "space bar"
+        ],
+        [
+          "value",
+          "a"
+        ],
+        [
+          "value",
+          "b"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "foo"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "key#2"
+        ],
+        [
+          "value",
+          "ALPHA"
+        ],
+        [
+          "value",
+          "space bar"
+        ],
+        [
+          "value",
+          "a"
+        ],
+        [
+          "value",
+          "b"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "foo"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "ALPHA"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "a"
+        ],
+        [
+          "value",
+          "b"
+        ]
+      ]
+    }
+  },
+  "native": {
+    "N01": {
+      "id": "N01",
+      "repo": "python-humanize/humanize",
+      "path": "src/humanize/number.py",
+      "parent": "14965a74953eb5119859975e7c452a04b481cdae",
+      "fixed": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "qualified": "intcomma",
+      "symbol": "intcomma",
+      "lines": [
+        116,
+        116
+      ],
+      "issues": [
+        392
+      ],
+      "change_sha256": "bb43f6bbc7857a8b8c7b2534f66a0cbdacb944bd69c23fa22477da102395d885",
+      "title": "Fix intcomma overflow for large Python integers (#392)"
+    },
+    "N02": {
+      "id": "N02",
+      "repo": "python-humanize/humanize",
+      "path": "src/humanize/time.py",
+      "parent": "b172d67eac6a623db14020653cb311d29338d01f",
+      "fixed": "a47a89ea9111a5eaba138c391e8a564134a15c60",
+      "qualified": "naturalday",
+      "symbol": "naturalday",
+      "lines": [
+        311,
+        311
+      ],
+      "issues": [
+        297
+      ],
+      "change_sha256": "183cb551256c0405a33426006af68b4ab49e77a03b54d4a8bb0f92aebbaf15d6",
+      "title": "fix: handle tz-aware datetimes in naturalday and naturaldate (#297)"
+    },
+    "N03": {
+      "id": "N03",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/strutils.py",
+      "parent": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+      "fixed": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+      "qualified": "bytes2human",
+      "symbol": "bytes2human",
+      "lines": [
+        551,
+        551
+      ],
+      "issues": [],
+      "change_sha256": "48a00c94ad16a9bdb1b426cc72fbd3b882bd3e05a2ffd9b117fb9cd9240c5043",
+      "title": "fix(strutils): bytes2human rolls over at exact powers of 1024"
+    },
+    "N04": {
+      "id": "N04",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/strutils.py",
+      "parent": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+      "fixed": "1e61524a798ea73632029a013a7686036d5c126f",
+      "qualified": "singularize",
+      "symbol": "singularize",
+      "lines": [
+        201,
+        201
+      ],
+      "issues": [],
+      "change_sha256": "92cf09ef6fbdbf256ee31f96ab533b2f181b1610d50db10c40f82098c859b36c",
+      "title": "fix(strutils): stop singularize() mangling words ending in 'ss'"
+    },
+    "N05": {
+      "id": "N05",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "81c21a8db1c922260cd673841257fb9b112c1318",
+      "fixed": "71e070b35d8c136484e91189719c2a4eccd36fc3",
+      "qualified": "all_unique",
+      "symbol": "all_unique",
+      "lines": [
+        4259,
+        4259
+      ],
+      "issues": [],
+      "change_sha256": "89f1f70d1a965aa5e2e08916af63a16ed2dda8fb4ec0ca2036ba5b03ab370b82",
+      "title": "fix: honour a falsey key in all_unique"
+    },
+    "N06": {
+      "id": "N06",
+      "repo": "more-itertools/more-itertools",
+      "path": "more_itertools/more.py",
+      "parent": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+      "fixed": "f51a53bfd2fe9504063a33ef5f4a73e30d82d0e2",
+      "qualified": "interleave_evenly",
+      "symbol": "interleave_evenly",
+      "lines": [
+        1304,
+        1304
+      ],
+      "issues": [],
+      "change_sha256": "834c2e8eda47b5044b9cd6fb49cacb78444ee00c0579dbcad2dd96f1e09e2baf",
+      "title": "fix: handle empty interleave_evenly input"
+    }
+  }
+}

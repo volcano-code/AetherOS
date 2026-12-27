@@ -1,0 +1,3976 @@
+{
+  "plan": "65ae8442dcb8ec6f6e2b720deb1d04f4fc1ddd2baa336d56fb000832b0b182d3",
+  "seal": "05de04a933cbcc1546485b4b5ea86932f62a99ef6134e1d0c52ed33b82a61eba",
+  "scope": "blind",
+  "tasks": 24,
+  "target": 24,
+  "registered": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24"
+  ],
+  "hidden": 155,
+  "coverage_complete": true,
+  "target_size_met": true,
+  "goal_met": false,
+  "historical": null,
+  "per_repo": {
+    "boltons": {
+      "tasks": 7,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "agent": 0
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F09",
+          "F14",
+          "F20"
+        ],
+        "left_only": [],
+        "right_only": [],
+        "net": 0,
+        "direct_left_only": []
+      }
+    },
+    "click": {
+      "tasks": 5,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "agent": 0
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "F15",
+          "F16",
+          "F17",
+          "F19",
+          "F23"
+        ],
+        "left_only": [],
+        "right_only": [],
+        "net": 0,
+        "direct_left_only": []
+      }
+    },
+    "humanize": {
+      "tasks": 2,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "agent": 0
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "F11",
+          "F13"
+        ],
+        "left_only": [],
+        "right_only": [],
+        "net": 0,
+        "direct_left_only": []
+      }
+    },
+    "more-itertools": {
+      "tasks": 5,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "agent": 0
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "F01",
+          "F06",
+          "F10",
+          "F12",
+          "F21"
+        ],
+        "left_only": [],
+        "right_only": [],
+        "net": 0,
+        "direct_left_only": []
+      }
+    },
+    "packaging": {
+      "tasks": 2,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "agent": 0
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "F07",
+          "F18"
+        ],
+        "left_only": [],
+        "right_only": [],
+        "net": 0,
+        "direct_left_only": []
+      }
+    },
+    "python-dotenv": {
+      "tasks": 3,
+      "wins": {
+        "pure": 0,
+        "rules": 0,
+        "agent": 0
+      },
+      "agent_rules": {
+        "both": [],
+        "neither": [
+          "F08",
+          "F22",
+          "F24"
+        ],
+        "left_only": [],
+        "right_only": [],
+        "net": 0,
+        "direct_left_only": []
+      }
+    }
+  },
+  "paired": {
+    "rules_pure": {
+      "both": [],
+      "neither": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ],
+      "left_only": [],
+      "right_only": [],
+      "net": 0,
+      "direct_left_only": []
+    },
+    "agent_pure": {
+      "both": [],
+      "neither": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ],
+      "left_only": [],
+      "right_only": [],
+      "net": 0,
+      "direct_left_only": []
+    },
+    "agent_rules": {
+      "both": [],
+      "neither": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ],
+      "left_only": [],
+      "right_only": [],
+      "net": 0,
+      "direct_left_only": []
+    }
+  },
+  "metrics": {
+    "pure": {
+      "located": 17,
+      "public": 2,
+      "independent": 0,
+      "model": 0,
+      "rules": 0,
+      "requests": 0,
+      "edit_requests": 0,
+      "model_executions": 0,
+      "executed_tasks": 0,
+      "incomplete": 0,
+      "first_failed": 0,
+      "remaining": 0,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 0,
+      "direct_free": 0,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 0,
+      "rule_executions": 80,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "model_ms": 0,
+      "tasks": 24,
+      "execution_rate": null,
+      "wilson95": [
+        0.0,
+        0.138
+      ],
+      "timed_tasks": 0,
+      "model_median_ms": null,
+      "model_p95_ms": null
+    },
+    "rules": {
+      "located": 18,
+      "public": 2,
+      "independent": 0,
+      "model": 0,
+      "rules": 0,
+      "requests": 0,
+      "edit_requests": 0,
+      "model_executions": 0,
+      "executed_tasks": 0,
+      "incomplete": 0,
+      "first_failed": 0,
+      "remaining": 0,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 0,
+      "direct_free": 0,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 0,
+      "rule_executions": 88,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "model_ms": 0,
+      "tasks": 24,
+      "execution_rate": null,
+      "wilson95": [
+        0.0,
+        0.138
+      ],
+      "timed_tasks": 0,
+      "model_median_ms": null,
+      "model_p95_ms": null
+    },
+    "agent": {
+      "located": 18,
+      "public": 2,
+      "independent": 0,
+      "model": 0,
+      "rules": 0,
+      "requests": 76,
+      "edit_requests": 56,
+      "model_executions": 12,
+      "executed_tasks": 9,
+      "incomplete": 0,
+      "first_failed": 9,
+      "remaining": 8,
+      "recovered": 0,
+      "rule_recovery": 0,
+      "first_execution_won": 0,
+      "direct_free": 0,
+      "constrained": 0,
+      "constrained_recovery": 0,
+      "static_rejects": 44,
+      "rule_executions": 78,
+      "prompt_tokens": 27797,
+      "completion_tokens": 1315,
+      "total_tokens": 29112,
+      "model_ms": 532561,
+      "tasks": 24,
+      "execution_rate": 0.2143,
+      "wilson95": [
+        0.0,
+        0.138
+      ],
+      "timed_tasks": 20,
+      "model_median_ms": 26558.0,
+      "model_p95_ms": 37851
+    }
+  },
+  "rows": {
+    "F01": {
+      "repo": "more-itertools",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 2,
+              "uses": null,
+              "receipt": "419649d2cab9b6e8aec91d1e13d69107deaa70407ab52a435683198b7ce356e9",
+              "progress": "regression",
+              "regressions": 1,
+              "failures": 4
+            }
+          ],
+          "errors": [
+            "unchanged",
+            "wrong_result",
+            "duplicate_ast"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1539,
+          "completion_tokens": 56,
+          "total_tokens": 1595,
+          "model_ms": 28049
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 54459
+    },
+    "F02": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 9567
+    },
+    "F03": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "unchanged"
+          ],
+          "rule_executions": 1,
+          "prompt_tokens": 736,
+          "completion_tokens": 36,
+          "total_tokens": 772,
+          "model_ms": 15939
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 43078
+    },
+    "F04": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "wrong_location",
+          "failure": "wrong_location",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "wrong_location",
+          "failure": "wrong_location",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "protected_effect",
+            "protected_effect"
+          ],
+          "rule_executions": 2,
+          "prompt_tokens": 1625,
+          "completion_tokens": 68,
+          "total_tokens": 1693,
+          "model_ms": 25659
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 53858
+    },
+    "F05": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 2,
+              "uses": null,
+              "receipt": "bd97ba2eb9d75a81ca34162d0c10dc45569434b2a8336e7268ed0b909988b6ce",
+              "progress": "regression",
+              "regressions": 1,
+              "failures": 4
+            }
+          ],
+          "errors": [
+            "unchanged",
+            "wrong_result",
+            "duplicate_ast"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1258,
+          "completion_tokens": 83,
+          "total_tokens": 1341,
+          "model_ms": 30464
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 59299
+    },
+    "F06": {
+      "repo": "more-itertools",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "wrong_location",
+          "failure": "wrong_location",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "wrong_location",
+          "failure": "wrong_location",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "wrong_location",
+          "failure": "wrong_location",
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "protected_effect",
+            "protected_effect"
+          ],
+          "rule_executions": 2,
+          "prompt_tokens": 1207,
+          "completion_tokens": 88,
+          "total_tokens": 1295,
+          "model_ms": 27130
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 57492
+    },
+    "F07": {
+      "repo": "packaging",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "747d297881ab9894b49dce1cb3b970c1ce9c807c80fcf43f4b88379209f2cb35",
+              "progress": "regression",
+              "regressions": 1,
+              "failures": 1
+            }
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "duplicate_ast"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1559,
+          "completion_tokens": 43,
+          "total_tokens": 1602,
+          "model_ms": 24465
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 49765
+    },
+    "F08": {
+      "repo": "python-dotenv",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unbound_local",
+            "unbound_local",
+            "unbound_local"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1220,
+          "completion_tokens": 61,
+          "total_tokens": 1281,
+          "model_ms": 25986
+        }
+      },
+      "hidden": 8,
+      "public": 4,
+      "total_ms": 62906
+    },
+    "F09": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "d4b3e464285ca4d8705e786dd64a8b5e37e6a451f950999e7204a433451af0f3",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "d4b3e464285ca4d8705e786dd64a8b5e37e6a451f950999e7204a433451af0f3",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "d4b3e464285ca4d8705e786dd64a8b5e37e6a451f950999e7204a433451af0f3",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 3,
+              "uses": null,
+              "receipt": "78f8ae5d6795be22b9cbbb3432e3cdfd398909f829e79c961dd2042f44e2b68c",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 3
+            }
+          ],
+          "errors": [
+            "unchanged",
+            "unchanged",
+            "wrong_result"
+          ],
+          "rule_executions": 2,
+          "prompt_tokens": 1830,
+          "completion_tokens": 65,
+          "total_tokens": 1895,
+          "model_ms": 29592
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 72065
+    },
+    "F10": {
+      "repo": "more-itertools",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 10382
+    },
+    "F11": {
+      "repo": "humanize",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 2,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 1,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "0a540c13054288e0e777d5214f160b2a79a130460bac41ac0c7f4d964c64b1d9",
+              "progress": "regression",
+              "regressions": 1,
+              "failures": 4
+            },
+            {
+              "round": 2,
+              "uses": "0a540c13054288e0e777d5214f160b2a79a130460bac41ac0c7f4d964c64b1d9",
+              "receipt": "010460e8b30a4d68d2bee3818a077d97d3e7723aebcac4e5b3e7c3249fff83fe",
+              "progress": "fewer_failures",
+              "regressions": 0,
+              "failures": 3
+            }
+          ],
+          "errors": [
+            "wrong_result",
+            "wrong_result",
+            "duplicate_ast"
+          ],
+          "rule_executions": 4,
+          "prompt_tokens": 1999,
+          "completion_tokens": 59,
+          "total_tokens": 2058,
+          "model_ms": 37851
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 77318
+    },
+    "F12": {
+      "repo": "more-itertools",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "protected_effect",
+            "protected_effect"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1042,
+          "completion_tokens": 43,
+          "total_tokens": 1085,
+          "model_ms": 29281
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 65796
+    },
+    "F13": {
+      "repo": "humanize",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 3,
+          "edit_requests": 2,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [],
+          "errors": [
+            "protected_effect",
+            "protected_effect"
+          ],
+          "rule_executions": 0,
+          "prompt_tokens": 818,
+          "completion_tokens": 32,
+          "total_tokens": 850,
+          "model_ms": 17270
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 49853
+    },
+    "F14": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "budget_exhausted",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "unchanged",
+            "unchanged"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1353,
+          "completion_tokens": 36,
+          "total_tokens": 1389,
+          "model_ms": 19854
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 44725
+    },
+    "F15": {
+      "repo": "click",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 3,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "fbdcb17d21c7b2f69617406ee950c3d2ceb0a9ee900875149d74be84a5c82796",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 3
+            },
+            {
+              "round": 2,
+              "uses": "fbdcb17d21c7b2f69617406ee950c3d2ceb0a9ee900875149d74be84a5c82796",
+              "receipt": "1e9c07c3205415e0b535ac7b8aded51eb65b42e5f5244bae96d7b4f0676846ee",
+              "progress": "same_execution",
+              "regressions": 0,
+              "failures": 3
+            },
+            {
+              "round": 3,
+              "uses": "1e9c07c3205415e0b535ac7b8aded51eb65b42e5f5244bae96d7b4f0676846ee",
+              "receipt": "edf37d4fc7715b291a6e2b431ecd8851966db3fcb0915164475c1488d839691f",
+              "progress": "same_execution",
+              "regressions": 0,
+              "failures": 3
+            }
+          ],
+          "errors": [
+            "wrong_result",
+            "wrong_result",
+            "wrong_result"
+          ],
+          "rule_executions": 3,
+          "prompt_tokens": 1906,
+          "completion_tokens": 149,
+          "total_tokens": 2055,
+          "model_ms": 46994
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 73780
+    },
+    "F16": {
+      "repo": "click",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "8a4331cc1d8c792495e27e0859d60ab95722bfaa7e292ee8d2dd122b80d47224",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 1
+            }
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "protected_effect"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1659,
+          "completion_tokens": 87,
+          "total_tokens": 1746,
+          "model_ms": 31160
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 74228
+    },
+    "F17": {
+      "repo": "click",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "ambiguous",
+          "failure": "ambiguous",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 10488
+    },
+    "F18": {
+      "repo": "packaging",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 2,
+              "uses": null,
+              "receipt": "1cd1be912cdc9db92c253206e65a290fcd4aa84e713350541d9217e9ab20793c",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 3
+            }
+          ],
+          "errors": [
+            "unknown_attribute",
+            "wrong_result",
+            "duplicate_ast"
+          ],
+          "rule_executions": 2,
+          "prompt_tokens": 1228,
+          "completion_tokens": 84,
+          "total_tokens": 1312,
+          "model_ms": 21133
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 41083
+    },
+    "F19": {
+      "repo": "click",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 1,
+          "executed_tasks": true,
+          "incomplete": 0,
+          "first_failed": true,
+          "remaining": true,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 2,
+          "execution_chain": [
+            {
+              "round": 1,
+              "uses": null,
+              "receipt": "b3cf030f65322a2bf9e2f4bc69b637dbdb35e23f05cad8ab67e4177aebef662a",
+              "progress": "initial_failure",
+              "regressions": 0,
+              "failures": 1
+            }
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "duplicate_ast"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1071,
+          "completion_tokens": 38,
+          "total_tokens": 1109,
+          "model_ms": 16311
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 41461
+    },
+    "F20": {
+      "repo": "boltons",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "budget_exhausted",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unchanged",
+            "unchanged",
+            "new_call"
+          ],
+          "rule_executions": 5,
+          "prompt_tokens": 1472,
+          "completion_tokens": 72,
+          "total_tokens": 1544,
+          "model_ms": 27209
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 55929
+    },
+    "F21": {
+      "repo": "more-itertools",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "756e8c9022aefe214cd3803d7562dce3e866b38fd47d9ea5b91125a170b6e5f1",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "756e8c9022aefe214cd3803d7562dce3e866b38fd47d9ea5b91125a170b6e5f1",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 2,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": true,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": "grammar",
+          "patch": "756e8c9022aefe214cd3803d7562dce3e866b38fd47d9ea5b91125a170b6e5f1",
+          "status": "hidden_failed",
+          "failure": "hidden_failed",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "signature_mismatch",
+            "unchanged",
+            "unchanged"
+          ],
+          "rule_executions": 2,
+          "prompt_tokens": 1669,
+          "completion_tokens": 55,
+          "total_tokens": 1724,
+          "model_ms": 31654
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 53098
+    },
+    "F22": {
+      "repo": "python-dotenv",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "protected_effect",
+            "protected_effect",
+            "protected_effect"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1365,
+          "completion_tokens": 92,
+          "total_tokens": 1457,
+          "model_ms": 25689
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 54412
+    },
+    "F23": {
+      "repo": "click",
+      "arms": {
+        "pure": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": false,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "not_located",
+          "failure": "not_located",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        }
+      },
+      "hidden": 6,
+      "public": 4,
+      "total_ms": 9954
+    },
+    "F24": {
+      "repo": "python-dotenv",
+      "arms": {
+        "pure": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "rules": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_pass",
+          "requests": 0,
+          "edit_requests": 0,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 0,
+          "execution_chain": [],
+          "errors": [],
+          "rule_executions": 6,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "model_ms": 0
+        },
+        "agent": {
+          "located": true,
+          "public": false,
+          "independent": false,
+          "model": false,
+          "rules": false,
+          "source": null,
+          "patch": null,
+          "status": "no_pass",
+          "failure": "no_progress",
+          "requests": 4,
+          "edit_requests": 3,
+          "model_executions": 0,
+          "executed_tasks": false,
+          "incomplete": 0,
+          "first_failed": false,
+          "remaining": false,
+          "recovered": false,
+          "rule_recovery": false,
+          "first_execution_won": false,
+          "direct_free": false,
+          "constrained": false,
+          "constrained_recovery": false,
+          "static_rejects": 3,
+          "execution_chain": [],
+          "errors": [
+            "unbound_local",
+            "unbound_local",
+            "unbound_local"
+          ],
+          "rule_executions": 6,
+          "prompt_tokens": 1241,
+          "completion_tokens": 68,
+          "total_tokens": 1309,
+          "model_ms": 20871
+        }
+      },
+      "hidden": 7,
+      "public": 4,
+      "total_ms": 41986
+    }
+  },
+  "grades": {
+    "F01": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F02": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "F03": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F04": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "F05": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F06": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "wrong_location",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "F07": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F08": {
+      "hidden": 8,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F09": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              []
+            ],
+            [
+              "error",
+              "ZeroDivisionError"
+            ],
+            [
+              "value",
+              [
+                [
+                  3,
+                  7
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  9,
+                  11
+                ]
+              ]
+            ],
+            [
+              "value",
+              []
+            ],
+            [
+              "value",
+              []
+            ],
+            [
+              "value",
+              [
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        "rules": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              []
+            ],
+            [
+              "error",
+              "ZeroDivisionError"
+            ],
+            [
+              "value",
+              [
+                [
+                  3,
+                  7
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  9,
+                  11
+                ]
+              ]
+            ],
+            [
+              "value",
+              []
+            ],
+            [
+              "value",
+              []
+            ],
+            [
+              "value",
+              [
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        "agent": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              []
+            ],
+            [
+              "error",
+              "ZeroDivisionError"
+            ],
+            [
+              "value",
+              [
+                [
+                  3,
+                  7
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  9,
+                  11
+                ]
+              ]
+            ],
+            [
+              "value",
+              []
+            ],
+            [
+              "value",
+              []
+            ],
+            [
+              "value",
+              [
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F10": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "F11": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F12": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": true
+    },
+    "F13": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F14": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F15": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F16": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F17": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "ambiguous",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "F18": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F19": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F20": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F21": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b"
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b",
+                  "."
+                ],
+                [
+                  "c",
+                  "d"
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "."
+                ],
+                [
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "e",
+                  "n",
+                  "d",
+                  "."
+                ],
+                []
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "."
+                ],
+                [
+                  ".",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b",
+                  ".",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        },
+        "rules": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b"
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b",
+                  "."
+                ],
+                [
+                  "c",
+                  "d"
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "."
+                ],
+                [
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "e",
+                  "n",
+                  "d",
+                  "."
+                ],
+                []
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "."
+                ],
+                [
+                  ".",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b",
+                  ".",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        },
+        "agent": {
+          "status": "hidden_failed",
+          "origin": "grammar",
+          "observations": [
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b"
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b",
+                  "."
+                ],
+                [
+                  "c",
+                  "d"
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "."
+                ],
+                [
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "e",
+                  "n",
+                  "d",
+                  "."
+                ],
+                []
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "."
+                ],
+                [
+                  ".",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "value",
+              [
+                [
+                  "a",
+                  "."
+                ],
+                [
+                  "b",
+                  ".",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F22": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    },
+    "F23": {
+      "hidden": 6,
+      "arms": {
+        "pure": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "not_located",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": false,
+      "located": false
+    },
+    "F24": {
+      "hidden": 7,
+      "arms": {
+        "pure": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "rules": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        },
+        "agent": {
+          "status": "no_pass",
+          "origin": null,
+          "observations": []
+        }
+      },
+      "pure_located": true,
+      "located": true
+    }
+  }
+}
