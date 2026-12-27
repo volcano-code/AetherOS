@@ -7,6 +7,7 @@ import argparse
 import http.client
 import json
 from pathlib import Path
+import re
 import signal
 import socket
 import subprocess
@@ -52,7 +53,7 @@ def provision(args, token_file, *, resume=False):
                 "credential_id": grant.credential_id, "expires_at": grant.expires_at.isoformat()}
 
 
-def serve(host, port, feedback_repos=None, repositories=()):
+def serve(host, port, feedback_repos=None, repositories=(), *, test_dependencies=(), vector_cache=None):
     import uvicorn
 
     origin = f"http://127.0.0.1:{port}"
@@ -63,7 +64,8 @@ def serve(host, port, feedback_repos=None, repositories=()):
     projects = None
     if repositories:
         from aetheros.workbench.local_jobs import LocalJobs
-        projects = LocalJobs(host.queue, repositories)
+        projects = LocalJobs(host.queue, repositories, test_dependencies=test_dependencies,
+                             vector_cache=vector_cache)
     app = ApprovalWebApp(host.inbox, origin=origin, allow_loopback_http=True, workflows=host.queue,
                          repair_live=live, projects=projects)
     uvicorn.run(app, host="127.0.0.1", port=port, access_log=False, proxy_headers=False,
@@ -90,7 +92,8 @@ def run_worker(host):
         stopped.wait(0.01 if changed else 0.4)
 
 
-def supervise(root, port, secret, feedback_repos=None, repositories=()):
+def supervise(root, port, secret, feedback_repos=None, repositories=(), *,
+              test_dependencies=(), vector_cache=None):
     """One-command local demo. Close both children when either stops."""
     stopped = Event()
     processes = []
@@ -100,6 +103,10 @@ def supervise(root, port, secret, feedback_repos=None, repositories=()):
         server_args = ["--port", str(port)]
         for spec in repositories:
             server_args.extend(["--repository", spec])
+        for spec in test_dependencies:
+            server_args.extend(["--test-dependency", spec])
+        if vector_cache is not None:
+            server_args.extend(["--vector-cache", str(vector_cache)])
         if feedback_repos is not None:
             server_args.extend(["--feedback-repos", str(feedback_repos)])
         for role, options in [("serve", server_args), ("worker", [])]:
@@ -149,7 +156,8 @@ def demo(args):
         metadata = provision(args, secret, resume=True)
         try:
             if args.repository:
-                supervise(args.data_dir, args.port, secret, args.feedback_repos, args.repository)
+                supervise(args.data_dir, args.port, secret, args.feedback_repos, args.repository,
+                          test_dependencies=args.test_dependency, vector_cache=args.vector_cache)
             elif args.feedback_repos is None:
                 supervise(args.data_dir, args.port, secret)
             else:
@@ -178,12 +186,22 @@ def main(argv=None):
         command.add_argument("--port", type=int, default=8765)
         command.add_argument("--repository", action="append", default=[], metavar="PATH[::SHA]",
                              help="allow the local operator to inspect a trusted Git snapshot and request offline edits")
+        command.add_argument("--test-dependency", action="append", default=[], metavar="PATH::SHA",
+                             help="mount a trusted pinned src-layout package only inside native repository tests")
+        command.add_argument("--vector-cache", type=Path,
+                             help="optional private SQLite file for local BGE function embeddings")
         command.add_argument("--feedback-repos", type=Path,
                              help="enable local R4-09 runs under this fixed parent of ComfyUI and AutoResearchClaw")
     worker = commands.add_parser("worker", help="Poll this host's ledger and execute approved actions")
     for command in (init, web, worker, local):
         command.add_argument("--data-dir", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.command in ("demo", "serve"):
+        if (args.test_dependency or args.vector_cache) and not args.repository:
+            parser.error("test dependencies and embeddings require --repository")
+        if len(args.test_dependency) > 4 or any(
+                not re.fullmatch(r".+::[0-9a-f]{40}", dep) for dep in args.test_dependency):
+            parser.error("use up to four test dependencies with full pinned commits")
     if args.command in ("demo", "serve") and not 1024 <= args.port <= 65535:
         parser.error("port must be between 1024 and 65535")
     try:
@@ -198,7 +216,8 @@ def main(argv=None):
             with store:
                 host = Workbench(args.data_dir, credentials)
                 if args.command == "serve":
-                    serve(host, args.port, args.feedback_repos, args.repository)
+                    serve(host, args.port, args.feedback_repos, args.repository,
+                          test_dependencies=args.test_dependency, vector_cache=args.vector_cache)
                 else:
                     run_worker(host)
         return 0

@@ -6,8 +6,9 @@ from threading import Lock, Thread
 
 from aetheros.approvals import ApprovalError
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, canonical_json
-from . import auto_jobs, linked_jobs, local_execution as engine
+from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot
 from .local_repository import Repository, fingerprint
+from .vector_index import VectorIndex
 
 STREAM = "workbench:local-repository:v1"
 RUNNING = {"generating", "testing"}
@@ -33,16 +34,21 @@ def public(job):
 
 
 class LocalJobs:
-    def __init__(self, queue, specs):
+    def __init__(self, queue, specs, *, test_dependencies=(), vector_cache=None):
         self.queue = queue
         self.lock = Lock()
         self.active = None
         self.repos = {}
+        sources = {}
         for spec in specs:
             repo = Repository.open(spec)
             self.repos[repo.key] = repo
+            sources[repo.key] = spec
         if not 1 <= len(self.repos) <= 8:
             raise ValueError("choose 1–8 distinct local repositories")
+        self.native = native_snapshot.Registry(sources, self.repos.values(), test_dependencies)
+        self.native_menu = self.native.describe()
+        self.vectors = VectorIndex(path=vector_cache)
         self.models = engine.models()
         self.profiles = auto_jobs.configured()
         self.auto_models = auto_jobs.choices(self.profiles, self.models)
@@ -76,6 +82,7 @@ class LocalJobs:
                 if len(visible) == 20:
                     break
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
+                        native=deepcopy(self.native_menu),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -98,6 +105,9 @@ class LocalJobs:
         if type(body) is not dict:
             raise ApprovalError("invalid_project_request", 400)
         action = body.get("action")
+        if action == "plan_tests":
+            fields(body, "action", "repo", "reference", "suite")
+            return native_jobs.preview(self.native, body)
         if action == "search":
             fields(body, "action", "repo", "issue")
             repo, issue = self._input(body)
@@ -105,7 +115,10 @@ class LocalJobs:
                               for c in repo.search(issue)])
         with self.lock:
             jobs, head = self.history()
-            if action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided"):
+            if action == "reproduce":
+                fields(body, "action", "id", "binding", "repo", "reference", "suite")
+                job = native_jobs.reserve(self.native, body, jobs)
+            elif action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue = self._input(body)
@@ -221,7 +234,9 @@ class LocalJobs:
         try:
             self._guard(who)
             repo = self.repos[job["repo"]]
-            if job["status"] == "generating" and job.get("linked"):
+            if job.get("native"):
+                native_jobs.execute(self.native, job, lambda: self._guard(who))
+            elif job["status"] == "generating" and job.get("linked"):
                 linked_jobs.generate(job, repo, self.profiles[job["model"]])
             elif job["status"] == "generating" and job.get("auto"):
                 auto_jobs.generate(job, repo, self.profiles[job["model"]])
