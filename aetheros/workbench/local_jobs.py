@@ -6,7 +6,7 @@ from threading import Lock, Thread
 
 from aetheros.approvals import ApprovalError
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, canonical_json
-from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot
+from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .vector_index import VectorIndex
 
@@ -83,6 +83,7 @@ class LocalJobs:
                     break
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
                         native=deepcopy(self.native_menu),
+                        resolution_policy=resolution.descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -118,7 +119,18 @@ class LocalJobs:
             if action == "reproduce":
                 fields(body, "action", "id", "binding", "repo", "reference", "suite")
                 job = native_jobs.reserve(self.native, body, jobs)
-            elif action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided"):
+            elif action == "locate":
+                fields(body, "action", "repo", "issue", "examples", "id")
+                repo, issue = self._input(body)
+                auto_jobs.ticket(issue, body["examples"])
+                if not re.fullmatch("[a-f0-9]{32}", body["id"]):
+                    raise ApprovalError("invalid_project_request", 400)
+                if body["id"] in jobs:
+                    raise ApprovalError("duplicate_request", 409)
+                job = dict(id=body["id"], repo=repo.key, revision=repo.revision, issue=issue, locate=True,
+                           model="bge", examples=body["examples"], attempts=[], round=1, auto=True,
+                           status="generating", citation=dict(symbol="自主定位"), policy=resolution.VERSION)
+            elif action in ("generate", "auto", "linked", "extended", "statement", "expression", "compact", "guided", "resolve"):
                 auto = action != "generate"
                 fields(body, "action", "repo", "issue", "model", "examples" if auto else "choice", "id")
                 repo, issue = self._input(body)
@@ -138,9 +150,12 @@ class LocalJobs:
                            model=body["model"], attempts=[], round=1, status="generating")
                 if auto:
                     job.update(auto=True, examples=body["examples"])
-                    if action in ("linked", "extended", "statement", "expression", "compact", "guided"):
+                    if action in ("linked", "extended", "statement", "expression", "compact", "guided", "resolve"):
                         job["linked"] = True
-                        if action in ("compact", "guided"):
+                        if action == "resolve":
+                            job["guided"] = True
+                            native_jobs.attach(self.native, job)
+                        if action in ("compact", "guided", "resolve"):
                             job["expression"] = True
                         if action != "linked":
                             job[action] = True
@@ -152,7 +167,10 @@ class LocalJobs:
                     raise ApprovalError("stale_project_review", 409)
                 if action == "reject":
                     job["status"] = "denied"
-                elif action == "test" and job["status"] == "review" and self.repos[job["repo"]].tests:
+                elif action == "test" and job["status"] == "review" and (
+                        job.get("resolve") or self.repos[job["repo"]].tests):
+                    if job.get("resolve"):
+                        native_jobs.approved_plan(self.native, job)
                     self._candidate(job)
                     job["status"] = "testing"
                 elif (action == "correct" and not job.get("auto")
@@ -216,6 +234,9 @@ class LocalJobs:
     def _test(self, who, job, repo):
         last = job["attempts"][-1]
         module = self._candidate(job)
+        if job.get("resolve"):
+            native_jobs.test_candidate(self.native, job, module, lambda: self._guard(who))
+            return
         path = job["citation"]["path"]
         before = last["before"] = engine.run_tests(repo, path, repo.files[path])
         self._guard(who)
@@ -236,6 +257,11 @@ class LocalJobs:
             repo = self.repos[job["repo"]]
             if job.get("native"):
                 native_jobs.execute(self.native, job, lambda: self._guard(who))
+            elif job.get("locate"):
+                ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
+                resolution.preview(job, repo, ticket, self.vectors)
+            elif job["status"] == "generating" and job.get("resolve"):
+                linked_jobs.generate(job, repo, self.profiles[job["model"]], vectors=self.vectors)
             elif job["status"] == "generating" and job.get("linked"):
                 linked_jobs.generate(job, repo, self.profiles[job["model"]])
             elif job["status"] == "generating" and job.get("auto"):
@@ -244,6 +270,8 @@ class LocalJobs:
                 self._generate(job, repo)
             else:
                 self._test(who, job, repo)
+        except resolution.IndexUnavailable as exc:
+            job.update(status=str(exc), binding=fingerprint([job["id"], str(exc)]))
         except Exception:
             job["status"] = "unconfirmed"
         finally:

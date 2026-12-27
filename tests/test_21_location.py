@@ -102,6 +102,22 @@ class Retrieval(unittest.TestCase):
         routes, _ = search.ranks(repo, "unit count", [100] * 40 + [1])
         self.assertIn(40, search.top(routes["full"]))
 
+    def test_structural_ablation_has_no_dense_votes_or_dense_only_candidates(self):
+        from aetheros.workbench import evidence_search as search
+
+        src = "".join(f"def charge_{n}():\n    return {n}\n" for n in range(33))
+        repo = snapshot({"cost.py": src, "other.py": "def delivery():\n    return 9\n"})
+        elapsed = {}
+        routes, _ = search.ranks(repo, "charge", [0] * 33 + [1000], elapsed=elapsed)
+        reversed_scores, _ = search.ranks(repo, "charge", list(range(34, 0, -1)))
+        self.assertEqual(routes["structural"], reversed_scores["structural"])
+        self.assertNotIn(33, routes["structural"]["order"])
+        self.assertIn(33, search.top(routes["full"]))
+        self.assertEqual(set(routes), set(search.ROUTES))
+        self.assertEqual(set(elapsed), set(routes))
+        self.assertGreaterEqual(elapsed["full"], elapsed["merged"])
+        self.assertTrue(all(type(n) is int and n >= 0 for n in elapsed.values()))
+
 
 BAD = dict(args=[2], actual=1, expected=2)
 GOOD = dict(args=[0], actual=0, expected=0)

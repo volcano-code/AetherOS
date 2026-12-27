@@ -19,6 +19,7 @@ from . import (
     linked_agent,
     long_agent,
     long_edit,
+    resolution,
     statement_edit,
 )
 from . import local_execution as engine
@@ -29,10 +30,12 @@ PREFERRED_POLICY = "guided"
 
 
 def expression_policy(job):
+    if job.get("resolve") and not job.get("guided"):
+        raise ApprovalError("project_candidate_changed", 409)
     if job.get("guided"):
         if job.get("compact") or not job.get("expression"):
             raise ApprovalError("project_candidate_changed", 409)
-        return guided_agent
+        return resolution if job.get("resolve") else guided_agent
     return compact_agent if job.get("compact") else expression_agent
 
 
@@ -77,6 +80,8 @@ def binding(repo, job, modules, patch):
 
     if job.get("expression"):
         last = job["attempts"][-1]
+        if job.get("resolve"):
+            base = fingerprint([base, job["native_binding"], job["test_problem"]])
         if job.get("policy") != expression_policy(job).VERSION:
             raise ApprovalError("project_candidate_changed", 409)
         return fingerprint(
@@ -139,13 +144,14 @@ def rebuild(repo, job):
     return modules, diff
 
 
-def generate(job, repo, profile):
+def generate(job, repo, profile, *, vectors=None):
     ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
     agent = long_agent if job.get("extended") else linked_agent
     if job.get("statement") or job.get("expression"):
         agent = expression_policy(job) if job.get("expression") else grounded_revision
         job["policy"] = agent.VERSION
-    location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile))
+    options = dict(vectors=vectors) if job.get("resolve") else {}
+    location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile, **options))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
         attempts=[],
@@ -186,6 +192,9 @@ def generate(job, repo, profile):
         exceptions=frames[:2],
     )
     if job.get("statement") or job.get("expression"):
+        if job.get("resolve"):
+            summary["resolution"] = resolution.summary(location)
+            summary["semantic"] = summary["resolution"]["functions"]
         if "decision" in audit:
             summary["decision"] = audit["decision"]
         if job.get("expression"):

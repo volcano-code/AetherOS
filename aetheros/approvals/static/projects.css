@@ -46,3 +46,41 @@
 .project-actions {display:flex; flex-wrap:wrap; gap:12px}
 #project-examples {min-height:78px; font:14px/1.5 monospace; margin-bottom:0}
 #project-mode {width:100%; margin-bottom:18px}
+
+/* Keep evidence adjacent to the decision, even on a phone. */
+.projects .project-tabs {flex-wrap:wrap; row-gap:0}
+.projects .project-tabs button {white-space:nowrap}
+.project-composer,.project-guide,.native-preview,.project-field {overflow-wrap:anywhere; min-width:0}
+.project-field select {width:100%; min-width:0; max-width:100%}
+.project-state[data-kind=pending] {background:#edf2fa; color:#36577e}
+.project-next {border-left:3px solid #a75614; padding:12px 16px; background:#fff7e9; margin-bottom:20px}
+.project-next > strong {color:#874511}
+.project-next p {margin-top:5px; color:#394c66}
+.project-next[data-kind=confirmed] {border-color:#128167; background:#eff9f5}
+.project-next[data-kind=confirmed] > strong {color:var(--green)}
+.project-next .project-actions {margin-top:12px; gap:8px}
+.project-next button {padding:8px 13px}
+.project-probes {margin:16px 0 24px}
+.project-probes h3 {margin:8px 0}
+.project-probe,.native-row {display:grid; align-items:baseline; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+.project-probe {grid-template-columns:minmax(0,1fr) auto}
+.project-probe strong {color:#596c84; font-size:13px}
+.project-probe[data-hit=yes] strong {color:#086453}
+.native-form .project-field {margin-top:18px}
+.native-preview:not(:empty) {padding:16px 0; border-block:1px solid var(--line)}
+.native-preview p,.project-readout p {margin:10px 0 4px}
+.native-preview .project-actions {margin-top:18px}
+.native-form > p {margin-top:8px}
+.native-row {grid-template-columns:3em minmax(0,1fr) auto}
+.native-row b {font-variant-numeric:tabular-nums}
+.native-row[data-state=passed] b {color:var(--green)}
+.native-row[data-state=failed] b {color:#874511}
+.project-readout code,.projects details code {display:block}
+.projects .project-row > div,.projects .project-row code {min-width:0; overflow-wrap:anywhere}
+@media(max-width:620px) {
+  .projects .project-tabs {column-gap:8px}
+  .project-next {padding:12px}
+  .native-row {grid-template-columns:auto minmax(0,1fr); gap:4px 12px}
+  .native-row b {grid-column:2}
+  .project-actions > button {flex:1 1 auto}
+}

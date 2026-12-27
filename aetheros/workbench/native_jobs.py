@@ -63,3 +63,46 @@ def execute(registry, job, guard):
         after = last["after"] = native_tests.run(plan, plan.reference)
         job["status"] = native_tests.verdict(before, after)
     last["receipt"] = fingerprint([draft, before, last.get("after"), job["status"]])
+
+
+def attach(registry, job):
+    key = job["repo"]
+    job["native_binding"] = None
+    job["test_problem"] = registry.blocked.get(key)
+    if not job["test_problem"] and not registry.selectors(key):
+        job["test_problem"] = "no_tests"
+    if not job["test_problem"]:
+        try:
+            job["native_binding"] = native_tests.environment(registry.compare(key, key, "tests"))
+        except ValueError:
+            job["test_problem"] = "incompatible_environment"
+
+
+def approved_plan(registry, job):
+    key = job["repo"]
+    if job.get("test_problem") or not job.get("native_binding"):
+        raise ApprovalError("invalid_project_decision", 409)
+    try:
+        plan = registry.compare(key, key, "tests")
+    except ValueError as exc:
+        raise ApprovalError("stale_project_review", 409) from exc
+    if native_tests.environment(plan) != job["native_binding"]:
+        raise ApprovalError("stale_project_review", 409)
+    return plan
+
+
+def test_candidate(registry, job, modules, guard):
+    plan = approved_plan(registry, job)
+    if not modules or not modules.keys() <= plan.parent.keys():
+        raise ApprovalError("invalid_project_decision", 409)
+    last = job["attempts"][-1]
+    before = last["before"] = native_tests.run(plan, plan.parent)
+    if before["status"] != "completed":
+        job["status"] = before["status"]
+        return
+    guard()
+    after = last["after"] = native_tests.run(plan, plan.parent | modules)
+    result = native_tests.verdict(before, after)
+    if result == "reference_failed":
+        last["error"] = "test_failed"
+    job["status"] = {"reference_failed": "failed", "reproduced": "passed"}.get(result, result)

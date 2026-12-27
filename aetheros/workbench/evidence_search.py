@@ -4,6 +4,7 @@ import ast
 from collections import Counter
 import re
 from textwrap import dedent
+from time import monotonic_ns
 
 from aetheros.history.admission import require
 from aetheros.history.admit_runner import fingerprint
@@ -15,7 +16,7 @@ from .autopilot import MAX_PROBES
 from .vector_index import SCALE
 
 DEPTH = 24
-ROUTES = ("lexical", "graph", "dense", "merged", "full")
+ROUTES = ("lexical", "graph", "dense", "merged", "structural", "full")
 
 
 def _leaf(repo, i):
@@ -100,38 +101,69 @@ def _siblings(repo, order):
     return list(dict.fromkeys([*order, *peers])), lead
 
 
-def ranks(repo, issue, scores):
+def _fuse(graph, related, dense, scores):
+    merged = list(dict.fromkeys([*graph, *dense]))
+    weights = Counter({i: 1 / (6 + k) for k, i in enumerate(graph)})
+    # Equal similarities split the same rank. Nonpositive similarities carry no vote.
+    for i in dense:
+        if scores[i] > 0:
+            weights[i] += 1 / (6 + sum(scores[j] > scores[i] for j in dense))
+    for i in related.intersection(merged):
+        weights[i] += 0.02
+    return merged, weights
+
+
+def _finish(repo, merged, weights, compounds):
+    extra = sorted(compounds, key=lambda i: (-compounds[i], i))[:DEPTH]
+    union = list(dict.fromkeys([*merged, *extra]))
+    weights.update(compounds)
+    full, ranking = _siblings(repo, sorted(union, key=lambda i: (-weights[i], i)))
+    return _route(full, ranking)
+
+
+def ranks(repo, issue, scores, *, elapsed=None):
+    """Record shared component times in microseconds, excluding the separate BGE pass."""
     require(
         type(scores) is list
         and len(scores) == len(repo.index)
         and all(type(s) is int and abs(s) <= SCALE for s in scores),
         "invalid repository vector scores",
     )
+    start = monotonic_ns()
     edges = call_search.graph(repo)
+    linked = monotonic_ns()
     lexical, _ = call_search.candidates(repo, issue, {})
+    routes = {"lexical": _route(lexical, _term_order(repo, issue, lexical, set()))}
+    terms = monotonic_ns()
     graph, related = call_search.candidates(repo, issue, edges)
+    seeded = monotonic_ns()
+    routes["graph"] = _route(graph, _term_order(repo, issue, graph, related))
+    reranked = monotonic_ns()
     dense = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[:DEPTH]
-    routes = {
-        "lexical": _route(lexical, _term_order(repo, issue, lexical, set())),
-        "graph": _route(graph, _term_order(repo, issue, graph, related)),
-        "dense": _route(dense, dense),
-    }
+    routes["dense"] = _route(dense, dense)
+    sorted_dense = monotonic_ns()
     # Rank fusion cannot filter a dense hit solely because the text shares no terms.
-    merged = list(dict.fromkeys([*graph, *dense]))
-    weights = Counter({i: 1 / (6 + k) for k, i in enumerate(graph)})
-    # Ties receive the same rank. A nonpositive similarity carries no vote.
-    for i in dense:
-        if scores[i] > 0:
-            weights[i] += 1 / (6 + sum(scores[j] > scores[i] for j in dense))
-    for i in related.intersection(merged):
-        weights[i] += 0.02
+    merged, weights = _fuse(graph, related, dense, scores)
     routes["merged"] = _route(merged, sorted(merged, key=lambda i: (-weights[i], i)))
+    fused = monotonic_ns()
     compounds = _compound(repo, issue)
-    extra = sorted(compounds, key=lambda i: (-compounds[i], i))[:DEPTH]
-    union = list(dict.fromkeys([*merged, *extra]))
-    weights.update(compounds)
-    full, ranking = _siblings(repo, sorted(union, key=lambda i: (-weights[i], i)))
-    routes["full"] = _route(full, ranking)
+    expanded = monotonic_ns()
+    routes["structural"] = _finish(repo, *_fuse(graph, related, [], []), compounds)
+    structural = monotonic_ns()
+    routes["full"] = _finish(repo, merged, weights, compounds)
+    if elapsed is not None:
+        # Public probes can follow a call even when an arm ignores edges during retrieval.
+        common = linked - start
+        seeds = common + seeded - terms
+        fusion = seeds + fused - reranked
+        elapsed.update(
+            lexical=(terms - start) // 1000,
+            graph=(common + reranked - terms) // 1000,
+            dense=(common + sorted_dense - reranked) // 1000,
+            merged=fusion // 1000,
+            structural=(seeds + structural - fused) // 1000,
+            full=(fusion + expanded - fused + monotonic_ns() - structural) // 1000,
+        )
     return routes, edges
 
 
