@@ -132,3 +132,33 @@ class Selection(unittest.TestCase):
         self.assertNotIn("publish(value)", prompt["context"])
         self.assertLess(len(prompt["context"].encode()), 5300)
         self.assertEqual(prompt["schema"]["properties"]["read_function"]["enum"], ["1"])
+
+
+class BranchAttribution(unittest.TestCase):
+    def test_retry_changes_only_the_condition_controlling_the_rejected_effect(self):
+        from aetheros.workbench import delivery_agent as agent
+        from aetheros.workbench.delivery_edit import render
+
+        errors = [
+            dict(error="protected_effect", edits=[change(7, "publish(other)"), change(9, "return")])
+        ]
+        prompt = agent._prompt("publish also empty values", SOURCE, None, errors)
+        self.assertEqual(set(prompt["schema"]["properties"]), {"at", "condition"})
+        self.assertEqual(prompt["schema"]["properties"]["at"]["enum"], ["6"])
+        self.assertIn("Keep both branches unchanged", prompt["system"])
+        answer = {"at": "6", "condition": "value is not None"}
+        raw = agent.decode(prompt, answer, SOURCE)
+        self.assertEqual(raw, [change(6, "if value is not None:")])
+        repo, site = fixture()
+        code, _, _ = render(repo, site, raw)
+        self.assertIn("publish(value)", code["A"])
+        for bad in ("other is not None", "value is not None or attempt()", "if True:\n    leak()"):
+            with self.assertRaises(ValueError):
+                render(repo, site, agent.decode(prompt, dict(answer, condition=bad), SOURCE))
+
+    def test_rejected_effect_outside_any_conditional_is_not_relocated(self):
+        from aetheros.workbench import delivery_agent as agent
+
+        errors = [dict(error="protected_effect", edits=[change(2, "return")])]
+        prompt = agent._prompt("read", SOURCE, None, errors)
+        self.assertIn("edits", prompt["schema"]["properties"])
