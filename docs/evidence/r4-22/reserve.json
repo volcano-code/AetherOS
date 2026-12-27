@@ -1,0 +1,83 @@
+{
+  "scope": "model-side",
+  "baseline": "c77836cb0ba81f2b8021ca3acdb83366e7c9d9a4",
+  "controls": "f48f1472fd0bd83adffd045a84114af19bc305d3934c56ac9071d0031290e376",
+  "public": "fe1de624eafd297cdd019657690419ba19fd616797eebd303ddeb1ce6ee2f8a0",
+  "sources": {
+    "python-humanize/humanize": "5455ef847853c62582bcb03092e85b042ab45ad8",
+    "theskumar/python-dotenv": "3343253353f8a1a3acef6b2563c8f9a5d3206a4c",
+    "pallets/click": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+    "pypa/packaging": "219904a1428b96bf7031d11738dc45b42c241b2b",
+    "more-itertools/more-itertools": "dee080e17b6f9130c3e381f49578caa258e08a36",
+    "mahmoud/boltons": "d31d821d56c8f7756af9c30a864077f2e5855321"
+  },
+  "development": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "held_out": {
+    "F01": "20ac1b56764eee3b895ad5c92c0206ed662566d17b94d34b9e5e9c1aa2829007",
+    "F02": "5d91e03f38d8f4b2143ce70ff20c721ba19784a730c57e67c4446276a87dea31",
+    "F03": "fbd739f32673329979f6b950fcd7bf9ac87323a6efebaab98eb15310119f4cdc",
+    "F04": "f8f3628147ab7534a642ba9c7188a2dc4f2fae4fda4f5b2e07406fdbb56ba7a6",
+    "F05": "414818429986975559498646389aadaede00612449ea83a5c79dd329c4d1089a",
+    "F06": "702c1f9b94e3a30be4ca06d000104cac59c3a24f531260011c523e230d86626b",
+    "F07": "23080501e53e2921d423c587046853c2d8b3a905410cdb1d27788a24ca0da13c",
+    "F08": "75c081546b15d3feac0a343a5bded36345d6eb1afbcd78de3659c7d1ec66686f",
+    "F09": "e2024451a251143a6aec684bbd45e4b60580d956d6e272ea7fcd0501d271ca8a",
+    "F10": "801752c4bb343d2689d4dcc6298278f4b8eff491697a2388c23ce1aa86621076",
+    "F11": "60e98c33f1890a0465a51d43d5e8372b28296f7bd873a7f85b2e5aeffbe386d6",
+    "F12": "8f31cd4de206eac4e645bc2e1bfe820769ae5a4f98cf87123530a3b192109b74",
+    "F13": "642a8ad5a3f818e4259b5e32d75dabca50de4e9f1fb18ea578f73c7a91351b7c",
+    "F14": "08c83a42e95eeacec8d0d7f62049fad8c6bd65052ab1a544fe91976d3ce34f95",
+    "F15": "10a7454dd67caaf439a08af81bcc76837226795bd0cb29d818ed09e95deae00a",
+    "F16": "47dd41991f281582b06c3a1a514566f2e1e4d2e89e409d5152c39b216af2b788",
+    "F17": "5bbe2dc7fe91af0ead5e28888288bcf876bf47b9234ec41768736988e58603ab",
+    "F18": "d595b09a18e255a03f1f9c510c055f83430419aaccb413a42e10641c7a7bca26",
+    "F19": "cc000ca506243616c40b31fe78996d2ac03ddb729507e7e85e62aa12ff046868",
+    "F20": "bd0756a43b0f4ef72cca3b0bc1840e47cd4473f8c5481921ded78a5f5ef48e07",
+    "F21": "835821c0b5ba9c498af7f2a49fcb1448e0036fe81cdd33be3ad7aa3b50b8c918",
+    "F22": "dee4c0331e8ded343a56e6943182aef065e8f668e023afe563c008ad1b07baab",
+    "F23": "a32ad49b162b1ee48418da427e6e77e95dd293be262bd53166fbd9cc29b44f68",
+    "F24": "0b33e74a522aef894970475157157652a749f9e5325ca30ff46667bfa1320730"
+  },
+  "native": {
+    "N01": "034f2bbead325529255b58fac2c0dfc1237820be73e1e60f73ccad647fcfabd0",
+    "N02": "ce89551835d36184e3b3ef4e178ff6e058380d945e21abc13f162ad272a6b123",
+    "N03": "156ec14f4bcb7e5ae25ef25fa1163688c41e252971e3fccb58f95ce504b4eddc",
+    "N04": "2af9e4cde5c13a3312ce186ea83b7c35f8d8bc3f2341d9510e78c98f75ff4e39",
+    "N05": "400aa7ff94afbea5d31c4e4861d04f6479d909e8043735842d04d2625e402fbc",
+    "N06": "13ba4cdb3b44c892a14f8ab7dc934112fdaf177b1e76c7af61bca794451ab209"
+  },
+  "distribution": {
+    "tasks": {
+      "more-itertools/more-itertools": 5,
+      "mahmoud/boltons": 7,
+      "pypa/packaging": 2,
+      "theskumar/python-dotenv": 3,
+      "python-humanize/humanize": 2,
+      "pallets/click": 5
+    },
+    "native": {
+      "python-humanize/humanize": 2,
+      "mahmoud/boltons": 2,
+      "more-itertools/more-itertools": 2
+    }
+  },
+  "admission": {
+    "runs": 2,
+    "public": 96,
+    "independent": 155,
+    "overbroad_rejected": 24
+  }
+}
