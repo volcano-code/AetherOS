@@ -1,0 +1,28 @@
+name: R4 offline evidence
+
+on:
+  push:
+    branches: ["offline/r4-01-trial-humanize"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Recount R4 and check the candidate on Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Recount local records and exercise the portable replay
+        run: bash scripts/ci/run_r4.sh
