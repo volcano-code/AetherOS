@@ -12,11 +12,13 @@ from aetheros.workbench import auto_jobs, vector_index
 from aetheros.history import eighteen
 
 
-def example(replies=None, models=("agent",)):
+def example(
+    replies=None, models=("agent",), files=prior.STOCK, issue="add_units", rows=prior.QUANTITY
+):
     from aetheros.history import repair_study as study
 
-    repo = fixture.snapshot(prior.STOCK)
-    ticket = auto_jobs.ticket("add_units", json.dumps(prior.QUANTITY))
+    repo = fixture.snapshot(files)
+    ticket = auto_jobs.ticket(issue, json.dumps(rows))
     requested = []
     with prior.offline(replies or [prior.DIAG, BAD, GOOD]) as prompts:
         client = study.runtime.transport(eighteen.MODEL)

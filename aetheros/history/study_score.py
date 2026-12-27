@@ -40,6 +40,9 @@ def check_feedback(ticket, audit):
         return
     location = audit["location"]
     hit = location["probes"][location["choice"]]
+    enriched = study.policy.ground(ticket, hit)
+    require((enriched is not ticket) == arm["decision"]["alias_grounded"], "alias changed")
+    ticket = enriched
     before = hit["observations"]
     batch = fingerprint([asdict(ticket), hit["sites"], before])
     broken = set(feedback.failures(before, ticket.expected))

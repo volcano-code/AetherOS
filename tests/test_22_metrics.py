@@ -170,3 +170,22 @@ class Metrics(TestCase):
         self.assertEqual(events[-1]["tokens"], 0)
         self.assertIsNone(events[-1]["uses"])
         self.assertIsNone(events[-1]["feedback"])
+
+    def test_recompute_the_enriched_ticket_for_cross_file_aliases(self):
+        from aetheros.history import study_score as s
+        import test_sixteen as linked
+
+        _, ticket, record, _, _, _ = example(
+            [prior.DIAG, dict(expression="amount + cost(amount)", second="amount * 3")],
+            files=linked.FILES,
+            issue="invoice amount",
+            rows=prior.INVOICE,
+        )
+        audit = record["audit"]
+        self.assertTrue(audit["arms"]["agent"]["decision"]["alias_grounded"])
+        self.assertTrue(audit["arms"]["agent"]["correction"]["records"])
+        s.check_feedback(ticket, audit)
+        chosen = audit["location"]["probes"][audit["location"]["choice"]]
+        chosen["edge"]["name"] = "wrong_import"
+        with self.assertRaises(ValueError):
+            s.check_feedback(ticket, audit)
