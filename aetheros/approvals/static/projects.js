@@ -593,6 +593,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
           record.append(el("strong","","编辑 "+step.round+" · "+anchors+" · "+outcome));
           const details=[];
           const revision=s.revisions?.[step.round-1];
+          if (step.format) details.push(({choice:"模型从限定条件中选择",guard:"模型补全保护条件和返回值",predicate:"模型补全分支条件"})[step.format]||"结构化编辑");
           if (step.error && revision && roles[revision.strategy]) details.push(roles[revision.strategy]);
           if (step.normalized) details.push("已规范化表达式");
           if (step.error) details.push(errors[step.error]||step.error);

@@ -162,3 +162,17 @@ class BranchAttribution(unittest.TestCase):
         errors = [dict(error="protected_effect", edits=[change(2, "return")])]
         prompt = agent._prompt("read", SOURCE, None, errors)
         self.assertIn("edits", prompt["schema"]["properties"])
+
+    def test_known_name_retry_can_only_choose_a_null_test_or_decline(self):
+        from aetheros.workbench import delivery_agent as agent
+
+        errors = [dict(error="unbound_local", edits=[change(6, "if value or value == '':")])]
+        prompt = agent._prompt("Preserve all supplied values", SOURCE, None, errors)
+        fields = prompt["schema"]["properties"]
+        self.assertEqual(
+            fields["condition"]["enum"], ["value is not None", "value is None", "keep original"]
+        )
+        raw = agent.decode(prompt, dict(at="6", condition="value is not None"), SOURCE)
+        self.assertEqual(raw, [change(6, "if value is not None:")])
+        with self.assertRaises(ValueError):
+            agent.decode(prompt, dict(at="6", condition="keep original"), SOURCE)
