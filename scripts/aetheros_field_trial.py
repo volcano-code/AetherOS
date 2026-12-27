@@ -34,8 +34,7 @@ def prepare(root):
     path.chmod(0o600)
 
 
-def _review(stream, today, public):
-    people = list(cards.eligible(stream, today, public))
+def _review(people):
     wrong = cards.card_summary([p["A"] for p in people if "A" in p])
     right = cards.card_summary([p["B"] for p in people if "B" in p])
     complete = 0
@@ -98,8 +97,7 @@ def _visitors(stream, today, public):
             yield row
 
 
-def _workbench(stream, today, public):
-    rows = list(_visitors(stream, today, public))
+def _workbench(rows):
     replay, blockers = Counter(), Counter()
     unassisted = assisted = downloads = 0
     for r in rows:
@@ -128,8 +126,13 @@ def _workbench(stream, today, public):
 
 
 def summarize(first, second, *, today, public=False):
-    review = _review(first, today, public)
-    usage = _workbench(second, today, public)
+    people = list(cards.eligible(first, today, public))
+    visitors = list(_visitors(second, today, public))
+    # Both cohorts call for first-time users. Keep the join private and reject collisions.
+    reviewers = {row["匿名编号"] for pair in people for row in pair.values()}
+    cards.require(reviewers.isdisjoint(row["匿名编号"] for row in visitors))
+    review = _review(people)
+    usage = _workbench(visitors)
     stop = bool(review["wrong_approvals"])
     ready = review["pairs_decided"] >= review["target"] and not stop
     n = usage["participants"]

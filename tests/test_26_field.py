@@ -90,6 +90,15 @@ class FieldTest(unittest.TestCase):
         self.assertEqual(r["workbench"]["assisted"], 1)
         self.assertEqual(r["workbench"]["downloads"], 4)
 
+    def test_first_visit_cannot_be_counted_in_both_exercises(self):
+        shared = visitor(1, 匿名编号="external1")
+        for public in (False, True):
+            with self.subTest(public=public), self.assertRaises(ValueError):
+                evaluate(pair(1), [shared], public=public)
+        # A duplicate that has been explicitly withdrawn is no longer counted.
+        archived = dict(shared, 是否撤回="是")
+        self.assertEqual(evaluate(pair(1), [archived])["workbench"]["participants"], 0)
+
     def test_disallow_approval_gap_and_unseen_cards(self):
         first = pair(1) + pair(2) + pair(3)
         first[1].update(完成或退出或求助="停止", 决定="未决定")
