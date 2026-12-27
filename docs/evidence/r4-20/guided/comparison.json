@@ -1,0 +1,1510 @@
+{
+  "scope": "fixed_development_only",
+  "group": "guided",
+  "registration": "c36524c26ce0121ea980e72a2a8b32c1609efedcce710db0725c1884f44427d7",
+  "old": "326303a605deb48c0b9a8ec5f9e45c22a5b21e2e11a82a82b05872976e3ec3f6",
+  "batch": "60998a08a965dbbe6589483188d054fa1a70848176c2ea38146babb6cf4da590",
+  "baseline": {
+    "independent": {
+      "pure": 1,
+      "rules": 1,
+      "agent": 2
+    },
+    "public": {
+      "pure": 2,
+      "rules": 2,
+      "agent": 3
+    },
+    "executions": {
+      "pure": 44,
+      "rules": 50,
+      "agent": 45
+    },
+    "located": {
+      "pure": 9,
+      "rules": 10,
+      "agent": 10
+    },
+    "diagnostics": 11,
+    "edits": 31,
+    "model_executions": 5,
+    "rule_executions": 40,
+    "tasks": 12,
+    "calls": 42,
+    "tokens": 37453,
+    "input_tokens": 31925,
+    "output_tokens": 5528,
+    "model_ms": 1457817,
+    "before_execution": 26,
+    "edit_errors": {
+      "compile_error": 7,
+      "overlapping_edits": 4,
+      "unsafe_lookup": 4,
+      "wrong_result": 4,
+      "output_truncated": 2,
+      "duplicate_ast": 3,
+      "unbound_local": 1,
+      "unknown_name": 3,
+      "unchanged": 1,
+      "new_call": 1
+    },
+    "delta_pp": 8.33,
+    "model_tasks": [
+      "E04",
+      "E05",
+      "E06",
+      "E11"
+    ],
+    "failed_execution_tasks": [
+      "E04",
+      "E05",
+      "E06"
+    ],
+    "direct": [
+      "E11"
+    ],
+    "fallback": [
+      "E09"
+    ],
+    "recovered": []
+  },
+  "current": {
+    "independent": {
+      "pure": 1,
+      "rules": 1,
+      "agent": 5
+    },
+    "public": {
+      "pure": 2,
+      "rules": 2,
+      "agent": 6
+    },
+    "executions": {
+      "pure": 44,
+      "rules": 50,
+      "agent": 33
+    },
+    "located": {
+      "pure": 9,
+      "rules": 10,
+      "agent": 10
+    },
+    "diagnostics": 11,
+    "edits": 23,
+    "model_executions": 13,
+    "rule_executions": 20,
+    "tasks": 12,
+    "calls": 34,
+    "tokens": 14048,
+    "input_tokens": 13224,
+    "output_tokens": 824,
+    "model_ms": 406998,
+    "before_execution": 10,
+    "edit_errors": {
+      "wrong_result": 7,
+      "duplicate_ast": 4,
+      "compile_error": 1,
+      "incomplete_execution": 1,
+      "unchanged": 2,
+      "signature_mismatch": 3
+    },
+    "delta_pp": 33.33,
+    "model_tasks": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E09",
+      "E11",
+      "E12"
+    ],
+    "failed_execution_tasks": [
+      "E01",
+      "E02",
+      "E03",
+      "E06",
+      "E07"
+    ],
+    "direct": [
+      "E04",
+      "E05",
+      "E09",
+      "E11",
+      "E12"
+    ],
+    "fallback": [],
+    "recovered": [],
+    "execution_pct": 56.52,
+    "pass_pct": 41.67,
+    "not_executed": {
+      "duplicate_ast": 4,
+      "compile_error": 1,
+      "unchanged": 2,
+      "signature_mismatch": 3
+    }
+  },
+  "paired": {
+    "retained": [
+      "E09",
+      "E11"
+    ],
+    "gains": [
+      "E04",
+      "E05",
+      "E12"
+    ],
+    "losses": [],
+    "neither": [
+      "E01",
+      "E02",
+      "E03",
+      "E06",
+      "E07",
+      "E08",
+      "E10"
+    ],
+    "execution_delta_pp": 40.39,
+    "success_delta_pp": 25.0,
+    "goals": {
+      "majority_executable": true,
+      "seven_tasks": true,
+      "no_regression": true
+    }
+  },
+  "runtime": {
+    "before": {
+      "executed": 5,
+      "error_free": 4,
+      "exceptional": 1,
+      "incomplete": 0,
+      "error_free_tasks": [
+        "E04",
+        "E06",
+        "E11"
+      ],
+      "error_free_pct": 12.9,
+      "no_execution": 26,
+      "public_model_pass": 1,
+      "first_edit": [
+        "E11"
+      ],
+      "after_static_only": [],
+      "after_runtime_failure": []
+    },
+    "after": {
+      "executed": 13,
+      "error_free": 11,
+      "exceptional": 1,
+      "incomplete": 1,
+      "error_free_tasks": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "error_free_pct": 47.83,
+      "no_execution": 10,
+      "public_model_pass": 5,
+      "first_edit": [
+        "E04",
+        "E05",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "after_static_only": [],
+      "after_runtime_failure": []
+    }
+  },
+  "by_task": [
+    {
+      "task": "E01",
+      "repo": "CLIP",
+      "symbol": "tokenize",
+      "search": {
+        "parent": "c89e0c16de96ad24dca82f77de244317613cd679",
+        "target": 3,
+        "retrieved": 8,
+        "size": 13,
+        "reranked": 7
+      },
+      "public_rows": 2,
+      "independent_rows": 8,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 7,
+        "located": true,
+        "selected": {
+          "path": "clip.py",
+          "symbol": "tokenize",
+          "start": 120
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 1,
+            "error": "compile_error"
+          },
+          {
+            "round": 2,
+            "error": "compile_error"
+          },
+          {
+            "round": 3,
+            "error": "compile_error"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6,
+        "input_tokens": 3182,
+        "output_tokens": 414,
+        "ms": 98448
+      },
+      "after": {
+        "probes": 7,
+        "located": true,
+        "selected": {
+          "path": "clip.py",
+          "symbol": "tokenize",
+          "start": 120
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 2,
+            "error": "duplicate_ast"
+          },
+          {
+            "round": 3,
+            "error": "compile_error"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": "wrong_result",
+            "exceptions": [
+              "RuntimeError"
+            ],
+            "failed": [
+              1,
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "5e191d7075e6d7f12a8174393abe192d9729ee5ba6a834d03f24bfbfe382c33f",
+            "sites": [
+              {
+                "at": "A5",
+                "role": "element",
+                "position": [
+                  124,
+                  18,
+                  124,
+                  59
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 5,
+        "input_tokens": 2601,
+        "output_tokens": 156,
+        "ms": 81788
+      }
+    },
+    {
+      "task": "E02",
+      "repo": "academic-research-skills",
+      "symbol": "split_frontmatter",
+      "search": {
+        "parent": "ab44e93f9f5ee6c7cdc0f81cc6241c5341244114",
+        "target": 22,
+        "retrieved": 10,
+        "size": 32,
+        "reranked": 8
+      },
+      "public_rows": 3,
+      "independent_rows": 7,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": false,
+        "selected": {
+          "path": "scripts/_skill_lint.py",
+          "symbol": "split_frontmatter",
+          "start": 69
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "wrong_location",
+        "refused": [
+          {
+            "round": 1,
+            "error": "overlapping_edits"
+          },
+          {
+            "round": 2,
+            "error": "overlapping_edits"
+          },
+          {
+            "round": 3,
+            "error": "overlapping_edits"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 0,
+        "input_tokens": 2849,
+        "output_tokens": 358,
+        "ms": 81564
+      },
+      "after": {
+        "probes": 1,
+        "located": false,
+        "selected": {
+          "path": "scripts/_skill_lint.py",
+          "symbol": "split_frontmatter",
+          "start": 69
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "wrong_location",
+        "refused": [
+          {
+            "round": 2,
+            "error": "duplicate_ast"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": "incomplete_execution"
+          },
+          {
+            "round": 3,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              1,
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "cb1c2452e66ec5698e9233bf26c33c03a5f0fe83097c449284b1b75245ca0d51",
+            "sites": [
+              {
+                "at": "A1",
+                "role": "condition",
+                "position": [
+                  77,
+                  7,
+                  77,
+                  33
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 2,
+        "rule_executions": 0,
+        "input_tokens": 1691,
+        "output_tokens": 101,
+        "ms": 44159
+      }
+    },
+    {
+      "task": "E03",
+      "repo": "academic-research-skills",
+      "symbol": "_constraint_violation_entry",
+      "search": {
+        "parent": "7e124c74b69289ae3b535c751adcdfa068a3aade",
+        "target": 437,
+        "retrieved": 2,
+        "size": 31,
+        "reranked": 2
+      },
+      "public_rows": 3,
+      "independent_rows": 8,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 2,
+        "located": true,
+        "selected": {
+          "path": "scripts/claim_audit_pipeline.py",
+          "symbol": "_constraint_violation_entry",
+          "start": 620
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 1,
+            "error": "unsafe_lookup"
+          },
+          {
+            "round": 2,
+            "error": "unsafe_lookup"
+          },
+          {
+            "round": 3,
+            "error": "unsafe_lookup"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6,
+        "input_tokens": 2933,
+        "output_tokens": 720,
+        "ms": 130019
+      },
+      "after": {
+        "probes": 2,
+        "located": true,
+        "selected": {
+          "path": "scripts/claim_audit_pipeline.py",
+          "symbol": "_constraint_violation_entry",
+          "start": 620
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 2,
+            "error": "duplicate_ast"
+          },
+          {
+            "round": 3,
+            "error": "unchanged"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "d87b66493c0d8029529c48dc5ac1f145dbba0f164692796dee4823e1c0eaa72c",
+            "sites": [
+              {
+                "at": "A19",
+                "role": "dict_value",
+                "position": [
+                  644,
+                  21,
+                  644,
+                  91
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 5,
+        "input_tokens": 1626,
+        "output_tokens": 106,
+        "ms": 40523
+      }
+    },
+    {
+      "task": "E04",
+      "repo": "AutoResearchClaw",
+      "symbol": "_parse_decision",
+      "search": {
+        "parent": "cf7afb75c5d2337150a424a9325165c4d1fd847f",
+        "target": 1500,
+        "retrieved": 3,
+        "size": 32,
+        "reranked": 1
+      },
+      "public_rows": 3,
+      "independent_rows": 7,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "researchclaw/pipeline/stage_impls/_analysis.py",
+          "symbol": "_parse_decision",
+          "start": 760
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 2,
+            "error": "output_truncated"
+          },
+          {
+            "round": 3,
+            "error": "output_truncated"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              1,
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "429c5968aedc32de6245fc498197e4b696e7f6c31359a237d704a0ce579f92e8"
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 5,
+        "input_tokens": 4531,
+        "output_tokens": 1145,
+        "ms": 423423
+      },
+      "after": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "researchclaw/pipeline/stage_impls/_analysis.py",
+          "symbol": "_parse_decision",
+          "start": 760
+        },
+        "public": true,
+        "passed": true,
+        "origin": "model",
+        "outcome": "passed",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": null,
+            "exceptions": [],
+            "failed": [],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "a42f954447e08aac7f10c11351b0769225dd3139893b666d59724b60892602f8",
+            "sites": [
+              {
+                "at": "A22",
+                "role": "return",
+                "position": [
+                  810,
+                  11,
+                  810,
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0,
+        "input_tokens": 457,
+        "output_tokens": 34,
+        "ms": 16044
+      }
+    },
+    {
+      "task": "E05",
+      "repo": "AutoResearchClaw",
+      "symbol": "_parse_metaclaw_bridge_config",
+      "search": {
+        "parent": "9d34d6a99b422d3f6a01c41b9af8e6a5f7f0ebaf",
+        "target": 64,
+        "retrieved": 2,
+        "size": 26,
+        "reranked": 2
+      },
+      "public_rows": 3,
+      "independent_rows": 9,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 2,
+        "located": true,
+        "selected": {
+          "path": "researchclaw/config.py",
+          "symbol": "_parse_metaclaw_bridge_config",
+          "start": 581
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 2,
+            "error": "duplicate_ast"
+          },
+          {
+            "round": 3,
+            "error": "duplicate_ast"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": "wrong_result",
+            "exceptions": [
+              "AttributeError"
+            ],
+            "failed": [
+              1,
+              2,
+              3
+            ],
+            "regressed": [
+              3
+            ],
+            "functions": [
+              "A"
+            ],
+            "patch": "eed4f1421303ae89a9456575135b8cac34686ae71fc9e0612bf05ee1aef6546e"
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 5,
+        "input_tokens": 2995,
+        "output_tokens": 359,
+        "ms": 93433
+      },
+      "after": {
+        "probes": 2,
+        "located": true,
+        "selected": {
+          "path": "researchclaw/config.py",
+          "symbol": "_parse_metaclaw_bridge_config",
+          "start": 581
+        },
+        "public": true,
+        "passed": true,
+        "origin": "model",
+        "outcome": "passed",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": null,
+            "exceptions": [],
+            "failed": [],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "0769068b21a6634cc4acbb2dd31302e4d3200b48ceaf82a2487d7ddd0586754b",
+            "sites": [
+              {
+                "at": "A54",
+                "role": "argument",
+                "position": [
+                  604,
+                  54,
+                  604,
+                  61
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0,
+        "input_tokens": 631,
+        "output_tokens": 22,
+        "ms": 17155
+      }
+    },
+    {
+      "task": "E06",
+      "repo": "AutoResearchClaw",
+      "symbol": "_parse_openalex_work",
+      "search": {
+        "parent": "a9b38d7207ed4c18a97a22e07cb54471e386097c",
+        "target": 276,
+        "retrieved": 1,
+        "size": 31,
+        "reranked": 1
+      },
+      "public_rows": 3,
+      "independent_rows": 9,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "researchclaw/literature/openalex_client.py",
+          "symbol": "_parse_openalex_work",
+          "start": 217
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 1,
+            "error": "unbound_local"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 2,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A",
+              "B"
+            ],
+            "patch": "eebdda9a09ca3846af4477043941c8aa17bb8b2e5db684e0471412b6df92f6fd"
+          },
+          {
+            "round": 3,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "4901a26450231f6be8489507edb79f966137bf1b738b89687a5ff0829870feaf"
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 2,
+        "rule_executions": 4,
+        "input_tokens": 5038,
+        "output_tokens": 384,
+        "ms": 135377
+      },
+      "after": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "researchclaw/literature/openalex_client.py",
+          "symbol": "_parse_openalex_work",
+          "start": 217
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "199a1129f5ac8b7982cb430ee9a0c071e1a4cf972bfaf4f54a565a1ee4fde854",
+            "sites": [
+              {
+                "at": "A60",
+                "role": "keyword",
+                "position": [
+                  287,
+                  14,
+                  287,
+                  19
+                ]
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              1,
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "40737112f20f43e5a530aecd928f66ad92a4a49f75be3fc7e4f0584a4378d433",
+            "sites": [
+              {
+                "at": "A63",
+                "role": "keyword",
+                "position": [
+                  290,
+                  17,
+                  290,
+                  25
+                ]
+              }
+            ]
+          },
+          {
+            "round": 3,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              1,
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "c043b536e913f5dce78690ad1cad3b638436d9800e3f19dc4eff9e282811e2ac",
+            "sites": [
+              {
+                "at": "A36",
+                "role": "value",
+                "position": [
+                  258,
+                  18,
+                  258,
+                  74
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 3,
+        "rule_executions": 3,
+        "input_tokens": 1497,
+        "output_tokens": 141,
+        "ms": 62863
+      }
+    },
+    {
+      "task": "E07",
+      "repo": "ComfyUI",
+      "symbol": "force_upcast_attention_dtype",
+      "search": {
+        "parent": "c7b25784b141a298d8ee5f0d830a29da6e8a3d54",
+        "target": 1538,
+        "retrieved": 1,
+        "size": 32,
+        "reranked": 1
+      },
+      "public_rows": 3,
+      "independent_rows": 13,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/model_management.py",
+          "symbol": "force_upcast_attention_dtype",
+          "start": 1067
+        },
+        "public": true,
+        "passed": false,
+        "origin": "grammar",
+        "outcome": "hidden_failed",
+        "refused": [
+          {
+            "round": 1,
+            "error": "compile_error"
+          },
+          {
+            "round": 2,
+            "error": "compile_error"
+          },
+          {
+            "round": 3,
+            "error": "overlapping_edits"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 1,
+        "input_tokens": 2393,
+        "output_tokens": 578,
+        "ms": 121566
+      },
+      "after": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/model_management.py",
+          "symbol": "force_upcast_attention_dtype",
+          "start": 1067
+        },
+        "public": true,
+        "passed": false,
+        "origin": "grammar",
+        "outcome": "hidden_failed",
+        "refused": [
+          {
+            "round": 1,
+            "error": "unchanged"
+          },
+          {
+            "round": 3,
+            "error": "duplicate_ast"
+          }
+        ],
+        "model_trials": [
+          {
+            "round": 2,
+            "error": "wrong_result",
+            "exceptions": [],
+            "failed": [
+              1,
+              2
+            ],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "e29bdcd24c9b5cbec834ba013d507993862ee7fb7abb78d25f5060a82778ec21",
+            "sites": [
+              {
+                "at": "A4",
+                "role": "condition",
+                "position": [
+                  1071,
+                  7,
+                  1071,
+                  71
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 1,
+        "rule_executions": 1,
+        "input_tokens": 1609,
+        "output_tokens": 113,
+        "ms": 51621
+      }
+    },
+    {
+      "task": "E08",
+      "repo": "ComfyUI",
+      "symbol": "apply_rope",
+      "search": {
+        "parent": "bddd69618bf4463209c3681babfcbebd9b9aed85",
+        "target": 2337,
+        "retrieved": null,
+        "size": 29,
+        "reranked": null
+      },
+      "public_rows": 2,
+      "independent_rows": 8,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 8,
+        "located": false,
+        "selected": null,
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "not_located",
+        "refused": [],
+        "model_trials": [],
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "ms": 0
+      },
+      "after": {
+        "probes": 8,
+        "located": false,
+        "selected": null,
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "not_located",
+        "refused": [],
+        "model_trials": [],
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "ms": 0
+      }
+    },
+    {
+      "task": "E09",
+      "repo": "ComfyUI",
+      "symbol": "device_supports_non_blocking",
+      "search": {
+        "parent": "744ac944db24795881cf41fc4ea015e5ea07a444",
+        "target": 476,
+        "retrieved": 1,
+        "size": 32,
+        "reranked": 1
+      },
+      "public_rows": 3,
+      "independent_rows": 7,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/model_management.py",
+          "symbol": "device_supports_non_blocking",
+          "start": 617
+        },
+        "public": true,
+        "passed": true,
+        "origin": "grammar",
+        "outcome": "passed",
+        "refused": [
+          {
+            "round": 1,
+            "error": "unknown_name"
+          },
+          {
+            "round": 2,
+            "error": "unknown_name"
+          },
+          {
+            "round": 3,
+            "error": "unknown_name"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 1,
+        "input_tokens": 1539,
+        "output_tokens": 308,
+        "ms": 64100
+      },
+      "after": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/model_management.py",
+          "symbol": "device_supports_non_blocking",
+          "start": 617
+        },
+        "public": true,
+        "passed": true,
+        "origin": "model",
+        "outcome": "passed",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": null,
+            "exceptions": [],
+            "failed": [],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "33b10bc2f8e7ef28cfb1335f2145496e523f45013ca75aeab515f57749d7b726",
+            "sites": [
+              {
+                "at": "A2",
+                "role": "return",
+                "position": [
+                  620,
+                  11,
+                  620,
+                  15
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0,
+        "input_tokens": 300,
+        "output_tokens": 21,
+        "ms": 12027
+      }
+    },
+    {
+      "task": "E10",
+      "repo": "ComfyUI",
+      "symbol": "sampling_function",
+      "search": {
+        "parent": "1f4fc9ea0ccceba2e86668a22d86e63b3d262b83",
+        "target": 584,
+        "retrieved": 1,
+        "size": 27,
+        "reranked": 1
+      },
+      "public_rows": 2,
+      "independent_rows": 10,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 8,
+        "located": true,
+        "selected": {
+          "path": "comfy/samplers.py",
+          "symbol": "sampling_function",
+          "start": 251
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 1,
+            "error": "unsafe_lookup"
+          },
+          {
+            "round": 2,
+            "error": "compile_error"
+          },
+          {
+            "round": 3,
+            "error": "compile_error"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6,
+        "input_tokens": 3182,
+        "output_tokens": 933,
+        "ms": 194707
+      },
+      "after": {
+        "probes": 8,
+        "located": true,
+        "selected": {
+          "path": "comfy/samplers.py",
+          "symbol": "sampling_function",
+          "start": 251
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 1,
+            "error": "signature_mismatch"
+          },
+          {
+            "round": 2,
+            "error": "signature_mismatch"
+          },
+          {
+            "round": 3,
+            "error": "signature_mismatch"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6,
+        "input_tokens": 1570,
+        "output_tokens": 58,
+        "ms": 32168
+      }
+    },
+    {
+      "task": "E11",
+      "repo": "ComfyUI",
+      "symbol": "get_additional_models",
+      "search": {
+        "parent": "c28db1f315ccaef45cf710be06e71694db573d2e",
+        "target": 377,
+        "retrieved": 1,
+        "size": 32,
+        "reranked": 1
+      },
+      "public_rows": 3,
+      "independent_rows": 7,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/sample.py",
+          "symbol": "get_additional_models",
+          "start": 54
+        },
+        "public": true,
+        "passed": true,
+        "origin": "model",
+        "outcome": "passed",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": null,
+            "exceptions": [],
+            "failed": [],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "21a17a039928fd85cf4a343ee2a67a7cb2f4f150ecf0fe7c1d4c8a5571dc74ce"
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0,
+        "input_tokens": 902,
+        "output_tokens": 127,
+        "ms": 33492
+      },
+      "after": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/sample.py",
+          "symbol": "get_additional_models",
+          "start": 54
+        },
+        "public": true,
+        "passed": true,
+        "origin": "model",
+        "outcome": "passed",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": null,
+            "exceptions": [],
+            "failed": [],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "d2376da87fcd965b31d689b5a10385706a2a765faef207b0a4ab0d8a60bbfd9d",
+            "sites": [
+              {
+                "at": "A1",
+                "role": "value",
+                "position": [
+                  56,
+                  19,
+                  56,
+                  104
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0,
+        "input_tokens": 593,
+        "output_tokens": 46,
+        "ms": 26149
+      }
+    },
+    {
+      "task": "E12",
+      "repo": "ComfyUI",
+      "symbol": "mochi_te",
+      "search": {
+        "parent": "cd912963f17c9ae00ec12e1869293edb78720831",
+        "target": 2953,
+        "retrieved": 1,
+        "size": 24,
+        "reranked": 1
+      },
+      "public_rows": 3,
+      "independent_rows": 9,
+      "original_failures": [
+        1,
+        2
+      ],
+      "before": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/text_encoders/genmo.py",
+          "symbol": "mochi_te",
+          "start": 29
+        },
+        "public": false,
+        "passed": false,
+        "origin": null,
+        "outcome": "no_pass",
+        "refused": [
+          {
+            "round": 1,
+            "error": "unchanged"
+          },
+          {
+            "round": 2,
+            "error": "new_call"
+          },
+          {
+            "round": 3,
+            "error": "duplicate_ast"
+          }
+        ],
+        "model_trials": [],
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 6,
+        "input_tokens": 2381,
+        "output_tokens": 202,
+        "ms": 81688
+      },
+      "after": {
+        "probes": 1,
+        "located": true,
+        "selected": {
+          "path": "comfy/text_encoders/genmo.py",
+          "symbol": "mochi_te",
+          "start": 29
+        },
+        "public": true,
+        "passed": true,
+        "origin": "model",
+        "outcome": "passed",
+        "refused": [],
+        "model_trials": [
+          {
+            "round": 1,
+            "error": null,
+            "exceptions": [],
+            "failed": [],
+            "regressed": [],
+            "functions": [
+              "A"
+            ],
+            "patch": "f2e809c36ddeb0f06a8544720b8599031a4407375788c28be8e9b8881d958010",
+            "sites": [
+              {
+                "at": "A2",
+                "role": "condition",
+                "position": [
+                  35,
+                  15,
+                  35,
+                  28
+                ]
+              }
+            ]
+          }
+        ],
+        "diagnostics": 1,
+        "edits": 1,
+        "model_executions": 1,
+        "rule_executions": 0,
+        "input_tokens": 649,
+        "output_tokens": 26,
+        "ms": 22501
+      }
+    }
+  ]
+}
