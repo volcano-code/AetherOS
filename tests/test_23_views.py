@@ -108,6 +108,8 @@ class StopWork(base.StopViews):
         const active=row("busy-index","generating",{});
         active.progress={reservation:"b".repeat(32),stage:"index",stage_ms:9800,elapsed_ms:11100,stopping:false};
         const done=row("stopped","cancelled",{});
+        done.delivery=true;done.linked=true;
+        done.attempts=[{calls:0,tokens:0,elapsed_ms:0,summary:{probes:1,turns:0,steps:[],trials:[],errors:[],lines:[]}}];
         done.timeline=[{stages:[{name:"read",elapsed_ms:1100}],elapsed_ms:1200,waiting_ms:1700,outcome:"cancelled",cache:"warm"}];
         data.jobs.unshift(active,done);data.busy=true;
         """
@@ -122,7 +124,10 @@ class StopWork(base.StopViews):
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
             return page.locator("main").inner_text()
 
-        self.assertIn("已停止", pick("stopped"))
+        text = pick("stopped")
+        self.assertIn("已停止", text)
+        self.assertNotIn("undefined", text)
+        self.assertIn("未形成完整提案", text)
         self.assertIn("等待审核 1.7 秒", page.locator("main").inner_text())
         self.assertIn("索引与检索", pick("busy-index"))
         page.get_by_role("button", name="停止后续步骤", exact=True).click()

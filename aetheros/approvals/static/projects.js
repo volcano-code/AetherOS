@@ -539,6 +539,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     view.append(header,box("project-layout",left,right));
     j.attempts.forEach((a,i)=>{
       const part=box("project-attempt");
+      if (j.delivery && !a.receipt) {
+        part.append(el("p","","未形成完整提案。没有可供批准的修改。"));
+        left.append(part);
+        return;
+      }
       if (a.summary?.resolution) part.append(resolutionDetails(a.summary));
       if (j.locate) {
         part.append(fold("定位回执",el("code","",a.receipt)));
@@ -573,7 +578,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
             " · L"+start+":"+col+"–L"+end+":"+stop+"（UTF-8 字节列，起点为 0）"));
         }
         if (j.linked) {
-          if (!s.resolution && !s.manual) part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
+          if (!s.resolution && !s.manual && Number.isInteger(s.semantic)) part.append(el("p","","BGE-M3 重排 "+s.semantic+" 个函数"));
           if (s.alias_grounded) part.append(el("p","","已向模型说明调用方使用的导入别名。"));
           for (const [key,site] of Object.entries(j.sites||{})) {
             part.append(el("code","project-path",key+" · "+site.symbol+" · "+site.path+" L"+site.start+"–"+site.end));
