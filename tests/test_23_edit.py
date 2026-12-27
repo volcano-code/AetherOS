@@ -169,10 +169,14 @@ class BranchAttribution(unittest.TestCase):
         errors = [dict(error="unbound_local", edits=[change(6, "if value or value == '':")])]
         prompt = agent._prompt("Preserve all supplied values", SOURCE, None, errors)
         fields = prompt["schema"]["properties"]
-        self.assertEqual(
-            fields["condition"]["enum"], ["value is not None", "value is None", "keep original"]
-        )
+        self.assertEqual(fields["condition"]["enum"], ["value is not None", "keep original"])
         raw = agent.decode(prompt, dict(at="6", condition="value is not None"), SOURCE)
         self.assertEqual(raw, [change(6, "if value is not None:")])
+        # Every choice other than decline must pass the exact renderer that caused the retry.
+        from aetheros.workbench.delivery_edit import render
+
+        repo, site = fixture()
+        for option in fields["condition"]["enum"][:-1]:
+            render(repo, site, agent.decode(prompt, dict(at="6", condition=option), SOURCE))
         with self.assertRaises(ValueError):
             agent.decode(prompt, dict(at="6", condition="keep original"), SOURCE)

@@ -23,7 +23,7 @@ function stateName(j) {
   if (j.status==="testing" && j.native) return "正在复现仓库测试";
   return states[reasonOf(j)] || "待核对";
 }
-const errors = {invalid_code:"替换中包含不允许的代码格式", unknown_name:"使用了未定义的名称",
+const errors = {declined:"模型放弃了受限修改",invalid_expression:"内容不是有效表达式",invalid_code:"替换中包含不允许的代码格式", unknown_name:"使用了未定义的名称",
   line_range:"替换行号超出可编辑范围", protected_effect:"改变了受保护的操作",
   output_truncated:"回答超出长度限制", test_failed:"仍有失败用例", duplicate:"与上一轮补丁相同",
   ambiguous:"多个函数符合现象，请补充区分样例", not_located:"未找到符合现象的函数", no_pass:"未得到合格的提案", wrong_result:"执行结果不符",
