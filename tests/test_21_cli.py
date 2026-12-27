@@ -32,9 +32,26 @@ class Options(TestCase):
     def test_no_ambient_dependency_resolution(self):
         for argv in (
             ["--test-dependency", "bad", "--repository", "/project"],
+            ["--test-dependency", "/pack::" + "a" * 64, "--repository", "/project"],
+            ["--test-dependency", "/pack::sha256:" + "3" * 63, "--repository", "/project"],
             ["--test-dependency", "/dep::" + "a" * 40],
             ["--vector-cache", "db"],
         ):
             with self.assertRaises(SystemExit), contextlib.redirect_stderr(StringIO()):
                 cli.main(["demo", *self.args, *argv])
         self.assertFalse(self.state.exists())
+
+    def test_content_pinned_bundle_and_git_dependency_are_accepted_together(self):
+        flags = ["/project/code::" + "1" * 40, "/bundle/deps.json::sha256:" + "a" * 64]
+        with patch.object(cli, "supervise") as supervisor:
+            self.invoke(
+                "demo",
+                *self.args,
+                "--repository",
+                "/project",
+                "--test-dependency",
+                flags[0],
+                "--test-dependency",
+                flags[1],
+            )
+        self.assertEqual(supervisor.call_args.kwargs["test_dependencies"], flags)

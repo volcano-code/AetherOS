@@ -200,8 +200,8 @@ def main(argv=None):
         if (args.test_dependency or args.vector_cache) and not args.repository:
             parser.error("test dependencies and embeddings require --repository")
         if len(args.test_dependency) > 4 or any(
-                not re.fullmatch(r".+::[0-9a-f]{40}", dep) for dep in args.test_dependency):
-            parser.error("use up to four test dependencies with full pinned commits")
+                not re.fullmatch(r".+::(?:[0-9a-f]{40}|sha256:[0-9a-f]{64})", dep) for dep in args.test_dependency):
+            parser.error("use up to four test dependencies pinned by commit or bundle SHA-256")
     if args.command in ("demo", "serve") and not 1024 <= args.port <= 65535:
         parser.error("port must be between 1024 and 65535")
     try:
