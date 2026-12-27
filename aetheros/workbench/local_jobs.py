@@ -9,7 +9,7 @@ from aetheros.approvals import ApprovalError
 from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, canonical_json
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
-from .vector_index import VectorIndex
+from .progress import Cancelled, SessionIndex, Timer
 from . import acceptance, delivery_agent, delivery_bundle, recovery_agent, review_cycle
 
 STREAM = "workbench:local-repository:v1"
@@ -48,6 +48,7 @@ class LocalJobs:
         self.queue = queue
         self.lock = Lock()
         self.active = None
+        self.timer = None
         self.repos = {}
         sources = {}
         for spec in specs:
@@ -59,7 +60,7 @@ class LocalJobs:
         self.native = native_snapshot.Registry(sources, self.repos.values(), test_dependencies)
         self.native_menu = self.native.describe()
         self.contracts = acceptance.registry(sources, contracts, test_dependencies)
-        self.vectors = VectorIndex(path=vector_cache)
+        self.vectors = SessionIndex(path=vector_cache)
         self.models = engine.models()
         self.profiles = auto_jobs.configured()
         self.auto_models = auto_jobs.choices(self.profiles, self.models)
@@ -77,12 +78,36 @@ class LocalJobs:
             jobs[job["id"]] = job
         return jobs, events[-1].event_hash if events else GENESIS_HASH
 
+    def _checkpoint(self, who, name=None):
+        with self.lock:
+            self._guard(who)
+            if name:
+                self.timer.enter(name)
+            else:
+                self.timer.check()
+
+    def _stop(self, who, body, jobs, head):
+        fields(body, "action", "id", "binding")
+        job = jobs.get(body["id"])
+        if (not job or self.active != job["id"] or job["status"] not in RUNNING
+                or self.timer.stopping or self.timer.reservation != body["binding"]
+                or job.get("progress", {}).get("reservation") != body["binding"]):
+            raise ApprovalError("stale_project_review", 409)
+        job["progress"] = dict(self.timer.live(), stopping=True)
+        try:
+            event = EventAppend(STREAM, "project.stop", who.owner_id, job)
+            self.queue._command(who, [event], {STREAM: head})
+        except ConcurrentAppendError:
+            raise ApprovalError("project_busy", 409) from None
+        self.timer.stop()
+        return public(job)
+
     def _effect(self, who):
         @contextmanager
         def authorize(name):
-            self._guard(who)
+            self._checkpoint(who, name)
             yield
-            self._guard(who)
+            self._checkpoint(who, "review" if name in ("edit", "correct", "candidate") else None)
         return authorize
 
     def snapshot(self, who):
@@ -95,8 +120,12 @@ class LocalJobs:
                 if job["repo"] not in self.repos:
                     continue
                 item = public(job)
-                if item["status"] in RUNNING and key != self.active:
-                    item["status"] = "interrupted"
+                if item["status"] in RUNNING:
+                    if key != self.active:
+                        item["status"] = "interrupted"
+                        item.pop("progress", None)
+                    else:
+                        item["progress"] = self.timer.live()
                 visible.append(item)
                 if len(visible) == 20:
                     break
@@ -152,6 +181,8 @@ class LocalJobs:
         with self.lock:
             jobs, head = self.history()
             events=[]
+            if action == "stop":
+                return self._stop(who, body, jobs, head)
             if action == "bundle":
                 fields(body, "action", "id", "binding")
                 job = jobs.get(body["id"])
@@ -254,6 +285,9 @@ class LocalJobs:
                     raise ApprovalError("invalid_project_decision", 409)
             if self.active is not None:
                 raise ApprovalError("project_busy", 409)
+            if job["status"] in RUNNING:
+                timer = Timer(job, action, jobs.get(job.get("parent")) if action == "revise" else None)
+                job["progress"] = timer.live()
             try:
                 events.append(EventAppend(STREAM, "project."+action, who.owner_id, job))
                 self.queue._command(who, events, {STREAM: head})
@@ -261,10 +295,12 @@ class LocalJobs:
                 raise ApprovalError("project_busy", 409) from None
             if job["status"] in RUNNING:
                 self.active = job["id"]
+                self.timer = timer
                 worker = Thread(target=self._work, args=(who, deepcopy(job)), name="project-worker", daemon=False)
                 try:
                     worker.start()
                 except RuntimeError:
+                    self.timer = None
                     self.active = None
                     raise ApprovalError("project_start_failed", 503) from None
             return public(job)
@@ -307,16 +343,17 @@ class LocalJobs:
     def _test(self, who, job, repo):
         last = job["attempts"][-1]
         module = self._candidate(job)
+        self._checkpoint(who, "container")
         if job.get("contract"):
             stage = "independent" if job["status"] == "accepting" else "public"
-            acceptance.perform(self._contract(job), job, module, stage, lambda: self._guard(who))
+            acceptance.perform(self._contract(job), job, module, stage, lambda: self._checkpoint(who))
             return
         if job.get("resolve"):
-            native_jobs.test_candidate(self.native, job, module, lambda: self._guard(who))
+            native_jobs.test_candidate(self.native, job, module, lambda: self._checkpoint(who))
             return
         path = job["citation"]["path"]
         before = last["before"] = engine.run_tests(repo, path, repo.files[path])
-        self._guard(who)
+        self._checkpoint(who)
         after = last["after"] = (linked_jobs.test_snapshot(repo, path, module) if job.get("linked")
                                  else engine.run_tests(repo, path, module))
         if (before["suite"] != after["suite"] or before["total"] != after["total"]
@@ -330,26 +367,37 @@ class LocalJobs:
 
     def _work(self, who, job):
         try:
-            self._guard(who)
+            self.vectors.checkpoint = lambda: self._checkpoint(who)
+            self._checkpoint(who)
             repo = self.repos[job["repo"]]
             if job.get("native"):
-                native_jobs.execute(self.native, job, lambda: self._guard(who))
+                self._checkpoint(who, "container")
+                native_jobs.execute(self.native, job, lambda: self._checkpoint(who))
             elif job.get("locate"):
+                self._checkpoint(who, "index")
                 ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
                 resolution.preview(job, repo, ticket, self.vectors)
             elif job["status"] == "generating" and job.get("delivery"):
                 delivery_agent.generate(job, repo, self.profiles[job["model"]], self.vectors, self._effect(who))
             elif job["status"] == "generating" and job.get("resolve"):
+                if not job.get("recover"):
+                    self._checkpoint(who, "generate")
                 linked_jobs.generate(job, repo, self.profiles[job["model"]], vectors=self.vectors,
                                      effect=self._effect(who) if job.get("recover") else None)
             elif job["status"] == "generating" and job.get("linked"):
+                self._checkpoint(who, "generate")
                 linked_jobs.generate(job, repo, self.profiles[job["model"]])
             elif job["status"] == "generating" and job.get("auto"):
+                self._checkpoint(who, "generate")
                 auto_jobs.generate(job, repo, self.profiles[job["model"]])
             elif job["status"] == "generating":
+                self._checkpoint(who, "generate")
                 self._generate(job, repo)
             else:
                 self._test(who, job, repo)
+            self._checkpoint(who)
+        except Cancelled:
+            job["status"] = "cancelled"
         except resolution.IndexUnavailable as exc:
             job.update(status=str(exc), binding=fingerprint([job["id"], str(exc)]))
         except Exception:
@@ -359,8 +407,14 @@ class LocalJobs:
                 try:
                     jobs, head = self.history()
                     if jobs[job["id"]]["status"] in RUNNING:
+                        if self.timer.stopping and job["status"] != "unconfirmed":
+                            job["status"] = "cancelled"
+                            job.setdefault("binding", fingerprint([job["id"], self.timer.reservation]))
+                        self.timer.settle(job)
                         self.queue.store.append(stream_id=STREAM, event_type="project.settled",
                                                 actor_id="project-worker", payload=job,
                                                 expected_previous_hash=head)
                 finally:
+                    self.vectors.checkpoint = None
+                    self.timer = None
                     self.active = None
