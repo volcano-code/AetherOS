@@ -1,6 +1,6 @@
 """Reproduce the public results. Never read the workspace, a user session or trial forms."""
 
-from . import blind_score, editor_diagnosis, model_gate, native_score, scorecard
+from . import blind_score, editor_diagnosis, interviews, model_gate, native_score, scorecard
 from .admission import require
 from .admit_runner import fingerprint
 from .fourteen_score import same
@@ -51,7 +51,7 @@ def blind():
     return scorecard.controlled(data, batch, report)
 
 
-def collect():
+def results():
     """Project only verified public fields, including the two previously disclosed patches."""
     decision = model_gate.lock(load(model_gate.EV / "readiness.json"))
     same(decision, load(model_gate.EV / "decision.json"))
@@ -62,3 +62,9 @@ def collect():
         native=native(),
         trial=trial(),
     )
+
+
+def collect():
+    data = results()
+    records = {k: load(interviews.TARGET / (k + ".json")) for k in interviews.CARDS}
+    return dict(data, practice=interviews.catalog(records, fingerprint(data)))

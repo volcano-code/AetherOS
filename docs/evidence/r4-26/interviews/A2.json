@@ -1,0 +1,51 @@
+{
+  "key": "A2",
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "snapshot": "ee8048540dd4062540423eae90b2c96978e823688688e8834818ba2cd9b6d313",
+  "material": "4541bd6f3392a185da8004974271a9782a1777b6aa6b142605e6a33a09f9be34",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "e4e851e7c3780874f368011b353c9b3a7ab9e961ade3b4469d3d5bc695597510",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "turns": [
+    {
+      "request_sha256": "1f16494045f32f6370380aa8668b6ae74e74a127f4e2193c2ded4765ca3a1cca",
+      "elapsed_ms": 27576,
+      "elapsed_ns": 27575617009,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\"answer\": \"简历提及两个仓库有交付包，但未明确新仓库交付率。需区分尝试次数、成功包数、缺陷数、原生任务提案与公开测试情况，以及真人样本数据，目前缺乏这些具体信息。\"}",
+      "usage": {
+        "prompt_tokens": 188,
+        "completion_tokens": 54,
+        "total_tokens": 242
+      },
+      "sha256": "5253c3ab687e847dff6dd5104ab4c8f090a51b3dfae64822d54d52d24b6f58a0"
+    },
+    {
+      "request_sha256": "031e4b214c9f9202f3c3c58598fecf4fe0e4a9de09561c36a77d19e3f57709ec",
+      "elapsed_ms": 33473,
+      "elapsed_ns": 33471359588,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"简历提及两个仓库有交付包，但新仓库交付率需明确。R4-23 11 次尝试，3 成功包覆盖两仓缺陷。R4-25C 6 题仅 1 提案，0 通过测试。R4-26 未测。真人样本未涉及，需补充具体数据。\"\n}",
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 88,
+        "total_tokens": 454
+      },
+      "sha256": "52f7420780b81c20eeac640be1a126953bce32fa313b89bdbef2308f253953eb"
+    }
+  ],
+  "elapsed_ms": 65945,
+  "on_time": true
+}

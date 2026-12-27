@@ -87,6 +87,18 @@ def controlled(data, prefix, count):
 def recount(data):
     e = controlled(data["development"], "E", 12)
     f = controlled(data["blind"], "F", 24)
+    cards = data["practice"]
+    check([c["key"] for c in cards] == ["A1", "A2", "B1", "B2"])
+    check(
+        all(
+            0 < c["elapsed_ms"]
+            and c["on_time"] is (c["elapsed_ms"] <= 90000)
+            and c["tokens"] > 0
+            and c["answer"]
+            and c["lesson"]
+            for c in cards
+        )
+    )
     native = data["native"]
     rows, metrics = native["rows"], native["metrics"]
     check([r["id"] for r in rows] == [f"N{i + 1:02d}" for i in range(6)])
@@ -131,6 +143,7 @@ def recount(data):
         "net_over_rules": data["blind"]["net"],
         "native": str(metrics["rehearsed"]) + "/6",
         "human_trial": "pending",
+        "model_interview_simulations": len(cards),
         "model_calls_now": 0,
     }
 

@@ -1,0 +1,51 @@
+{
+  "key": "B2",
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "snapshot": "ee8048540dd4062540423eae90b2c96978e823688688e8834818ba2cd9b6d313",
+  "material": "e8071347e7a5fa7d90448d061274c8ac09a31770301c5e7fdb4939128fe660a1",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "57db158c01d8c27ac47c8fdc85327ef9d65bd9fd324f2ef9fb88bc41c6afe522",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "turns": [
+    {
+      "request_sha256": "b26e543959c19b92966f7be6b8fc124677a254dce5307a9c5078d9bccc8609bb",
+      "elapsed_ms": 9867,
+      "elapsed_ns": 9866349722,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"未提供编辑执行率、C与B独立成绩、净胜及公开通过来源，无法评估模型增益。不能外推的理由是：盲测对照未覆盖真实缺陷全貌，存在样本偏差。\"\n}",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 54,
+        "total_tokens": 238
+      },
+      "sha256": "5cd5b412d2768a56c63ce5b914d6bcc3226c5771a323a4d854bd1034dfc318dc"
+    },
+    {
+      "request_sha256": "dd1ddad8bfdf352b03d885ee15d6061289d3e769fe119cccc20f3cce87dfe4b0",
+      "elapsed_ms": 9472,
+      "elapsed_ns": 9471236365,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"未提供编辑执行率、C与B独立成绩、净胜及公开通过来源，无法评估模型增益。不能外推的理由是：盲测对照未覆盖真实缺陷全貌，存在样本偏差。\"\n}",
+      "usage": {
+        "prompt_tokens": 382,
+        "completion_tokens": 54,
+        "total_tokens": 436
+      },
+      "sha256": "60ea5831fa41a6cef2bd8df6bc169e0edaadc95f90a1f95f1529db934d50352e"
+    }
+  ],
+  "elapsed_ms": 22934,
+  "on_time": true
+}

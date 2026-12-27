@@ -1,0 +1,51 @@
+{
+  "key": "B1",
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "snapshot": "ee8048540dd4062540423eae90b2c96978e823688688e8834818ba2cd9b6d313",
+  "material": "98fe0fe643c6a9a2472330c3019bb3c7c44849f5838126ab72a07c3d1f5d6e1b",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "4854f3e0a91500667de154daafeb2b7cd354bdc0e5864617c7a0b55aff1ecdb4",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "turns": [
+    {
+      "request_sha256": "5da665967c831dc34f95b0ab7fd87ee9c140a78fa959eea4a37ba873b0d32503",
+      "elapsed_ms": 14093,
+      "elapsed_ns": 14092239070,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"E09 显示模型通过规则外逻辑解决，E11 是执行反馈挽回。E09 无明确规则匹配，但模型自行推理修复；E11 修复后因反馈失败，重新调整策略成功。\"\n}",
+      "usage": {
+        "prompt_tokens": 183,
+        "completion_tokens": 59,
+        "total_tokens": 242
+      },
+      "sha256": "79e8203a0234cfd16edc4389735fdf8d1fca53576205d5bc5d3fef0ceceb6df7"
+    },
+    {
+      "request_sha256": "7f1edec9ed37dca6f6eb1a465724c704fd36b43d8748079c01bd90db2ffe097c",
+      "elapsed_ms": 9680,
+      "elapsed_ns": 9679809718,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"E07 显示模型利用公开反馈调整策略，属额外贡献；E11 修复后因反馈失败，执行反馈挽回。E09 无额外贡献，因禁用非阻塞传输使三组通过。\"\n}",
+      "usage": {
+        "prompt_tokens": 342,
+        "completion_tokens": 59,
+        "total_tokens": 401
+      },
+      "sha256": "2eb89ab58f7942fa0213a32020197910ab3152b02d43b5fc2fa727783375b311"
+    }
+  ],
+  "elapsed_ms": 27915,
+  "on_time": true
+}

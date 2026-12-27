@@ -231,6 +231,72 @@ function evNative(root,data) {
   root.append(list, evText("只有 N01 的保留测试另有一项可复现原缺陷，其余五项的保留测试用于检测回归。","ev-caption"));
 }
 
+function evPractice(root, cards) {
+  const selection=evBox("ev-line");
+  const task=evBox("ev-pane ev-practice");
+  const answer=evBox("ev-pane ev-detail");
+  const limit=90;
+  let current=0, timer;
+  const stop=()=>clearInterval(timer);
+  function load(index) {
+    stop();
+    current=index;
+    const card=cards[index];
+    Array.from(selection.children).forEach((b,i)=>evSelected(b, i===index));
+    const clock=evNode("output","ev-clock","01:30");
+    clock.setAttribute("role","timer");
+    const bar=evNode("progress","ev-progress");
+    bar.max=limit;
+    bar.value=limit;
+    bar.setAttribute("aria-label","剩余时间");
+    const controls=evBox("ev-actions");
+    const heading=card.key.startsWith("A")?"AI 应用开发":"Agent 开发";
+    const titles=["补丁验收","交付边界","模型归因","盲测增益"];
+    const note=evText("本机倒计时，不录音、不保存回答。","ev-caption");
+    task.replaceChildren(evTag(heading+"   /   "+card.key),evH(titles[index]),evText(card.question),
+      clock,bar,controls,note);
+    answer.replaceChildren(evTag("答题提示"),evH("先给结论，再指出依据"),
+      evText("用一条测试或一次具体操作支持结论。涉及成功率时，说明分母、失败原因和未测项目。"),
+      evText("点击「答完并核对」查看参考证据和模拟答复的遗漏。","ev-caption"));
+    function reveal(elapsed) {
+      stop();
+      note.textContent=elapsed===null?"未计时，直接查看要点。":elapsed>=limit?
+        "计时结束。请核对回答中缺少的证据。":"本次用时 "+elapsed.toFixed(1)+" 秒。";
+      controls.replaceChildren(evButton("再练一次",()=>load(current)),
+        evButton("下一题",()=>load((current+1)%cards.length),"ev-primary"));
+      answer.replaceChildren(evTag("答案核对"),evH("可核实的事实"),evText(card.answer),
+        evStage("模拟答复的遗漏",card.lesson,false),
+        evText("本地 Qwen3 8B 模拟候选人 · 两轮用时 "+evDuration(card.elapsed_ms)+
+          " · "+card.tokens+" token。此处只用来练习追问。","ev-caption"));
+    }
+    function start() {
+      const begin=performance.now();
+      const elapsed=()=>(performance.now()-begin)/1000;
+      const done=evButton("答完并核对",()=>{if (update()) reveal(elapsed());},"ev-primary");
+      controls.replaceChildren(done);
+      done.focus();
+      function update() {
+        if (!clock.isConnected) return stop();
+        const left=Math.max(0,limit-elapsed());
+        const whole=Math.ceil(left);
+        const display="0"+Math.floor(whole/60)+":"+String(whole%60).padStart(2,"0");
+        if (clock.value!==display) clock.value=display;
+        bar.value=left;
+        if (!whole) reveal(limit);
+        return whole;
+      }
+      timer=setInterval(update,200);
+    }
+    controls.append(evButton("开始计时",start,"ev-primary"),evButton("查看要点",()=>reveal(null)));
+  }
+  cards.forEach((card,i)=>selection.append(evButton(card.key,()=>load(i))));
+  root.append(evHero("05   /   PRACTICE","90 秒讲清一项证据",
+    "A1 与 A2 练习应用交付，B1 与 B2 练习 Agent 评测。每题独立计时，换题会重置进度。"),
+    selection,evBox("ev-split ev-drill",task,answer));
+  load(0);
+  return stop;
+}
+
 // The caller chooses the initial view. The same component works without a running server.
 export function mountEvidence(target, data, initial = "challenge") {
   const tabs = evBox("ev-tabs");
@@ -240,12 +306,15 @@ export function mountEvidence(target, data, initial = "challenge") {
     ["challenge","审批演练",() => evReview(content,data.challenge)],
     ["blind","独立盲测",() => evControlled(content,data.blind,true)],
     ["native","原生交付",() => evNative(content,data.native)],
-    ["development","开发集",() => evControlled(content,data.development,false)]
+    ["development","开发集",() => evControlled(content,data.development,false)],
+    ["practice","面试自练",() => evPractice(content,data.practice)]
   ].filter(([key])=>data[key]);
+  let cleanup;
   function show(i) {
+    if (cleanup) cleanup();
     Array.from(tabs.children).forEach((el,n)=>evSelected(el,n===i));
     content.replaceChildren();
-    entries[i][2]();
+    cleanup=entries[i][2]();
   }
   entries.forEach((entry,i)=>tabs.append(evButton(entry[1],()=>show(i))));
   if (data.trial) {

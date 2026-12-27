@@ -1,0 +1,51 @@
+{
+  "key": "A1",
+  "profile": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "snapshot": "ee8048540dd4062540423eae90b2c96978e823688688e8834818ba2cd9b6d313",
+  "material": "b20f7fd242998038e12d5ada8fac800e0d83d9d6bbf9ffbff05e1e67a971b74c",
+  "session": {
+    "arm": "q8",
+    "session_sha256": "0a9bda6f00d792f6334e00f17e176a6a1fef31fdb64c4ca7d6acdfd44bf741ad",
+    "version": "0.13.4",
+    "exited": true,
+    "removed": true
+  },
+  "turns": [
+    {
+      "request_sha256": "9db901138d6ec9427e57f58fc34b72ea39b76e1a3673b1175e898674b078b736",
+      "elapsed_ms": 9849,
+      "elapsed_ns": 9848856472,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"目前缺少补丁生成者、触发输入、验收分母及结果等具体信息，无法回答。\"\n}",
+      "usage": {
+        "prompt_tokens": 186,
+        "completion_tokens": 31,
+        "total_tokens": 217
+      },
+      "sha256": "0f2f110e6dd6fd4c8e0aca7083470bc636033e2db29548dcad7b3611b18b70f9"
+    },
+    {
+      "request_sha256": "c89b3c8820cea43bc8f8b773f43f684b4a44ef858d5f1ad75ec4781b7918f3cc",
+      "elapsed_ms": 10333,
+      "elapsed_ns": 10331730600,
+      "version": "0.13.4",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "finish": "stop",
+      "response": "{\n  \"answer\": \"两份补丁由不同生成者完成，触发输入为空列表。独立验收分母为7，结果分别为1项失败和7项通过。补丁通过差异应用撤回，原仓库未写入。\"\n}",
+      "usage": {
+        "prompt_tokens": 322,
+        "completion_tokens": 55,
+        "total_tokens": 377
+      },
+      "sha256": "220318139230a4f2ae010695b714a1407714b877681d292f0dc623fb7f0843f4"
+    }
+  ],
+  "elapsed_ms": 25060,
+  "on_time": true
+}

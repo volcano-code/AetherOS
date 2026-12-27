@@ -14,7 +14,9 @@ class Archived(TestCase):
         from aetheros.history import closeout
 
         report = closeout.collect()
-        self.assertEqual(set(report), {"challenge", "development", "blind", "native", "trial"})
+        self.assertEqual(
+            set(report), {"challenge", "development", "blind", "native", "trial", "practice"}
+        )
         totals = replay.recount(report)
         self.assertEqual(totals["blind"], "0/24")
         self.assertEqual(totals["development"], "10/12")
