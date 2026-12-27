@@ -126,3 +126,36 @@ class PublishedProduct(unittest.TestCase):
         result = cli.main(["check-product"])
         self.assertEqual(result["native"]["repositories"], 2)
         self.assertTrue(result["workbench"]["matched_decision"])
+
+
+class SourceComparisons(unittest.TestCase):
+    def test_reconstruction_rejects_a_changed_snapshot_without_running_the_repository(self):
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from aetheros.history import twentyone_product as product
+
+        native = study.load(study.EV / "native.json")
+        plan = native["targeted"][next(iter(product.CASES))]["plan"]
+        description = {
+            k: v for k, v in plan.items() if k not in {"binding", "image", "environment", "runs"}
+        }
+        description["original"] = "0" * 64
+        with (
+            patch.object(
+                product.Repository,
+                "open",
+                side_effect=[
+                    SimpleNamespace(key=plan["repo"]),
+                    SimpleNamespace(key=plan["reference"]),
+                ],
+            ),
+            patch.object(product.native_snapshot, "Registry") as registry,
+            patch.object(product.nt, "run", side_effect=AssertionError),
+        ):
+            registry.return_value.compare.return_value = SimpleNamespace(description=description)
+            with self.assertRaisesRegex(ValueError, "dependency drift"):
+                product.check_sources(native, Path("upstream"), Path("human"), Path("dotenv"))
+            registry.return_value.compare.assert_called_once_with(
+                plan["repo"], plan["reference"], plan["suite"]
+            )

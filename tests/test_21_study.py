@@ -240,3 +240,41 @@ class ReferenceTimings(TestCase):
         plan["tickets"]["E01"] = plan["tickets"]["E02"]
         with self.assertRaises(ValueError):
             study.validate(plan)
+
+
+class PublishedStudy(TestCase):
+    def test_registration_seal_and_derived_report_are_checked_separately(self):
+        from aetheros.history import twentyone as study, twentyone_review as review
+
+        plan = study.load(study.EV / "plan.json")
+        batch = study.load(study.EV / "frozen.json")
+        report = study.load(study.EV / "report.json")
+        study.validate(plan)
+        study.validate_seal(plan, batch)
+        with self.assertRaisesRegex(ValueError, "registration drift"):
+            study.validate(dict(plan, tasks=plan["tasks"][::-1]))
+        with self.assertRaisesRegex(ValueError, "reordered"):
+            study.validate_seal(plan, dict(batch, records=dict(reversed(batch["records"].items()))))
+        switched = deepcopy(batch)
+        switched["records"]["E02"]["arms"]["full"]["reason"] = "qualified"
+        with self.assertRaisesRegex(ValueError, "seal changed"):
+            study.validate_seal(plan, switched)
+        guessed = deepcopy(report)
+        guessed["metrics"]["full"]["correct"] += 1
+        with self.assertRaisesRegex(ValueError, "reported metrics changed"):
+            review.check(plan, batch, guessed)
+        self.assertEqual(review.check(plan, batch, report)["batch"], fingerprint(batch))
+
+    def test_retimed_baseline_must_represent_the_same_decision_and_number_of_calls(self):
+        from aetheros.history import twentyone as study
+
+        plan = study.load(study.EV / "plan.json")
+        reference = study.load(study.EV / "reference.json")
+        expected = study.check_reference(plan, reference)
+        self.assertEqual(expected["calls"], sum(r["calls"] for r in reference["rows"].values()))
+        for key in ("decision", "calls", "elapsed_ms"):
+            with self.subTest(key=key):
+                bad = deepcopy(reference)
+                bad["rows"]["E08"][key] = -1
+                with self.assertRaisesRegex(ValueError, "reference timing"):
+                    study.check_reference(plan, bad)
