@@ -82,3 +82,53 @@ class BodyEdit(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 self.edit(self.repo, deepcopy(bad), [change(6, "if value is not None:")])
+
+
+class StructuredCorrection(unittest.TestCase):
+    def test_retry_for_a_malformed_branch_inserts_one_guard(self):
+        from aetheros.workbench import delivery_agent as agent
+
+        text = "def peek(records):\n    if len(records) == 1:\n        return records[0]\n    return records[-1]\n"
+        failures = [
+            dict(error="compile_error", edits=[change(2, "if invalid :"), change(3, "return")])
+        ]
+        prompt = agent._prompt("peek fails on an empty sequence", text, None, failures)
+        self.assertEqual(set(prompt["schema"]["properties"]), {"condition", "result"})
+        self.assertIn("compile_error", prompt["context"])
+        answer = {"condition": "not records", "result": "None"}
+        raw = agent.decode(prompt, answer, text)
+        self.assertEqual(raw, [change(2, "if not records:\n    return None", "before")])
+        repo, site = fixture(text)
+        from aetheros.workbench.delivery_edit import render
+
+        self.assertIn(b"if not records", render(repo, site, raw)[1]["service.py"])
+        for code in ("flag:\n    bad()", "value; other()", "x #", "(x:=3)", "lambda: x"):
+            with self.assertRaises(ValueError):
+                agent.decode(prompt, dict(answer, condition=code), text)
+
+    def test_statement_retry_cannot_turn_a_new_call_into_an_approved_repair(self):
+        from aetheros.workbench import delivery_agent as agent
+
+        text = "def price(data):\n    return data[0]\n"
+        errors = [dict(error="compile_error", edits=[change(2, "return")])]
+        prompt = agent._prompt("price", text, None, errors)
+        self.assertEqual(prompt["schema"]["properties"]["edits"]["maxItems"], 1)
+        raw = [change("2", "return fetch()")]
+        from aetheros.workbench.delivery_edit import render
+
+        repo, site = fixture(text)
+        with self.assertRaises(ValueError):
+            render(repo, site, agent.decode(prompt, {"edits": raw}, text))
+
+
+class Selection(unittest.TestCase):
+    def test_diagnosis_has_local_predicates_not_test_or_full_body(self):
+        from aetheros.workbench import delivery_agent as agent
+
+        repo, site = fixture(SOURCE)
+        prompt = agent._choose(repo, "Lookup fails for empty values", {"1": site})
+        self.assertIn("if value", prompt["context"])
+        self.assertIn("publish", prompt["context"])
+        self.assertNotIn("publish(value)", prompt["context"])
+        self.assertLess(len(prompt["context"].encode()), 5300)
+        self.assertEqual(prompt["schema"]["properties"]["read_function"]["enum"], ["1"])
