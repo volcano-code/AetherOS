@@ -98,3 +98,34 @@ class IssueOnly(base.StopViews):
         self.assertEqual(set(sent), {"action", "repo", "issue", "id", "model"})
         self.assertEqual(sent["action"], "deliver")
         self.assertEqual(sent["issue"], "Invoice rounding")
+
+
+class StopWork(base.StopViews):
+    def test_stop_states_evidence_and_explicit_native_approval(self):
+        extra = (
+            SETUP
+            + """
+        const active=row("busy-index","generating",{});
+        active.progress={reservation:"b".repeat(32),stage:"index",stage_ms:9800,elapsed_ms:11100,stopping:false};
+        const done=row("stopped","cancelled",{});
+        done.timeline=[{stages:[{name:"read",elapsed_ms:1100}],elapsed_ms:1200,waiting_ms:1700,outcome:"cancelled",cache:"warm"}];
+        data.jobs.unshift(active,done);data.busy=true;
+        """
+        )
+        with patch.object(base, "FIXTURE", views("busy-index", extra)):
+            super().test_stop_states_evidence_and_explicit_native_approval()
+
+    def exercise(self, page):
+        def pick(name):
+            page.get_by_role("button", name="修复记录", exact=True).click()
+            page.locator(".project-row").filter(has_text=name).first.click()
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+            return page.locator("main").inner_text()
+
+        self.assertIn("已停止", pick("stopped"))
+        self.assertIn("等待审核 1.7 秒", page.locator("main").inner_text())
+        self.assertIn("索引与检索", pick("busy-index"))
+        page.get_by_role("button", name="停止后续步骤", exact=True).click()
+        self.assertEqual(
+            page.evaluate("posts[0]"), dict(action="stop", id="busy-index", binding="b" * 32)
+        )

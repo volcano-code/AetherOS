@@ -91,3 +91,10 @@
 .project-check span {color:#435a72; font-variant-numeric:tabular-nums}
 .project-check[data-result=passed] {border-color:var(--green)}
 .project-check[data-result=failed] {border-color:#b64026}
+
+.project-timing {padding:13px 0; border-block:1px solid var(--line); margin-top:16px; font-variant-numeric:tabular-nums}
+.project-timing h3 {margin:0 0 10px}
+.project-timing p {margin:7px 0}
+.project-duration {font-size:.87rem; display:flex; gap:1em; justify-content:space-between; color:#435a72; margin-top:4px}
+.project-duration + p {border-top:1px solid var(--line); padding-top:10px}
+.project-export {overflow-wrap:anywhere}

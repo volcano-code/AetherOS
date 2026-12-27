@@ -2,7 +2,7 @@
 const states = {
   generating:"正在取证与生成补丁", testing:"正在测试原版与候选", review:"等待审核",
   accepting:"正在独立验收", verified:"独立验收通过", independent_failed:"独立验收未通过",
-  superseded:"已被新提案替代", denied:"已拒绝", invalid:"编辑未通过校验", failed:"测试未通过", passed:"仓库测试通过",
+  cancelled:"已停止", superseded:"已被新提案替代", denied:"已拒绝", invalid:"编辑未通过校验", failed:"测试未通过", passed:"仓库测试通过",
   unconfirmed:"结果未确认", unreproduced:"未复现故障", inconclusive:"证据不可比",
   interrupted:"上次执行中断", ambiguous:"多个候选", not_located:"未定位", located:"已定位",
   static_only:"仅静态建议", dependency_missing:"缺少测试依赖", missing_data:"缺少数据文件",
@@ -18,6 +18,7 @@ const modelName = id => models[id] || ({pytest:"原生测试",bge:"BGE-M3"})[id]
 const reasonOf = j => j.status==="invalid" && ["ambiguous","not_located"].includes(j.attempts.at(-1)?.error || j.attempts.at(-1)?.summary?.status) ?
   (j.attempts.at(-1).error || j.attempts.at(-1).summary.status) : j.status;
 function stateName(j) {
+  if (j.progress?.stopping) return "正在停止";
   if (j.status==="generating" && j.locate) return "正在定位函数";
   if (j.status==="testing" && j.native) return "正在复现仓库测试";
   return states[reasonOf(j)] || "待核对";
@@ -357,6 +358,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     if (["testing","accepting","generating","denied"].includes(step)) return null;
     const missing=time?.after?.missing || time?.before?.missing;
     const hints={
+      cancelled:"本次授权已结束。未开始的操作不会继续执行。再次运行需创建新任务。",
       static_only:"没有公开样例。补充一组 args、actual 和 expected，确认故障出现在哪个函数。",
       located:"命中公开现象。可以再给一个应保持不变的输入，或另行授权修复。",
       ambiguous:"现有证据无法唯一确定函数。再补一条能区分候选的输入、实际值和期望值，或在问题中注明文件路径或调用函数。",
@@ -396,15 +398,46 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     if (s?.status==="public_pass" && !j.checks?.independent) block.append(el("p","","公开样例通过。独立验收尚未执行。"));
     if (s?.status==="unverified" && headline!=="static_only" && !j.checks?.public?.seal) block.append(el("p","","仅静态建议，未验证公开样例。"));
     const controls=box("project-actions");
-    if ((j.resolve || j.locate) && !["verified","independent_failed","interrupted","unconfirmed"].includes(step))
+    if (!j.delivery && (j.resolve || j.locate) && !["cancelled","verified","independent_failed","interrupted","unconfirmed"].includes(step))
       controls.append(button("补充样例",()=>intake(j)));
     controls.append(button("返回记录",()=>refresh(history)));
     block.append(controls);
     return block;
   }
+  function timing(j,side) {
+    const names={queue:"排队",index:"索引与检索",diagnose:"首轮诊断",read:"读取函数",probe:"复现现象",candidate:"执行候选",
+      edit:"编辑",correct:"反馈纠错",review:"复核",container:"隔离测试",generate:"模型生成"};
+    const seconds=ms=>(ms/1000).toFixed(1)+" 秒";
+    const live=j.progress;
+    if (live) {
+      const panel=box("project-timing",el("strong","",(names[live.stage]||"处理中")+" · "+seconds(live.stage_ms)),
+        el("p","project-meta","本次授权已运行 "+seconds(live.elapsed_ms)));
+      panel.setAttribute("role","status");
+      if (live.stopping) panel.append(el("p","","已请求停止。等待当前操作退出并清理。"));
+      else panel.append(button("停止后续步骤",()=>action({action:"stop",id:j.id,binding:live.reservation}),"danger"),
+        el("p","project-meta","正在进行的操作会先结束，后续步骤不再执行。"));
+      side.append(panel);
+    }
+    const entries=j.timeline||[];
+    if (!entries.length) return;
+    const item=box("project-timing",el("h3","","阶段耗时"));
+    for (const row of entries) {
+      if (row.waiting_ms) item.append(el("p","project-meta","等待审核 "+seconds(row.waiting_ms)));
+      const cache={cold:"建立索引",warm:"复用文档",memory:"复用同一查询"};
+      const suffix=row.cache?" · "+cache[row.cache]:"";
+      item.append(el("strong","",(states[row.outcome]||row.outcome)+" · "+seconds(row.elapsed_ms)+suffix));
+      const sums=new Map();
+      for (const s of row.stages) sums.set(s.name,(sums.get(s.name)||0)+s.elapsed_ms);
+      for (const [name,ms] of sums) {
+        item.append(box("project-duration",el("span","",names[name]||name),el("span","",seconds(ms))));
+      }
+    }
+    side.append(item);
+  }
   function nativeDetail(j) {
     const last=j.attempts[0], plan=j.plan;
     const panel=box("project-composer",el("h2","","原生复现"), el("code","project-path",j.suite));
+    timing(j,panel);
     const note=nextStep(j);
     if (note) panel.append(note);
     for (const [label,key,rev] of [["基准","before",plan.parent_revision],["参考","after",plan.revision]]) {
@@ -494,6 +527,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     const config=data.contracts?.[j.repo];
     const bundle=j.contract && config?.binding===j.contract ? config : null;
+    timing(j,j.progress?left:right);
     if (j.contract) checks(j,bundle,right);
     const note=nextStep(j);
     if (note) left.prepend(note);
