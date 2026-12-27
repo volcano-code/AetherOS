@@ -1,0 +1,91 @@
+{
+  "version": "R4-21",
+  "scope": "development_localization_only",
+  "tasks": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "tickets": {
+    "E01": "a4f617415bada1eae2de1cf40daab053c18aa892cdfa5d5099be7e49d60cf4fb",
+    "E02": "5d2d13d282a123ce954c21c2ae1fa6f5167af07a30e94af537d52a4afe6719ce",
+    "E03": "2c70ea510c910eec22fae04ff9474d11488b205d725a662848f0802cd5943b2d",
+    "E04": "f9fc60ebd6f8fd7066041d5f78a7013cfddabde290d7a911fe1d1a5b279dca2c",
+    "E05": "28b05ddfba52e521c8140e79d9640c169215ff1e653070c3a4054f40a5c9ef31",
+    "E06": "ae9e957030d8a8c2539ba904afab22917db739294f073d94091509d118b64620",
+    "E07": "7c83d113952028e4b3fa1bb186d663a9341d5831d01dcfdca6e5a0732013abf0",
+    "E08": "1427087133716531d8784fbc488851668c144c646223402f72708d2cc0230a00",
+    "E09": "673521f6ffde293b170164da8169df97c2ee861f80fc65726e74486f42ba8856",
+    "E10": "0a4e3c7d5f7872772a365879e6df29eebae066b20ae47ff1e28520cba1c0556b",
+    "E11": "ef785c12fb1f2fd32d51428e94570af5150f4eb3790ec6eaa0135fee35a7b881",
+    "E12": "04352a141047c75e78c768b1456e9b6bf7882ee43313687cb0a03908a48b39a2"
+  },
+  "public": 33,
+  "generation_calls": 0,
+  "development": "d657fc7b5b69bb96d89f1e41d440132b7ed11904bf8cf873081a84b50b82c4e5",
+  "strategy": "47899d27c00ddd3c096f1c963a6098f3e33355ea8afd961aec9498902dfaaae5",
+  "legacy": "30404a9d3f6015fef022770e2b9c9231297a062b8a6996a430cfcd2355062cd5",
+  "legacy_ranks": "810ddc3aec6e48a9e1dd2e2a33607a88d6b420f88ec241248c8e699627516514",
+  "protocol": "b0f8914eba54ce91c8094c11155187c269867604e5e6dcaf8fd46e72a9214dce",
+  "routes": [
+    "lexical",
+    "graph",
+    "dense",
+    "merged",
+    "structural",
+    "full"
+  ],
+  "max_probes": 8,
+  "depth": 24,
+  "index_profile": {
+    "image": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "cpu": "07ed6bd83efdc3804a8bb83c249d11ddd1fc7cca290edcc0a553678ac667132c",
+    "model": "bge-m3:latest",
+    "weights": {
+      "manifests/registry.ollama.ai/library/bge-m3/latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "blobs/sha256-0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276": "0c4c9c2a325fb1cdafec606e6809cb745f1cb26a6d919994400d27372303e276",
+      "blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+      "blobs/sha256-a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+    },
+    "options": {
+      "num_thread": 8,
+      "num_gpu": 0,
+      "num_ctx": 2048
+    },
+    "dimension": 1024,
+    "workers": "617ba0ff0a71a010d430479390f4c6608503f8d9a86a7d5e09736977a0ca3f00",
+    "projection": "path, split identifier, compact body (448 UTF-8 bytes) v1",
+    "chunk": 256
+  },
+  "sources": {
+    "aetheros/history/twentyone.py": "61cc54e898f564ae0f37754f1716bbbc7eab1633cc1cfb52b746a12f222726d4",
+    "aetheros/history/twentyone_review.py": "7e30a2e8e905531a4395461a508fea9b83e975d7fa5a13fdb92c60ab5f2f8fce",
+    "aetheros/history/nineteen_audit.py": "b8cd3cff0ff30c89319781e3c0c40e50fc16b154ee4f10637a041e6a32f31500",
+    "aetheros/history/eighteen.py": "1adc8331ea82c53f8cb3e462526f95b7991c3de4768e73af731f6bd58e41899e",
+    "aetheros/history/fourteen_trace.py": "d60a6883a459955aeb19d88e087f279a894959758aec34f8a1b4140702f80899",
+    "aetheros/history/search_v3.py": "109d9cdc9581a606224588ce81ddea9a0bfc1eef4eee1184a75355a82b845720",
+    "aetheros/workbench/evidence_search.py": "12bbf46c3e868242548afedb6180774aa88639dbe3da8089752cc2d212487b6e",
+    "aetheros/workbench/resolution.py": "f1fb4d883c40a05fbece942f3e1c81a28429cc2661fcc808a79369205d578c0d",
+    "aetheros/workbench/vector_index.py": "474f467fe2409a9ca052fef6dc70e1f37964ae31e70215f96730d66ddab5ee13",
+    "aetheros/workbench/call_search.py": "ccb7e067ad804c898534389a6373f68cd86f78ae9305a7df5d4dd401b8af90b4",
+    "aetheros/workbench/repair_rules.py": "1ca576f6257adb21210116ad8c67c3af34a7b0102831f010a88bca8e0046bdbd",
+    "aetheros/workbench/execution_context.py": "acf57403bb69ee68d5edeec38dcd4dc9bde15bb20417d80d27a2c70a46e0323b",
+    "aetheros/workbench/public_trace.py": "08232c9ba36f6c1bb634551b5a8ba40fe2b3d578f1c35f67f213912f4519da23",
+    "aetheros/workbench/local_repository.py": "81765b7df6f3d50b7c3a0e94f108c6a2fb29338ba41236ae82abe6fac72e0a3d",
+    "aetheros/workbench/coedit.py": "31696f32632d15479125a382c1ce0ab034ad7c88c0cc0edfd369981d66ce81ae",
+    "aetheros/workbench/autopilot.py": "add9f2581662c9f849d63e624169144fc55a1b71f924a4b9632ff2836ca993a6",
+    "aetheros/testing/backend.py": "fd1bf36bcc288380e80e928545654c74203d9d2ab415e560e54409b95e875663",
+    "scripts/aetheros_twentyone.py": "d63990a24009f5552eb4361e61b638f13ec51a8022b6cff6e05c85377f27f151",
+    "scripts/aetheros_vector_worker.py": "e8c8ab3dc814e1a218402540085f7610f2da5cc30bd226406449e6c623a5e4ac",
+    "scripts/ci/paired_bge.py": "a3e99f6a8aa403d87cbc3fa5a1d6b0a20c649130bb449da0ce25d93d78898b68"
+  }
+}
