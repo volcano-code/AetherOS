@@ -1,0 +1,219 @@
+{
+  "attempts": [
+    {
+      "after": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "",
+        "duration_ms": 1244,
+        "exit": 0,
+        "failed": 0,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "941fb261d9e4740274f446e3c936dd5bfaff0012fa30e7b80a8593abfa8375dd",
+        "modules": {
+          "fees.py": "b101c593f20418a073b63a88fef7d467fac5b2a6449b1f563763dbf74ff236dc",
+          "orders.py": "941fb261d9e4740274f446e3c936dd5bfaff0012fa30e7b80a8593abfa8375dd"
+        },
+        "run": "f836c037-78f3-4eb1-9cbc-042963ccac2d",
+        "skipped": 0,
+        "suite": "3d9a4c804ad0183a2ba3016766ab02698a1fa04e61055779d8db3fd2370a213b",
+        "total": 2
+      },
+      "before": {
+        "backend": "a0a51b8dcc8950a1ce8a934abb8e436438009855225e6c4bc800d2371ba102f2",
+        "detail": "tests/test_invoice.py::test_invoice def test_invoice():\n>       assert invoice(7) == 28\n               ^^^^^^^^^^^^^^^^\nE       AssertionError\n\ntests/test_invoice.py:5: AssertionError",
+        "duration_ms": 1601,
+        "exit": 1,
+        "failed": 2,
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "module": "60d546c0e1d4bdac09d66d571826d0c81d134663aa2f6764edb2cfc72d053817",
+        "run": "606a5a14-0c2e-4b29-9542-494762751f10",
+        "skipped": 0,
+        "suite": "3d9a4c804ad0183a2ba3016766ab02698a1fa04e61055779d8db3fd2370a213b",
+        "total": 2
+      },
+      "calls": 4,
+      "diff": "--- a/fees.py\n+++ b/fees.py\n@@ -1,2 +1,2 @@\n def fee(amount):\n-    return amount * 2\n+    return amount * 3\n--- a/orders.py\n+++ b/orders.py\n@@ -1,4 +1,4 @@\n from fees import fee as cost\n \n def invoice(amount):\n-    return amount - cost(amount)\n+    return amount + cost(amount)\n",
+      "elapsed_ms": 36879,
+      "error": null,
+      "receipt": "6eaacedadd02fb9d363c6fe6ba1a5c277fc41e4dd015ae7ea01fc1b8a9ffb4ba",
+      "summary": {
+        "alias_grounded": true,
+        "anchors": [
+          {
+            "at": "A1",
+            "kind": "BinOp",
+            "position": [
+              4,
+              11,
+              4,
+              32
+            ],
+            "role": "return",
+            "scope": "invoice"
+          },
+          {
+            "at": "B1",
+            "kind": "BinOp",
+            "position": [
+              2,
+              11,
+              2,
+              21
+            ],
+            "role": "return",
+            "scope": "fee"
+          }
+        ],
+        "decision": {
+          "alias_grounded": true,
+          "counts": {
+            "diagnostics": 1,
+            "edits": 3,
+            "model_executions": 1,
+            "rule_executions": 0
+          },
+          "errors": [
+            "unchanged",
+            "unchanged"
+          ],
+          "input_sha256": "acd7e3db781f332ac519a0055d73c1323e21451cf1a7e76a37f98460699f89e8",
+          "location_sha256": "90c05fa5980069cc90a95e0baa75ac3725cb6040d4500a3d8e8def07cc76fc33",
+          "origin": "model",
+          "patch": "cf964e16986eea13cb485a7976e9e7901740788620e57f9f9747e130b9a61f3f",
+          "policy": "R4-20.1",
+          "prompts": [
+            "b89c57502851612aa5cec22d9061231e8298abe782980ffc692c70c36a6033cb",
+            "eb1ba09ad6b94ed5e5b15e8c98ffb08c0efdbf16a9bc45c3be1ae6f3a63aae90",
+            "ddb015d0ba70982c3061ead4bb2a298f46d0fc8e84e90574c593bd9985da19d3",
+            "abb2a0f78af565422c60d626af6eecd0646df3e817efa16c9d7ff38f841b4c73"
+          ],
+          "status": "public_pass",
+          "tool_sha256": "e9cbe5fa6990d4c7573b742bb06ed45dce5a9470023571dc104aa8765d128a49"
+        },
+        "errors": [
+          "unchanged",
+          "unchanged"
+        ],
+        "exceptions": [],
+        "lines": [
+          4
+        ],
+        "probes": 2,
+        "revisions": [
+          {
+            "error": "unchanged",
+            "failed": 0,
+            "regressed": 0,
+            "repeated": false,
+            "strategy": "return"
+          },
+          {
+            "error": "unchanged",
+            "failed": 0,
+            "regressed": 0,
+            "repeated": true,
+            "strategy": "return"
+          }
+        ],
+        "semantic": 2,
+        "status": "public_pass",
+        "steps": [
+          {
+            "anchors": [
+              "A1",
+              "B1"
+            ],
+            "error": "unchanged",
+            "executed": false,
+            "failed": 0,
+            "normalized": false,
+            "regressed": 0,
+            "repeated": false,
+            "round": 1
+          },
+          {
+            "anchors": [
+              "A1",
+              "B1"
+            ],
+            "error": "unchanged",
+            "executed": false,
+            "failed": 0,
+            "normalized": false,
+            "regressed": 0,
+            "repeated": true,
+            "round": 2
+          },
+          {
+            "anchors": [
+              "A1",
+              "B1"
+            ],
+            "error": null,
+            "executed": true,
+            "failed": 0,
+            "normalized": false,
+            "regressed": 0,
+            "repeated": false,
+            "round": 3
+          }
+        ],
+        "tool": "inspect_callee",
+        "trials": [
+          {
+            "failures": 0,
+            "functions": [
+              "A",
+              "B"
+            ],
+            "origin": "model"
+          }
+        ],
+        "turns": 4
+      },
+      "tokens": 1289
+    }
+  ],
+  "auto": true,
+  "binding": "b2e2910f0b293ffc7c35e8b13b7073f2db147b8a3626c1f574dc444421094e0d",
+  "citation": {
+    "end": 4,
+    "function_start": 3,
+    "path": "orders.py",
+    "revision": "c68b9a30c876dca2cfa123880449bcba9542a0e0",
+    "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+    "start": 3,
+    "symbol": "invoice"
+  },
+  "compact": true,
+  "expression": true,
+  "id": "e9e37639b8cc4538b3b6edeb6756259d",
+  "issue": "Invoice total is negative. The invoice should add the fee to the original amount, and the fee itself should be three times the amount instead of double. Correct both calculations.",
+  "linked": true,
+  "model": "q8",
+  "policy": "R4-20.1",
+  "repo": "97745dc62e8858eb5ba8eed63d2a72b3ecc7aebacc935fed389c7079cb391cab",
+  "revision": "c68b9a30c876dca2cfa123880449bcba9542a0e0",
+  "round": 1,
+  "sites": {
+    "A": {
+      "end": 4,
+      "function_start": 3,
+      "path": "orders.py",
+      "revision": "c68b9a30c876dca2cfa123880449bcba9542a0e0",
+      "sha256": "b5173a831ca75df05de21306d967eeac7731f5a8d7e632ff63a4abe97c762d1b",
+      "start": 3,
+      "symbol": "invoice"
+    },
+    "B": {
+      "end": 2,
+      "function_start": 1,
+      "path": "fees.py",
+      "revision": "c68b9a30c876dca2cfa123880449bcba9542a0e0",
+      "sha256": "425e79dda123f2441b0b2f0477b0f96ee6daf2cb84f3b92a9e349f831c169866",
+      "start": 1,
+      "symbol": "fee"
+    }
+  },
+  "status": "passed"
+}

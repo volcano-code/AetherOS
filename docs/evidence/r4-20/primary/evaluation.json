@@ -1,0 +1,201 @@
+{
+  "scope": "public_only",
+  "revision": "ab29259c283fc0b21a635f318e0fdb954771a531",
+  "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "events": {
+    "pure": [
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 1,
+        "error": "wrong_result",
+        "patch": "68f87a6bd809c67fa234ce170670bfcabc32133e0c3e0a325e1dbfe9a2020144",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      },
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 2,
+        "error": "wrong_result",
+        "patch": "2ab5270d76e5536e203495619099da88f7ae1ab31c26f98c88adc3fe6d6caa0c",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      }
+    ],
+    "rules": [
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 1,
+        "error": "wrong_result",
+        "patch": "68f87a6bd809c67fa234ce170670bfcabc32133e0c3e0a325e1dbfe9a2020144",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      },
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 2,
+        "error": "wrong_result",
+        "patch": "2ab5270d76e5536e203495619099da88f7ae1ab31c26f98c88adc3fe6d6caa0c",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      }
+    ],
+    "agent": [
+      {
+        "origin": "model",
+        "round": 0,
+        "stage": "diagnose",
+        "request": "41fd7c5a9e5459df99d5b9e70bddd78f08abb830b5bea05d2cdff5adcaf4b309",
+        "receipt": "f15bff78a24819e585bf3460aebd4fac355da8f4700e4349b6afb484f3f4a909",
+        "usage": {
+          "prompt_tokens": 130,
+          "completion_tokens": 14,
+          "total_tokens": 144
+        },
+        "elapsed_ms": 8350,
+        "executed": false,
+        "error": null
+      },
+      {
+        "origin": "model",
+        "round": 1,
+        "stage": "edit",
+        "request": "8d4d6fc4f8d411ed7696a8e5d6d5d0e52d921eabd4989abba7539af7fc4d137a",
+        "receipt": "6dc9a4411fe2b4a51dd856dc9503d9aa9947579e57b8c1db4a6afe89f6933270",
+        "usage": {
+          "prompt_tokens": 355,
+          "completion_tokens": 48,
+          "total_tokens": 403
+        },
+        "elapsed_ms": 21172,
+        "executed": false,
+        "error": "compile_error",
+        "strategy": "return"
+      },
+      {
+        "origin": "model",
+        "round": 2,
+        "stage": "correct",
+        "request": "04cf3b99361ec522627abae21a193dd5e6e5b03753e0f505f16e1c42ea5310f3",
+        "receipt": "5bf1dbbfb9f15562fd9cef43ec50d85b31e2f41be31a5445a5f9d943ada7b94f",
+        "usage": {
+          "prompt_tokens": 482,
+          "completion_tokens": 48,
+          "total_tokens": 530
+        },
+        "elapsed_ms": 15524,
+        "executed": false,
+        "error": "compile_error",
+        "strategy": "return"
+      },
+      {
+        "origin": "model",
+        "round": 3,
+        "stage": "correct",
+        "request": "1dd1e8d40080991af126f4a18d620a75cffe3c9ae150d73b38ef41db52dcb283",
+        "receipt": "f05bb87a3b8d95651af35f695a22f60c2f9e36d11415c73a19419dfd1a803f98",
+        "usage": {
+          "prompt_tokens": 527,
+          "completion_tokens": 48,
+          "total_tokens": 575
+        },
+        "elapsed_ms": 16181,
+        "executed": false,
+        "error": "compile_error",
+        "strategy": "return"
+      },
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 1,
+        "error": "wrong_result",
+        "patch": "68f87a6bd809c67fa234ce170670bfcabc32133e0c3e0a325e1dbfe9a2020144",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      },
+      {
+        "origin": "grammar",
+        "stage": "rule",
+        "round": 2,
+        "error": "wrong_result",
+        "patch": "2ab5270d76e5536e203495619099da88f7ae1ab31c26f98c88adc3fe6d6caa0c",
+        "executed": true,
+        "failed": 1,
+        "regressed": 0
+      }
+    ]
+  },
+  "arms": {
+    "pure": {
+      "policy": "R4-19",
+      "input_sha256": "7615f159049c5e99c4572ea4967c981505f732a9eeccae4b22222d8d2e5020a9",
+      "location_sha256": "b92c144256a454ac3069dfc701a564f662dd3f4ff9e57629525c556915e87cc1",
+      "tool_sha256": "a19f63ae32767d18e4167b4e5e0e62ad39a47acfd4c0136af79a5928698d85d4",
+      "prompts": [],
+      "alias_grounded": true,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [],
+      "counts": {
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 2
+      }
+    },
+    "rules": {
+      "policy": "R4-19",
+      "input_sha256": "7615f159049c5e99c4572ea4967c981505f732a9eeccae4b22222d8d2e5020a9",
+      "location_sha256": "817a25bb73d2064bdbb3c8a9def0c562e412a5afaf25a23a333c88fd6036924e",
+      "tool_sha256": "a19f63ae32767d18e4167b4e5e0e62ad39a47acfd4c0136af79a5928698d85d4",
+      "prompts": [],
+      "alias_grounded": true,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [],
+      "counts": {
+        "diagnostics": 0,
+        "edits": 0,
+        "model_executions": 0,
+        "rule_executions": 2
+      }
+    },
+    "agent": {
+      "policy": "R4-20",
+      "input_sha256": "7615f159049c5e99c4572ea4967c981505f732a9eeccae4b22222d8d2e5020a9",
+      "location_sha256": "817a25bb73d2064bdbb3c8a9def0c562e412a5afaf25a23a333c88fd6036924e",
+      "tool_sha256": "e9cbe5fa6990d4c7573b742bb06ed45dce5a9470023571dc104aa8765d128a49",
+      "prompts": [
+        "b89c57502851612aa5cec22d9061231e8298abe782980ffc692c70c36a6033cb",
+        "46896f3e241a34d5b09b8c494ff698137246c6a90a5a621112966bef68ca41df",
+        "ea998126ac342f57e7fac97d372556c74939c032aa980582bb82bb7ca660f05c",
+        "33f7cae2b45f3a9fd859c9bdcbc329fa00f05c7a6f220e308f41b0470c0b666f"
+      ],
+      "alias_grounded": true,
+      "status": "no_pass",
+      "origin": null,
+      "patch": null,
+      "errors": [
+        "compile_error",
+        "compile_error",
+        "compile_error"
+      ],
+      "counts": {
+        "diagnostics": 1,
+        "edits": 3,
+        "model_executions": 0,
+        "rule_executions": 2
+      }
+    }
+  }
+}
