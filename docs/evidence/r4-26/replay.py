@@ -6,8 +6,10 @@ This is an arithmetic replay, not a fresh run of either agent or judge.
 
 from hashlib import sha256
 import json
+from math import ceil
 from pathlib import Path
 import re
+from statistics import median
 
 VERSION = "R4.26.0-rc1"
 ASSETS = (
@@ -84,6 +86,65 @@ def controlled(data, prefix, count):
     return len(solved)
 
 
+def reference_counts(blind):
+    """Recount the editor diagnostic separately from actual candidate outcomes."""
+    counts = dict(outside_search=0, validator_refused=0, accepted=0)
+    for row in blind["rows"]:
+        ref = row["reference"]
+        check(set(ref) == {"result", "errors"} and ref["result"] in counts)
+        errors = ref["errors"]
+        check(type(errors) is list and bool(errors) == (ref["result"] == "validator_refused"))
+        check(set(errors) <= {"signature_mismatch", "protected_effect", "new_call"})
+        counts[ref["result"]] += 1
+    check(counts == blind["diagnosis"] and sum(counts.values()) == 24)
+    return counts
+
+
+def check_times(timing, rows):
+    check(set(timing) == {"cold", "documents", "memory"} and len(rows) == 12)
+    for mode in timing.values():
+        wall = mode["wall"]
+        check(len(wall) == len(rows) and all(type(ms) is int and ms > 0 for ms in wall))
+        for metric, submitted, estimate in [
+            ("elapsed", False, False),
+            ("estimated", False, True),
+            ("review", True, False),
+            ("review_estimated", True, True),
+        ]:
+            values = sorted(
+                ms + (r["ms"] if estimate else 0)
+                for ms, r in zip(wall, rows, strict=True)
+                if not submitted or r["submitted"]
+            )
+            check(len(values) == (10 if submitted else 12))
+            check(
+                mode[metric]
+                == {
+                    "p50": median(values),
+                    "p95": values[ceil(0.95 * len(values)) - 1],
+                    "total": sum(values),
+                }
+            )
+    return len(timing) * len(rows)
+
+
+def check_native_times(events, row):
+    path = (
+        [("deliver", "review"), ("test", "failed"), ("revise", "invalid")]
+        if row["revised"]
+        else [("deliver", "invalid")]
+    )
+    check([(e["action"], e["outcome"]) for e in events] == path)
+    check(sum(e["elapsed_ms"] for e in events) <= round(row["seconds"] * 1000))
+    for event in events:
+        steps = event["stages"]
+        check(steps and steps[0]["name"] == "queue")
+        check(type(event["waiting_ms"]) is int and event["waiting_ms"] >= 0)
+        check(all(type(s["elapsed_ms"]) is int and s["elapsed_ms"] >= 0 for s in steps))
+        # Stage durations and complete action time are truncated separately.
+        check(0 <= event["elapsed_ms"] - sum(s["elapsed_ms"] for s in steps) <= len(steps))
+
+
 def recount(data):
     e = controlled(data["development"], "E", 12)
     f = controlled(data["blind"], "F", 24)
@@ -103,6 +164,7 @@ def recount(data):
     rows, metrics = native["rows"], native["metrics"]
     check([r["id"] for r in rows] == [f"N{i + 1:02d}" for i in range(6)])
     for r in rows:
+        check_native_times(r["timeline"], r)
         stages = r["stages"]
         check(len(stages) == 7 and all(type(v) is bool for v in stages))
         check(stages == sorted(stages, reverse=True) and stages[5] == bool(r["digest"]))
@@ -141,9 +203,11 @@ def recount(data):
         "development": f"{e}/12",
         "blind": f"{f}/24",
         "net_over_rules": data["blind"]["net"],
+        "post_disclosure_editor": reference_counts(data["blind"]),
         "native": str(metrics["rehearsed"]) + "/6",
         "human_trial": "pending",
         "model_interview_simulations": len(cards),
+        "timed_replays": check_times(data["timing"], data["development"]["rows"]),
         "model_calls_now": 0,
     }
 

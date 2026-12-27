@@ -117,6 +117,22 @@ const evNotes = {
   F21:"三组的规则候选通过了公开输入。保留输入发现尾组和计数错误，独立判题未通过。"
 };
 
+const evEdits = row => row.trace.filter(t=>t.origin==="model" && t.stage!=="diagnose");
+const evExecuted = row => evEdits(row).filter(t=>t.execution!=="static_reject").length;
+
+function evDiagnostic(row) {
+  const ref = row.reference;
+  const conclusion = {
+    outside_search:"当前编辑器只枚举最多三处表达式替换，未找到与上游相同的改法。",
+    validator_refused:"能对齐上游改法，校验器拒绝了替换。"+ref.errors.map(evReason).join("、")+"。",
+    accepted:"参考修法可以表达，也能通过校验。本次运行没有形成公开通过的候选。"
+  };
+  return evBox("ev-diagnostic",
+    evStrong((row.located?"定位命中":"定位未命中")+"　·　模型编辑执行 "+evExecuted(row)+" / "+evEdits(row).length+" 次"),
+    evText(conclusion[ref.result]),
+    evText("揭晓后比对参考版本。只检查这种写法，不计入修复成绩。","ev-caption"));
+}
+
 function evDetail(root, row) {
   const ok = row.wins[2];
   const source = row.source === "grammar" ? "规则回退" : row.constrained ? "模型 · 受限编辑" : "模型 · 表达式编辑";
@@ -133,12 +149,56 @@ function evDetail(root, row) {
   const verdicts = row.wins.map((ok,i)=>"ABC"[i]+(ok?" 通过":" 未过")).join("　·　");
   root.replaceChildren(line, evText(verdicts, "ev-caption"), evText(row.issue,"ev-issue"),
     ...(evNotes[row.id]?[evText(evNotes[row.id])]:[]),
+    ...(row.reference?[evDiagnostic(row)]:[]),
     evText(row.public+" 条公开输入 · "+row.hidden+" 条保留输入","ev-caption"),
     trace, evStage(status, (row.recovered ? "执行失败后修正 · " : "") +
       evNum(row.tokens)+" token · 模型用时 "+evDuration(row.ms), ok));
 }
 
-function evControlled(root, data, blind) {
+function evTiming(timing, rows) {
+  const modes = [["cold","冷启动"],["documents","复用文档向量"],["memory","复用检索结果"]];
+  const count = rows.filter(r=>r.submitted).length;
+  const failed = rows.filter(r=>!r.submitted).map(r=>r.id).join("、");
+  const display = evBox("ev-times");
+  display.setAttribute("aria-live","polite");
+  const chart = evBox("ev-timing");
+  let submitted = false, estimate = false;
+  const both = evButton("全部 "+rows.length+" 题",()=>{submitted=false;draw();});
+  const ready = evButton("有提案 "+count+" 题",()=>{submitted=true;draw();});
+  const observed = evButton("实测回放",()=>{estimate=false;draw();});
+  const combined = evButton("含模型估算",()=>{estimate=true;draw();});
+
+  function draw() {
+    evSelected(both,!submitted);
+    evSelected(ready,submitted);
+    evSelected(observed,!estimate);
+    evSelected(combined,estimate);
+    const metric = submitted ? (estimate ? "review_estimated" : "review") :
+      (estimate ? "estimated" : "elapsed");
+    const peak = Math.max(...modes.map(([k])=>timing[k][metric].p50));
+    display.replaceChildren(evBox("ev-time-row ev-caption",
+      evText("缓存状态"),evText("中位数"),evText("P95")));
+    for (const [mode,name] of modes) {
+      const {p50,p95} = timing[mode][metric];
+      const meter = evNode("meter","");
+      meter.max = peak;
+      meter.value = p50;
+      meter.setAttribute("aria-hidden","true");
+      display.append(evBox("ev-time-row",
+        evText(name),evStrong(evDuration(p50)),evText(evDuration(p95)),meter));
+    }
+    display.append(
+      evText((submitted ? "仅比较形成提案的同一组题。" : failed+" 未形成提案，仍计入停止前的耗时。")+
+        (estimate ? "逐题加上历史模型用时后重新计算分位数。" : "重跑检索与工具，复用生成回复，不计模型推理。"),"ev-caption"),
+      evText("不含人工审批与独立验收。每种状态每题一条完整记录，P95 为该组最大值。","ev-caption"));
+  }
+
+  chart.append(evBox("ev-time-choices",both,ready),evBox("ev-time-choices",observed,combined),display);
+  draw();
+  return evDisclosure("冷暖启动与提案耗时",chart);
+}
+
+function evControlled(root, data, blind, timing) {
   const total = data.rows.length;
   const hero = evHero(blind ? "02   /   HOLDOUT" : "04   /   DEVELOPMENT",
     blind ? "在新缺陷上检验修复策略" : "追踪开发集上的纠错过程",
@@ -165,6 +225,7 @@ function evControlled(root, data, blind) {
       "。同仓任务可能相关，不能直接外推到任意仓库。"),
     evNode("code","",data.seal));
   const left=evBox("ev-pane",evH("三组逐题对照"),diagram,evText("每列对应一道题，深色表示独立通过，边框标出当前题。","ev-caption"),stats);
+  if (timing) left.append(evTiming(timing,data.rows));
   const detail=evBox("ev-pane ev-detail");
   detail.setAttribute("aria-live","polite");
   const tickets=evBox("ev-tickets");
@@ -173,6 +234,24 @@ function evControlled(root, data, blind) {
   repos.setAttribute("aria-label","按仓库筛选");
   repos.add(new Option("全部仓库",""));
   [...new Set(data.rows.map(t=>t.repo))].sort().forEach(r=>repos.add(new Option(r,r)));
+  const focus=evNode("select","ev-focus");
+  const tests={
+    missed:r=>!r.located, executed:r=>evExecuted(r)>0, regression:r=>r.submitted&&!r.wins[2],
+    outside_search:r=>r.reference.result==="outside_search",
+    validator_refused:r=>r.reference.result==="validator_refused",
+    accepted:r=>r.reference.result==="accepted"
+  };
+  if (blind) {
+    focus.setAttribute("aria-label","按复盘条件筛选");
+    focus.add(new Option("全部复盘条件",""));
+    for (const [key,title] of [
+      ["missed","定位未命中"],["executed","模型编辑已执行"],["regression","公开通过，独立未过"],
+      ["outside_search","参考修法超出范围"],["validator_refused","参考修法被拦截"],["accepted","参考修法可表达"]
+    ]) {
+      focus.add(new Option(title+" · "+data.rows.filter(tests[key]).length+" 题",key));
+    }
+    focus.addEventListener("change",list);
+  }
   let failed=false;
   const flag=evButton("只看失败",()=>{failed=!failed; list();});
   const caption=evText("","ev-caption");
@@ -184,7 +263,8 @@ function evControlled(root, data, blind) {
     evDetail(detail,row);
   }
   function list() {
-    const shown=data.rows.filter(r=>(!failed || !r.wins[2]) && (!repos.value || r.repo===repos.value));
+    const shown=data.rows.filter(r=>(!failed || !r.wins[2]) && (!repos.value || r.repo===repos.value) &&
+      (!focus.value || tests[focus.value](r)));
     tickets.replaceChildren();
     evSelected(flag,failed);
     caption.textContent="当前 "+shown.length+" / "+total+" 题 · 筛选不改变总成绩";
@@ -203,9 +283,28 @@ function evControlled(root, data, blind) {
   }
   repos.addEventListener("change",list);
   filters.append(repos,flag);
-  left.append(filters,tickets,caption);
+  left.append(filters);
+  if (blind) left.append(focus,evText("复盘条件可重叠，选项题数按全体 24 题计算。","ev-focus-note"));
+  left.append(tickets,caption);
   root.append(hero,numbers,evBox("ev-split ev-research",left,detail));
   list();
+}
+
+function evStages(timeline) {
+  const verbs={deliver:"首次生成",test:"公开测试",revise:"根据失败纠错"};
+  const labels={queue:"排队",index:"检索",read:"读代码",diagnose:"诊断",edit:"编辑",
+    review:"校验",correct:"纠错",container:"容器"};
+  const precise=ms=>(ms/1000).toFixed(3)+" 秒";
+  const steps=evBox("ev-runtime");
+  for (const event of timeline) {
+    const row=evBox("ev-phase",evStrong(verbs[event.action]+" · "+precise(event.elapsed_ms)));
+    const pieces=event.stages.map(s=>(labels[s.name]||s.name)+" "+precise(s.elapsed_ms));
+    if (event.waiting_ms) pieces.unshift("操作前间隔 "+precise(event.waiting_ms));
+    row.append(evText(pieces.join("　/　"),"ev-caption"));
+    steps.append(row);
+  }
+  steps.append(evText("各阶段用时计入服务端操作。操作前间隔含脚本等待，不是用户思考时间。","ev-caption"));
+  return steps;
 }
 
 function evNative(root,data) {
@@ -214,7 +313,7 @@ function evNative(root,data) {
   root.append(evHero("03   /   WORKBENCH","从问题描述到新副本复验",
     "另选三仓六项任务，从浏览器提交问题，使用仓库自带测试。审批由脚本模拟，未进入的步骤保留为空。"),
     evStats([["全链完成",m.rehearsed+" / "+m.tasks],["交付覆盖",m.delivery_repos+" 仓"],
-      ["生成提案",m.proposed+" 题"],["重新提案",m.revised+" 题"]], !m.goal_met));
+      ["生成提案",m.proposed+" 题"],["发起纠错",m.revised+" 题"]], !m.goal_met));
   const list=evBox("ev-pane ev-native");
   for (const row of data.rows) {
     const stages=evBox("ev-steps");
@@ -223,8 +322,9 @@ function evNative(root,data) {
     const meta=evText("公开 "+row.public+" 项，独立 "+row.independent+" 项，其中父版失败 "+
       row.independent_failures+" 项。合计 "+evNum(row.tokens)+" token，模型用时 "+evDuration(row.ms)+"。");
     const more=evDisclosure(row.digest?"查看交付摘要":"查看停止原因",evText(row.issue,"ev-issue"),meta,
-      evText(row.requests+" 次请求，浏览器操作累计 "+row.seconds+" 秒。"+(row.revised?"首次测试失败后已重新提案。":"")),
+      evText(row.requests+" 次请求，浏览器操作累计 "+row.seconds+" 秒。"+(row.revised?"首次公开测试失败，获准纠错，编译未通过，未形成新提案。":"")),
       row.digest ? evNode("code","",row.digest) : evText("停止原因　"+evReason(row.reason)));
+    if (row.timeline) more.append(evStages(row.timeline));
     if (row.digest && !row.stages[6]) more.append(evText("已下载，尚未核对新副本。"));
     list.append(evBox("ev-case",title,stages,more));
   }
@@ -306,7 +406,7 @@ export function mountEvidence(target, data, initial = "challenge") {
     ["challenge","审批演练",() => evReview(content,data.challenge)],
     ["blind","独立盲测",() => evControlled(content,data.blind,true)],
     ["native","原生交付",() => evNative(content,data.native)],
-    ["development","开发集",() => evControlled(content,data.development,false)],
+    ["development","开发集",() => evControlled(content,data.development,false,data.timing)],
     ["practice","面试自练",() => evPractice(content,data.practice)]
   ].filter(([key])=>data[key]);
   let cleanup;

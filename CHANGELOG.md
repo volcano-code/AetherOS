@@ -8,6 +8,13 @@
 
 ## Unreleased
 
+### R4.26.0-rc1 offline replay candidate
+
+- Added execution feedback, alternative edit decisions, independent acceptance, annotated approvals and reversible delivery rehearsal for supported Python snapshots.
+- Added two rule-only options, a shared workbench scorecard and a portable rehearsal of an approved and a blocked candidate.
+- Published separate development, blind and native task records. Development reached 10/12. All three strategies scored 0/24 on fresh tasks, and 0/6 separate native tasks completed delivery. Coder and participant outcomes remain unmeasured.
+- Added [local instructions](docs/evidence/r4-26/local.md), [interview materials](docs/evidence/r4-26/INTERVIEW.md) and deterministic checks for the [candidate](releases/README.md).
+
 ### Local Qwen3 workbench
 
 - Add an opt-in, networkless CPU provider to the existing one-turn Hermes bridge. Preserve scripted replies as the default and pin each workbench to its original profile.

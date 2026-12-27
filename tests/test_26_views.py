@@ -68,6 +68,20 @@ class EvidenceViews(unittest.TestCase):
                         self.assertIn("已撤回并核对原版", text())
                         click("开发集")
                         self.assertIn("10 / 12", text())
+                        p.get_by_text("冷暖启动与提案耗时", exact=True).click()
+                        self.assertIn("全部 12 题", text())
+                        self.assertEqual(p.locator(".ev-time-row meter").count(), 3)
+                        click("有提案 10 题")
+                        click("含模型估算")
+                        self.assertIn("历史模型用时", text())
+                        self.assertEqual(
+                            p.locator(".ev-time-row meter").first.evaluate("e=>e.value"),
+                            data["timing"]["cold"]["review_estimated"]["p50"],
+                        )
+                        click("全部 12 题")
+                        click("实测回放")
+                        self.assertIn("E02", p.locator(".ev-timing").inner_text())
+                        p.get_by_text("冷暖启动与提案耗时", exact=True).click()
                         click("E07")
                         self.assertIn("受限编辑", text())
                         self.assertIn("B 未过", text())
@@ -84,9 +98,41 @@ class EvidenceViews(unittest.TestCase):
                         self.assertIn("0 / 24", text())
                         click("F09")
                         self.assertIn("非法参数", text())
+                        focus = p.get_by_label("按复盘条件筛选")
+                        self.assertEqual(focus.count(), 1)
+                        for key, n in [
+                            ("missed", 6),
+                            ("executed", 9),
+                            ("regression", 2),
+                            ("outside_search", 18),
+                            ("validator_refused", 4),
+                            ("accepted", 2),
+                        ]:
+                            focus.select_option(key)
+                            self.assertIn(f"当前 {n} / 24 题", text())
+                            self.assertIn("0 / 24", text())
+                            self.assertEqual(p.locator(".ev-tickets button").count(), n)
+                        self.assertIn("定位未命中", p.locator(".ev-detail").inner_text())
+                        click("F18")
+                        self.assertIn("参考修法可以表达", text())
+                        focus.select_option("validator_refused")
+                        click("F12")
+                        self.assertIn("涉及受保护的操作", text())
+                        p.get_by_label("按仓库筛选").select_option("click")
+                        self.assertIn("当前筛选下没有任务", text())
+                        self.assertEqual(p.locator(".ev-segments .current").count(), 0)
+                        p.get_by_label("按仓库筛选").select_option("")
+                        focus.select_option("")
+                        self.assertIn("当前 24 / 24 题", text())
                         click("原生交付")
                         self.assertIn("0 / 6", text())
                         self.assertEqual(p.locator(".ev-case").count(), 6)
+                        case = p.locator(".ev-case").nth(1)
+                        case.locator("summary").click()
+                        self.assertIn("发起纠错", text())
+                        self.assertIn("未形成新提案", case.inner_text())
+                        self.assertIn("11.751", case.inner_text())
+                        self.assertNotIn("已重新提案", text())
                         self.assertIn("未测", text())
                         click("面试自练")
                         self.assertIn("01:30", text())

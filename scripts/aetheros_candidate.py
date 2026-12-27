@@ -137,11 +137,35 @@ def check_archive(path, *, expected_files=None, expected_source=None):
     return dict(source=info["source"], **replay.recount(data))
 
 
+def media_checksums():
+    media = {
+        "demo": "DEMO.mp4",
+        "captions": "DEMO.zh.vtt",
+        "application": "APPLICATION.pdf",
+        "agent": "AGENT.pdf",
+    }
+    checksums = {}
+    for key, name in media.items():
+        path = BASE / name
+        require(path.is_file() and not path.is_symlink(), "missing regular file")
+        checksums[key + "_sha256"] = sha256(path.read_bytes()).hexdigest()
+    return checksums
+
+
 def build(folder):
     from aetheros.history.closeout import collect
 
     require(not git("status", "--porcelain"), "use a clean committed checkout")
     source = git("rev-parse", "HEAD")
+    path = folder / NAME
+    checksum = folder / (NAME + ".sha256")
+    receipt = folder / (NAME + ".json")
+    require(
+        not folder.is_symlink()
+        and all(not f.exists() and not f.is_symlink() for f in (path, checksum, receipt)),
+        "use a fresh output directory",
+    )
+    media = media_checksums()
     data = collect()
     replay.recount(data)
     files = assets(data)
@@ -149,9 +173,6 @@ def build(folder):
     replay.integrity(info, files)
     payload = dict(files, **{"manifest.json": encode(info)})
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / NAME
-    checksum = folder / (NAME + ".sha256")
-    require(not checksum.exists() and not checksum.is_symlink(), "use a fresh output directory")
     with ZipFile(path, "x", compression=ZIP_DEFLATED) as archive:
         for name, body in sorted(payload.items()):
             item = ZipInfo(name, (2026, 12, 27, 0, 0, 0))
@@ -162,6 +183,19 @@ def build(folder):
     digest = sha256(path.read_bytes()).hexdigest()
     with checksum.open("x", encoding="ascii", newline="\n") as output:
         output.write(f"{digest}  {NAME}\n")
+    with receipt.open("xb") as output:
+        output.write(
+            encode(
+                dict(
+                    source=source,
+                    version=replay.VERSION,
+                    archive=NAME,
+                    bytes=path.stat().st_size,
+                    sha256=digest,
+                    **media,
+                )
+            )
+        )
     return dict(sha256=digest, **result)
 
 

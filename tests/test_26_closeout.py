@@ -15,13 +15,15 @@ class Archived(TestCase):
 
         report = closeout.collect()
         self.assertEqual(
-            set(report), {"challenge", "development", "blind", "native", "trial", "practice"}
+            set(report),
+            {"challenge", "development", "blind", "native", "trial", "practice", "timing"},
         )
         totals = replay.recount(report)
         self.assertEqual(totals["blind"], "0/24")
         self.assertEqual(totals["development"], "10/12")
         self.assertEqual(totals["net_over_rules"], 0)
         self.assertEqual(totals["human_trial"], "pending")
+        self.assertEqual(totals["timed_replays"], 36)
         for key in (
             "public_examples",
             "Authorization",

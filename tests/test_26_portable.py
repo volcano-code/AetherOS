@@ -48,6 +48,41 @@ class Portable(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rc.replay.integrity(manifest, bad)
 
+    def test_build_emits_a_reproducible_archive_list_and_never_overwrites_a_prior_record(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from scripts import aetheros_candidate as rc
+        from scripts import aetheros_closeout as gate
+
+        files = {name: b"{}" for name in rc.replay.ASSETS}
+        with (
+            TemporaryDirectory() as directory,
+            patch.object(
+                rc, "git", side_effect=lambda action, *_: "" if action == "status" else "f" * 40
+            ),
+            patch("aetheros.history.closeout.collect", return_value={}),
+            patch.object(rc, "assets", return_value=files),
+            patch.object(rc.replay, "recount", return_value={}),
+        ):
+            root = Path(directory)
+            previous = root / (rc.NAME + ".json")
+            previous.write_bytes(b"saved")
+            with self.assertRaises(ValueError):
+                rc.build(root)
+            self.assertEqual(list(root.iterdir()), [previous])
+            self.assertEqual(previous.read_bytes(), b"saved")
+            result = rc.build(root / "first")
+            self.assertEqual(result["source"], "f" * 40)
+            self.assertEqual(gate.published({}, root / "first")["archive_sha256"], result["sha256"])
+            self.assertEqual(result, rc.build(root / "second"))
+            for suffix in ("", ".sha256", ".json"):
+                name = rc.NAME + suffix
+                self.assertEqual(
+                    (root / "first" / name).read_bytes(), (root / "second" / name).read_bytes()
+                )
+
     def test_archive_is_bound_to_checkout_even_when_inner_manifest_is_rebuilt(self):
         from io import BytesIO
         from unittest.mock import patch

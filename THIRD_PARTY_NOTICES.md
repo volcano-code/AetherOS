@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Historical repair studies and portable demonstration
+
+The R4 benchmark uses snapshots and excerpts from boltons, click, humanize, more-itertools, packaging and python-dotenv. See the [notices for each pinned revision](docs/evidence/r4-25/LICENSES.md) and the [humanize](docs/evidence/r4-23/deliveries/H1-LICENSE.txt) and [python-dotenv](docs/evidence/r4-23/deliveries/D1-LICENSE.txt) delivery samples. The [portable candidate](docs/evidence/r4-26/CREDITS.md) includes a humanize excerpt and its corresponding license. Model weights, local test dependencies and container images are excluded.
+
 ## NousResearch Hermes Agent
 
 AetherOS uses NousResearch Hermes Agent as a pinned Git submodule at vendor/hermes.

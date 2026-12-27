@@ -24,4 +24,4 @@ Python · Qwen3 8B · Ollama · BGE-M3 · AST · MCP · Docker
 
 [六仓盲测](https://github.com/volcano-code/AetherOS/tree/c458ba2204c1de30d9f609e128eb219ee233f5a1/docs/evidence/r4-25)只对模型隐藏参考修改与保留输入。C 组正确定位 18/24，执行模型编辑 12/56，涉及 9 题。F09 和 F21 的规则回退分别漏掉非法参数和分组边界。C、B 两组独立通过均为 0/24，未观察到净增。公开样例可以指导纠错，保留输入只在封存后判分。
 
-团队曾考虑替换生成模型。[本地就绪检查](https://github.com/volcano-code/AetherOS/tree/c458ba2204c1de30d9f609e128eb219ee233f5a1/docs/evidence/r4-24)未发现可用的编程专用权重。不能把缺测写成零分。当前更有把握的成果是让失败可复算，让审核者能判断系统在何处停下。
+[本地就绪检查](https://github.com/volcano-code/AetherOS/tree/c458ba2204c1de30d9f609e128eb219ee233f5a1/docs/evidence/r4-24)未发现可用的编程专用权重。不能把缺测写成零分。可以现场展示 F06 和 F18。两题的上游修改都能用现有编辑器表达。F06 的 Agent 选中了调用方，F18 定位正确却没有写出相符的修改。固定编辑能力后，两个失败分别提示需要改善定位和补丁生成。
