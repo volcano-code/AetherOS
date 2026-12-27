@@ -60,7 +60,7 @@ def verify(registry, job, modules):
         raise ApprovalError("stale_project_review", 409) from exc
 
 
-def revise(registry, jobs, body, candidate, models):
+def revise(registry, jobs, body, candidate, models, contract=None):
     ident = body["proposal"]
     if not re.fullmatch("[a-f0-9]{32}", ident):
         raise ApprovalError("invalid_project_request", 400)
@@ -79,9 +79,19 @@ def revise(registry, jobs, body, candidate, models):
     ):
         raise ApprovalError("stale_project_review", 409)
     modules = candidate(job)
-    verify(registry, job, modules)
     last = job["attempts"][-1]
-    before, after = last["before"], last["after"]
+    if job.get("contract"):
+        from . import acceptance
+
+        try:
+            entry = acceptance.inspect(contract(job), job, modules, "public")
+            require(entry["seal"] == last["native_receipt"], "not the same execution")
+            before, after = entry["before"], entry["after"]
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise ApprovalError("stale_project_review", 409) from exc
+    else:
+        verify(registry, job, modules)
+        before, after = last["before"], last["after"]
     if (
         native_tests.verdict(before, after) != "reference_failed"
         or last.get("error") != "test_failed"
@@ -118,6 +128,8 @@ def revise(registry, jobs, body, candidate, models):
             "public_examples",
         )
     }
+    if "contract" in job:
+        child["contract"] = job["contract"]
     child.update(
         parent=job["id"],
         parent_binding=job["binding"],

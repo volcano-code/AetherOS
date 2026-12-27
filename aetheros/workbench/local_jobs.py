@@ -10,10 +10,10 @@ from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, ca
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .vector_index import VectorIndex
-from . import recovery_agent, review_cycle
+from . import acceptance, recovery_agent, review_cycle
 
 STREAM = "workbench:local-repository:v1"
-RUNNING = {"generating", "testing"}
+RUNNING = {"generating", "testing", "accepting"}
 
 
 def fields(body, *keys):
@@ -30,6 +30,11 @@ def public(job):
         attempt.pop("proofs", None)
         attempt.pop("turn", None)
         attempt.pop("events", None)
+    for stage, check in result.get("checks", {}).items():
+        for key in ("before", "after"):
+            if key in check:
+                for field in ("nodes", "selected", "failed_indices", "failures", "kind", "missing"):
+                    check[key].pop(field, None)
     result.pop("feedback", None)
     result.pop("examples", None)
     result.pop("public_examples", None)
@@ -38,7 +43,7 @@ def public(job):
 
 
 class LocalJobs:
-    def __init__(self, queue, specs, *, test_dependencies=(), vector_cache=None):
+    def __init__(self, queue, specs, *, test_dependencies=(), vector_cache=None, contracts=()):
         self.queue = queue
         self.lock = Lock()
         self.active = None
@@ -52,6 +57,7 @@ class LocalJobs:
             raise ValueError("choose 1–8 distinct local repositories")
         self.native = native_snapshot.Registry(sources, self.repos.values(), test_dependencies)
         self.native_menu = self.native.describe()
+        self.contracts = acceptance.registry(sources, contracts, test_dependencies)
         self.vectors = VectorIndex(path=vector_cache)
         self.models = engine.models()
         self.profiles = auto_jobs.configured()
@@ -95,6 +101,7 @@ class LocalJobs:
                     break
             return dict(enabled=True, repositories=[r.describe() for r in self.repos.values()],
                         native=deepcopy(self.native_menu),
+                        contracts={k: c.summary() for k, c in self.contracts.items()},
                         resolution_policy=resolution.descriptor(),
                         recovery_policy=recovery_agent.descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
@@ -103,6 +110,19 @@ class LocalJobs:
                         guided_policy=linked_jobs.guided_agent.descriptor(),
                         preferred_policy=linked_jobs.PREFERRED_POLICY,
                         models=self.models, auto_models=self.auto_models, jobs=visible, busy=self.active is not None)
+
+    def _contract(self, job):
+        contract = self.contracts.get(job["repo"])
+        if (contract is None or job.get("contract") != contract.binding
+                or job.get("native_binding") != contract.binding):
+            raise ApprovalError("stale_project_review", 409)
+        return contract
+
+    def _approve(self, job, stage):
+        try:
+            acceptance.approve(self._contract(job), job, self._candidate(job), stage)
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise ApprovalError("stale_project_review", 409) from exc
 
     def _input(self, body):
         repo = self.repos.get(body["repo"])
@@ -134,7 +154,7 @@ class LocalJobs:
                 fields(body,"action","id","binding","proposal")
                 if jobs.get(body["id"],{}).get("repo") not in self.repos:
                     raise ApprovalError("stale_project_review",409)
-                parent,job=review_cycle.revise(self.native,jobs,body,self._candidate,self.auto_models)
+                parent,job=review_cycle.revise(self.native,jobs,body,self._candidate,self.auto_models, self._contract)
                 events.append(EventAppend(STREAM,"project.supersede",who.owner_id,parent))
             elif action == "reproduce":
                 fields(body, "action", "id", "binding", "repo", "reference", "suite")
@@ -176,11 +196,21 @@ class LocalJobs:
                             job.update(resolve=True,public_examples=body["examples"])
                         if action in ("resolve","recover"):
                             job["guided"] = True
-                            native_jobs.attach(self.native, job)
+                            if action=="recover" and repo.key in self.contracts:
+                                pin = self.contracts[repo.key].binding
+                                job.update(contract=pin, native_binding=pin, test_problem=None)
+                            else:
+                                native_jobs.attach(self.native, job)
                         if action in ("compact", "guided", "resolve","recover"):
                             job["expression"] = True
                         if action != "linked":
                             job[action] = True
+            elif action == "accept":
+                fields(body, "action", "id", "binding")
+                job = jobs.get(body["id"])
+                if not job or job.get("binding") != body["binding"] or job["status"] != "passed":
+                    raise ApprovalError("stale_project_review", 409)
+                self._approve(job, "independent")
             else:
                 fields(body, "action", "id", "binding")
                 job = jobs.get(body["id"])
@@ -191,10 +221,13 @@ class LocalJobs:
                     job["status"] = "denied"
                 elif action == "test" and job["status"] == "review" and (
                         job.get("resolve") or self.repos[job["repo"]].tests):
-                    if job.get("resolve"):
-                        native_jobs.approved_plan(self.native, job)
-                    self._candidate(job)
-                    job["status"] = "testing"
+                    if job.get("contract"):
+                        self._approve(job, "public")
+                    else:
+                        if job.get("resolve"):
+                            native_jobs.approved_plan(self.native, job)
+                        self._candidate(job)
+                        job["status"] = "testing"
                 elif (action == "correct" and not job.get("auto")
                       and job["status"] in {"failed", "invalid"} and job["round"] == 1):
                     last = job["attempts"][-1]
@@ -256,6 +289,10 @@ class LocalJobs:
     def _test(self, who, job, repo):
         last = job["attempts"][-1]
         module = self._candidate(job)
+        if job.get("contract"):
+            stage = "independent" if job["status"] == "accepting" else "public"
+            acceptance.perform(self._contract(job), job, module, stage, lambda: self._guard(who))
+            return
         if job.get("resolve"):
             native_jobs.test_candidate(self.native, job, module, lambda: self._guard(who))
             return
