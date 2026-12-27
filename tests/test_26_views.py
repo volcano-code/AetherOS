@@ -9,10 +9,10 @@ import unittest
 class EvidenceViews(unittest.TestCase):
     def test_full_rehearsal_and_queryable_matrix(self):
         from playwright.sync_api import sync_playwright
-        from aetheros.history import scorecard
+        from aetheros.history import closeout
 
         static = Path("aetheros/approvals/static")
-        data = dict(challenge=scorecard.challenge(), development=scorecard.development())
+        data = closeout.collect()
         with sync_playwright() as client:
             b = client.chromium.launch(
                 executable_path=os.environ["AETHEROS_TEST_CHROMIUM"],
@@ -75,6 +75,22 @@ class EvidenceViews(unittest.TestCase):
                         click("只看失败")
                         self.assertIn("E02", text())
                         self.assertNotIn("E07", p.locator(".ev-tickets").inner_text())
+                        click("只看失败")
+                        click("E11")
+                        self.assertIn("模型独胜", text())
+                        click("E09")
+                        self.assertIn("没有带来净增", text())
+                        click("独立盲测")
+                        self.assertIn("0 / 24", text())
+                        click("F09")
+                        self.assertIn("非法参数", text())
+                        click("原生交付")
+                        self.assertIn("0 / 6", text())
+                        self.assertEqual(p.locator(".ev-case").count(), 6)
+                        self.assertIn("未测", text())
+                        self.assertTrue(
+                            p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        )
                         self.assertFalse(errors)
                         p.close()
             finally:

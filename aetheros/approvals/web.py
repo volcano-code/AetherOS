@@ -32,6 +32,8 @@ _ASSETS = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
 _WORKBENCH_ASSETS = {
+    "/evidence.js": ("evidence.js", "text/javascript; charset=utf-8"),
+    "/evidence.css": ("evidence.css", "text/css; charset=utf-8"),
     "/projects.js": ("projects.js", "text/javascript; charset=utf-8"),
     "/projects.css": ("projects.css", "text/css; charset=utf-8"),
     "/": ("workbench.html", "text/html; charset=utf-8"),
@@ -284,6 +286,15 @@ class ApprovalWebApp:
                 "owner_id": principal.owner_id, "credential_id": principal.credential_id,
                 "expires_at": principal.expires_at.isoformat(),
             }
+        elif self.workflows is not None and path == "/api/projects/evidence":
+            if method != "GET":
+                raise ApprovalError("method_not_allowed", 405)
+            from aetheros.history.closeout import collect
+            try:
+                value = await asyncio.to_thread(collect)
+            except (ValueError, OSError, KeyError, TypeError, AttributeError, IndexError):
+                raise ApprovalError("evidence_unavailable", 503) from None
+            await asyncio.to_thread(self.inbox.credentials.guard, principal)
         elif self.workflows is not None and path == "/api/projects/benchmark" and method == "GET":
             from aetheros.history.eleven_recount import checked
             try:

@@ -34,10 +34,12 @@ const evLabel = {
   declined:"模型放弃受限编辑", duplicate_ast:"修改与前次等价", invalid_edit:"编辑被拒绝",
   wrong_result:"结果仍不符", static_reject:"静态校验拦截", public_fail:"公开检查失败",
   diagnosis:"定位与诊断", public_pass:"公开检查通过", incomplete:"执行不完整",
-  verified:"复验通过"
+  compile_error:"未通过编译检查", expected_guard:"条件保护不符合编辑要求",
+  unknown_attribute:"引用未知属性", new_call:"引入新调用", signature_mismatch:"参数与原函数不匹配",
+  verified:"独立验收通过"
 };
 const evReason = value => evLabel[value] || value || "未通过";
-const evStats = entries => evBox("ev-stats", ...entries.map(([k,v]) =>
+const evStats = (entries, missed=false) => evBox(missed?"ev-stats ev-shortfall":"ev-stats", ...entries.map(([k,v]) =>
   evBox("", evNode("span","",k), evStrong(v))));
 const evHero = (tag, title, sub) => evBox("ev-hero",evTag(tag),evNode("h2","",title),evText(sub));
 const evDisclosure = (name, ...children) => evNode("details","",evNode("summary","",name),...children);
@@ -107,6 +109,14 @@ function evReview(root, cases) {
   select(0);
 }
 
+const evNotes = {
+  E07:"规则通过了公开样例，但在保留输入上失败。模型利用执行反馈在受限选项中调整版本区间，保留从 14.5 开始的判断，去掉错误的上限。",
+  E09:"模型把非阻塞传输的判断收紧为关闭。两个规则组也通过了独立判题，这一题没有带来净增。",
+  E11:"模型在收集额外模型前，对正负输入共享的控制网络按首次出现顺序去重。两组规则均失败，这是开发集上的模型独胜。",
+  F09:"三组的规则候选通过了公开输入。对非法参数的处理发生回归，独立判题未通过。",
+  F21:"三组的规则候选通过了公开输入。保留输入发现尾组和计数错误，独立判题未通过。"
+};
+
 function evDetail(root, row) {
   const ok = row.wins[2];
   const source = row.source === "grammar" ? "规则回退" : row.constrained ? "模型 · 受限编辑" : "模型 · 表达式编辑";
@@ -122,6 +132,7 @@ function evDetail(root, row) {
   const status = ok ? "独立通过" : row.submitted ? "公开通过，独立未过" : "没有提交通过公开检查的补丁";
   const verdicts = row.wins.map((ok,i)=>"ABC"[i]+(ok?" 通过":" 未过")).join("　·　");
   root.replaceChildren(line, evText(verdicts, "ev-caption"), evText(row.issue,"ev-issue"),
+    ...(evNotes[row.id]?[evText(evNotes[row.id])]:[]),
     evText(row.public+" 条公开输入 · "+row.hidden+" 条保留输入","ev-caption"),
     trace, evStage(status, (row.recovered ? "执行失败后修正 · " : "") +
       evNum(row.tokens)+" token · 模型用时 "+evDuration(row.ms), ok));
@@ -131,11 +142,11 @@ function evControlled(root, data, blind) {
   const total = data.rows.length;
   const hero = evHero(blind ? "02   /   HOLDOUT" : "04   /   DEVELOPMENT",
     blind ? "在新缺陷上检验修复策略" : "追踪开发集上的纠错过程",
-    blind ? "固定分母的模型侧盲测。所有候选封存后统一判定，样本偏向小型 Python 函数。" :
+    blind ? "模型侧盲测覆盖六仓，候选封存后统一判定。C 组未达到 12 题目标，模型没有带来净增。样本偏向小型 Python 函数。" :
     "已公开并用于调优的开发题。此处只展示三组共同策略，成绩不计入盲测。");
   const numbers = evStats([["C 组独立通过",data.wins[2]+" / "+total],
     ["相对 B 组净增",evSigned(data.net)+" 题"],["模型纠错挽回",data.recovered+" 题"],
-    ["模型请求",evNum(data.requests)+" 次"]]);
+    ["模型请求",evNum(data.requests)+" 次"]],blind && (data.wins[2]<12 || data.net<=0));
   const diagram = evBox("ev-chart");
   ["A　词法与规则","B　混合检索与规则","C　混合检索与 Agent"].forEach((label,i)=>{
     const segments = evBox("ev-segments");
@@ -201,9 +212,9 @@ function evNative(root,data) {
   const m=data.metrics;
   const names=["复现","提案","测试","公开通过","独立通过","下载","复验"];
   root.append(evHero("03   /   WORKBENCH","从问题描述到新副本复验",
-    "6 项另外预留的任务，通过浏览器提交。只运行仓库自带测试，审批由脚本模拟。"),
+    "另选三仓六项任务，从浏览器提交问题，使用仓库自带测试。审批由脚本模拟，未进入的步骤保留为空。"),
     evStats([["全链完成",m.rehearsed+" / "+m.tasks],["交付覆盖",m.delivery_repos+" 仓"],
-      ["生成提案",m.proposed+" 题"],["重新提案",m.revised+" 题"]]));
+      ["生成提案",m.proposed+" 题"],["重新提案",m.revised+" 题"]], !m.goal_met));
   const list=evBox("ev-pane ev-native");
   for (const row of data.rows) {
     const stages=evBox("ev-steps");
@@ -212,7 +223,9 @@ function evNative(root,data) {
     const meta=evText("公开 "+row.public+" 项，独立 "+row.independent+" 项，其中父版失败 "+
       row.independent_failures+" 项。合计 "+evNum(row.tokens)+" token，模型用时 "+evDuration(row.ms)+"。");
     const more=evDisclosure(row.digest?"查看交付摘要":"查看停止原因",evText(row.issue,"ev-issue"),meta,
-      row.digest ? evNode("code","",row.digest) : evText(evReason(row.reason)));
+      evText(row.requests+" 次请求，浏览器操作累计 "+row.seconds+" 秒。"+(row.revised?"首次测试失败后已重新提案。":"")),
+      row.digest ? evNode("code","",row.digest) : evText("停止原因　"+evReason(row.reason)));
+    if (row.digest && !row.stages[6]) more.append(evText("已下载，尚未核对新副本。"));
     list.append(evBox("ev-case",title,stages,more));
   }
   root.append(list, evText("只有 N01 的保留测试另有一项可复现原缺陷，其余五项的保留测试用于检测回归。","ev-caption"));

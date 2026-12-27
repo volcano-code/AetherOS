@@ -312,7 +312,11 @@
         const [data, view] = await Promise.all([api("projects"), import("/projects.js")]);
         if (identity !== session || !loading.isConnected) return;
         return view.render(root, data, {el, fold, diff, errorMessage,
-          request: body => api("projects", body), benchmark: () => api("projects/benchmark")});
+          request: body => api("projects", body), benchmark: () => api("projects/benchmark"),
+          evidence: async () => {
+            const [report, component] = await Promise.all([api("projects/evidence"), import("/evidence.js")]);
+            return target => component.mountEvidence(target, report, "blind");
+          }});
       }
       const [data, view] = await Promise.all([api("repair-runs"), import("/repair-runs.js")]);
       if (identity !== session || !loading.isConnected) return;
