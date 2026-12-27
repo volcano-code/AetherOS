@@ -80,7 +80,7 @@ def load(path):
     return parse_protocol_json(path.read_bytes())
 
 
-def _identify(spec, dependencies, doc, expected):
+def check_digest(doc, expected):
     require(
         type(expected) is str
         and native.SHA.fullmatch(expected)
@@ -95,6 +95,11 @@ def _identify(spec, dependencies, doc, expected):
         and set(item["job"]) == set(RECEIPT_FIELDS),
         "wrong package",
     )
+    return item
+
+
+def _identify(spec, dependencies, doc, expected):
+    item = check_digest(doc, expected)
     description = item["contract"]["plan"]
     require(
         "::" in spec and spec.rpartition("::")[2] == description["parent_revision"],

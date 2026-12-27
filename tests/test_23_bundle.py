@@ -150,3 +150,38 @@ class Bundle(TestCase):
             self.assertEqual(cli.main(cmd), 1)
             self.assertEqual(output.read_bytes(), data)
             self.assertEqual(worker.call_count, 4)
+
+    def test_offline_audit_binds_both_approval_scopes_and_the_fresh_native_runs(self):
+        self.delivery()
+        from aetheros.workbench import delivery_bundle as bundle
+        from aetheros.workbench import delivery_receipts as audit
+
+        with patch.object(part, "run", side_effect=self.run_check):
+            replay = bundle.rehearse(self.spec, (), self.doc, self.doc["digest"])
+        expected = self.doc["digest"]
+        with patch.object(part, "run") as worker:
+            meta = audit.audit(self.doc, replay, expected)
+            self.assertTrue(meta["rehearsed"])
+            self.assertEqual(meta["public"], 2)
+            self.assertEqual(meta["independent"], 2)
+            self.assertEqual(meta["origin"], "model")
+            self.assertFalse(worker.called)
+        for change in (
+            lambda d, t: t.update(original="0" * 64, restored="0" * 64),
+            lambda d, t: t.update(changed=[]),
+            lambda d, t: t["runs"]["public"]["after"].update(
+                run=t["runs"]["public"]["before"]["run"]
+            ),
+            lambda d, t: t["runs"]["independent"]["after"].update(failed=1),
+            lambda d, t: d["job"]["checks"]["public"].update(at="changed"),
+            lambda d, t: d["job"]["checks"]["independent"].update(seal="3" * 64),
+            lambda d, t: d["files"]["stock.py"].update(after="4" * 64),
+            lambda d, t: d["job"].update(repo="2" * 64),
+            lambda d, t: d["proposal"].update(origin="ignored"),
+            lambda d, t: d["contract"]["parent"].update(skipped=1),
+        ):
+            data, test = deepcopy((self.doc, replay))
+            change(data["package"], test)
+            pin = test["digest"] = data["digest"] = fingerprint(data["package"])
+            with self.assertRaises(ValueError):
+                audit.audit(data, test, pin)

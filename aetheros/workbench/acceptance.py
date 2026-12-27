@@ -136,16 +136,22 @@ def _scope(contract, job, modules, stage):
         first = inspect(contract, job, modules, "public")
         require(first["verdict"] == "passed", "no passing public check")
         previous = first["seal"]
+    return scope_digest(
+        job, contract.binding, hashes(modules), stage, contract.indices(stage), previous
+    )
+
+
+def scope_digest(job, binding, changed, stage, indices, previous):
     return fingerprint(
         [
             VERSION,
             job["id"],
             job["binding"],
-            contract.binding,
+            binding,
             job["revision"],
-            hashes(modules),
+            changed,
             stage,
-            contract.indices(stage),
+            indices,
             previous,
         ]
     )

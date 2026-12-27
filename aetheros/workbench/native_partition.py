@@ -164,6 +164,10 @@ def bind_run(plan, sources, keep, summary, run_id, duration):
 
 
 def verify_run(plan, sources, keep, row):
+    verify_receipt(plan, fingerprint(hashes(sources)), keep, row)
+
+
+def verify_receipt(plan, source, keep, row):
     require(
         row["status"] == "completed"
         and row["cleaned"] is True
@@ -173,7 +177,8 @@ def verify_run(plan, sources, keep, row):
         and str(UUID(row["run"])) == row["run"]
         and row["backend"] == backend().digest
         and row["image"] == tests.PYTEST_IMAGE
-        and row["source"] == fingerprint(hashes(sources))
+        and SHA.fullmatch(source)
+        and row["source"] == source
         and row["environment"] == environment(plan, keep),
         "wrong native execution",
     )

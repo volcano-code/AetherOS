@@ -33,6 +33,14 @@ def prepare(args):
     )
 
 
+def audit(args):
+    from aetheros.workbench import delivery_receipts
+
+    return delivery_receipts.audit(
+        delivery_bundle.load(args.bundle), delivery_bundle.load(args.receipt), args.expected
+    )
+
+
 def rehearse(args):
     require(
         not args.output.exists() and not args.output.is_symlink() and args.output.parent.is_dir(),
@@ -71,6 +79,13 @@ def main(argv=None):
     )
     trial.add_argument("--output", type=Path, required=True)
     trial.set_defaults(action=rehearse)
+    receipt = commands.add_parser(
+        "audit", help="Check archived records without Docker, Git snapshots or a model"
+    )
+    receipt.add_argument("--bundle", type=Path, required=True)
+    receipt.add_argument("--receipt", type=Path, required=True)
+    receipt.add_argument("--expected", required=True)
+    receipt.set_defaults(action=audit)
     args = parser.parse_args(argv)
     try:
         result = args.action(args)
