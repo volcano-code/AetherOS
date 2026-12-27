@@ -1,0 +1,1372 @@
+{
+  "package": {
+    "version": "r4-23.delivery.v1",
+    "contract": {
+      "parent": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 45,
+        "collection": "76aa0ee24a796b3c0a409c31819d94ccbb6e1d8694be5a0dce1c1d50132fdc1e",
+        "duration_ms": 4299,
+        "environment": "384c9d2b2a581d841f9a3d962ead9ccaa1cd86138ff2316632bff84cd0ce3aa4",
+        "exited": true,
+        "failed": 1,
+        "failed_indices": [
+          14
+        ],
+        "failures": [
+          "tests/test_cli.py::test_get_empty_string_value"
+        ],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "AssertionError",
+        "nodes": [
+          {
+            "digest": "97be2166cf83d5641574e364bcb35b1c4fd0edc19b8ae840363218d17e88827b",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "67638fd20f4bd5b7654562751d70258ccc1d89dfbb4a28a68e47f0b5994cdb92",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "f56b2eaff4344a34cb6ec333561812d91748054dd9966195df558dfdd5ab9e73",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "288c26462b8db5f77a47bac7811f6c40fc4750c971a765fb647bab51c5eea284",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "2d079cd8c693198f9d2906f61446fb2b7ce4e80ea78ccaa0b5c5f5a0c563f7f9",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "3296f1b50506b3c7964ffd3bbff4b30fc6919853107f03acaa7b2bc7e3ebaca4",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "1ddbed26808532b5f04ebeb02faee5688dfbfedd04a368a5af432033076895fe",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "0d0a5fe88e9022c5ebd1acff927c7d7dc66e3e1ae103a15e9145a4ac23c28a6a",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "6c2e4f2b2b74ff0e9883c5141e8e8781a229d746c14033a2c2e37942e282f9af",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "4b8cd53575a06501e7239e77fac3ddb732f4af3a0215bf89d489f252b87c425b",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "36572581b73d8912720ddfac70432e88f2a93d0c17990628632ce62803e005f6",
+            "name": "tests/test_cli.py::test_list_non_existent_file",
+            "sub": []
+          },
+          {
+            "digest": "869d8dbb5debf8bf97d866bfef30d101c4f667fdaa8c826c1d2c983bde0cff6e",
+            "name": "tests/test_cli.py::test_list_not_a_file",
+            "sub": []
+          },
+          {
+            "digest": "4f26505fdf1e1a58097cd5f885ae6dd493f6d9bd1d290a1a0849f9f88c664e06",
+            "name": "tests/test_cli.py::test_list_no_file",
+            "sub": []
+          },
+          {
+            "digest": "f3832d86449e47a4c93b212993aaba6dea8737d120d83afbf27f1b2a7b53ca22",
+            "name": "tests/test_cli.py::test_get_existing_value",
+            "sub": []
+          },
+          {
+            "digest": "23c99db1b1e992c2830534fdefa4d464c49c873ffc5d7fafb14bd65448ca70e3",
+            "name": "tests/test_cli.py::test_get_empty_string_value",
+            "sub": []
+          },
+          {
+            "digest": "0aab58ccd98325dd6d60080464291c4169e910fffdb8ecc78cfee42c88252aa1",
+            "name": "tests/test_cli.py::test_get_value_without_equals",
+            "sub": []
+          },
+          {
+            "digest": "ce7376ddb39d9ff533050e700622d79540d91f823b76a1686963c76bfb99009a",
+            "name": "tests/test_cli.py::test_get_non_existent_value",
+            "sub": []
+          },
+          {
+            "digest": "726aaf94dcb5bfb779e453ee0b667542934d3bb08e9e6f8fc5b000ed4613748c",
+            "name": "tests/test_cli.py::test_get_non_existent_file",
+            "sub": []
+          },
+          {
+            "digest": "3d645c47a387dd1a3dba4d27b8d959d61efe86bf3b2a002b1d85bd5c501ef574",
+            "name": "tests/test_cli.py::test_get_not_a_file",
+            "sub": []
+          },
+          {
+            "digest": "f5835d335e00e1f1f2cd812938d956424f642ae11e2cd21db00b1d6644e76428",
+            "name": "tests/test_cli.py::test_unset_existing_value",
+            "sub": []
+          },
+          {
+            "digest": "5d0659ee3430dd8f08815ad631a2f3e758bb99cf71882105ef3c35cbe7fa28d2",
+            "name": "tests/test_cli.py::test_unset_non_existent_value",
+            "sub": []
+          },
+          {
+            "digest": "65a1715df059fee076a7de51c2bd47831bf118afea212194574d884691a3cb9c",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "1f04685ebef87b08b6507dafaab0508bcfcb9ec3d02055dd044171bec74e58dd",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "9d32648cefa3bd30616e86cef842e1dc635bcb3b256ecde98921819a9fc18554",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "bcbee9a6a103e239ccd80ad2987864a1e89569393016aade3ab3c0008112fecd",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "6e469e7751a8f567235939fba9f6db130abc094fbe525f26b43094529cf9d22f",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "7c563e95c1154bba411b5c9782de28adf983380a62c81d513519ddbddf26f685",
+            "name": "tests/test_cli.py::test_set_export",
+            "sub": []
+          },
+          {
+            "digest": "6f263697d71288b4344239974827161a304805eefbaf4249fe43fc0c4f9deb7b",
+            "name": "tests/test_cli.py::test_set_export",
+            "sub": []
+          },
+          {
+            "digest": "71d38690f4714aac820b584e5b2315c61bf5b478d78856cc543b30af57f7c9b9",
+            "name": "tests/test_cli.py::test_set_non_existent_file",
+            "sub": []
+          },
+          {
+            "digest": "54df304cc841c3b52ddd5edb9143974e6d6d021e38ba3410b0b6e379c6d63622",
+            "name": "tests/test_cli.py::test_set_no_file",
+            "sub": []
+          },
+          {
+            "digest": "2fe97292c395139061f87c7622a2114b6c4b9875db4f409da616360e09c742ca",
+            "name": "tests/test_cli.py::test_get_default_path",
+            "sub": []
+          },
+          {
+            "digest": "6ee5361ed13085568b89b27eda0fa91dc08b285244c574bd1b9d6bb872da4969",
+            "name": "tests/test_cli.py::test_run",
+            "sub": []
+          },
+          {
+            "digest": "630489a64dd7a2657372545a1d161738d7b3d2b0c0374965954abe8e0c6ec881",
+            "name": "tests/test_cli.py::test_run_with_existing_variable",
+            "sub": []
+          },
+          {
+            "digest": "7c4e3307c687f9a91c68fc9d11e4fb3737adf46c2522b4f5fd0fe484fb8067fa",
+            "name": "tests/test_cli.py::test_run_with_existing_variable_not_overridden",
+            "sub": []
+          },
+          {
+            "digest": "9f84537247af56083222cc9b009c44be338940fcbd6fd7abad41f9436ecb35ee",
+            "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+            "sub": []
+          },
+          {
+            "digest": "4baf0fd9fd87c32881a9f69cd07a4a16b585ed014186fb22021ef313f7126f0a",
+            "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+            "sub": []
+          },
+          {
+            "digest": "06aaf8f060cca30b965d285d8c14fc4c9853f4b936d61ea119e344a364e0a248",
+            "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+            "sub": []
+          },
+          {
+            "digest": "90bd789ad7fc994e7e3d17e893dfa8ddd0fb23d16f6e825d8440989674a2549d",
+            "name": "tests/test_cli.py::test_run_with_none_value",
+            "sub": []
+          },
+          {
+            "digest": "e1c6248547c1f27b16793757e6935f62f9ac00f4585cda65b6e58b2c72424db7",
+            "name": "tests/test_cli.py::test_run_with_other_env",
+            "sub": []
+          },
+          {
+            "digest": "d86e9a62bb70559df4733ee35e59899b219f3c00586204fac07f25a5ffce2570",
+            "name": "tests/test_cli.py::test_run_without_cmd",
+            "sub": []
+          },
+          {
+            "digest": "6ecc7415d89865c83e35325ec6f44d1aa96c438655981c2e2741e943465b7765",
+            "name": "tests/test_cli.py::test_run_with_invalid_cmd",
+            "sub": []
+          },
+          {
+            "digest": "359a0066318108701efa950692ab906ae038ddf5224da05036fe276252874274",
+            "name": "tests/test_cli.py::test_run_with_env_missing_and_invalid_cmd",
+            "sub": []
+          },
+          {
+            "digest": "85460a7eecd970745acbb1ee4ec8c2b0a8fd41200c095bde6173d58ce0ebe070",
+            "name": "tests/test_cli.py::test_run_with_version",
+            "sub": []
+          },
+          {
+            "digest": "bc12dc9ac91802fec96ef9fe4d88203bc528743a0c663c8e22e8ce180d6be9ef",
+            "name": "tests/test_cli.py::test_run_with_command_flags",
+            "sub": []
+          },
+          {
+            "digest": "e160ad17dadbddab1d63f741cd2aadb66225d3bcd3b655b8d08eb7e7e233e1aa",
+            "name": "tests/test_cli.py::test_run_with_dotenv_and_command_flags",
+            "sub": []
+          }
+        ],
+        "outcomes": "5fcc07436fbee392b54b4e9b67f830bc23911f8cdb85bce973f68654b8d985f1",
+        "pytest": "9.2.0",
+        "run": "4cc66b11-5629-41bb-94cb-676e731206d5",
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "skipped": 0,
+        "source": "87c9a30cc66c831294c8d1c545c26cedd583c9c974ca3f388d02ae4ab351b614",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "ea864fc14a57f7606d36b4a981435e9993dff3971ebc2b8d7afbc0213a4c8603",
+        "total": 45
+      },
+      "plan": {
+        "catalogs": 0,
+        "comparison": "801e9662069dea89f9bad9dfae5a585bb09bf423560f78adffa547bd539a1536",
+        "config": [
+          "pyproject.toml",
+          "tox.ini"
+        ],
+        "dependencies": [
+          {
+            "compiler": null,
+            "packages": [
+              "IPython",
+              "asttokens",
+              "decorator",
+              "executing",
+              "jedi",
+              "matplotlib_inline",
+              "parso",
+              "pexpect",
+              "prompt_toolkit",
+              "ptyprocess",
+              "pure_eval",
+              "pygments",
+              "stack_data",
+              "traitlets",
+              "typing_extensions",
+              "wcwidth"
+            ],
+            "releases": {
+              "asttokens-3.0.0": "b00be1fbeb7f968bbe98d560786a7ef53700a2e3875c6e66cd7cb7126a6bb8b8",
+              "decorator-5.1.1": "1683c7bf59595992d349a2ec8f44c0b79dda3f3d8025182985606f4dfdf908d0",
+              "executing-2.2.1": "730c7f2eefa2fd2ef71b81e1f6a801d3ed83e17efed1ee393750602b7fe03e1b",
+              "ipython-8.30.0": "42d12513d63b7c4edb6f6bea1161e554aa5bf36285189e3fc609cf357a2a4946",
+              "jedi-0.19.2": "8bd48065a113a189abb782083abc1be375b4aef3b3bf1690acbe6e4743ba6663",
+              "matplotlib_inline-0.1.6": "caec7d2c397105f111fba085140c0e8d6575bc824bb87d1d621fbe1450151e34",
+              "parso-0.8.4": "056a57b36d927ed2a3e0d532a7e6505af832b4c992c219af057fadbfc724f12e",
+              "pexpect-4.8.0": "3847c5cf08ffb27d27ecdd7aab3bab4ca7fff2e3cc8d2a03ae16a12cdb8920c1",
+              "prompt_toolkit-3.0.43": "889e3fff0fe3871de25914d64fa2b0e987cbe4b12e8d5fb6c127bc3a993975e2",
+              "ptyprocess-0.7.0": "2a85bc0eac811a755189a63f8db69772fd76b3bbd8df1ca4a9b8b76d6f4c908e",
+              "pure_eval-0.2.2": "b38414a31a92020078bf5ae5df7231d05280a468a2a0d8406935d3f1197a451c",
+              "pygments-2.19.1": "8aa05bbc0aced1030ef4b121c3f968de643d022e923f62d28a13a69967acd2a2",
+              "stack_data-0.2.0": "b73c75c038dd784cc269f045765adc0bd5de15a9bda09d6a23fac8a5de58356b",
+              "traitlets-5.14.3": "6d7da999cdd480097fc4f3f78bc8d4d49c290d9278dbe6d45117040a094d03f3",
+              "typing_extensions-4.15.0": "bc33f38d8815a517c92b52d412a5a06e1957f4e57fbb4a6fff89295bac427629",
+              "wcwidth-0.2.5": "7f4b7e91b67f8095dff9493f33520ba938b68606783aa37dc45ca3d3fbe9ba87"
+            },
+            "revision": "dd32648caf3a2e577f57499623d166d70b1b5ee35a8f75d2d24b2524842906d1"
+          },
+          {
+            "packages": [
+              "click"
+            ],
+            "revision": "60cad4ad6583bf885c62d6f4597f3555d1ee1a0f"
+          }
+        ],
+        "dependency_digest": "49b9a29e63660528b86cbdd466cf8f0f7e0b59f58ca49d044603f9263554ff46",
+        "entries": {
+          "dotenv": "dotenv.__main__:cli"
+        },
+        "fixtures": 0,
+        "generated": [],
+        "original": "87c9a30cc66c831294c8d1c545c26cedd583c9c974ca3f388d02ae4ab351b614",
+        "parent_revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91",
+        "reference": "a6d7e70c80be3788a5ffab09862483848eb0b46e62c4045636aa10a43f0f1804",
+        "repo": "59c291fe1f67854759e23cb92fb30bc6cc974cc9baa4d7b54e8453bd9f91d17a",
+        "revision": "f215c0274dc4c310e5ca5feb4c6bddade25ece21",
+        "suite": "tests/test_cli.py",
+        "tests": "649637540bed9ca490cca600b383dea072d3a4d3de9c900b12079d465e220b8f"
+      },
+      "public": [
+        14
+      ],
+      "reference": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 45,
+        "collection": "76aa0ee24a796b3c0a409c31819d94ccbb6e1d8694be5a0dce1c1d50132fdc1e",
+        "duration_ms": 4341,
+        "environment": "384c9d2b2a581d841f9a3d962ead9ccaa1cd86138ff2316632bff84cd0ce3aa4",
+        "exited": true,
+        "failed": 0,
+        "failed_indices": [],
+        "failures": [],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "",
+        "nodes": [
+          {
+            "digest": "97be2166cf83d5641574e364bcb35b1c4fd0edc19b8ae840363218d17e88827b",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "67638fd20f4bd5b7654562751d70258ccc1d89dfbb4a28a68e47f0b5994cdb92",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "f56b2eaff4344a34cb6ec333561812d91748054dd9966195df558dfdd5ab9e73",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "288c26462b8db5f77a47bac7811f6c40fc4750c971a765fb647bab51c5eea284",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "2d079cd8c693198f9d2906f61446fb2b7ce4e80ea78ccaa0b5c5f5a0c563f7f9",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "3296f1b50506b3c7964ffd3bbff4b30fc6919853107f03acaa7b2bc7e3ebaca4",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "1ddbed26808532b5f04ebeb02faee5688dfbfedd04a368a5af432033076895fe",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "0d0a5fe88e9022c5ebd1acff927c7d7dc66e3e1ae103a15e9145a4ac23c28a6a",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "6c2e4f2b2b74ff0e9883c5141e8e8781a229d746c14033a2c2e37942e282f9af",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "4b8cd53575a06501e7239e77fac3ddb732f4af3a0215bf89d489f252b87c425b",
+            "name": "tests/test_cli.py::test_list",
+            "sub": []
+          },
+          {
+            "digest": "36572581b73d8912720ddfac70432e88f2a93d0c17990628632ce62803e005f6",
+            "name": "tests/test_cli.py::test_list_non_existent_file",
+            "sub": []
+          },
+          {
+            "digest": "869d8dbb5debf8bf97d866bfef30d101c4f667fdaa8c826c1d2c983bde0cff6e",
+            "name": "tests/test_cli.py::test_list_not_a_file",
+            "sub": []
+          },
+          {
+            "digest": "4f26505fdf1e1a58097cd5f885ae6dd493f6d9bd1d290a1a0849f9f88c664e06",
+            "name": "tests/test_cli.py::test_list_no_file",
+            "sub": []
+          },
+          {
+            "digest": "f3832d86449e47a4c93b212993aaba6dea8737d120d83afbf27f1b2a7b53ca22",
+            "name": "tests/test_cli.py::test_get_existing_value",
+            "sub": []
+          },
+          {
+            "digest": "23c99db1b1e992c2830534fdefa4d464c49c873ffc5d7fafb14bd65448ca70e3",
+            "name": "tests/test_cli.py::test_get_empty_string_value",
+            "sub": []
+          },
+          {
+            "digest": "0aab58ccd98325dd6d60080464291c4169e910fffdb8ecc78cfee42c88252aa1",
+            "name": "tests/test_cli.py::test_get_value_without_equals",
+            "sub": []
+          },
+          {
+            "digest": "ce7376ddb39d9ff533050e700622d79540d91f823b76a1686963c76bfb99009a",
+            "name": "tests/test_cli.py::test_get_non_existent_value",
+            "sub": []
+          },
+          {
+            "digest": "726aaf94dcb5bfb779e453ee0b667542934d3bb08e9e6f8fc5b000ed4613748c",
+            "name": "tests/test_cli.py::test_get_non_existent_file",
+            "sub": []
+          },
+          {
+            "digest": "3d645c47a387dd1a3dba4d27b8d959d61efe86bf3b2a002b1d85bd5c501ef574",
+            "name": "tests/test_cli.py::test_get_not_a_file",
+            "sub": []
+          },
+          {
+            "digest": "f5835d335e00e1f1f2cd812938d956424f642ae11e2cd21db00b1d6644e76428",
+            "name": "tests/test_cli.py::test_unset_existing_value",
+            "sub": []
+          },
+          {
+            "digest": "5d0659ee3430dd8f08815ad631a2f3e758bb99cf71882105ef3c35cbe7fa28d2",
+            "name": "tests/test_cli.py::test_unset_non_existent_value",
+            "sub": []
+          },
+          {
+            "digest": "65a1715df059fee076a7de51c2bd47831bf118afea212194574d884691a3cb9c",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "1f04685ebef87b08b6507dafaab0508bcfcb9ec3d02055dd044171bec74e58dd",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "9d32648cefa3bd30616e86cef842e1dc635bcb3b256ecde98921819a9fc18554",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "bcbee9a6a103e239ccd80ad2987864a1e89569393016aade3ab3c0008112fecd",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "6e469e7751a8f567235939fba9f6db130abc094fbe525f26b43094529cf9d22f",
+            "name": "tests/test_cli.py::test_set_quote_options",
+            "sub": []
+          },
+          {
+            "digest": "7c563e95c1154bba411b5c9782de28adf983380a62c81d513519ddbddf26f685",
+            "name": "tests/test_cli.py::test_set_export",
+            "sub": []
+          },
+          {
+            "digest": "6f263697d71288b4344239974827161a304805eefbaf4249fe43fc0c4f9deb7b",
+            "name": "tests/test_cli.py::test_set_export",
+            "sub": []
+          },
+          {
+            "digest": "71d38690f4714aac820b584e5b2315c61bf5b478d78856cc543b30af57f7c9b9",
+            "name": "tests/test_cli.py::test_set_non_existent_file",
+            "sub": []
+          },
+          {
+            "digest": "54df304cc841c3b52ddd5edb9143974e6d6d021e38ba3410b0b6e379c6d63622",
+            "name": "tests/test_cli.py::test_set_no_file",
+            "sub": []
+          },
+          {
+            "digest": "2fe97292c395139061f87c7622a2114b6c4b9875db4f409da616360e09c742ca",
+            "name": "tests/test_cli.py::test_get_default_path",
+            "sub": []
+          },
+          {
+            "digest": "6ee5361ed13085568b89b27eda0fa91dc08b285244c574bd1b9d6bb872da4969",
+            "name": "tests/test_cli.py::test_run",
+            "sub": []
+          },
+          {
+            "digest": "630489a64dd7a2657372545a1d161738d7b3d2b0c0374965954abe8e0c6ec881",
+            "name": "tests/test_cli.py::test_run_with_existing_variable",
+            "sub": []
+          },
+          {
+            "digest": "7c4e3307c687f9a91c68fc9d11e4fb3737adf46c2522b4f5fd0fe484fb8067fa",
+            "name": "tests/test_cli.py::test_run_with_existing_variable_not_overridden",
+            "sub": []
+          },
+          {
+            "digest": "9f84537247af56083222cc9b009c44be338940fcbd6fd7abad41f9436ecb35ee",
+            "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+            "sub": []
+          },
+          {
+            "digest": "4baf0fd9fd87c32881a9f69cd07a4a16b585ed014186fb22021ef313f7126f0a",
+            "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+            "sub": []
+          },
+          {
+            "digest": "06aaf8f060cca30b965d285d8c14fc4c9853f4b936d61ea119e344a364e0a248",
+            "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+            "sub": []
+          },
+          {
+            "digest": "90bd789ad7fc994e7e3d17e893dfa8ddd0fb23d16f6e825d8440989674a2549d",
+            "name": "tests/test_cli.py::test_run_with_none_value",
+            "sub": []
+          },
+          {
+            "digest": "e1c6248547c1f27b16793757e6935f62f9ac00f4585cda65b6e58b2c72424db7",
+            "name": "tests/test_cli.py::test_run_with_other_env",
+            "sub": []
+          },
+          {
+            "digest": "d86e9a62bb70559df4733ee35e59899b219f3c00586204fac07f25a5ffce2570",
+            "name": "tests/test_cli.py::test_run_without_cmd",
+            "sub": []
+          },
+          {
+            "digest": "6ecc7415d89865c83e35325ec6f44d1aa96c438655981c2e2741e943465b7765",
+            "name": "tests/test_cli.py::test_run_with_invalid_cmd",
+            "sub": []
+          },
+          {
+            "digest": "359a0066318108701efa950692ab906ae038ddf5224da05036fe276252874274",
+            "name": "tests/test_cli.py::test_run_with_env_missing_and_invalid_cmd",
+            "sub": []
+          },
+          {
+            "digest": "85460a7eecd970745acbb1ee4ec8c2b0a8fd41200c095bde6173d58ce0ebe070",
+            "name": "tests/test_cli.py::test_run_with_version",
+            "sub": []
+          },
+          {
+            "digest": "bc12dc9ac91802fec96ef9fe4d88203bc528743a0c663c8e22e8ce180d6be9ef",
+            "name": "tests/test_cli.py::test_run_with_command_flags",
+            "sub": []
+          },
+          {
+            "digest": "e160ad17dadbddab1d63f741cd2aadb66225d3bcd3b655b8d08eb7e7e233e1aa",
+            "name": "tests/test_cli.py::test_run_with_dotenv_and_command_flags",
+            "sub": []
+          }
+        ],
+        "outcomes": "9bfbc264e02432e8f8d1eefbc6d28a84ba431bc09102a99fc6888c612417bd38",
+        "pytest": "9.2.0",
+        "run": "1c699777-bd0a-4ed6-aa70-c73f779fdee1",
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "skipped": 0,
+        "source": "801e9662069dea89f9bad9dfae5a585bb09bf423560f78adffa547bd539a1536",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "ea864fc14a57f7606d36b4a981435e9993dff3971ebc2b8d7afbc0213a4c8603",
+        "total": 45
+      },
+      "version": "r4-23.1"
+    },
+    "patch": "--- a/src/dotenv/cli.py\n+++ b/src/dotenv/cli.py\n@@ -142,7 +142,7 @@\n         values = dotenv_values(stream=stream)\n \n     stored_value = values.get(key)\n-    if stored_value:\n+    if stored_value is not None:\n         click.echo(stored_value)\n     else:\n         sys.exit(1)\n",
+    "acceptance": "8f36e041cb44b348143929b06e337ab5d1f606b74b60ab692f7248dc1a748f30",
+    "files": {
+      "src/dotenv/cli.py": {
+        "before": "ac883ae320efdb9aabcf417e387912ced6544128fc236ad28de109b37c38ee66",
+        "after": "234b875c60806282adc00f76193747677b784e7324bf4e6142c47d14c6b845dc"
+      }
+    },
+    "proposal": {
+      "policy": "R4-23.5",
+      "origin": "model",
+      "round": 1,
+      "parent": null,
+      "prior_failure": null,
+      "model": "q8",
+      "receipt": "6ee187790b22af387a10d431196e185a328e26aab3f09f2e06029c043db24bb4",
+      "tokens": 1493,
+      "elapsed_ms": 40004
+    },
+    "job": {
+      "id": "c6739e12a176451cb86874e12fdca4c5",
+      "repo": "59c291fe1f67854759e23cb92fb30bc6cc974cc9baa4d7b54e8453bd9f91d17a",
+      "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91",
+      "status": "verified",
+      "binding": "9be5c918e3e765dafc117e63f8da97c24933b0073985d86135b3254e6b96f9c5",
+      "contract": "cfd4164002ceca5fb2825d416b870c8c0898006649b8fb013f6a474fa8ce23a5",
+      "checks": {
+        "independent": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 45,
+            "collection": "76aa0ee24a796b3c0a409c31819d94ccbb6e1d8694be5a0dce1c1d50132fdc1e",
+            "duration_ms": 3684,
+            "environment": "9f599b0ff64580a918499b9a162eab05bd18cf90913f3d47b57daca4decbb406",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "97be2166cf83d5641574e364bcb35b1c4fd0edc19b8ae840363218d17e88827b",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "67638fd20f4bd5b7654562751d70258ccc1d89dfbb4a28a68e47f0b5994cdb92",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "f56b2eaff4344a34cb6ec333561812d91748054dd9966195df558dfdd5ab9e73",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "288c26462b8db5f77a47bac7811f6c40fc4750c971a765fb647bab51c5eea284",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "2d079cd8c693198f9d2906f61446fb2b7ce4e80ea78ccaa0b5c5f5a0c563f7f9",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "3296f1b50506b3c7964ffd3bbff4b30fc6919853107f03acaa7b2bc7e3ebaca4",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "1ddbed26808532b5f04ebeb02faee5688dfbfedd04a368a5af432033076895fe",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "0d0a5fe88e9022c5ebd1acff927c7d7dc66e3e1ae103a15e9145a4ac23c28a6a",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "6c2e4f2b2b74ff0e9883c5141e8e8781a229d746c14033a2c2e37942e282f9af",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "4b8cd53575a06501e7239e77fac3ddb732f4af3a0215bf89d489f252b87c425b",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "36572581b73d8912720ddfac70432e88f2a93d0c17990628632ce62803e005f6",
+                "name": "tests/test_cli.py::test_list_non_existent_file",
+                "sub": []
+              },
+              {
+                "digest": "869d8dbb5debf8bf97d866bfef30d101c4f667fdaa8c826c1d2c983bde0cff6e",
+                "name": "tests/test_cli.py::test_list_not_a_file",
+                "sub": []
+              },
+              {
+                "digest": "4f26505fdf1e1a58097cd5f885ae6dd493f6d9bd1d290a1a0849f9f88c664e06",
+                "name": "tests/test_cli.py::test_list_no_file",
+                "sub": []
+              },
+              {
+                "digest": "f3832d86449e47a4c93b212993aaba6dea8737d120d83afbf27f1b2a7b53ca22",
+                "name": "tests/test_cli.py::test_get_existing_value",
+                "sub": []
+              },
+              {
+                "digest": "0aab58ccd98325dd6d60080464291c4169e910fffdb8ecc78cfee42c88252aa1",
+                "name": "tests/test_cli.py::test_get_value_without_equals",
+                "sub": []
+              },
+              {
+                "digest": "ce7376ddb39d9ff533050e700622d79540d91f823b76a1686963c76bfb99009a",
+                "name": "tests/test_cli.py::test_get_non_existent_value",
+                "sub": []
+              },
+              {
+                "digest": "726aaf94dcb5bfb779e453ee0b667542934d3bb08e9e6f8fc5b000ed4613748c",
+                "name": "tests/test_cli.py::test_get_non_existent_file",
+                "sub": []
+              },
+              {
+                "digest": "3d645c47a387dd1a3dba4d27b8d959d61efe86bf3b2a002b1d85bd5c501ef574",
+                "name": "tests/test_cli.py::test_get_not_a_file",
+                "sub": []
+              },
+              {
+                "digest": "f5835d335e00e1f1f2cd812938d956424f642ae11e2cd21db00b1d6644e76428",
+                "name": "tests/test_cli.py::test_unset_existing_value",
+                "sub": []
+              },
+              {
+                "digest": "5d0659ee3430dd8f08815ad631a2f3e758bb99cf71882105ef3c35cbe7fa28d2",
+                "name": "tests/test_cli.py::test_unset_non_existent_value",
+                "sub": []
+              },
+              {
+                "digest": "65a1715df059fee076a7de51c2bd47831bf118afea212194574d884691a3cb9c",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "1f04685ebef87b08b6507dafaab0508bcfcb9ec3d02055dd044171bec74e58dd",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "9d32648cefa3bd30616e86cef842e1dc635bcb3b256ecde98921819a9fc18554",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "bcbee9a6a103e239ccd80ad2987864a1e89569393016aade3ab3c0008112fecd",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "6e469e7751a8f567235939fba9f6db130abc094fbe525f26b43094529cf9d22f",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "7c563e95c1154bba411b5c9782de28adf983380a62c81d513519ddbddf26f685",
+                "name": "tests/test_cli.py::test_set_export",
+                "sub": []
+              },
+              {
+                "digest": "6f263697d71288b4344239974827161a304805eefbaf4249fe43fc0c4f9deb7b",
+                "name": "tests/test_cli.py::test_set_export",
+                "sub": []
+              },
+              {
+                "digest": "71d38690f4714aac820b584e5b2315c61bf5b478d78856cc543b30af57f7c9b9",
+                "name": "tests/test_cli.py::test_set_non_existent_file",
+                "sub": []
+              },
+              {
+                "digest": "54df304cc841c3b52ddd5edb9143974e6d6d021e38ba3410b0b6e379c6d63622",
+                "name": "tests/test_cli.py::test_set_no_file",
+                "sub": []
+              },
+              {
+                "digest": "2fe97292c395139061f87c7622a2114b6c4b9875db4f409da616360e09c742ca",
+                "name": "tests/test_cli.py::test_get_default_path",
+                "sub": []
+              },
+              {
+                "digest": "6ee5361ed13085568b89b27eda0fa91dc08b285244c574bd1b9d6bb872da4969",
+                "name": "tests/test_cli.py::test_run",
+                "sub": []
+              },
+              {
+                "digest": "630489a64dd7a2657372545a1d161738d7b3d2b0c0374965954abe8e0c6ec881",
+                "name": "tests/test_cli.py::test_run_with_existing_variable",
+                "sub": []
+              },
+              {
+                "digest": "7c4e3307c687f9a91c68fc9d11e4fb3737adf46c2522b4f5fd0fe484fb8067fa",
+                "name": "tests/test_cli.py::test_run_with_existing_variable_not_overridden",
+                "sub": []
+              },
+              {
+                "digest": "9f84537247af56083222cc9b009c44be338940fcbd6fd7abad41f9436ecb35ee",
+                "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+                "sub": []
+              },
+              {
+                "digest": "4baf0fd9fd87c32881a9f69cd07a4a16b585ed014186fb22021ef313f7126f0a",
+                "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+                "sub": []
+              },
+              {
+                "digest": "06aaf8f060cca30b965d285d8c14fc4c9853f4b936d61ea119e344a364e0a248",
+                "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+                "sub": []
+              },
+              {
+                "digest": "90bd789ad7fc994e7e3d17e893dfa8ddd0fb23d16f6e825d8440989674a2549d",
+                "name": "tests/test_cli.py::test_run_with_none_value",
+                "sub": []
+              },
+              {
+                "digest": "e1c6248547c1f27b16793757e6935f62f9ac00f4585cda65b6e58b2c72424db7",
+                "name": "tests/test_cli.py::test_run_with_other_env",
+                "sub": []
+              },
+              {
+                "digest": "d86e9a62bb70559df4733ee35e59899b219f3c00586204fac07f25a5ffce2570",
+                "name": "tests/test_cli.py::test_run_without_cmd",
+                "sub": []
+              },
+              {
+                "digest": "6ecc7415d89865c83e35325ec6f44d1aa96c438655981c2e2741e943465b7765",
+                "name": "tests/test_cli.py::test_run_with_invalid_cmd",
+                "sub": []
+              },
+              {
+                "digest": "359a0066318108701efa950692ab906ae038ddf5224da05036fe276252874274",
+                "name": "tests/test_cli.py::test_run_with_env_missing_and_invalid_cmd",
+                "sub": []
+              },
+              {
+                "digest": "85460a7eecd970745acbb1ee4ec8c2b0a8fd41200c095bde6173d58ce0ebe070",
+                "name": "tests/test_cli.py::test_run_with_version",
+                "sub": []
+              },
+              {
+                "digest": "bc12dc9ac91802fec96ef9fe4d88203bc528743a0c663c8e22e8ce180d6be9ef",
+                "name": "tests/test_cli.py::test_run_with_command_flags",
+                "sub": []
+              },
+              {
+                "digest": "e160ad17dadbddab1d63f741cd2aadb66225d3bcd3b655b8d08eb7e7e233e1aa",
+                "name": "tests/test_cli.py::test_run_with_dotenv_and_command_flags",
+                "sub": []
+              }
+            ],
+            "outcomes": "a1409f40d9d6a69440bb42f042f12ad053766d1204fc954d2f2aabcae9d25bff",
+            "pytest": "9.2.0",
+            "run": "0e2fba21-51fa-4d53-8636-7a99ef33b595",
+            "selected": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "skipped": 0,
+            "source": "cf135e1d5530840d8cd261ec5671dfed051d89a60a08b2ec99e8c8a55ba26f14",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "f14ded6a4ca4d734e57c7ed9fd6c411dc6495f445076ea43b7256dd277dce6fb",
+            "total": 44
+          },
+          "approval": "8ab74c9c099b826b8ff81528b5850b665de17b33ad368d08634a0f4e2d8ac730",
+          "at": "2026-12-27T15:02:09.395700+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 45,
+            "collection": "76aa0ee24a796b3c0a409c31819d94ccbb6e1d8694be5a0dce1c1d50132fdc1e",
+            "duration_ms": 3754,
+            "environment": "9f599b0ff64580a918499b9a162eab05bd18cf90913f3d47b57daca4decbb406",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "97be2166cf83d5641574e364bcb35b1c4fd0edc19b8ae840363218d17e88827b",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "67638fd20f4bd5b7654562751d70258ccc1d89dfbb4a28a68e47f0b5994cdb92",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "f56b2eaff4344a34cb6ec333561812d91748054dd9966195df558dfdd5ab9e73",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "288c26462b8db5f77a47bac7811f6c40fc4750c971a765fb647bab51c5eea284",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "2d079cd8c693198f9d2906f61446fb2b7ce4e80ea78ccaa0b5c5f5a0c563f7f9",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "3296f1b50506b3c7964ffd3bbff4b30fc6919853107f03acaa7b2bc7e3ebaca4",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "1ddbed26808532b5f04ebeb02faee5688dfbfedd04a368a5af432033076895fe",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "0d0a5fe88e9022c5ebd1acff927c7d7dc66e3e1ae103a15e9145a4ac23c28a6a",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "6c2e4f2b2b74ff0e9883c5141e8e8781a229d746c14033a2c2e37942e282f9af",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "4b8cd53575a06501e7239e77fac3ddb732f4af3a0215bf89d489f252b87c425b",
+                "name": "tests/test_cli.py::test_list",
+                "sub": []
+              },
+              {
+                "digest": "36572581b73d8912720ddfac70432e88f2a93d0c17990628632ce62803e005f6",
+                "name": "tests/test_cli.py::test_list_non_existent_file",
+                "sub": []
+              },
+              {
+                "digest": "869d8dbb5debf8bf97d866bfef30d101c4f667fdaa8c826c1d2c983bde0cff6e",
+                "name": "tests/test_cli.py::test_list_not_a_file",
+                "sub": []
+              },
+              {
+                "digest": "4f26505fdf1e1a58097cd5f885ae6dd493f6d9bd1d290a1a0849f9f88c664e06",
+                "name": "tests/test_cli.py::test_list_no_file",
+                "sub": []
+              },
+              {
+                "digest": "f3832d86449e47a4c93b212993aaba6dea8737d120d83afbf27f1b2a7b53ca22",
+                "name": "tests/test_cli.py::test_get_existing_value",
+                "sub": []
+              },
+              {
+                "digest": "0aab58ccd98325dd6d60080464291c4169e910fffdb8ecc78cfee42c88252aa1",
+                "name": "tests/test_cli.py::test_get_value_without_equals",
+                "sub": []
+              },
+              {
+                "digest": "ce7376ddb39d9ff533050e700622d79540d91f823b76a1686963c76bfb99009a",
+                "name": "tests/test_cli.py::test_get_non_existent_value",
+                "sub": []
+              },
+              {
+                "digest": "726aaf94dcb5bfb779e453ee0b667542934d3bb08e9e6f8fc5b000ed4613748c",
+                "name": "tests/test_cli.py::test_get_non_existent_file",
+                "sub": []
+              },
+              {
+                "digest": "3d645c47a387dd1a3dba4d27b8d959d61efe86bf3b2a002b1d85bd5c501ef574",
+                "name": "tests/test_cli.py::test_get_not_a_file",
+                "sub": []
+              },
+              {
+                "digest": "f5835d335e00e1f1f2cd812938d956424f642ae11e2cd21db00b1d6644e76428",
+                "name": "tests/test_cli.py::test_unset_existing_value",
+                "sub": []
+              },
+              {
+                "digest": "5d0659ee3430dd8f08815ad631a2f3e758bb99cf71882105ef3c35cbe7fa28d2",
+                "name": "tests/test_cli.py::test_unset_non_existent_value",
+                "sub": []
+              },
+              {
+                "digest": "65a1715df059fee076a7de51c2bd47831bf118afea212194574d884691a3cb9c",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "1f04685ebef87b08b6507dafaab0508bcfcb9ec3d02055dd044171bec74e58dd",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "9d32648cefa3bd30616e86cef842e1dc635bcb3b256ecde98921819a9fc18554",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "bcbee9a6a103e239ccd80ad2987864a1e89569393016aade3ab3c0008112fecd",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "6e469e7751a8f567235939fba9f6db130abc094fbe525f26b43094529cf9d22f",
+                "name": "tests/test_cli.py::test_set_quote_options",
+                "sub": []
+              },
+              {
+                "digest": "7c563e95c1154bba411b5c9782de28adf983380a62c81d513519ddbddf26f685",
+                "name": "tests/test_cli.py::test_set_export",
+                "sub": []
+              },
+              {
+                "digest": "6f263697d71288b4344239974827161a304805eefbaf4249fe43fc0c4f9deb7b",
+                "name": "tests/test_cli.py::test_set_export",
+                "sub": []
+              },
+              {
+                "digest": "71d38690f4714aac820b584e5b2315c61bf5b478d78856cc543b30af57f7c9b9",
+                "name": "tests/test_cli.py::test_set_non_existent_file",
+                "sub": []
+              },
+              {
+                "digest": "54df304cc841c3b52ddd5edb9143974e6d6d021e38ba3410b0b6e379c6d63622",
+                "name": "tests/test_cli.py::test_set_no_file",
+                "sub": []
+              },
+              {
+                "digest": "2fe97292c395139061f87c7622a2114b6c4b9875db4f409da616360e09c742ca",
+                "name": "tests/test_cli.py::test_get_default_path",
+                "sub": []
+              },
+              {
+                "digest": "6ee5361ed13085568b89b27eda0fa91dc08b285244c574bd1b9d6bb872da4969",
+                "name": "tests/test_cli.py::test_run",
+                "sub": []
+              },
+              {
+                "digest": "630489a64dd7a2657372545a1d161738d7b3d2b0c0374965954abe8e0c6ec881",
+                "name": "tests/test_cli.py::test_run_with_existing_variable",
+                "sub": []
+              },
+              {
+                "digest": "7c4e3307c687f9a91c68fc9d11e4fb3737adf46c2522b4f5fd0fe484fb8067fa",
+                "name": "tests/test_cli.py::test_run_with_existing_variable_not_overridden",
+                "sub": []
+              },
+              {
+                "digest": "9f84537247af56083222cc9b009c44be338940fcbd6fd7abad41f9436ecb35ee",
+                "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+                "sub": []
+              },
+              {
+                "digest": "4baf0fd9fd87c32881a9f69cd07a4a16b585ed014186fb22021ef313f7126f0a",
+                "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+                "sub": []
+              },
+              {
+                "digest": "06aaf8f060cca30b965d285d8c14fc4c9853f4b936d61ea119e344a364e0a248",
+                "name": "tests/test_cli.py::test_run_interpolation_respects_override",
+                "sub": []
+              },
+              {
+                "digest": "90bd789ad7fc994e7e3d17e893dfa8ddd0fb23d16f6e825d8440989674a2549d",
+                "name": "tests/test_cli.py::test_run_with_none_value",
+                "sub": []
+              },
+              {
+                "digest": "e1c6248547c1f27b16793757e6935f62f9ac00f4585cda65b6e58b2c72424db7",
+                "name": "tests/test_cli.py::test_run_with_other_env",
+                "sub": []
+              },
+              {
+                "digest": "d86e9a62bb70559df4733ee35e59899b219f3c00586204fac07f25a5ffce2570",
+                "name": "tests/test_cli.py::test_run_without_cmd",
+                "sub": []
+              },
+              {
+                "digest": "6ecc7415d89865c83e35325ec6f44d1aa96c438655981c2e2741e943465b7765",
+                "name": "tests/test_cli.py::test_run_with_invalid_cmd",
+                "sub": []
+              },
+              {
+                "digest": "359a0066318108701efa950692ab906ae038ddf5224da05036fe276252874274",
+                "name": "tests/test_cli.py::test_run_with_env_missing_and_invalid_cmd",
+                "sub": []
+              },
+              {
+                "digest": "85460a7eecd970745acbb1ee4ec8c2b0a8fd41200c095bde6173d58ce0ebe070",
+                "name": "tests/test_cli.py::test_run_with_version",
+                "sub": []
+              },
+              {
+                "digest": "bc12dc9ac91802fec96ef9fe4d88203bc528743a0c663c8e22e8ce180d6be9ef",
+                "name": "tests/test_cli.py::test_run_with_command_flags",
+                "sub": []
+              },
+              {
+                "digest": "e160ad17dadbddab1d63f741cd2aadb66225d3bcd3b655b8d08eb7e7e233e1aa",
+                "name": "tests/test_cli.py::test_run_with_dotenv_and_command_flags",
+                "sub": []
+              }
+            ],
+            "outcomes": "a1409f40d9d6a69440bb42f042f12ad053766d1204fc954d2f2aabcae9d25bff",
+            "pytest": "9.2.0",
+            "run": "70ab0e81-12bd-4544-a88c-0ac5cf7317cf",
+            "selected": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "skipped": 0,
+            "source": "87c9a30cc66c831294c8d1c545c26cedd583c9c974ca3f388d02ae4ab351b614",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "f14ded6a4ca4d734e57c7ed9fd6c411dc6495f445076ea43b7256dd277dce6fb",
+            "total": 44
+          },
+          "seal": "8f36e041cb44b348143929b06e337ab5d1f606b74b60ab692f7248dc1a748f30",
+          "verdict": "verified"
+        },
+        "public": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 45,
+            "collection": "76aa0ee24a796b3c0a409c31819d94ccbb6e1d8694be5a0dce1c1d50132fdc1e",
+            "duration_ms": 1019,
+            "environment": "d7dfb29cd6986689d4ee6a0761e404f5793e5223e56e339f2161677d3f64e4c0",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "23c99db1b1e992c2830534fdefa4d464c49c873ffc5d7fafb14bd65448ca70e3",
+                "name": "tests/test_cli.py::test_get_empty_string_value",
+                "sub": []
+              }
+            ],
+            "outcomes": "fda9203211e3560149f2fbf28afda031e013028af039ddea922a00057891cfeb",
+            "pytest": "9.2.0",
+            "run": "d317789b-cabe-4714-aad3-35d2243ba548",
+            "selected": [
+              14
+            ],
+            "skipped": 0,
+            "source": "cf135e1d5530840d8cd261ec5671dfed051d89a60a08b2ec99e8c8a55ba26f14",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "14a52ccb8d4dc0389cf4f0ad57380764f63f4ab53f2419c43c22bea1d9cb12da",
+            "total": 1
+          },
+          "approval": "0bab81519de7896b72b0221c8ee1dbb324a929fb04a99908e0ac5bcf5d9cf380",
+          "at": "2026-12-27T15:02:07.124816+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 45,
+            "collection": "76aa0ee24a796b3c0a409c31819d94ccbb6e1d8694be5a0dce1c1d50132fdc1e",
+            "duration_ms": 1017,
+            "environment": "d7dfb29cd6986689d4ee6a0761e404f5793e5223e56e339f2161677d3f64e4c0",
+            "exited": true,
+            "failed": 1,
+            "failed_indices": [
+              14
+            ],
+            "failures": [
+              "tests/test_cli.py::test_get_empty_string_value"
+            ],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "AssertionError",
+            "nodes": [
+              {
+                "digest": "23c99db1b1e992c2830534fdefa4d464c49c873ffc5d7fafb14bd65448ca70e3",
+                "name": "tests/test_cli.py::test_get_empty_string_value",
+                "sub": []
+              }
+            ],
+            "outcomes": "d4d505d89e297b613c7ba19f0f241d2f882456fe31865e417f01b9fb545b064a",
+            "pytest": "9.2.0",
+            "run": "34fe78ab-06a0-456b-b23f-9370f2fac486",
+            "selected": [
+              14
+            ],
+            "skipped": 0,
+            "source": "87c9a30cc66c831294c8d1c545c26cedd583c9c974ca3f388d02ae4ab351b614",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "14a52ccb8d4dc0389cf4f0ad57380764f63f4ab53f2419c43c22bea1d9cb12da",
+            "total": 1
+          },
+          "seal": "6281caedf4493999f571a5d99ddc039f09907e01518edaafb51004db8c6a5bfb",
+          "verdict": "passed"
+        }
+      }
+    }
+  },
+  "digest": "dc38c1e4cd50da7a4d16409c9a3272a1c00bce37c4f6eecb5cc46e337d850b11"
+}

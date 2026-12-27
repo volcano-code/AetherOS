@@ -33,6 +33,12 @@ def prepare(args):
     )
 
 
+def report(args):
+    from aetheros.workbench import delivery_report
+
+    return delivery_report.summarize(args.folder, delivery_bundle.load(args.folder / "record.json"))
+
+
 def audit(args):
     from aetheros.workbench import delivery_receipts
 
@@ -86,6 +92,13 @@ def main(argv=None):
     receipt.add_argument("--receipt", type=Path, required=True)
     receipt.add_argument("--expected", required=True)
     receipt.set_defaults(action=audit)
+    published = commands.add_parser(
+        "report", help="Verify all published development delivery receipts"
+    )
+    published.add_argument(
+        "--folder", type=Path, default=Path(__file__).resolve().parents[1] / "docs/evidence/r4-23"
+    )
+    published.set_defaults(action=report)
     args = parser.parse_args(argv)
     try:
         result = args.action(args)

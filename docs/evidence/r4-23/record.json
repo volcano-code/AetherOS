@@ -1,0 +1,1119 @@
+{
+  "deliveries": {
+    "humanize": {
+      "slug": "h1auto2",
+      "origin": "model",
+      "public": 1,
+      "independent": 7,
+      "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+      "changed": [
+        "src/humanize/lists.py"
+      ],
+      "digest": "aaaa0569cbce0cbcfee18d3047a0b77c9c86a6c1428089b207bc7018e466f647",
+      "rehearsed": true
+    },
+    "humanize-feedback": {
+      "slug": "feedback2",
+      "origin": "model",
+      "public": 1,
+      "independent": 7,
+      "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+      "changed": [
+        "src/humanize/lists.py"
+      ],
+      "digest": "fb29af489199bc7180f7466389a477b4ebcf46ab1c9db4cb5b59f95a9874f172",
+      "rehearsed": true
+    },
+    "python-dotenv": {
+      "slug": "d1presence",
+      "origin": "model",
+      "public": 1,
+      "independent": 44,
+      "revision": "58f2d7c112235b347040bb5cb579d4ebc0a0ad91",
+      "changed": [
+        "src/dotenv/cli.py"
+      ],
+      "digest": "dc38c1e4cd50da7a4d16409c9a3272a1c00bce37c4f6eecb5cc46e337d850b11",
+      "rehearsed": true
+    }
+  },
+  "controls": {
+    "blocked": {
+      "terminal": "independent_failed",
+      "refusal": "stale_project_review",
+      "changed": {
+        "src/humanize/lists.py": "3281d902f840f2bcfcf1c21e7ccf08df1b36588d7c1fb8545d9cca5f6d47a667"
+      },
+      "job": {
+        "id": "967a17050fe4437083a884f11238ab4b",
+        "repo": "e62461b1f70671c387689acc37809f87314acfea723eb2c46d2d0c502742ec4b",
+        "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+        "status": "independent_failed",
+        "binding": "9f83a88ea358d945a9b610362fffa5620e485be56f770e7b64e6cbe2a624ffff",
+        "contract": "77e37e5721e69fa37d52ed5cc9a7dada89d60ec0603ab6ed64855ecfa311ab63",
+        "checks": {
+          "independent": {
+            "after": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "collected": 8,
+              "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+              "duration_ms": 1645,
+              "environment": "f7c87ec39cb111458d0d161189b076a879ff060c4b25a0fe6fa975808cc9c55e",
+              "exited": true,
+              "failed": 1,
+              "failed_indices": [
+                3
+              ],
+              "failures": [
+                "tests/test_lists.py::test_natural_list"
+              ],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "AssertionError",
+              "nodes": [
+                {
+                  "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                }
+              ],
+              "outcomes": "02d2f7d64e93a8ee9d6b9c4733b6bb03aa134428a1208ce6611c120d9c9ebaf1",
+              "pytest": "9.2.0",
+              "run": "ac5accc3-884f-44e0-9580-ba4e1c7a3f03",
+              "selected": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "skipped": 0,
+              "source": "46e85f2ad6df41c44a4f1718aeb6de7e030fc672692ec82b322f76971f5e989f",
+              "status": "completed",
+              "subtests": 0,
+              "suite": "d0dfeb0d667072d81f560c9d3c7ea6ab913d496da62cc8b1ebed94a24a9e6e93",
+              "total": 7
+            },
+            "approval": "49aea1bf15270190c9d81004d6801b8c7bbd80b99f06565e3ee469a820aa8c4a",
+            "at": "2026-12-27T14:46:39.279484+00:00",
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "collected": 8,
+              "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+              "duration_ms": 2151,
+              "environment": "f7c87ec39cb111458d0d161189b076a879ff060c4b25a0fe6fa975808cc9c55e",
+              "exited": true,
+              "failed": 0,
+              "failed_indices": [],
+              "failures": [],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "",
+              "nodes": [
+                {
+                  "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                },
+                {
+                  "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                }
+              ],
+              "outcomes": "b6d37c33419be4035e39baab74db6d6913ef921c860bfe4096e683f5afff2fa0",
+              "pytest": "9.2.0",
+              "run": "cfb6a792-b94f-4278-83d0-269bd6914ade",
+              "selected": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "skipped": 0,
+              "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+              "status": "completed",
+              "subtests": 0,
+              "suite": "d0dfeb0d667072d81f560c9d3c7ea6ab913d496da62cc8b1ebed94a24a9e6e93",
+              "total": 7
+            },
+            "seal": "446aca0e0f3d80168c44b6260aa1253a1917027526e14d5a572c7c488217cbdf",
+            "verdict": "independent_failed"
+          },
+          "public": {
+            "after": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "collected": 8,
+              "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+              "duration_ms": 1908,
+              "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+              "exited": true,
+              "failed": 0,
+              "failed_indices": [],
+              "failures": [],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "",
+              "nodes": [
+                {
+                  "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                }
+              ],
+              "outcomes": "3d22064a485a0e94cc2465ae010c6a1200b60c03103b777b3d9f8835f2fca98d",
+              "pytest": "9.2.0",
+              "run": "02b8cf38-6e1d-4179-a56b-2c6990ffbe13",
+              "selected": [
+                4
+              ],
+              "skipped": 0,
+              "source": "46e85f2ad6df41c44a4f1718aeb6de7e030fc672692ec82b322f76971f5e989f",
+              "status": "completed",
+              "subtests": 0,
+              "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+              "total": 1
+            },
+            "approval": "c0b38f17d959c37d8b3dbd3c3f675772df3b5886becb8a088195edd155a21477",
+            "at": "2026-12-27T14:46:35.368674+00:00",
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "collected": 8,
+              "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+              "duration_ms": 1715,
+              "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+              "exited": true,
+              "failed": 1,
+              "failed_indices": [
+                4
+              ],
+              "failures": [
+                "tests/test_lists.py::test_natural_list"
+              ],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "IndexError",
+              "nodes": [
+                {
+                  "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                }
+              ],
+              "outcomes": "cf7e3550dac2e0f0c94685f097206db0f684e1fadb5dc561dc64c0b2fb7c0a40",
+              "pytest": "9.2.0",
+              "run": "3b7b7b3f-818a-4ed3-ad37-5d8468fc063e",
+              "selected": [
+                4
+              ],
+              "skipped": 0,
+              "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+              "status": "completed",
+              "subtests": 0,
+              "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+              "total": 1
+            },
+            "seal": "5affaee88a2d2d18bdf06092c95d57cee9d3596831d78c205e719359b480820e",
+            "verdict": "passed"
+          }
+        }
+      },
+      "actor": "operator"
+    },
+    "public_failure": {
+      "terminal": "superseded",
+      "refusal": "stale_project_review",
+      "changed": {
+        "src/humanize/lists.py": "ceaac26f53f4085f34f743086c5c3ae836c6b2b366bdfc9e3470051725bcb901"
+      },
+      "job": {
+        "id": "7f3059e875524a5aad7d2c5b2ab30403",
+        "repo": "e62461b1f70671c387689acc37809f87314acfea723eb2c46d2d0c502742ec4b",
+        "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+        "status": "failed",
+        "binding": "24d7eec07e57dee50ffa81575a78c493a834cb0b105f11a323cb91f220c3a2d9",
+        "contract": "77e37e5721e69fa37d52ed5cc9a7dada89d60ec0603ab6ed64855ecfa311ab63",
+        "checks": {
+          "public": {
+            "after": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "collected": 8,
+              "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+              "duration_ms": 1305,
+              "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+              "exited": true,
+              "failed": 1,
+              "failed_indices": [
+                4
+              ],
+              "failures": [
+                "tests/test_lists.py::test_natural_list"
+              ],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "IndexError",
+              "nodes": [
+                {
+                  "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                }
+              ],
+              "outcomes": "cf7e3550dac2e0f0c94685f097206db0f684e1fadb5dc561dc64c0b2fb7c0a40",
+              "pytest": "9.2.0",
+              "run": "414c27f7-1192-41f7-86af-cabebc7256e7",
+              "selected": [
+                4
+              ],
+              "skipped": 0,
+              "source": "63343450145ee976780146e950243e4116f253f41a3830935024bd070024b6b1",
+              "status": "completed",
+              "subtests": 0,
+              "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+              "total": 1
+            },
+            "approval": "d3ab780c2622d13f0d391638f618d433021ba2810c712cfbc1c9aab3ad2025ca",
+            "at": "2026-12-27T14:52:02.973343+00:00",
+            "before": {
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+              "cleaned": true,
+              "collected": 8,
+              "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+              "duration_ms": 1063,
+              "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+              "exited": true,
+              "failed": 1,
+              "failed_indices": [
+                4
+              ],
+              "failures": [
+                "tests/test_lists.py::test_natural_list"
+              ],
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "kind": "IndexError",
+              "nodes": [
+                {
+                  "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+                  "name": "tests/test_lists.py::test_natural_list",
+                  "sub": []
+                }
+              ],
+              "outcomes": "cf7e3550dac2e0f0c94685f097206db0f684e1fadb5dc561dc64c0b2fb7c0a40",
+              "pytest": "9.2.0",
+              "run": "6df9fa1e-1ae0-4bed-b7e7-664f35479939",
+              "selected": [
+                4
+              ],
+              "skipped": 0,
+              "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+              "status": "completed",
+              "subtests": 0,
+              "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+              "total": 1
+            },
+            "seal": "bb1581c1830c78c2718362a21cfe555772eaa3e417448563cb5a37a2f4400686",
+            "verdict": "failed"
+          }
+        }
+      },
+      "actor": "operator"
+    }
+  },
+  "development": {
+    "negative": {
+      "key": "H1",
+      "status": "independent_failed",
+      "issue": "natural_list: Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+      "actions": [
+        {
+          "action": "propose",
+          "status": "review",
+          "binding": "9f83a88ea358d945a9b610362fffa5620e485be56f770e7b64e6cbe2a624ffff",
+          "elapsed_s": 3.895,
+          "policy": "R4-23.1",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 0,
+          "ms": 0,
+          "errors": [],
+          "edits": [
+            {
+              "anchors": [
+                "A:20"
+              ],
+              "executed": false,
+              "round": 1
+            }
+          ],
+          "turns": 0,
+          "receipt": "fc545bf2d60ec62d2b80d3afa58e2c111c562559c1b4acb1010d790d363fe0a3",
+          "source": "operator"
+        },
+        {
+          "action": "test",
+          "status": "passed",
+          "binding": "9f83a88ea358d945a9b610362fffa5620e485be56f770e7b64e6cbe2a624ffff",
+          "elapsed_s": 3.909
+        },
+        {
+          "action": "accept",
+          "status": "independent_failed",
+          "binding": "9f83a88ea358d945a9b610362fffa5620e485be56f770e7b64e6cbe2a624ffff",
+          "elapsed_s": 3.943
+        }
+      ]
+    },
+    "feedback": {
+      "key": "H1",
+      "status": "invalid",
+      "issue": "natural_list: Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+      "actions": [
+        {
+          "action": "propose",
+          "status": "review",
+          "binding": "1d6433fdf84524793b7c66a72932979df3eaa9680254fa494c85a5c6eee1220f",
+          "elapsed_s": 2.78,
+          "policy": "R4-23.1",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 0,
+          "ms": 0,
+          "errors": [],
+          "edits": [
+            {
+              "anchors": [
+                "A:20"
+              ],
+              "executed": false,
+              "round": 1
+            }
+          ],
+          "turns": 0,
+          "receipt": "a2a3b4a2d22d6186ea0218d3c6ac69ae801238d1e91dde2e81aaad2261e5edc6",
+          "source": "operator"
+        },
+        {
+          "action": "test",
+          "status": "failed",
+          "binding": "1d6433fdf84524793b7c66a72932979df3eaa9680254fa494c85a5c6eee1220f",
+          "elapsed_s": 3.353
+        },
+        {
+          "action": "revise",
+          "status": "invalid",
+          "binding": "813a89f84cfea31402f38f11ebe7700124145e2856a53c243ead412c42939d07",
+          "elapsed_s": 105.9,
+          "policy": "R4-23.1",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 1457,
+          "ms": 73916,
+          "errors": [
+            "compile_error",
+            "compile_error",
+            "compile_error"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "20fcf1a785fc45f4f14f5d22cd435e15230c4e0c930493580bdeca01991573c8",
+          "source": null
+        }
+      ]
+    },
+    "d1auto": {
+      "key": "D1",
+      "status": "invalid",
+      "issue": "A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "invalid",
+          "binding": "9ad5423f337f16578f9324350bf6251d3b59ebcebd70451b1ffc36d6e0b66fe8",
+          "elapsed_s": 109.63,
+          "policy": "R4-23.1",
+          "symbol": "dotenv_values",
+          "file": "src/dotenv/main.py",
+          "tokens": 1542,
+          "ms": 75146,
+          "errors": [
+            "protected_effect",
+            "protected_effect",
+            "protected_effect"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:25"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:25"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:25"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "d4d6a8c24a9c0c54132033a2b8e1c6d97f8ff53a7ef4a8ed0c064f4b498ad098",
+          "source": null
+        }
+      ]
+    },
+    "h1auto": {
+      "key": "H1",
+      "status": "invalid",
+      "issue": "Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "invalid",
+          "binding": "f9f97cfe51cfa8046c4a625e651d8b00b795025a7f3d385f6d86744522a64c8c",
+          "elapsed_s": 92.455,
+          "policy": "R4-23.1",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 1290,
+          "ms": 77819,
+          "errors": [
+            "compile_error",
+            "compile_error",
+            "compile_error"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "399089941a9da41ef06eed042a90886b343b54646f4bc0a6a43c0bce4707bd0f",
+          "source": null
+        }
+      ]
+    },
+    "feedback2": {
+      "key": "H1",
+      "status": "verified",
+      "issue": "natural_list: Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+      "actions": [
+        {
+          "action": "propose",
+          "status": "review",
+          "binding": "24d7eec07e57dee50ffa81575a78c493a834cb0b105f11a323cb91f220c3a2d9",
+          "elapsed_s": 2.774,
+          "policy": "R4-23.2",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 0,
+          "ms": 0,
+          "errors": [],
+          "edits": [
+            {
+              "anchors": [
+                "A:20"
+              ],
+              "executed": false,
+              "round": 1
+            }
+          ],
+          "turns": 0,
+          "receipt": "f76862569fd511d681f06eeabdb1a5855ee98b811964d18f224a3369450d294f",
+          "source": "operator"
+        },
+        {
+          "action": "test",
+          "status": "failed",
+          "binding": "24d7eec07e57dee50ffa81575a78c493a834cb0b105f11a323cb91f220c3a2d9",
+          "elapsed_s": 2.787
+        },
+        {
+          "action": "revise",
+          "status": "review",
+          "binding": "f94b6248b6696ac103f4a58114a828ee16558c7b96157e7e65f06a29a7329f24",
+          "elapsed_s": 56.081,
+          "policy": "R4-23.2",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 1253,
+          "ms": 40160,
+          "errors": [
+            "compile_error"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:20"
+              ],
+              "executed": false,
+              "round": 2
+            }
+          ],
+          "turns": 3,
+          "receipt": "f3539d8cb0d46d7701338b4f75333916b4638b95fd4a56d765e793a21b2e160b",
+          "source": "model"
+        },
+        {
+          "action": "test",
+          "status": "passed",
+          "binding": "f94b6248b6696ac103f4a58114a828ee16558c7b96157e7e65f06a29a7329f24",
+          "elapsed_s": 2.798
+        },
+        {
+          "action": "accept",
+          "status": "verified",
+          "binding": "f94b6248b6696ac103f4a58114a828ee16558c7b96157e7e65f06a29a7329f24",
+          "elapsed_s": 3.375
+        }
+      ]
+    },
+    "d1auto2": {
+      "key": "D1",
+      "status": "invalid",
+      "issue": "A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "invalid",
+          "binding": "7feb850991bedcd4b287943836b442204307f7c2240eba3798f786870031bc57",
+          "elapsed_s": 93.454,
+          "policy": "R4-23.2",
+          "symbol": "list_values",
+          "file": "src/dotenv/cli.py",
+          "tokens": 1925,
+          "ms": 76982,
+          "errors": [
+            "unchanged",
+            "compile_error",
+            "compile_error"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:8",
+                "A:9",
+                "A:11",
+                "A:12"
+              ],
+              "error": "unchanged",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:14"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:14"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "e61f9f56236e2a2d820b737438684d4e74506d05c0d9aedaff55fa33bbc2959c",
+          "source": null
+        }
+      ]
+    },
+    "h1auto2": {
+      "key": "H1",
+      "status": "verified",
+      "issue": "Formatting a list of zero elements raises instead of returning an empty string. Keep the normal joining of one, two and multiple elements, including falsey values.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "review",
+          "binding": "632910f620fb803ee5a5058a4213420040684e86d4ba8a2c8d3f701e6b4b6b07",
+          "elapsed_s": 58.558,
+          "policy": "R4-23.2",
+          "symbol": "natural_list",
+          "file": "src/humanize/lists.py",
+          "tokens": 1147,
+          "ms": 41853,
+          "errors": [
+            "compile_error"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:20",
+                "A:21"
+              ],
+              "error": "compile_error",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:20"
+              ],
+              "executed": false,
+              "round": 2
+            }
+          ],
+          "turns": 3,
+          "receipt": "9fdb1caa783b0c24659e5a37fbb6025132a951a4c2f0fd8950b9e7c3f3965c31",
+          "source": "model"
+        },
+        {
+          "action": "test",
+          "status": "passed",
+          "binding": "632910f620fb803ee5a5058a4213420040684e86d4ba8a2c8d3f701e6b4b6b07",
+          "elapsed_s": 3.346
+        },
+        {
+          "action": "accept",
+          "status": "verified",
+          "binding": "632910f620fb803ee5a5058a4213420040684e86d4ba8a2c8d3f701e6b4b6b07",
+          "elapsed_s": 3.362
+        }
+      ]
+    },
+    "d1command": {
+      "key": "D1",
+      "status": "invalid",
+      "issue": "Run the dotenv get command on one environment variable. A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value. The get command must preserve the original output for all existing values.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "invalid",
+          "binding": "2545359fae5071feeb904b6c824a555eeb50ffb87d166d5dc5ce151f789dfa8c",
+          "elapsed_s": 83.558,
+          "policy": "R4-23.2",
+          "symbol": "get",
+          "file": "src/dotenv/cli.py",
+          "tokens": 1628,
+          "ms": 56632,
+          "errors": [
+            "protected_effect",
+            "protected_effect",
+            "protected_effect"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:10",
+                "A:12"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:10"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:10"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "fdefc129b60f693430ea6a25a1b5146ce90178fba93ca19f58b25265c8126186",
+          "source": null
+        }
+      ]
+    },
+    "d1recovery": {
+      "key": "D1",
+      "status": "invalid",
+      "issue": "Run the dotenv get command on one environment variable. A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value. The get command must preserve the original output for all existing values.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "invalid",
+          "binding": "ccaac090448e744dacebd673eace189d39552623b400fcc57aca7a9f0d7658f6",
+          "elapsed_s": 66.879,
+          "policy": "R4-23.3",
+          "symbol": "get",
+          "file": "src/dotenv/cli.py",
+          "tokens": 1496,
+          "ms": 47295,
+          "errors": [
+            "protected_effect",
+            "unbound_local",
+            "unbound_local"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:10",
+                "A:12"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:9"
+              ],
+              "error": "unbound_local",
+              "executed": false,
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:9"
+              ],
+              "error": "unbound_local",
+              "executed": false,
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "53c101194e00cbef059799943af67389cd250f6b2f8781caa36a3d26718850c4",
+          "source": null
+        }
+      ]
+    },
+    "d1choice": {
+      "key": "D1",
+      "status": "invalid",
+      "issue": "Run the dotenv get command on one environment variable. A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value. The get command must preserve the original output for all existing values.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "invalid",
+          "binding": "e9db506c9c25cdb580c199ea77970874cdddc9e73b654acded5b293dafbc2b3b",
+          "elapsed_s": 54.421,
+          "policy": "R4-23.4",
+          "symbol": "get",
+          "file": "src/dotenv/cli.py",
+          "tokens": 1475,
+          "ms": 41519,
+          "errors": [
+            "protected_effect",
+            "unbound_local",
+            "unbound_local"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:10",
+                "A:12"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:9"
+              ],
+              "error": "unbound_local",
+              "executed": false,
+              "format": "predicate",
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:9"
+              ],
+              "error": "unbound_local",
+              "executed": false,
+              "format": "choice",
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "edfcf8024836fbd381c522eea26d024a83669e41ecd19f63da4a62cf7651d002",
+          "source": null
+        }
+      ]
+    },
+    "d1presence": {
+      "key": "D1",
+      "status": "verified",
+      "issue": "Run the dotenv get command on one environment variable. A CLI value lookup treats an explicitly empty string as missing. Empty values must succeed and print one newline. Missing and bare keys must still fail silently. Preserve all content of a nonempty value. The get command must preserve the original output for all existing values.",
+      "actions": [
+        {
+          "action": "deliver",
+          "status": "review",
+          "binding": "9be5c918e3e765dafc117e63f8da97c24933b0073985d86135b3254e6b96f9c5",
+          "elapsed_s": 51.574,
+          "policy": "R4-23.5",
+          "symbol": "get",
+          "file": "src/dotenv/cli.py",
+          "tokens": 1493,
+          "ms": 40004,
+          "errors": [
+            "protected_effect",
+            "unbound_local"
+          ],
+          "edits": [
+            {
+              "anchors": [
+                "A:10",
+                "A:12"
+              ],
+              "error": "protected_effect",
+              "executed": false,
+              "round": 1
+            },
+            {
+              "anchors": [
+                "A:9"
+              ],
+              "error": "unbound_local",
+              "executed": false,
+              "format": "predicate",
+              "round": 2
+            },
+            {
+              "anchors": [
+                "A:9"
+              ],
+              "executed": false,
+              "format": "choice",
+              "round": 3
+            }
+          ],
+          "turns": 4,
+          "receipt": "6ee187790b22af387a10d431196e185a328e26aab3f09f2e06029c043db24bb4",
+          "source": "model"
+        },
+        {
+          "action": "test",
+          "status": "passed",
+          "binding": "9be5c918e3e765dafc117e63f8da97c24933b0073985d86135b3254e6b96f9c5",
+          "elapsed_s": 2.267
+        },
+        {
+          "action": "accept",
+          "status": "verified",
+          "binding": "9be5c918e3e765dafc117e63f8da97c24933b0073985d86135b3254e6b96f9c5",
+          "elapsed_s": 7.818
+        }
+      ]
+    }
+  },
+  "cancel": {
+    "width": 392,
+    "local_only": true,
+    "status": "cancelled",
+    "timeline": [
+      {
+        "action": "deliver",
+        "cache": null,
+        "elapsed_ms": 4183,
+        "finished_ms": 1798383652955,
+        "outcome": "cancelled",
+        "reservation": "9c61df79ce484d619f30008da2b1f8fb",
+        "stages": [
+          {
+            "elapsed_ms": 4,
+            "name": "queue"
+          },
+          {
+            "elapsed_ms": 4178,
+            "name": "index"
+          }
+        ],
+        "waiting_ms": 0
+      }
+    ],
+    "tokens": 0
+  },
+  "timeout": {
+    "scenario": "artificial 45s delay after correction",
+    "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+    "status": "timed_out",
+    "after": {
+      "cleaned": true,
+      "duration_ms": 30381,
+      "exited": true,
+      "run": "12421715-c719-4696-80c4-853d43151678",
+      "status": "timed_out"
+    },
+    "before_failure": 1,
+    "timeline": [
+      {
+        "action": "propose",
+        "cache": null,
+        "elapsed_ms": 2800,
+        "finished_ms": 1798383615338,
+        "outcome": "review",
+        "reservation": "bede1d2ce4c646a48ef05d2c0b727952",
+        "stages": [
+          {
+            "elapsed_ms": 7,
+            "name": "queue"
+          },
+          {
+            "elapsed_ms": 2792,
+            "name": "read"
+          }
+        ],
+        "waiting_ms": 0
+      },
+      {
+        "action": "test",
+        "cache": null,
+        "elapsed_ms": 31644,
+        "finished_ms": 1798383647000,
+        "outcome": "timed_out",
+        "reservation": "c1c4f0203fa64a42ab9bdac58482b4f0",
+        "stages": [
+          {
+            "elapsed_ms": 6,
+            "name": "queue"
+          },
+          {
+            "elapsed_ms": 31638,
+            "name": "container"
+          }
+        ],
+        "waiting_ms": 17
+      }
+    ],
+    "denied": 3
+  }
+}

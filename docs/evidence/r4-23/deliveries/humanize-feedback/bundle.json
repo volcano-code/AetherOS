@@ -1,0 +1,452 @@
+{
+  "package": {
+    "version": "r4-23.delivery.v1",
+    "contract": {
+      "parent": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 8,
+        "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+        "duration_ms": 986,
+        "environment": "75da9c877306453755d0c316406b06921c24f82a603c153997307f919cf6d765",
+        "exited": true,
+        "failed": 1,
+        "failed_indices": [
+          4
+        ],
+        "failures": [
+          "tests/test_lists.py::test_natural_list"
+        ],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "IndexError",
+        "nodes": [
+          {
+            "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          }
+        ],
+        "outcomes": "99d9b354ae85df882ee0b2ebb640341587db6f16979464a329ec22d3e0b4b489",
+        "pytest": "9.2.0",
+        "run": "a19ff923-dcb6-487f-83b1-ca6c1c73e5dc",
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "skipped": 0,
+        "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "ea0b17babe167935bc0269bafdbfe4716340792aa6f9786e54631bc5b74a08ec",
+        "total": 8
+      },
+      "plan": {
+        "catalogs": 35,
+        "comparison": "73113f2aa03fe2b0bfc47f058c0b75d0c7fc04e34dc55219ec6fb50486e6f542",
+        "config": [
+          "pyproject.toml",
+          "tox.ini"
+        ],
+        "dependencies": [
+          {
+            "compiler": "9d144791d0424943147a2051ef400c7bfb0e40aedd67b1ba7a4f2faf0c5cee4e",
+            "packages": [
+              "dateutil",
+              "freezegun",
+              "six"
+            ],
+            "releases": {
+              "freezegun-1.5.5": "6544bb00ff2198c4d42d3b98d48cea1927e8f621c1d3d7eddf4e54ae3bd7c75f",
+              "python_dateutil-2.9.0.post0": "fc7aa54068c354d522c07153aad6d77b2d8625ec21e45442dc6056682ef3c74a",
+              "six-1.17.0": "5067d83422e8d7118fdca18230fc735d9f9afabf72647606bacc7a70d5f6901d"
+            },
+            "revision": "13f63a55f37f2f69d36ab946fb35df22a195ae75b39e9e59ab66b9f4216f22db"
+          }
+        ],
+        "dependency_digest": "a3d5213b3ccc566dee4920ead004a8d39f52593a5566db3689cbf9fe39039bb2",
+        "entries": {},
+        "fixtures": 0,
+        "generated": [
+          "src/humanize/_version.py"
+        ],
+        "original": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+        "parent_revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+        "reference": "5cc765f13ad3aed19fd01c263cc9b946f94f1cd89494331f81522d54dee74c39",
+        "repo": "e62461b1f70671c387689acc37809f87314acfea723eb2c46d2d0c502742ec4b",
+        "revision": "0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+        "suite": "tests/test_lists.py",
+        "tests": "8ed379841511d086ceb1be3f83929e90e491f477940fe86659333f7414a3e486"
+      },
+      "public": [
+        4
+      ],
+      "reference": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 8,
+        "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+        "duration_ms": 1116,
+        "environment": "75da9c877306453755d0c316406b06921c24f82a603c153997307f919cf6d765",
+        "exited": true,
+        "failed": 0,
+        "failed_indices": [],
+        "failures": [],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "",
+        "nodes": [
+          {
+            "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          },
+          {
+            "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+            "name": "tests/test_lists.py::test_natural_list",
+            "sub": []
+          }
+        ],
+        "outcomes": "10a6cbe227c0ca606e97dc90997278423ea420d00bd903047d1cbb1509cb1133",
+        "pytest": "9.2.0",
+        "run": "16e24dab-8e08-47bd-b072-d21320cc57a0",
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "skipped": 0,
+        "source": "73113f2aa03fe2b0bfc47f058c0b75d0c7fc04e34dc55219ec6fb50486e6f542",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "ea0b17babe167935bc0269bafdbfe4716340792aa6f9786e54631bc5b74a08ec",
+        "total": 8
+      },
+      "version": "r4-23.1"
+    },
+    "patch": "--- a/src/humanize/lists.py\n+++ b/src/humanize/lists.py\n@@ -28,6 +28,8 @@\n     Returns:\n         str: A string with commas and 'and' in the right places.\n     \"\"\"\n+    if not items:\n+        return ''\n     if len(items) == 1:\n         return str(items[0])\n     elif len(items) == 2:\n",
+    "acceptance": "98045a9339d2fcb42a9ec5a6cfb9b6fd9ae1ff30a0f47585e1c38650df7fbd26",
+    "files": {
+      "src/humanize/lists.py": {
+        "before": "91f93ca41fd8e7c29290164ed45ca5d71dab1fd1c8aba31989bed9e20449c9e5",
+        "after": "28abe3814b9f98778e470602bba303f4e02a7549709b3fe362d1ca448f81a057"
+      }
+    },
+    "proposal": {
+      "policy": "R4-23.2",
+      "origin": "model",
+      "round": 2,
+      "parent": "7f3059e875524a5aad7d2c5b2ab30403",
+      "prior_failure": "bb1581c1830c78c2718362a21cfe555772eaa3e417448563cb5a37a2f4400686",
+      "model": "q8",
+      "receipt": "f3539d8cb0d46d7701338b4f75333916b4638b95fd4a56d765e793a21b2e160b",
+      "tokens": 1253,
+      "elapsed_ms": 40160
+    },
+    "job": {
+      "id": "45acf471c1c94276af7439875ef3dfc7",
+      "repo": "e62461b1f70671c387689acc37809f87314acfea723eb2c46d2d0c502742ec4b",
+      "revision": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+      "status": "verified",
+      "binding": "f94b6248b6696ac103f4a58114a828ee16558c7b96157e7e65f06a29a7329f24",
+      "contract": "77e37e5721e69fa37d52ed5cc9a7dada89d60ec0603ab6ed64855ecfa311ab63",
+      "checks": {
+        "independent": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 8,
+            "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+            "duration_ms": 1482,
+            "environment": "f7c87ec39cb111458d0d161189b076a879ff060c4b25a0fe6fa975808cc9c55e",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              }
+            ],
+            "outcomes": "b6d37c33419be4035e39baab74db6d6913ef921c860bfe4096e683f5afff2fa0",
+            "pytest": "9.2.0",
+            "run": "9a177f42-b571-4395-a5dc-8e5914e28576",
+            "selected": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "skipped": 0,
+            "source": "459bcec20090ed8ce7bde3cf4e90e05407940d0a7872867831452315e82e45df",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "d0dfeb0d667072d81f560c9d3c7ea6ab913d496da62cc8b1ebed94a24a9e6e93",
+            "total": 7
+          },
+          "approval": "3370df0b907bb9e1a632f98370434328888059912ae29e71a6c46cab3f86e9e1",
+          "at": "2026-12-27T14:53:04.642449+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 8,
+            "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+            "duration_ms": 1350,
+            "environment": "f7c87ec39cb111458d0d161189b076a879ff060c4b25a0fe6fa975808cc9c55e",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "ce50782d22cf51ae28f7a0a8e9171f79e4cb9c19e8d692c9abe685f59dd93a23",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "3da46d221a3e3f8e8fd435db802a1d53adc7f2387ae286627390d3297ed43f83",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "c78c80239841f4d780521dbc5267f37c05177400eeb3bc19c4b99d74795896c2",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "4dba21af353ea14cf65d03c5d224fb6144fee9b9dc627ef1a170ce49ddc5dbc9",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "c74bbe8b15de1c624a47f6045484970a6519b17bc8b527db64cb59c8c4c7b292",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "c147d1000e00f77f954949849359f0fb070e7b6e992edb63a118d44eecaad4e1",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              },
+              {
+                "digest": "a484e36459b00b8fe3203c87bd1c2ca985a09f6c2e6f0e5097f29ba42be9839b",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              }
+            ],
+            "outcomes": "b6d37c33419be4035e39baab74db6d6913ef921c860bfe4096e683f5afff2fa0",
+            "pytest": "9.2.0",
+            "run": "474adda8-c69e-43ab-b7e2-354896a16ea9",
+            "selected": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "skipped": 0,
+            "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "d0dfeb0d667072d81f560c9d3c7ea6ab913d496da62cc8b1ebed94a24a9e6e93",
+            "total": 7
+          },
+          "seal": "98045a9339d2fcb42a9ec5a6cfb9b6fd9ae1ff30a0f47585e1c38650df7fbd26",
+          "verdict": "verified"
+        },
+        "public": {
+          "after": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 8,
+            "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+            "duration_ms": 1294,
+            "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+            "exited": true,
+            "failed": 0,
+            "failed_indices": [],
+            "failures": [],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "",
+            "nodes": [
+              {
+                "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              }
+            ],
+            "outcomes": "3d22064a485a0e94cc2465ae010c6a1200b60c03103b777b3d9f8835f2fca98d",
+            "pytest": "9.2.0",
+            "run": "e61328d6-202a-47a8-9b3f-218647dacf02",
+            "selected": [
+              4
+            ],
+            "skipped": 0,
+            "source": "459bcec20090ed8ce7bde3cf4e90e05407940d0a7872867831452315e82e45df",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+            "total": 1
+          },
+          "approval": "005d8378619d2a5deabc9f80c51adcd603bafb03837f9e64a1731e02c1756ecf",
+          "at": "2026-12-27T14:53:01.841939+00:00",
+          "before": {
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+            "cleaned": true,
+            "collected": 8,
+            "collection": "657e5565873d23a8318754b488801188e3406479adb54291a2bf91d92c95dbd7",
+            "duration_ms": 1320,
+            "environment": "f70e0949679702fa471310d851de3490e5f2dd9b42dc33fae786ec676ae0bd98",
+            "exited": true,
+            "failed": 1,
+            "failed_indices": [
+              4
+            ],
+            "failures": [
+              "tests/test_lists.py::test_natural_list"
+            ],
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "kind": "IndexError",
+            "nodes": [
+              {
+                "digest": "4deec271befcad8660aaad3eb0510c73a18c761d14a4e9c630025d61124250b2",
+                "name": "tests/test_lists.py::test_natural_list",
+                "sub": []
+              }
+            ],
+            "outcomes": "cf7e3550dac2e0f0c94685f097206db0f684e1fadb5dc561dc64c0b2fb7c0a40",
+            "pytest": "9.2.0",
+            "run": "c40ae836-a434-4391-baba-25ff7fbb394e",
+            "selected": [
+              4
+            ],
+            "skipped": 0,
+            "source": "f8fe845ab4dd25f9c6943430d99d7ee5fe93026f30854d3a85db0b64197204fe",
+            "status": "completed",
+            "subtests": 0,
+            "suite": "dc4d6aa193dc9897c426116c32246ca591e97c6733824b49b782a64855e76e6c",
+            "total": 1
+          },
+          "seal": "5c41430fadcba5c638935a1f0dc817d955b4c074ed1359627ec445311fa6777f",
+          "verdict": "passed"
+        }
+      }
+    }
+  },
+  "digest": "fb29af489199bc7180f7466389a477b4ebcf46ab1c9db4cb5b59f95a9874f172"
+}
