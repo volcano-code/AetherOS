@@ -1,0 +1,61 @@
+"""Reviewers see the difference between a repository check and an independent verdict."""
+
+from unittest.mock import patch
+import test_21_views as base
+from test_22_views import views
+
+SETUP = """
+    const pin="7".repeat(64);
+    data.contracts={r:{binding:pin,suite:"tests/unit/test_invoice.py",public:2,independent:3,pytest:"9.2.0"}};
+    const piece=(n,failed)=>({status:"completed",total:n,failed,skipped:0});
+    const check=(n,bad)=>({before:piece(n,1),after:piece(n,bad?1:0),seal:"d".repeat(64)});
+    const row=(id,status,checks,contract=pin)=>job(id,status,"public_pass",{
+        recover:true,round:1,contract,native_binding:contract,checks
+    });
+    const a=check(2,false);
+    data.jobs.unshift(row("stage-a1","review",{}),
+        row("blocked-a2","independent_failed",{public:a,independent:check(3,true)}),
+        row("cleared-a3","verified",{public:a,independent:check(3,false)}),
+        row("drift-a4","passed",{public:a},"1".repeat(64)),
+        row("waiting-a5","passed",{public:a}));
+"""
+
+
+class DeliveryViews(base.StopViews):
+    def test_stop_states_evidence_and_explicit_native_approval(self):
+        with patch.object(base, "FIXTURE", views("waiting-a5", SETUP)):
+            super().test_stop_states_evidence_and_explicit_native_approval()
+
+    def exercise(self, page):
+        def btn(label):
+            return page.get_by_role("button", name=label, exact=True)
+
+        def pick(name):
+            btn("修复记录").click()
+            page.locator(".project-row").filter(has_text=name).first.click()
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+            return page.locator("main").inner_text()
+
+        t = pick("stage-a1")
+        self.assertIn("公开 2 项", t)
+        self.assertIn("独立 3 项", t)
+        self.assertTrue(btn("批准公开测试").is_visible())
+        self.assertFalse(btn("批准独立验收").count())
+        for name, expected in (
+            ("blocked-a2", "独立验收未通过"),
+            ("cleared-a3", "独立验收通过"),
+            ("drift-a4", "配置已变化"),
+        ):
+            text = pick(name)
+            self.assertIn(expected, text)
+            self.assertFalse(btn("批准独立验收").count())
+            if name != "cleared-a3":
+                self.assertFalse(btn("下载补丁").count())
+            if name != "drift-a4":
+                self.assertNotIn("独立验收尚未执行", text)
+        self.assertIn("尚未独立判题", pick("waiting-a5"))
+        self.assertFalse(btn("下载补丁").count())
+        btn("批准独立验收").click()
+        self.assertEqual(
+            page.evaluate("posts[0]"), dict(action="accept", id="waiting-a5", binding="waiting-a5")
+        )

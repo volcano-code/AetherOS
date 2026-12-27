@@ -84,3 +84,10 @@
   .native-row b {grid-column:2}
   .project-actions > button {flex:1 1 auto}
 }
+
+.project-checks {border-block:1px solid #d4e0e8; padding-block:14px; margin:14px 0; overflow-wrap:anywhere}
+.project-checks .project-path {display:block; margin-top:7px}
+.project-check {border-left:3px solid #9baaba; padding-left:10px; margin-top:12px; display:grid; gap:3px; font-size:.91rem}
+.project-check span {color:#435a72; font-variant-numeric:tabular-nums}
+.project-check[data-result=passed] {border-color:var(--green)}
+.project-check[data-result=failed] {border-color:#b64026}

@@ -1,6 +1,7 @@
 // The workbench owns the session. Never cache a credential or repository in the browser.
 const states = {
   generating:"正在取证与生成补丁", testing:"正在测试原版与候选", review:"等待审核",
+  accepting:"正在独立验收", verified:"独立验收通过", independent_failed:"独立验收未通过",
   superseded:"已被新提案替代", denied:"已拒绝", invalid:"编辑未通过校验", failed:"测试未通过", passed:"仓库测试通过",
   unconfirmed:"结果未确认", unreproduced:"未复现故障", inconclusive:"证据不可比",
   interrupted:"上次执行中断", ambiguous:"多个候选", not_located:"未定位", located:"已定位",
@@ -325,7 +326,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
   }
   function nextStep(j) {
     const step=reasonOf(j), time=j.attempts.at(-1), s=time?.summary;
-    if (["testing","generating","denied"].includes(step)) return null;
+    if (["testing","accepting","generating","denied"].includes(step)) return null;
     const missing=time?.after?.missing || time?.before?.missing;
     const hints={
       static_only:"没有公开样例。补充一组 args、actual 和 expected，确认故障出现在哪个函数。",
@@ -355,17 +356,19 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       failed:"候选仍有失败。请检查具体失败项，避免直接应用补丁。",
       invalid:"没有生成合格补丁。请核对失败原因和输入约束。",
       passed:"同一组仓库测试已通过。尚未独立判题。",
+      verified:"当前补丁通过了已登记的公开和独立检查。交付前请核对基准提交和变更范围。",
+      independent_failed:"独立检查发现未通过的用例。已停止交付，保留该候选与两次验收记录。",
       review:"请审核差异与证据。执行仓库测试需要单独批准。"
     };
     const headline=step==="review" ? (j.test_problem || (s?.status==="unverified" ? "static_only" : "review")) : step;
     const note=hints[headline]||"本次结果证据不足，请检查本机执行环境和测试回执。";
     const heading=headline===step ? (j.native ? "复现结论" : "下一步") : states[headline]||"等待核对";
     const block=box("project-next",el("strong","",heading),el("p","",note));
-    if (["passed","reproduced","located"].includes(headline)) block.dataset.kind="confirmed";
-    if (s?.status==="public_pass") block.append(el("p","","公开样例通过。独立验收尚未执行。"));
-    if (s?.status==="unverified" && headline!=="static_only") block.append(el("p","","仅静态建议，未验证公开样例。"));
+    if (["verified","reproduced","located"].includes(headline) || (headline==="passed" && !j.contract)) block.dataset.kind="confirmed";
+    if (s?.status==="public_pass" && !j.checks?.independent) block.append(el("p","","公开样例通过。独立验收尚未执行。"));
+    if (s?.status==="unverified" && headline!=="static_only" && !j.checks?.public?.seal) block.append(el("p","","仅静态建议，未验证公开样例。"));
     const controls=box("project-actions");
-    if ((j.resolve || j.locate) && !["interrupted","unconfirmed"].includes(step))
+    if ((j.resolve || j.locate) && !["verified","independent_failed","interrupted","unconfirmed"].includes(step))
       controls.append(button("补充样例",()=>intake(j)));
     controls.append(button("返回记录",()=>refresh(history)));
     block.append(controls);
@@ -424,13 +427,34 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
     }
     if (data.busy) timer=setTimeout(()=>refresh(history),2500);
   }
+  function checks(j,bundle,side) {
+    const panel=box("project-checks",el("h3","","验收范围"));
+    if (!bundle) {
+      panel.append(el("p","error","配置已变化，请重新加载原验收配置并核对摘要。"));
+    } else {
+      panel.append(el("code","project-path",bundle.suite),el("p","","pytest "+bundle.pytest+" · 公开 "+bundle.public+" 项 · 独立 "+bundle.independent+" 项"));
+      for (const [key,title] of [["public","公开测试"],["independent","独立验收"]]) {
+        const entry=j.checks?.[key];
+        const score=r=>r?.status==="completed"?(r.total-r.failed)+" / "+r.total:"—";
+        const done=Boolean(entry?.seal);
+        const label=done ? "原版 "+score(entry.before)+" → 候选 "+score(entry.after) :
+          entry ? (["accepting","testing"].includes(j.status)?"执行中":"未得到完整回执") : "尚未执行";
+        const item=box("project-check",el("strong","",title),el("span","",label));
+        item.dataset.result=done ? (entry.after.failed?"failed":"passed") : "pending";
+        panel.append(item);
+        if (done) panel.append(fold(title+"回执",el("code","",entry.seal)));
+      }
+    }
+    panel.append(fold("验收配置摘要",el("code","",j.contract)));
+    side.append(panel);
+  }
   function detail(id) {
     reset(1);
     const j=data.jobs.find(item=>item.id===id);
     if (!j) return history();
     const repo=repositories.get(j.repo), cite=j.citation;
     const badge=el("strong","project-state",stateName(j));
-    badge.dataset.kind=["passed","reproduced","located"].includes(j.status)?"confirmed":"pending";
+    badge.dataset.kind=(["verified","reproduced","located"].includes(j.status) || (j.status==="passed"&&!j.contract))?"confirmed":"pending";
     const header=box("heading",button("‹ 修复记录",()=>refresh(history)),badge);
     if (j.native) {
       view.append(header);
@@ -440,6 +464,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
       el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+    const config=data.contracts?.[j.repo];
+    const bundle=j.contract && config?.binding===j.contract ? config : null;
+    if (j.contract) checks(j,bundle,right);
     const note=nextStep(j);
     if (note) left.prepend(note);
     if (j.parent) right.append(el("p","","本提案依据上次获批测试的失败生成。上次的批准已失效。"),
@@ -542,14 +569,19 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       return b;
     };
     const last=j.attempts.at(-1);
-    if (["generating","testing"].includes(j.status)) {
+    if (["generating","testing","accepting"].includes(j.status)) {
       right.append(el("p","","可以离开此页，稍后从修复记录查看。"));
       timer=setTimeout(()=>refresh(()=>detail(id)),2200);
     } else if (j.status==="review") {
-      if (j.resolve ? !j.test_problem && j.native_binding : repo.tests) {
+      if (j.contract) {
+        if (bundle) right.append(el("p","","先对原版和提案运行公开部分。独立检查需另行批准。"),command("批准公开测试","test"));
+      } else if (j.resolve ? !j.test_problem && j.native_binding : repo.tests) {
         right.append(el("p","","将分别执行原版与候选的 tests/ 测试。只批准你信任的代码。"),command("批准断网测试","test"));
       } else right.append(el("p","","仓库测试暂不可用，仅可导出未验证的提案。"));
-    } else if (j.recover && j.status==="failed" && j.round===1 && last?.native_receipt) {
+    } else if (j.status==="passed" && bundle) {
+      right.append(el("p","","补丁已封存。将在新容器中运行原版和候选的保留测试。"),
+        command("批准独立验收","accept"));
+    } else if (j.recover && j.status==="failed" && j.round===1 && last?.native_receipt && (!j.contract || bundle)) {
       right.append(el("p","","可再生成一份提案，最多向本地模型发出 4 次请求。新差异需要重新批准，系统不会自行重跑测试。"),
         command("根据仓库失败重新提案","revise"));
     } else if (j.recover && j.round===2 && j.status==="failed") {
@@ -560,8 +592,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, errorMes
       right.append(el("p","","请核对本机模型、测试依赖和容器状态。系统不会自动重放。"));
     }
     if (["review","invalid","failed"].includes(j.status)) right.append(command("拒绝并结束","reject","danger"));
-    if (j.status==="passed" || (j.status==="review"&&(j.resolve ? j.test_problem : !repo.tests))) {
-      right.append(button(j.status==="passed"?"下载补丁":"下载未验证提案",()=>{
+    if ((!j.contract && (j.status==="passed" || (j.status==="review"&&(j.resolve ? j.test_problem : !repo.tests)))) ||
+        (j.status==="verified" && bundle)) {
+      right.append(button(["verified","passed"].includes(j.status)?"下载补丁":"下载未验证提案",()=>{
         const a=el("a");
         a.download="aetheros-"+j.id+".patch";
         a.href=URL.createObjectURL(new Blob([last.diff],{type:"text/plain;charset=utf-8"}));
