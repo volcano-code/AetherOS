@@ -1,0 +1,171 @@
+{
+  "applied": "950672b08abda03c77a4b2fc2338d15e61cbb51f438216fcec14811c7c681c21",
+  "changed": [
+    "helper.py",
+    "stock.py"
+  ],
+  "digest": "70d6cef692affa612989ceff133ae352e0894e3146a97de762c539ffafb471ac",
+  "original": "06f23b45d415181f4078069d76a6828305e5b70606d0af5e8a48bdd5c8b202ca",
+  "restored": "06f23b45d415181f4078069d76a6828305e5b70606d0af5e8a48bdd5c8b202ca",
+  "revision": "3b320f47cb2c9e1c362a8c151ebcb688a2a5671e",
+  "runs": {
+    "independent": {
+      "after": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 3,
+        "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+        "duration_ms": 1444,
+        "environment": "8cd58f1ede24a6e4eae578e495f30870aab02031ca1b1946c73bcb662274f656",
+        "exited": true,
+        "failed": 0,
+        "failed_indices": [],
+        "failures": [],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "",
+        "nodes": [
+          {
+            "digest": "5fcca0c78bfcf212686b67f98fcd6867772c1c0dd75049dba36e8ca0ed0359f2",
+            "name": "tests/test_stock.py::test_deduction",
+            "sub": []
+          },
+          {
+            "digest": "8ae222901301b372d614a3ad56dae4e49dc9bba10910bcf1d423fb5602cafa7d",
+            "name": "tests/test_stock.py::test_no_change",
+            "sub": []
+          }
+        ],
+        "outcomes": "ba4d1c5e02021a76876732547f79be1dfff6a9f4c7bf66275324451e47a4d768",
+        "pytest": "9.2.0",
+        "run": "e6458d42-1294-4fbb-bdc1-79bc9b6e7e71",
+        "selected": [
+          1,
+          2
+        ],
+        "skipped": 0,
+        "source": "950672b08abda03c77a4b2fc2338d15e61cbb51f438216fcec14811c7c681c21",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "98bada2203442e42abd36ff4a99054ae78c3b7228d974d85d182c24b4e6b9419",
+        "total": 2
+      },
+      "before": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 3,
+        "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+        "duration_ms": 1835,
+        "environment": "8cd58f1ede24a6e4eae578e495f30870aab02031ca1b1946c73bcb662274f656",
+        "exited": true,
+        "failed": 1,
+        "failed_indices": [
+          1
+        ],
+        "failures": [
+          "tests/test_stock.py::test_deduction"
+        ],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "AssertionError",
+        "nodes": [
+          {
+            "digest": "5fcca0c78bfcf212686b67f98fcd6867772c1c0dd75049dba36e8ca0ed0359f2",
+            "name": "tests/test_stock.py::test_deduction",
+            "sub": []
+          },
+          {
+            "digest": "8ae222901301b372d614a3ad56dae4e49dc9bba10910bcf1d423fb5602cafa7d",
+            "name": "tests/test_stock.py::test_no_change",
+            "sub": []
+          }
+        ],
+        "outcomes": "1d983f9aac465f59c05fd79b7f50d6647d72de82ec3c8b9720da5b165fcc5e06",
+        "pytest": "9.2.0",
+        "run": "f1195893-b5f4-434b-9741-8ac4ec9a5a6f",
+        "selected": [
+          1,
+          2
+        ],
+        "skipped": 0,
+        "source": "06f23b45d415181f4078069d76a6828305e5b70606d0af5e8a48bdd5c8b202ca",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "98bada2203442e42abd36ff4a99054ae78c3b7228d974d85d182c24b4e6b9419",
+        "total": 2
+      }
+    },
+    "public": {
+      "after": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 3,
+        "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+        "duration_ms": 1591,
+        "environment": "427aeb41a8226cb5035c3384b61bdd320204164c5cf121435b39133ad00a0102",
+        "exited": true,
+        "failed": 0,
+        "failed_indices": [],
+        "failures": [],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "",
+        "nodes": [
+          {
+            "digest": "2eb85418415afaa3b9ff5a634e0a4985d82093d5cbb0bb0a3dd8470a8397b683",
+            "name": "tests/test_stock.py::test_receive",
+            "sub": []
+          }
+        ],
+        "outcomes": "429c76a663907fae833b4d6de63fbc500c6846d9de93d11955dc060b732e4eda",
+        "pytest": "9.2.0",
+        "run": "8e7c0f28-bbda-4cd0-b2af-429f20e50e6d",
+        "selected": [
+          0
+        ],
+        "skipped": 0,
+        "source": "950672b08abda03c77a4b2fc2338d15e61cbb51f438216fcec14811c7c681c21",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "1c9bd97aecc3d6a79ad0b6f5d54d6ecd5332e31db2127a33ee33f2a6446030c9",
+        "total": 1
+      },
+      "before": {
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+        "cleaned": true,
+        "collected": 3,
+        "collection": "03835fb8a452dc0c53eb1fde44abdb927f692aacbc47fa52113712491a8c13dc",
+        "duration_ms": 1433,
+        "environment": "427aeb41a8226cb5035c3384b61bdd320204164c5cf121435b39133ad00a0102",
+        "exited": true,
+        "failed": 1,
+        "failed_indices": [
+          0
+        ],
+        "failures": [
+          "tests/test_stock.py::test_receive"
+        ],
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "kind": "AssertionError",
+        "nodes": [
+          {
+            "digest": "2eb85418415afaa3b9ff5a634e0a4985d82093d5cbb0bb0a3dd8470a8397b683",
+            "name": "tests/test_stock.py::test_receive",
+            "sub": []
+          }
+        ],
+        "outcomes": "fea1f6464fcc22f0826b1d1f022824421953268b01c89ccddf01b08ab9253ef0",
+        "pytest": "9.2.0",
+        "run": "26b7f5a5-7a26-4c45-b4f5-785a7041c345",
+        "selected": [
+          0
+        ],
+        "skipped": 0,
+        "source": "06f23b45d415181f4078069d76a6828305e5b70606d0af5e8a48bdd5c8b202ca",
+        "status": "completed",
+        "subtests": 0,
+        "suite": "1c9bd97aecc3d6a79ad0b6f5d54d6ecd5332e31db2127a33ee33f2a6446030c9",
+        "total": 1
+      }
+    }
+  },
+  "status": "verified",
+  "version": "r4-23.delivery.v1"
+}

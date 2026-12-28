@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Two-file synthetic delivery rehearsal. Uses only local test images, no model or external project."""
 
+import argparse
 import json
+import subprocess
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -17,9 +19,13 @@ from aetheros.workbench import (
     delivery_receipts,
     native_partition,
 )  # noqa: E402
-from aetheros.workbench.local_repository import Repository, git  # noqa: E402
+from aetheros.workbench.local_repository import ENV, Repository, git  # noqa: E402
 from scripts import aetheros_edit, aetheros_rule_example  # noqa: E402
 
+EVIDENCE = Path(__file__).resolve().parents[1] / "docs/evidence/r5-01/workbench"
+EXPECTED = "70d6cef692affa612989ceff133ae352e0894e3146a97de762c539ffafb471ac"
+# Reproduce the exact Git object used by the recorded model delivery.
+FIXTURE_DATE = "2026-12-28T22:19:18+08:00"
 EDITS = [
     dict(at="A:2", op="before", new="delta = adjust(extra)"),
     dict(at="A:3", op="delete", new=""),
@@ -36,15 +42,21 @@ def create(root):
     )
     (root / "helper.py").write_text("def adjust(extra):\n    return extra * 2\n")
     git(root, "add", "stock.py", "helper.py")
-    git(
-        root,
-        "-c",
-        "user.name=Fixture",
-        "-c",
-        "user.email=demo@example.invalid",
-        "commit",
-        "-qm",
-        "Two-file fixture",
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=demo@example.invalid",
+            "commit",
+            "-qm",
+            "Two-file fixture",
+        ],
+        cwd=root,
+        check=True,
+        stdin=subprocess.DEVNULL,
+        env=dict(ENV, GIT_AUTHOR_DATE=FIXTURE_DATE, GIT_COMMITTER_DATE=FIXTURE_DATE),
     )
     module.write_text(module.read_text() + "\n# Uncommitted operator note.\n")
     return str(root) + "::" + git(root, "rev-parse", "HEAD").decode().strip()
@@ -102,6 +114,32 @@ def run(root):
     )
 
 
+def replay_model(root):
+    spec = create(root)
+    doc = delivery_bundle.load(EVIDENCE / "bundle.json")
+    replay = delivery_bundle.rehearse(spec, [], doc, EXPECTED)
+    delivery_receipts.audit(doc, replay, EXPECTED)
+    return replay
+
+
 if __name__ == "__main__":
-    with TemporaryDirectory() as folder:
-        print(json.dumps(run(Path(folder) / "stock"), sort_keys=True))
+    cli = argparse.ArgumentParser(description=__doc__)
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--replay-model",
+        action="store_true",
+        help="rerun the recorded model patch without generating a new answer",
+    )
+    mode.add_argument(
+        "--create",
+        type=Path,
+        metavar="NEW_DIRECTORY",
+        help="write just the two-file fixture for interactive use",
+    )
+    args = cli.parse_args()
+    if args.create:
+        print(create(args.create.absolute()))
+    else:
+        with TemporaryDirectory() as folder:
+            action = replay_model if args.replay_model else run
+            print(json.dumps(action(Path(folder) / "fixture"), sort_keys=True))

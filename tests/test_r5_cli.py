@@ -24,6 +24,21 @@ class Preview(unittest.TestCase):
             self.assertEqual(cli.main(args), code)
         return output.getvalue()
 
+    def test_deterministic_parent_and_real_two_file_receipt(self):
+        from aetheros.workbench import delivery_bundle, delivery_receipts
+
+        root = demo.EVIDENCE
+        doc = delivery_bundle.load(root / "bundle.json")
+        replay = delivery_bundle.load(root / "replay.json")
+        audit = delivery_receipts.audit(doc, replay, demo.EXPECTED)
+        self.assertEqual(self.spec.rpartition("::")[2], audit["revision"])
+        self.assertEqual(audit["origin"], "model")
+        self.assertEqual(audit["changed"], ["helper.py", "stock.py"])
+        self.assertEqual((audit["public"], audit["independent"]), (1, 2))
+        patch = self.edits.parent / "model.diff"
+        patch.write_text(doc["package"]["patch"])
+        self.assertEqual(self.invoke(self.args + ["--patch", str(patch)]), patch.read_text())
+
     def test_diff_preview_roundtrip_and_anchor_listing(self):
         sites = json.loads(self.invoke(self.args + ["--list"]))
         self.assertEqual(sites["A"]["symbol"], "add_units")
