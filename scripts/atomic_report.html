@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+<title>AetherOS · R5-01 编辑器回归</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f2;color:#192824;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:3em auto}
+header{border-top:4px solid #12654d;padding:18px 0 12px}
+nav,b{font:600 14px/1.6 monospace;color:#16604a}
+h1{text-wrap:balance;font-size:clamp(27px,4vw,44px);margin:12px 0;line-height:1.25;letter-spacing:-.025em}
+h2,h3{font-size:16px;margin:0 0 10px}
+p{margin:.65em 0;color:#43534f;max-width:85ch}
+.cards,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+section{padding:20px;background:white;border:1px solid #dce1da;min-width:0;border-radius:8px}
+strong{font-size:34px;letter-spacing:-.03em}
+meter{accent-color:#17664f;display:block;width:100%;margin:9px 0}
+small{display:block;font-size:13px;color:#53635e;overflow-wrap:anywhere;font-weight:400}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0}
+label{cursor:pointer;padding:5px 0;font-size:14px}
+input{accent-color:#146548;margin:0 6px 0 0}
+summary,.head{display:grid;align-items:center;grid-template-columns:7% 40% 22% 15% 16%;padding:11px 18px;overflow-wrap:anywhere;font-size:15px}
+.head{background:#1f3831;color:white;font-size:14px}
+summary{background:white;font-weight:550;cursor:pointer;border-bottom:1px solid #dce1da}
+summary:hover,details[open] summary{background:#e3eee7}
+.ok{color:#096145}.warn{color:#964109}
+article{padding:4px 12px 16px;background:#e9efec}
+pre{font:13px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f2;padding:10px;max-height:24em;overflow:auto}
+main:has(#blocked:checked) details:not(.blocked),main:has(#ran:checked) details:not(.ran),main:has(#public:checked) details:not(.public),main:has(#missing:checked) details:not(.missing){display:none}
+footer{font-size:14px;color:#475a53;padding:20px 0}
+@media(max-width:720px){
+main{margin:12px auto}.cards,.pair{grid-template-columns:1fr}.cards{gap:6px}
+section{padding:12px}strong{font-size:23px}.cards h2{display:inline-block;width:52%;font-size:14px;margin:0}
+meter{margin:3px 0}
+summary,.head{grid-template-columns:12% 35% 23% 15% 15%;font-size:12px;padding:10px 5px;line-height:1.4}
+summary span{padding-right:4px}small,b{font-size:11px}article{padding:6px}p{font-size:14px}
+}
+</style>
+<main>
+<header><nav>AETHEROS　/　R5-01　·　QWEN3 8B</nav>
+<h1>补丁从生成到执行，卡在哪一步？</h1>
+<p>六个 Python 仓库的 24 道已揭晓开发题。固定历史定位结果。完整编辑每题最多三次，短编辑每题最多一次。执行率只统计收到了完整公开运行结果的请求，结果错误也计入执行。</p></header>
+<div class="cards">{{cards}}</div>
+<fieldset aria-label="筛选任务">{{filters}}</fieldset>
+<div class="head"><span>编号</span><span>问题 · 点击展开</span><span>参考修复</span><span>完整</span><span>短编辑</span></div>
+{{tasks}}
+<footer>两列数字为执行次数 / 请求次数。横线表示未发出请求。辅助函数命中单独复核，不计入原入口成绩。短编辑在观察主批次早期失败后追加，两组不能合并成一个成功率。展开可查看模型输出内容，完整 JSON 已调整缩进，其中可能包含错误，请勿直接运行。</footer>
+</main>
+</html>

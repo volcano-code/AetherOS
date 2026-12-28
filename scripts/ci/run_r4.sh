@@ -8,6 +8,9 @@ unset PYTHONPATH PYTHONHOME
 bash scripts/verify_upstream_pin.sh
 python -ISB scripts/aetheros_closeout.py --published
 python -BS -m unittest discover -s tests -p 'test_2[2-6]*.py'
+python -ISB scripts/aetheros_atomic_score.py verify
+python -ISB scripts/aetheros_atomic_score.py verify --focus
+python -BS -m unittest discover -s tests -p 'test_r5*.py'
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 (

@@ -4,6 +4,10 @@
 
 一份修复空列表异常的补丁，把单元素列表也清空了。它通过了公开测试。AetherOS 在单独授权的保留检查里发现回归，阻止导出。换一份候选，维护者可以查看差异、分别批准两组断网测试、下载交付包，再在新副本中复跑和撤回。
 
+**[R5-01 · 多处协同编辑](docs/evidence/r5-01/README.md)** · [操作指南](docs/evidence/r5-01/editor.md) · [双文件真实模型演练](docs/evidence/r5-01/workbench/README.md) · [离线逐题查看](docs/evidence/r5-01/report.html)
+
+在 24 道已揭晓的开发题上，参考补丁可表达数从 2 提升至 20。固定原定位结果，完整编辑执行 13/55 次，单表达式补充实验执行 6/20 次。原入口保留输入分别通过 2/24 和 1/24。下方的 R4 候选包只回放此前版本。
+
 **[下载 R4.26.0-rc1 离线回放](https://github.com/volcano-code/AetherOS/raw/cd21210f4bc7697bce9fb82efb4b5ef72a7a894c/releases/candidates/AetherOS-R4.26.0-rc1.zip)** · [校验值](releases/candidates/AetherOS-R4.26.0-rc1.zip.sha256) · [90 秒演示](docs/evidence/r4-26/DEMO.mp4) · [自己运行工作台](docs/evidence/r4-26/local.md) · [结项证据](docs/evidence/r4-26/README.md)
 
 [![审批演练中，人工反例通过公开测试，但保留检查只有六项通过，系统拦截交付](docs/evidence/r4-26/rejected.png)](docs/evidence/r4-26/START.md)

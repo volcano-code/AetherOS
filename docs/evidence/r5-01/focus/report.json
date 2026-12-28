@@ -1,0 +1,546 @@
+{
+  "batch": "42ccdaf5c9f7d0ef0f46b15d125f44542d6050c79fce00167ca3ca4608add3e6",
+  "scope": "disclosed_development_single_expression",
+  "tasks": {
+    "F01": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 1,
+      "located": true,
+      "target": "A",
+      "public": true,
+      "observed_pass": true,
+      "status": "passed",
+      "observations": [
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "error",
+          "ValueError"
+        ]
+      ],
+      "first_execution": 1
+    },
+    "F02": {
+      "prior_attempts": 0,
+      "prior_executed": 0,
+      "attempts": 0,
+      "executed": 0,
+      "located": false,
+      "target": null,
+      "public": false,
+      "observed_pass": false,
+      "status": "no_location",
+      "observations": [],
+      "first_execution": null
+    },
+    "F03": {
+      "prior_attempts": 2,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F04": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": false,
+      "target": "B",
+      "public": false,
+      "observed_pass": false,
+      "status": "wrong_location",
+      "observations": [],
+      "first_execution": null
+    },
+    "F05": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F06": {
+      "prior_attempts": 2,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 1,
+      "located": false,
+      "target": "B",
+      "public": false,
+      "observed_pass": true,
+      "status": "peer_passed",
+      "observations": [
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      ],
+      "first_execution": 1
+    },
+    "F07": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F08": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F09": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 1,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "failed",
+      "observations": [],
+      "first_execution": 1
+    },
+    "F10": {
+      "prior_attempts": 0,
+      "prior_executed": 0,
+      "attempts": 0,
+      "executed": 0,
+      "located": false,
+      "target": null,
+      "public": false,
+      "observed_pass": false,
+      "status": "no_location",
+      "observations": [],
+      "first_execution": null
+    },
+    "F11": {
+      "prior_attempts": 3,
+      "prior_executed": 2,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F12": {
+      "prior_attempts": 2,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F13": {
+      "prior_attempts": 2,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 1,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "failed",
+      "observations": [],
+      "first_execution": 1
+    },
+    "F14": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F15": {
+      "prior_attempts": 3,
+      "prior_executed": 3,
+      "attempts": 1,
+      "executed": 1,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "failed",
+      "observations": [],
+      "first_execution": 1
+    },
+    "F16": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F17": {
+      "prior_attempts": 0,
+      "prior_executed": 0,
+      "attempts": 0,
+      "executed": 0,
+      "located": false,
+      "target": null,
+      "public": false,
+      "observed_pass": false,
+      "status": "no_location",
+      "observations": [],
+      "first_execution": null
+    },
+    "F18": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F19": {
+      "prior_attempts": 3,
+      "prior_executed": 1,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F20": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 1,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "failed",
+      "observations": [],
+      "first_execution": 1
+    },
+    "F21": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F22": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    },
+    "F23": {
+      "prior_attempts": 0,
+      "prior_executed": 0,
+      "attempts": 0,
+      "executed": 0,
+      "located": false,
+      "target": null,
+      "public": false,
+      "observed_pass": false,
+      "status": "no_location",
+      "observations": [],
+      "first_execution": null
+    },
+    "F24": {
+      "prior_attempts": 3,
+      "prior_executed": 0,
+      "attempts": 1,
+      "executed": 0,
+      "located": true,
+      "target": "A",
+      "public": false,
+      "observed_pass": false,
+      "status": "rejected",
+      "observations": [],
+      "first_execution": null
+    }
+  },
+  "totals": {
+    "tasks": 24,
+    "selected": 20,
+    "located": 18,
+    "prior": {
+      "attempts": 56,
+      "executed": 12,
+      "tasks_executed": 9
+    },
+    "execution_coverage": {
+      "gained": [
+        "F06",
+        "F13",
+        "F20"
+      ],
+      "lost": [
+        "F05",
+        "F07",
+        "F11",
+        "F16",
+        "F18",
+        "F19"
+      ]
+    },
+    "attempts": 20,
+    "executed": 6,
+    "tasks_executed": 6,
+    "rescued_execution": 0,
+    "first_executed": 6,
+    "public": 1,
+    "observed_pass": 2,
+    "peer_passed": 1,
+    "passed": 1,
+    "errors": {
+      "compile_error": 2,
+      "protected_effect": 1,
+      "unbound_local": 1,
+      "unchanged": 10,
+      "wrong_result": 4
+    },
+    "layers": {
+      "execution": 6,
+      "policy": 12,
+      "syntax": 2
+    },
+    "tokens": {
+      "prompt_tokens": 9541,
+      "completion_tokens": 529,
+      "total_tokens": 10070
+    },
+    "model_ms": 560722,
+    "paid_calls": 0
+  }
+}
