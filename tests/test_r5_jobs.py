@@ -98,6 +98,9 @@ class Compose(unittest.TestCase):
         self.restart()
         job = self.service.history()[0][body["id"]]
         self.assertEqual(set(self.service._candidate(job)), {"stock.py", "helper.py"})
+        with patch("aetheros.workbench.atomic_edit.from_diff", return_value=({}, {}, "")):
+            with self.assertRaises(ApprovalError):
+                self.service._candidate(job)
         for k, v in (("sites", {"A": job["citation"]}), ("issue", "drift"), ("round", 2)):
             with self.assertRaises(ApprovalError):
                 self.service._candidate(dict(job, **{k: v}))

@@ -73,6 +73,7 @@ def candidate(repo, job):
             and repo.revision == job["revision"]
             and code == a["code"]
             and diff == a["diff"]
+            and atomic_edit.from_diff(repo, job["sites"], diff) == (code, modules, diff)
             and job["binding"] == _binding(job, a, modules),
             "proposal drift",
         )
