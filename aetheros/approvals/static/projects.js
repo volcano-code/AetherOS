@@ -143,6 +143,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     }
     const delivery=new Option("仓库原生测试 · 问题描述生成补丁","deliver");
     if (data.delivery_policy && Object.keys(data.contracts||{}).length) mode.add(delivery);
+    const compose=new Option("R5-01 · 多处协同编辑","compose");
+    if (data.atomic_policy && Object.keys(data.contracts||{}).length) mode.add(compose);
+    const nativeMode=()=>["deliver","compose"].includes(mode.value);
     if (data.recovery_policy) mode.add(new Option("全仓定位 · 执行反馈纠错","recover"));
     if (data.resolution_policy) mode.add(new Option("全仓定位与消歧 · 约束表达式修复","resolve"));
     if (data.guided_policy) mode.add(new Option("表达式填空 · 约束与纠错","guided"));
@@ -170,11 +173,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     if (previous?.rules_only && data.rule_policy) mode.value=previous.model;
     function begin(preview) {
       if (!issue.value.trim()) {issue.focus();status.textContent="请先填写问题描述。";return;}
-      if (!preview && mode.value==="deliver") {
-        action({action:"deliver",repo:repo.value,issue:issue.value.trim(),model:model.value,id:crypto.randomUUID().replaceAll("-","")});
+      if (!preview && nativeMode()) {
+        action({action:mode.value,repo:repo.value,issue:issue.value.trim(),model:model.value,id:crypto.randomUUID().replaceAll("-","")});
         return;
       }
-      const raw=mode.value==="deliver"?"[]":examples.value.trim()||"[]";
+      const raw=nativeMode()?"[]":examples.value.trim()||"[]";
       try {
         const rows=JSON.parse(raw);
         if (!Array.isArray(rows)) throw Error();
@@ -205,20 +208,20 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     function update() {
       const r=repositories.get(repo.value);
       const planForDelivery=data.contracts?.[r.id];
-      delivery.disabled=!planForDelivery;
+      delivery.disabled=compose.disabled=!planForDelivery;
       if (r.id!==current) {
         if (data.delivery_policy && planForDelivery && !previous && (!data.rule_policy || selectedModel)) mode.value="deliver";
-        else if (mode.value==="deliver") mode.value=fallback;
+        else if (nativeMode()) mode.value=fallback;
         current=r.id;
       }
-      const native=mode.value==="deliver", rules=ruleMode();
+      const native=nativeMode(), rules=ruleMode();
       model.disabled=rules;
       if (rules) {
         if (model.value!=="off") selectedModel=model.value;
         model.value="off";
       } else if (model.value==="off") model.value=selectedModel;
       locate.hidden=rules && mode.value==="lexical";
-      search.hidden=rules;
+      search.hidden=rules || mode.value==="compose";
       auto.textContent=rules?"授权规则搜索":"授权自主定位与修复";
       exampleField.firstElementChild.textContent=rules?"公开复现样例（必填）":"公开复现样例（可选）";
       help.textContent=rules?"请提供 1 至 8 组位置参数。每组填写实际值 actual 或异常名 actual_error，以及期望值 expected。至少有一组会失败。":ordinaryHelp;
@@ -229,7 +232,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         (files ? files+" 个测试文件" : "未找到仓库测试");
       auto.disabled=(!rules && !model.value)||data.busy;
       const extended=["extended","statement","expression","compact","guided"].includes(mode.value);
-      const active={deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
+      const active={compose:data.atomic_policy,deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
       const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       const experiment=data.rule_policy?"实验功能 · ":"";
@@ -253,7 +256,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         guide.replaceChildren(el("h2","","仓库验收"),el("strong","",r.name),el("code","",r.revision),
           el("h3","","公开 "+plan.public+" 项 · 独立 "+plan.independent+" 项"),
           el("code","project-path",plan.suite),
-          el("p","","只需填写问题与预期行为。BGE-M3 从父提交检索候选函数，本地模型选取并读取一个函数，生成可审核的语句修改。"),
+          el("p","",mode.value==="compose"?
+            "描述问题与预期行为。本地模型从 BGE-M3 检索结果中选取一个函数，可同时修改一个关联函数。支持整函数重写、语句增删及跨文件补丁。前两次修改未通过检查时，最后一次可改为只填一个表达式。":
+            "只需填写问题与预期行为。BGE-M3 从父提交检索候选函数，本地模型选取并读取一个函数，生成可审核的语句修改。"),
           el("p","","提案不会自动运行仓库代码。请先审核差异，再分别批准公开测试和独立验收。两者都通过后可以下载交付包。"),
           el("p","","公开测试失败可授权再提案一次。新补丁须重新审核。整个过程不会改写当前工作目录。"));
         return;
@@ -573,7 +578,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.rules_only?"规则搜索记录":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.rules_only?"规则搜索记录":j.atomic?"多处协同编辑 · 第 "+j.round+" 份提案":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     const config=data.contracts?.[j.repo];
     const bundle=j.contract && config?.binding===j.contract ? config : null;
     timing(j,j.progress?left:right);
@@ -647,7 +652,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           record.append(el("strong","","编辑 "+step.round+" · "+anchors+" · "+outcome));
           const details=[];
           const revision=s.revisions?.[step.round-1];
-          if (step.format) details.push(({choice:"模型从限定条件中选择",guard:"模型补全保护条件和返回值",predicate:"模型补全分支条件"})[step.format]||"结构化编辑");
+          if (step.layer) details.push(({response:"模型输出",scope:"修改范围",syntax:"语法与编译",policy:"行为约束",review:"待审核"})[step.layer]||step.layer);
+          if (step.operations) details.push(step.operations.map(op=>({before:"在前面插入",after:"在后面插入",rewrite:"重写函数",replace:"替换语句",delete:"删除语句",header:"修改分支或循环条件"})[op]||op).join("、"));
+          if (step.format) details.push(({focus:"模型填入单个表达式",choice:"模型从限定条件中选择",guard:"模型补全保护条件和返回值",predicate:"模型补全分支条件"})[step.format]||"结构化编辑");
           if (step.error && revision && roles[revision.strategy]) details.push(roles[revision.strategy]);
           if (step.normalized) details.push("已规范化表达式");
           if (step.error) details.push(errors[step.error]||step.error);

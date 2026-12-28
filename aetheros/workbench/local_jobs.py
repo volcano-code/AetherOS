@@ -11,7 +11,7 @@ from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, na
 from .local_repository import Repository, fingerprint
 from .progress import Cancelled, SessionIndex, Timer
 from . import live_resolution
-from . import acceptance, delivery_agent, delivery_bundle, recovery_agent, review_cycle, rule_search
+from . import acceptance, atomic_jobs, delivery_agent, delivery_bundle, recovery_agent, review_cycle, rule_search
 
 STREAM = "workbench:local-repository:v1"
 RUNNING = {"generating", "testing", "accepting"}
@@ -154,6 +154,7 @@ class LocalJobs:
                         resolution_policy=resolution.descriptor(),
                         recovery_policy=recovery_agent.descriptor(),
                         delivery_policy=delivery_agent.descriptor(),
+                        atomic_policy=atomic_jobs.descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -211,11 +212,13 @@ class LocalJobs:
                     return delivery_bundle.export(self._contract(job), job, self._candidate(job))
                 except (KeyError, TypeError, ValueError, AttributeError) as exc:
                     raise ApprovalError("stale_project_review", 409) from exc
-            if action in ("deliver", "propose"):
+            if action in ("deliver", "propose", "compose"):
                 extra = ("choice", "edits") if action == "propose" else ()
                 fields(body, "action", "id", "repo", "issue", "model", *extra)
                 repo, issue = self._input(body)
                 job = delivery_agent.reserve(repo, issue, body, self.auto_models, self.contracts, jobs)
+                if action == "compose":
+                    job["atomic"] = True
             elif action == "revise":
                 fields(body,"action","id","binding","proposal")
                 if jobs.get(body["id"],{}).get("repo") not in self.repos:
@@ -332,7 +335,8 @@ class LocalJobs:
         repo = self.repos[job["repo"]]
         last = job["attempts"][-1]
         if job.get("delivery"):
-            return delivery_agent.candidate(repo, job)
+            agent = atomic_jobs if job.get("atomic") else delivery_agent
+            return agent.candidate(repo, job)
         if job.get("linked"):
             return linked_jobs.candidate(repo, job)
         if job.get("auto"):
@@ -400,7 +404,8 @@ class LocalJobs:
                 ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
                 live_resolution.preview(job, repo, ticket, self.vectors, self._effect(who))
             elif job["status"] == "generating" and job.get("delivery"):
-                delivery_agent.generate(job, repo, self.profiles[job["model"]], self.vectors, self._effect(who))
+                agent = atomic_jobs if job.get("atomic") else delivery_agent
+                agent.generate(job, repo, self.profiles[job["model"]], self.vectors, self._effect(who))
             elif job["status"] == "generating" and job.get("rules_only"):
                 linked_jobs.generate(job, repo, (), vectors=self.vectors, effect=self._effect(who))
             elif job["status"] == "generating" and job.get("resolve"):
