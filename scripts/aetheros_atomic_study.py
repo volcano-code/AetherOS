@@ -14,9 +14,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--roots", nargs=6, required=True, type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--focus", action="store_true", help="separate one-expression study")
     args = parser.parse_args()
     roots = {r.name.removesuffix(".git"): r for r in args.roots}
-    asyncio.run(study.run(args.out, roots))
+    runner = study
+    if args.focus:
+        from aetheros.history import focus_study as runner
+    asyncio.run(runner.run(args.out, roots))
 
 
 if __name__ == "__main__":
