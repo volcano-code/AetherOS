@@ -1,5 +1,6 @@
 """Portable native approval receipts and reversible application on a fresh Python snapshot."""
 
+from dataclasses import replace
 from difflib import unified_diff
 from pathlib import Path
 from subprocess import SubprocessError
@@ -106,6 +107,21 @@ def _identify(spec, dependencies, doc, expected):
         "pin the exact parent",
     )
     plan = native.plan_for(spec, description["revision"], description["suite"], dependencies)
+    # Repository.key also includes the checkout basename. Never use a package's
+    # aliases to select a checkout, commit, test or dependency. After reconstructing
+    # both snapshots locally, carry only these two display identities across copies.
+    aliases = {k: description[k] for k in ("repo", "reference")}
+    require(
+        all(type(v) is str and native.SHA.fullmatch(v) for v in aliases.values())
+        and aliases["repo"] == item["job"]["repo"]
+        and description["parent_revision"] == item["job"]["revision"]
+        and (aliases["repo"] == aliases["reference"])
+        == (description["parent_revision"] == description["revision"]),
+        "inconsistent repository identity",
+    )
+    portable = dict(plan.description, **aliases)
+    require(fingerprint(portable) == fingerprint(description), "snapshot differs from approval")
+    plan = replace(plan, description=portable)
     contract = acceptance.Contract(plan, item["contract"])
     paths = item["files"]
     require(

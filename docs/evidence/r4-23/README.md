@@ -41,6 +41,7 @@ python -IB scripts/aetheros_rejected_delivery.py \
 
 ## 用本机的 Git 对象做新复验
 
+复验可以使用目录名不同的本机副本。系统以实际 Git 对象重建两份快照，核对提交、源码、测试、依赖和原有回执，只沿用已批准包内的两个仓库标识。日常审批仍要求仓库标识完全一致。
 需要本机 Docker、已具备两个相邻 Git 对象的可信仓库、固定的 pytest 镜像和依赖。离线测试不安装依赖。下例变量由操作者设置，`HUMANIZE` 为本地 humanize 仓库目录，`H_DEPS` 为按摘要固定的私有测试包，格式为 `文件路径::sha256:摘要`。输出路径须尚未存在。
 
 ```bash
@@ -69,7 +70,7 @@ python scripts/aetheros_delivery.py prepare \
 
 - 由 `scripts/aetheros_native_deps.py` 使用本机纯 Python 分发包的 RECORD 建立私有包。humanize 使用 freezegun 1.5.5、python-dateutil 2.9.0.post0、six 1.17.0 及父版翻译目录。python-dotenv 的测试使用 IPython 8.30.0 等 16 个发行包和 click 的固定父版。具体版本、源清单和镜像见各包的 `package.contract.plan` 和 `package.contract.parent.image`。
 - 仅支持固定的 Python 快照、受支持的 pytest 文件或测试类、受控依赖和受限编辑。独立检查与公开检查共享收集过程，但在单独容器内运行互不重叠的测试节点。无法保证未覆盖的行为。只对可信项目启用。
-- 停止请求绑定正在运行的授权。短暂等待当前推理、容器或嵌入批次结束后清理，后续步骤不再执行。实测在 392 像素浏览器中取消索引，没有生成 token。另一项合成测试在修复后故意延迟 45 秒，约 30.4 秒被终止，清理已确认，无法重测、继续验收或导出。
+- 可停止的流程包括仅定位、全仓消歧、执行反馈修复、原生修复、规则搜索和独立授权的测试。停止请求绑定本次授权，等待正在进行的操作结束并清理，后续步骤不再执行。旧版生成流程无法在各次调用之间停止，界面会提示等待生成结束，服务端拒绝无效的停止请求。实测在 392 像素浏览器中取消索引，没有生成 token。另一项合成测试在修复后故意延迟 45 秒，约 30.4 秒被终止，清理已确认，无法重测、继续验收或导出。
 - 上游许可随样板保存，参见 [humanize](deliveries/H1-LICENSE.txt) 和 [python-dotenv](deliveries/D1-LICENSE.txt)。本地模型、Docker 镜像、第三方测试包与用户目录不在交付包内。
 
 ## R4-23C　首次提案前，时间花在哪里

@@ -1,6 +1,5 @@
 """Serve the pre-registered A and B control paths without a generative model session."""
 
-from contextlib import nullcontext
 from dataclasses import asdict
 import re
 from time import monotonic_ns
@@ -11,11 +10,9 @@ from aetheros.history.admit_runner import fingerprint
 from . import (
     auto_jobs,
     evidence_search,
-    execution_context,
     grounded_revision,
-    local_execution,
+    live_resolution,
     native_jobs,
-    resolution,
 )
 
 VERSION = grounded_revision.VERSION
@@ -97,32 +94,5 @@ def _lexical(repo, ticket, trace):
 
 async def generate(repo, ticket, *, route, vectors, effect=None):
     require(route in ROUTES and supported(ticket), "expected a reproduced failure")
-    locating = True
-
-    def stage(name):
-        return effect(name) if effect else nullcontext()
-
-    def read(cite, text):
-        with stage("read"):
-            return local_execution.read(cite, text)
-
-    def trace(*args):
-        with stage("probe" if locating else "candidate"):
-            return execution_context.spectrum(*args)
-
-    class Index:
-        def score(self, repo, issue):
-            with stage("index"):
-                return vectors.score(repo, issue)
-
-    def locate(repo, ticket, index, trace):
-        nonlocal locating
-        point = (
-            _lexical(repo, ticket, trace)
-            if route == "lexical"
-            else resolution.locate(repo, ticket, index, trace)
-        )
-        locating = False
-        return point
-
-    return await grounded_revision.decide(repo, ticket, None, read, trace, Index(), locator=locate)
+    lexical = _lexical if route == "lexical" else None
+    return await live_resolution.Search(vectors, effect, lexical).decide(repo, ticket)

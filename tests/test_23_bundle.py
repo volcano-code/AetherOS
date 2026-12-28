@@ -64,6 +64,37 @@ class Bundle(TestCase):
             self.before, {f.name: f.read_bytes() for f in self.path.iterdir() if f.is_file()}
         )
 
+    def test_rehearse_same_objects_under_a_different_directory_name(self):
+        from shutil import copytree
+        from aetheros.workbench import acceptance, delivery_bundle as bundle, delivery_receipts
+
+        self.delivery()
+        copy = copytree(self.path, self.path.with_name("different-name"))
+        spec = str(copy) + "::" + self.repo.revision
+        plan = self.contract.plan
+        other = part.plan_for(spec, self.repo.revision, plan.description["suite"], ())
+        self.assertNotEqual(other.description["repo"], plan.description["repo"])
+        # Normal approvals must still bind the actual checkout.
+        with self.assertRaises(ValueError):
+            acceptance.Contract(other, self.contract.record)
+        with patch.object(part, "run", side_effect=self.run_check) as worker:
+            record = bundle.rehearse(spec, (), self.doc, self.doc["digest"])
+            self.assertEqual(worker.call_count, 4)
+            self.assertTrue(
+                delivery_receipts.audit(self.doc, record, self.doc["digest"])["rehearsed"]
+            )
+        self.assertEqual((copy / "stock.py").read_text(), "uncommitted\n")
+        with patch.object(part, "run") as worker:
+            for key in ("original", "comparison", "tests", "dependency_digest", "reference"):
+                doc = deepcopy(self.doc)
+                doc["package"]["contract"]["plan"][key] = "0" * 64
+                doc["digest"] = fingerprint(doc["package"])
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    bundle.rehearse(spec, (), doc, doc["digest"])
+            with self.assertRaises(ValueError):
+                bundle.rehearse(str(copy) + "::" + "0" * 40, (), self.doc, self.doc["digest"])
+            worker.assert_not_called()
+
     def test_tampered_bundle_never_reaches_pytest(self):
         self.delivery()
         from aetheros.workbench import delivery_bundle as bundle

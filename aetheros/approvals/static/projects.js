@@ -460,6 +460,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         el("p","project-meta","本次授权已运行 "+seconds(live.elapsed_ms)));
       panel.setAttribute("role","status");
       if (live.stopping) panel.append(el("p","","已请求停止。等待当前操作退出并清理。"));
+      else if (live.stoppable===false) panel.append(el("p","","此模式在生成期间无法停止。生成结束后，你可以查看或拒绝提案。"));
       else panel.append(button("停止后续步骤",()=>action({action:"stop",id:j.id,binding:live.reservation}),"danger"),
         el("p","project-meta","正在进行的操作会先结束，后续步骤不再执行。"));
       side.append(panel);
@@ -470,7 +471,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     for (const row of entries) {
       if (row.waiting_ms) item.append(el("p","project-meta","等待审核 "+seconds(row.waiting_ms)));
       const cache={cold:"建立索引",warm:"复用文档",memory:"复用同一查询"};
-      const suffix=row.cache?" · "+cache[row.cache]:"";
+      const suffix=cache[row.cache] && !(j.rules_only && j.model==="lexical")?" · "+cache[row.cache]:"";
       item.append(el("strong","",(states[row.outcome]||row.outcome)+" · "+seconds(row.elapsed_ms)+suffix));
       const sums=new Map();
       for (const s of row.stages) sums.set(s.name,(sums.get(s.name)||0)+s.elapsed_ms);
@@ -508,9 +509,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     const labels={matched:"现象一致",different_actual:"实际值不符",signature:"参数不符",
       receiver:"需要实例或类",no_trace:"缺少轨迹",no_failure:"未复现",static:"仅静态",
       incompatible:"异常不符",unsupported:"暂不支持"};
+    const cache=pt.model===null?"未使用向量缓存":"命中缓存 "+pt.hits+" 个";
+    const index=pt.model===null?"":"索引 "+(pt.index_ms/1000).toFixed(1)+" 秒，";
     const details=box("project-probes",el("h3","","函数取证"),
-      el("p","",pt.functions+" 个函数 · 命中缓存 "+pt.hits+" 个 · 复现现象 "+pt.matched+" 个"),
-      el("p","project-meta","索引 "+(pt.index_ms/1000).toFixed(1)+" 秒，排序 "+pt.ranking_ms+
+      el("p","",pt.functions+" 个函数 · "+cache+" · 复现现象 "+pt.matched+" 个"),
+      el("p","project-meta",index+"排序 "+pt.ranking_ms+
         " 毫秒，探测 "+(pt.probe_ms/1000).toFixed(1)+" 秒"));
     for (const item of pt.candidates) {
       const row=box("project-probe",el("code","",item.symbol+"   "+item.path+" L"+item.start),

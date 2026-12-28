@@ -31,7 +31,9 @@ def registration():
     _, experiment, reserve = blind_score.registration()
     require(
         fingerprint(plan) == PLAN
-        and plan["strategy"] == agent.descriptor()
+        # Preserve the registered prompt version and check every budget against
+        # the live policy. Historical receipts never become results for a new prompt.
+        and plan["strategy"] == dict(agent.descriptor(), version="R4-23.5")
         and plan["profile"] == experiment["profile"]
         and list(plan["tickets"]) == list(reserve["native"])
         and {k: t["identity"] for k, t in plan["tickets"].items()} == reserve["native"],

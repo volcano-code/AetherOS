@@ -10,6 +10,7 @@ from aetheros.ledger import ConcurrentAppendError, EventAppend, GENESIS_HASH, ca
 from . import auto_jobs, linked_jobs, local_execution as engine, native_jobs, native_snapshot, resolution
 from .local_repository import Repository, fingerprint
 from .progress import Cancelled, SessionIndex, Timer
+from . import live_resolution
 from . import acceptance, delivery_agent, delivery_bundle, recovery_agent, review_cycle, rule_search
 
 STREAM = "workbench:local-repository:v1"
@@ -22,8 +23,25 @@ def fields(body, *keys):
         raise ApprovalError("invalid_project_request", 400)
 
 
+def stoppable(job):
+    # Pre-R4-21 generators own several I/O calls internally and have no boundary
+    # for stopping between calls. Their separately approved test runs do.
+    return job["status"] in {"testing", "accepting"} or (
+        job["status"] == "generating" and bool(job.get("locate") or job.get("resolve"))
+    )
+
+
+def clear_unused_cache(job):
+    # R4-23's timer assumes a resolution implies a vector search. Lexical jobs
+    # skip the index completely. Normalize old rows only on a public copy.
+    if job.get("rules_only") and job.get("model") == "lexical":
+        for row in job.get("timeline", []):
+            row["cache"] = None
+
+
 def public(job):
     result = deepcopy(job)
+    clear_unused_cache(result)
     for attempt in result["attempts"]:
         attempt.pop("code", None)
         attempt.pop("edits", None)
@@ -89,7 +107,7 @@ class LocalJobs:
     def _stop(self, who, body, jobs, head):
         fields(body, "action", "id", "binding")
         job = jobs.get(body["id"])
-        if (not job or self.active != job["id"] or job["status"] not in RUNNING
+        if (not job or self.active != job["id"] or not stoppable(job)
                 or self.timer.stopping or self.timer.reservation != body["binding"]
                 or job.get("progress", {}).get("reservation") != body["binding"]):
             raise ApprovalError("stale_project_review", 409)
@@ -125,7 +143,7 @@ class LocalJobs:
                         item["status"] = "interrupted"
                         item.pop("progress", None)
                     else:
-                        item["progress"] = self.timer.live()
+                        item["progress"] = dict(self.timer.live(), stoppable=stoppable(job))
                 visible.append(item)
                 if len(visible) == 20:
                     break
@@ -292,7 +310,7 @@ class LocalJobs:
                 raise ApprovalError("project_busy", 409)
             if job["status"] in RUNNING:
                 timer = Timer(job, action, jobs.get(job.get("parent")) if action == "revise" else None)
-                job["progress"] = timer.live()
+                job["progress"] = dict(timer.live(), stoppable=stoppable(job))
             try:
                 events.append(EventAppend(STREAM, "project."+action, who.owner_id, job))
                 self.queue._command(who, events, {STREAM: head})
@@ -379,18 +397,15 @@ class LocalJobs:
                 self._checkpoint(who, "container")
                 native_jobs.execute(self.native, job, lambda: self._checkpoint(who))
             elif job.get("locate"):
-                self._checkpoint(who, "index")
                 ticket = auto_jobs.ticket(job["issue"], job.pop("examples"))
-                resolution.preview(job, repo, ticket, self.vectors)
+                live_resolution.preview(job, repo, ticket, self.vectors, self._effect(who))
             elif job["status"] == "generating" and job.get("delivery"):
                 delivery_agent.generate(job, repo, self.profiles[job["model"]], self.vectors, self._effect(who))
             elif job["status"] == "generating" and job.get("rules_only"):
                 linked_jobs.generate(job, repo, (), vectors=self.vectors, effect=self._effect(who))
             elif job["status"] == "generating" and job.get("resolve"):
-                if not job.get("recover"):
-                    self._checkpoint(who, "generate")
                 linked_jobs.generate(job, repo, self.profiles[job["model"]], vectors=self.vectors,
-                                     effect=self._effect(who) if job.get("recover") else None)
+                                     effect=self._effect(who))
             elif job["status"] == "generating" and job.get("linked"):
                 self._checkpoint(who, "generate")
                 linked_jobs.generate(job, repo, self.profiles[job["model"]])
@@ -418,6 +433,7 @@ class LocalJobs:
                             job["status"] = "cancelled"
                             job.setdefault("binding", fingerprint([job["id"], self.timer.reservation]))
                         self.timer.settle(job)
+                        clear_unused_cache(job)
                         self.queue.store.append(stream_id=STREAM, event_type="project.settled",
                                                 actor_id="project-worker", payload=job,
                                                 expected_previous_hash=head)

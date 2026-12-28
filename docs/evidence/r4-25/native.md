@@ -44,3 +44,33 @@ python -IB scripts/aetheros_native_score.py replay \
 ```
 
 重算成绩的规范 JSON 摘要为 `695dbd72415b00b7c351e60c139b99fc815458d439dffad39776ee3da3a09759`。
+
+## 核对历史版本
+
+六项原生任务使用 R4-23.5。结项复核后，工作台更新到 R4-23.6。重新提案时会先保留公开失败数、总数、可披露的首个测试名和最近一次校验错误，再按字节预算提供上次改动与带行号的原始代码。本次更新只做回归验证，未重跑这六项任务。
+
+在包含登记提交的本地 Git 仓库根目录执行以下命令。第一步核对登记文件中 16 个源码摘要，第二步核验每个流程的模型请求回执、审批与交付状态。只需读取已经保存的对象。
+
+```bash
+GIT_ALLOW_PROTOCOL="" GIT_NO_LAZY_FETCH=1 GIT_NO_REPLACE_OBJECTS=1 python -ISB - <<'PY'
+from hashlib import sha256
+from subprocess import check_output
+import json
+from pathlib import Path
+
+source = "4b471a4bbe4b9bc45810c945ae1138991cbd08ea"
+path = "docs/evidence/r4-25/native-plan.json"
+def read(name):
+    return check_output(["git", "cat-file", "blob", source + ":" + name])
+
+plan = read(path)
+if plan != Path(path).read_bytes():
+    raise SystemExit("registration changed")
+files = json.loads(plan)["sources"]
+for name, expected in files.items():
+    if sha256(read(name)).hexdigest() != expected:
+        raise SystemExit(name)
+print(len(files), "registered source files match")
+PY
+python -ISB scripts/aetheros_native_score.py verify
+```

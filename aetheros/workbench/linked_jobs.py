@@ -17,6 +17,7 @@ from . import (
     grounded_revision,
     guided_agent,
     linked_agent,
+    live_resolution,
     long_agent,
     long_edit,
     recovery_agent,
@@ -183,6 +184,9 @@ def generate(job, repo, profile, *, vectors=None, effect=None):
         options.update(route=job["model"], effect=effect)
     if job.get("recover"):
         options.update(native=job.get("native_feedback"), effect=effect)
+    if agent is resolution and effect is not None:
+        agent = live_resolution
+        options.update(effect=effect)
     location, audit, changes = asyncio.run(agent.generate(repo, ticket, *profile, **options))
     audit = audit or dict(
         status="ambiguous" if location["ambiguous"] else "not_located",
