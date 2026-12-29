@@ -76,6 +76,51 @@ class Reliable(unittest.TestCase):
         )
         self.assertNotIn(body["examples"], str(doc))
 
+    def test_public_retry_preserves_witnesses_and_never_learns_from_independent_failure(self):
+        # Two plausible edits both satisfy (3, 2) but differ for negative and zero adjustments.
+        def partial(expression):
+            value = alternatives("+")
+            value["fix"]["python"] = "return " + expression
+            value["revision"]["expression"] = expression
+            return value
+
+        self.attach()
+        first = partial("current + extra if extra > 0 else current")
+        later = partial("current + extra if extra else 0")
+        body = self.body()
+        with prior.prior.offline([first]):
+            self.send(body)
+            old = self.wait("review")
+        self.operate(old, "test", "failed", [0])
+        self.restart()
+        with prior.prior.offline([first, later]) as prompts:
+            self.send(dict(old, action="revise", proposal=uuid4().hex))
+            new = self.wait("review")
+        self.assertEqual([p["stage"] for p in prompts], ["correct", "correct"])
+        self.assertIn("current + extra if extra > 0", prompts[0]["context"])
+        self.assertIn("duplicate_ast", prompts[-1]["context"])
+        self.assertNotIn("private", json.dumps(prompts))
+        self.assertEqual(self.service.history()[0][new["id"]]["public_examples"], body["examples"])
+        self.assertEqual(
+            self.send()["jobs"][0]["attempts"][0]["summary"]["decision"]["counts"][
+                "model_executions"
+            ],
+            1,
+        )
+        self.send(dict(old, action="test"), status=409)
+        self.send(dict(new, action="accept"), status=409)
+        self.operate(new, "test", "passed")
+        self.operate(new, "accept", "independent_failed", [3])
+        self.restart()
+        with prior.prior.offline([]) as prompts:
+            self.send(dict(new, action="revise", proposal=uuid4().hex), status=409)
+            self.send(dict(new, action="bundle"), status=409)
+        self.assertFalse(prompts)
+        independent = self.send()["jobs"][0]["checks"]["independent"]
+        self.assertEqual(independent["after"]["failed"], 1)
+        for name in ("private", "failed_indices", "failures", "nodes"):
+            self.assertNotIn(name, json.dumps(independent))
+
     def test_empty_witnesses_static_only_and_revision_preserves_policy(self):
         self.attach()
         with prior.prior.offline([prior.DIAG, alternatives("*")]):
