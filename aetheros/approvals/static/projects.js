@@ -841,7 +841,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         for (const [name,version] of Object.entries(versions)) {
           const s=summary[name], rate=s.requests?(s.executions/s.requests*100).toFixed(2)+"%":"无请求";
           view.append(box("project-score",
-            box("",el("strong","",version+" · 编辑执行率"),el("p","",s.executions+" 次执行 / "+s.requests+" 次请求")),
+            box("",el("strong","",version+" · 编辑执行率"),
+              el("p","",s.executions+" 次执行 / "+s.requests+" 次请求 · 至少执行 "+s.coverage+"/"+s.tasks+" 题"),
+              el("small","project-meta",s.tokens+" token · 模型累计 "+(s.model_ms/1000).toFixed(1)+" 秒")),
             el("b","",rate),el("span","","公开通过 "+s.public+"/"+s.tasks+" 题，独立通过 "+s.independent+"/"+s.tasks+" 题")));
         }
         const s=summary.reliable;
@@ -850,6 +852,18 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           el("p","","首轮未执行、后续成功执行 "+s.executed_after_rejection+" 题。执行失败后改到公开通过 "+s.corrected_after_execution+" 题。"),
           el("p","","上游变更测试单列，R5-01 通过 "+summary.baseline.upstream+" 题，R5-02 通过 "+s.upstream+" 题。未复现、跳过或缺少依赖均未计入。"),
           el("h3","","逐题回看"));
+        const filter=el("select"), tally=el("p","project-meta");
+        tally.setAttribute("role","status");
+        const groups=[
+          ["all","全部",()=>true],
+          ["new","仅新版独立通过",(r,b)=>r.status==="passed" && b.status!=="passed"],
+          ["lost","仅旧版独立通过",(r,b)=>r.status!=="passed" && b.status==="passed"],
+          ["failed","新版未独立通过",r=>r.status!=="passed"],
+          ["retry","新版多轮纠错",r=>r.requests>1],
+          ["miss","定位偏差或缺失",r=>["no_location","wrong_location"].includes(r.status)]
+        ];
+        view.append(label("按新版结果筛选",filter,"project-edit-filter"),tally);
+        const reviews=[];
         for (const row of rows) {
           const title=row.id+" · "+row.repo+" · "+(labels[row.arms.reliable.status]||"未通过");
           const body=box("project-readout",el("code","project-path",row.symbol));
@@ -859,8 +873,22 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
             body.append(el("p","",version+" · "+(labels[arm.status]||"未通过")+" · 上游测试"+(checks[arm.upstream]||"未确认")),
               el("p","project-meta",arm.requests?arm.executions+"/"+arm.requests+" 次执行 · "+steps:"未发出模型请求"));
           }
-          view.append(fold(title,body));
+          const article=fold(title,body);
+          reviews.push({article,arms:row.arms});
+          view.append(article);
         }
+        const matches=new Map();
+        for (const [value,caption,test] of groups) {
+          const list=new Set(reviews.filter(({arms})=>test(arms.reliable,arms.baseline)));
+          matches.set(value,list);
+          filter.add(new Option(caption+" · "+list.size+" 题",value));
+        }
+        filter.onchange=()=>{
+          const selected=matches.get(filter.value);
+          for (const review of reviews) review.article.hidden=!selected.has(review);
+          tally.textContent="显示 "+selected.size+"/"+rows.length+" 题。上方指标始终按全部题目计算。";
+        };
+        filter.onchange();
       }).finally(()=>pending.remove());
     }));
   }
