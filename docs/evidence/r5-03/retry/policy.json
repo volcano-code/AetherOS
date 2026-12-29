@@ -1,0 +1,42 @@
+{
+  "version": "R5-03.2",
+  "inherited": "841f514a7ae31498fbe5094e928db2169dcd11280277e7013bcd3968c88958b8",
+  "source": {
+    "aetheros/workbench/causal_actions.py": "9fb50dfe0d2237c98630d891353a0d0994488928d85a0074e0ce3dcd63b27c94",
+    "aetheros/workbench/causal_retry.py": "be6c0861af6fa30732e06256d75ea97edad4a87dde183c64da8b1d3f1237d32c",
+    "aetheros/history/causal_retry_study.py": "3824a3bca80455f236ed10189c7595d47afae2fd4da3e053ca1746dd629c1c38",
+    "aetheros/history/causal_retry_score.py": "7f664047af593deceee1696be5392221ab1587f680d296bc0d82eab5ca2b82e7",
+    "scripts/aetheros_causal_retry.py": "5f0afaeaab80d6b546ecff39aa19064b2ea516f66c660a522b72ce75274aa666",
+    "docs/evidence/r5-03/retry/protocol.md": "73867c4f3b8ed524051f35a5f9eecff5eb5cf29d2c49d3ccd179a9376bf4fe4c"
+  },
+  "scope": "previously disclosed regression",
+  "model": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_thread": 12,
+    "num_gpu": 0,
+    "num_ctx": 4096,
+    "num_predict": 384
+  },
+  "runtime": "0.13.4",
+  "edits": 3,
+  "probes_per_edit": 1,
+  "routes": 2,
+  "catalog": 12,
+  "checked": 40,
+  "displayed": 8,
+  "arms": [
+    "rules",
+    "ordered",
+    "guided"
+  ],
+  "share": "same task, exact model payload and occurrence only",
+  "stop": "first public pass, incomplete probe, edit cap or empty rule catalog",
+  "retries": 0,
+  "primary_metric": "hidden passes / all tickets"
+}
