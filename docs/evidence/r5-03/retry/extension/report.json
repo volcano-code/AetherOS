@@ -1,0 +1,2863 @@
+{
+  "scope": "extension",
+  "batch": "524e44fb0abbe9c1fbe8b9a8e764f11365c5c931d44c84dc9c26764fdbb3c3ef",
+  "tasks": {
+    "F01": {
+      "repo": "more-itertools/more-itertools",
+      "target": "bucket._get_values",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "no_option",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unbound_local",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2140,
+          "completion": 156,
+          "model_ms": 64891
+        },
+        "guided": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unbound_local",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2140,
+          "completion": 156,
+          "model_ms": 64891
+        }
+      }
+    },
+    "F02": {
+      "repo": "pypa/packaging",
+      "target": "_Validator._invalid_metadata",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "selected",
+          "first": false,
+          "corrected_hidden": true,
+          "corrected_public": true,
+          "edits": 2,
+          "executions": 2,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 1,
+          "rule": 0,
+          "routes": 1,
+          "invalid_routes": 0,
+          "predictions": 1,
+          "matched": 0,
+          "failures": [
+            "wrong_result"
+          ],
+          "requests": 2,
+          "tokens": 1118,
+          "completion": 96,
+          "model_ms": 44401
+        },
+        "ordered": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": false,
+          "corrected_hidden": true,
+          "corrected_public": true,
+          "edits": 2,
+          "executions": 2,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "wrong_result"
+          ],
+          "requests": 1,
+          "tokens": 595,
+          "completion": 81,
+          "model_ms": 28903
+        }
+      }
+    },
+    "F03": {
+      "repo": "mahmoud/boltons",
+      "target": "ExceptionCauseMixin._get_trace_str",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "no_option",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "compile_error",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 1719,
+          "completion": 299,
+          "model_ms": 79797
+        },
+        "guided": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "compile_error",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 1719,
+          "completion": 299,
+          "model_ms": 79797
+        }
+      }
+    },
+    "F04": {
+      "repo": "pallets/click",
+      "target": "_make_cached_stream_func",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "no_option",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unchanged",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2011,
+          "completion": 176,
+          "model_ms": 69713
+        },
+        "ordered": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unchanged",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2011,
+          "completion": 176,
+          "model_ms": 69713
+        }
+      }
+    },
+    "F05": {
+      "repo": "pypa/packaging",
+      "target": "sys_tags",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "compile_error"
+          ],
+          "requests": 1,
+          "tokens": 1019,
+          "completion": 311,
+          "model_ms": 83471
+        },
+        "guided": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "selected",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 1,
+          "rule": 0,
+          "routes": 1,
+          "invalid_routes": 0,
+          "predictions": 1,
+          "matched": 0,
+          "failures": [
+            "compile_error"
+          ],
+          "requests": 2,
+          "tokens": 1671,
+          "completion": 329,
+          "model_ms": 100552
+        }
+      }
+    },
+    "F06": {
+      "repo": "more-itertools/more-itertools",
+      "target": "value_chain",
+      "located": false,
+      "arms": {
+        "rules": {
+          "status": "no_location",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "no_location",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "no_location",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        }
+      }
+    },
+    "F07": {
+      "repo": "pallets/click",
+      "target": "Parameter.type_cast_value",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 3,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "ineffective_output",
+            "wrong_result",
+            "ineffective_output"
+          ],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 2,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "ineffective_output",
+            "ineffective_output",
+            "wrong_result"
+          ],
+          "requests": 1,
+          "tokens": 717,
+          "completion": 69,
+          "model_ms": 30028
+        },
+        "guided": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 2,
+          "rule": 0,
+          "routes": 2,
+          "invalid_routes": 0,
+          "predictions": 2,
+          "matched": 1,
+          "failures": [
+            "ineffective_output",
+            "wrong_result",
+            "ineffective_output"
+          ],
+          "requests": 3,
+          "tokens": 2182,
+          "completion": 109,
+          "model_ms": 67855
+        }
+      }
+    },
+    "F08": {
+      "repo": "mahmoud/boltons",
+      "target": "JSONLIterator._align_to_newline",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "no_option",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "compile_error",
+            "compile_error",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2227,
+          "completion": 275,
+          "model_ms": 90753
+        },
+        "ordered": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 0,
+          "written": 3,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "compile_error",
+            "compile_error",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2227,
+          "completion": 275,
+          "model_ms": 90753
+        }
+      }
+    },
+    "F09": {
+      "repo": "more-itertools/more-itertools",
+      "target": "nth_combination",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "hidden_failed",
+          "passed": false,
+          "public": true,
+          "origin": "written",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 1,
+          "tokens": 701,
+          "completion": 71,
+          "model_ms": 34718
+        },
+        "guided": {
+          "status": "hidden_failed",
+          "passed": false,
+          "public": true,
+          "origin": "written",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 1,
+          "tokens": 701,
+          "completion": 71,
+          "model_ms": 34718
+        }
+      }
+    },
+    "F10": {
+      "repo": "more-itertools/more-itertools",
+      "target": "is_sorted",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "no_option",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 1,
+          "written": 3,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unchanged",
+            "runtime_error",
+            "duplicate_ast"
+          ],
+          "requests": 3,
+          "tokens": 1940,
+          "completion": 171,
+          "model_ms": 62774
+        },
+        "ordered": {
+          "status": "rejected",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 1,
+          "written": 3,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unchanged",
+            "runtime_error",
+            "duplicate_ast"
+          ],
+          "requests": 3,
+          "tokens": 1940,
+          "completion": 171,
+          "model_ms": 62774
+        }
+      }
+    },
+    "F11": {
+      "repo": "pypa/packaging",
+      "target": "DependencyGroupResolver._parse_group",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "no_option",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 3,
+          "written_runs": 3,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "ineffective_output",
+            "regression",
+            "ineffective_output"
+          ],
+          "requests": 3,
+          "tokens": 3407,
+          "completion": 186,
+          "model_ms": 114899
+        },
+        "guided": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 3,
+          "written_runs": 3,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "ineffective_output",
+            "regression",
+            "ineffective_output"
+          ],
+          "requests": 3,
+          "tokens": 3407,
+          "completion": 186,
+          "model_ms": 114899
+        }
+      }
+    },
+    "F12": {
+      "repo": "pallets/click",
+      "target": "Parameter.resolve_envvar_value",
+      "located": false,
+      "arms": {
+        "rules": {
+          "status": "no_location",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "no_location",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "no_location",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 0,
+          "executions": 0,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 0,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        }
+      }
+    },
+    "F13": {
+      "repo": "mahmoud/boltons",
+      "target": "ParsedException.from_string",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 2,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 2,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "regression",
+            "regression"
+          ],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 0,
+          "rule": 2,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "ineffective_output",
+            "regression",
+            "regression"
+          ],
+          "requests": 1,
+          "tokens": 1143,
+          "completion": 71,
+          "model_ms": 43199
+        },
+        "guided": {
+          "status": "failed",
+          "passed": false,
+          "public": false,
+          "origin": null,
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 3,
+          "executions": 3,
+          "written": 1,
+          "written_runs": 1,
+          "selected": 2,
+          "rule": 0,
+          "routes": 2,
+          "invalid_routes": 0,
+          "predictions": 2,
+          "matched": 0,
+          "failures": [
+            "ineffective_output",
+            "regression",
+            "regression"
+          ],
+          "requests": 3,
+          "tokens": 3094,
+          "completion": 95,
+          "model_ms": 81651
+        }
+      }
+    },
+    "F14": {
+      "repo": "pypa/packaging",
+      "target": "_Validator._process_dynamic",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "hidden_failed",
+          "passed": false,
+          "public": true,
+          "origin": "rule",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "hidden_failed",
+          "passed": false,
+          "public": true,
+          "origin": "selected",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 1,
+          "rule": 0,
+          "routes": 1,
+          "invalid_routes": 0,
+          "predictions": 1,
+          "matched": 0,
+          "failures": [
+            "unchanged"
+          ],
+          "requests": 2,
+          "tokens": 1153,
+          "completion": 83,
+          "model_ms": 36053
+        },
+        "ordered": {
+          "status": "hidden_failed",
+          "passed": false,
+          "public": true,
+          "origin": "rule",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "unchanged"
+          ],
+          "requests": 1,
+          "tokens": 619,
+          "completion": 68,
+          "model_ms": 23571
+        }
+      }
+    },
+    "F15": {
+      "repo": "more-itertools/more-itertools",
+      "target": "strictly_n",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": true,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 1,
+          "executions": 1,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "ordered": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 1,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "invalid_header"
+          ],
+          "requests": 1,
+          "tokens": 768,
+          "completion": 59,
+          "model_ms": 31380
+        },
+        "guided": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "selected",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 1,
+          "rule": 0,
+          "routes": 1,
+          "invalid_routes": 0,
+          "predictions": 1,
+          "matched": 0,
+          "failures": [
+            "invalid_header"
+          ],
+          "requests": 2,
+          "tokens": 1370,
+          "completion": 74,
+          "model_ms": 48138
+        }
+      }
+    },
+    "F16": {
+      "repo": "more-itertools/more-itertools",
+      "target": "distinct_permutations",
+      "located": true,
+      "arms": {
+        "rules": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": false,
+          "corrected_hidden": true,
+          "corrected_public": true,
+          "edits": 2,
+          "executions": 2,
+          "written": 0,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 2,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "wrong_result"
+          ],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "guided": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "selected",
+          "first": false,
+          "corrected_hidden": false,
+          "corrected_public": false,
+          "edits": 2,
+          "executions": 1,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 1,
+          "rule": 0,
+          "routes": 1,
+          "invalid_routes": 0,
+          "predictions": 1,
+          "matched": 0,
+          "failures": [
+            "preserve_suite"
+          ],
+          "requests": 2,
+          "tokens": 1714,
+          "completion": 90,
+          "model_ms": 57644
+        },
+        "ordered": {
+          "status": "passed",
+          "passed": true,
+          "public": true,
+          "origin": "rule",
+          "first": false,
+          "corrected_hidden": true,
+          "corrected_public": true,
+          "edits": 3,
+          "executions": 2,
+          "written": 1,
+          "written_runs": 0,
+          "selected": 0,
+          "rule": 2,
+          "routes": 0,
+          "invalid_routes": 0,
+          "predictions": 0,
+          "matched": 0,
+          "failures": [
+            "preserve_suite",
+            "wrong_result"
+          ],
+          "requests": 1,
+          "tokens": 854,
+          "completion": 73,
+          "model_ms": 35992
+        }
+      }
+    }
+  },
+  "physical": {
+    "requests": 35,
+    "tokens": 26447,
+    "completion": 2210,
+    "model_ms": 953839,
+    "reused": 26
+  },
+  "totals": {
+    "rules": {
+      "tasks": 16,
+      "passed": 5,
+      "public": 6,
+      "edits": 12,
+      "executions": 12,
+      "written": 0,
+      "written_runs": 0,
+      "selected": 0,
+      "rule": 12,
+      "corrected_hidden": 1,
+      "corrected_public": 1,
+      "routes": 0,
+      "invalid_routes": 0,
+      "predictions": 0,
+      "matched": 0,
+      "requests": 0,
+      "tokens": 0,
+      "completion": 0,
+      "model_ms": 0,
+      "execution_rate": 1.0,
+      "written_rate": null,
+      "coverage": 8,
+      "first_passes": 4,
+      "origins": {
+        "written": 0,
+        "selected": 0,
+        "rule": 5
+      },
+      "paid_calls": 0
+    },
+    "ordered": {
+      "tasks": 16,
+      "passed": 4,
+      "public": 6,
+      "edits": 36,
+      "executions": 18,
+      "written": 26,
+      "written_runs": 8,
+      "selected": 0,
+      "rule": 10,
+      "corrected_hidden": 2,
+      "corrected_public": 2,
+      "routes": 0,
+      "invalid_routes": 0,
+      "predictions": 0,
+      "matched": 0,
+      "requests": 26,
+      "tokens": 19860,
+      "completion": 2066,
+      "model_ms": 794089,
+      "execution_rate": 0.5,
+      "written_rate": 0.307692,
+      "coverage": 10,
+      "first_passes": 0,
+      "origins": {
+        "written": 0,
+        "selected": 0,
+        "rule": 4
+      },
+      "paid_calls": 0
+    },
+    "guided": {
+      "tasks": 16,
+      "passed": 4,
+      "public": 6,
+      "edits": 35,
+      "executions": 17,
+      "written": 26,
+      "written_runs": 8,
+      "selected": 9,
+      "rule": 0,
+      "corrected_hidden": 1,
+      "corrected_public": 1,
+      "routes": 9,
+      "invalid_routes": 0,
+      "predictions": 9,
+      "matched": 1,
+      "requests": 35,
+      "tokens": 26447,
+      "completion": 2210,
+      "model_ms": 953839,
+      "execution_rate": 0.485714,
+      "written_rate": 0.307692,
+      "coverage": 10,
+      "first_passes": 0,
+      "origins": {
+        "written": 0,
+        "selected": 4,
+        "rule": 0
+      },
+      "paid_calls": 0
+    }
+  },
+  "paired": {
+    "rules": {
+      "both": [
+        "F02",
+        "F05",
+        "F15",
+        "F16"
+      ],
+      "guided_only": [],
+      "other_only": [
+        "F09"
+      ],
+      "neither": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F07",
+        "F08",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    "ordered": {
+      "both": [
+        "F02",
+        "F05",
+        "F15",
+        "F16"
+      ],
+      "guided_only": [],
+      "other_only": [],
+      "neither": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ]
+    }
+  },
+  "observations": {
+    "F02": {
+      "rules": [
+        [
+          "value",
+          [
+            "requires-dist",
+            "bad {{field}}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "dynamic",
+            "{{raw}}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "license",
+            "bad {0}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "name",
+            "{}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "version",
+            "plain",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "summary",
+            "x{x}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "provides-extra",
+            "",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "author",
+            "trailing {",
+            true
+          ]
+        ]
+      ],
+      "guided": [
+        [
+          "value",
+          [
+            "requires-dist",
+            "bad {{field}}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "dynamic",
+            "{{raw}}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "license",
+            "bad {0}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "name",
+            "{}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "version",
+            "plain",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "summary",
+            "x{x}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "provides-extra",
+            "",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "author",
+            "trailing {",
+            true
+          ]
+        ]
+      ],
+      "ordered": [
+        [
+          "value",
+          [
+            "requires-dist",
+            "bad {{field}}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "dynamic",
+            "{{raw}}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "license",
+            "bad {0}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "name",
+            "{}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "version",
+            "plain",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "summary",
+            "x{x}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "provides-extra",
+            "",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "author",
+            "trailing {",
+            true
+          ]
+        ]
+      ]
+    },
+    "F05": {
+      "rules": [
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "cp",
+              true
+            ],
+            [
+              "compatible",
+              "cp312"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              "pp3"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ]
+      ],
+      "ordered": [
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "cp",
+              true
+            ],
+            [
+              "compatible",
+              "cp312"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              "pp3"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ]
+      ],
+      "guided": [
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "cp",
+              true
+            ],
+            [
+              "compatible",
+              "cp312"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              "pp3"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "F09": {
+      "rules": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ],
+      "ordered": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ],
+      "guided": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ]
+    },
+    "F14": {
+      "rules": [
+        [
+          "value",
+          "['Unknown'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "['Author', 'BAD-Key'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "'name' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "'version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "summary"
+          ]
+        ],
+        [
+          "value",
+          "['license', 'Bad_Field'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "'metadata-version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          [
+            "author",
+            "summary"
+          ]
+        ]
+      ],
+      "guided": [
+        [
+          "value",
+          "['Unknown'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "['Author', 'BAD-Key'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "'name' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "'version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "summary"
+          ]
+        ],
+        [
+          "value",
+          "['license', 'Bad_Field'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "'metadata-version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          [
+            "author",
+            "summary"
+          ]
+        ]
+      ],
+      "ordered": [
+        [
+          "value",
+          "['Unknown'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "['Author', 'BAD-Key'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "'name' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "'version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "summary"
+          ]
+        ],
+        [
+          "value",
+          "['license', 'Bad_Field'] is not a valid dynamic field"
+        ],
+        [
+          "value",
+          "'metadata-version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          [
+            "author",
+            "summary"
+          ]
+        ]
+      ]
+    },
+    "F15": {
+      "rules": [
+        [
+          "value",
+          [
+            [],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              "long"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            [
+              "long"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              9
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              4
+            ],
+            []
+          ]
+        ]
+      ],
+      "ordered": [
+        [
+          "value",
+          [
+            [],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              "long"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            [
+              "long"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              9
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              4
+            ],
+            []
+          ]
+        ]
+      ],
+      "guided": [
+        [
+          "value",
+          [
+            [],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              "long"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            [
+              "long"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              9
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              4
+            ],
+            []
+          ]
+        ]
+      ]
+    },
+    "F16": {
+      "rules": [
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                ""
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ],
+            [
+              "tuple",
+              [
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3,
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                false
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "tuple",
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "guided": [
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                ""
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ],
+            [
+              "tuple",
+              [
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3,
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                false
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "tuple",
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "ordered": [
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                ""
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ],
+            [
+              "tuple",
+              [
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3,
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                false
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "tuple",
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}
