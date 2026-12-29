@@ -106,6 +106,8 @@ class Workbench(unittest.TestCase):
         )
         step = summary["steps"][-1]
         self.assertEqual(step["intervention"], "arithmetic")
+        self.assertEqual(summary["steps"][0]["witnesses"], ["still"])
+        self.assertEqual(step["witnesses"], ["fixed"])
         self.assertEqual(
             step["route"], dict(offered=1, choice="M1", prediction="all", outcome="all", error=None)
         )

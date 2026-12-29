@@ -5,6 +5,7 @@ from aetheros.approvals import ApprovalError
 from aetheros.history.admission import require
 from aetheros.history.admit_runner import fingerprint, hashes
 
+from .causal_outcomes import witnesses
 from . import (
     atomic_edit,
     auto_jobs,
@@ -188,6 +189,7 @@ def _step(index, row):
         )
     step["relationship"] = row.get("relationship")
     if row["executed"]:
+        step["witnesses"] = witnesses(row)
         for name in ("failed", "repaired", "regressed"):
             step[name] = len(row["feedback"][name])
     return step

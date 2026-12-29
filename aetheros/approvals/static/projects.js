@@ -817,6 +817,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           if (j.causal) {
             const link={same:"修改诊断位置",caller:"修改调用方",callee:"修改被调用函数",definition:"修改上游定义",consumer:"修改下游用法",control:"调整控制条件",body:"调整受控语句",elsewhere:"改试另一个位置"};
             if (link[step.relationship]) details.push(link[step.relationship]);
+            if (step.witnesses) {
+              const states={fixed:"已修好",broken:"新增失败",still:"仍失败",stable:"保持通过"};
+              details.push("公开样例与原版相比　"+step.witnesses.map((v,i)=>(i+1)+" "+states[v]).join("、"));
+            }
             details.push(step.tokens+" token",(step.elapsed_ms/1000).toFixed(1)+" 秒");
           }
           if (step.normalized) details.push(j.causal?"已核对语句范围":j.reliable?"已修正输出格式或语法":"已规范化表达式");
@@ -1020,7 +1024,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     const position=tabs.children.length;
     tabs.append(button("根因评测",()=>{
       reset(position);
-      const pending=el("p","","正在复核两组任务和调用记录…");
+      const pending=el("p","","正在复核独立任务、两轮回归和模型调用记录…");
       view.append(pending);
       load(causal,mount=>mount(view)).finally(()=>pending.remove());
     }));

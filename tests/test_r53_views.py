@@ -19,7 +19,7 @@ class CausalView(base.StopViews):
           counts:{diagnostics:1,edits:1,model_executions:1,rule_executions:0}},steps:[
           {round:1,stage:"diagnose",anchors:["A:4"],result:"diagnosed",tool:"branch",fault:"boundary",
            goal:"number",evidence:{failed:1,stable:1,edges:{true:1},unseen:["false"],controls:[["A:2","body"]],repeated:true,signals:[],definitions:[]},tokens:110,elapsed_ms:3200},
-          {round:2,stage:"edit",anchors:["A:4"],executed:true,relationship:"same",
+          {round:2,stage:"edit",anchors:["A:4"],executed:true,relationship:"same",witnesses:["fixed","stable"],
            result:"public_pass",layer:"execution",tokens:150,elapsed_ms:4100}]});
         """
         )
@@ -55,6 +55,8 @@ class CausalView(base.StopViews):
             "110 token",
             "stock.py L22",
             "期望数值",
+            "1 已修好",
+            "2 保持通过",
             "尚未观察到条件不成立",
             "100.0%",
             "批准公开测试",
