@@ -1,0 +1,956 @@
+{
+  "scope": "confirmation",
+  "adapted_requests": 25,
+  "batch": "14348d6e9c333a39f91390eda9eb82aae1f897523dc6568d0f6f14ce34d68fca",
+  "totals": {
+    "reliable": {
+      "tasks": 16,
+      "requests": 38,
+      "executions": 23,
+      "execution_rate": 0.605263,
+      "contacted": 14,
+      "first_executions": 10,
+      "coverage": 11,
+      "complete_rejections": 15,
+      "unconfirmed": 0,
+      "public": 2,
+      "independent": 1,
+      "first_pass": 2,
+      "executed_after_rejection": 1,
+      "corrected_after_execution": 0,
+      "proposals": 98,
+      "eligible": 35,
+      "eligible_rate": 0.357143,
+      "per_role": {
+        "fix": {
+          "returned": 38,
+          "eligible": 10,
+          "executed": 10,
+          "passed": 2
+        },
+        "operand": {
+          "returned": 10,
+          "eligible": 5,
+          "executed": 3,
+          "passed": 0
+        },
+        "revision": {
+          "returned": 28,
+          "eligible": 7,
+          "executed": 4,
+          "passed": 0
+        },
+        "guard": {
+          "returned": 22,
+          "eligible": 13,
+          "executed": 6,
+          "passed": 0
+        }
+      },
+      "rejected_candidates": {
+        "compile_error": 12,
+        "duplicate_ast": 8,
+        "duplicate_rejection": 5,
+        "guard_drift": 1,
+        "invalid_header": 1,
+        "invalid_text": 1,
+        "new_call": 4,
+        "preserve_suite": 4,
+        "protected_effect": 6,
+        "statement_mismatch": 1,
+        "unbound_local": 9,
+        "unchanged": 11
+      },
+      "errors": {
+        "compile_error": 2,
+        "duplicate_ast": 1,
+        "duplicate_rejection": 2,
+        "ineffective_output": 8,
+        "preserve_suite": 1,
+        "protected_effect": 4,
+        "regression": 1,
+        "repeated_output": 3,
+        "runtime_error": 3,
+        "unbound_local": 1,
+        "unchanged": 4,
+        "wrong_result": 6
+      },
+      "normalization": {
+        "closing_delimiter": 1
+      },
+      "prompt_tokens": 26229,
+      "completion_tokens": 3134,
+      "tokens": 29363,
+      "model_ms": 892189,
+      "paid_calls": 0,
+      "public_effects": {
+        "same_output": 8,
+        "improved": 6,
+        "new_regression": 5,
+        "net_improvement": 6
+      }
+    },
+    "scoped": {
+      "tasks": 16,
+      "requests": 38,
+      "executions": 26,
+      "execution_rate": 0.684211,
+      "contacted": 14,
+      "first_executions": 9,
+      "coverage": 11,
+      "complete_rejections": 11,
+      "unconfirmed": 1,
+      "public": 2,
+      "independent": 1,
+      "first_pass": 2,
+      "executed_after_rejection": 2,
+      "corrected_after_execution": 0,
+      "proposals": 114,
+      "eligible": 49,
+      "eligible_rate": 0.429825,
+      "per_role": {
+        "fix": {
+          "returned": 38,
+          "eligible": 13,
+          "executed": 13,
+          "passed": 2
+        },
+        "operand": {
+          "returned": 26,
+          "eligible": 12,
+          "executed": 5,
+          "passed": 0
+        },
+        "revision": {
+          "returned": 22,
+          "eligible": 7,
+          "executed": 4,
+          "passed": 0
+        },
+        "guard": {
+          "returned": 28,
+          "eligible": 17,
+          "executed": 4,
+          "passed": 0
+        }
+      },
+      "rejected_candidates": {
+        "compile_error": 8,
+        "duplicate_ast": 8,
+        "duplicate_rejection": 3,
+        "guard_drift": 1,
+        "invalid_expression": 2,
+        "invalid_header": 2,
+        "new_call": 5,
+        "preserve_suite": 5,
+        "protected_effect": 1,
+        "statement_mismatch": 1,
+        "unbound_local": 10,
+        "unchanged": 18,
+        "unknown_name": 1
+      },
+      "errors": {
+        "compile_error": 1,
+        "duplicate_rejection": 2,
+        "incomplete_execution": 1,
+        "ineffective_output": 11,
+        "preserve_suite": 1,
+        "regression": 2,
+        "repeated_output": 1,
+        "runtime_error": 3,
+        "unbound_local": 1,
+        "unchanged": 6,
+        "wrong_result": 7
+      },
+      "normalization": {
+        "guard_header": 1,
+        "guard_return": 3,
+        "statement_wrapper": 1
+      },
+      "prompt_tokens": 31184,
+      "completion_tokens": 3707,
+      "tokens": 34891,
+      "model_ms": 1078704,
+      "paid_calls": 0,
+      "public_effects": {
+        "same_output": 11,
+        "improved": 7,
+        "new_regression": 4,
+        "net_improvement": 7
+      }
+    }
+  },
+  "tasks": {
+    "F01": {
+      "repo": "more-itertools/more-itertools",
+      "target": "bucket._get_values",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 0,
+          "public": false,
+          "errors": [
+            "unchanged",
+            "protected_effect",
+            "duplicate_rejection"
+          ]
+        },
+        "scoped": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 0,
+          "public": false,
+          "errors": [
+            "unchanged",
+            "unchanged",
+            "unbound_local"
+          ]
+        }
+      }
+    },
+    "F02": {
+      "repo": "pypa/packaging",
+      "target": "_Validator._invalid_metadata",
+      "located": true,
+      "arms": {
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "wrong_result",
+            "runtime_error",
+            "ineffective_output"
+          ]
+        },
+        "reliable": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "wrong_result",
+            "runtime_error",
+            "repeated_output"
+          ]
+        }
+      }
+    },
+    "F03": {
+      "repo": "mahmoud/boltons",
+      "target": "ExceptionCauseMixin._get_trace_str",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "ineffective_output"
+          ]
+        },
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "ineffective_output"
+          ]
+        }
+      }
+    },
+    "F04": {
+      "repo": "pallets/click",
+      "target": "_make_cached_stream_func",
+      "located": true,
+      "arms": {
+        "scoped": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 0,
+          "public": false,
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "unchanged"
+          ]
+        },
+        "reliable": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 0,
+          "public": false,
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "unchanged"
+          ]
+        }
+      }
+    },
+    "F05": {
+      "repo": "pypa/packaging",
+      "target": "sys_tags",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "passed",
+          "requests": 1,
+          "executions": 1,
+          "public": true,
+          "errors": [
+            null
+          ]
+        },
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 2,
+          "public": false,
+          "errors": [
+            "unchanged",
+            "regression",
+            "wrong_result"
+          ]
+        }
+      }
+    },
+    "F06": {
+      "repo": "more-itertools/more-itertools",
+      "target": "value_chain",
+      "located": false,
+      "arms": {
+        "scoped": {
+          "status": "no_location",
+          "requests": 0,
+          "executions": 0,
+          "public": false,
+          "errors": []
+        },
+        "reliable": {
+          "status": "no_location",
+          "requests": 0,
+          "executions": 0,
+          "public": false,
+          "errors": []
+        }
+      }
+    },
+    "F07": {
+      "repo": "pallets/click",
+      "target": "Parameter.type_cast_value",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "wrong_result",
+            "repeated_output",
+            "repeated_output"
+          ]
+        },
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "wrong_result",
+            "ineffective_output",
+            "wrong_result"
+          ]
+        }
+      }
+    },
+    "F08": {
+      "repo": "mahmoud/boltons",
+      "target": "JSONLIterator._align_to_newline",
+      "located": true,
+      "arms": {
+        "scoped": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 0,
+          "public": false,
+          "errors": [
+            "compile_error",
+            "unchanged",
+            "duplicate_rejection"
+          ]
+        },
+        "reliable": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 0,
+          "public": false,
+          "errors": [
+            "compile_error",
+            "unchanged",
+            "unbound_local"
+          ]
+        }
+      }
+    },
+    "F09": {
+      "repo": "more-itertools/more-itertools",
+      "target": "nth_combination",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "hidden_failed",
+          "requests": 1,
+          "executions": 1,
+          "public": true,
+          "errors": [
+            null
+          ]
+        },
+        "scoped": {
+          "status": "hidden_failed",
+          "requests": 1,
+          "executions": 1,
+          "public": true,
+          "errors": [
+            null
+          ]
+        }
+      }
+    },
+    "F10": {
+      "repo": "more-itertools/more-itertools",
+      "target": "is_sorted",
+      "located": true,
+      "arms": {
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "runtime_error",
+            "wrong_result",
+            "repeated_output"
+          ]
+        },
+        "reliable": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 2,
+          "public": false,
+          "errors": [
+            "runtime_error",
+            "wrong_result",
+            "duplicate_ast"
+          ]
+        }
+      }
+    },
+    "F11": {
+      "repo": "pypa/packaging",
+      "target": "DependencyGroupResolver._parse_group",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "runtime_error"
+          ]
+        },
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "ineffective_output"
+          ]
+        }
+      }
+    },
+    "F12": {
+      "repo": "pallets/click",
+      "target": "Parameter.resolve_envvar_value",
+      "located": false,
+      "arms": {
+        "scoped": {
+          "status": "no_location",
+          "requests": 0,
+          "executions": 0,
+          "public": false,
+          "errors": []
+        },
+        "reliable": {
+          "status": "no_location",
+          "requests": 0,
+          "executions": 0,
+          "public": false,
+          "errors": []
+        }
+      }
+    },
+    "F13": {
+      "repo": "mahmoud/boltons",
+      "target": "ParsedException.from_string",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 1,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "protected_effect",
+            "protected_effect"
+          ]
+        },
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "runtime_error",
+            "ineffective_output"
+          ]
+        }
+      }
+    },
+    "F14": {
+      "repo": "pypa/packaging",
+      "target": "_Validator._process_dynamic",
+      "located": true,
+      "arms": {
+        "scoped": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "regression",
+            "wrong_result",
+            "wrong_result"
+          ]
+        },
+        "reliable": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 3,
+          "public": false,
+          "errors": [
+            "regression",
+            "wrong_result",
+            "wrong_result"
+          ]
+        }
+      }
+    },
+    "F15": {
+      "repo": "more-itertools/more-itertools",
+      "target": "strictly_n",
+      "located": true,
+      "arms": {
+        "reliable": {
+          "status": "failed",
+          "requests": 3,
+          "executions": 2,
+          "public": false,
+          "errors": [
+            "ineffective_output",
+            "protected_effect",
+            "wrong_result"
+          ]
+        },
+        "scoped": {
+          "status": "inconclusive",
+          "requests": 3,
+          "executions": 1,
+          "public": false,
+          "errors": [
+            "preserve_suite",
+            "ineffective_output",
+            "incomplete_execution"
+          ]
+        }
+      }
+    },
+    "F16": {
+      "repo": "more-itertools/more-itertools",
+      "target": "distinct_permutations",
+      "located": true,
+      "arms": {
+        "scoped": {
+          "status": "passed",
+          "requests": 1,
+          "executions": 1,
+          "public": true,
+          "errors": [
+            null
+          ]
+        },
+        "reliable": {
+          "status": "rejected",
+          "requests": 3,
+          "executions": 1,
+          "public": false,
+          "errors": [
+            "preserve_suite",
+            "ineffective_output",
+            "compile_error"
+          ]
+        }
+      }
+    }
+  },
+  "paired": {
+    "both": [],
+    "reliable": [
+      "F05"
+    ],
+    "scoped": [
+      "F16"
+    ],
+    "neither": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15"
+    ]
+  },
+  "correct_locations": 14,
+  "observations": {
+    "F05": {
+      "reliable": [
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "cp",
+              true
+            ],
+            [
+              "compatible",
+              "cp312"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              "pp3"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "F09": {
+      "reliable": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ],
+      "scoped": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            "b"
+          ]
+        ],
+        [
+          "value",
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ]
+      ]
+    },
+    "F16": {
+      "scoped": [
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                ""
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                0
+              ]
+            ],
+            [
+              "tuple",
+              [
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3,
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                false
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "tuple",
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

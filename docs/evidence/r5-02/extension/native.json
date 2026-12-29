@@ -1,0 +1,219 @@
+{
+  "batch": "14348d6e9c333a39f91390eda9eb82aae1f897523dc6568d0f6f14ce34d68fca",
+  "protocol": "1abfbd1d8f761987b20eff9cde41cb3bc445251db24df1cdd713b8f5d90e71f5",
+  "results": {
+    "F05": {
+      "problem": null,
+      "groups": {
+        "tests/test_tags.py::TestSysTags::test_warn_forwarded_to_generic_tags": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "6d702bb2a18d42c3700689ecc42dd38152a8b337c6077f8e3dc3d893ee4747a3",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "4b2c0a0be1bfab408d4f755c0cc80a379dbbc0be6ad047a662c6f9431d15844e",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "fba3089ff7b9d21d2ef9a305512b790958edf501eb978573ed29d18836fb72fd",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "4b2c0a0be1bfab408d4f755c0cc80a379dbbc0be6ad047a662c6f9431d15844e",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "fba3089ff7b9d21d2ef9a305512b790958edf501eb978573ed29d18836fb72fd",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "4b2c0a0be1bfab408d4f755c0cc80a379dbbc0be6ad047a662c6f9431d15844e",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    },
+    "F09": {
+      "problem": null,
+      "groups": {
+        "tests/test_recipes.py::NthCombinationTests::test_invalid_r": {
+          "parent": {
+            "status": "completed",
+            "suite": "a31a5de0c69878a2314855d551a36a9eb2140f9d91a0816afe725d657cf62e9e",
+            "outcomes": "0f0a8236344d8b207f19ae13a334a3cd2896d617252d31a39d275bda0e1dc31a",
+            "total": 1,
+            "failed": 1,
+            "skipped": 0,
+            "failures": [
+              "tests/test_recipes.py::NthCombinationTests::test_invalid_r"
+            ],
+            "kind": "ValueError",
+            "pytest": "9.2.0",
+            "source": "6fbdd58648272aa4918f31d8b92c1df26026493e1fe70d652f2b68f46b8bdfcb",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "51e6b3b0988b4b4c7bd2cde318d240bfcdef2ac70c78a0cff4ca81a6674fff0b",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "a31a5de0c69878a2314855d551a36a9eb2140f9d91a0816afe725d657cf62e9e",
+            "outcomes": "c4040bcb33c250e4c6bf5b60a5f72426beb219b71489d250d05897395afab2d1",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "6fe8052362ab2c5c4730db0b3c8a9af4f0f0145227e710ba19ae0ef7f141e494",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "51e6b3b0988b4b4c7bd2cde318d240bfcdef2ac70c78a0cff4ca81a6674fff0b",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "a31a5de0c69878a2314855d551a36a9eb2140f9d91a0816afe725d657cf62e9e",
+            "outcomes": "0f0a8236344d8b207f19ae13a334a3cd2896d617252d31a39d275bda0e1dc31a",
+            "total": 1,
+            "failed": 1,
+            "skipped": 0,
+            "failures": [
+              "tests/test_recipes.py::NthCombinationTests::test_invalid_r"
+            ],
+            "kind": "IndexError",
+            "pytest": "9.2.0",
+            "source": "ab0254aff622c21228e717f161fce47d54b1227b4e5795f86564f8ccdb32472d",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "51e6b3b0988b4b4c7bd2cde318d240bfcdef2ac70c78a0cff4ca81a6674fff0b",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "scoped": {
+            "status": "completed",
+            "suite": "a31a5de0c69878a2314855d551a36a9eb2140f9d91a0816afe725d657cf62e9e",
+            "outcomes": "0f0a8236344d8b207f19ae13a334a3cd2896d617252d31a39d275bda0e1dc31a",
+            "total": 1,
+            "failed": 1,
+            "skipped": 0,
+            "failures": [
+              "tests/test_recipes.py::NthCombinationTests::test_invalid_r"
+            ],
+            "kind": "IndexError",
+            "pytest": "9.2.0",
+            "source": "ab0254aff622c21228e717f161fce47d54b1227b4e5795f86564f8ccdb32472d",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "51e6b3b0988b4b4c7bd2cde318d240bfcdef2ac70c78a0cff4ca81a6674fff0b",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    },
+    "F16": {
+      "problem": null,
+      "groups": {
+        "tests/test_more.py::DistinctPermutationsTests::test_r": {
+          "parent": {
+            "status": "invalid_receipt",
+            "source": "223032e559009468c9dbc3e37b74f202b641b3463849cbcd9fdde2988f0e791e",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "7ac0ac0c69874be2463ba72681ec7c2b84bec59d75bba5b7bc0344d6c75d318f",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "invalid_receipt",
+            "source": "0b53a43c8538c878cf18e02930ae18dea1843a18abbd21e9ffc1da2b838dde5a",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "7ac0ac0c69874be2463ba72681ec7c2b84bec59d75bba5b7bc0344d6c75d318f",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "scoped": {
+            "status": "invalid_receipt",
+            "source": "9c601881e5846d4fb930a55aae29deb44a94698d26d811ab1f5de8c39aecc64e",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "7ac0ac0c69874be2463ba72681ec7c2b84bec59d75bba5b7bc0344d6c75d318f",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    }
+  },
+  "tasks": {
+    "F01": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F02": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F03": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F04": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F05": {
+      "reliable": "dependency_missing",
+      "scoped": "no_submission"
+    },
+    "F06": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F07": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F08": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F09": {
+      "reliable": "failed",
+      "scoped": "failed"
+    },
+    "F10": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F11": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F12": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F13": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F14": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F15": {
+      "reliable": "no_submission",
+      "scoped": "no_submission"
+    },
+    "F16": {
+      "reliable": "no_submission",
+      "scoped": "invalid_receipt"
+    }
+  },
+  "totals": {
+    "reliable": {
+      "submitted": 2,
+      "passed": 0,
+      "tasks": 16
+    },
+    "scoped": {
+      "submitted": 2,
+      "passed": 0,
+      "tasks": 16
+    }
+  }
+}
