@@ -24,7 +24,9 @@ function stateName(j) {
   if (j.status==="testing" && j.native) return "正在复现仓库测试";
   return states[reasonOf(j)] || "待核对";
 }
-const errors = {declined:"模型放弃了受限修改",invalid_expression:"内容不是有效表达式",invalid_code:"替换中包含不允许的代码格式", unknown_name:"使用了未定义的名称",
+const errors = {no_reached_statement:"未找到执行过的可编辑语句",contradicted_goal:"诊断与期望结果冲突，已改用执行证据",
+  loop_boundary:"修改可能扩大循环的执行范围",lost_default_provider:"修改移除了原有的默认值来源",
+  predicate_drift:"修改范围超出了分支条件",loop_drift:"循环体发生了额外变化",declined:"模型放弃了受限修改",invalid_expression:"内容不是有效表达式",invalid_code:"替换中包含不允许的代码格式", unknown_name:"使用了未定义的名称",
   line_range:"替换行号超出可编辑范围", protected_effect:"改变了受保护的操作",
   output_truncated:"回答超出长度限制", test_failed:"仍有失败用例", duplicate:"与上一轮补丁相同",
   ambiguous:"多个函数符合现象，请补充区分样例", not_located:"未找到符合现象的函数", no_pass:"未得到合格的提案", wrong_result:"执行结果不符",
@@ -162,7 +164,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     if (data.reliable_policy && Object.keys(data.contracts||{}).length) mode.add(reliable);
     const scoped=new Option("R5-02.2 · 变量作用域提示（实验）","scoped");
     if (data.scoped_policy && Object.keys(data.contracts||{}).length) mode.add(scoped);
-    const correctionMode=()=>mode.value==="reliable" || mode.value==="scoped";
+    const causal=new Option("R5-03 · 根因分析与多轮修复","causal");
+    if (data.causal_policy && Object.keys(data.contracts||{}).length) mode.add(causal);
+    const correctionMode=()=>["reliable","scoped","causal"].includes(mode.value);
     const nativeMode=()=>["deliver","compose"].includes(mode.value) || correctionMode();
     const staticOnly=()=>nativeMode() && !correctionMode();
     if (data.recovery_policy) mode.add(new Option("全仓定位 · 执行反馈纠错","recover"));
@@ -191,6 +195,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     }
     if (previous?.rules_only && data.rule_policy) mode.value=previous.model;
     function exampleProblem(rows) {
+      if (mode.value==="causal" && !rows.length) return "根因分析需要至少一组公开复现样例。";
       if (rows.length>8) return "最多填写 8 组不同的复现样例。";
       let known=0;
       for (const [index,row] of rows.entries()) {
@@ -234,7 +239,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           return;
         }
       } catch {
-        examples.focus();status.textContent=ruleMode()?"请按示例填写 JSON 数组。":"请填写 JSON 数组，或留空。";return;
+        examples.focus();status.textContent=ruleMode()||mode.value==="causal"?"请按示例填写 JSON 数组。":"请填写 JSON 数组，或留空。";return;
       }
       const job={repo:repo.value,issue:issue.value.trim(),examples:raw,id:crypto.randomUUID().replaceAll("-","")};
       if (preview) action({...job,action:"locate"});
@@ -253,9 +258,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     function update() {
       const r=repositories.get(repo.value);
       const planForDelivery=data.contracts?.[r.id];
-      delivery.disabled=compose.disabled=reliable.disabled=scoped.disabled=!planForDelivery;
+      delivery.disabled=compose.disabled=reliable.disabled=scoped.disabled=causal.disabled=!planForDelivery;
       if (r.id!==current) {
         if (data.delivery_policy && planForDelivery && !previous && (!data.rule_policy || selectedModel)) mode.value="deliver";
+        else if (planForDelivery && !current && previous?.causal && data.causal_policy) mode.value="causal";
         else if (planForDelivery && !current && previous?.scoped && data.scoped_policy) mode.value="scoped";
         else if (planForDelivery && !current && previous?.reliable && data.reliable_policy) mode.value="reliable";
         else if (nativeMode()) mode.value=fallback;
@@ -270,9 +276,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       locate.hidden=rules && mode.value==="lexical";
       search.hidden=rules || mode.value==="compose" || correctionMode();
       auto.textContent=rules?"授权规则搜索":"授权自主定位与修复";
-      exampleField.firstElementChild.textContent=rules?"公开复现样例（必填）":"公开复现样例（可选）";
+      exampleField.firstElementChild.textContent=rules||mode.value==="causal"?"公开复现样例（必填）":"公开复现样例（可选）";
       help.textContent=rules?"请提供 1 至 8 组位置参数。每组填写实际值 actual 或异常名 actual_error，以及期望值 expected。至少有一组会失败。":ordinaryHelp;
       if (correctionMode()) help.textContent="每组填写 args 和 expected，可再填写 actual 或 actual_error。"+ordinaryHelp;
+      if (mode.value==="causal") help.textContent="需要能复现故障的参数和期望结果。建议再提供一组原本正常的样例，便于比较两条路径。"+help.textContent;
       exampleField.style.display=help.style.display=staticOnly()?"none":"";
       const plan=data.native?.find(p=>p.repo===r.id && p.reference===r.id);
       const files=plan&&!plan.problem ? plan.suites.filter(p=>p.endsWith(".py")).length : r.tests;
@@ -280,8 +287,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         (files ? files+" 个测试文件" : "未找到仓库测试");
       auto.disabled=(!rules && !model.value)||data.busy;
       const extended=["extended","statement","expression","compact","guided"].includes(mode.value);
-      const active={scoped:data.scoped_policy,reliable:data.reliable_policy,compose:data.atomic_policy,deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
-      const limits=active ? active.version+" · "+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
+      const active={causal:data.causal_policy,scoped:data.scoped_policy,reliable:data.reliable_policy,compose:data.atomic_policy,deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
+      const limits=active ? active.version+" · "+(mode.value==="causal"?"最多 ":"")+active.diagnostics+" 次诊断，最多 "+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       const experiment=data.rule_policy?"实验功能 · ":"";
       budget.textContent=experiment+(model.value ? limits : "本机暂不可推理，可先定位函数");
@@ -304,14 +311,18 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         guide.replaceChildren(el("h2","","仓库验收"),el("strong","",r.name),el("code","",r.revision),
           el("h3","","公开 "+plan.public+" 项 · 独立 "+plan.independent+" 项"),
           el("code","project-path",plan.suite),
-          el("p","",mode.value==="scoped"?
+          el("p","",mode.value==="causal"?
+            "比较失败与正常样例的执行路径。模型选择可疑语句，检查分支、变量来源、异常或参数传递。补丁运行失败后，可再检查一次修复假设。":
+            mode.value==="scoped"?
             "每轮以原函数为起点。遇到复杂编辑或格式错误时，提示局部变量和可替换的位置。模型填写代码，每轮最多执行一份补丁。":
             mode.value==="reliable"?
             "每轮以原函数为起点，检查替换语句、表达式和提前返回等不同方案。过滤重复和无效改动，每轮最多执行一份补丁。":
             mode.value==="compose"?
             "描述问题与预期行为。本地模型从 BGE-M3 检索结果中选取一个函数，可同时修改一个关联函数。支持整函数重写、语句增删及跨文件补丁。前两次修改未通过检查时，最后一次可改为只填一个表达式。":
             "只需填写问题与预期行为。BGE-M3 从父提交检索候选函数，本地模型选取并读取一个函数，生成可审核的语句修改。"),
-          el("p","",correctionMode()?
+          el("p","",mode.value==="causal"?
+            "在断网副本中探测最多 "+active.probes+" 个函数，每轮执行至多一份候选，共 "+active.executions+" 份。请使用可信仓库和无敏感信息的样例。":
+            correctionMode()?
             "填写样例即授权在断网副本中探测最多 "+active.probes+" 个函数、执行最多 "+active.executions+" 份候选。留空仅做静态提案。请只使用可信仓库和无敏感信息的样例。":
             "提案不会自动运行仓库代码。"),
           el("p","","请先审核差异，再分别批准公开测试和独立验收。两者都通过后可以下载交付包。"),
@@ -511,7 +522,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     return block;
   }
   function timing(j,side) {
-    const names={queue:"排队",index:"索引与检索",diagnose:"首轮诊断",read:"读取函数",probe:"复现现象",candidate:"执行候选",
+    const names={queue:"排队",index:"索引与检索",diagnose:"首轮诊断",reconsider:"复查假设",read:"读取函数",probe:"复现现象",candidate:"执行候选",
       edit:"编辑",correct:"反馈纠错",review:"复核",container:"隔离测试",generate:"模型生成"};
     const seconds=ms=>(ms/1000).toFixed(1)+" 秒";
     const live=j.progress;
@@ -633,7 +644,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.rules_only?"规则搜索记录":j.reliable?(j.scoped?"作用域提示纠错 · 第 ":"模型自主纠错 · 第 ")+j.round+" 份提案":j.atomic?"多处协同编辑 · 第 "+j.round+" 份提案":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.rules_only?"规则搜索记录":j.reliable?(j.causal?"根因分析与修复 · 第 ":j.scoped?"作用域提示纠错 · 第 ":"模型自主纠错 · 第 ")+j.round+" 份提案":j.atomic?"多处协同编辑 · 第 "+j.round+" 份提案":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     const config=data.contracts?.[j.repo];
     const bundle=j.contract && config?.binding===j.contract ? config : null;
     timing(j,j.progress?left:right);
@@ -683,7 +694,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
               "/"+c.edits+" 次。简单编辑沿用原提示，回复异常或复杂纠错时再调整可选位置和变量提示。"));
           }
           if (j.reliable && c.edits>0) {
-            if (c.diagnostics) part.append(el("p","","未提供公开样例，此次只做静态校验。"));
+            if (c.diagnostics && !j.causal) part.append(el("p","","未提供公开样例，此次只做静态校验。"));
             else part.append(el("p","","编辑执行率 "+(100*c.model_executions/c.edits).toFixed(1)+
               "%（"+c.model_executions+"/"+c.edits+"）。每次编辑最多计一次，结果不符也计入已执行。"));
           }
@@ -708,21 +719,52 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         const tools={compare_paths:"比较执行路径",inspect_callee:"检查调用关系",inspect_exception:"检查异常栈",inspect_branch:"检查分支"};
         if (s.tool) part.append(el("p","",tools[s.tool]+
           (s.lines.length?" · 可疑行 "+s.lines.join("、"):" · 仅静态检查")));
+        let editNumber=0;
         for (const step of s.steps||[]) {
           const anchors=step.anchors.length?step.anchors.join(" + "):"未选定位置";
+          if (j.causal && step.evidence) {
+            const tools={branch:"分支路径",data:"变量来源",exception:"异常位置",contract:"参数与调用约定"};
+            const faults={boundary:"边界条件",computation:"计算逻辑",state:"状态更新",exception:"异常处理",
+              default:"默认值",iteration:"迭代行为",propagation:"参数传递",format:"输出格式",guard:"提前退出",unresolved:"待核实"};
+            const labels={true:"条件成立",false:"条件不成立",body:"进入循环",exhausted:"循环耗尽",error:"异常跳转",
+              next:"顺序执行",return:"返回",caught:"捕获异常",miss:"未匹配",exit:"退出",continue:"下一次迭代",
+              try:"进入保护块",raise:"抛出异常",enter:"进入上下文",break:"跳出循环",resume:"恢复执行",case:"匹配",match:"命中"};
+            const record=el("div","project-edit-step");
+            record.dataset.result="analysis";
+            record.append(el("strong","",(step.stage==="diagnose"?"初步诊断":"复查假设")+" · "+anchors+" · "+faults[step.fault]));
+            const e=step.evidence;
+            const facts=[tools[step.tool],"经过这里的样例中，失败 "+e.failed+" 组，正常 "+e.stable+" 组"];
+            for (const [name,n] of Object.entries(e.edges)) facts.push((labels[name]||name)+" "+n+" 组");
+            if (e.definitions.length) facts.push("可能来自 "+e.definitions.join("、"));
+            if (e.origins) facts.push(e.origins+" 组最终异常源于此处");
+            if (e.signals.includes("recursive")) facts.push("存在递归调用");
+            if (e.signals.includes("short_circuit")) facts.push("可能短路求值");
+            if (e.signals.includes("default_none")) facts.push("参数默认值为 None");
+            if (step.error) facts.push(errors[step.error]||step.error);
+            facts.push(step.tokens+" token",(step.elapsed_ms/1000).toFixed(1)+" 秒");
+            record.append(el("p","",facts.join(" · ")));
+            part.append(record);
+            continue;
+          }
+          editNumber++;
           const outcome=step.executed?(step.error?"已执行":"公开样例通过"):(step.error?"未执行":"仅静态校验");
           const record=el("div","project-edit-step");
           record.dataset.result=!step.executed?"static":step.error?"failed":"passed";
-          record.append(el("strong","","编辑 "+step.round+" · "+anchors+" · "+outcome));
+          record.append(el("strong","","编辑 "+(j.causal?editNumber:step.round)+" · "+anchors+" · "+outcome));
           const details=[];
           const revision=s.revisions?.[step.round-1];
           if (step.alternatives) details.push("候选 "+step.alternatives+" 份，排除 "+step.rejections.length+" 份");
           if (step.repaired) details.push("修正 "+step.repaired+" 个样例");
           if (step.layer) details.push(({execution:"断网样例执行",response:"模型输出",scope:"修改范围",syntax:"语法与编译",policy:"行为约束",review:"待审核"})[step.layer]||step.layer);
           if (step.operations) details.push(step.operations.map(op=>({before:"在前面插入",after:"在后面插入",rewrite:"重写函数",replace:"替换语句",delete:"删除语句",header:"修改分支或循环条件"})[op]||op).join("、"));
-          if (step.format) details.push(({fix:"模型替换语句",operand:"模型修改单个变量的用法",revision:"模型改写表达式",focus:"模型填入单个表达式",choice:"模型从限定条件中选择",guard:"模型补全保护条件和返回值",predicate:"模型补全分支条件"})[step.format]||"结构化编辑");
+          if (step.format) details.push(({fix:j.causal?"模型首选修改":"模型替换语句",other:"模型备选修改",operand:"模型修改单个变量的用法",revision:"模型改写表达式",focus:"模型填入单个表达式",choice:"模型从限定条件中选择",guard:"模型补全保护条件和返回值",predicate:"模型补全分支条件"})[step.format]||"结构化编辑");
           if (step.error && revision && roles[revision.strategy]) details.push(roles[revision.strategy]);
-          if (step.normalized) details.push(j.reliable?"已修正输出格式或语法":"已规范化表达式");
+          if (j.causal) {
+            const link={same:"修改诊断位置",caller:"修改调用方",callee:"修改被调用函数",definition:"修改上游定义",consumer:"修改下游用法",control:"调整控制条件",body:"调整受控语句",elsewhere:"改试另一个位置"};
+            if (link[step.relationship]) details.push(link[step.relationship]);
+            details.push(step.tokens+" token",(step.elapsed_ms/1000).toFixed(1)+" 秒");
+          }
+          if (step.normalized) details.push(j.causal?"已核对语句范围":j.reliable?"已修正输出格式或语法":"已规范化表达式");
           if (step.error) details.push(errors[step.error]||step.error);
           if (step.repeated) details.push("重复失败");
           if (step.failed) details.push("失败 "+step.failed+" 项，新增失败 "+step.regressed+" 项");

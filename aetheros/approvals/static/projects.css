@@ -25,6 +25,7 @@
 .project-results:not(:empty) {margin-top:24px}
 .project-attempt {margin:12px 0}
 .project-edit-step {margin:12px 0; padding:2px 0 2px 12px; border-left:3px solid #93a7c4; overflow-wrap:anywhere}
+.project-edit-step[data-result=analysis] {border-color:#456fba; background:color-mix(in srgb, #456fba 6%, transparent); padding-block:8px; padding-right:10px}
 .project-edit-step[data-result=failed] {border-color:#ac581e}
 .project-edit-step[data-result=passed] {border-color:#128167}
 .project-edit-step strong {font-size:14px; font-weight:600}
