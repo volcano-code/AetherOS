@@ -40,10 +40,12 @@ class Fragments(unittest.TestCase):
         )
         cards = [
             dict(
+                arms=("baseline", "reliable"),
                 rows=dict(baseline=[], reliable=[rejected, accepted]),
                 status=dict(baseline="no_location", reliable="passed"),
             ),
             dict(
+                arms=("baseline", "reliable"),
                 rows=dict(baseline=[], reliable=[accepted]),
                 status=dict(baseline="no_location", reliable="hidden_failed"),
             ),
@@ -62,7 +64,7 @@ class Fragments(unittest.TestCase):
 
     def test_no_request_does_not_become_a_zero_rate(self):
         stats = dict(tasks=1, requests=0, executions=0, coverage=0, public=0, independent=0)
-        self.assertIn("无请求", report.row("reliable", stats))
+        self.assertIn("无请求", report.row("reliable", stats, current=True))
         self.assertIn("未发请求", report.pair("reliable", [], "no_location"))
 
 
@@ -71,17 +73,70 @@ class PublishedReview(unittest.TestCase):
     def setUpClass(cls):
         cls.content = (report.EV / "report.html").read_text(encoding="utf-8")
 
-    def test_two_cohorts_include_all_matched_rows_and_keep_loss_explicit(self):
+    def test_three_cohorts_include_all_matched_rows_and_keep_loss_explicit(self):
         page = report.render()
         self.assertEqual(page, self.content)
+        self.assertNotIn(" \n", page)
         self.assertNotIn("<script", page.lower())
         self.assertNotIn("<iframe", page.lower())
         self.assertIn("F12 中断且未重试", page)
-        self.assertEqual(page.count("<details "), 24 + 23)
-        self.assertEqual(page.count("上游修复 ↗"), 24 + 23)
+        total = 24 + 23 + len(report.EXTRA_TITLES)
+        self.assertEqual(page.count("<details "), total)
+        self.assertEqual(page.count("上游修复 ↗"), total)
         self.assertNotIn(str(Path.cwd()), page)
         self.assertIn("目标 60%", page)
         self.assertIn("上游变更测试", page)
+
+    def test_extension_uses_its_own_pair_counts_versions_and_planner_decisions(self):
+        summary, cards = report.read_cohort("extension")
+        part = report.cohort("extension")
+        self.assertNotIn("R5-01", part)
+        self.assertIn('class="caveat">F16', part)
+        self.assertIn("16 个抛出 TypeError", part)
+        self.assertEqual(part.count("这份补丁不能交付"), 2)
+        self.assertIn("仅抽取不依赖 pretend", part)
+        self.assertIn("R5-02.1", part)
+        self.assertIn("R5-02.2", part)
+        self.assertEqual({c["arms"] for c in cards}, {report.extension.ARMS})
+        data = report.extension.collect()
+        self.assertEqual(len(data["rows"]), len(cards))
+        self.assertEqual(data["adapted_requests"], summary["adapted_requests"])
+        for arm in report.extension.ARMS:
+            local = data["summary"][arm]
+            for measure in (
+                "executions",
+                "requests",
+                "public",
+                "independent",
+                "coverage",
+                "model_ms",
+                "tokens",
+            ):
+                self.assertEqual(local[measure], summary["totals"][arm][measure])
+            self.assertEqual(local["upstream"], sum(c["upstream"][arm] == "passed" for c in cards))
+        for field in ('"observations"', '"driver"', '"inputs"', '"turn"', '"response"', '"events"'):
+            self.assertNotIn(field, json.dumps(data))
+        self.assertEqual(part.count("本轮调整了可用变量和候选位置"), summary["adapted_requests"])
+        self.assertEqual(
+            part.count("本轮沿用原提示"),
+            summary["totals"]["scoped"]["requests"] - summary["adapted_requests"],
+        )
+        self.assertEqual(
+            sum("wins" in report.classes(c) for c in cards),
+            summary["totals"]["scoped"]["independent"],
+        )
+        self.assertNotIn("R5-02.2", report.cohort("blind"))
+
+    def test_shared_slots_exclude_early_stops_and_compare_the_actual_input(self):
+        def turn(key, answer):
+            return {"turn": {"request_sha256": key, "response": answer}}
+
+        def case(a, b):
+            return {"arms": ("reliable", "scoped"), "rows": {"reliable": a, "scoped": b}}
+
+        same, diff, novel = turn("1", "a"), turn("1", "b"), turn("2", "a")
+        cards = [case([same, diff], [same]), case([same, same], [diff, novel]), case([], [])]
+        self.assertEqual(report.shared_requests(cards), (3, 2, 1))
 
     def test_aggregates_are_identical_in_desktop_and_report(self):
         data = report.reliable_native.collect()
@@ -122,7 +177,11 @@ class PublishedReview(unittest.TestCase):
                     )
                     page.set_content(self.content)
                     self.assertEqual(page.locator("details:visible").count(), 24)
-                    for scope, total in (("blind", 24), ("dev", 23)):
+                    for scope, total in (
+                        ("blind", 24),
+                        ("extension", len(report.EXTRA_TITLES)),
+                        ("dev", 23),
+                    ):
                         page.locator("#" + scope).check()
                         section = page.locator("#" + scope + "-page")
                         self.assertTrue(section.is_visible())
@@ -141,7 +200,7 @@ class PublishedReview(unittest.TestCase):
                         self.assertTrue(
                             section.locator("details[open] .columns").first.is_visible()
                         )
-                        self.assertEqual(section.locator("table").count(), 2)
+                        self.assertEqual(section.locator("table").count(), 3)
                         page.evaluate(
                             "document.querySelectorAll('details').forEach(d=>d.open=true)"
                         )

@@ -9,7 +9,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aetheros.history import (
+    reliable_confirmation as extension,
     reliable_dev,
+    reliable_diagnostics,
     reliable_native,
     reliable_score as score,
     reliable_study as study,
@@ -18,7 +20,23 @@ from aetheros.history.fourteen_score import same  # noqa: E402
 from scripts import aetheros_atomic_report as archived  # noqa: E402
 
 EV = study.EV
-VERSIONS = {"baseline": "R5-01", "reliable": "R5-02"}
+VERSIONS = {"baseline": "R5-01", "reliable": "R5-02.1", "scoped": "R5-02.2"}
+EXTRA_TITLES = """查询不存在的分桶后多出了一个键
+元数据错误信息误改了字面花括号
+没有保存堆栈时异常渲染失败
+控制台流缺失时仍创建包装器
+通用平台标签忽略警告选项
+合并多个值时吞掉迭代过程中的异常
+固定参数缺省时被转换成空元组
+到达文件末尾后仍在寻找换行
+空的组合空间抛出错误的异常
+严格排序不支持仅定义小于比较的对象
+依赖组解析失败后仍然写入缓存
+空环境变量覆盖命令行参数默认值
+连续的堆栈帧缺少源码时解析错位
+动态字段出错时提示了整个列表
+输入不足时多次触发回调
+单个元素的排列返回了列表""".splitlines()
 TITLES = """反向切片读完了整个迭代器
 递归枚举元类的子类
 提示期间重复回显标准输入
@@ -100,6 +118,8 @@ FILTERS = {
     "all": "全部",
     "wins": "新版独立通过",
     "stuck": "新版未通过",
+    "gained": "仅新版通过",
+    "lost": "仅旧版通过",
     "revised": "新版多轮纠错",
     "miss": "定位偏差或缺失",
 }
@@ -135,19 +155,23 @@ def read_cohort(scope):
     dev = scope == "dev"
     data = study.base.inputs()[0] if dev else study.read(path / "public.json")
     plan = study.read(path / "plan.json")
-    same(scope, plan["scope"])
+    extra = scope == "extension"
+    arms = extension.ARMS if extra else tuple(study.ARMS)
+    same("blind" if extra else scope, plan["scope"])
     batch = study.read(path / ("partial.json" if dev else "frozen.json"))
     answer = study.read((study.base.BASE if dev else path) / "controls.json")
     report = study.read(path / ("matched.json" if dev else "report.json"))
     if dev:
         same(reliable_dev.summarize(batch, report["observations"]), report)
     else:
-        same(score.summarize(data, plan, batch, answer, report["observations"]), report)
+        grader = extension if extra else score
+        same(grader.summarize(data, plan, batch, answer, report["observations"]), report)
         upstream = study.read(path / "native.json")
-        same(reliable_native.recount(batch, upstream["results"]), upstream)
+        same(reliable_native.recount(batch, upstream["results"], arms=arms), upstream)
     older = study.read(study.base.EV / "frozen.json")["records"] if dev else {}
     grades = study.read(study.base.EV / "report.json")["tasks"] if dev else {}
-    titles = archived.TITLES if dev else TITLES
+    titles = archived.TITLES if dev else EXTRA_TITLES if extra else TITLES
+    diagnostics = {} if dev else reliable_diagnostics.notes(scope)
     cards = []
     for title, (key, ticket) in zip(titles, data["tickets"].items(), strict=True):
         if dev and key == report["unavailable"]:
@@ -168,9 +192,12 @@ def read_cohort(scope):
                 task=answer["tasks"][key],
                 control=answer["controls"][key],
                 rows=attempts,
+                arms=arms,
+                planner=batch["records"][key]["arms"]["scoped"]["scope_hints"] if extra else [],
                 status=status,
                 observations=obs,
                 upstream=None if dev else upstream["tasks"][key],
+                diagnosis=diagnostics.get(key),
                 located=result["located"],
             )
         )
@@ -240,6 +267,9 @@ def detail(name, card):
             f'<div class="round">{marker(row["status"])}<b>第 {n} 轮 · {why}</b>'
             f"<small>{turn['usage']['total_tokens']:,} token · {turn['elapsed_ms'] / 1000:.1f} 秒</small></div>"
         )
+        if name == "scoped":
+            kind = "本轮调整了可用变量和候选位置" if card["planner"][n - 1] else "本轮沿用原提示"
+            out.append(f"<small>{kind}</small>")
         candidates = row.get("candidates", [])
         if candidates:
             cues = []
@@ -254,7 +284,9 @@ def detail(name, card):
                 cues.append(f"{label(c['role'])} {state}")
             out.append(f"<small>{'　'.join(cues)}</small>")
         if row["executed"]:
-            out.append(f"<pre>{escape(fragment(row))}</pre>")
+            # Keep the model's trailing spaces visible inside pre without writing trailing whitespace.
+            code = escape(fragment(row)).replace("\n", "&#10;")
+            out.append(f"<pre>{code}</pre>")
             for item in candidates:
                 if item["role"] == row["selected"] and item.get("repairs"):
                     out.append(
@@ -263,7 +295,19 @@ def detail(name, card):
             ticket = card["ticket"]
             results = [obs["value"] for obs in row["observed"]]
             failed = score.failures(row["observed"], ticket["expected"])
-            out.append(f"<small>公开通过 {len(results) - len(failed)}/{len(results)}</small>")
+            original = set(
+                score.failures([{"value": v} for v in ticket["actual"]], ticket["expected"])
+            )
+            fixed = len(original.difference(failed))
+            broken = len(set(failed) - original)
+            note = (
+                f"修正 {fixed} 项，新增失败 {broken} 项"
+                if score.failures(row["observed"], ticket["actual"])
+                else "公开结果与原版完全相同"
+            )
+            out.append(
+                f"<small>公开通过 {len(results) - len(failed)}/{len(results)} · {note}</small>"
+            )
             if failed:
                 out.append(counterexample(ticket["inputs"], results, ticket["expected"]))
     if status in ("hidden_failed", "passed"):
@@ -283,8 +327,12 @@ def detail(name, card):
 
 
 def classes(card):
-    labels = ["wins" if card["status"]["reliable"] == "passed" else "stuck"]
-    if len(card["rows"]["reliable"]) > 1:
+    old, new = card["arms"]
+    passed = card["status"][new] == "passed"
+    labels = ["wins" if passed else "stuck"]
+    if passed != (card["status"][old] == "passed"):
+        labels.append("gained" if passed else "lost")
+    if len(card["rows"][new]) > 1:
         labels.append("revised")
     if not card["located"]:
         labels.append("miss")
@@ -297,9 +345,10 @@ def issue(card):
     info = escape(card["ticket"]["issue"])
     parts = []
     panels = []
-    for name in VERSIONS:
+    for name in card["arms"]:
         parts.append(pair(name, card["rows"][name], card["status"][name]))
         panels.append(detail(name, card))
+    diagnosis = f'<p class="note">{escape(card["diagnosis"])}</p>' if card.get("diagnosis") else ""
     source = f"https://github.com/{repo}/commit/{escape(task['fixed'])}"
     return (
         f'<details class="{" ".join(classes(card))}"><summary><div class="issue">'
@@ -307,15 +356,15 @@ def issue(card):
         f'{"".join(parts)}</summary><div class="detail"><p class="description" lang="en">{info}</p>'
         f'<a href="{source}" target="_blank" rel="noreferrer">上游修复 ↗</a>　'
         f"<code>{escape(task['path'])} · {escape(task['qualified'])}</code>"
-        f'<div class="columns">{"".join(panels)}</div></div></details>'
+        f'{diagnosis}<div class="columns">{"".join(panels)}</div></div></details>'
     )
 
 
 METRICS = {"coverage": "至少执行一次", "public": "公开通过", "independent": "独立通过"}
 
 
-def row(name, stats):
-    css = "row current" if name == "reliable" else "row"
+def row(name, stats, current):
+    css = "row current" if current else "row"
     ratio = stats["executions"] / stats["requests"] if stats["requests"] else None
     value = "无请求" if ratio is None else f"{ratio:.2%}"
     numbers = "".join(
@@ -334,19 +383,17 @@ def row(name, stats):
 def scoreboard(report, cards):
     totals = report["totals"]
     tags = "".join(f'<div class="metric">{v}</div>' for v in METRICS.values())
-    rows = "".join(row(k, totals[k]) for k in VERSIONS)
-    this = totals["reliable"]
-    gained = sum(
-        c["status"]["reliable"] == "passed" and c["status"]["baseline"] != "passed" for c in cards
-    )
-    lost = sum(
-        c["status"]["reliable"] != "passed" and c["status"]["baseline"] == "passed" for c in cards
-    )
+    old, new = cards[0]["arms"]
+    versions = {k: VERSIONS[k] for k in (old, new)}
+    rows = "".join(row(k, totals[k], k == new) for k in versions)
+    this = totals[new]
+    gained = sum(c["status"][new] == "passed" and c["status"][old] != "passed" for c in cards)
+    lost = sum(c["status"][new] != "passed" and c["status"][old] == "passed" for c in cards)
     extra = ""
     if cards[0].get("upstream"):
         parts = [
             f"{v} 通过 {sum(c['upstream'][k] == 'passed' for c in cards)} 题"
-            for k, v in VERSIONS.items()
+            for k, v in versions.items()
         ]
         extra = (
             '<p class="cost">另行复核了提交中变更的上游测试。'
@@ -355,7 +402,7 @@ def scoreboard(report, cards):
         )
     cost = "　·　".join(
         f"{version} 消耗 {totals[k]['tokens']:,} token，累计 {totals[k]['model_ms'] / 1000:,.1f} 秒"
-        for k, version in VERSIONS.items()
+        for k, version in versions.items()
     )
     return (
         f'<div class="scoreboard"><div class="matrix"><div class="metric ver">版本</div>'
@@ -368,12 +415,17 @@ def scoreboard(report, cards):
     )
 
 
+def headings(cards, tag="th"):
+    attr = ' scope="col"' if tag == "th" else ""
+    return "".join(f"<{tag}{attr}>{VERSIONS[k]}</{tag}>" for k in cards[0]["arms"])
+
+
 def by_round(cards):
     """Honor the early stop. Each public/independent success belongs to exactly one round."""
     out = []
     for n in range(3):
         cols = []
-        for name in VERSIONS:
+        for name in cards[0]["arms"]:
             pairs = [
                 (c["rows"][name][n], c["status"][name]) for c in cards if len(c["rows"][name]) > n
             ]
@@ -393,13 +445,13 @@ def by_round(cards):
         '<div class="section"><h2>每轮纠错的结果</h2></div>'
         '<p class="note">上行为本轮执行次数与请求数，下行为本轮新增的通过题数。'
         "公开样例全部通过或执行未确认时即停止，后续各轮的题目不同。</p>"
-        '<table><thead><tr><th scope="col">请求轮次</th><th scope="col">R5-01</th><th scope="col">R5-02</th></tr></thead>'
+        f'<table><thead><tr><th scope="col">请求轮次</th>{headings(cards)}</tr></thead>'
         f"<tbody>{''.join(out)}</tbody></table>"
     )
 
 
 def alternatives(cards):
-    rows = [r for c in cards for r in c["rows"]["reliable"]]
+    rows = [r for c in cards for r in c["rows"][c["arms"][-1]]]
     candidates = [p for r in rows for p in r.get("candidates", [])]
     if not candidates:
         return ""
@@ -419,12 +471,49 @@ def alternatives(cards):
     )
 
 
+def by_effect(report, cards):
+    effects = {
+        "same_output": "输出与原版完全相同",
+        "improved": "修正了原有失败",
+        "new_regression": "破坏了原有正确行为",
+        "net_improvement": "失败总数减少",
+    }
+    rows = []
+    for field, caption in effects.items():
+        cols = []
+        for name in cards[0]["arms"]:
+            total = report["totals"][name]
+            count = total["public_effects"][field]
+            text = f"{count}/{total['executions']} 次" if total["executions"] else "无执行"
+            cols.append(f"<td>{text}</td>")
+        rows.append(f'<tr><th scope="row">{caption}</th>{"".join(cols)}</tr>')
+    return (
+        '<div class="section"><h2>实际执行后发生了什么</h2></div>'
+        '<p class="note">每次完整执行都与父版本的公开输出比较。同一次修改可能修正一个输入，又破坏另一个输入，因此各行会重叠。</p>'
+        f'<table><thead><tr><th scope="col">公开样例</th>{headings(cards)}</tr></thead>'
+        f"<tbody>{''.join(rows)}</tbody></table>"
+    )
+
+
+def shared_requests(cards):
+    """Only compare the same slot when both versions actually reached that round."""
+    old, new = cards[0]["arms"]
+    pairs = [
+        (x["turn"], y["turn"])
+        for card in cards
+        for x, y in zip(card["rows"][old], card["rows"][new])
+    ]
+    same_input = [(x, y) for x, y in pairs if x["request_sha256"] == y["request_sha256"]]
+    same_output = sum(x["response"] == y["response"] for x, y in same_input)
+    return len(pairs), len(same_input), same_output
+
+
 def by_repository(cards):
     out = []
     for repo in sorted({c["ticket"]["repo"] for c in cards}):
         cases = [c for c in cards if c["ticket"]["repo"] == repo]
         cols = []
-        for name in VERSIONS:
+        for name in cards[0]["arms"]:
             rows = [r for c in cases for r in c["rows"][name]]
             executions = sum(r["executed"] for r in rows)
             fixed = sum(c["status"][name] == "passed" for c in cases)
@@ -434,7 +523,7 @@ def by_repository(cards):
     return (
         '<div class="section"><h2>分仓库表现</h2></div>'
         '<p class="note">每格上行为执行次数与总请求数，下行为独立通过题数与总题数。各仓库单独统计，筛选条件仅影响上方的逐题列表。</p>'
-        '<table><thead><tr><th scope="col">仓库</th><th scope="col">R5-01</th><th scope="col">R5-02</th></tr></thead>'
+        f'<table><thead><tr><th scope="col">仓库</th>{headings(cards)}</tr></thead>'
         f"<tbody>{''.join(out)}</tbody></table>"
     )
 
@@ -444,7 +533,15 @@ def cohort(scope):
     n = len(cards)
     repos = len({c["task"]["repo"] for c in cards})
     hidden = sum(len(c["control"]["hidden"]) for c in cards)
-    if scope == "blind":
+    if scope == "extension":
+        pairs, identical, repeats = shared_requests(cards)
+        intro = (
+            f"补充盲测另取 {repos} 个仓库的 {n} 道新题，命中 {report['correct_locations']} 道。"
+            f"每题 4 个公开输入，另有 {hidden} 个保留输入。R5-02.2 有 {report['adapted_requests']} 次按需调整提示。"
+            f"同题同轮都发出请求的 {pairs} 个位置中，{identical} 个请求内容相同，其中 {repeats} 个回复文本也相同。"
+            "两版均独立推理。这批实验在首批结果公布后设计，单独计分。"
+        )
+    elif scope == "blind":
         intro = (
             f"新缺陷盲测覆盖 {repos} 个开源仓库的 {n} 道历史缺陷。两版共用定位结果，"
             f"其中 {report['correct_locations']} 道命中目标函数。每题有 4 个公开输入，合计另留 {hidden} 个独立输入。"
@@ -456,6 +553,11 @@ def cohort(scope):
             f"仅对照双方均已封存的 {n} 题，旧版使用归档记录。计入缺失题的不确定性后，"
             f"新版全组执行率在 {lo:.2%} 至 {hi:.2%} 之间。"
         )
+    warnings = "".join(
+        f'<p class="caveat">{escape(c["key"])} · {escape(c["diagnosis"])}</p>'
+        for c in cards
+        if c.get("diagnosis") and c["status"][c["arms"][-1]] == "passed"
+    )
     options = []
     for value, caption in FILTERS.items():
         count = n if value == "all" else sum(value in classes(c) for c in cards)
@@ -467,18 +569,20 @@ def cohort(scope):
     tasks = "\n".join(issue(c) for c in cards)
     return (
         f'<section class="cohort" id="{scope}-page"><p class="deck">{intro}</p>'
-        f'{scoreboard(report, cards)}<div class="section"><h2>逐题对照</h2><div class="key">{legend}</div></div>'
+        f'{scoreboard(report, cards)}{warnings}<div class="section"><h2>逐题对照</h2><div class="key">{legend}</div></div>'
         '<p class="note">从左到右为三轮请求。展开查看模型选中的原始片段和首个失败输入。</p>'
         f'<div class="filters" role="group" aria-label="筛选题目">{"".join(options)}</div>'
-        f'<div class="tasks"><div class="titles"><span>缺陷</span><span>R5-01</span><span>R5-02</span></div>'
-        f"{tasks}</div>{by_round(cards)}{alternatives(cards)}{by_repository(cards)}</section>"
+        f'<div class="tasks"><div class="titles"><span>缺陷</span>{headings(cards, "span")}</div>'
+        f"{tasks}</div>{by_round(cards)}{alternatives(cards)}{by_effect(report, cards)}{by_repository(cards)}</section>"
     )
 
 
 def render():
     template = Path(__file__).with_name("reliable_report.html").read_text(encoding="utf-8")
     same(template.count("<!-- REPORT -->"), 1)
-    return template.replace("<!-- REPORT -->", "\n".join(cohort(s) for s in ("blind", "dev")))
+    return template.replace(
+        "<!-- REPORT -->", "\n".join(cohort(s) for s in ("blind", "extension", "dev"))
+    )
 
 
 def main():

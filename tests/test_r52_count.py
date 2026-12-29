@@ -56,6 +56,23 @@ class CountTests(unittest.TestCase):
             ):
                 self.assertEqual(sum(r[arm][field] for r in result), metrics[field])
 
+    def test_confirmation_uses_separate_inputs_and_both_real_request_ledgers(self):
+        result = self.count(HERE, extension=True)
+        self.assertTrue(12 <= len(result) <= 16)
+        primary = self.count(HERE)
+        self.assertTrue(all("baseline" not in row for row in result))
+        self.assertTrue(all("scoped" not in row for row in primary))
+        data = json.loads((HERE / "extension/report.json").read_bytes())
+        for arm in ("reliable", "scoped"):
+            self.assertEqual(
+                sum(r[arm]["requests"] for r in result), data["totals"][arm]["requests"]
+            )
+        data["adapted_requests"] += 1
+        with self.assertRaisesRegex(ValueError, "planner count"):
+            self.count(HERE, report=data, extension=True)
+        with self.assertRaisesRegex(ValueError, "report"):
+            self.count(HERE, report=data)
+
     def test_disagree_with_an_inflated_report(self):
         data = json.loads((HERE / "blind/report.json").read_bytes())
         data["totals"]["reliable"]["executions"] += 1
@@ -66,6 +83,23 @@ class CountTests(unittest.TestCase):
         data = json.loads((HERE / "blind/report.json").read_bytes())
         data["observations"]["F99"] = {"reliable": [["value", True]]}
         with self.assertRaisesRegex(ValueError, "observations"):
+            self.count(HERE, report=data)
+
+    def test_incomplete_repair_must_pass_public_and_fail_hidden(self):
+        api = runpy.run_path(str(HERE / "recount.py"))
+        control = json.loads((HERE / "blind/controls.json").read_bytes())["controls"]["F01"]
+        api["controls_ok"](control)
+        for key in ("before", "after"):
+            with self.assertRaisesRegex(ValueError, "calibration"):
+                api["controls_ok"](dict(control, mutated=control[key]))
+
+    def test_task_labels_and_paired_wins_cannot_be_swapped_while_preserving_totals(self):
+        data = json.loads((HERE / "blind/report.json").read_bytes())
+        data["paired"]["independent"]["both"].append("F01")
+        with self.assertRaisesRegex(ValueError, "paired outcomes"):
+            self.count(HERE, report=data)
+        data["tasks"]["F01"]["arms"]["reliable"]["status"] = "passed"
+        with self.assertRaisesRegex(ValueError, "per-task result"):
             self.count(HERE, report=data)
 
     def test_boolean_and_integer_are_not_equivalent(self):

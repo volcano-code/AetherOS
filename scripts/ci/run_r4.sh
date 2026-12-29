@@ -10,6 +10,15 @@ python -ISB scripts/aetheros_closeout.py --published
 python -BS -m unittest discover -s tests -p 'test_2[2-6]*.py'
 python -ISB scripts/aetheros_atomic_score.py verify
 python -ISB scripts/aetheros_atomic_score.py verify --focus
+(cd docs/evidence/r5-02 && sha256sum -c SHA256SUMS)
+python -ISB scripts/aetheros_reliable.py verify --scope blind
+python -ISB scripts/aetheros_reliable_dev.py verify
+python -ISB scripts/aetheros_reliable_native.py verify
+python -ISB scripts/aetheros_confirmation.py verify
+python -ISB scripts/aetheros_reliable_diagnostics.py verify
+python -ISB scripts/aetheros_reliable_smoke.py
+python -ISB scripts/aetheros_reliable_report.py --check
+python -ISB docs/evidence/r5-02/recount.py
 python -BS -m unittest discover -s tests -p 'test_r5*.py'
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT

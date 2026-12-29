@@ -6,7 +6,9 @@
 
 **[R5-02 · 模型编辑和自主纠错](docs/evidence/r5-02/README.md)** · [工作台试用](docs/evidence/r5-02/workbench/README.md) · [逐题复盘](docs/evidence/r5-02/cases.md) · [离线对照页](docs/evidence/r5-02/report.html) · [复核方法](docs/evidence/r5-02/replay.md)
 
-在四个仓库的 24 道新缺陷上，本地 Qwen3 8B 使用相同定位和三轮预算，取得完整执行记录的请求从 4/64 提升到 **32/57（56.14%）**，低于 60% 的目标。独立通过从 0/24 提升到 **3/24**，其中两题依靠执行反馈修正。另有 4 题通过相应的上游变更测试，其中一题在额外边界输入上仍有回归。未调用付费 API。
+在四个仓库的 24 道新缺陷上，本地 Qwen3 8B 使用相同定位和三轮预算，取得完整执行记录的请求从 4/64 提升到 **32/57（56.14%）**，低于 60% 的目标。独立通过从 0/24 提升到 **3/24**，其中两题依靠执行反馈修正。共有 4 题通过相应的上游变更测试，其中一题在额外边界输入上仍有回归。未调用付费 API。
+
+在单独登记的[补充 16 题](docs/evidence/r5-02/extension/README.md)上，变量作用域提示把完整执行率从 23/38 提至 **26/38（68.42%）**。两版各独立通过 1 题。新版通过的补丁在[另行复核的迭代器输入](docs/evidence/r5-02/diagnostics.md)上失败，实验选项保留供对照。两批独立计分。
 
 **[R5-01 · 多处协同编辑](docs/evidence/r5-01/README.md)** · [操作指南](docs/evidence/r5-01/editor.md) · [双文件真实模型演练](docs/evidence/r5-01/workbench/README.md) · [离线逐题查看](docs/evidence/r5-01/report.html)
 

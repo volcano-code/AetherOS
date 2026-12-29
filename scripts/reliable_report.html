@@ -14,6 +14,7 @@ h1{font-size:clamp(25px,3.5vw,40px);font-weight:750;line-height:1.24;letter-spac
 h2{font-size:21px}
 small,.note,footer{font-size:14px;color:var(--muted)}
 b,strong{font-weight:700}
+.caveat{background:#fff5e6;color:#713514;border-left:4px solid var(--rust);padding:12px 16px;border-radius:5px;margin:-8px 0 24px;font-size:15px}
 header,.brand,.section,.counts,.key,.tab,.pair,.round,.trajectory{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header,.section{justify-content:space-between}
 header{margin-bottom:28px}
@@ -25,10 +26,12 @@ input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cf5
 label{cursor:pointer;font-size:15px;display:inline-flex;align-items:center;padding:6px 4px}
 label:has(input:checked){color:var(--blue);font-weight:bold}
 .tab{gap:16px}
-body:has(#blind:checked) #dev-page,body:has(#dev:checked) #blind-page{display:none}
+body:has(#blind:checked) .cohort:not(#blind-page),
+body:has(#extension:checked) .cohort:not(#extension-page),
+body:has(#dev:checked) .cohort:not(#dev-page){display:none}
 .deck{max-width:76ch;font-size:16px;margin:10px 0 22px;color:var(--muted)}
 .scoreboard{background:white;padding:22px clamp(16px,3vw,32px);border-radius:14px;box-shadow:0 3px 14px #1937540a;margin-bottom:28px}
-.matrix{display:grid;align-items:center;grid-template-columns:82px minmax(226px,1.8fr) repeat(3,minmax(74px,.68fr));gap:22px 4%;text-align:right}
+.matrix{display:grid;align-items:center;grid-template-columns:94px minmax(226px,1.8fr) repeat(3,minmax(74px,.68fr));gap:22px 4%;text-align:right}
 .matrix .ver,.matrix .measure,.matrix .goal{text-align:left}
 .matrix .metric,.measure{font-size:14px;color:var(--muted)}
 .measure{display:flex;justify-content:space-between}
@@ -99,6 +102,8 @@ footer p{margin-top:10px}
 .cohort:has([value="wins"]:checked) details:not(.wins),
 .cohort:has([value="stuck"]:checked) details:not(.stuck),
 .cohort:has([value="revised"]:checked) details:not(.revised),
+.cohort:has([value="gained"]:checked) details:not(.gained),
+.cohort:has([value="lost"]:checked) details:not(.lost),
 .cohort:has([value="miss"]:checked) details:not(.miss){display:none}
 @media(max-width:850px){
  main{padding:20px 16px}
@@ -139,6 +144,7 @@ footer p{margin-top:10px}
 <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d324e" d="M3 26L15 4L27 26H17"/><path stroke="#007867" d="M6 26L12 16H19"/></svg>AetherOS <span>R5-02</span></div>
 <div class="tab" role="group" aria-label="选择数据集">
 <label><input id="blind" type="radio" name="scope" checked>新缺陷盲测</label>
+<label><input id="extension" type="radio" name="scope">补充盲测</label>
 <label><input id="dev" type="radio" name="scope">开发集回归</label>
 </div>
 </header>
