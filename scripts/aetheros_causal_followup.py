@@ -58,6 +58,7 @@ async def check_cases(data, plan, batch, roots, stored=None, execute=False):
             None,
             trace=probe,
             mode="rules",
+            version=agent.INITIAL,
         )
         arm = dict(attempts=[row] if row else [], program=None, modules=None)
         receipt = dict(
@@ -94,7 +95,7 @@ def summarize(batch, answer, data):
     ]
     same(list(data["records"]), keys)
     same(data["based_on"], fingerprint(batch))
-    same(data["version"], agent.VERSION)
+    same(data["version"], agent.INITIAL)
     upstream = causal_native.native.recount(data, data["native"], arms=(ARM,))
     submissions = []
     results = {}
@@ -226,7 +227,7 @@ def main():
         for e in more["records"].values():
             del e["location"]
         fresh = dict(
-            version=agent.VERSION,
+            version=agent.INITIAL,
             based_on=fingerprint(batch),
             **more,
             observations=outcomes,

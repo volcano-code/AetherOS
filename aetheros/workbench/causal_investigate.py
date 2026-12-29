@@ -20,7 +20,8 @@ from . import (
 )
 from .edit_policy import check
 
-VERSION = "R5-03.5"
+INITIAL = "R5-03.5"
+VERSION = "R5-03.5.1"
 OPERATIONS = ("premature_return", "numeric_default")
 
 
@@ -107,7 +108,8 @@ def _option(options, prior):
     return None, None
 
 
-async def recover(repo, ticket, hit, prior, ask, *, trace, mode):
+async def recover(repo, ticket, hit, prior, ask, *, trace, mode, version=VERSION):
+    require(version in (INITIAL, VERSION), "unknown investigation protocol")
     require(len(prior) <= search.EDITS and mode in search.MODES, "unexpected recovery context")
     info = dict(probes=[], exception=None)
     if any(r["status"] in ("inconclusive", "public_pass") for r in prior):
@@ -122,7 +124,7 @@ async def recover(repo, ticket, hit, prior, ask, *, trace, mode):
         info["exception"] = {k: exception[k] for k in ("at", "source", "target")}
         options = [exception]
     else:
-        facts, options = probes.inspect(repo, ticket, hit, trace)
+        facts, options = probes.inspect(repo, ticket, hit, trace, legacy=version == INITIAL)
         info["probes"] = facts
         if not facts or any(f["status"] != "measured" for f in facts):
             return info, None, None
@@ -144,6 +146,8 @@ async def recover(repo, ticket, hit, prior, ask, *, trace, mode):
         if not proposal:
             return info, row, None
 
+    if len(proposal["edits"]) > 1:
+        row["anchors"] = [e["at"] for e in proposal["edits"]]
     row.update(diagnostic=fingerprint(info), layer="execution")
     lens = search._lens(profile, row["at"])
     row.update(tool=lens, evidence=profile.inspect(row["at"], lens))
@@ -164,9 +168,11 @@ async def recover(repo, ticket, hit, prior, ask, *, trace, mode):
     return info, row, proposal if not error else None
 
 
-async def solve(repo, ticket, hit, ask, *, trace, mode):
+async def solve(repo, ticket, hit, ask, *, trace, mode, version=VERSION):
     rows, proposal = await search.solve(repo, ticket, hit, ask, trace=trace, mode=mode)
-    info, row, extra = await recover(repo, ticket, hit, rows, ask, trace=trace, mode=mode)
+    info, row, extra = await recover(
+        repo, ticket, hit, rows, ask, trace=trace, mode=mode, version=version
+    )
     if row:
         rows.append(row)
     return rows, proposal or extra, info

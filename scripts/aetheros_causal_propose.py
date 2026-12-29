@@ -228,6 +228,7 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
                 ask,
                 trace=check,
                 mode=binding["mode"],
+                **({"version": binding["investigation"]} if "investigation" in binding else {}),
             )
 
         output, session = await _draft(solve, binding["mode"], recorded)
@@ -345,7 +346,12 @@ def run(argv=None):
     investigate = args.investigate if live else "investigation" in recorded["binding"]
     if investigate:
         require(ticket.adapter != causal_iterator.PREFIX, "choose one extension")
-        binding["investigation"] = causal_investigate.VERSION
+        version = causal_investigate.VERSION if live else recorded["binding"]["investigation"]
+        require(
+            version in (causal_investigate.INITIAL, causal_investigate.VERSION),
+            "unknown investigation version",
+        )
+        binding["investigation"] = version
     if ticket.adapter == causal_iterator.PREFIX:
         binding["iterator"] = causal_iterator.VERSION
     if not live:

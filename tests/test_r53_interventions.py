@@ -84,9 +84,11 @@ class Diagnosis(TestCase):
         self.assertEqual(len(options), 1)
         self.assertEqual(options[0]["kind"], "numeric_default")
         patch = options[0]["proposal"]["diff"]
-        self.assertIn("if digits is None:", patch)
+        self.assertIn("if code:", patch)
+        self.assertIn("int(0 if digits is None else digits)", patch)
+        self.assertEqual(len(options[0]["proposal"]["edits"]), 2)
         self.assertNotIn("or True", patch)
-        self.assertIn("int(digits)", patch)
+        self.assertNotIn("if code and digits:", options[0]["proposal"]["code"]["A"])
 
     def test_require_a_stated_default_and_consistent_exception_origin(self):
         wrong = moved()

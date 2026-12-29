@@ -5,6 +5,7 @@ the original source and must be executed again, even after a perfect probe.
 """
 
 import ast
+from copy import deepcopy
 import re
 
 from aetheros.history.admission import require
@@ -174,7 +175,55 @@ def _premature(fn, node, fact, ticket):
     return "premature_return", dict(op="delete", at=fact["at"], new="")
 
 
-def _number(profile, node, fact, ticket, module):
+def _numeric_updates(fn, node, site, call, name, at, source):
+    """The first operand gates the feature. Only the conversion defaults None.
+
+    A number equal to 0 is valid input. A truth test on that number would
+    still skip the conversion even after adding a default for None.
+    """
+    if site is not node.body[-1] or site.lineno != site.end_lineno:
+        return
+    if any(
+        isinstance(
+            x,
+            (
+                ast.Call,
+                ast.Return,
+                ast.Expr,
+                ast.Try,
+                ast.AugAssign,
+                ast.Delete,
+                ast.Assert,
+                ast.Yield,
+                ast.Import,
+                ast.ImportFrom,
+                ast.With,
+                ast.For,
+                ast.While,
+                ast.Raise,
+            ),
+        )
+        for stmt in node.body[:-1]
+        for x in ast.walk(stmt)
+    ):
+        return
+    rows = source.splitlines()
+    if "#" in rows[node.lineno - 1] or "#" in rows[site.lineno - 1]:
+        return
+    parameter = call.args[0]
+    test = ast.parse(f"0 if {name} is None else {name}", mode="eval").body
+    changed = deepcopy(site, {id(parameter): test})
+    edits = [
+        dict(at=at, op="header", new="if " + ast.unparse(node.test.values[0]) + ":"),
+        dict(at=f"A:{site.lineno}", op="replace", new=ast.unparse(changed)),
+    ]
+    verified = edit.function(edit._edits({"A": source}, edits)["A"])
+    expected = deepcopy(fn, {id(node.test): node.test.values[0], id(site): changed})
+    require(ast.dump(expected) == ast.dump(verified), "linked default changed other statements")
+    return "numeric_default", edits
+
+
+def _number(profile, node, fact, ticket, module, source, legacy):
     """Only a new, unambiguous conversion failure can justify defaulting an argument."""
     fn = profile.flow.functions["A"]
     pred = node.test
@@ -235,25 +284,31 @@ def _number(profile, node, fact, ticket, module):
         or calls[0].args[0] not in reads
     ):
         return
+    if not legacy:
+        return _numeric_updates(fn, node, site, calls[0], name, fact["at"], source)
+    # Keep the earlier public pass and its failure on integer zero replayable.
     return "numeric_default", dict(
         op="before", at=fact["at"], new=f'if {name} is None:\n    {name} = "0"'
     )
 
 
-def _proposal(repo, sites, profile, node, fact, ticket):
+def _proposal(repo, sites, profile, node, fact, ticket, sources, legacy):
     fn = profile.flow.functions["A"]
     module = edit.parse(repo.files[sites["A"]["path"]].decode())
-    option = _premature(fn, node, fact, ticket) or _number(profile, node, fact, ticket, module)
+    option = _premature(fn, node, fact, ticket) or _number(
+        profile, node, fact, ticket, module, sources["A"], legacy
+    )
     if not option:
         return
     kind, change = option
-    code, modules, diff = edit.render(repo, sites, [change])
-    proposal = dict(code=code, modules=modules, diff=diff, edits=[change], repairs=[])
+    edits = change if isinstance(change, list) else [change]
+    code, modules, diff = edit.render(repo, sites, edits)
+    proposal = dict(code=code, modules=modules, diff=diff, edits=edits, repairs=[])
     fragments.preserve_callbacks(profile, proposal)
     return dict(kind=kind, at=fact["at"], probe=fingerprint(fact), proposal=proposal)
 
 
-def inspect(repo, ticket, hit, trace):
+def inspect(repo, ticket, hit, trace, *, legacy=False):
     """Run at most two counterfactuals, reporting both helpful and harmful effects."""
     parent = hit["observations"]
     require(
@@ -293,7 +348,7 @@ def inspect(repo, ticket, hit, trace):
         if at_error:
             fact["new_error_at"] = at_error
         try:
-            candidate = _proposal(repo, hit["sites"], profile, node, fact, ticket)
+            candidate = _proposal(repo, hit["sites"], profile, node, fact, ticket, sources, legacy)
         except (EditError, *fragments.INVALID):
             continue
         if candidate:
