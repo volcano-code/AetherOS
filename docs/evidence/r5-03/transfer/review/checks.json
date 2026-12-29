@@ -1,0 +1,659 @@
+{
+  "seal": "e50ef749c86d0bf04f816a6d2b04e8ca7770a3760417f94c9a4ed5d853f37958",
+  "observations": {
+    "F01": {
+      "adaptive_plus": [
+        [
+          "value",
+          [
+            [
+              6,
+              7
+            ],
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              3
+            ],
+            0
+          ]
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            [
+              2,
+              3,
+              4
+            ],
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              3,
+              2
+            ],
+            0
+          ]
+        ]
+      ]
+    },
+    "F04": {
+      "adaptive_plus": [
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                3
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          ]
+        ]
+      ],
+      "rules_plus": [
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                3
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "F08": {
+      "adaptive_plus": [
+        [
+          "value",
+          "1.2+ci"
+        ],
+        [
+          "value",
+          "1.post2"
+        ],
+        [
+          "value",
+          "5.dev2"
+        ],
+        [
+          "value",
+          "old-build"
+        ],
+        [
+          "value",
+          "1!0"
+        ],
+        [
+          "value",
+          "0"
+        ],
+        [
+          "value",
+          "3!2rc1.post2.dev4+abc"
+        ],
+        [
+          "value",
+          "4.2.1+xyz"
+        ]
+      ]
+    }
+  },
+  "native": {
+    "batch": "b077f9e45fb7cb0b60a9c4c60a0b5573ec1a025df355f3595884af4fccd32370",
+    "protocol": "1abfbd1d8f761987b20eff9cde41cb3bc445251db24df1cdd713b8f5d90e71f5",
+    "results": {
+      "F01": {
+        "problem": null,
+        "groups": {}
+      },
+      "F04": {
+        "problem": null,
+        "groups": {}
+      },
+      "F08": {
+        "problem": null,
+        "groups": {
+          "tests/test_utils.py::test_canonicalize_version": {
+            "parent": {
+              "status": "completed",
+              "suite": "a21fd3824de84af221d1d6235718bf320c1d5fda0091ddf5e252155808644f10",
+              "outcomes": "a03e1cd0122a570cd1ed6fc2f5b93fc869666819ff3caeb16bb64c2de9214028",
+              "total": 12,
+              "failed": 1,
+              "skipped": 0,
+              "failures": [
+                "tests/test_utils.py::test_canonicalize_version"
+              ],
+              "kind": "TypeError",
+              "pytest": "9.2.0",
+              "source": "caebe19d85899f7be5c4cf28eb35248acd3c4c69d5419aef3dc2023f59f5c751",
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "environment": "11af3282e666d8d767c6635a5ec0bbdedb9732bb2f7931aa559f93bf2206f91a",
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+            },
+            "reference": {
+              "status": "completed",
+              "suite": "a21fd3824de84af221d1d6235718bf320c1d5fda0091ddf5e252155808644f10",
+              "outcomes": "78a9415cd47276fe7bc13c141e7c7cf7f9a2dc51a39b27665922fe8f761e06ed",
+              "total": 12,
+              "failed": 0,
+              "skipped": 0,
+              "failures": [],
+              "kind": "",
+              "pytest": "9.2.0",
+              "source": "7c29c9dd4d81a44d10df56c1938043eb3696185b41c1f72aace29a19592c2cec",
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "environment": "11af3282e666d8d767c6635a5ec0bbdedb9732bb2f7931aa559f93bf2206f91a",
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+            },
+            "adaptive_plus": {
+              "status": "completed",
+              "suite": "a21fd3824de84af221d1d6235718bf320c1d5fda0091ddf5e252155808644f10",
+              "outcomes": "78a9415cd47276fe7bc13c141e7c7cf7f9a2dc51a39b27665922fe8f761e06ed",
+              "total": 12,
+              "failed": 0,
+              "skipped": 0,
+              "failures": [],
+              "kind": "",
+              "pytest": "9.2.0",
+              "source": "89d60ddb153e7915468b63656f8768af76ff09068686316cc89865acaad26092",
+              "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+              "environment": "11af3282e666d8d767c6635a5ec0bbdedb9732bb2f7931aa559f93bf2206f91a",
+              "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+            }
+          }
+        }
+      }
+    },
+    "tasks": {
+      "F01": {
+        "adaptive_plus": "no_changed_tests",
+        "rules_plus": "no_submission"
+      },
+      "F02": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      },
+      "F03": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      },
+      "F04": {
+        "adaptive_plus": "no_changed_tests",
+        "rules_plus": "no_changed_tests"
+      },
+      "F05": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      },
+      "F06": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      },
+      "F07": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      },
+      "F08": {
+        "adaptive_plus": "passed",
+        "rules_plus": "no_submission"
+      },
+      "F09": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      },
+      "F10": {
+        "adaptive_plus": "no_submission",
+        "rules_plus": "no_submission"
+      }
+    },
+    "totals": {
+      "adaptive_plus": {
+        "submitted": 3,
+        "passed": 1,
+        "tasks": 10
+      },
+      "rules_plus": {
+        "submitted": 1,
+        "passed": 0,
+        "tasks": 10
+      }
+    }
+  },
+  "tasks": {
+    "F01": {
+      "adaptive_plus": {
+        "public": true,
+        "passed": true,
+        "upstream": "no_changed_tests",
+        "kind": "boundary",
+        "executed": true,
+        "after_failure": true
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F02": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F03": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F04": {
+      "adaptive_plus": {
+        "public": true,
+        "passed": true,
+        "upstream": "no_changed_tests",
+        "kind": "index_type",
+        "executed": true,
+        "after_failure": true
+      },
+      "rules_plus": {
+        "public": true,
+        "passed": true,
+        "upstream": "no_changed_tests",
+        "kind": "index_type",
+        "executed": true,
+        "after_failure": true
+      }
+    },
+    "F05": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F06": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F07": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F08": {
+      "adaptive_plus": {
+        "public": true,
+        "passed": true,
+        "upstream": "passed",
+        "kind": "normal_assignment",
+        "executed": true,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F09": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    },
+    "F10": {
+      "adaptive_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      },
+      "rules_plus": {
+        "public": false,
+        "passed": false,
+        "upstream": "no_submission",
+        "kind": null,
+        "executed": false,
+        "after_failure": false
+      }
+    }
+  },
+  "totals": {
+    "adaptive_plus": {
+      "tasks": 10,
+      "additional": 3,
+      "upstream": 1,
+      "executed": 3,
+      "public": 3,
+      "passed": 3,
+      "after_failure": 2
+    },
+    "rules_plus": {
+      "tasks": 10,
+      "additional": 1,
+      "upstream": 0,
+      "executed": 1,
+      "public": 1,
+      "passed": 1,
+      "after_failure": 1
+    }
+  }
+}

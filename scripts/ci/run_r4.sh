@@ -31,6 +31,8 @@ python -ISB scripts/aetheros_causal_report.py --check
 python -ISB scripts/aetheros_causal_smoke.py
 python -ISB scripts/aetheros_causal_search.py verify
 python -ISB scripts/aetheros_causal_transfer.py verify
+python -ISB scripts/aetheros_causal_refine.py verify
+python -ISB scripts/aetheros_causal_integrate.py
 python -ISB scripts/aetheros_causal_delivery.py
 python -ISB scripts/aetheros_causal_diagnostics.py
 python -ISB scripts/aetheros_causal_regressions.py
