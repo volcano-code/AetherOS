@@ -155,6 +155,7 @@ class LocalJobs:
                         recovery_policy=recovery_agent.descriptor(),
                         delivery_policy=delivery_agent.descriptor(),
                         atomic_policy=atomic_jobs.descriptor(),
+                        reliable_policy=atomic_jobs.reliable_descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -212,13 +213,16 @@ class LocalJobs:
                     return delivery_bundle.export(self._contract(job), job, self._candidate(job))
                 except (KeyError, TypeError, ValueError, AttributeError) as exc:
                     raise ApprovalError("stale_project_review", 409) from exc
-            if action in ("deliver", "propose", "compose"):
-                extra = ("choice", "edits") if action == "propose" else ()
+            if action in ("deliver", "propose", "compose", "reliable"):
+                extra = {"propose": ("choice", "edits"), "reliable": ("examples",)}.get(action, ())
                 fields(body, "action", "id", "repo", "issue", "model", *extra)
                 repo, issue = self._input(body)
                 job = delivery_agent.reserve(repo, issue, body, self.auto_models, self.contracts, jobs)
-                if action == "compose":
+                if action in ("compose", "reliable"):
                     job["atomic"] = True
+                if action == "reliable":
+                    auto_jobs.ticket(issue, body["examples"])
+                    job.update(reliable=True, public_examples=body["examples"])
             elif action == "revise":
                 fields(body,"action","id","binding","proposal")
                 if jobs.get(body["id"],{}).get("repo") not in self.repos:

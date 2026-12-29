@@ -12,7 +12,11 @@ from . import (
     focus_edit,
     grounded_revision,
     local_execution,
+    live_resolution,
+    reliable_agent,
+    reliable_edit,
     resolution,
+    execution_context,
 )
 
 
@@ -29,11 +33,22 @@ def descriptor():
     )
 
 
+def reliable_descriptor():
+    return dict(
+        descriptor(),
+        version=reliable_agent.VERSION,
+        edits=reliable_agent.ROUNDS,
+        executions=reliable_agent.ROUNDS,
+        alternatives=reliable_agent.MAX_ALTERNATIVES,
+    )
+
+
 def _binding(job, a, modules):
+    policy = reliable_agent.VERSION if job.get("reliable") else VERSION
     decision = a["summary"]["decision"]
     require(
         job["atomic"] is True
-        and decision["policy"] == VERSION
+        and decision["policy"] == policy
         and decision["patch"] == fingerprint(a["diff"])
         and job["sites"]["A"] == job["citation"]
         and a["receipt"] == delivery_agent._receipt(a),
@@ -41,7 +56,8 @@ def _binding(job, a, modules):
     )
     return fingerprint(
         [
-            VERSION,
+            policy,
+            *([fingerprint(job["public_examples"])] if job.get("reliable") else []),
             atomic_edit.VERSION,
             focus_edit.VERSION,
             job["repo"],
@@ -67,13 +83,19 @@ def candidate(repo, job):
     """Rebuild all modules before either test approval or portable bundle export."""
     try:
         a = job["attempts"][-1]
-        code, modules, diff = atomic_edit.render(repo, job["sites"], a["edits"])
+        if job.get("reliable"):
+            code, modules, diff = reliable_edit.render(repo, job["sites"], a["edits"])
+        else:
+            code, modules, diff = atomic_edit.render(repo, job["sites"], a["edits"])
+            require(
+                atomic_edit.from_diff(repo, job["sites"], diff) == (code, modules, diff),
+                "proposal drift",
+            )
         require(
             repo.key == job["repo"]
             and repo.revision == job["revision"]
             and code == a["code"]
             and diff == a["diff"]
-            and atomic_edit.from_diff(repo, job["sites"], diff) == (code, modules, diff)
             and job["binding"] == _binding(job, a, modules),
             "proposal drift",
         )
@@ -91,13 +113,20 @@ def candidate(repo, job):
 
 
 async def _solve(job, repo, vectors, ask, effect):
-    ticket = auto_jobs.ticket(job["issue"], "[]")
-    with effect("index"):
-        point = resolution.locate(repo, ticket, vectors)
+    reliable = job.get("reliable", False)
+    ticket = auto_jobs.ticket(job["issue"], job["public_examples"] if reliable else "[]")
+    if ticket.inputs:
+        search = live_resolution.Search(vectors, effect)
+        point = search.locate(repo, ticket, search, search.trace)
+    else:
+        with effect("index"):
+            point = resolution.locate(repo, ticket, vectors)
     report = resolution.summary(point)
     choices = {str(i): hit["sites"]["A"] for i, hit in enumerate(point["probes"], 1)}
     counts = dict(diagnostics=0, edits=0, model_executions=0, rule_executions=0)
-    decision = dict(policy=VERSION, counts=counts, status="invalid")
+    decision = dict(
+        policy=reliable_agent.VERSION if reliable else VERSION, counts=counts, status="invalid"
+    )
     summary = dict(
         probes=len(choices),
         resolution=report,
@@ -139,14 +168,19 @@ async def _solve(job, repo, vectors, ask, effect):
 
     if not choices:
         return stop("not_located")
-    with effect("diagnose"):
-        answer, error, _ = await request(delivery_agent._choose(repo, ticket.issue, choices))
-    if not answer:
-        return stop(error or "not_located")
-    choice = answer["read_function"]
+    if ticket.inputs:
+        if point["choice"] is None:
+            return stop(point["reason"])
+        choice = str(point["choice"] + 1)
+    else:
+        with effect("diagnose"):
+            answer, error, _ = await request(delivery_agent._choose(repo, ticket.issue, choices))
+        if not answer:
+            return stop(error or "not_located")
+        choice = answer["read_function"]
+        report["reason"] = "model"
     hit = point["probes"][int(choice) - 1]
     job.update(citation=choices[choice], sites=hit["sites"])
-    report["reason"] = "model"
     for i, row in enumerate(report["candidates"], 1):
         row["selected"] = str(i) == choice
     try:
@@ -179,16 +213,43 @@ async def _solve(job, repo, vectors, ask, effect):
             return dict(edits=changes), None, turn
         return await request(prompt)
 
-    rows, proposal = await atomic_agent.solve(
-        repo,
-        ticket,
-        hit,
-        edit_request,
-        feedback=job.get("native_feedback"),
-        effect=effect,
-    )
+    solver = reliable_agent if reliable else atomic_agent
+    try:
+        rows, proposal = await solver.solve(
+            repo,
+            ticket,
+            hit,
+            request if reliable else edit_request,
+            trace=execution_context.spectrum if ticket.inputs else None,
+            feedback=job.get("native_feedback"),
+            effect=effect,
+        )
+    except atomic_edit.EditError as exc:
+        return stop(exc.code)
     for n, row in enumerate(rows, 1):
         step = dict(round=n, anchors=[], executed=False, layer=row["layer"], error=row["error"])
+        if reliable:
+            counts["model_executions"] += int(row["executed"])
+            candidates = row["candidates"]
+            step.update(
+                result=row["status"],
+                executed=row["executed"],
+                anchors=[row["at"]] if row.get("at") else [],
+                format=row["selected"],
+                alternatives=len(candidates),
+                rejections=[c["error"] for c in candidates if c["error"]],
+                normalized=bool(
+                    row["repairs"]
+                    or any(c.get("repairs") for c in candidates if c["role"] == row["selected"])
+                ),
+            )
+            if row["executed"]:
+                facts = row["feedback"]
+                step.update(
+                    failed=len(facts["failed"]),
+                    regressed=len(facts["regressed"]),
+                    repaired=len(facts["repaired"]),
+                )
         if focused and n == atomic_agent.ROUNDS:
             step.update(format="focus")
         if row["error"]:
