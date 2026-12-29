@@ -1,0 +1,68 @@
+{
+  "steps": [
+    {
+      "anchors": [
+        "A:2"
+      ],
+      "elapsed_ms": 15895,
+      "error": null,
+      "evidence": {
+        "calls": [],
+        "controls": [],
+        "definitions": [],
+        "edges": {},
+        "failed": 2,
+        "omitted": 0,
+        "origins": 0,
+        "repeated": false,
+        "signals": [],
+        "stable": 1,
+        "unseen": [],
+        "uses": []
+      },
+      "executed": false,
+      "fault": "computation",
+      "goal": "number",
+      "layer": "evidence",
+      "result": "diagnosed",
+      "round": 1,
+      "stage": "diagnose",
+      "tokens": 330,
+      "tool": "data"
+    },
+    {
+      "alternatives": 2,
+      "anchors": [
+        "A:2"
+      ],
+      "elapsed_ms": 15669,
+      "error": null,
+      "executed": true,
+      "failed": 0,
+      "format": "fix",
+      "layer": "execution",
+      "normalized": false,
+      "operations": [
+        "replace"
+      ],
+      "regressed": 0,
+      "rejections": [],
+      "relationship": "same",
+      "repaired": 2,
+      "result": "public_pass",
+      "round": 2,
+      "stage": "edit",
+      "tokens": 427
+    }
+  ],
+  "counts": {
+    "diagnostics": 1,
+    "edits": 1,
+    "model_executions": 1,
+    "rule_executions": 0
+  },
+  "tokens": 757,
+  "elapsed_ms": 31564,
+  "model": "q8",
+  "patch": "--- a/stock.py\n+++ b/stock.py\n@@ -1,2 +1,2 @@\n def add_units(current, extra):\n-    return current - extra\n+    return current + extra\n"
+}
