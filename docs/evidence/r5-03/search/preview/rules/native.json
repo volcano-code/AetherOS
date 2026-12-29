@@ -1,0 +1,397 @@
+{
+  "preview": "6eeeeea6f887b85a587e3a852595ac8f9430e110043c62ab07dc7271e6f50e24",
+  "patch": "12a7f283c5e2506b16a6aea102963b25aa52d67a6aad390609a538b44a457a48",
+  "runs": {
+    "parent": {
+      "status": "completed",
+      "suite": "747c58be5de904f6b90a20eea542bbfd41562f8d5d33373e4f44f69c0459e49c",
+      "outcomes": "b6bb2a0496b2d4dafb41e4f70b1efd7984604b02d2dd79ef44b75792ddf95a86",
+      "total": 17,
+      "failed": 1,
+      "skipped": 0,
+      "failures": [
+        "tests/test_strutils.py::test_bytes2human"
+      ],
+      "kind": "AssertionError",
+      "pytest": "9.2.0",
+      "collection": "4f7aec5ed282879ad9f8ff7d8554da77a464b840b9e5aa16463d8ebb630f9c6a",
+      "nodes": [
+        {
+          "digest": "8031470467cc023036be12d08a8f21b24898a0132d988a4bdaed4dba01b612d3",
+          "name": "tests/test_strutils.py::test_strip_ansi",
+          "sub": []
+        },
+        {
+          "digest": "ea2bc8443151abd949fba237ef3eb5117b8ed77023a880d996491bbca7514868",
+          "name": "tests/test_strutils.py::test_asciify",
+          "sub": []
+        },
+        {
+          "digest": "c9541cb0e43dddfc43c25f13ef3d863c07e396ed94db38ad8241d78de2155cc6",
+          "name": "tests/test_strutils.py::test_indent",
+          "sub": []
+        },
+        {
+          "digest": "ae7303148b49864a48f82be3474b03bf0a87f03050331f324d80f352e3911179",
+          "name": "tests/test_strutils.py::test_is_uuid",
+          "sub": []
+        },
+        {
+          "digest": "aab02a79a13fc2a93324b363ddd9b038bf856c0b84a789e3dfe61669af2909b0",
+          "name": "tests/test_strutils.py::test_parse_int_list",
+          "sub": []
+        },
+        {
+          "digest": "255653aa0e905e217cf320a448fb9ba230aa56da55bed625e05728af1cdebde2",
+          "name": "tests/test_strutils.py::test_format_int_list",
+          "sub": []
+        },
+        {
+          "digest": "50e1609ef2794cfe3bc051bfe8f0a05271ba98fbcfaa355ac947b1611e8f37fd",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_shortcut_function",
+          "sub": []
+        },
+        {
+          "digest": "f223731a0ff4ea9225ec1fadef6164a70913f7129e0236a397e5de64c1ef9a5d",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_simple_substitutions",
+          "sub": []
+        },
+        {
+          "digest": "63fdd06ccea3d2b6dd6feb9056096d8860193d96409c591078e457ad81860139",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_compiled_regex",
+          "sub": []
+        },
+        {
+          "digest": "608ed8e1a935d98b2c6115dd5518f57ce6821649108d8fef82eff0af16bd3386",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_list",
+          "sub": []
+        },
+        {
+          "digest": "ab374cb24b7d824368e312bc75695dcd782db118d5c0f14a7bb01261523a5295",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_regex",
+          "sub": []
+        },
+        {
+          "digest": "e8922f2e22139506d42e24ecdde3d9b0d0f6e601cd32542c515069ab2be9409c",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_substitutions_in_word",
+          "sub": []
+        },
+        {
+          "digest": "6e867b2d2d3a9eaed793f840b798ac39ce1126318586c70ec71a7c0797ddca07",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_substitutions_with_regex_chars",
+          "sub": []
+        },
+        {
+          "digest": "9830990c5594f25a5c1fd14bf441ef7788924a48f0a141bfa93cf6a34a0ce3e1",
+          "name": "tests/test_strutils.py::test_human_readable_list",
+          "sub": []
+        },
+        {
+          "digest": "d02ad63d56bd85718be04610f2dc70f96b8d22d4f0800076a7c0e729e6269725",
+          "name": "tests/test_strutils.py::test_human_readable_list_type_annotations",
+          "sub": []
+        },
+        {
+          "digest": "9f77f6a9c525bdd728434fce2a19da406a5eccb98bcc7a3686eb77a2a1924978",
+          "name": "tests/test_strutils.py::test_roundzip",
+          "sub": []
+        },
+        {
+          "digest": "45154aa8837a6182e0b224d7aeb797f1251bf9aef6515307f7bae8da8ed9adff",
+          "name": "tests/test_strutils.py::test_bytes2human",
+          "sub": []
+        }
+      ],
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "collected": 17,
+      "failed_indices": [
+        16
+      ],
+      "subtests": 0,
+      "run": "a280e07b-b2c6-4b71-bc10-3d63fd3ff820",
+      "source": "e94f10c21f31e69928341fd857d1c454e9ced58ed34aefa8dc1b09fa4fdb713d",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "environment": "8f4d43072cee81c111ffbd03acbdbc4e6fa2c1fe190547636731e7dc3c64df56",
+      "duration_ms": 1330,
+      "cleaned": true,
+      "exited": true
+    },
+    "candidate": {
+      "status": "completed",
+      "suite": "747c58be5de904f6b90a20eea542bbfd41562f8d5d33373e4f44f69c0459e49c",
+      "outcomes": "29790d63f2457a7dfb94ae46b14bfe5453e1fd7fa4ea638b7de74419936094cc",
+      "total": 17,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "collection": "4f7aec5ed282879ad9f8ff7d8554da77a464b840b9e5aa16463d8ebb630f9c6a",
+      "nodes": [
+        {
+          "digest": "8031470467cc023036be12d08a8f21b24898a0132d988a4bdaed4dba01b612d3",
+          "name": "tests/test_strutils.py::test_strip_ansi",
+          "sub": []
+        },
+        {
+          "digest": "ea2bc8443151abd949fba237ef3eb5117b8ed77023a880d996491bbca7514868",
+          "name": "tests/test_strutils.py::test_asciify",
+          "sub": []
+        },
+        {
+          "digest": "c9541cb0e43dddfc43c25f13ef3d863c07e396ed94db38ad8241d78de2155cc6",
+          "name": "tests/test_strutils.py::test_indent",
+          "sub": []
+        },
+        {
+          "digest": "ae7303148b49864a48f82be3474b03bf0a87f03050331f324d80f352e3911179",
+          "name": "tests/test_strutils.py::test_is_uuid",
+          "sub": []
+        },
+        {
+          "digest": "aab02a79a13fc2a93324b363ddd9b038bf856c0b84a789e3dfe61669af2909b0",
+          "name": "tests/test_strutils.py::test_parse_int_list",
+          "sub": []
+        },
+        {
+          "digest": "255653aa0e905e217cf320a448fb9ba230aa56da55bed625e05728af1cdebde2",
+          "name": "tests/test_strutils.py::test_format_int_list",
+          "sub": []
+        },
+        {
+          "digest": "50e1609ef2794cfe3bc051bfe8f0a05271ba98fbcfaa355ac947b1611e8f37fd",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_shortcut_function",
+          "sub": []
+        },
+        {
+          "digest": "f223731a0ff4ea9225ec1fadef6164a70913f7129e0236a397e5de64c1ef9a5d",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_simple_substitutions",
+          "sub": []
+        },
+        {
+          "digest": "63fdd06ccea3d2b6dd6feb9056096d8860193d96409c591078e457ad81860139",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_compiled_regex",
+          "sub": []
+        },
+        {
+          "digest": "608ed8e1a935d98b2c6115dd5518f57ce6821649108d8fef82eff0af16bd3386",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_list",
+          "sub": []
+        },
+        {
+          "digest": "ab374cb24b7d824368e312bc75695dcd782db118d5c0f14a7bb01261523a5295",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_regex",
+          "sub": []
+        },
+        {
+          "digest": "e8922f2e22139506d42e24ecdde3d9b0d0f6e601cd32542c515069ab2be9409c",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_substitutions_in_word",
+          "sub": []
+        },
+        {
+          "digest": "6e867b2d2d3a9eaed793f840b798ac39ce1126318586c70ec71a7c0797ddca07",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_substitutions_with_regex_chars",
+          "sub": []
+        },
+        {
+          "digest": "9830990c5594f25a5c1fd14bf441ef7788924a48f0a141bfa93cf6a34a0ce3e1",
+          "name": "tests/test_strutils.py::test_human_readable_list",
+          "sub": []
+        },
+        {
+          "digest": "d02ad63d56bd85718be04610f2dc70f96b8d22d4f0800076a7c0e729e6269725",
+          "name": "tests/test_strutils.py::test_human_readable_list_type_annotations",
+          "sub": []
+        },
+        {
+          "digest": "9f77f6a9c525bdd728434fce2a19da406a5eccb98bcc7a3686eb77a2a1924978",
+          "name": "tests/test_strutils.py::test_roundzip",
+          "sub": []
+        },
+        {
+          "digest": "45154aa8837a6182e0b224d7aeb797f1251bf9aef6515307f7bae8da8ed9adff",
+          "name": "tests/test_strutils.py::test_bytes2human",
+          "sub": []
+        }
+      ],
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "collected": 17,
+      "failed_indices": [],
+      "subtests": 0,
+      "run": "6de20d34-5aec-41d6-8ab0-c645e0d8af18",
+      "source": "e63010ff7611bc50ade599fb731a04758665402c0219e3e6eb1542bd00505a02",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "environment": "8f4d43072cee81c111ffbd03acbdbc4e6fa2c1fe190547636731e7dc3c64df56",
+      "duration_ms": 1048,
+      "cleaned": true,
+      "exited": true
+    },
+    "reference": {
+      "status": "completed",
+      "suite": "747c58be5de904f6b90a20eea542bbfd41562f8d5d33373e4f44f69c0459e49c",
+      "outcomes": "29790d63f2457a7dfb94ae46b14bfe5453e1fd7fa4ea638b7de74419936094cc",
+      "total": 17,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "collection": "4f7aec5ed282879ad9f8ff7d8554da77a464b840b9e5aa16463d8ebb630f9c6a",
+      "nodes": [
+        {
+          "digest": "8031470467cc023036be12d08a8f21b24898a0132d988a4bdaed4dba01b612d3",
+          "name": "tests/test_strutils.py::test_strip_ansi",
+          "sub": []
+        },
+        {
+          "digest": "ea2bc8443151abd949fba237ef3eb5117b8ed77023a880d996491bbca7514868",
+          "name": "tests/test_strutils.py::test_asciify",
+          "sub": []
+        },
+        {
+          "digest": "c9541cb0e43dddfc43c25f13ef3d863c07e396ed94db38ad8241d78de2155cc6",
+          "name": "tests/test_strutils.py::test_indent",
+          "sub": []
+        },
+        {
+          "digest": "ae7303148b49864a48f82be3474b03bf0a87f03050331f324d80f352e3911179",
+          "name": "tests/test_strutils.py::test_is_uuid",
+          "sub": []
+        },
+        {
+          "digest": "aab02a79a13fc2a93324b363ddd9b038bf856c0b84a789e3dfe61669af2909b0",
+          "name": "tests/test_strutils.py::test_parse_int_list",
+          "sub": []
+        },
+        {
+          "digest": "255653aa0e905e217cf320a448fb9ba230aa56da55bed625e05728af1cdebde2",
+          "name": "tests/test_strutils.py::test_format_int_list",
+          "sub": []
+        },
+        {
+          "digest": "50e1609ef2794cfe3bc051bfe8f0a05271ba98fbcfaa355ac947b1611e8f37fd",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_shortcut_function",
+          "sub": []
+        },
+        {
+          "digest": "f223731a0ff4ea9225ec1fadef6164a70913f7129e0236a397e5de64c1ef9a5d",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_simple_substitutions",
+          "sub": []
+        },
+        {
+          "digest": "63fdd06ccea3d2b6dd6feb9056096d8860193d96409c591078e457ad81860139",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_compiled_regex",
+          "sub": []
+        },
+        {
+          "digest": "608ed8e1a935d98b2c6115dd5518f57ce6821649108d8fef82eff0af16bd3386",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_list",
+          "sub": []
+        },
+        {
+          "digest": "ab374cb24b7d824368e312bc75695dcd782db118d5c0f14a7bb01261523a5295",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_sub_with_regex",
+          "sub": []
+        },
+        {
+          "digest": "e8922f2e22139506d42e24ecdde3d9b0d0f6e601cd32542c515069ab2be9409c",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_substitutions_in_word",
+          "sub": []
+        },
+        {
+          "digest": "6e867b2d2d3a9eaed793f840b798ac39ce1126318586c70ec71a7c0797ddca07",
+          "name": "tests/test_strutils.py::TestMultiReplace::test_substitutions_with_regex_chars",
+          "sub": []
+        },
+        {
+          "digest": "9830990c5594f25a5c1fd14bf441ef7788924a48f0a141bfa93cf6a34a0ce3e1",
+          "name": "tests/test_strutils.py::test_human_readable_list",
+          "sub": []
+        },
+        {
+          "digest": "d02ad63d56bd85718be04610f2dc70f96b8d22d4f0800076a7c0e729e6269725",
+          "name": "tests/test_strutils.py::test_human_readable_list_type_annotations",
+          "sub": []
+        },
+        {
+          "digest": "9f77f6a9c525bdd728434fce2a19da406a5eccb98bcc7a3686eb77a2a1924978",
+          "name": "tests/test_strutils.py::test_roundzip",
+          "sub": []
+        },
+        {
+          "digest": "45154aa8837a6182e0b224d7aeb797f1251bf9aef6515307f7bae8da8ed9adff",
+          "name": "tests/test_strutils.py::test_bytes2human",
+          "sub": []
+        }
+      ],
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "collected": 17,
+      "failed_indices": [],
+      "subtests": 0,
+      "run": "431538fb-0b68-4b3f-8f0c-b780c20f3bcb",
+      "source": "cc3cef1649f300103ec9655bccde0853a5ba4d8ca405aaf491cd1e4ce6abd79c",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "environment": "8f4d43072cee81c111ffbd03acbdbc4e6fa2c1fe190547636731e7dc3c64df56",
+      "duration_ms": 1121,
+      "cleaned": true,
+      "exited": true
+    }
+  }
+}
