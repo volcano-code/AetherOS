@@ -1,0 +1,483 @@
+{
+  "record": "b0ca62acfe50f4c0347a7f6bbee5234ef166b841a2514bed8d937102d9cf9da8",
+  "harness": "e74849cac644d5bcfc8b17008e5690f381c20500dd6f925d273fd057fef7434a",
+  "sources": {
+    "parent": "d4e8ab2e40840919ca41619e010b00938c99ba170b6427966ba05e7e3522dee9",
+    "candidate": "14cf285fafb2d095def1352c86a1ee0e139c415f162b42a7d02226c37667609c",
+    "reference": "2927070bc29f4d5d820fda0b7a9c652fe62a5545f271ebe0302ca0b29d2ec513"
+  },
+  "collections": {
+    "upstream": {
+      "plan": {
+        "repo": "67d94bc880b6f3a7d1eb390cc9d483de8d35d1410fd454318feb6ce3002e7cf1",
+        "reference": "35db81cef6a33bfbb41129aa7f5d3d85e558157cfc0b8d6ae147ec04503d76df",
+        "parent_revision": "b7a534db3d7f92a425693e24c9d2975fec652b56",
+        "revision": "a13bfb16fbf4f53ae23fb20cdafb69547fae8a02",
+        "suite": "tests/test_statsutils.py",
+        "tests": "37b8bef568dc767f16c88f0e97e291fd1f9e9eeb1c4eeac937a17d020cb77fc9",
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generated": [],
+        "config": [
+          "setup.cfg",
+          "tox.ini"
+        ],
+        "fixtures": 0,
+        "catalogs": 0,
+        "entries": {},
+        "original": "d4e8ab2e40840919ca41619e010b00938c99ba170b6427966ba05e7e3522dee9",
+        "comparison": "2927070bc29f4d5d820fda0b7a9c652fe62a5545f271ebe0302ca0b29d2ec513"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f95f2efb0fd3aabea910faa984ffbc1af178e3ee06daefeb05490886b6fbb2e",
+          "outcomes": "1659c4f719163a3e5baeae5777550f6365c247c853e74642dd35e81a956d2020",
+          "total": 1,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "e53ce36deb7469762619e6f3bf9999b069691d9577a091467837fdc161e2cb53",
+          "nodes": [
+            {
+              "digest": "ea433fdb682d2922219f35fdfff0f2a04ed92b704947f2ab00faf9e661bb4924",
+              "name": "tests/test_statsutils.py::test_stats_basic",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0
+          ],
+          "collected": 1,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "f0892473-d20b-43b6-8c1f-838b5353318c",
+          "source": "d4e8ab2e40840919ca41619e010b00938c99ba170b6427966ba05e7e3522dee9",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "884127e58d9570256a3592658f82431315c8e848623ce01c55b711a9f2d2f578",
+          "duration_ms": 2349,
+          "cleaned": true,
+          "exited": true
+        },
+        "candidate": {
+          "status": "completed",
+          "suite": "8f95f2efb0fd3aabea910faa984ffbc1af178e3ee06daefeb05490886b6fbb2e",
+          "outcomes": "1659c4f719163a3e5baeae5777550f6365c247c853e74642dd35e81a956d2020",
+          "total": 1,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "e53ce36deb7469762619e6f3bf9999b069691d9577a091467837fdc161e2cb53",
+          "nodes": [
+            {
+              "digest": "ea433fdb682d2922219f35fdfff0f2a04ed92b704947f2ab00faf9e661bb4924",
+              "name": "tests/test_statsutils.py::test_stats_basic",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0
+          ],
+          "collected": 1,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "9036639f-cc41-46bb-bcac-113b74278dc6",
+          "source": "14cf285fafb2d095def1352c86a1ee0e139c415f162b42a7d02226c37667609c",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "884127e58d9570256a3592658f82431315c8e848623ce01c55b711a9f2d2f578",
+          "duration_ms": 1659,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f95f2efb0fd3aabea910faa984ffbc1af178e3ee06daefeb05490886b6fbb2e",
+          "outcomes": "1659c4f719163a3e5baeae5777550f6365c247c853e74642dd35e81a956d2020",
+          "total": 1,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "e53ce36deb7469762619e6f3bf9999b069691d9577a091467837fdc161e2cb53",
+          "nodes": [
+            {
+              "digest": "ea433fdb682d2922219f35fdfff0f2a04ed92b704947f2ab00faf9e661bb4924",
+              "name": "tests/test_statsutils.py::test_stats_basic",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0
+          ],
+          "collected": 1,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "6754aeeb-917c-446c-8f5f-29b592542225",
+          "source": "2927070bc29f4d5d820fda0b7a9c652fe62a5545f271ebe0302ca0b29d2ec513",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "884127e58d9570256a3592658f82431315c8e848623ce01c55b711a9f2d2f578",
+          "duration_ms": 1783,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "package": {
+      "plan": {
+        "repo": "67d94bc880b6f3a7d1eb390cc9d483de8d35d1410fd454318feb6ce3002e7cf1",
+        "reference": "35db81cef6a33bfbb41129aa7f5d3d85e558157cfc0b8d6ae147ec04503d76df",
+        "parent_revision": "b7a534db3d7f92a425693e24c9d2975fec652b56",
+        "revision": "a13bfb16fbf4f53ae23fb20cdafb69547fae8a02",
+        "suite": "tests/test_r53_public_api.py",
+        "tests": "fd7fdc48fa4a4ee20f5128e87ca7fa38c72f0c5df7ae5e7b25e20fa8aa79ef34",
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generated": [],
+        "config": [
+          "setup.cfg",
+          "tox.ini"
+        ],
+        "fixtures": 0,
+        "catalogs": 0,
+        "entries": {},
+        "original": "d4e8ab2e40840919ca41619e010b00938c99ba170b6427966ba05e7e3522dee9",
+        "comparison": "2927070bc29f4d5d820fda0b7a9c652fe62a5545f271ebe0302ca0b29d2ec513"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "4905c78133f45d12b85ca538e369fc8eec1aefb730e36887dd9345ed711395b1",
+          "outcomes": "8d0647f25d3f0eb6633c2e970e2e38ce486e9a8471cd9fdd78589262e1c909a6",
+          "total": 13,
+          "failed": 7,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_public_api.py::test_quantile"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "273a26decb63dfd7ccc409762429eda833e964dddc17d0dda925921782acb7da",
+          "nodes": [
+            {
+              "digest": "7c4502fc189063d6b1080f97bbb8579bab20a9f88d7833c4c53122885c81fb11",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "579e4b0cc39ecec02c2b5b516ac76641b66aea383ca39256cbfb2a32dde13224",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "07203384380985e94bd6c773309569af2401f607c2ad886bfcb4c441e7439228",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "bce2e77bdb4ca302584810223051ff81e3ccd83387d9e62c9badd7265b248218",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "2429cdb907d39d836cf32c4f5ba33e68ca08147601f50145bb933710438c2cf3",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "8e9785bb918c83e4af11a811ebf68991f6ae24d8a7915877f9cf716bbbbe3e9d",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "dc0c63bf31afebdc80231745e0356615b3ae0c02cac2d4307136d325c5dd2ea7",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "d14343b13b46b8ac4e1773da046eca1b9b3ed73b1c1c63c22f95341e612b668e",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "236f912dfcaa6be6429f7d9573ddd229ffa40e57d72a3716f1eea3b5346dd3c0",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "45b2bb953c7834c90ac0069c3f3aa2fda0757b10262cdc27f60028582a48124f",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "a854142fff2ab8ef86e063b57c6cfbd16e80da9550843176a963487ccade50ab",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "bad66937aba934351d14ef90249f95d7b0057e8a129cf214d2dcb93da3de06ae",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "0238cbbeade8fe651d88658c8dc0c6de9fff2e7eadc4da94740075e4430ae21b",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "collected": 13,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            12
+          ],
+          "subtests": 0,
+          "run": "8b1a7498-c340-4de4-ab66-145a3c2ae6bc",
+          "source": "d4e8ab2e40840919ca41619e010b00938c99ba170b6427966ba05e7e3522dee9",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "1de06d916c576e293c839635ff6cfa7f1bae7d0dfc5c080f0dc5ce351254d007",
+          "duration_ms": 1740,
+          "cleaned": true,
+          "exited": true
+        },
+        "candidate": {
+          "status": "completed",
+          "suite": "4905c78133f45d12b85ca538e369fc8eec1aefb730e36887dd9345ed711395b1",
+          "outcomes": "535f98c464e2c30fb9f09027f6ef8b62d50352f8fdaf70cc5cfdaac89a412fb2",
+          "total": 13,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "273a26decb63dfd7ccc409762429eda833e964dddc17d0dda925921782acb7da",
+          "nodes": [
+            {
+              "digest": "7c4502fc189063d6b1080f97bbb8579bab20a9f88d7833c4c53122885c81fb11",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "579e4b0cc39ecec02c2b5b516ac76641b66aea383ca39256cbfb2a32dde13224",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "07203384380985e94bd6c773309569af2401f607c2ad886bfcb4c441e7439228",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "bce2e77bdb4ca302584810223051ff81e3ccd83387d9e62c9badd7265b248218",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "2429cdb907d39d836cf32c4f5ba33e68ca08147601f50145bb933710438c2cf3",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "8e9785bb918c83e4af11a811ebf68991f6ae24d8a7915877f9cf716bbbbe3e9d",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "dc0c63bf31afebdc80231745e0356615b3ae0c02cac2d4307136d325c5dd2ea7",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "d14343b13b46b8ac4e1773da046eca1b9b3ed73b1c1c63c22f95341e612b668e",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "236f912dfcaa6be6429f7d9573ddd229ffa40e57d72a3716f1eea3b5346dd3c0",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "45b2bb953c7834c90ac0069c3f3aa2fda0757b10262cdc27f60028582a48124f",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "a854142fff2ab8ef86e063b57c6cfbd16e80da9550843176a963487ccade50ab",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "bad66937aba934351d14ef90249f95d7b0057e8a129cf214d2dcb93da3de06ae",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "0238cbbeade8fe651d88658c8dc0c6de9fff2e7eadc4da94740075e4430ae21b",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "collected": 13,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "be8928a8-b279-4031-a6a5-586582eef6af",
+          "source": "14cf285fafb2d095def1352c86a1ee0e139c415f162b42a7d02226c37667609c",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "1de06d916c576e293c839635ff6cfa7f1bae7d0dfc5c080f0dc5ce351254d007",
+          "duration_ms": 1983,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "4905c78133f45d12b85ca538e369fc8eec1aefb730e36887dd9345ed711395b1",
+          "outcomes": "535f98c464e2c30fb9f09027f6ef8b62d50352f8fdaf70cc5cfdaac89a412fb2",
+          "total": 13,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "273a26decb63dfd7ccc409762429eda833e964dddc17d0dda925921782acb7da",
+          "nodes": [
+            {
+              "digest": "7c4502fc189063d6b1080f97bbb8579bab20a9f88d7833c4c53122885c81fb11",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "579e4b0cc39ecec02c2b5b516ac76641b66aea383ca39256cbfb2a32dde13224",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "07203384380985e94bd6c773309569af2401f607c2ad886bfcb4c441e7439228",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "bce2e77bdb4ca302584810223051ff81e3ccd83387d9e62c9badd7265b248218",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "2429cdb907d39d836cf32c4f5ba33e68ca08147601f50145bb933710438c2cf3",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "8e9785bb918c83e4af11a811ebf68991f6ae24d8a7915877f9cf716bbbbe3e9d",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "dc0c63bf31afebdc80231745e0356615b3ae0c02cac2d4307136d325c5dd2ea7",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "d14343b13b46b8ac4e1773da046eca1b9b3ed73b1c1c63c22f95341e612b668e",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "236f912dfcaa6be6429f7d9573ddd229ffa40e57d72a3716f1eea3b5346dd3c0",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "45b2bb953c7834c90ac0069c3f3aa2fda0757b10262cdc27f60028582a48124f",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "a854142fff2ab8ef86e063b57c6cfbd16e80da9550843176a963487ccade50ab",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "bad66937aba934351d14ef90249f95d7b0057e8a129cf214d2dcb93da3de06ae",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            },
+            {
+              "digest": "0238cbbeade8fe651d88658c8dc0c6de9fff2e7eadc4da94740075e4430ae21b",
+              "name": "tests/test_r53_public_api.py::test_quantile",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "collected": 13,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "94ee5f8e-0abb-4874-9de4-d5f187a5352d",
+          "source": "2927070bc29f4d5d820fda0b7a9c652fe62a5545f271ebe0302ca0b29d2ec513",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "1de06d916c576e293c839635ff6cfa7f1bae7d0dfc5c080f0dc5ce351254d007",
+          "duration_ms": 1716,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    }
+  }
+}

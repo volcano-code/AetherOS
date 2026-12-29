@@ -10,6 +10,8 @@
 
 [补丁](rules/proposal.patch) · [定位与执行证据](rules/evidence.json) · [三次上游执行](rules/native.json) · [较早的工作台演练](../../workbench/modules/README.md)
 
+第二次从相同父版独立运行[带模型的流程](adaptive/evidence.json)。本地 Qwen3 8B 使用 660 token，推理用时 44.17 秒。模型把 `if` 语句放进表达式位置，首稿在执行前被拒。第二轮由规则提交[相同的修改](adaptive/proposal.patch)，[重新运行上游测试](adaptive/native.json)仍为 16/17、17/17、17/17。这个例子由规则完成修复，模型没有额外贡献一题。
+
 这是已经披露过的题目。上游执行在单独的临时快照中进行。没有向原仓库写入修改，也没有生成工作台审批记录。
 
 ## 生成器为什么要单独观察

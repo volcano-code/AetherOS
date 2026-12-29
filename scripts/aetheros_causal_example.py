@@ -18,7 +18,10 @@ from scripts import aetheros_causal_delivery as workbench, aetheros_causal_propo
 EV = workbench.EV.parents[1] / "search/preview"
 native = workbench.native
 load = workbench.bundle.load
-SEALED = {"rules": "cc744e937c322c9f0eaf5db44055901742f0b11280fdffca7cd5d604caa7545d"}
+SEALED = {
+    "adaptive": "151899399a0f21b6bae9381151cf32a830ae1c0620c307cb3faf84eb364ab887",
+    "rules": "cc744e937c322c9f0eaf5db44055901742f0b11280fdffca7cd5d604caa7545d",
+}
 
 
 def inputs(mode):

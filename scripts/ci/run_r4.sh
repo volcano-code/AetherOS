@@ -19,6 +19,24 @@ python -ISB scripts/aetheros_reliable_diagnostics.py verify
 python -ISB scripts/aetheros_reliable_smoke.py
 python -ISB scripts/aetheros_reliable_report.py --check
 python -ISB docs/evidence/r5-02/recount.py
+(cd docs/evidence/r5-03 && sha256sum -c SHA256SUMS)
+python -ISB scripts/aetheros_causal.py verify
+python -ISB docs/evidence/r5-03/recount.py
+python -ISB scripts/aetheros_causal_retry.py verify
+python -ISB scripts/aetheros_causal_holdout.py verify
+python -ISB scripts/aetheros_causal_subtests.py
+python -ISB docs/evidence/r5-03/retry/recount_retry.py
+python -ISB scripts/aetheros_causal_alignment.py --check
+python -ISB scripts/aetheros_causal_report.py --check
+python -ISB scripts/aetheros_causal_smoke.py
+python -ISB scripts/aetheros_causal_search.py verify
+python -ISB scripts/aetheros_causal_delivery.py
+python -ISB scripts/aetheros_causal_diagnostics.py
+python -ISB scripts/aetheros_causal_regressions.py
+python -ISB scripts/aetheros_causal_example.py
+python -ISB scripts/aetheros_causal_example.py --mode adaptive
+python -ISB scripts/aetheros_causal_package.py
+python -ISB scripts/aetheros_causal_iterator.py
 python -BS -m unittest discover -s tests -p 'test_r5*.py'
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
