@@ -1,0 +1,1698 @@
+{
+  "scope": "blind",
+  "tickets": {
+    "F01": {
+      "repo": "more-itertools",
+      "parent": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+      "issue": "Looking up a missing bucket inserts a phantom key. Reading a bucket must leave only keys that have actually occurred in the input or cache. Empty reads and cached items should still work.",
+      "adapter": "global deque\nfrom collections import defaultdict, deque\nseq,query,previous=x\ncache=defaultdict(deque)\nfor item in previous: cache[item].append(item)\nb=N(_it=iter(seq),_key=lambda v:v,_validator=lambda v:True,_cache=cache)\nresult=list(ENTRY(b,query))\nreturn [result,sorted(cache)]",
+      "inputs": [
+        [
+          [
+            1,
+            2,
+            1
+          ],
+          4,
+          []
+        ],
+        [
+          [
+            0
+          ],
+          1,
+          []
+        ],
+        [
+          [],
+          9,
+          []
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          3,
+          [
+            3
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [],
+            [
+              1,
+              2,
+              4
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              9
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      ]
+    },
+    "F02": {
+      "repo": "packaging",
+      "parent": "30824d9e3b33372a81af5e7a1d7e2ceb95e348c6",
+      "issue": "Metadata validation can corrupt a diagnostic when the invalid user data contains braces. The supplied message is already complete. Preserve it exactly, including brace pairs and literal placeholders, with the original field name and cause.",
+      "adapter": "global InvalidMetadata\nInvalidMetadata=ValueError\nname,message,reason=x\ncause=TypeError(\"validation\") if reason else None\nout=ENTRY(N(raw_name=name),message,cause)\nreturn [*out.args,out.__cause__ is cause]",
+      "inputs": [
+        [
+          "version",
+          "bad {field}",
+          false
+        ],
+        [
+          "requires-python",
+          "unknown {ref}",
+          true
+        ],
+        [
+          "name",
+          "missing }",
+          false
+        ],
+        [
+          "summary",
+          "line break",
+          true
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "version",
+            "bad 'version'",
+            true
+          ]
+        ],
+        [
+          "error",
+          "KeyError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            "summary",
+            "line break",
+            true
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "version",
+            "bad {field}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "requires-python",
+            "unknown {ref}",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "name",
+            "missing }",
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            "summary",
+            "line break",
+            true
+          ]
+        ]
+      ]
+    },
+    "F03": {
+      "repo": "boltons",
+      "parent": "69a1214879f872c8d1ed9686444ec647fc7ab8d5",
+      "issue": "Wrapping a cause outside an active exception handler can leave the wrapper with no saved stack trace. Rendering its trace should produce an empty string in that case. Preserve all frames and their order when a trace is available.",
+      "adapter": "global traceback\nimport traceback\nmode,message=x\nwrapper=N(cause=ValueError(message))\nif mode==\"none\":wrapper.full_trace=None\nif mode==\"empty\":wrapper.full_trace=[]\nif mode in (\"single\",\"pair\"):\n    wrapper.full_trace=[(\"parse.py\",2,\"read\",\"parse()\")]\n    if mode==\"pair\": wrapper.full_trace.append((\"entry.py\",9,\"main\",\"read()\"))\nreturn ENTRY(wrapper)",
+      "inputs": [
+        [
+          "missing",
+          "first"
+        ],
+        [
+          "missing",
+          "second"
+        ],
+        [
+          "missing",
+          ""
+        ],
+        [
+          "empty",
+          "inner"
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "error",
+          "AttributeError"
+        ],
+        [
+          "value",
+          ""
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          ""
+        ]
+      ]
+    },
+    "F04": {
+      "repo": "click",
+      "parent": "9a536eebd958558c2cd24c17fb66fac112f1ac91",
+      "issue": "A console stream may be unavailable, for example under a GUI launcher. The cached stream accessor should then yield no stream without constructing a wrapper. Continue caching a live wrapper across calls, including when the stream disappears between lookups.",
+      "adapter": "global WeakKeyDictionary,t\nimport typing as t\nfrom io import StringIO\nfrom weakref import WeakKeyDictionary\nopened={v:StringIO(v) for v in x if v is not None}\ncalls=[]\ndef build():\n    calls.append(current)\n    return \"wrapper-%d\"%len(calls)\nresolve=ENTRY(lambda:opened.get(current),build)\nresults=[]\nfor current in x:results.append(resolve())\nreturn [results,calls]",
+      "inputs": [
+        [
+          null
+        ],
+        [
+          null,
+          "a"
+        ],
+        [
+          "a",
+          null
+        ],
+        [
+          "a",
+          "a"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              "wrapper-1"
+            ],
+            [
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "wrapper-1",
+              "wrapper-2"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "wrapper-1",
+              "wrapper-2"
+            ],
+            [
+              "a",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "wrapper-1",
+              "wrapper-1"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              null
+            ],
+            []
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              null,
+              "wrapper-1"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "wrapper-1",
+              null
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "wrapper-1",
+              "wrapper-1"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ]
+      ]
+    },
+    "F05": {
+      "repo": "packaging",
+      "parent": "07265129295b4b95b9143b50e3ce4709f31a8c49",
+      "issue": "When computing supported wheel tags for non-CPython interpreters, explicitly requesting warnings has no effect. Respect the request on the generic path and preserve tag order and the default behavior.",
+      "adapter": "global interpreter_name,cpython_tags,generic_tags,compatible_tags,interpreter_version\ninterpreter_name=lambda:x[0]\ncpython_tags=lambda warn=False:[[\"cp\",warn]]\ngeneric_tags=lambda warn=False:[[\"generic\",warn]]\ncompatible_tags=lambda interpreter=None:[[\"compatible\",interpreter]]\ninterpreter_version=lambda warn=False:\"312\"\nreturn list(ENTRY(warn=x[1]))",
+      "inputs": [
+        [
+          "pp",
+          true
+        ],
+        [
+          "jy",
+          true
+        ],
+        [
+          "ip",
+          true
+        ],
+        [
+          "cp",
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              "pp3"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              false
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "cp",
+              false
+            ],
+            [
+              "compatible",
+              "cp312"
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              "pp3"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "generic",
+              true
+            ],
+            [
+              "compatible",
+              null
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "cp",
+              false
+            ],
+            [
+              "compatible",
+              "cp312"
+            ]
+          ]
+        ]
+      ]
+    },
+    "F06": {
+      "repo": "more-itertools",
+      "parent": "bc8be1013ac90fe3c1df8aae646b02605d578818",
+      "issue": "Flattening values hides TypeError raised after iteration has already started. A broken iterator should propagate its own error. Keep ordinary scalars and strings intact and expand one level of valid iterables.",
+      "adapter": "value,broken=x\ndef consume():\n    yield from value\n    raise TypeError('broken iterator')\nitem=consume() if broken else value\nreturn ['iterator' if broken and y is item else y for y in ENTRY(item)]",
+      "inputs": [
+        [
+          [
+            2,
+            3
+          ],
+          true
+        ],
+        [
+          [],
+          true
+        ],
+        [
+          [
+            4
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            2,
+            3,
+            "iterator"
+          ]
+        ],
+        [
+          "value",
+          [
+            "iterator"
+          ]
+        ],
+        [
+          "value",
+          [
+            4,
+            "iterator"
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "F07": {
+      "repo": "click",
+      "parent": "e79c2b47aa5b456e6c70f980ecf0f883447eb340",
+      "issue": "A missing optional parameter with a fixed number of values is converted into an empty tuple or passed through a converter. Preserve None when no fixed value was supplied. Repeatable and unbounded parameters still use an empty sequence and provided values must be converted.",
+      "adapter": "nargs,multiple,composite,value=x\ndef convert(v,param,ctx):\n    if composite:return tuple(map(int,v))\n    return int(v)\nconvert.is_composite=composite\nreturn ENTRY(N(type=convert,multiple=multiple,nargs=nargs),None,value)",
+      "inputs": [
+        [
+          2,
+          false,
+          false,
+          null
+        ],
+        [
+          3,
+          false,
+          false,
+          null
+        ],
+        [
+          2,
+          false,
+          true,
+          null
+        ],
+        [
+          2,
+          false,
+          false,
+          [
+            "1",
+            "5"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            1,
+            5
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            1,
+            5
+          ]
+        ]
+      ]
+    },
+    "F08": {
+      "repo": "boltons",
+      "parent": "435774ef8b10c1355bf77483a837945034011754",
+      "issue": "Seeking into a JSON lines stream can keep reading forever when the last line lacks a terminating newline. Alignment should stop at end of file on a partial trailing line and otherwise leave the cursor on the next newline. The reproducer stops repeated reads at EOF.",
+      "adapter": "from io import StringIO\nclass Stream(StringIO):\n    exhausted=False\n    def read(self,n):\n        if self.exhausted:raise TimeoutError(\"repeated EOF\")\n        chunk=super().read(n)\n        self.exhausted=not chunk\n        return chunk\nstream=Stream(x[0])\nstream.seek(x[1])\nENTRY(N(_file_obj=stream,_blocksize=x[2]))\nreturn stream.tell()",
+      "inputs": [
+        [
+          "abc",
+          1,
+          2
+        ],
+        [
+          "hello",
+          5,
+          3
+        ],
+        [
+          "a\nlast",
+          3,
+          1
+        ],
+        [
+          "abc\nline",
+          0,
+          4
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "TimeoutError"
+        ],
+        [
+          "error",
+          "TimeoutError"
+        ],
+        [
+          "error",
+          "TimeoutError"
+        ],
+        [
+          "value",
+          3
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          3
+        ],
+        [
+          "value",
+          5
+        ],
+        [
+          "value",
+          6
+        ],
+        [
+          "value",
+          3
+        ]
+      ]
+    },
+    "F09": {
+      "repo": "more-itertools",
+      "parent": "fa3b62edda0a149aa4fa0450fc5fd928e064a22b",
+      "issue": "A direct combination lookup with a size larger than its pool gives a value error instead of the same indexing error as looking up a position in an empty list of combinations. Negative sizes still use the standard combinatorics error.",
+      "adapter": "global comb\nfrom math import comb\nreturn ENTRY(*x)",
+      "inputs": [
+        [
+          "ab",
+          3,
+          0
+        ],
+        [
+          "",
+          1,
+          0
+        ],
+        [
+          "xyz",
+          6,
+          -1
+        ],
+        [
+          "abc",
+          2,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          [
+            "a",
+            "c"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          [
+            "a",
+            "c"
+          ]
+        ]
+      ]
+    },
+    "F10": {
+      "repo": "more-itertools",
+      "parent": "b2b3bf6ddc5cb652201545ba191d07400c4e89cf",
+      "issue": "Checking strict order for objects that define only less-than raises TypeError. It should accept those objects, reject ties when strict, and support both ascending and descending order. Normal ordering still permits equal neighbors.",
+      "adapter": "global lt,le,tee\nfrom operator import lt,le\nfrom itertools import tee\nclass Key:\n    def __init__(self,v):self.v=v\n    def __lt__(self,b):return self.v<b.v\nreturn ENTRY(iter(x[0]),key=Key,reverse=x[1],strict=x[2])",
+      "inputs": [
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          false,
+          true
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          false,
+          true
+        ],
+        [
+          [
+            6,
+            5,
+            1
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            1,
+            1,
+            2
+          ],
+          false,
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ]
+      ]
+    },
+    "F11": {
+      "repo": "packaging",
+      "parent": "e64c20eb7a854c72710d4c962bc8a95f343230e6",
+      "issue": "A malformed dependency group can be remembered as if it had been parsed successfully. Reject non-string include targets and report bad elements again on subsequent lookups. Valid groups should remain reusable.",
+      "adapter": "global Mapping,Sequence,DependencyGroupInclude,Requirement,InvalidDependencyGroupObject\nfrom collections.abc import Mapping,Sequence\nRequirement=str\nDependencyGroupInclude=lambda **kw:kw\nInvalidDependencyGroupObject=ValueError\nstate=N(_parsed_groups={},dependency_groups={\"dev\":x})\nout=[]\nfor _ in range(2):\n    problems=[]\n    errors=N(errors=problems,error=lambda e:problems.append(type(e).__name__))\n    out.append([ENTRY(state,\"dev\",errors),problems])\nreturn out",
+      "inputs": [
+        [
+          {
+            "include-group": 9
+          }
+        ],
+        [
+          {
+            "include-group": [
+              "x"
+            ]
+          }
+        ],
+        [
+          "alpha",
+          true
+        ],
+        [
+          "pkg",
+          {
+            "include-group": "test"
+          }
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              [
+                {
+                  "include_group": 9
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "include_group": 9
+                }
+              ],
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                {
+                  "include_group": [
+                    "x"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "include_group": [
+                    "x"
+                  ]
+                }
+              ],
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                "alpha"
+              ],
+              [
+                "TypeError"
+              ]
+            ],
+            [
+              [
+                "alpha"
+              ],
+              []
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                "pkg",
+                {
+                  "include_group": "test"
+                }
+              ],
+              []
+            ],
+            [
+              [
+                "pkg",
+                {
+                  "include_group": "test"
+                }
+              ],
+              []
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              [],
+              [
+                "TypeError"
+              ]
+            ],
+            [
+              [],
+              [
+                "TypeError"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              [
+                "TypeError"
+              ]
+            ],
+            [
+              [],
+              [
+                "TypeError"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [],
+              [
+                "TypeError"
+              ]
+            ],
+            [
+              [],
+              [
+                "TypeError"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                "pkg",
+                {
+                  "include_group": "test"
+                }
+              ],
+              []
+            ],
+            [
+              [
+                "pkg",
+                {
+                  "include_group": "test"
+                }
+              ],
+              []
+            ]
+          ]
+        ]
+      ]
+    },
+    "F12": {
+      "repo": "click",
+      "parent": "278a054432dbbe077f8921249d657c992ccf99fb",
+      "issue": "For a parameter configured with a single environment variable, an empty value currently overrides the default. Treat only the empty string as unset, preserve nonempty values exactly and leave the existing behavior of lists of names intact.",
+      "adapter": "global os\nos=N(environ=x[1])\nreturn ENTRY(N(envvar=x[0]),None)",
+      "inputs": [
+        [
+          "APP",
+          {
+            "APP": ""
+          }
+        ],
+        [
+          "LANGUAGE",
+          {
+            "LANGUAGE": "",
+            "OTHER": "x"
+          }
+        ],
+        [
+          "X",
+          {
+            "X": ""
+          }
+        ],
+        [
+          "OPT",
+          {
+            "OPT": "yes"
+          }
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "yes"
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "yes"
+        ]
+      ]
+    },
+    "F13": {
+      "repo": "boltons",
+      "parent": "c9b3d2452e4ffe43920874f4f6f2e8fe425ebf00",
+      "issue": "Exception reports from packaged applications can omit the line of source code between adjacent stack frames. Parsing such text drops frames or mistakes code for the exception. Retain each frame in order with empty source where unavailable.",
+      "adapter": "global _frame_re,unicode,text\nunicode=text=str\n_frame_re=re.compile(r'^File \"(?P<filepath>.+)\", line (?P<lineno>\\d+), in (?P<funcname>.+)$')\nlines=[\"Traceback (most recent call last):\"]\nfor n,src in enumerate(x[0],1):\n    lines.append('  File \"app.py\", line %s, in f%s' % (n,n))\n    if src:lines.append(\"    \"+src)\nlines.append(\"ValueError: bad data\")\ntxt=\"\\n\".join(lines)\ndef result(kind,msg,frames):\n    return [kind,msg,[[v[\"funcname\"],v[\"source_line\"]]for v in frames]]\nreturn ENTRY(result,txt.encode() if x[1] else txt)",
+      "inputs": [
+        [
+          [
+            "",
+            "run()"
+          ],
+          false
+        ],
+        [
+          [
+            "",
+            "x = y"
+          ],
+          true
+        ],
+        [
+          [
+            "",
+            "load()",
+            "raise err"
+          ],
+          false
+        ],
+        [
+          [
+            "a()",
+            "b()"
+          ],
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "    run()",
+            "",
+            [
+              [
+                "f1",
+                "File \"app.py\", line 2, in f2"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "    x = y",
+            "",
+            [
+              [
+                "f1",
+                "File \"app.py\", line 2, in f2"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "    load()",
+            "",
+            [
+              [
+                "f1",
+                "File \"app.py\", line 2, in f2"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "ValueError",
+            " bad data",
+            [
+              [
+                "f1",
+                "a()"
+              ],
+              [
+                "f2",
+                "b()"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "ValueError",
+            " bad data",
+            [
+              [
+                "f1",
+                ""
+              ],
+              [
+                "f2",
+                "run()"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "ValueError",
+            " bad data",
+            [
+              [
+                "f1",
+                ""
+              ],
+              [
+                "f2",
+                "x = y"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "ValueError",
+            " bad data",
+            [
+              [
+                "f1",
+                ""
+              ],
+              [
+                "f2",
+                "load()"
+              ],
+              [
+                "f3",
+                "raise err"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "ValueError",
+            " bad data",
+            [
+              [
+                "f1",
+                "a()"
+              ],
+              [
+                "f2",
+                "b()"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "F14": {
+      "repo": "packaging",
+      "parent": "2b06f90cbe2ffbde64ea23ca36c96c35e2aca05a",
+      "issue": "Invalid dynamic metadata diagnostics currently show the entire input list. Identify the particular invalid field, including when valid fields precede it. Preserve case normalization and the distinction between a forbidden field and an unknown one.",
+      "adapter": "global _EMAIL_TO_RAW_MAPPING\n_EMAIL_TO_RAW_MAPPING={\"name\",\"version\",\"metadata-version\",\"summary\",\"requires-dist\",\"author\",\"license\"}\ntry:return ENTRY(N(_invalid_metadata=ValueError),x)\nexcept ValueError as exc:return str(exc)",
+      "inputs": [
+        [
+          "Name"
+        ],
+        [
+          "summary",
+          "VERSION"
+        ],
+        [
+          "metadata-version",
+          "license"
+        ],
+        [
+          "Requires-Dist",
+          "Author"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          "['Name'] is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "['summary', 'VERSION'] is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "['metadata-version', 'license'] is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          [
+            "requires-dist",
+            "author"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          "'name' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "'version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          "'metadata-version' is not allowed as a dynamic field"
+        ],
+        [
+          "value",
+          [
+            "requires-dist",
+            "author"
+          ]
+        ]
+      ]
+    },
+    "F15": {
+      "repo": "more-itertools",
+      "parent": "086c54045678590da373ab327ff375e1e9c7ba07",
+      "issue": "The exact-count iterator invokes the short-input callback once per missing item when that callback returns normally. Invoke it only once, leave yielded items intact and preserve overflow notification.",
+      "adapter": "calls=[]\nitems=list(ENTRY(iter(x[0]),x[1],lambda:calls.append(\"short\"),lambda:calls.append(\"long\")))\nreturn [items,calls]",
+      "inputs": [
+        [
+          [
+            1
+          ],
+          3
+        ],
+        [
+          [
+            7,
+            2
+          ],
+          5
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          7
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              1
+            ],
+            [
+              "short",
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              7,
+              2
+            ],
+            [
+              "short",
+              "short",
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              "short",
+              "short",
+              "short",
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              1
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              7,
+              2
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              "short"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        ]
+      ]
+    },
+    "F16": {
+      "repo": "more-itertools",
+      "parent": "d6e773411087fa494991d7a8ad81e6a9ad5ddd56",
+      "issue": "With an explicit length of one and a single input element, generating distinct permutations produces a list where other sizes produce hashable tuples. Keep the tuple contract for every result, including a single object, while preserving empty and repeated inputs.",
+      "adapter": "return [[type(p).__name__,list(p)] for p in ENTRY(x[0],x[1])]",
+      "inputs": [
+        [
+          [
+            3
+          ],
+          1
+        ],
+        [
+          [
+            "red"
+          ],
+          1
+        ],
+        [
+          [
+            -2
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            2
+          ],
+          2
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                "red"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "list",
+              [
+                -2
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "tuple",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "tuple",
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                3
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                "red"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                -2
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "tuple",
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "tuple",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "tuple",
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "commitment": "82e8512cba4d7658d66e242421e3131c33bfbf98aacbb590b36299df0b113e36"
+}
