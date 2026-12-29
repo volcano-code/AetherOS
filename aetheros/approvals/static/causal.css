@@ -62,6 +62,7 @@
 .causal-report .cr-row[open] .cr-id::before {content:"−"}
 .causal-report .cr-name {font-family:ui-monospace,monospace; font-size:13px}
 .causal-report .cr-badge {justify-self:end; font-size:12px; font-weight:600; color:var(--cr-muted); background:#f0f4f8; padding:3px 9px; border-radius:4px}
+.causal-report .cr-paired .cr-adaptive_plus_only,.causal-report .cr-badge.cr-adaptive_plus_only,
 .causal-report .cr-paired .cr-adaptive_only,.causal-report .cr-badge.cr-adaptive_only,
 .causal-report .cr-paired .cr-guided_only,.causal-report .cr-badge.cr-guided_only,
 .causal-report .cr-paired .cr-causal_only,.causal-report .cr-badge.cr-causal_only {color:var(--cr-teal); background:#def4eb}
@@ -81,11 +82,37 @@
 .causal-report .cr-witnesses .cr-fixed {color:var(--cr-teal); background:#def4eb}
 .causal-report .cr-witnesses .cr-still {color:var(--cr-sand); background:#fff1e2}
 .causal-report .cr-witnesses .cr-broken {color:#942941; background:#ffe7ec; font-weight:600}
+.causal-report .cr-measures {background:#f2f6fb; color:var(--cr-copy); padding:8px 10px; border-left:3px solid var(--cr-blue); font-size:13px}
+.causal-report .cr-measures strong {display:block; margin-bottom:5px}
 .causal-report .cr-trace ol {padding-left:20px; font-size:13px; color:var(--cr-copy)}
 .causal-report .cr-trace li {margin-bottom:5px}
-.causal-report .cr-demo {margin:10px 0; background:#f6f9fc; border:1px solid #dbe4ec; border-radius:8px; padding:0 14px; font-size:14px}
-.causal-report .cr-demo>summary {color:var(--cr-blue); cursor:pointer; font-weight:600; padding:10px 0}
+.causal-report :is(.cr-real,.cr-demo) {margin:10px 0; background:#f6f9fc; border:1px solid #dbe4ec; border-radius:8px; padding:0 14px; font-size:14px}
+.causal-report :is(.cr-real,.cr-demo)>summary {color:var(--cr-blue); cursor:pointer; font-weight:600; padding:10px 0}
+.causal-report .cr-real .cr-statement {grid-template-columns:54px 1fr}
+.causal-report .cr-versions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:8px;margin:12px 0}
+@media(min-width:800px) {
+  .causal-report .cr-versions:has(button:nth-child(6)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px) {
+  .causal-report .cr-versions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .causal-report .cr-versions button:last-child:nth-child(odd) {grid-column:1 / -1}
+}
+.causal-report .cr-versions button {
+  display:grid;align-content:start;gap:2px;text-align:left;cursor:pointer;font:inherit;font-size:13px;color:var(--cr-muted);
+  min-width:0;border:1px solid var(--cr-line);background:white;border-radius:6px;padding:10px;overflow-wrap:anywhere
+}
+.causal-report .cr-versions strong {color:var(--cr-ink);font-size:14px}
+.causal-report .cr-versions button:is(:hover,[aria-pressed=true]) {border-color:var(--cr-teal);background:#effbf8;color:var(--cr-teal)}
+.causal-report .cr-versions button[aria-pressed=true] {box-shadow:inset 0 -3px var(--cr-teal)}
+.causal-report .cr-real .cr-observed {font-weight:bold;color:#8a411c}
 .causal-report .cr-inputs {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.causal-report .cr-single {grid-template-columns:minmax(0,1fr)}
+.causal-report .cr-backlinks {display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px;margin:9px 0}
+.causal-report .cr-backlinks button {font:inherit;font-size:13px;color:var(--cr-blue);border:1px solid #b5c9ee;background:white;padding:6px 8px;cursor:pointer;border-radius:6px;overflow-wrap:anywhere}
+.causal-report .cr-backlinks button:hover {background:#eaf0fc}
+.causal-report .cr-notes {font-size:14px;color:var(--cr-copy);padding-left:20px}
+.causal-report .cr-notes li {margin-bottom:6px}
+.causal-report .cr-listing .cr-unavailable {color:white;padding:8px}
 .causal-report .cr-program {display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:start; gap:14px; margin:12px 0}
 .causal-report .cr-listing {border-radius:6px; background:#13293c; padding:10px 0}
 .causal-report .cr-statement {font:13px/1.85 ui-monospace,monospace; display:grid; grid-template-columns:44px 1fr; padding:0 10px; color:#a3b6ca}

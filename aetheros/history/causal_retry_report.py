@@ -15,6 +15,14 @@ PUBLISHED = {
 }
 SEARCH = "5159963a84454b6896c21b41b37994a8f704b468dbd99d11c883639aa7ba38fb"
 EXPRESSION = {"adaptive": "表达式编辑与纠错", "guided": "上一版模型选取或重写", "rules": "纯规则"}
+TRANSFER_SEAL = "bad9ebdfc10767391fe22556691be9fc6d8a8ae5aa5f61b3881a4dc94bf500d7"
+TRANSFER = {
+    "adaptive_plus": "模型与追加诊断",
+    "adaptive": "模型原三轮",
+    "rules_plus": "纯规则与追加诊断",
+    "rules": "纯规则原三轮",
+    "guided": "模型选取或重写",
+}
 HOLDOUT = "fe3c8da561a42b4310b448370f7676a03806736d079a6e8e98d45c1d918199d5"
 NAMES = {"guided": "模型选取或重写", "ordered": "初稿后按序尝试", "rules": "纯规则"}
 ORIGINS = {"written": "模型编写", "selected": "模型选取", "rule": "规则选取"}
@@ -41,6 +49,10 @@ ACTIONS = {
     "postcondition": "退出前补做检查",
     "value_comparison": "按值比较",
     "snapshot": "保存迭代结果",
+    "translate_error": "转换异常类型",
+    "premature_return": "取消过早返回",
+    "numeric_default": "区分空值与数字零",
+    "equality_index": "按相等关系查找位置",
 }
 EFFECTS = {"none": "未改善", "partial": "部分改善", "regression": "新增失败", "all": "全部通过"}
 totals = base.totals
@@ -279,6 +291,131 @@ def independent(*, expression=False):
     return fresh(batch, report, native, modes=modes)
 
 
+def interventions(extra):
+    """Project diagnostic effects without treating a temporary probe as a candidate."""
+    info = extra["diagnosis"]
+    facts = []
+    for index, probe in enumerate(info["probes"] if info else ()):
+        require(probe["force"] is None or type(probe["force"]) is bool, "invalid guard")
+        item = dict(at=base._code(probe["at"], r"[AB]:[1-9][0-9]*"), enter=probe["force"])
+        if probe["status"] == "measured":
+            item["witnesses"] = base.witnesses(
+                dict(executed=True, feedback=probe, observed=extra["calls"][index]["observed"])
+            )
+            if probe.get("new_error_at"):
+                item["error_at"] = base._code(probe["new_error_at"], r"[AB]:[1-9][0-9]*")
+        facts.append(item)
+    return facts
+
+
+def _pairs(tasks, other):
+    pairs = dict(both=[], adaptive_plus_only=[], other_only=[], neither=[])
+    for k, t in tasks.items():
+        a, b = (t["arms"][n]["passed"] for n in ("adaptive_plus", other))
+        key = "both" if a and b else "adaptive_plus_only" if a else "other_only" if b else "neither"
+        pairs[key].append(k)
+    return pairs
+
+
+def transfer_view(expanded, report, native):
+    from . import causal_transfer as trial
+
+    # Project from the verified ledger. Localization calls and temporary
+    # interventions both use the word 'probes' in the raw report.
+    records = expanded["records"]
+    tasks = {
+        k: dict(t, reproduced=trial.base.old.chosen(records[k]["location"]) is not None)
+        for k, t in report["tasks"].items()
+    }
+    paired = {n: _pairs(tasks, n) for n in TRANSFER if n != "adaptive_plus"}
+    actual = report["physical"]
+    logical = sum(s["requests"] for s in report["totals"].values())
+    reused = sum(report["totals"][n]["requests"] for n in trial.EXTEND.values())
+    same(logical, actual["requests"] + reused)
+    for field in ("requests", "tokens", "completion", "model_ms"):
+        same(
+            actual[field],
+            sum(report["totals"][n][field] for n in trial.base.MODES) + report["additional"][field],
+        )
+    projection = dict(report, tasks=tasks, paired=paired, physical=dict(actual, reused=reused))
+    view = fresh(expanded, projection, native, modes=TRANSFER)
+    for name, prefix in trial.EXTEND.items():
+        added = executed = accepted = measured = 0
+        for row in view["rows"]:
+            arm, old = (row["arms"][n] for n in (name, prefix))
+            extra = records[row["id"]]["extra"][name]
+            arm["interventions"] = interventions(extra)
+            arm["added"] = bool(extra["row"])
+            same(arm["edits"], old["edits"] + int(arm["added"]))
+            same(arm["events"][: old["edits"]], old["events"])
+            if old["public"]:
+                same(
+                    [arm[k] for k in ("public", "status", "origin")],
+                    [old[k] for k in ("public", "status", "origin")],
+                )
+            added += arm["added"]
+            executed += arm["executions"] - old["executions"]
+            accepted += int(arm["added"] and arm["status"] == "passed")
+            measured += len(arm["interventions"])
+        s = view["summary"][name]
+        same(added, s["extra_edits"])
+        same(measured, report["totals"][name]["probes"])
+        same(accepted, s["passed"] - view["summary"][prefix]["passed"])
+        s.update(branch_probes=measured, extra_executed=executed, extra_passed=accepted)
+    return view
+
+
+def transfer():
+    from . import causal_transfer as trial
+
+    data, plan = trial.inputs()
+    batch = trial.read(trial.EV / "frozen.json")
+    expanded = trial.validate(data, plan, batch)
+    report, native = (trial.read(trial.EV / (name + ".json")) for name in ("report", "native"))
+    same(study.fingerprint([batch, report, native]), TRANSFER_SEAL)
+    answer = trial.read(trial.EV / "controls.json")
+    same(trial.summarize(data, plan, batch, answer, report["observations"]), report)
+    same(causal_native.native.recount(expanded, native["results"], arms=trial.MODES), native)
+    return transfer_view(expanded, report, native)
+
+
+def _diagnostics(arm):
+    results = []
+    for measure in arm.get("interventions", []):
+        outcome = measure.get("witnesses")
+        heading = measure["at"] + (
+            " 临时反转条件"
+            if measure["enter"] is None
+            else " 临时进入分支"
+            if measure["enter"]
+            else " 临时跳过分支"
+        )
+        effect = (
+            f"修复 {outcome.count('fixed')}，新增失败 {outcome.count('broken')}"
+            if outcome
+            else "未完整执行"
+        )
+        if "error_at" in measure:
+            effect += "，异常转到 " + measure["error_at"]
+        results.append(heading + "，" + effect)
+    return "。".join(results)
+
+
+def _extra(summary):
+    lines = [
+        "### 追加诊断的单独开销和增量",
+        "",
+        "| 策略 | 临时分支探测 | 追加执行 / 编辑 | 新增保留通过 | 额外模型请求 | 额外 token |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for n, old in (("adaptive_plus", "adaptive"), ("rules_plus", "rules")):
+        a, b = summary[n], summary[old]
+        lines.append(
+            f"| {TRANSFER[n]} | {a['branch_probes']} | {a['extra_executed']}/{a['extra_edits']} | {a['extra_passed']} | {a['requests'] - b['requests']} | {a['tokens'] - b['tokens']:,} |"
+        )
+    return lines + [""]
+
+
 def _table(groups, names=NAMES):
     out = [
         "| 策略 | 保留通过 | 公开通过 | 执行 / 编辑 | 编写执行 / 编写请求 | 保留与上游均过 | 模型编写通过 | 模型选取通过 | 规则选取通过 |",
@@ -313,15 +450,19 @@ def _table(groups, names=NAMES):
         f"本地模型实际调用 {physical['requests']} 次，复用 {physical['reused']} 次，合计 {physical['tokens']:,} token，模型用时 {physical['model_ms'] / 1000:,.1f} 秒。"
         f"模型在 {a['menu_tasks']} 题中收到候选，选择请求 {a['routes']} 次，选首项 {a['pick_first']} 次，主动要求重写 {a['declined']} 次，选择无效 {a['invalid_routes']} 次。",
         "",
-        f"两种模型策略都提交候选的 {a['shared']} 道题中，变更文件内容相同 {a['identical']} 题。"
-        f"可与实测对照的预测中，预计全部通过 {a['predicted_all']} 次，预计部分改善 {a['predicted_partial']} 次，命中 {a['matched']} 次。",
+        (
+            f"模型原三轮和选取或重写均提交候选的 {a['shared']} 道题中，变更文件内容相同 {a['identical']} 题。"
+            if "adaptive_plus" in names
+            else f"两种模型策略都提交候选的 {a['shared']} 道题中，变更文件内容相同 {a['identical']} 题。"
+        )
+        + f"可与实测对照的预测中，预计全部通过 {a['predicted_all']} 次，预计部分改善 {a['predicted_partial']} 次，命中 {a['matched']} 次。",
         "",
     ]
     out += [
         "每题只计入下表一行。失败数与父版的公开结果对比，采用各次完整执行中失败最少的一次分析进展。仍按首次公开全过的提交判定保留成绩。",
         "",
         "| 过程与结果 | " + " | ".join(names.values()) + " |",
-        "|---|---:|---:|---:|",
+        "|---|" + "---:|" * len(names),
     ]
     for key, label in STOPS.items():
         counts = [metrics[n]["stop_" + key] for n in names]
@@ -335,6 +476,8 @@ def _steps(arm):
     parts = []
     for event in arm["events"]:
         fields = [ORIGINS[event["origin"]]]
+        if event["stage"] == "recover":
+            fields.insert(0, "追加编辑")
         if "pick" in event:
             if event["invalid"]:
                 fields.append("选择无效后重写")
@@ -419,19 +562,29 @@ def _bridge(data):
     return out
 
 
-def markdown(data, *, independent=False, expression=False):
-    independent = independent or expression
-    names = EXPRESSION if expression else NAMES
-    primary = "adaptive" if expression else "guided"
-    key = "search" if expression else "holdout"
+def markdown(data, *, independent=False, expression=False, extended=False):
+    independent = independent or expression or extended
+    names = TRANSFER if extended else EXPRESSION if expression else NAMES
+    primary = "adaptive_plus" if extended else "adaptive" if expression else "guided"
+    key = "transfer" if extended else "search" if expression else "holdout"
     groups = {key: data[key]} if independent else data["retry"]
-    scopes = {key: "独立组 B" if expression else "独立组"} if independent else data["scopes"]
+    scopes = (
+        {key: "独立组 C" if extended else "独立组 B" if expression else "独立组"}
+        if independent
+        else data["scopes"]
+    )
     if independent:
         s = groups[key]["summary"][primary]
         lines = [
-            "# R5-03.4 独立任务逐题复核" if expression else "# R5-03.2 独立任务逐题复核",
+            "# R5-03.5.2 追加诊断逐题复核"
+            if extended
+            else "# R5-03.4 独立任务逐题复核"
+            if expression
+            else "# R5-03.2 独立任务逐题复核",
             "",
-            "从问题描述和公开样例检索。三种策略共享定位，独立编辑。新版尝试表达式修改，可根据执行反馈切换假设。请结合[预登记方案](protocol.md)阅读。"
+            "预先登记的三种策略通过同一次检索定位，分别完成至多三轮编辑。模型和纯规则分别复用自己的三轮记录，增加一次诊断机会。按完整路径统计，所有复用请求在实际用量中只计算一次。详见[预登记方案](protocol.md)。"
+            if extended
+            else "从问题描述和公开样例检索。三种策略共享定位，独立编辑。新版尝试表达式修改，可根据执行反馈切换假设。请结合[预登记方案](protocol.md)阅读。"
             if expression
             else "从问题描述和公开样例重新检索。三种方法共享定位，两种模型策略共享初稿。单列这组小样本，不并入已知题回归。请结合[预登记方案](protocol.md)阅读。",
             "",
@@ -445,7 +598,9 @@ def markdown(data, *, independent=False, expression=False):
         ]
     lines += [
         "",
-        "每题最多三次编辑，正确定位并通过全部公开和保留输入才算修复。区分模型编写、模型选中和规则提交。执行失败后继续编辑才计入执行纠错。本轮不复用模型答案。"
+        "每条追加路径最多临时改变两次分支方向、再编辑一次。探测不计作编辑，不能提交。保留通过要求正确定位、所有公开和保留输入通过。仅静态拒绝后的成功不计作执行纠错。"
+        if extended
+        else "每题最多三次编辑，正确定位并通过全部公开和保留输入才算修复。区分模型编写、模型选中和规则提交。执行失败后继续编辑才计入执行纠错。本轮不复用模型答案。"
         if expression
         else "通过要求定位、公开和保留样例全部合格。执行失败后继续编辑才计入纠错。来源按最后提交的代码归类，选择并不等于编写。各策略展示单独运行时的逻辑开销，实际开销按同题共享回执去重。",
         "",
@@ -455,6 +610,8 @@ def markdown(data, *, independent=False, expression=False):
     for scope, g in groups.items():
         prefix = "" if independent else scope + "/"
         lines.extend(["## " + scopes[scope], "", *_table({scope: g}, names)])
+        if extended:
+            lines.extend(_extra(g["summary"]))
         for name, pairs in g["paired"].items():
             gains = "、".join(pairs[primary + "_only"]) or "无"
             losses = "、".join(pairs["other_only"]) or "无"
@@ -496,6 +653,15 @@ def markdown(data, *, independent=False, expression=False):
                 lines.append(
                     f"| {title} | {base.LABELS[a['status']]} | {ORIGINS.get(a['origin'], '—')} | {a['executions']}/{a['edits']} | {up} | {a['tokens']:,} | {a['model_ms'] / 1000:.1f} |"
                 )
+            if extended:
+                lines.append("")
+                for name in ("adaptive_plus", "rules_plus"):
+                    path = r["arms"][name]
+                    measurement = _diagnostics(path)
+                    action = "追加编辑" if path["added"] else "未追加编辑"
+                    lines.append(
+                        f"- {names[name]}{('，' + measurement) if measurement else ''}，{action}。"
+                    )
             best = r["arms"][primary]
             steps = _steps(best)
             lines.extend(["", (steps + "。" if steps else "") + best["note"], ""])

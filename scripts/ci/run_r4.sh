@@ -30,6 +30,7 @@ python -ISB scripts/aetheros_causal_alignment.py --check
 python -ISB scripts/aetheros_causal_report.py --check
 python -ISB scripts/aetheros_causal_smoke.py
 python -ISB scripts/aetheros_causal_search.py verify
+python -ISB scripts/aetheros_causal_transfer.py verify
 python -ISB scripts/aetheros_causal_delivery.py
 python -ISB scripts/aetheros_causal_diagnostics.py
 python -ISB scripts/aetheros_causal_regressions.py
@@ -37,6 +38,7 @@ python -ISB scripts/aetheros_causal_example.py
 python -ISB scripts/aetheros_causal_example.py --mode adaptive
 python -ISB scripts/aetheros_causal_package.py
 python -ISB scripts/aetheros_causal_iterator.py
+python -ISB scripts/aetheros_causal_exhibits.py
 python -ISB scripts/aetheros_causal_sequence.py
 python -ISB scripts/aetheros_causal_followup.py
 python -ISB scripts/aetheros_causal_compat.py

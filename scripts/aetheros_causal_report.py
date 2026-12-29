@@ -32,12 +32,21 @@ def checksum(value):
 
 
 def render(data):
+    local = "local" in data
+    if local:
+        require(set(data) == {"local"}, "do not mix local and public examples")
+    title = "AetherOS · 本地修复轨迹" if local else "AetherOS · R5-03 自主修复评测"
+    fallback = "请在启用 JavaScript 的本地浏览器中打开。"
+    if not local:
+        fallback += "也可以直接阅读同目录下的 cases.md。"
     css = PAGE + (STATIC / "causal.css").read_text(encoding="utf-8")
     source = (STATIC / "causal.js").read_text(encoding="utf-8")
     require(source.count("export function mountCausal(") == 1, "unexpected component")
     js = source.replace("export function mountCausal(", "function mountCausal(")
     content = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    js += "\nmountCausal(document.querySelector('main')," + content.replace("<", "\\u003c") + ");\n"
+    # Parse as data. Keep names such as __proto__ as ordinary property names.
+    payload = "JSON.parse(" + json.dumps(content, ensure_ascii=True) + ")" if local else content
+    js += "\nmountCausal(document.querySelector('main')," + payload.replace("<", "\\u003c") + ");\n"
     require(
         "</script" not in js.lower() and "</style" not in css.lower(), "invalid inline resource"
     )
@@ -47,10 +56,10 @@ def render(data):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {checksum(css)}; script-src {checksum(js)}; base-uri 'none'; form-action 'none'">
-<title>AetherOS · R5-03 自主修复评测</title>
+<title>{title}</title>
 <style>{css}</style>
 </head>
-<body><main><p>请在启用 JavaScript 的本地浏览器中打开。也可以直接阅读同目录下的 cases.md。</p></main>
+<body><main><p>{fallback}</p></main>
 <script>{js}</script></body>
 </html>
 """
@@ -164,6 +173,8 @@ def build(folder, *, check):
             outputs["holdout/cases.md"] = causal_retry_report.markdown(data, independent=True)
         if data.get("search"):
             outputs["search/cases.md"] = causal_retry_report.markdown(data, expression=True)
+        if data.get("transfer"):
+            outputs["transfer/cases.md"] = causal_retry_report.markdown(data, extended=True)
     for filename, content in outputs.items():
         dest = folder / filename
         encoded = content.encode()

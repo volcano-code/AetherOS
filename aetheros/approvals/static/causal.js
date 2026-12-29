@@ -1,11 +1,12 @@
 // This component is shared with the standalone report. It never opens a connection.
-export function mountCausal(root, data, view=data.search?"search":data.holdout?"holdout":data.retry?"retry":"diagnosis", scope="all") {
-  const expression=view==="search";
+export function mountCausal(root, data, view=data.transfer?"transfer":data.search?"search":data.holdout?"holdout":data.retry?"retry":"diagnosis", scope="all") {
+  const extended=view==="transfer";
+  const expression=extended || view==="search";
   const fresh=expression || view==="holdout";
   const retry=view!=="diagnosis";
-  const primary=expression?"adaptive":retry?"guided":"causal";
-  const groups=expression?{search:data.search}:fresh?{holdout:data.holdout}:retry?data.retry:data.groups;
-  const scopes=expression?{search:"独立组 B"}:fresh?{holdout:"独立组"}:data.scopes;
+  const primary=extended?"adaptive_plus":expression?"adaptive":retry?"guided":"causal";
+  const groups=fresh?{[view]:data[view]}:retry?data.retry:data.groups;
+  const scopes=extended?{transfer:"独立组 C"}:expression?{search:"独立组 B"}:fresh?{holdout:"独立组"}:data.scopes;
   const node = (tag, cls="", text="") => {
     const item = document.createElement(tag);
     if (cls) item.className = cls;
@@ -26,17 +27,33 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
     wrap.append(control);
     return {wrap, control};
   }
+  if (data.local) {
+    const info=data.local;
+    const page=node("section","causal-report");
+    const header=node("div","cr-header");
+    header.append(node("small","","AetherOS   /   R5-03   /   本地回放"),
+      node("h2","","从公开样例回看修复过程"),
+      node("p","","此页包含源码和公开样例，请仅在本机查看。没有独立验收结果。"),
+      node("p","cr-quiet",(info.executed?"已重新执行并核对。":"已用原始执行记录复核，未重新执行。")+" 记录摘要 "+info.receipt));
+    page.append(header);
+    if (info.examples.length) page.append(realPaths(info.examples,node,field,true));
+    const list=node("ol","cr-notes");
+    for (const s of info.notes) list.append(node("li","",s));
+    page.append(node("h3","","本次决策"),list);
+    root.replaceChildren(page);
+    return;
+  }
   const fmt = value => value.toLocaleString("zh-CN");
   const rate = (a,b) => b ? (100*a/b).toFixed(1)+"%" : "—";
   const share = (a,b) => a+"/"+b+" · "+rate(a,b);
   const time = ms => (ms/1000).toFixed(1)+" 秒";
   const passed = arm => arm.status === "passed";
-  const names = {adaptive:"表达式编辑与纠错",guided:"模型选取或重写",ordered:"初稿后按序尝试",rules:"纯规则",causal:"根因诊断", direct:"直接编辑", reliable:"历史基线"};
-  const stages = {diagnose:"首诊", reconsider:"复查", edit:"编辑", correct:"纠错"};
+  const names = {adaptive_plus:"模型与追加诊断",rules_plus:"纯规则与追加诊断",adaptive:extended?"模型原三轮":"表达式编辑与纠错",guided:"模型选取或重写",ordered:"初稿后按序尝试",rules:extended?"纯规则原三轮":"纯规则",causal:"根因诊断", direct:"直接编辑", reliable:"历史基线"};
+  const stages = {diagnose:"首诊", reconsider:"复查", edit:"编辑", correct:"纠错", recover:"追加编辑"};
   const relation = {same:"同一位置",callee:"被调函数",caller:"调用方",definition:"定义处",
     consumer:"使用处",control:"控制条件",body:"控制范围内",elsewhere:"其他位置"};
   const flag = expression ?
-    {both:"两者通过",adaptive_only:"仅新版通过",other_only:"仅对照通过",neither:"均未通过"} : retry ?
+    {both:"两者通过",[primary+"_only"]:"仅新版通过",other_only:"仅对照通过",neither:"均未通过"} : retry ?
     {both:"两者通过",guided_only:"仅模型选择组通过",other_only:"仅对照通过",neither:"均未通过"} :
     {both:"两者通过",causal_only:"仅诊断通过",comparison_only:"仅对照通过",neither:"均未通过"};
   const page = node("section","causal-report");
@@ -44,11 +61,12 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
   const group = field("任务范围", fresh?Object.entries(scopes):[["all","两组合计"], ...Object.entries(scopes)]);
   group.control.value=fresh?view:Object.hasOwn(scopes,scope)?scope:"all";
   group.control.disabled=fresh;
-  const compare = field("对照策略", expression?[["guided","上一版模型选取或重写"],["rules","纯规则"]]:retry?[["ordered","初稿后按序尝试"],["rules","纯规则"]]:[["direct","本轮直接编辑"],["reliable","历史 R5-02.1"]]);
+  const compare = field("对照策略", extended?["adaptive","rules_plus","rules","guided"].map(n=>[n,names[n]]):expression?[["guided","上一版模型选取或重写"],["rules","纯规则"]]:retry?[["ordered","初稿后按序尝试"],["rules","纯规则"]]:[["direct","本轮直接编辑"],["reliable","历史 R5-02.1"]]);
   const results = node("div","cr-results");
   results.setAttribute("aria-live","polite");
   if (data.retry) {
     const version=field("评测轮次", [
+      ...(data.transfer?[["transfer","R5-03.5.2 · 独立组 C 追加诊断"]]:[]),
       ...(data.search?[["search","R5-03.4 · 独立组 B 表达式纠错"]]:[]),
       ...(data.holdout?[["holdout","R5-03.2 · 独立组 A 全流程"]]:[]),
       ["retry","R5-03.2 · 已知题反例纠错"],["diagnosis","R5-03.1 · 已知题先诊断再编辑"]]);
@@ -63,6 +81,7 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
   bar.append(group.wrap, compare.wrap);
   const filters = node("div","cr-bar");
   const filter = field("筛选任务", [["all","全部结果"],...Object.entries(flag),["miss",fresh?"未命中目标":retry?"原定位缺失或错误":"诊断组未定位"],
+    ...(extended?[["probed","执行过临时分支探测"],["added","尝试过追加编辑"],["new_pass","靠追加编辑通过保留"]]:[]),
     ...(fresh?[["no_anchor","无可编辑语句"]]:[]),
     ["held",expression?"新版仅公开通过":retry?"模型选择组仅公开通过":"诊断组仅公开通过"],["retry","执行失败后继续编辑"],["recovered","纠错后保留通过"],
     ...(expression?[["rule","规则贡献的保留通过"],["authored","模型编写后保留通过"],["movement","异常位置推移"],
@@ -76,7 +95,10 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
   filters.append(filter.wrap,query.wrap);
   const table = node("div","cr-cases");
   const header = node("div","cr-header");
-  if (expression) {
+  if (extended) {
+    header.append(node("small","","AetherOS   /   R5-03.5.2   /   BGE-M3 + Qwen3 8B"),node("h2","","追加一次诊断，能多修好几道题"),
+      node("p","","独立组 C 使用十道新题。先检索并完成至多三轮编辑。对仍未公开通过的任务，最多临时改变两次分支方向，再尝试一次修改。首次公开通过后立即停止。"));
+  } else if (expression) {
     header.append(node("small","","AetherOS   /   R5-03.4   /   BGE-M3 + Qwen3 8B"),node("h2","","从定位到修复，哪些步骤最容易失败"),
       node("p","","从问题和公开样例出发，三组共享检索位置，分别尝试最多 3 次编辑。新版让模型给出表达式，根据反例纠错，必要时也尝试规则。独立组 B 使用另一批新题，单独计分。"));
   } else if (fresh) {
@@ -90,6 +112,7 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
   page.append(header,bar,results,node("h3","","逐题复核"),filters,count,table,
     node("p","cr-quiet","保留样例在全部候选封存后统一判定。上游检查仅覆盖随修复变更的测试方法。任务筛选不会改变上方统计。"));
   if (data.examples?.length) header.after(walkthrough(data.examples,node,field));
+  if (data.real?.length) header.after(realPaths(data.real,node,field));
   root.replaceChildren(page);
 
   function card(stats,name) {
@@ -105,15 +128,39 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
     if (retry) {
       metric("执行失败后保留通过", stats.corrected_hidden+" 题");
       metric("模型编写通过",stats.written_passes+" 题");
-      if (name!=="adaptive") metric("模型选取通过",stats.selected_passes+" 题");
+      if (!expression || name==="guided") metric("模型选取通过",stats.selected_passes+" 题");
       metric("规则选取通过",stats.rule_passes+" 题");
       metric("自由编写执行率",stats.written?share(stats.written_runs,stats.written):"—");
     }
-    metric(retry&&!expression?"模型逻辑请求":"模型请求", stats.requests+" 次");
+    if (extended && name.endsWith("_plus")) {
+      metric("临时分支探测",stats.branch_probes+" 次");
+      metric("追加执行 / 编辑",stats.extra_executed+"/"+stats.extra_edits);
+      metric("追加后新增保留通过",stats.extra_passed+" 题");
+    }
+    metric(retry&&(!expression||extended)?"模型逻辑请求":"模型请求", stats.requests+" 次");
     metric("总 token", fmt(stats.tokens));
     metric("请求耗时合计", time(stats.model_ms));
     item.append(dl);
     return item;
+  }
+
+  function outcomes(values) {
+    const labels={fixed:"已修好",broken:"新增失败",still:"仍失败",stable:"保持通过"};
+    const strip=node("div","cr-witnesses");
+    values.forEach((v,i)=>strip.append(node("span","cr-"+v,(i+1)+" "+labels[v])));
+    return strip;
+  }
+
+  function experiments(arm,block) {
+    if (!arm.interventions?.length) return;
+    const item=node("div","cr-measures");
+    item.append(node("strong","","临时分支探测 · 不计作编辑"));
+    for (const probe of arm.interventions) {
+      const effect=probe.enter===null?"临时反转条件":probe.enter?"临时进入分支":"临时跳过分支";
+      item.append(node("div","",probe.at+" · "+effect+(probe.error_at?" · 异常转到 "+probe.error_at:"")));
+      item.append(probe.witnesses?outcomes(probe.witnesses):node("p","cr-quiet","未取得完整的执行记录"));
+    }
+    block.append(item);
   }
 
   function trace(arm,name) {
@@ -121,8 +168,14 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
     block.append(node("h4","",names[name]+" · "+data.labels[arm.status]),
       node("p","cr-quiet","上游测试"+(data.native[arm.upstream]||arm.upstream)+" · "+
         arm.executions+"/"+arm.edits+" 次编辑执行 · "+fmt(arm.tokens)+" token · "+time(arm.model_ms)));
-    const list = node("ol");
+    let list = node("ol");
     for (const e of arm.events) {
+      if (e.stage==="recover" && arm.interventions?.length) {
+        if (list.children.length) block.append(list);
+        experiments(arm,block);
+        list=node("ol");
+        list.start=arm.events.length;
+      }
       const error = data.reasons[e.error] || e.error;
       let desc;
       if (e.tool) {
@@ -149,15 +202,14 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
         desc=facts.join(" · ")+" · "+desc;
       }
       const event=node("li","",stages[e.stage]+" · "+desc);
-      if (e.witnesses) {
-        const labels={fixed:"已修好",broken:"新增失败",still:"仍失败",stable:"保持通过"};
-        const strip=node("div","cr-witnesses");
-        e.witnesses.forEach((v,i)=>strip.append(node("span","cr-"+v,(i+1)+" "+labels[v])));
-        event.append(strip);
-      }
+      if (e.witnesses) event.append(outcomes(e.witnesses));
       list.append(event);
     }
     if (list.children.length) block.append(list);
+    if (arm.added===false) {
+      experiments(arm,block);
+      block.append(node("p","cr-quiet",arm.public?"原有提交通过公开检查，沿用该提交。":"未追加编辑。"));
+    }
     if (retry) block.append(node("strong","cr-decision",data.stops[arm.stop]));
     block.append(node("p","",arm.note));
     return block;
@@ -177,6 +229,8 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
       const match = row.pair===key || key==="all" || (retry && key==="stop_"+a.stop) ||
         (key==="miss" && (fresh?!row.locator.located:["no_location","wrong_location"].includes(a.status))) ||
         (key==="no_anchor" && a.status==="no_anchor") ||
+        (key==="probed" && a.interventions?.length) ||
+        (key==="added" && a.added) || (key==="new_pass" && a.added && passed(a)) ||
         (key==="held" && a.status==="hidden_failed") ||
         (key==="retry" && a.retry) || (key==="recovered" && a.retry && passed(a)) ||
         (key==="located" && row.locator.located) ||
@@ -306,7 +360,7 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
       const actual=k=>selection.reduce((n,[,item])=>n+item.physical[k],0);
       results.append(
         node("p","cr-quiet","各组包含未定位任务。三种来源按最终补丁互斥计数。自由编写执行率只计模型写出的编辑。"+
-          (expression?(ref==="rules"?"纯规则组按公开反例重排候选。":"上一版在首稿失败后让模型挑选候选或重写。"):ref==="ordered"?"按序组在初稿失败后优先试用排在首位的规则候选。":"纯规则组从第一轮就按顺序试用候选，无适用候选时停止。")),
+          (extended?"模型和纯规则各自沿用前三轮记录。临时探测只提供诊断证据，增加的编辑从原代码重新构建。":expression?(ref==="rules"?"纯规则组按公开反例重排候选。":"上一版在首稿失败后让模型挑选候选或重写。"):ref==="ordered"?"按序组在初稿失败后优先试用排在首位的规则候选。":"纯规则组从第一轮就按顺序试用候选，无适用候选时停止。")),
         node("h3","","反例是否促成修复"),
         node("p","",(expression?"新版有 ":"模型组有 ")+a.retries+" 题在执行失败后继续尝试，随后 "+a.corrected_public+" 题通过公开样例，"+
           a.corrected_hidden+" 题通过保留样例。仅静态拒绝后再试的任务不计入纠错。"),
@@ -316,9 +370,17 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
             " 次，实测命中 "+a.matched+"/"+a.predictions+" 次。":"没有可核对的效果预测。")),
         ...(ref==="ordered" && a.shared?[node("p","","两种模型策略都提交候选的 "+a.shared+" 题中，有 "+
           a.identical+" 题的变更文件内容相同。")]:[]),
+        extended?node("p","cr-quiet","五种策略合计发出 "+actual("requests")+" 次本地请求，复用 "+actual("reused")+" 次。去重后共 "+fmt(actual("tokens"))+" token，耗时 "+time(actual("model_ms"))+"。耗时只计模型请求。"):
         expression?node("p","cr-quiet","三组独立编辑，不复用模型回复。两种模型策略共发出 "+actual("requests")+" 次本地请求，合计 "+fmt(actual("tokens"))+" token，耗时 "+time(actual("model_ms"))+"。模型耗时不包含检索和执行。"):
         node("p","cr-quiet","两种模型策略共用相同请求的回执，表内用量按各自单独运行计。三组去重后实际调用 "+
           actual("requests")+" 次，复用 "+actual("reused")+" 次，合计 "+fmt(actual("tokens"))+" token，耗时 "+time(actual("model_ms"))+"。"));
+      if (extended) {
+        const prev=sum("adaptive"), rules=sum("rules_plus");
+        results.append(node("h3","","单看追加步骤"),
+          node("p","","模型路径临时探测 "+a.branch_probes+" 次，追加 "+a.extra_edits+" 次编辑，完整执行 "+a.extra_executed+" 次，新增保留通过 "+a.extra_passed+
+            " 题。纯规则路径临时探测 "+rules.branch_probes+" 次，追加 "+rules.extra_edits+" 次编辑，完整执行 "+rules.extra_executed+" 次，新增保留通过 "+rules.extra_passed+" 题。"),
+          node("p","cr-quiet","追加请求 "+(a.requests-prev.requests)+" 次，使用 "+fmt(a.tokens-prev.tokens)+" token。追加步骤同时改变诊断方法和预算，不能单独归因于模型。"));
+      }
       const breakdown=node("details","cr-breakdown");
       breakdown.append(node("summary","","查看每题停在哪一步"));
       const tally=node("table");
@@ -357,6 +419,158 @@ export function mountCausal(root, data, view=data.search?"search":data.holdout?"
   evaluate();
 }
 
+const meaning={true:"条件成立",false:"条件不成立",body:"进入循环",exhausted:"循环耗尽",
+  break:"提前跳出",continue:"继续循环",next:"顺序执行",error:"异常转移",caught:"进入处理器",
+  try:"进入受保护代码",case:"检查模式",match:"模式命中",miss:"未命中或守卫失败"};
+const cue={identity:"对象身份比较",exit:"退出",loop:"循环",boundary:"边界",branch:"分支",ordering:"比较",
+  exception:"异常处理",call:"函数调用",default_none:"默认值 None",falsey_fallback:"假值回退",
+  short_circuit:"短路求值",yield:"生成元素",mutation:"原地更新",recursive:"递归调用"};
+
+// Compare the same public input across the archived program, temporary
+// experiment (if available) and first passing edit. No source is evaluated.
+function realPaths(examples,node,field,local=false) {
+  const section=node("details","cr-real");
+  const controls=node("div","cr-bar cr-inputs");
+  const pick=local?null:field("选择真实缺陷",examples.map(x=>[x.key,"B · "+x.key+" · "+x.title]));
+  const input=field("公开输入",[]);
+  const context=node("p"), provenance=node("p","cr-quiet");
+  const choices=node("div","cr-versions");
+  choices.setAttribute("role","group");
+  choices.setAttribute("aria-label","将同一输入切换到不同代码版本");
+  const verdict=node("p","cr-output");
+  const viewer=node("div","cr-program");
+  const listing=node("div","cr-listing");
+  const inspector=node("div","cr-inspect");
+  const stepper=node("div","cr-nav");
+  const prev=node("button","","上一步"), next=node("button","","下一步");
+  const position=node("strong"), facts=node("div","cr-live");
+  const guide=node("p","cr-lesson"), bound=node("p","cr-quiet");
+  facts.setAttribute("aria-live","polite");
+  prev.type=next.type="button";
+  stepper.append(prev,position,next);
+  inspector.append(stepper,facts);
+  viewer.append(listing,inspector);
+  if (local) {
+    controls.classList.add("cr-single");
+    section.open=true;
+  } else controls.append(pick.wrap);
+  controls.append(input.wrap);
+  section.append(node("summary","",local?"逐步查看执行记录":"真实缺陷复盘 · "+examples.length+" 个案例"),
+    node("p","cr-quiet",local?"选择同一输入，对照父版本与取得完整记录的各次执行。临时探测仅用于诊断。":
+      "以下案例来自独立组 B。只展示公开输入，调用环境有所简化。选择代码版本，逐步查看该输入经过的语句。"),
+    controls,context,provenance,choices,verdict,viewer,guide,bound);
+
+  const titles={parent:"父版本",probe:"临时探测",candidate:"候选补丁"};
+  const format=pair=>pair[0]==="error"?"抛出 "+pair[1]:JSON.stringify(pair[1]);
+  let example,active,index,at;
+  function move(to) {
+    const variant=example.variants[active], row=variant.rows[index];
+    at=to;
+    if (!row.path.length) {
+      prev.disabled=next.disabled=true;
+      position.textContent="—";
+      listing.replaceChildren(node("p","cr-unavailable","当前输入没有可对应的语句。"));
+      facts.replaceChildren(node("p","cr-quiet","只展示已确认的执行结果。"));
+      return;
+    }
+    const key=row.path[at], following=row.path[at+1];
+    const detail=variant.facts[key];
+    const [tag,n]=key.split(":");
+    const lines=variant.blocks[tag].split("\n");
+    const offset=Math.max(0,Math.min(Number(n)-5,lines.length-10));
+    listing.replaceChildren();
+    for(let i=offset;i<Math.min(lines.length,offset+10);i++) {
+      const id=tag+":"+(i+1);
+      const cell=node("div","cr-statement");
+      cell.classList.toggle("cr-hit",row.path.includes(id));
+      cell.classList.toggle("cr-here",key===id);
+      if (key===id) cell.setAttribute("aria-current","step");
+      const marked=variant.marked.includes(id);
+      cell.append(node("span","",id+(marked?" •":"")),node("code","",lines[i]));
+      listing.append(cell);
+    }
+    prev.disabled=at<=0;
+    next.disabled=at+1>=row.path.length;
+    position.textContent=(at+1)+" / "+row.path.length;
+    const edge=following?(meaning[row.edges[at]]||"下一条记录")+" → "+following:"本次路径结束";
+    facts.replaceChildren(node("h4","",key+" · "+edge));
+    if (row.exception[at]) facts.append(node("p","cr-observed","观察到 "+row.exception[at]));
+    function fact(label,items) {
+      if (items?.length) facts.append(node("p","",label+"　"+items.join("、")));
+    }
+    fact("语义",detail.signals.map(s=>cue[s]||s));
+    fact("可能读取",detail.read);
+    fact("写入目标",detail.write);
+    fact("外层条件",detail.controls);
+    const refs=node("div","cr-backlinks");
+    function jump(label,j) {
+      const button=node("button","",label+" · "+row.path[j]+"（第 "+(j+1)+" 步）");
+      button.type="button";
+      button.onclick=()=>{
+        move(j);
+        next.focus({preventScroll:true});
+      };
+      refs.append(button);
+    }
+    for (const write of row.links[at].writes) jump("可能写入 "+write.names.join("、"),write.index);
+    for (const guard of row.links[at].guards) jump("回看外层条件",guard);
+    if (row.links[at].caller!=null) jump("回看可能的调用方",row.links[at].caller);
+    if (refs.children.length) facts.append(refs);
+    const visits=row.path.filter(p=>p===key).length;
+    if (visits>1) facts.append(node("p","cr-quiet","当前语句在这条轨迹中出现 "+visits+" 次。"));
+    if (local && variant.offset!=null) facts.append(node("p","cr-quiet","当前显示返回的内层函数。行号相对内层函数，首行在外层第 "+(variant.offset+1)+" 行。"));
+    facts.append(node("p","cr-quiet",local?"行号相对各自函数。圆点标记源码差异。父版与最后执行完整的编辑比较。":"行号相对各自函数。圆点标记与另一版本不同的行，临时探测标记条件行。"));
+  }
+  function select(name) {
+    active=name;
+    const row=example.variants[name].rows[index];
+    for (const item of choices.children) item.setAttribute("aria-pressed",String(item.value===name));
+    const label=local?example.variants[name].title:titles[name];
+    const wanted=local?example.expected[index]:format(example.want[index]);
+    verdict.textContent=label+" · 期望 "+wanted+"　实际 "+(local?row.display:format(row.result))+(row.ok?"　符合":"　不符");
+    verdict.classList.toggle("cr-bad",!row.ok);
+    move(row.focus);
+  }
+  function change() {
+    index=Number(input.control.value);
+    choices.replaceChildren();
+    for (const [id,v] of Object.entries(example.variants)) {
+      const button=node("button");
+      button.type="button";
+      button.value=id;
+      button.append(node("span","",local?v.title:titles[id]),node("strong","",local?v.rows[index].display:format(v.rows[index].result)),
+        node("span","","公开通过 "+v.passed+"/"+v.rows.length));
+      button.onclick=()=>select(id);
+      choices.append(button);
+    }
+    select(active);
+  }
+  function load() {
+    example=local?examples[0]:examples.find(x=>x.key===pick.control.value);
+    input.control.replaceChildren();
+    const inputs=local?example.inputs:example.args.map(v=>JSON.stringify(v));
+    inputs.forEach((v,i)=>input.control.add(new Option((i+1)+" · "+v,String(i))));
+    context.textContent=local?"当前输入参数　"+inputs[0]:example.context;
+    if (local) input.control.onchange=()=>{
+      context.textContent="当前输入参数　"+inputs[Number(input.control.value)];
+      change();
+    };
+    provenance.textContent=example.file+" · "+example.symbol+" · 父版 "+example.revision;
+    guide.textContent=local?"读取和写入来自静态语法。回看链接按当前输入的执行顺序查找可能的赋值和控制条件。递归、别名和同行多个操作会造成歧义。":example.lesson;
+    bound.textContent=local?"静态拒绝和执行不完整的修改只在决策列表中显示。":(example.original?"独立评测 · 模型首稿":"揭晓后复盘 · 额外规则，未改动原评测成绩")+
+      " · 候选通过原保留输入 "+example.held+"/"+example.total+" 项。临时探测不计作候选。";
+    active="parent";
+    input.control.value="0";
+    change();
+  }
+  prev.onclick=()=>move(at-1);
+  next.onclick=()=>move(at+1);
+  if (pick) pick.control.onchange=load;
+  input.control.onchange=change;
+  load();
+  return section;
+}
+
 // Display only fixed teaching examples. All source text is rendered as text.
 function walkthrough(examples,node,field) {
   const section=node("details","cr-demo");
@@ -383,12 +597,6 @@ function walkthrough(examples,node,field) {
   body.append(source,info);
   section.append(controls,output,body,guide);
 
-  const meaning={true:"条件成立",false:"条件不成立",body:"进入循环",exhausted:"循环耗尽",
-    break:"提前跳出",continue:"继续循环",next:"顺序执行",error:"异常转移",caught:"进入处理器",
-    try:"进入受保护代码",case:"检查模式",match:"模式命中",miss:"未命中或守卫失败"};
-  const cue={exit:"退出",loop:"循环",boundary:"边界",branch:"分支",ordering:"比较",
-    exception:"异常处理",call:"函数调用",default_none:"默认值 None",falsey_fallback:"假值回退",
-    short_circuit:"短路求值",yield:"生成元素",mutation:"原地更新",recursive:"递归调用"};
   const value=x=>JSON.stringify(x);
   let sample, row, index, lines;
   function move(to) {

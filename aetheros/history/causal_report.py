@@ -1,7 +1,8 @@
 """Verified, presentation-only projection of the two R5-03 regression cohorts.
 
 There is no model, repository access or evaluation of edited code in this path.
-Never serialize prompts, patches, observations or free-text model fields to the UI.
+The optional path viewer includes only pinned, reviewed excerpts of published
+source and public examples. Never serialize private jobs or full response fields.
 """
 
 from collections import Counter
@@ -80,6 +81,8 @@ REASONS = {
     "no_executable_anchor": "无可编辑表达式",
     "predicate_drift": "改动了原有语句结构",
     "invalid_expression": "表达式无效",
+    "diagnostic_only": "仅可用于临时探测",
+    "constant_guard": "分支条件含恒定项",
 }
 NATIVE = {
     "passed": "通过",
@@ -258,7 +261,7 @@ def collect():
 
 
 def dashboard(*, include_retry=True):
-    from . import causal_retry_report as retry, causal_walkthrough
+    from . import causal_exhibits, causal_retry_report as retry, causal_walkthrough
 
     groups = collect()
     analysis = study.read(study.EV / "alignment.json")
@@ -278,10 +281,12 @@ def dashboard(*, include_retry=True):
         )
     return dict(
         examples=causal_walkthrough.examples(),
+        real=causal_exhibits.examples() if include_retry else None,
         groups=groups,
         retry=retry.collect(groups) if include_retry else None,
         holdout=retry.independent() if include_retry else None,
         search=retry.independent(expression=True) if include_retry else None,
+        transfer=retry.transfer() if include_retry else None,
         actions=retry.ACTIONS,
         stops=retry.STOPS,
         labels=LABELS,

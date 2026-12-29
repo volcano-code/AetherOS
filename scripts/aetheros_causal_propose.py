@@ -6,6 +6,7 @@ import asyncio
 import json
 from dataclasses import replace
 from pathlib import Path
+import os
 import re
 from subprocess import SubprocessError
 import sys
@@ -182,7 +183,7 @@ async def _draft(solve, mode, recorded):
     return result, session
 
 
-async def preview(repo, ticket, binding, *, recorded=None, execute=False):
+async def preview(repo, ticket, binding, *, recorded=None, execute=False, capture=None):
     """Use the constant slice for both location and editing. Replay each public call in order."""
     live = recorded is None
     trace = execution_context.spectrum if live or execute else None
@@ -221,7 +222,10 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
         tests = prior.Witness(trace, None if live else recorded["calls"])
 
         def check(program, driver, inputs):
-            return scope.trace(program, driver, inputs, run=tests)
+            observed = scope.trace(program, driver, inputs, run=tests)
+            if capture is not None:
+                capture.append(program)
+            return observed
 
         async def solve(ask):
             solver = causal_investigate.solve if "investigation" in binding else causal_search.solve
@@ -304,6 +308,11 @@ def arguments(argv):
     verify.add_argument(
         "--execute", action="store_true", help="also repeat the isolated Python executions"
     )
+    verify.add_argument(
+        "--path-report",
+        action="store_true",
+        help="save a private interactive paths.html in the preview directory, including code and public input values",
+    )
     return parser.parse_args(argv)
 
 
@@ -360,8 +369,17 @@ def run(argv=None):
         binding["iterator"] = causal_iterator.VERSION
     if not live:
         same(binding, recorded["binding"])
+    export = not live and args.path_report
+    capture = [] if export else None
     result, diff, _ = asyncio.run(
-        preview(repo, ticket, binding, recorded=recorded, execute=not live and args.execute)
+        preview(
+            repo,
+            ticket,
+            binding,
+            recorded=recorded,
+            execute=not live and args.execute,
+            capture=capture,
+        )
     )
     if live:
         prior.write(evidence, result)
@@ -405,6 +423,19 @@ def run(argv=None):
         report["recovery_attempted"] = any(r["stage"] == "recover" for r in rows)
     if args.explain:
         report["explanation"] = explain(result)
+    if export:
+        from aetheros.workbench import causal_local_view
+        from scripts.aetheros_causal_report import render
+
+        local = causal_local_view.build(
+            repo, ticket, result, capture, explain(result), execute=args.execute
+        )
+        body = render(dict(local=local)).encode()
+        # Never overwrite an existing file, including a link outside the preview.
+        path = out / "paths.html"
+        with open(path, "xb", opener=lambda p, flags: os.open(p, flags, 0o600)) as stream:
+            stream.write(body)
+        report["path_report"] = dict(filename=path.name, sha256=digest(body))
     return report
 
 

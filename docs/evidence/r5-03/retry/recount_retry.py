@@ -1,4 +1,4 @@
-"""R5-03.2 and R5-03.4 independent counts. Python standard library only, no model or patch execution.
+"""R5-03.2, R5-03.4 and R5-03.5.2 independent counts. Python standard library only, no model or patch execution.
 
 Use the sibling R5-03.1 audit to validate the fixed population, archived
 locations and withheld labels. For the independent set, verify the fresh
@@ -17,6 +17,7 @@ SPEC.loader.exec_module(base)
 read, check, digest = base.read, base.check, base.digest
 MODES = ("rules", "ordered", "guided")
 SEARCH = ("rules", "guided", "adaptive")
+EXTEND = {"rules_plus": "rules", "adaptive_plus": "adaptive"}
 USAGE = ("requests", "tokens", "completion", "model_ms")
 KEYS = (
     *USAGE,
@@ -224,6 +225,134 @@ def inspect(entry, ticket, policy, modes=MODES):
     return groups, physical
 
 
+def _probe(probe, call, ticket):
+    """Check a temporary experiment against its own observed output, without edit credit."""
+    obs = call["observed"]
+    done = base.complete(obs, len(ticket["inputs"]))
+    check(
+        (probe["force"] is None or type(probe["force"]) is bool)
+        and probe["status"] == ("measured" if done else "inconclusive"),
+        "diagnostic receipt",
+    )
+    if done:
+        values = [r["value"] for r in obs]
+        bad = _failed(values, ticket["expected"])
+        before = _failed(ticket["actual"], ticket["expected"])
+        errors = [
+            i for i in sorted(bad) if values[i][0] == "error" and values[i] != ticket["actual"][i]
+        ]
+        check(
+            probe["outcomes"] == digest(values)
+            and probe["failed"] == sorted(bad)
+            and probe["exceptions"] == errors
+            and probe["regressed"] == sorted(bad - before)
+            and probe["repaired"] == sorted(before - bad),
+            "diagnostic effects",
+        )
+    return done
+
+
+def _additional(mode, prefix, extra, stats, ticket, policy, sessions, seen, hit):
+    """Rebuild one extension from its checked prefix and separate execution ledger."""
+    check(extra["prefix"] == digest(prefix), "changed prefix")
+    m = stats.copy()
+    prior = prefix["attempts"]
+    info, row, session, calls = (extra[k] for k in ("diagnosis", "row", "session", "calls"))
+    check((info is not None) == bool(hit and not prefix["program"]), "eligibility")
+    probes = info["probes"] if info else []
+    selected = bool(row and row["selected"])
+    check(len(probes) <= 2 and len(calls) == len(probes) + int(selected), "intervention ledger")
+    m.update(probes=len(probes), extra_edits=int(row is not None))
+    for i, probe in enumerate(probes):
+        if not _probe(probe, calls[i], ticket):
+            check(i + 1 == len(probes) and not row, "continued after inconclusive probe")
+    charge = {}
+    turn = row and row["turn"]
+    if turn:
+        check(
+            mode == "adaptive_plus"
+            and session
+            and session["session_sha256"] not in sessions
+            and session["version"] == policy["runtime"]
+            and session["arm"] == policy["model"]["arm"]
+            and session["exited"] is True
+            and session["removed"] is True,
+            "additional model session",
+        )
+        sessions.add(session["session_sha256"])
+        tokens, generated, ms = base.check_turn(turn, policy, seen)
+        charge = dict(requests=1, tokens=tokens, completion=generated, model_ms=ms)
+        m.update(charge)
+    else:
+        check(session is None, "unaccounted session")
+    passed = False
+    if row is not None:
+        check(
+            info
+            and all(r["status"] in ("failed", "rejected") for r in prior)
+            and row["stage"] == "recover"
+            and row["route"] is None
+            and row["diagnostic"] == digest(info)
+            and row["origin"] == ("written" if turn else "rule"),
+            "recovery attribution",
+        )
+        m["edits"] += 1
+        m[row["origin"]] += 1
+        if selected:
+            check(
+                row["patch"]
+                and row["syntax"]
+                and all(row["syntax"] != r.get("syntax") for r in prior + probes),
+                "reused patch or intervention",
+            )
+            effect = _effect(row, calls[-1], ticket, _failed(ticket["actual"], ticket["expected"]))
+            if effect:
+                m["executions"] += 1
+                m["written_runs"] += int(bool(turn))
+                m["coverage"] = 1
+                passed = effect == "all"
+                m["public"] = int(passed)
+                m["corrected_public"] = int(passed and any(r["status"] == "failed" for r in prior))
+        else:
+            check(
+                turn
+                and row["status"] == "rejected"
+                and row["executed"] is False
+                and not any(k in row for k in ("patch", "observed", "feedback", "syntax")),
+                "invalid recovery rejection",
+            )
+    check(bool(extra["program"]) == bool(extra["modules"]) == passed, "additional submission")
+    return (
+        dict(
+            attempts=prior + ([row] if row else []),
+            program=extra["program"] or prefix["program"],
+            modules=extra["modules"] or prefix["modules"],
+        ),
+        m,
+        charge,
+    )
+
+
+def _expanded(item, arms, ticket, policy, sessions, hit, target):
+    check(list(item["extra"]) == list(EXTEND), "missing continuation")
+    receipts = {r["receipt"] for r in item["ledger"]}
+    merged = item["arms"].copy()
+    delta = Counter()
+    for name, prefix in EXTEND.items():
+        extra = item["extra"][name]
+        case = target["arms"][name]
+        merged[name], arms[name], charge = _additional(
+            name, merged[prefix], extra, arms[prefix], ticket, policy, sessions, receipts, hit
+        )
+        check(
+            case["probes"] == arms[name]["probes"]
+            and case["recovery"] == (extra["row"] and extra["row"]["status"]),
+            "additional attempts",
+        )
+        delta.update(charge)
+    return dict(item, arms=merged), delta
+
+
 def _holdout(folder, policy, scope="holdout"):
     path = folder.parent / scope
     declared, plan, data, answer = (
@@ -232,21 +361,37 @@ def _holdout(folder, policy, scope="holdout"):
     earlier = folder.parent / "holdout"
     identity = read(earlier / "policy.json")
     exclusions = dict(identity["exclusions"])
-    if scope == "search":
+    if scope == "transfer":
+        second = folder.parent / "search"
+        check(
+            declared["inherited"] == digest(read(second / "policy.json"))
+            and declared["exclude"] == digest(read(second / "public.json"))
+            and declared["version"] == "R5-03.5.2"
+            and declared["size"] == identity["size"]
+            and declared["extra_edits"] == declared["extra_requests"] == 1
+            and declared["diagnostic_probes"] == 2
+            and declared["retries"] == 0
+            and declared["arms"] == [*SEARCH, *EXTEND]
+            and declared["shared_prefix"] == EXTEND,
+            "transfer policy",
+        )
+        exclusions["search"] = declared["exclude"]
+    if scope in ("search", "transfer"):
+        strategy = read(folder.parent / "search" / "policy.json")
         previous = read(earlier / "public.json")
         check(
-            declared["inherited"] == digest(identity)
-            and declared["exclude"] == digest(previous)
-            and declared["model"] == policy["model"]["pin"]
-            and declared["edits"] == policy["edits"]
-            and declared["retries"] == 0
-            and declared["per_repo"] == identity["per_repo"]
-            and declared["size"] == identity["size"]
-            and declared["arms"] == list(SEARCH)
-            and declared["version"] == "R5-03.4",
+            strategy["inherited"] == digest(identity)
+            and strategy["exclude"] == digest(previous)
+            and strategy["model"] == policy["model"]["pin"]
+            and strategy["edits"] == policy["edits"]
+            and strategy["retries"] == 0
+            and strategy["per_repo"] == identity["per_repo"]
+            and strategy["size"] == identity["size"]
+            and strategy["arms"] == list(SEARCH)
+            and strategy["version"] == "R5-03.4",
             "search policy",
         )
-        exclusions["first"] = declared["exclude"]
+        exclusions["holdout"] = strategy["exclude"]
     check(
         digest(policy) == identity["inherited"]
         and digest(read(folder.parent / "policy.json")) == policy["inherited"]
@@ -263,8 +408,8 @@ def _holdout(folder, policy, scope="holdout"):
     check(len(repos) >= 3 and max(repos.values()) <= identity["per_repo"] == 4, "source balance")
     for old, receipt in exclusions.items():
         prior = read(
-            earlier / "public.json"
-            if old == "first"
+            folder.parent / old / "public.json"
+            if old in ("holdout", "search")
             else folder.parent.parent / "r5-02" / old / "public.json"
         )
         check(digest(prior) == receipt, "earlier tickets")
@@ -330,7 +475,7 @@ def _position(item, t, target, identity):
 
 
 def _inputs(scope, folder, policy):
-    if scope in ("holdout", "search"):
+    if scope in ("holdout", "search", "transfer"):
         return _holdout(folder, policy, scope)
     base.recount(scope, folder.parent)
     old, n = base.COHORTS[scope]
@@ -356,15 +501,18 @@ def recount(scope, folder=ROOT):
     path, plan, n, data, answer, hits, identity = _inputs(scope, folder, policy)
     batch, report, native = (read(path / (f + ".json")) for f in ("frozen", "report", "native"))
     ids = [f"F{i:02}" for i in range(1, n + 1)]
-    modes = SEARCH if scope == "search" else MODES
+    extended = scope == "transfer"
+    modes = SEARCH if scope in ("search", "transfer") else MODES
     primary = modes[-1]
+    more = Counter(dict.fromkeys(USAGE, 0))
+    projected = {}
     sessions = set()
     check(
         policy["arms"] == list(MODES)
         and scope == report.get("scope", scope if identity else None)
         and digest(plan) == batch["registration"]
         and digest(batch["records"]) == batch["seal"]
-        and digest(batch) == report["batch"] == native["batch"]
+        and digest(batch) == report["batch"]
         and ids
         == plan["tasks"]
         == list(data["tickets"])
@@ -375,7 +523,7 @@ def recount(scope, folder=ROOT):
         == list(native["tasks"]),
         "registration",
     )
-    totals = {name: Counter() for name in modes}
+    totals = {name: Counter() for name in (*modes, *(EXTEND if extended else ()))}
     pairs = {
         name: {"both": [], primary + "_only": [], "other_only": [], "neither": []}
         for name in modes[:-1]
@@ -389,6 +537,8 @@ def recount(scope, folder=ROOT):
         task = answer["tasks"][k]
         target = report["tasks"][k]
         if identity:
+            if extended:
+                target = dict(target, reproduced=item["location"]["choice"] is not None)
             site, hit = _position(item, t, target, identity)
         else:
             hit = hits[k]
@@ -433,12 +583,22 @@ def recount(scope, folder=ROOT):
         )
         arms, used = inspect(item, t, policy, modes)
         physical.update(used)
+        if extended:
+            item, delta = _expanded(item, arms, t, policy, sessions, hit, target)
+            projected[k] = item
+            more.update(delta)
+        check(set(arms) == set(target["arms"]) == set(native["tasks"][k]), "all arms")
         for name, m in arms.items():
             if m["public"]:
                 if k not in submitted:
                     submitted.append(k)
                 if located:
                     values = report["observations"][k][name]
+                    if extended and name in EXTEND and item["arms"][EXTEND[name]]["program"]:
+                        check(
+                            digest(values) == digest(observed[k][EXTEND[name]]),
+                            "changed held inputs",
+                        )
                     observed.setdefault(k, {})[name] = values
                     m["passed"] = int(base.held(values, answer["controls"][k]))
                 m["upstream"] = int(base.upstream(native["results"][k]["groups"], name))
@@ -470,21 +630,31 @@ def recount(scope, folder=ROOT):
                 "individual results",
             )
             totals[name].update(m)
+        if extended:
+            continue
         for name, groups in pairs.items():
             a, b = arms[primary]["passed"], arms[name]["passed"]
             groups[
                 "both" if a and b else primary + "_only" if a else "other_only" if b else "neither"
             ].append(k)
+    if extended:
+        check(
+            physical.pop("reused") == 0 and digest(more) == digest(report["additional"]),
+            "extra usage",
+        )
+        physical.update(more)
     check(
-        submitted == list(native["results"])
+        native["batch"] == digest(dict(records=projected) if extended else batch)
+        and submitted == list(native["results"])
         and digest(physical) == digest(report["physical"])
-        and digest(pairs) == digest(report["paired"])
+        and (extended or digest(pairs) == digest(report["paired"]))
         and digest(observed) == digest(report["observations"]),
         "paired totals",
     )
     for name, m in totals.items():
         published = report["totals"][name]
-        for f in KEYS:
+        columns = (*KEYS, "extra_edits", "probes") if name in EXTEND else KEYS
+        for f in columns:
             check(type(published[f]) is int and published[f] == m[f], f)
         origins = {v: m[v + "_passes"] for v in ("written", "selected", "rule")}
         check(
@@ -503,7 +673,7 @@ def recount(scope, folder=ROOT):
 
 
 if __name__ == "__main__":
-    for scope in (*base.COHORTS, "holdout", "search"):
+    for scope in (*base.COHORTS, "holdout", "search", "transfer"):
         totals, actual = recount(scope)
         print(scope, "local usage", dict(actual))
         for name, m in totals.items():
