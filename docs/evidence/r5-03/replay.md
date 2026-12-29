@@ -13,6 +13,8 @@ python -ISB scripts/aetheros_causal_retry.py verify
 python -ISB scripts/aetheros_causal_holdout.py verify
 python -ISB scripts/aetheros_causal_search.py verify
 python -ISB scripts/aetheros_causal_transfer.py verify
+python -ISB scripts/aetheros_causal_refine.py verify
+python -ISB scripts/aetheros_causal_integrate.py
 python -ISB scripts/aetheros_causal_diagnostics.py
 python -ISB scripts/aetheros_causal_regressions.py
 python -ISB scripts/aetheros_causal_delivery.py
@@ -89,9 +91,18 @@ python -ISB scripts/aetheros_causal_smoke.py --execute
 
 [表达式开发试验](search/pilot/README.md)保留了当时的八份作答和额外反例。[两个真实项目演练](workbench/modules/README.md)与[公开补丁预览](search/preview/README.md)记录的是已知题复核，分别说明了如何从父版重跑。独立组 B 的执行复核见下节。
 
-### 复核交互页面中的四道真实题
+### 复核揭晓后的追加修复
 
-运行 `python -ISB scripts/aetheros_causal_exhibits.py --roots "${roots[@]}" --execute`，从历史提交恢复代码片段，重建早期模型请求和额外规则，逐一重跑四十条公开执行轨迹。只重放已有模型回复。程序检查观察值、行事件和已记录的异常帧。
+[十题复核](transfer/review/README.md)单独读取 C 组的封存作答。以下命令重建相同的模型提示、回复、追加候选、测试文件和模块。加上 `--execute` 后，第一条会重新执行新增的候选、原保留输入和相应的上游变更测试，第二条重新执行 24 个包级检查环境。两者均不发起推理。写入用的 `record`、`grade` 和 `--record` 仅用于最初的归档。
+
+```bash
+python -ISB scripts/aetheros_causal_refine.py replay --roots "${roots[@]}"
+python -ISB scripts/aetheros_causal_integrate.py --roots "${roots[@]}"
+```
+
+### 复核交互页面中的七道真实题
+
+运行 `python -ISB scripts/aetheros_causal_exhibits.py --roots "${roots[@]}" --execute`，从历史提交恢复代码片段，重建早期模型请求和额外规则，逐一重跑 B 组的 40 条和 C 组的 28 条公开执行轨迹。只重放已有模型回复。程序检查观察值、行事件和已记录的异常帧。
 
 需要另外两份多轮回放时，指定一个尚不存在的输出目录。命令会从已揭晓的 packaging 与 boltons 任务恢复公开问题单、父版本、编辑、诊断和差异，核对后各生成一个独立页面。默认使用已有记录，加上 `--execute` 会重新执行公开样例。两种方式都不重新推理。
 
