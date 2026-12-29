@@ -33,6 +33,7 @@ def _events():
         error="regression",
         executed=True,
         relationship="same",
+        observed=[{"value": "private-input"}] * 3,
         feedback=dict(repaired=[1], regressed=[2], failed=[2], counterexample="private-input"),
     )
     last = dict(
@@ -40,6 +41,7 @@ def _events():
         status="public_pass",
         error=None,
         executed=True,
+        observed=[{"value": "private-next"}] * 3,
         feedback=dict(repaired=[1], regressed=[], failed=[]),
         turn={"response": "model-private"},
     )
@@ -108,10 +110,39 @@ def sample():
         patch.object(report.study, "read", return_value=measured),
         patch.object(report, "ALIGNMENT", report.study.fingerprint(measured)),
     ):
-        return report.dashboard()
+        return report.dashboard(include_retry=False)
 
 
 class Projection(TestCase):
+    def test_only_emit_verdicts_by_public_index_against_the_parent(self):
+        plan, first, _, last = _events()
+        self.assertNotIn("witnesses", report._event(plan))
+        self.assertEqual(report._event(first)["witnesses"], ["stable", "fixed", "broken"])
+        self.assertEqual(report._event(last)["witnesses"], ["stable", "fixed", "stable"])
+        first["feedback"].update(failed=[1], repaired=[], regressed=[])
+        self.assertEqual(report._event(first)["witnesses"], ["stable", "still", "stable"])
+        self.assertNotIn("private", json.dumps(report._event(first)))
+
+    def test_ambiguous_incomplete_and_out_of_range_verdicts_are_rejected(self):
+        for invalid in [
+            dict(repaired=[True]),
+            dict(repaired=[1, 1]),
+            dict(regressed=[0]),
+            dict(failed=[1, 2]),
+            dict(failed=[2, 3]),
+            dict(failed=[-1, 2]),
+        ]:
+            row = _events()[1]
+            row["feedback"].update(invalid)
+            with self.assertRaises(ValueError):
+                report._event(row)
+
+    def test_different_parent_masks_are_not_comparable(self):
+        rows = _events()
+        rows[-1]["feedback"]["repaired"] = [0]
+        with self.assertRaises(ValueError):
+            report._case(dict(status="passed"), rows, "passed")
+
     def test_fallback_retry_movement_and_two_populations_with_matching_ids(self):
         data = sample()
         self.assertNotIn("private", json.dumps(data))
@@ -121,6 +152,27 @@ class Projection(TestCase):
         self.assertEqual((m["retries"], m["corrected_public"], m["corrected_hidden"]), (2, 2, 1))
         self.assertEqual((m["upstream"], m["both_checks"]), (1, 1))
         self.assertEqual(report.totals(data["groups"], "direct")["moved"], 0)
+
+    def test_teaching_examples_have_consistent_paths_and_are_separate_from_evaluation(self):
+        data = sample()
+        self.assertEqual(len(data["examples"]), 6)
+        self.assertEqual(report.totals(data["groups"], "causal")["tasks"], 2)
+        for example in data["examples"]:
+            available = {
+                f"{tag}:{line}"
+                for tag, text in example["sources"].items()
+                for line in range(1, len(text.splitlines()) + 1)
+            }
+            self.assertTrue(set(example["detail"]) <= available)
+            self.assertTrue(example["rows"][0]["failed"])
+            for row in example["rows"]:
+                self.assertTrue(set(row["path"]) <= example["detail"].keys())
+                self.assertEqual(len(row["path"]), len(row["edges"]))
+        start = data["examples"][0]
+        terminal = start["detail"][start["start"]]
+        self.assertTrue(terminal["origin"])
+        self.assertEqual(terminal["exceptions"], ["ZeroDivisionError"])
+        self.assertEqual(terminal["sources"], ["A:5"])
 
     def test_rejection_is_not_a_failed_execution(self):
         bad = dict(stage="edit", executed=False, error="unknown_name", status="rejected")
@@ -230,7 +282,15 @@ class Panel(views.StopViews):
         self.assertIn("上游测试通过", main.inner_text())
         self.assertIn("期望类型矛盾", main.inner_text())
         self.assertIn("上游改动原位置 A:2", main.inner_text())
+        verdicts = page.locator(".cr-trace").first.locator(".cr-witnesses")
+        self.assertEqual(verdicts.count(), 2)
+        self.assertIn("3 新增失败", verdicts.first.inner_text())
+        self.assertIn("3 保持通过", verdicts.last.inner_text())
+        self.assertIn("2 已修好", verdicts.first.inner_text())
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+        page.get_by_label("筛选任务").select_option("broken")
+        self.assertEqual(page.locator(".cr-row").count(), 2)
+        page.get_by_label("筛选任务").select_option("recovered")
         page.get_by_label("任务范围").select_option("extension")
         self.assertEqual(page.locator(".cr-row").count(), 0)
         self.assertIn("净变化 -1 题", main.inner_text())
@@ -254,5 +314,30 @@ class Panel(views.StopViews):
             page.goto(path.as_uri())
             self.assertFalse(page.evaluate("Boolean(window.injected)"))
             self.assertEqual(page.locator(".cr-row").count(), 2)
+            page.locator(".cr-demo summary").click()
+            walk = page.locator(".cr-demo")
+            self.assertIn("ZeroDivisionError", walk.inner_text())
+            self.assertEqual(walk.locator(".cr-here span").inner_text(), "A:9")
+            self.assertTrue(walk.get_by_role("button", name="下一步").is_disabled())
+            walk.get_by_role("button", name="上一步").click()
+            self.assertEqual(walk.locator(".cr-here span").inner_text(), "A:5")
+            walk.get_by_role("button", name="下一步").click()
+            self.assertIn("失败路径的定义", walk.inner_text())
+            for key, line in (
+                ("match", "A:3"),
+                ("loop", "A:7"),
+                ("generator", "A:6"),
+                ("helper", "B:2"),
+                ("recursion", "A:4"),
+            ):
+                walk.get_by_label("选择场景").select_option(key)
+                self.assertEqual(walk.locator(".cr-here span").inner_text(), line)
+                self.assertTrue(walk.locator(".cr-bad").count())
+                walk.get_by_label("选择输入").select_option("1")
+                self.assertEqual(walk.locator(".cr-bad").count(), 0)
+                self.assertNotIn("undefined", walk.inner_text())
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+            self.assertIn("递归省略", walk.inner_text())
+            self.assertIn("keep", walk.inner_text())
             self.assertEqual(traffic, [path.as_uri()])
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))

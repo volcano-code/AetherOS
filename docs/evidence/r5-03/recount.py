@@ -136,6 +136,20 @@ def trials(name, arm, ticket, policy, calls, seen):
     return stats
 
 
+def partition(t, ctrl):
+    check(
+        ctrl["public"] == list(range(4))
+        and ctrl["hidden"] == list(range(4, len(ctrl["rows"])))
+        and len({digest(x) for x in ctrl["rows"]}) == len(ctrl["rows"]) == len(ctrl["after"])
+        and digest(ctrl["rows"][:4]) == digest(t["inputs"])
+        and digest(ctrl["after"][:4]) == digest(t["expected"])
+        and digest(ctrl["before"][:4]) == digest(t["actual"])
+        and digest(ctrl["mutated"][:4]) == digest(t["expected"])
+        and digest(ctrl["mutated"][4:]) != digest(ctrl["after"][4:]),
+        "public/holdout separation",
+    )
+
+
 def held(values, ctrl):
     wanted = [ctrl["after"][i] for i in ctrl["hidden"]]
     check(wanted and type(values) is list and len(wanted) == len(values), "incomplete holdout")
@@ -264,17 +278,7 @@ def recount(scope, folder=ROOT):
             and site["symbol"].split(".")[-1] == task["symbol"]
         )
         check(row["located"] is located, "location")
-        check(
-            ctrl["public"] == list(range(4))
-            and ctrl["hidden"] == list(range(4, len(ctrl["rows"])))
-            and len({digest(x) for x in ctrl["rows"]}) == len(ctrl["rows"]) == len(ctrl["after"])
-            and digest(ctrl["rows"][:4]) == digest(t["inputs"])
-            and digest(ctrl["after"][:4]) == digest(t["expected"])
-            and digest(ctrl["before"][:4]) == digest(t["actual"])
-            and digest(ctrl["mutated"][:4]) == digest(t["expected"])
-            and digest(ctrl["mutated"][4:]) != digest(ctrl["after"][4:]),
-            "public/holdout separation",
-        )
+        partition(t, ctrl)
         check(
             list(entry["arms"]) == plan["order"][k] == list(ARMS)[:: (-1 if i % 2 else 1)],
             "paired order",

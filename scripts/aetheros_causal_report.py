@@ -47,7 +47,7 @@ def render(data):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {checksum(css)}; script-src {checksum(js)}; base-uri 'none'; form-action 'none'">
-<title>AetherOS · R5-03 根因诊断回归评测</title>
+<title>AetherOS · R5-03 自主修复评测</title>
 <style>{css}</style>
 </head>
 <body><main><p>请在启用 JavaScript 的本地浏览器中打开。也可以直接阅读同目录下的 cases.md。</p></main>
@@ -155,12 +155,20 @@ def cases(data):
 
 def build(folder, *, check):
     data = report.dashboard()
-    for filename, content in (("report.html", render(data)), ("cases.md", cases(data))):
+    outputs = {"report.html": render(data), "cases.md": cases(data)}
+    if data.get("retry"):
+        from aetheros.history import causal_retry_report
+
+        outputs["retry/cases.md"] = causal_retry_report.markdown(data)
+        if data.get("holdout"):
+            outputs["holdout/cases.md"] = causal_retry_report.markdown(data, independent=True)
+    for filename, content in outputs.items():
         dest = folder / filename
         encoded = content.encode()
         if check:
             require(dest.read_bytes() == encoded, f"stale report {filename}")
         else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(encoded)
         print(filename, sha256(encoded).hexdigest())
 

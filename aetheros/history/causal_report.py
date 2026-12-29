@@ -7,6 +7,7 @@ Never serialize prompts, patches, observations or free-text model fields to the 
 from collections import Counter
 import re
 
+from aetheros.workbench.causal_outcomes import witnesses
 from . import causal_native as native, causal_score as score, causal_study as study
 from .admission import require
 from .fourteen_score import same
@@ -25,6 +26,8 @@ LABELS = {
     "hidden_failed": "仅公开通过",
     "no_location": "未定位",
     "wrong_location": "定位有误",
+    "no_option": "无适用规则",
+    "no_anchor": "无可编辑语句",
     "inconclusive": "执行不完整",
     "rejected": "校验拒绝",
     "failed": "公开未通过",
@@ -60,6 +63,18 @@ REASONS = {
     "syntax_error": "语法错误",
     "compile_error": "无法编译",
     "protected_effect": "影响受保护操作",
+    "unchanged": "语法树未改变",
+    "ineffective": "有效逻辑未改变",
+    "invalid_header": "分支或循环头格式无效",
+    "unbound_local": "局部变量可能尚未赋值",
+    "preserve_suite": "未保留原语句块",
+    "lost_default_provider": "移除了原有默认值来源",
+    "loop_boundary": "可能扩大循环的执行范围",
+    "new_call": "新增了未允许的调用",
+    "shadowed_name": "遮蔽原有名称",
+    "signature_mismatch": "实参与函数签名不匹配",
+    "call_arity": "函数参数数量不符",
+    "duplicate_keyword": "关键字参数重复",
 }
 NATIVE = {
     "passed": "通过",
@@ -74,6 +89,11 @@ NATIVE = {
     "dependency_missing": "缺少依赖",
     "no_tests": "无测试",
     "timed_out": "超时",
+    "invalid_receipt": "回执未通过核对",
+    "missing_data": "缺少测试数据",
+    "setup_error": "准备测试时出错",
+    "output_limit": "超出输出上限",
+    "runner_failed": "测试未正常结束",
 }
 
 
@@ -95,6 +115,7 @@ def _event(row):
     elif row["executed"]:
         facts = row["feedback"]
         result.update(
+            witnesses=witnesses(row),
             fixed=len(facts["repaired"]),
             broken=len(facts["regressed"]),
             remaining=len(facts["failed"]),
@@ -110,10 +131,20 @@ def _case(summary, rows, upstream):
     events = [_event(row) for row in rows]
     plans = [r for r in events if r["stage"] in score.DIAGNOSTICS]
     edits = [r for r in events if r["stage"] not in score.DIAGNOSTICS]
+    parent_masks = {
+        tuple(v in ("fixed", "still") for v in edit["witnesses"])
+        for edit in edits
+        if "witnesses" in edit
+    }
+    require(len(parent_masks) <= 1, "public examples changed between edits")
     require(summary["status"] in LABELS, "unexpected verdict")
     retry = any(r["status"] == "failed" for r in edits[:-1])
     last = next((r for r in reversed(edits) if r["status"] == "failed"), None)
-    if summary["status"] in ("no_location", "wrong_location"):
+    if summary["status"] == "no_option":
+        note = "原位置没有通过静态检查的适用变换。"
+    elif summary["status"] == "no_anchor":
+        note = "复现位置缺少可编辑语句，检查控制流和语句边界。"
+    elif summary["status"] in ("no_location", "wrong_location"):
         note = "复核入口和原有定位。"
     elif summary["status"] == "inconclusive":
         note = "执行记录不完整，不能判定补丁效果。"
@@ -221,7 +252,9 @@ def collect():
     return {scope: _read(scope, *item) for scope, item in verified.items()}
 
 
-def dashboard():
+def dashboard(*, include_retry=True):
+    from . import causal_retry_report as retry, causal_walkthrough
+
     groups = collect()
     analysis = study.read(study.EV / "alignment.json")
     same(study.fingerprint(analysis), ALIGNMENT)
@@ -239,7 +272,12 @@ def dashboard():
             multi_match=counts["multiple"].get("first", 0),
         )
     return dict(
+        examples=causal_walkthrough.examples(),
         groups=groups,
+        retry=retry.collect(groups) if include_retry else None,
+        holdout=retry.independent() if include_retry else None,
+        actions=retry.ACTIONS,
+        stops=retry.STOPS,
         labels=LABELS,
         faults=FAULTS,
         reasons=REASONS,
