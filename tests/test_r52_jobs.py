@@ -121,6 +121,72 @@ class Reliable(unittest.TestCase):
         for name in ("private", "failed_indices", "failures", "nodes"):
             self.assertNotIn(name, json.dumps(independent))
 
+    def test_scoped_prompt_is_opt_in_bound_and_survives_review(self):
+        self.attach()
+        body = dict(self.body(), action="scoped")
+        compact = alternatives("+")
+        del compact["guard"]
+        with prior.prior.offline([None, compact]) as prompts:
+            self.send(body)
+            review = self.wait("review")
+        self.assertNotIn("Locals before A:2", prompts[0]["context"])
+        self.assertIn("Locals before A:2", prompts[1]["context"])
+        status = self.send()["jobs"][0]
+        self.assertTrue(status["scoped"])
+        self.assertEqual(status["attempts"][0]["summary"]["decision"]["scope_hints"], [False, True])
+        self.restart()
+        job = self.service.history()[0][body["id"]]
+        self.assertTrue(self.service._candidate(job))
+        for flag in ("scoped", "atomic", "reliable"):
+            changed = dict(job)
+            del changed[flag]
+            with self.assertRaises(ApprovalError):
+                self.service._candidate(changed)
+        self.operate(review, "test", "passed")
+        self.operate(review, "accept", "verified")
+        doc = self.send(dict(review, action="bundle"))
+        self.assertEqual(
+            doc["package"]["proposal"]["policy"], self.send()["scoped_policy"]["version"]
+        )
+        self.assertNotIn("Locals before", json.dumps(doc))
+
+    def test_scoped_revision_binds_a_new_planner_and_requires_both_approvals(self):
+        self.attach()
+        first = alternatives("+")
+        first["fix"]["python"] += " if extra > 0 else current"
+        with prior.prior.offline([first]):
+            self.send(dict(self.body(), action="scoped"))
+            old = self.wait("review")
+        self.operate(old, "test", "failed", [0])
+        self.restart()
+        with prior.prior.offline([alternatives("+")]) as prompts:
+            self.send(dict(old, action="revise", proposal=uuid4().hex))
+            new = self.wait("review")
+        self.assertEqual([q["stage"] for q in prompts], ["correct"])
+        job = self.service.history()[0][new["id"]]
+        decision = job["attempts"][-1]["summary"]["decision"]
+        self.assertTrue(job["scoped"])
+        self.assertEqual(decision["request_planner"], self.send()["scoped_policy"]["version"])
+        changed = deepcopy(job)
+        changed["attempts"][-1]["summary"]["decision"]["scope_hints"] = [True]
+        with self.assertRaises(ApprovalError):
+            self.service._candidate(changed)
+        self.send(dict(old, action="test"), status=409)
+        self.send(dict(new, action="accept"), status=409)
+        self.operate(new, "test", "passed")
+        self.send(dict(new, action="bundle"), status=409)
+        self.operate(new, "accept", "verified")
+
+    def test_scoped_opt_in_cannot_follow_an_old_binding(self):
+        self.attach()
+        body = self.body()
+        with prior.prior.offline([alternatives("+")]):
+            self.send(body)
+            self.wait("review")
+        job = self.service.history()[0][body["id"]]
+        with self.assertRaises(ApprovalError):
+            self.service._candidate(dict(job, scoped=True))
+
     def test_empty_witnesses_static_only_and_revision_preserves_policy(self):
         self.attach()
         with prior.prior.offline([prior.DIAG, alternatives("*")]):

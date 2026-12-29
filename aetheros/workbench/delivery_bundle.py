@@ -50,7 +50,7 @@ def export(contract, job, modules):
     origin = decision["origin"]
     control = job.get("native_feedback", {})
     proposal = dict(
-        policy=decision["policy"],
+        policy=decision.get("request_planner", decision["policy"]),
         origin=origin,
         round=job["round"],
         parent=job.get("parent"),

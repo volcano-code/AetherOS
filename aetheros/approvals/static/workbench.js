@@ -314,6 +314,7 @@
         return view.render(root, data, {el, fold, diff, errorMessage,
           request: body => api("projects", body), benchmark: () => api("projects/benchmark"),
           editing: () => api("projects/editing"),
+          confirmation: () => api("projects/confirmation"),
           evidence: async () => {
             const [report, component] = await Promise.all([api("projects/evidence"), import("/evidence.js")]);
             return target => component.mountEvidence(target, report, "blind");

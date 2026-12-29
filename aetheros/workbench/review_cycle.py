@@ -134,6 +134,8 @@ def revise(registry, jobs, body, candidate, models, contract=None):
             child["atomic"] = True
             if job.get("reliable"):
                 child["reliable"] = True
+                if job.get("scoped"):
+                    child["scoped"] = True
     if "contract" in job:
         child["contract"] = job["contract"]
     child.update(

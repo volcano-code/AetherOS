@@ -21,13 +21,13 @@ def inputs(_, item):
     return repo, autopilot.Ticket(**{k: v for k, v in item.items() if k not in ("repo", "parent")})
 
 
-def fixtures():
+def fixtures(count=10):
     rows = [[4, 1], [4, 2], [5, 3], [5, 0], [6, 0], [8, 9], [8, 10], [8, 2], [5, 5]]
     before = [["value", x - y] for x, y in rows]
     after = [["value", x + y] for x, y in rows]
     answer = dict(base=s.BASELINE, sources={}, native={}, tasks={}, controls={})
     data = dict(scope="blind", tickets={})
-    for i in range(1, 11):
+    for i in range(1, count + 1):
         key = f"F{i:02}"
         repo = ["one", "two", "three"][i % 3]
         symbol = "plus" + chr(96 + i) * 4

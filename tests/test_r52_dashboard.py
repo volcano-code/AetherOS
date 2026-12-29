@@ -4,7 +4,7 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
-from aetheros.history import reliable_native as native
+from aetheros.history import reliable_native as native, reliable_confirmation as trial
 import test_21_views as views
 import test_local_projects as projects
 
@@ -43,9 +43,31 @@ def preview():
     return native.dashboard(report, upstream)
 
 
+def extra():
+    value = preview()
+    value["summary"]["scoped"] = value["summary"].pop("baseline")
+    first = value["rows"][0]["arms"]
+    first["scoped"] = first.pop("baseline")
+    value["adapted_requests"] = 2
+    return value
+
+
 class NewEvidence(TestCase):
     setUp = projects.LocalProjects.setUp
     send = projects.LocalProjects.send
+
+    def test_confirmation_is_a_separate_authenticated_read_only_resource(self):
+        result = extra()
+        with patch.object(trial, "collect", return_value=result) as read:
+            self.send(token="bad", suffix="/confirmation", status=401)
+            self.send({}, suffix="/confirmation", status=405)
+            read.assert_not_called()
+            self.assertEqual(self.send(suffix="/confirmation"), result)
+            read.side_effect = ValueError("private path")
+            self.assertEqual(
+                self.send(suffix="/confirmation", status=503),
+                {"error": {"code": "evidence_unavailable"}},
+            )
 
     def test_guard_read_only_recount_and_no_private_transcripts(self):
         result = preview()
@@ -72,9 +94,14 @@ class NewEvidence(TestCase):
 class Dashboard(views.StopViews):
     def test_stop_states_evidence_and_explicit_native_approval(self):
         view = views.FIXTURE.replace(
-            "const job=", "data.reliable_policy=policy; const job="
+            "const job=", "data.scoped_policy=policy;data.reliable_policy=policy; const job="
         ).replace(
-            "{el,benchmark,", "{el,benchmark,editing:async()=>(" + json.dumps(preview()) + "),"
+            "{el,benchmark,",
+            "{el,benchmark,editing:async()=>("
+            + json.dumps(preview())
+            + "),confirmation:async()=>("
+            + json.dumps(extra())
+            + "),",
         )
         with patch.object(views, "FIXTURE", view):
             super().test_stop_states_evidence_and_explicit_native_approval()
@@ -97,5 +124,23 @@ class Dashboard(views.StopViews):
             self.assertEqual(main.locator("summary:visible").count(), shown)
             self.assertIn(f"显示 {shown}/1 题", main.inner_text())
             self.assertIn("50.00%", main.inner_text())
+        batches = page.get_by_label("选择评测批次")
+        batches.select_option("extra")
+        page.get_by_text("R5-02 · 补充盲测", exact=True).wait_for()
+        headers = main.locator(".project-score strong")
+        self.assertEqual(
+            headers.all_text_contents(), ["R5-02.1 · 编辑执行率", "R5-02.2 · 编辑执行率"]
+        )
+        self.assertIn("按需调整了 2 次请求", main.inner_text())
+        for key, shown in (("new", 0), ("lost", 1), ("failed", 1)):
+            mode.select_option(key)
+            self.assertEqual(main.locator("summary:visible").count(), shown)
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+        batches.select_option("primary")
+        page.get_by_text("R5-02 · 新缺陷盲测", exact=True).wait_for()
+        self.assertEqual(
+            headers.all_text_contents(), ["R5-01 · 编辑执行率", "R5-02.1 · 编辑执行率"]
+        )
+        self.assertEqual(mode.input_value(), "all")
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
         self.assertEqual(page.evaluate("posts.length"), 0)

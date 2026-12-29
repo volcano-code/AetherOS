@@ -65,7 +65,7 @@ def modules(repo, location, name, arm):
         changes = study.atomic_agent.normalize(sources, json.loads(raw)["edits"])
         code, files, diff = study.atomic_edit.render(repo, sites, changes)
     else:
-        require(name == "reliable", "unknown arm")
+        require(name in ("reliable", "scoped"), "unknown arm")
         fenced = reliable_edit.FENCE.fullmatch(raw)
         answers = json.loads(fenced[2] if fenced else raw)
         result = reliable_edit.build(repo, sites, sources, answers[row["selected"]])
@@ -140,7 +140,7 @@ def suites(root, task, entry):
     return dict(problem=None, groups=groups)
 
 
-def recount(batch, results):
+def recount(batch, results, *, arms=tuple(study.ARMS)):
     claimed = {
         key: [name for name, r in entry["arms"].items() if r["program"]]
         for key, entry in batch["records"].items()
@@ -148,7 +148,8 @@ def recount(batch, results):
     same(list(results), [k for k, names in claimed.items() if names])
     tasks = {}
     for key, names in claimed.items():
-        out = {arm: "no_submission" for arm in study.ARMS}
+        require(set(names) <= set(arms), "unexpected submitted arm")
+        out = {arm: "no_submission" for arm in arms}
         if names:
             groups = results[key]["groups"]
             problem = results[key]["problem"]
@@ -196,7 +197,7 @@ def recount(batch, results):
                 passed=sum(t[name] == "passed" for t in tasks.values()),
                 tasks=len(tasks),
             )
-            for name in study.ARMS
+            for name in arms
         },
     )
 
@@ -225,10 +226,10 @@ async def run(roots):
     return recount(batch, results)
 
 
-def dashboard(report, native):
+def dashboard(report, native, *, arms=tuple(study.ARMS)):
     """Only the aggregate counters and per-task outcomes needed by the workbench."""
     summary = {}
-    for name in study.ARMS:
+    for name in arms:
         stats = report["totals"][name]
         summary[name] = {
             key: stats[key]
@@ -249,7 +250,7 @@ def dashboard(report, native):
     rows = []
     for key, task in report["tasks"].items():
         details = {}
-        for name in study.ARMS:
+        for name in arms:
             arm = task["arms"][name]
             details[name] = dict(
                 status=arm["status"],

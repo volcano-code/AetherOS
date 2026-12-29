@@ -14,6 +14,7 @@ class ReliableView(base.StopViews):
             data.delivery_policy={...policy,version:"R4-23.6"};
             data.atomic_policy={...policy,version:"R5-01.2"};
             data.reliable_policy={...policy,version:"R5-02.1",executions:3,edits:3,probes:8};
+            data.scoped_policy={...data.reliable_policy,version:"R5-02.2"};
         """
         )
         with patch.object(base, "FIXTURE", views("stage-a1", extra)):
@@ -22,6 +23,9 @@ class ReliableView(base.StopViews):
     def exercise(self, page):
         mode = page.locator("#project-mode")
         self.assertEqual(mode.input_value(), "deliver")
+        mode.select_option("scoped")
+        self.assertIn("变量", page.locator("main").inner_text())
+        self.assertTrue(page.locator("#project-examples").is_visible())
         option = mode.locator('option[value="reliable"]')
         self.assertEqual(option.count(), 1)
         mode.select_option("reliable")

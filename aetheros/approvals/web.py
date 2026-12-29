@@ -286,11 +286,15 @@ class ApprovalWebApp:
                 "owner_id": principal.owner_id, "credential_id": principal.credential_id,
                 "expires_at": principal.expires_at.isoformat(),
             }
-        elif self.workflows is not None and path in ("/api/projects/evidence", "/api/projects/editing"):
+        elif self.workflows is not None and path in (
+            "/api/projects/evidence", "/api/projects/editing", "/api/projects/confirmation",
+        ):
             if method != "GET":
                 raise ApprovalError("method_not_allowed", 405)
             if path == "/api/projects/editing":
                 from aetheros.history.reliable_native import collect
+            elif path == "/api/projects/confirmation":
+                from aetheros.history.reliable_confirmation import collect
             else:
                 from aetheros.history.closeout import collect
             try:
