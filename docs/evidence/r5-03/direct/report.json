@@ -1,0 +1,358 @@
+{
+  "seal": "fe1af3e5c791f0faae9c226e18eac091bdc144770c063055bb9e529429b30ac9",
+  "controls": "a84388a1b72ae9218ac2e815edaf016400f6be89d8de8610b833c3135872c988",
+  "receipts": "0789f614c2883b7b2d758be9d7bc6aaa747061a63a615e95ad9e075e7e985877",
+  "tasks": {
+    "F01": {
+      "repo": "pypa/packaging",
+      "symbol": "_normalize_string",
+      "inputs": 12,
+      "arms": {
+        "rules": {
+          "status": "no_candidate",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        },
+        "adaptive": {
+          "status": "passed",
+          "located": true,
+          "submitted": true,
+          "failed": [],
+          "origin": "written",
+          "refinement": null,
+          "recovered": false,
+          "attempted": 1,
+          "executed": 1,
+          "interventions": 0,
+          "written_executed": 1,
+          "requests": 1,
+          "tokens": 407,
+          "elapsed_ms": 21171,
+          "errors": []
+        }
+      }
+    },
+    "F02": {
+      "repo": "mahmoud/boltons",
+      "symbol": "_match_case",
+      "inputs": 12,
+      "arms": {
+        "rules": {
+          "status": "no_candidate",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        },
+        "adaptive": {
+          "status": "no_patch",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 4,
+          "executed": 2,
+          "interventions": 0,
+          "written_executed": 2,
+          "requests": 4,
+          "tokens": 2689,
+          "elapsed_ms": 83960,
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "invalid_header",
+            "constant_guard"
+          ]
+        }
+      }
+    },
+    "F03": {
+      "repo": "pallets/click",
+      "symbol": "_join_param_hints",
+      "inputs": 12,
+      "arms": {
+        "rules": {
+          "status": "no_candidate",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        },
+        "adaptive": {
+          "status": "no_patch",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 4,
+          "executed": 3,
+          "interventions": 0,
+          "written_executed": 3,
+          "requests": 4,
+          "tokens": 2711,
+          "elapsed_ms": 112808,
+          "errors": [
+            "regression",
+            "repeated_output",
+            "ineffective_output",
+            "invalid_text"
+          ]
+        }
+      }
+    },
+    "F04": {
+      "repo": "pypa/packaging",
+      "symbol": "_version_nodot",
+      "inputs": 12,
+      "arms": {
+        "rules": {
+          "status": "not_reproduced",
+          "located": false,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        },
+        "adaptive": {
+          "status": "not_reproduced",
+          "located": false,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        }
+      }
+    },
+    "F05": {
+      "repo": "mahmoud/boltons",
+      "symbol": "format_invocation",
+      "inputs": 12,
+      "arms": {
+        "rules": {
+          "status": "not_reproduced",
+          "located": false,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        },
+        "adaptive": {
+          "status": "not_reproduced",
+          "located": false,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        }
+      }
+    },
+    "F06": {
+      "repo": "pypa/packaging",
+      "symbol": "_mac_binary_formats",
+      "inputs": 11,
+      "arms": {
+        "rules": {
+          "status": "no_candidate",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 0,
+          "executed": 0,
+          "interventions": 0,
+          "written_executed": 0,
+          "requests": 0,
+          "tokens": 0,
+          "elapsed_ms": 0,
+          "errors": []
+        },
+        "adaptive": {
+          "status": "no_patch",
+          "located": true,
+          "submitted": false,
+          "failed": null,
+          "origin": null,
+          "refinement": null,
+          "recovered": false,
+          "attempted": 4,
+          "executed": 2,
+          "interventions": 0,
+          "written_executed": 2,
+          "requests": 4,
+          "tokens": 4098,
+          "elapsed_ms": 131298,
+          "errors": [
+            "ineffective_output",
+            "invalid_text",
+            "duplicate_rejection",
+            "wrong_result"
+          ]
+        }
+      }
+    }
+  },
+  "totals": {
+    "rules": {
+      "tasks": 6,
+      "located": 4,
+      "attempted": 0,
+      "executed": 0,
+      "submitted": 0,
+      "passed": 0,
+      "written": 0,
+      "rule": 0,
+      "recovered": 0,
+      "via_refinement": 0,
+      "interrupted": 0,
+      "measured": {
+        "attempted": 0,
+        "executed": 0,
+        "interventions": 0,
+        "requests": 0,
+        "written_executed": 0,
+        "tokens": 0,
+        "elapsed_ms": 0
+      }
+    },
+    "adaptive": {
+      "tasks": 6,
+      "located": 4,
+      "attempted": 4,
+      "executed": 4,
+      "submitted": 1,
+      "passed": 1,
+      "written": 1,
+      "rule": 0,
+      "recovered": 0,
+      "via_refinement": 0,
+      "interrupted": 0,
+      "measured": {
+        "attempted": 13,
+        "executed": 8,
+        "interventions": 0,
+        "requests": 13,
+        "written_executed": 8,
+        "tokens": 9905,
+        "elapsed_ms": 349237
+      }
+    }
+  },
+  "upstream": {
+    "tasks": {
+      "F01": {
+        "rules": "no_submission",
+        "adaptive": "dependency_missing"
+      },
+      "F02": {
+        "rules": "no_submission",
+        "adaptive": "no_submission"
+      },
+      "F03": {
+        "rules": "no_submission",
+        "adaptive": "no_submission"
+      },
+      "F04": {
+        "rules": "no_submission",
+        "adaptive": "no_submission"
+      },
+      "F05": {
+        "rules": "no_submission",
+        "adaptive": "no_submission"
+      },
+      "F06": {
+        "rules": "no_submission",
+        "adaptive": "no_submission"
+      }
+    },
+    "totals": {
+      "rules": {
+        "submitted": 0,
+        "passed": 0,
+        "tasks": 6
+      },
+      "adaptive": {
+        "submitted": 1,
+        "passed": 0,
+        "tasks": 6
+      }
+    }
+  },
+  "adaptive_only": [
+    "F01"
+  ],
+  "rules_only": []
+}

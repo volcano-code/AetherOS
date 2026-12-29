@@ -15,6 +15,11 @@ python -ISB scripts/aetheros_causal_search.py verify
 python -ISB scripts/aetheros_causal_transfer.py verify
 python -ISB scripts/aetheros_causal_refine.py verify
 python -ISB scripts/aetheros_causal_integrate.py
+python -ISB scripts/aetheros_causal_direct.py check
+python -ISB scripts/aetheros_causal_direct_score.py verify
+python -ISB scripts/aetheros_causal_tag_tests.py
+python -ISB scripts/aetheros_causal_tickets.py --check
+python -ISB docs/evidence/r5-03/direct/recount_direct.py
 python -ISB scripts/aetheros_causal_diagnostics.py
 python -ISB scripts/aetheros_causal_regressions.py
 python -ISB scripts/aetheros_causal_delivery.py
@@ -37,6 +42,7 @@ python -BS -m unittest discover -s tests -p 'test_r53*.py'
 
 - [独立复算](recount.py)不导入 AetherOS，直接检查登记摘要、回复、用量、编辑和诊断顺序、公开轨迹与保留输出。比较包含类型，整数零与布尔假不相等。还会重算新增和失去的通过项，以及上游通过数。它需要旁边的 `r5-02/blind` 与 `r5-02/extension` 中各自的 `public.json`、`controls.json`、`frozen.json` 和 `report.json`。
 - [纠错与独立题复算](retry/recount_retry.py)核对候选选项、预测与实测、纠错归因、调用记录与用量。独立任务还会核对检索问题摘要、探测位置、公开和保留输入划分及答案承诺。`primary` 和 `extension` 为已知题，`holdout`、`search` 和 `transfer` 是分开的独立组。前三组核对共享首稿，后两组按轮换顺序重算三条原始路径。`transfer` 另外核对每个追加步骤的前置条件、探测结果、回执归属和新增执行。临时探测只计诊断开销。
+- [普通问题单 D 的独立复算](direct/recount_direct.py)检查题面字节、两条路径的调用次数、第一次公开通过、原包中失败的输入位置和全部任务的分母。需要保留同级和上级的评测记录。打开[问题单对照页](direct/report.html)可直接查看两条路径的提案与判定，无需启用脚本。
 - [项目计分器](../../../aetheros/history/causal_score.py)还会核对历史策略、源文件摘要、调用与候选选择、停止原因、重复编辑、实际失败和反例，以及两组保留判决。不要在已有发布记录上重跑登记或写入式判分命令。
 - [对齐检查](alignment.md)用已存的原语句位置复算两次诊断和每轮通过数。重新计算上游语句差异需要下方的仓库历史。报告检查会重新生成内存中的逐题 Markdown 和独立 HTML，逐字节核对。浏览器测试另需本地 Playwright、Chromium 和 `AETHEROS_TEST_CHROMIUM` 指向的可执行文件。标准库模式会跳过浏览器测试。
 - 这些检查能发现记录漂移，不能单凭文件证明一次模型推理真实发生。打开[离线评测页](report.html)只需浏览器启用 JavaScript。页面不访问服务，不执行任何候选代码。
@@ -65,6 +71,7 @@ python -ISB scripts/aetheros_causal_retry.py replay --roots "${roots[@]}"
 python -ISB scripts/aetheros_causal_holdout.py replay --roots "${roots[@]}"
 python -ISB scripts/aetheros_causal_search.py replay --roots "${roots[@]}"
 python -ISB scripts/aetheros_causal_replay.py replay --roots "${roots[@]}"
+python -ISB scripts/aetheros_causal_direct_score.py replay --roots "${roots[@]}"
 python -ISB scripts/aetheros_causal_regressions.py --roots "${roots[@]}"
 python -ISB scripts/aetheros_causal_alignment.py --check --roots "${roots[@]}"
 python -ISB scripts/aetheros_causal_exhibits.py --roots "${roots[@]}"
@@ -142,6 +149,14 @@ python -ISB scripts/aetheros_causal_sequence.py --root "$HISTORY/more-itertools.
 
 补充组 F16 的测试框架会产生额外的子测试事件。用 `python -ISB scripts/aetheros_causal_subtests.py --roots "${roots[@]}"` 从封存提交恢复五个版本，分别复跑同一测试方法。对照[补充记录](retry/extension/subtests.json)核对父版本失败、测试项摘要和源文件摘要。此步骤保留原判题结果。
 
+### 核对普通问题单和包内行为
+
+[独立验证 D](direct/README.md)在[冻结本地预览](https://github.com/volcano-code/AetherOS/commit/c0ff5140c5c57c432573c77ec5736023dcd9e2cc)后选取新的六道历史变更。[登记提交](https://github.com/volcano-code/AetherOS/commit/3c947bf19bda73a5d94dbda5dfe32b699aa79a1c)为本组新增了公开问题单、版本号、执行程序与登记信息。生成时从该提交解出代码与公开文件，未带入历史判题材料和 Git 元数据。两条路径各自调用同一个预览入口，每个位置单独写入启动标记和完成记录。先封存全部记录再判题。
+
+普通回放只需本地历史。完整执行还要准备下节列出的旧项目和隔离环境。两个旧版 packaging 任务需要已安装的 setuptools 68.1.2 里的 `_distutils`。本机从系统包读取，也可设置 `AETHEROS_DISTUTILS` 指向同一组源码。执行前会核对[依赖摘要](../../../scripts/aetheros_causal_contract.py)，不会下载替代文件。没有这些依赖时仍可使用本页第一组命令复算结果。
+
+D 组 F01 另有一次补充检查。运行 `python -ISB scripts/aetheros_causal_tag_tests.py --root "$HISTORY/packaging.git" --execute`，在测试副本中移除四个变更方法都未使用的一行导入。父版和两份修改共执行十二次。原始测试缺少依赖的判定继续保留。
+
 ### 额外重算向量并核对历史任务排除
 
 本机有完整历史时，沿用[上一阶段](../r5-02/replay.md)的八个旧项目工作副本与本项目历史。需要本地向量镜像和已安装的 BGE-M3 权重。将 `LEGACY` 设为八个副本的上级目录，`PRIVATE` 设为仓库外的私有工作目录，使用全新缓存路径。
@@ -157,6 +172,9 @@ test ! -e "$second" && python -ISB scripts/aetheros_causal_search.py replay --ex
 third="$PRIVATE/r5-03-transfer-check.sqlite"
 test ! -e "$third" && python -ISB scripts/aetheros_causal_replay.py replay --execute \
   --roots "${roots[@]}" --legacy "${older[@]}" --vectors "$third"
+fourth="$PRIVATE/r5-03-direct-check.sqlite"
+test ! -e "$fourth" && python -ISB scripts/aetheros_causal_direct_score.py replay --execute \
+  --roots "${roots[@]}" --legacy "${older[@]}" --vectors "$fourth"
 ```
 
 ## 生成阶段如何分离答案

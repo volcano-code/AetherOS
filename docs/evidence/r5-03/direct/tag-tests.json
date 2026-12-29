@@ -1,0 +1,202 @@
+{
+  "batch": "fe1af3e5c791f0faae9c226e18eac091bdc144770c063055bb9e529429b30ac9",
+  "initial": "731d75f6780433c21cb0f12999667035789320dd3e474be33ce69e6ac0d70e5f",
+  "before": "1cae17f9cd58c10f770f8ca41392a5b3dd3d3ebf280b2790859553896b551454",
+  "after": "af77613ee141ffe56253559854328c6b4fae68b23c79855aa32385d399690bb1",
+  "groups": {
+    "tests/test_tags.py::test_platform_tags_space": {
+      "parent": {
+        "status": "completed",
+        "suite": "1352d347828d37211af09b68d6d160a52f8b6dd2ff3cc0e744d85999bf93dee1",
+        "outcomes": "e0a4edd31739b0f3dee9a8d9eceacbc3e31b2ece7bf424b08feb83661f0a7663",
+        "total": 1,
+        "failed": 1,
+        "skipped": 0,
+        "failures": [
+          "tests/test_tags.py::test_platform_tags_space"
+        ],
+        "kind": "AssertionError",
+        "pytest": "9.2.0",
+        "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "3876727476a1db0452ea760269514745a947e49b0f8f598ee692d61e806d8c87",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "completed",
+        "suite": "1352d347828d37211af09b68d6d160a52f8b6dd2ff3cc0e744d85999bf93dee1",
+        "outcomes": "e0d86f1e6254ad3f70539fd82e6ca9a0ef3768cb1a6b845a353c080b20429a66",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "3876727476a1db0452ea760269514745a947e49b0f8f598ee692d61e806d8c87",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "adaptive": {
+        "status": "completed",
+        "suite": "1352d347828d37211af09b68d6d160a52f8b6dd2ff3cc0e744d85999bf93dee1",
+        "outcomes": "e0d86f1e6254ad3f70539fd82e6ca9a0ef3768cb1a6b845a353c080b20429a66",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "3876727476a1db0452ea760269514745a947e49b0f8f598ee692d61e806d8c87",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    },
+    "tests/test_tags.py::TestCPythonTags::test_platform_name_space_normalization": {
+      "parent": {
+        "status": "completed",
+        "suite": "f19a0049d8159324285589e9cc67473a4a4f3fc0ccf43fb650dfed6041765b7c",
+        "outcomes": "6e9f96f5c05dbd757d6d59cd83af0dabb7dc7cc8677fb72f52b85f4eeea74606",
+        "total": 1,
+        "failed": 1,
+        "skipped": 0,
+        "failures": [
+          "tests/test_tags.py::TestCPythonTags::test_platform_name_space_normalization"
+        ],
+        "kind": "ValueError",
+        "pytest": "9.2.0",
+        "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "3536db6387818097cb58d003078bd476de3082d6265d4ba0a54d94b34a15c9c8",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "completed",
+        "suite": "f19a0049d8159324285589e9cc67473a4a4f3fc0ccf43fb650dfed6041765b7c",
+        "outcomes": "1984b8a6286b121f77ca9cffacd324d21fd9b9d02969c9b2c5bd765aa55685fd",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "3536db6387818097cb58d003078bd476de3082d6265d4ba0a54d94b34a15c9c8",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "adaptive": {
+        "status": "completed",
+        "suite": "f19a0049d8159324285589e9cc67473a4a4f3fc0ccf43fb650dfed6041765b7c",
+        "outcomes": "1984b8a6286b121f77ca9cffacd324d21fd9b9d02969c9b2c5bd765aa55685fd",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "3536db6387818097cb58d003078bd476de3082d6265d4ba0a54d94b34a15c9c8",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    },
+    "tests/test_tags.py::TestGenericTags::test__generic_abi_jp": {
+      "parent": {
+        "status": "completed",
+        "suite": "19c50312a127e0d182ba4b3bbd3b2e3650c0870d0b4fe46e6b2e295b76301034",
+        "outcomes": "81155a63f323db59de5944d507ef87a26eadca25f80287ed2adceb52b348f3f7",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "82a228e449fb2b88f17ac7830e267ee188eac357235d201b07e3a78aaa52b885",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "completed",
+        "suite": "19c50312a127e0d182ba4b3bbd3b2e3650c0870d0b4fe46e6b2e295b76301034",
+        "outcomes": "81155a63f323db59de5944d507ef87a26eadca25f80287ed2adceb52b348f3f7",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "82a228e449fb2b88f17ac7830e267ee188eac357235d201b07e3a78aaa52b885",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "adaptive": {
+        "status": "completed",
+        "suite": "19c50312a127e0d182ba4b3bbd3b2e3650c0870d0b4fe46e6b2e295b76301034",
+        "outcomes": "81155a63f323db59de5944d507ef87a26eadca25f80287ed2adceb52b348f3f7",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "82a228e449fb2b88f17ac7830e267ee188eac357235d201b07e3a78aaa52b885",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    },
+    "tests/test_tags.py::TestGenericTags::test_generic_platforms_space": {
+      "parent": {
+        "status": "completed",
+        "suite": "fd157553ad57b795a8c652dd0526ec931a61ed266e7e687eb1315013b4be7089",
+        "outcomes": "b4e14b25e99ceabe036c181d39201637145bd250f89e72d9ad25d7243331f3ab",
+        "total": 1,
+        "failed": 1,
+        "skipped": 0,
+        "failures": [
+          "tests/test_tags.py::TestGenericTags::test_generic_platforms_space"
+        ],
+        "kind": "AssertionError",
+        "pytest": "9.2.0",
+        "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "00da62ef8356fb3635a2a64f0333f1dc367165a4866c4c7a76222cc2d3eb67c8",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "completed",
+        "suite": "fd157553ad57b795a8c652dd0526ec931a61ed266e7e687eb1315013b4be7089",
+        "outcomes": "4ae036b6a52517e6a4360153cdfc918bf12434f46ffa9a58bc95e6c7051726dd",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "00da62ef8356fb3635a2a64f0333f1dc367165a4866c4c7a76222cc2d3eb67c8",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "adaptive": {
+        "status": "completed",
+        "suite": "fd157553ad57b795a8c652dd0526ec931a61ed266e7e687eb1315013b4be7089",
+        "outcomes": "4ae036b6a52517e6a4360153cdfc918bf12434f46ffa9a58bc95e6c7051726dd",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "00da62ef8356fb3635a2a64f0333f1dc367165a4866c4c7a76222cc2d3eb67c8",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    }
+  }
+}

@@ -1,0 +1,3066 @@
+{
+  "base": "beb5f6bb5d212a4a18ed8df4ff0c86d8a37187f9",
+  "sources": {
+    "python-humanize/humanize": "5455ef847853c62582bcb03092e85b042ab45ad8",
+    "theskumar/python-dotenv": "3343253353f8a1a3acef6b2563c8f9a5d3206a4c",
+    "pallets/click": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+    "pypa/packaging": "219904a1428b96bf7031d11738dc45b42c241b2b",
+    "more-itertools/more-itertools": "dee080e17b6f9130c3e381f49578caa258e08a36",
+    "mahmoud/boltons": "d31d821d56c8f7756af9c30a864077f2e5855321"
+  },
+  "tasks": {
+    "F01": {
+      "id": "F01",
+      "repo": "pypa/packaging",
+      "path": "src/packaging/tags.py",
+      "parent": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+      "fixed": "7013a6048fe13f5c937de33179763100a57d7658",
+      "qualified": "_normalize_string",
+      "symbol": "_normalize_string",
+      "lines": [
+        122,
+        122
+      ],
+      "issues": [
+        620
+      ],
+      "change_sha256": "6069d3f527063e20921f13cc34a4666bbbe110314add6a22f53da4074e976cd8",
+      "title": "Replace spaces in platform names with underscores (#620)"
+    },
+    "F02": {
+      "id": "F02",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/strutils.py",
+      "parent": "21d37fc8a8f9e0894226f2e9a406c80d7a492e90",
+      "fixed": "89bb0a8b96e765b464f3e31c171f55360bd3fe7c",
+      "qualified": "_match_case",
+      "symbol": "_match_case",
+      "lines": [
+        230,
+        234
+      ],
+      "issues": [],
+      "change_sha256": "cd654d2d4aad2abd6a8bdb49bbbfdcfc8195371400ddbb0814484edaa89ce667",
+      "title": "strutils.singularize: add back in 'es' case for when words end in 's'"
+    },
+    "F03": {
+      "id": "F03",
+      "repo": "pallets/click",
+      "path": "src/click/exceptions.py",
+      "parent": "f8f02bfc63cb6e63b7a3373384758f7226553408",
+      "fixed": "718485be48263056e7036ea9a60ce11b47e2fc26",
+      "qualified": "_join_param_hints",
+      "symbol": "_join_param_hints",
+      "lines": [
+        7,
+        7
+      ],
+      "issues": [],
+      "change_sha256": "3b1fc3cd392ea53fdd0f3cf61c5815e7ac5ec31ccb27cb39771e3ad1c5203371",
+      "title": "manual cleanup"
+    },
+    "F04": {
+      "id": "F04",
+      "repo": "pypa/packaging",
+      "path": "packaging/tags.py",
+      "parent": "4b9b3f8edaf1feba2bc84ac12172f7d4af47e277",
+      "fixed": "611982be44d7d91453a97082f58d8ea349f89d00",
+      "qualified": "_version_nodot",
+      "symbol": "_version_nodot",
+      "lines": [
+        828,
+        828
+      ],
+      "issues": [
+        355
+      ],
+      "change_sha256": "50907d428c0ea0e81be4c0ae9efc6dcda74cd655d5dd95cedeaf6559c7d8c120",
+      "title": "Don't put an underscore in the version portion of Python 3.10 compatibility tags (#355)"
+    },
+    "F05": {
+      "id": "F05",
+      "repo": "mahmoud/boltons",
+      "path": "boltons/funcutils.py",
+      "parent": "626df0f696eafd2a1983bfc2e0dbd428be920eec",
+      "fixed": "f4188bd9d1067998530a297c4d8c4c0606f04e71",
+      "qualified": "format_invocation",
+      "symbol": "format_invocation",
+      "lines": [
+        284,
+        284
+      ],
+      "issues": [],
+      "change_sha256": "5d18c17b7925526a92a9ffc89a259be6207ceb3fd1cb39a14b5ebf3600e97548",
+      "title": "add tests and determinism to format_invocation"
+    },
+    "F06": {
+      "id": "F06",
+      "repo": "pypa/packaging",
+      "path": "packaging/tags.py",
+      "parent": "69855f324f58d7a421fc1791b7794dfa80cf519d",
+      "fixed": "5037e4cfdb5dd464c9e6552ca2c5a745d37a93b8",
+      "qualified": "_mac_binary_formats",
+      "symbol": "_mac_binary_formats",
+      "lines": [
+        386,
+        386
+      ],
+      "issues": [
+        361
+      ],
+      "change_sha256": "0f8c669f53f1e3ac7f04a53d7e846452d2763a41f26e441d5e1bc1d9434f04e8",
+      "title": "Add intel cpu_arch on MacOS as universal-compatible (#361)"
+    }
+  },
+  "controls": {
+    "F01": {
+      "issue": "Platform compatibility tags still contain spaces on systems whose platform description has word separators. Normalize every space to an underscore, preserving the current handling of dots, dashes, case and existing underscores.",
+      "rows": [
+        [
+          "Acme linux"
+        ],
+        [
+          "OS 9.2"
+        ],
+        [
+          "test arch-v8"
+        ],
+        [
+          "cpu_x64"
+        ],
+        [
+          "a  b"
+        ],
+        [
+          "  a "
+        ],
+        [
+          "x.y-z"
+        ],
+        [
+          "5.3 DEV"
+        ],
+        [
+          "A B C"
+        ],
+        [
+          ""
+        ],
+        [
+          "#1\tarch"
+        ],
+        [
+          "riscv64"
+        ]
+      ],
+      "driver": "return ENTRY(*x)",
+      "mutant": [
+        ".replace(\" \", \"_\")",
+        ".replace(\" \", \"_\", 1)"
+      ],
+      "before": [
+        [
+          "value",
+          "Acme linux"
+        ],
+        [
+          "value",
+          "OS 9_2"
+        ],
+        [
+          "value",
+          "test arch_v8"
+        ],
+        [
+          "value",
+          "cpu_x64"
+        ],
+        [
+          "value",
+          "a  b"
+        ],
+        [
+          "value",
+          "  a "
+        ],
+        [
+          "value",
+          "x_y_z"
+        ],
+        [
+          "value",
+          "5_3 DEV"
+        ],
+        [
+          "value",
+          "A B C"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "#1\tarch"
+        ],
+        [
+          "value",
+          "riscv64"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "Acme_linux"
+        ],
+        [
+          "value",
+          "OS_9_2"
+        ],
+        [
+          "value",
+          "test_arch_v8"
+        ],
+        [
+          "value",
+          "cpu_x64"
+        ],
+        [
+          "value",
+          "a__b"
+        ],
+        [
+          "value",
+          "__a_"
+        ],
+        [
+          "value",
+          "x_y_z"
+        ],
+        [
+          "value",
+          "5_3_DEV"
+        ],
+        [
+          "value",
+          "A_B_C"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "#1\tarch"
+        ],
+        [
+          "value",
+          "riscv64"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "Acme_linux"
+        ],
+        [
+          "value",
+          "OS_9_2"
+        ],
+        [
+          "value",
+          "test_arch_v8"
+        ],
+        [
+          "value",
+          "cpu_x64"
+        ],
+        [
+          "value",
+          "a_ b"
+        ],
+        [
+          "value",
+          "_ a "
+        ],
+        [
+          "value",
+          "x_y_z"
+        ],
+        [
+          "value",
+          "5_3_DEV"
+        ],
+        [
+          "value",
+          "A_B C"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "#1\tarch"
+        ],
+        [
+          "value",
+          "riscv64"
+        ]
+      ],
+      "src": [
+        {
+          "blob": "f9d05afc16ec6b7f487a05879e0411d34770a82bf6c204e6835fc2246ede5ac3",
+          "source": "cf7e2a9d40c124c821fe98f22dc10745f84e5abac509fe7f6b1b2c0c5941c391"
+        },
+        {
+          "blob": "ff580b5fc8754a0a6301d6023fd5ea537ef34635ed539665886cb720cf967123",
+          "source": "c7d33270560460cdee86f773215636c7bde720fa189a5dd2fb183e02711abe6d"
+        }
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "F02": {
+      "issue": "When transferring capitalization between two phrases, a title-cased source only capitalizes the first word or leaves the destination unchanged. Mirror title case across words and keep the established behavior for lowercase, uppercase, mixed-case and blank sources.",
+      "rows": [
+        [
+          "Good Morning",
+          "early bird"
+        ],
+        [
+          "Red Car",
+          "blue train"
+        ],
+        [
+          "High-Speed",
+          "fast boat"
+        ],
+        [
+          "ordinary",
+          "LOWER ME"
+        ],
+        [
+          "PRINT",
+          "loud please"
+        ],
+        [
+          "Green",
+          "late night"
+        ],
+        [
+          "aBc",
+          "Keep This"
+        ],
+        [
+          "",
+          "Keep A"
+        ],
+        [
+          "  ",
+          "Text"
+        ],
+        [
+          "abc",
+          "Simple Word"
+        ],
+        [
+          "Open-Air Cabin",
+          "small glass window"
+        ],
+        [
+          "Stay Sure",
+          "YELLOW FLOWER"
+        ]
+      ],
+      "driver": "return ENTRY(*x)",
+      "mutant": [
+        "return disciple.upper()",
+        "return disciple.lower()"
+      ],
+      "before": [
+        [
+          "value",
+          "early bird"
+        ],
+        [
+          "value",
+          "blue train"
+        ],
+        [
+          "value",
+          "fast boat"
+        ],
+        [
+          "value",
+          "lower me"
+        ],
+        [
+          "value",
+          "LOUD PLEASE"
+        ],
+        [
+          "value",
+          "Late night"
+        ],
+        [
+          "value",
+          "Keep This"
+        ],
+        [
+          "value",
+          "Keep A"
+        ],
+        [
+          "value",
+          "Text"
+        ],
+        [
+          "value",
+          "simple word"
+        ],
+        [
+          "value",
+          "small glass window"
+        ],
+        [
+          "value",
+          "YELLOW FLOWER"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "Early Bird"
+        ],
+        [
+          "value",
+          "Blue Train"
+        ],
+        [
+          "value",
+          "Fast Boat"
+        ],
+        [
+          "value",
+          "lower me"
+        ],
+        [
+          "value",
+          "LOUD PLEASE"
+        ],
+        [
+          "value",
+          "Late Night"
+        ],
+        [
+          "value",
+          "Keep This"
+        ],
+        [
+          "value",
+          "Keep A"
+        ],
+        [
+          "value",
+          "Text"
+        ],
+        [
+          "value",
+          "simple word"
+        ],
+        [
+          "value",
+          "Small Glass Window"
+        ],
+        [
+          "value",
+          "Yellow Flower"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "Early Bird"
+        ],
+        [
+          "value",
+          "Blue Train"
+        ],
+        [
+          "value",
+          "Fast Boat"
+        ],
+        [
+          "value",
+          "lower me"
+        ],
+        [
+          "value",
+          "loud please"
+        ],
+        [
+          "value",
+          "Late Night"
+        ],
+        [
+          "value",
+          "Keep This"
+        ],
+        [
+          "value",
+          "Keep A"
+        ],
+        [
+          "value",
+          "Text"
+        ],
+        [
+          "value",
+          "simple word"
+        ],
+        [
+          "value",
+          "Small Glass Window"
+        ],
+        [
+          "value",
+          "Yellow Flower"
+        ]
+      ],
+      "src": [
+        {
+          "blob": "a62dcd1da6f8232b96f53cf77d4da216f19c62600620d767403b9c8231b37057",
+          "source": "a1999b53c50f8a7884d75dd8c01797f115c371f94c44f681543de662c963011c"
+        },
+        {
+          "blob": "4651baca54390aa1904bbb70ef92e20f9868faacd0432b8005126a03f38414be",
+          "source": "3f23d65911959b4ab5033a3574eff72f11669b25ea5739a313b512d3880019ba"
+        }
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "F03": {
+      "issue": "Lists of option hints in error messages lose the original value representation. Embedded quotes and control characters can make a hint ambiguous. Use Python representations when joining each item with a slash separator, and leave a single non-list hint unchanged.",
+      "rows": [
+        [
+          [
+            "--name",
+            "-n"
+          ]
+        ],
+        [
+          [
+            "a\"b",
+            "one\ntwo"
+          ]
+        ],
+        [
+          [
+            null,
+            true,
+            "e"
+          ]
+        ],
+        [
+          "--raw"
+        ],
+        [
+          [
+            "a'b",
+            0
+          ]
+        ],
+        [
+          []
+        ],
+        [
+          "value"
+        ],
+        [
+          [
+            "quote\\slash"
+          ]
+        ],
+        [
+          [
+            [
+              "nested"
+            ],
+            ""
+          ]
+        ],
+        [
+          [
+            false
+          ]
+        ],
+        [
+          ""
+        ],
+        [
+          [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        ]
+      ],
+      "driver": "return ENTRY(*x)",
+      "mutant": [
+        "return param_hint",
+        "return param_hint or None"
+      ],
+      "before": [
+        [
+          "value",
+          "\"--name\" / \"-n\""
+        ],
+        [
+          "value",
+          "\"a\"b\" / \"one\ntwo\""
+        ],
+        [
+          "value",
+          "\"None\" / \"True\" / \"e\""
+        ],
+        [
+          "value",
+          "--raw"
+        ],
+        [
+          "value",
+          "\"a'b\" / \"0\""
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "value"
+        ],
+        [
+          "value",
+          "\"quote\\slash\""
+        ],
+        [
+          "value",
+          "\"['nested']\" / \"\""
+        ],
+        [
+          "value",
+          "\"False\""
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "\"1\" / \"2\" / \"3\" / \"4\""
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "'--name' / '-n'"
+        ],
+        [
+          "value",
+          "'a\"b' / 'one\\ntwo'"
+        ],
+        [
+          "value",
+          "None / True / 'e'"
+        ],
+        [
+          "value",
+          "--raw"
+        ],
+        [
+          "value",
+          "\"a'b\" / 0"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "value"
+        ],
+        [
+          "value",
+          "'quote\\\\slash'"
+        ],
+        [
+          "value",
+          "['nested'] / ''"
+        ],
+        [
+          "value",
+          "False"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "'1' / '2' / '3' / '4'"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "'--name' / '-n'"
+        ],
+        [
+          "value",
+          "'a\"b' / 'one\\ntwo'"
+        ],
+        [
+          "value",
+          "None / True / 'e'"
+        ],
+        [
+          "value",
+          "--raw"
+        ],
+        [
+          "value",
+          "\"a'b\" / 0"
+        ],
+        [
+          "value",
+          ""
+        ],
+        [
+          "value",
+          "value"
+        ],
+        [
+          "value",
+          "'quote\\\\slash'"
+        ],
+        [
+          "value",
+          "['nested'] / ''"
+        ],
+        [
+          "value",
+          "False"
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "'1' / '2' / '3' / '4'"
+        ]
+      ],
+      "src": [
+        {
+          "blob": "f28f4d8fe6a9b032786fb65964530fc16d42f89fd6595217b2ee85d7ebb3c195",
+          "source": "a7542b1d54afd53b580912b6c74dabb69fd1f4f8c799f2bb45416baccc288224"
+        },
+        {
+          "blob": "ccc16380ab41b78bcd09b19e0c1dc50e78cbf0f04872d896584e79864cbc888d",
+          "source": "44cb310ddbcd573360a705ea587c3a4f04c4e6841d13b257301f03767c12be5a"
+        }
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "F04": {
+      "issue": "Python compatibility tags get an extra underscore in the interpreter version when the minor component has two digits. Produce the compact version by concatenating decimal components in order for all sizes. Preserve zero components.",
+      "rows": [
+        [
+          [
+            3,
+            10
+          ]
+        ],
+        [
+          [
+            3,
+            11
+          ]
+        ],
+        [
+          [
+            3,
+            12
+          ]
+        ],
+        [
+          [
+            3,
+            9
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            7
+          ]
+        ],
+        [
+          [
+            3,
+            14
+          ]
+        ],
+        [
+          [
+            3,
+            100
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            10,
+            11
+          ]
+        ],
+        [
+          [
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            13,
+            0
+          ]
+        ]
+      ],
+      "driver": "return ENTRY(*x)",
+      "mutant": [
+        "map(str, version)",
+        "map(str, version[:2])"
+      ],
+      "before": [
+        [
+          "value",
+          "3_10"
+        ],
+        [
+          "value",
+          "3_11"
+        ],
+        [
+          "value",
+          "3_12"
+        ],
+        [
+          "value",
+          "39"
+        ],
+        [
+          "value",
+          "30"
+        ],
+        [
+          "value",
+          "27"
+        ],
+        [
+          "value",
+          "3_14"
+        ],
+        [
+          "value",
+          "3_100"
+        ],
+        [
+          "value",
+          "40"
+        ],
+        [
+          "value",
+          "10_11"
+        ],
+        [
+          "value",
+          "3"
+        ],
+        [
+          "value",
+          "3_13_0"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "310"
+        ],
+        [
+          "value",
+          "311"
+        ],
+        [
+          "value",
+          "312"
+        ],
+        [
+          "value",
+          "39"
+        ],
+        [
+          "value",
+          "30"
+        ],
+        [
+          "value",
+          "27"
+        ],
+        [
+          "value",
+          "314"
+        ],
+        [
+          "value",
+          "3100"
+        ],
+        [
+          "value",
+          "40"
+        ],
+        [
+          "value",
+          "1011"
+        ],
+        [
+          "value",
+          "3"
+        ],
+        [
+          "value",
+          "3130"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "310"
+        ],
+        [
+          "value",
+          "311"
+        ],
+        [
+          "value",
+          "312"
+        ],
+        [
+          "value",
+          "39"
+        ],
+        [
+          "value",
+          "30"
+        ],
+        [
+          "value",
+          "27"
+        ],
+        [
+          "value",
+          "314"
+        ],
+        [
+          "value",
+          "3100"
+        ],
+        [
+          "value",
+          "40"
+        ],
+        [
+          "value",
+          "1011"
+        ],
+        [
+          "value",
+          "3"
+        ],
+        [
+          "value",
+          "313"
+        ]
+      ],
+      "src": [
+        {
+          "blob": "f32b3b2372bee087df33955e6fb64eccd75ddb0df0e401fec8014908a2dc4dee",
+          "source": "7887b326b28b7e89d9c1be72a9407346252d101f967927bf92ee59b6af6a4790"
+        },
+        {
+          "blob": "6ed62655a7f9bf23d9fe2fa12bbb0abcc0be451397071f7143c6194a750b6307",
+          "source": "b7a95d3fe5cbded99c4a902b70cc133adffff123b0e58b354cf2b5c9727a9b80"
+        }
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "F05": {
+      "issue": "Stringifying a function call produces different text when keyword arguments come from dictionaries inserted in different orders. Sort dictionary keywords by name for deterministic output. Keep positional arguments, quoting and explicitly ordered key-value pairs intact.",
+      "rows": [
+        [
+          "work",
+          [
+            1
+          ],
+          {
+            "z": 3,
+            "a": 9
+          }
+        ],
+        [
+          "make",
+          [],
+          {
+            "two": "t",
+            "one": "o"
+          }
+        ],
+        [
+          "x",
+          [
+            true,
+            false
+          ],
+          {
+            "b": 2,
+            "a": 1,
+            "d": null
+          }
+        ],
+        [
+          "echo",
+          [
+            1
+          ]
+        ],
+        [
+          "work",
+          [],
+          [
+            [
+              "z",
+              9
+            ],
+            [
+              "a",
+              2
+            ]
+          ]
+        ],
+        [
+          "paint",
+          [
+            "blue"
+          ],
+          {
+            "blue": 2,
+            "amber": 3
+          }
+        ],
+        [
+          "f",
+          [],
+          {}
+        ],
+        [
+          "f",
+          [],
+          {
+            "b": 1
+          }
+        ],
+        [
+          "m",
+          [],
+          {
+            "cc": 1,
+            "B": 2,
+            "a": 3
+          }
+        ],
+        [
+          "order",
+          [
+            1
+          ],
+          [
+            [
+              "x",
+              4
+            ],
+            [
+              "b",
+              0
+            ]
+          ]
+        ],
+        [
+          "n"
+        ],
+        [
+          "add",
+          [
+            -2,
+            0.5
+          ],
+          {
+            "y": [
+              0
+            ],
+            "x": true
+          }
+        ]
+      ],
+      "driver": "return ENTRY(*x)",
+      "mutant": [
+        "kwarg_items = kwargs\n",
+        "kwarg_items = sorted(kwargs)\n"
+      ],
+      "before": [
+        [
+          "value",
+          "work(1, z=3, a=9)"
+        ],
+        [
+          "value",
+          "make(two='t', one='o')"
+        ],
+        [
+          "value",
+          "x(True, False, b=2, a=1, d=None)"
+        ],
+        [
+          "value",
+          "echo(1)"
+        ],
+        [
+          "value",
+          "work(z=9, a=2)"
+        ],
+        [
+          "value",
+          "paint('blue', blue=2, amber=3)"
+        ],
+        [
+          "value",
+          "f()"
+        ],
+        [
+          "value",
+          "f(b=1)"
+        ],
+        [
+          "value",
+          "m(cc=1, B=2, a=3)"
+        ],
+        [
+          "value",
+          "order(1, x=4, b=0)"
+        ],
+        [
+          "value",
+          "n()"
+        ],
+        [
+          "value",
+          "add(-2, 0.5, y=[0], x=True)"
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          "work(1, a=9, z=3)"
+        ],
+        [
+          "value",
+          "make(one='o', two='t')"
+        ],
+        [
+          "value",
+          "x(True, False, a=1, b=2, d=None)"
+        ],
+        [
+          "value",
+          "echo(1)"
+        ],
+        [
+          "value",
+          "work(z=9, a=2)"
+        ],
+        [
+          "value",
+          "paint('blue', amber=3, blue=2)"
+        ],
+        [
+          "value",
+          "f()"
+        ],
+        [
+          "value",
+          "f(b=1)"
+        ],
+        [
+          "value",
+          "m(B=2, a=3, cc=1)"
+        ],
+        [
+          "value",
+          "order(1, x=4, b=0)"
+        ],
+        [
+          "value",
+          "n()"
+        ],
+        [
+          "value",
+          "add(-2, 0.5, x=True, y=[0])"
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          "work(1, a=9, z=3)"
+        ],
+        [
+          "value",
+          "make(one='o', two='t')"
+        ],
+        [
+          "value",
+          "x(True, False, a=1, b=2, d=None)"
+        ],
+        [
+          "value",
+          "echo(1)"
+        ],
+        [
+          "value",
+          "work(a=2, z=9)"
+        ],
+        [
+          "value",
+          "paint('blue', amber=3, blue=2)"
+        ],
+        [
+          "value",
+          "f()"
+        ],
+        [
+          "value",
+          "f(b=1)"
+        ],
+        [
+          "value",
+          "m(B=2, a=3, cc=1)"
+        ],
+        [
+          "value",
+          "order(1, b=0, x=4)"
+        ],
+        [
+          "value",
+          "n()"
+        ],
+        [
+          "value",
+          "add(-2, 0.5, x=True, y=[0])"
+        ]
+      ],
+      "src": [
+        {
+          "blob": "b5fa0d6a00d8ae668df2a5056b0522b8c8e4fd8a0ef9d1340c68d2a8f508f067",
+          "source": "b4aa0a369c8544a2531d4bafa71cfa015437ae5574d7daff60bc363c4514147b"
+        },
+        {
+          "blob": "c0d31905c470566e807efb81590b58e9ba45c3c611b8f611cfa751d5c5ed117a",
+          "source": "fa31faf07b8f0f9d96a2089006c6ea9b446b52f9dd890ff9826a73c22493fbf5"
+        }
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "F06": {
+      "issue": "On macOS a processor reported as intel is missing the legacy universal wheel compatibility format. Add that fallback for Intel across releases. Preserve the native format first and do not add legacy universal for arm64 or unknown architectures.",
+      "rows": [
+        [
+          [
+            10,
+            9
+          ],
+          "intel"
+        ],
+        [
+          [
+            10,
+            15
+          ],
+          "intel"
+        ],
+        [
+          [
+            11,
+            0
+          ],
+          "intel"
+        ],
+        [
+          [
+            12,
+            5
+          ],
+          "mips"
+        ],
+        [
+          [
+            10,
+            4
+          ],
+          "intel"
+        ],
+        [
+          [
+            13,
+            1
+          ],
+          "intel"
+        ],
+        [
+          [
+            11,
+            0
+          ],
+          "arm64"
+        ],
+        [
+          [
+            10,
+            11
+          ],
+          "other"
+        ],
+        [
+          [
+            12,
+            0
+          ],
+          "arm64"
+        ],
+        [
+          [
+            10,
+            10
+          ],
+          "intel"
+        ],
+        [
+          [
+            14,
+            4
+          ],
+          "testarch"
+        ]
+      ],
+      "driver": "return ENTRY(*x)",
+      "mutant": [
+        "if cpu_arch in {\"arm64\", \"x86_64\"}:",
+        "if cpu_arch == \"x86_64\":"
+      ],
+      "before": [
+        [
+          "value",
+          [
+            "intel"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mips"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel"
+          ]
+        ],
+        [
+          "value",
+          [
+            "arm64",
+            "universal2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "other"
+          ]
+        ],
+        [
+          "value",
+          [
+            "arm64",
+            "universal2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel"
+          ]
+        ],
+        [
+          "value",
+          [
+            "testarch"
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mips"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "arm64",
+            "universal2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "other"
+          ]
+        ],
+        [
+          "value",
+          [
+            "arm64",
+            "universal2"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "testarch"
+          ]
+        ]
+      ],
+      "mutated": [
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mips"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "arm64"
+          ]
+        ],
+        [
+          "value",
+          [
+            "other"
+          ]
+        ],
+        [
+          "value",
+          [
+            "arm64"
+          ]
+        ],
+        [
+          "value",
+          [
+            "intel",
+            "universal"
+          ]
+        ],
+        [
+          "value",
+          [
+            "testarch"
+          ]
+        ]
+      ],
+      "src": [
+        {
+          "blob": "4629991b27cae310d206bcc4a3a4e0e460b8b1441f8fdac507f7938405f2d25a",
+          "source": "7183939355eb992aecc37783980d81f90c727c529ec3ec536405bd3f4c1e5c46"
+        },
+        {
+          "blob": "f32b3b2372bee087df33955e6fb64eccd75ddb0df0e401fec8014908a2dc4dee",
+          "source": "2018a1f58addf12705e8d83b9113c276ef1c9f29dfaf8efb1767d90a2d83da02"
+        }
+      ],
+      "public": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hidden": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "native": {},
+  "admission": {
+    "F01": {
+      "plan": {
+        "parent_revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+        "revision": "7013a6048fe13f5c937de33179763100a57d7658",
+        "original": "03c68d4ba73fea930579a3dcbdb1ea8232f316605cfa9f43e6ced1d2328b8097",
+        "comparison": "417fd65cac4e403bfb3e085b700ade0d8348125baf7ac2b27ae225c44a76b912",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "94e96a11b2bbb0e1093abf5f70b0dab55b1efb23f5514ed3f8c9de800a90ed2e"
+      },
+      "sources": {
+        "parent": "03c68d4ba73fea930579a3dcbdb1ea8232f316605cfa9f43e6ced1d2328b8097",
+        "reference": "417fd65cac4e403bfb3e085b700ade0d8348125baf7ac2b27ae225c44a76b912"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "ce4cccab2ec3b76eae7a2a5c8129205638c7f652139d726ef5e908e6e5ebedfb",
+          "total": 12,
+          "failed": 7,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "subtests": 0,
+          "run": "25c348b8-6a10-4f1e-b021-fea7fcee920d",
+          "source": "03c68d4ba73fea930579a3dcbdb1ea8232f316605cfa9f43e6ced1d2328b8097",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d1e6209689b796ff8afe63bf247cce526254729849ea07b0b4297937b24c8672",
+          "duration_ms": 916,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "149c1aad-8fac-4590-b324-9317a5ca2307",
+          "source": "417fd65cac4e403bfb3e085b700ade0d8348125baf7ac2b27ae225c44a76b912",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d1e6209689b796ff8afe63bf247cce526254729849ea07b0b4297937b24c8672",
+          "duration_ms": 840,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F02": {
+      "plan": {
+        "parent_revision": "21d37fc8a8f9e0894226f2e9a406c80d7a492e90",
+        "revision": "89bb0a8b96e765b464f3e31c171f55360bd3fe7c",
+        "original": "2d6623b7f8baecb72ad1117bb7e5bdae2b8c2b4241a6e0698db35d916877f95d",
+        "comparison": "d9725bebf6861f12cb77a436a34e4f43cc7bacc598c4fa3edf0cb0253f1ac2cb",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "7765d65fa0dd86507313ed30f668513fdb3795739aa33d20c09fc805a385967f"
+      },
+      "sources": {
+        "parent": "2d6623b7f8baecb72ad1117bb7e5bdae2b8c2b4241a6e0698db35d916877f95d",
+        "reference": "d9725bebf6861f12cb77a436a34e4f43cc7bacc598c4fa3edf0cb0253f1ac2cb"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "a93c181a298895f86290ea4d0ce1d68737e59175085cdf0a23f5c89f9c4f852c",
+          "total": 12,
+          "failed": 6,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            5,
+            10,
+            11
+          ],
+          "subtests": 0,
+          "run": "11f06bf6-1267-4dc1-b402-a3709d6e6481",
+          "source": "2d6623b7f8baecb72ad1117bb7e5bdae2b8c2b4241a6e0698db35d916877f95d",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "234e447a27ba49d9cb88c0354141bc0592959218581319967b55f3d0dc16ecad",
+          "duration_ms": 866,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "423a60e1-386d-4e8d-bcbf-cd172e898c34",
+          "source": "d9725bebf6861f12cb77a436a34e4f43cc7bacc598c4fa3edf0cb0253f1ac2cb",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "234e447a27ba49d9cb88c0354141bc0592959218581319967b55f3d0dc16ecad",
+          "duration_ms": 906,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F03": {
+      "plan": {
+        "parent_revision": "f8f02bfc63cb6e63b7a3373384758f7226553408",
+        "revision": "718485be48263056e7036ea9a60ce11b47e2fc26",
+        "original": "00d0adc7ecfcb10648a98b505b791ef119e2436550cbd9fa6f3c53ee0d4fdcb9",
+        "comparison": "845b28b088b31ccd17098ea0d29e297cefd574472012ff7526c41b5c5d2a4339",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "c1a3906199b1697aba941b756723fea31f6e05df3abcb5cbb435eddb0852d1bc"
+      },
+      "sources": {
+        "parent": "00d0adc7ecfcb10648a98b505b791ef119e2436550cbd9fa6f3c53ee0d4fdcb9",
+        "reference": "845b28b088b31ccd17098ea0d29e297cefd574472012ff7526c41b5c5d2a4339"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "5c9bd5c92823fe936666b997106bc495a0c106c794266f11ff87f4940083e6bc",
+          "total": 12,
+          "failed": 8,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            7,
+            8,
+            9,
+            11
+          ],
+          "subtests": 0,
+          "run": "e40e43d4-3e4e-43ce-9905-b1d47172c1ba",
+          "source": "00d0adc7ecfcb10648a98b505b791ef119e2436550cbd9fa6f3c53ee0d4fdcb9",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "693ef6b487bbd55bd83eaf7e726bbc284f71ea68ec16f08b491bfad65f259d1c",
+          "duration_ms": 902,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "37bf1e02-14b9-4ebb-bb01-62105a8c727b",
+          "source": "845b28b088b31ccd17098ea0d29e297cefd574472012ff7526c41b5c5d2a4339",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "693ef6b487bbd55bd83eaf7e726bbc284f71ea68ec16f08b491bfad65f259d1c",
+          "duration_ms": 899,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F04": {
+      "plan": {
+        "parent_revision": "4b9b3f8edaf1feba2bc84ac12172f7d4af47e277",
+        "revision": "611982be44d7d91453a97082f58d8ea349f89d00",
+        "original": "35b4214e593fc093b4ba7f13e1ce1f362b57bccbd14cec23d3c10af34e1e085f",
+        "comparison": "9ef869334f34b487707d44b21c6f280d57187a85be81a69e5a6dbbc7cb279ee7",
+        "entries": {},
+        "dependencies": [
+          "setuptools==68.1.2/_distutils"
+        ],
+        "dependency_digest": "10edd5b1b68d45d6320599934cbc076eb27363bed2a542bb64fb698442f27b32",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "a25b74b56fd75c16985cdefe615f58ba23574d9f0881cf4615e9c66d5df3c3b5"
+      },
+      "sources": {
+        "parent": "35b4214e593fc093b4ba7f13e1ce1f362b57bccbd14cec23d3c10af34e1e085f",
+        "reference": "9ef869334f34b487707d44b21c6f280d57187a85be81a69e5a6dbbc7cb279ee7"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "f98b7d94af2a18e057dcf9d5c3f5465d1b40cdca8e99b4925e00a931a8753d89",
+          "total": 12,
+          "failed": 7,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9,
+            11
+          ],
+          "subtests": 0,
+          "run": "15d94cfd-5420-4d8a-8594-61109d47c66a",
+          "source": "35b4214e593fc093b4ba7f13e1ce1f362b57bccbd14cec23d3c10af34e1e085f",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d6ae76227dbfed7c9234e306c492c8fb0f5d3958f986c63356083d8ea7b401ad",
+          "duration_ms": 1184,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "4051cc3e-d195-416b-92ab-10b1648f7cf7",
+          "source": "9ef869334f34b487707d44b21c6f280d57187a85be81a69e5a6dbbc7cb279ee7",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d6ae76227dbfed7c9234e306c492c8fb0f5d3958f986c63356083d8ea7b401ad",
+          "duration_ms": 867,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F05": {
+      "plan": {
+        "parent_revision": "626df0f696eafd2a1983bfc2e0dbd428be920eec",
+        "revision": "f4188bd9d1067998530a297c4d8c4c0606f04e71",
+        "original": "dd13896f97b33b12cbcebaaf492a935d10010fb723a286d9e7237138ea656c97",
+        "comparison": "5ea289608a24292bc656127838079ac6ef53ecfd7c9f96e967f632189b0e7640",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "9b1ef8914aa72830707fc38c8a37db7b153862a9f19e55d5c8405c58fccd4c92"
+      },
+      "sources": {
+        "parent": "dd13896f97b33b12cbcebaaf492a935d10010fb723a286d9e7237138ea656c97",
+        "reference": "5ea289608a24292bc656127838079ac6ef53ecfd7c9f96e967f632189b0e7640"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "9fef04bfe9b433841f29c3799cfae17e58b371f706f43ea77c09cce2ea38c130",
+          "total": 12,
+          "failed": 6,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            5,
+            8,
+            11
+          ],
+          "subtests": 0,
+          "run": "11bc5bd3-0d42-4fa0-869a-0af3a6684135",
+          "source": "dd13896f97b33b12cbcebaaf492a935d10010fb723a286d9e7237138ea656c97",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d8f9774b256766e1dd1824b94fb71dbb878afc3df90c1a93c960aff59c797f70",
+          "duration_ms": 1121,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "c741f2bb-761e-4855-885f-5f6cd3b67931",
+          "source": "5ea289608a24292bc656127838079ac6ef53ecfd7c9f96e967f632189b0e7640",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d8f9774b256766e1dd1824b94fb71dbb878afc3df90c1a93c960aff59c797f70",
+          "duration_ms": 952,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F06": {
+      "plan": {
+        "parent_revision": "69855f324f58d7a421fc1791b7794dfa80cf519d",
+        "revision": "5037e4cfdb5dd464c9e6552ca2c5a745d37a93b8",
+        "original": "cdd31625afdd3c596d8d6246b11c8dfaf7e32edead81e8996a445b636821ba1d",
+        "comparison": "0cf8a17f185b482ab39cf7c969c41d079f40f16c5c153bff4d51fb8579e46f0f",
+        "entries": {},
+        "dependencies": [
+          "setuptools==68.1.2/_distutils"
+        ],
+        "dependency_digest": "10edd5b1b68d45d6320599934cbc076eb27363bed2a542bb64fb698442f27b32",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "bb0a0fd77b472a319c25162e80a75722bf755c74e3922e2ff086fed2594cfa67"
+      },
+      "sources": {
+        "parent": "cdd31625afdd3c596d8d6246b11c8dfaf7e32edead81e8996a445b636821ba1d",
+        "reference": "0cf8a17f185b482ab39cf7c969c41d079f40f16c5c153bff4d51fb8579e46f0f"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "ac9c98024f0a6a74c2e3b4544e9d1df38bd6b159c59a13b647d9d45a35059bf1",
+          "outcomes": "f498154c63279d08754e9e006a7a75da7f6f488a7aab13f1ba58aba1093950a7",
+          "total": 11,
+          "failed": 6,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "092fcc645cad041f47ea88436c0c57945bed12ed8bce96b738e965b3521ad9d3",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collected": 11,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            9
+          ],
+          "subtests": 0,
+          "run": "bce081fb-7fc2-49d0-bc70-e6c400e21ec7",
+          "source": "cdd31625afdd3c596d8d6246b11c8dfaf7e32edead81e8996a445b636821ba1d",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "895accbc03513a66cd601dc83dd2a3003158efea1f23ee577512406e4a7215a1",
+          "duration_ms": 1004,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "ac9c98024f0a6a74c2e3b4544e9d1df38bd6b159c59a13b647d9d45a35059bf1",
+          "outcomes": "ce4014defae2e939d038e1ee043b80b227f571ac3f869b6815cc521f44fc2763",
+          "total": 11,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "092fcc645cad041f47ea88436c0c57945bed12ed8bce96b738e965b3521ad9d3",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collected": 11,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "657a5861-3bcd-4a3c-994a-309984af96be",
+          "source": "0cf8a17f185b482ab39cf7c969c41d079f40f16c5c153bff4d51fb8579e46f0f",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "895accbc03513a66cd601dc83dd2a3003158efea1f23ee577512406e4a7215a1",
+          "duration_ms": 922,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    }
+  }
+}

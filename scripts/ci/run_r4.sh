@@ -33,6 +33,11 @@ python -ISB scripts/aetheros_causal_search.py verify
 python -ISB scripts/aetheros_causal_transfer.py verify
 python -ISB scripts/aetheros_causal_refine.py verify
 python -ISB scripts/aetheros_causal_integrate.py
+python -ISB scripts/aetheros_causal_direct.py check
+python -ISB scripts/aetheros_causal_direct_score.py verify
+python -ISB scripts/aetheros_causal_tag_tests.py
+python -ISB scripts/aetheros_causal_tickets.py --check
+python -ISB docs/evidence/r5-03/direct/recount_direct.py
 python -ISB scripts/aetheros_causal_delivery.py
 python -ISB scripts/aetheros_causal_diagnostics.py
 python -ISB scripts/aetheros_causal_regressions.py

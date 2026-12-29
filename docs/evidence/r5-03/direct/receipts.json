@@ -1,0 +1,1591 @@
+{
+  "packages": {
+    "F01": {
+      "plan": {
+        "parent_revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+        "revision": "7013a6048fe13f5c937de33179763100a57d7658",
+        "original": "03c68d4ba73fea930579a3dcbdb1ea8232f316605cfa9f43e6ced1d2328b8097",
+        "comparison": "417fd65cac4e403bfb3e085b700ade0d8348125baf7ac2b27ae225c44a76b912",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "94e96a11b2bbb0e1093abf5f70b0dab55b1efb23f5514ed3f8c9de800a90ed2e"
+      },
+      "sources": {
+        "parent": "03c68d4ba73fea930579a3dcbdb1ea8232f316605cfa9f43e6ced1d2328b8097",
+        "reference": "417fd65cac4e403bfb3e085b700ade0d8348125baf7ac2b27ae225c44a76b912",
+        "adaptive": "80062576e847136e3d58e4f1a97dd473d347040ba0107d38b3a6d8b6157e9711"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "ce4cccab2ec3b76eae7a2a5c8129205638c7f652139d726ef5e908e6e5ebedfb",
+          "total": 12,
+          "failed": 7,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "subtests": 0,
+          "run": "acb7998d-f6c9-438d-9c60-2919fb536941",
+          "source": "03c68d4ba73fea930579a3dcbdb1ea8232f316605cfa9f43e6ced1d2328b8097",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d1e6209689b796ff8afe63bf247cce526254729849ea07b0b4297937b24c8672",
+          "duration_ms": 1390,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "a3ba8504-31b0-46fe-b827-b6e1f6cdae57",
+          "source": "417fd65cac4e403bfb3e085b700ade0d8348125baf7ac2b27ae225c44a76b912",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d1e6209689b796ff8afe63bf247cce526254729849ea07b0b4297937b24c8672",
+          "duration_ms": 1479,
+          "cleaned": true,
+          "exited": true
+        },
+        "adaptive": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "f6e89622-c742-497c-b4aa-8a90b81636aa",
+          "source": "80062576e847136e3d58e4f1a97dd473d347040ba0107d38b3a6d8b6157e9711",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d1e6209689b796ff8afe63bf247cce526254729849ea07b0b4297937b24c8672",
+          "duration_ms": 1586,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F02": {
+      "plan": {
+        "parent_revision": "21d37fc8a8f9e0894226f2e9a406c80d7a492e90",
+        "revision": "89bb0a8b96e765b464f3e31c171f55360bd3fe7c",
+        "original": "2d6623b7f8baecb72ad1117bb7e5bdae2b8c2b4241a6e0698db35d916877f95d",
+        "comparison": "d9725bebf6861f12cb77a436a34e4f43cc7bacc598c4fa3edf0cb0253f1ac2cb",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "7765d65fa0dd86507313ed30f668513fdb3795739aa33d20c09fc805a385967f"
+      },
+      "sources": {
+        "parent": "2d6623b7f8baecb72ad1117bb7e5bdae2b8c2b4241a6e0698db35d916877f95d",
+        "reference": "d9725bebf6861f12cb77a436a34e4f43cc7bacc598c4fa3edf0cb0253f1ac2cb"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "a93c181a298895f86290ea4d0ce1d68737e59175085cdf0a23f5c89f9c4f852c",
+          "total": 12,
+          "failed": 6,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            5,
+            10,
+            11
+          ],
+          "subtests": 0,
+          "run": "43637810-22bc-47c9-b19c-c17658768a1f",
+          "source": "2d6623b7f8baecb72ad1117bb7e5bdae2b8c2b4241a6e0698db35d916877f95d",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "234e447a27ba49d9cb88c0354141bc0592959218581319967b55f3d0dc16ecad",
+          "duration_ms": 1103,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "1cdff5a3-4c60-4361-9c5f-0a131eb3fb77",
+          "source": "d9725bebf6861f12cb77a436a34e4f43cc7bacc598c4fa3edf0cb0253f1ac2cb",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "234e447a27ba49d9cb88c0354141bc0592959218581319967b55f3d0dc16ecad",
+          "duration_ms": 1085,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F03": {
+      "plan": {
+        "parent_revision": "f8f02bfc63cb6e63b7a3373384758f7226553408",
+        "revision": "718485be48263056e7036ea9a60ce11b47e2fc26",
+        "original": "00d0adc7ecfcb10648a98b505b791ef119e2436550cbd9fa6f3c53ee0d4fdcb9",
+        "comparison": "845b28b088b31ccd17098ea0d29e297cefd574472012ff7526c41b5c5d2a4339",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "c1a3906199b1697aba941b756723fea31f6e05df3abcb5cbb435eddb0852d1bc"
+      },
+      "sources": {
+        "parent": "00d0adc7ecfcb10648a98b505b791ef119e2436550cbd9fa6f3c53ee0d4fdcb9",
+        "reference": "845b28b088b31ccd17098ea0d29e297cefd574472012ff7526c41b5c5d2a4339"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "5c9bd5c92823fe936666b997106bc495a0c106c794266f11ff87f4940083e6bc",
+          "total": 12,
+          "failed": 8,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            7,
+            8,
+            9,
+            11
+          ],
+          "subtests": 0,
+          "run": "305e5e6c-ac60-43a4-8c26-57cd49d95588",
+          "source": "00d0adc7ecfcb10648a98b505b791ef119e2436550cbd9fa6f3c53ee0d4fdcb9",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "693ef6b487bbd55bd83eaf7e726bbc284f71ea68ec16f08b491bfad65f259d1c",
+          "duration_ms": 1249,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "46e33097-cd94-4a01-8fe5-cc6e56fb2863",
+          "source": "845b28b088b31ccd17098ea0d29e297cefd574472012ff7526c41b5c5d2a4339",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "693ef6b487bbd55bd83eaf7e726bbc284f71ea68ec16f08b491bfad65f259d1c",
+          "duration_ms": 1274,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F04": {
+      "plan": {
+        "parent_revision": "4b9b3f8edaf1feba2bc84ac12172f7d4af47e277",
+        "revision": "611982be44d7d91453a97082f58d8ea349f89d00",
+        "original": "35b4214e593fc093b4ba7f13e1ce1f362b57bccbd14cec23d3c10af34e1e085f",
+        "comparison": "9ef869334f34b487707d44b21c6f280d57187a85be81a69e5a6dbbc7cb279ee7",
+        "entries": {},
+        "dependencies": [
+          "setuptools==68.1.2/_distutils"
+        ],
+        "dependency_digest": "10edd5b1b68d45d6320599934cbc076eb27363bed2a542bb64fb698442f27b32",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "a25b74b56fd75c16985cdefe615f58ba23574d9f0881cf4615e9c66d5df3c3b5"
+      },
+      "sources": {
+        "parent": "35b4214e593fc093b4ba7f13e1ce1f362b57bccbd14cec23d3c10af34e1e085f",
+        "reference": "9ef869334f34b487707d44b21c6f280d57187a85be81a69e5a6dbbc7cb279ee7"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "f98b7d94af2a18e057dcf9d5c3f5465d1b40cdca8e99b4925e00a931a8753d89",
+          "total": 12,
+          "failed": 7,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9,
+            11
+          ],
+          "subtests": 0,
+          "run": "8e1468f7-ca57-483a-9dd1-0e9ac4094eaa",
+          "source": "35b4214e593fc093b4ba7f13e1ce1f362b57bccbd14cec23d3c10af34e1e085f",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d6ae76227dbfed7c9234e306c492c8fb0f5d3958f986c63356083d8ea7b401ad",
+          "duration_ms": 1554,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "8c85c38a-e602-4738-bc6a-da3f35f00251",
+          "source": "9ef869334f34b487707d44b21c6f280d57187a85be81a69e5a6dbbc7cb279ee7",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d6ae76227dbfed7c9234e306c492c8fb0f5d3958f986c63356083d8ea7b401ad",
+          "duration_ms": 1646,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F05": {
+      "plan": {
+        "parent_revision": "626df0f696eafd2a1983bfc2e0dbd428be920eec",
+        "revision": "f4188bd9d1067998530a297c4d8c4c0606f04e71",
+        "original": "dd13896f97b33b12cbcebaaf492a935d10010fb723a286d9e7237138ea656c97",
+        "comparison": "5ea289608a24292bc656127838079ac6ef53ecfd7c9f96e967f632189b0e7640",
+        "entries": {},
+        "dependencies": [],
+        "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "9b1ef8914aa72830707fc38c8a37db7b153862a9f19e55d5c8405c58fccd4c92"
+      },
+      "sources": {
+        "parent": "dd13896f97b33b12cbcebaaf492a935d10010fb723a286d9e7237138ea656c97",
+        "reference": "5ea289608a24292bc656127838079ac6ef53ecfd7c9f96e967f632189b0e7640"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "9fef04bfe9b433841f29c3799cfae17e58b371f706f43ea77c09cce2ea38c130",
+          "total": 12,
+          "failed": 6,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            5,
+            8,
+            11
+          ],
+          "subtests": 0,
+          "run": "f6c92135-c2a2-4bd8-971d-ee0538761a5d",
+          "source": "dd13896f97b33b12cbcebaaf492a935d10010fb723a286d9e7237138ea656c97",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d8f9774b256766e1dd1824b94fb71dbb878afc3df90c1a93c960aff59c797f70",
+          "duration_ms": 1064,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "8f8258396a1fa5441e62afd093a5368f665239e515d9ce8f77eee86128d36367",
+          "outcomes": "c62e1ea04c9a7403f11e98cae21aecf344a21ea6fd0d0ad34b4d2f4a96514165",
+          "total": 12,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "62deb3e60b9b9f83b23ecc608ef90c932b23495bd9c8645b328b74b40368d728",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "cd66936c78da1b2f93d7d4d1fea7cfbf8c5921e8a55f6344e80692fdfc948a44",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "collected": 12,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "cda3a436-b8a0-4803-b745-40504cf24c5f",
+          "source": "5ea289608a24292bc656127838079ac6ef53ecfd7c9f96e967f632189b0e7640",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "d8f9774b256766e1dd1824b94fb71dbb878afc3df90c1a93c960aff59c797f70",
+          "duration_ms": 1366,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    },
+    "F06": {
+      "plan": {
+        "parent_revision": "69855f324f58d7a421fc1791b7794dfa80cf519d",
+        "revision": "5037e4cfdb5dd464c9e6552ca2c5a745d37a93b8",
+        "original": "cdd31625afdd3c596d8d6246b11c8dfaf7e32edead81e8996a445b636821ba1d",
+        "comparison": "0cf8a17f185b482ab39cf7c969c41d079f40f16c5c153bff4d51fb8579e46f0f",
+        "entries": {},
+        "dependencies": [
+          "setuptools==68.1.2/_distutils"
+        ],
+        "dependency_digest": "10edd5b1b68d45d6320599934cbc076eb27363bed2a542bb64fb698442f27b32",
+        "suite": "tests/test_r53_contract.py",
+        "tests": "bb0a0fd77b472a319c25162e80a75722bf755c74e3922e2ff086fed2594cfa67"
+      },
+      "sources": {
+        "parent": "cdd31625afdd3c596d8d6246b11c8dfaf7e32edead81e8996a445b636821ba1d",
+        "reference": "0cf8a17f185b482ab39cf7c969c41d079f40f16c5c153bff4d51fb8579e46f0f"
+      },
+      "runs": {
+        "parent": {
+          "status": "completed",
+          "suite": "ac9c98024f0a6a74c2e3b4544e9d1df38bd6b159c59a13b647d9d45a35059bf1",
+          "outcomes": "f498154c63279d08754e9e006a7a75da7f6f488a7aab13f1ba58aba1093950a7",
+          "total": 11,
+          "failed": 6,
+          "skipped": 0,
+          "failures": [
+            "tests/test_r53_contract.py::test_direct"
+          ],
+          "kind": "AssertionError",
+          "pytest": "9.2.0",
+          "collection": "092fcc645cad041f47ea88436c0c57945bed12ed8bce96b738e965b3521ad9d3",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collected": 11,
+          "failed_indices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            9
+          ],
+          "subtests": 0,
+          "run": "1683a93b-ede1-4c23-ab45-b5ee6b99b1bd",
+          "source": "cdd31625afdd3c596d8d6246b11c8dfaf7e32edead81e8996a445b636821ba1d",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "895accbc03513a66cd601dc83dd2a3003158efea1f23ee577512406e4a7215a1",
+          "duration_ms": 1235,
+          "cleaned": true,
+          "exited": true
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "ac9c98024f0a6a74c2e3b4544e9d1df38bd6b159c59a13b647d9d45a35059bf1",
+          "outcomes": "ce4014defae2e939d038e1ee043b80b227f571ac3f869b6815cc521f44fc2763",
+          "total": 11,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "collection": "092fcc645cad041f47ea88436c0c57945bed12ed8bce96b738e965b3521ad9d3",
+          "nodes": [
+            {
+              "digest": "c8757fe7040c8acefbe4166df7246ac726435710f6fbf3a9a90117a6ea7abd16",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "00aa790281e505bf3ab103aebffd39e633176e31e4f9a49c704bcbc564718cf8",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "21d63e8918673ab62e4ef022a85886958cda9679d5b6d6b74405ad5c36dacb7c",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "a649de18f3cdff81a37c81bca249499f5d1808acb35ff125c96d50c7cacd19e4",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "7e95fdd80fa98a5e639a0792dc312d82a0c80eac71e48b94490008386edd441b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "ce638d241d3d680828c5b1200109ef16bd6603a01e14a36d95d7eb8307f6f29e",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "d50ab3fab292a88aef906794082c5ad411047b6668f1ef65bbda7fbe26bc5cec",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9e02346f790ee570ea6d87b5dfd1ec1954dfe579baa377f8a63014bb18efb44b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "9527147a2f6f086d47701606fa184baebd4f5139bcbfc4991504f908cd81b12d",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "75305aa98ed3e508345593273f1416c2c8f16112713d85f0fa17172af6ebd88f",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            },
+            {
+              "digest": "6de9165a8bdf49f19f8c1ce4ed23602058d26817f14ff01abe984c56c3af294b",
+              "name": "tests/test_r53_contract.py::test_direct",
+              "sub": []
+            }
+          ],
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collected": 11,
+          "failed_indices": [],
+          "subtests": 0,
+          "run": "73ead909-d777-4f35-a64a-99f0e659a62f",
+          "source": "0cf8a17f185b482ab39cf7c969c41d079f40f16c5c153bff4d51fb8579e46f0f",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+          "environment": "895accbc03513a66cd601dc83dd2a3003158efea1f23ee577512406e4a7215a1",
+          "duration_ms": 1360,
+          "cleaned": true,
+          "exited": true
+        }
+      }
+    }
+  },
+  "submitted": {
+    "F01": {
+      "adaptive": {
+        "src/packaging/tags.py": "30e8f0b001e3451dccd673efce289cf745f2e58ddb48e855155369bee441f9b3"
+      }
+    },
+    "F02": {},
+    "F03": {},
+    "F04": {},
+    "F05": {},
+    "F06": {}
+  },
+  "upstream": {
+    "F01": {
+      "problem": null,
+      "groups": {
+        "tests/test_tags.py::test_platform_tags_space": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "ac85a3705fbad6142fd42e16ec115cadc4ec8ccdbb3d9a7558c9a5866c520bd2",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "ac85a3705fbad6142fd42e16ec115cadc4ec8ccdbb3d9a7558c9a5866c520bd2",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "adaptive": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "ac85a3705fbad6142fd42e16ec115cadc4ec8ccdbb3d9a7558c9a5866c520bd2",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_tags.py::TestCPythonTags::test_platform_name_space_normalization": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "b9d6ab51e6d169acef814a1d0815b893e1555d8fc62e8f5361c0826c6e24ae8d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "b9d6ab51e6d169acef814a1d0815b893e1555d8fc62e8f5361c0826c6e24ae8d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "adaptive": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "b9d6ab51e6d169acef814a1d0815b893e1555d8fc62e8f5361c0826c6e24ae8d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_tags.py::TestGenericTags::test__generic_abi_jp": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "adbe951caf9f983a8c1c4a6e01b10d9161ca6cde96b1bab9e7bd4e71dcdaf539",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "adbe951caf9f983a8c1c4a6e01b10d9161ca6cde96b1bab9e7bd4e71dcdaf539",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "adaptive": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "adbe951caf9f983a8c1c4a6e01b10d9161ca6cde96b1bab9e7bd4e71dcdaf539",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_tags.py::TestGenericTags::test_generic_platforms_space": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4181fee714b82f881361bf15a2ac8c6e9b6997b97fff56efa72b3f17779d54cd",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "bcced33ebdd33404e5258b64d3f376998f9d6cff20764a1100e9b02b48524e77",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "e74461d6c215a5907e1cddbfa20f43e9f99469d6e7a72d2de31dd06e02884a94",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "bcced33ebdd33404e5258b64d3f376998f9d6cff20764a1100e9b02b48524e77",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "adaptive": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "4966128597f44b80dcab1831aba9e7dd6ce13f306e8039ed5497887be62dcdc7",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "bcced33ebdd33404e5258b64d3f376998f9d6cff20764a1100e9b02b48524e77",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    }
+  }
+}
