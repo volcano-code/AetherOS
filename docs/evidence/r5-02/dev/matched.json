@@ -1,0 +1,709 @@
+{
+  "scope": "dev",
+  "complete": false,
+  "batch": "da6905e24518608dc2d2104359eb263ed128bfc5e98e85b0002c889ef38f319d",
+  "incident": "9c6e81e6e5d020d43edaa5086a2d349fee06ae912e5e4cdde3a2e834364d6f02",
+  "planned": 24,
+  "unavailable": "F12",
+  "full_rate_bounds": [
+    0.625,
+    0.6875
+  ],
+  "totals": {
+    "baseline": {
+      "tasks": 23,
+      "requests": 52,
+      "executions": 10,
+      "execution_rate": 0.192308,
+      "contacted": 19,
+      "first_executions": 4,
+      "coverage": 8,
+      "complete_rejections": 42,
+      "unconfirmed": 0,
+      "public": 3,
+      "independent": 2,
+      "first_pass": 2,
+      "executed_after_rejection": 4,
+      "corrected_after_execution": 0,
+      "proposals": 0,
+      "eligible": 0,
+      "eligible_rate": null,
+      "per_role": {},
+      "rejected_candidates": {},
+      "errors": {
+        "compile_error": 11,
+        "duplicate_ast": 4,
+        "invalid_header": 10,
+        "new_call": 2,
+        "output_truncated": 4,
+        "overlap": 1,
+        "protected_effect": 2,
+        "unchanged": 5,
+        "unknown_attribute": 3,
+        "wrong_result": 7
+      },
+      "normalization": {},
+      "prompt_tokens": 30502,
+      "completion_tokens": 6249,
+      "tokens": 36751,
+      "model_ms": 1724551,
+      "paid_calls": 0,
+      "public_effects": {
+        "same_output": 3,
+        "improved": 5,
+        "new_regression": 1,
+        "net_improvement": 5
+      }
+    },
+    "reliable": {
+      "tasks": 23,
+      "requests": 45,
+      "executions": 30,
+      "execution_rate": 0.666667,
+      "contacted": 19,
+      "first_executions": 13,
+      "coverage": 19,
+      "complete_rejections": 15,
+      "unconfirmed": 0,
+      "public": 9,
+      "independent": 8,
+      "first_pass": 5,
+      "executed_after_rejection": 6,
+      "corrected_after_execution": 3,
+      "proposals": 105,
+      "eligible": 48,
+      "eligible_rate": 0.457143,
+      "per_role": {
+        "fix": {
+          "returned": 40,
+          "eligible": 19,
+          "executed": 19,
+          "passed": 8
+        },
+        "operand": {
+          "returned": 10,
+          "eligible": 5,
+          "executed": 4,
+          "passed": 0
+        },
+        "revision": {
+          "returned": 30,
+          "eligible": 8,
+          "executed": 1,
+          "passed": 0
+        },
+        "guard": {
+          "returned": 25,
+          "eligible": 16,
+          "executed": 6,
+          "passed": 1
+        }
+      },
+      "rejected_candidates": {
+        "compile_error": 14,
+        "duplicate_ast": 11,
+        "duplicate_rejection": 6,
+        "new_call": 5,
+        "preserve_suite": 6,
+        "protected_effect": 1,
+        "unbound_local": 2,
+        "unchanged": 10,
+        "unknown_name": 2
+      },
+      "errors": {
+        "duplicate_ast": 1,
+        "ineffective_output": 12,
+        "invalid_reply": 3,
+        "mixed_output": 1,
+        "new_call": 1,
+        "output_truncated": 1,
+        "preserve_suite": 5,
+        "regression": 2,
+        "runtime_error": 2,
+        "unchanged": 2,
+        "unknown_name": 1,
+        "wrong_result": 5
+      },
+      "normalization": {
+        "literal_escape": 1,
+        "statement_wrapper": 1
+      },
+      "prompt_tokens": 28732,
+      "completion_tokens": 4420,
+      "tokens": 33152,
+      "model_ms": 1045652,
+      "paid_calls": 0,
+      "public_effects": {
+        "same_output": 12,
+        "improved": 12,
+        "new_regression": 4,
+        "net_improvement": 12
+      }
+    }
+  },
+  "tasks": {
+    "F01": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F02": {
+      "located": false,
+      "arms": {
+        "baseline": {
+          "status": "no_location"
+        },
+        "reliable": {
+          "status": "no_location"
+        }
+      }
+    },
+    "F03": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F04": {
+      "located": false,
+      "arms": {
+        "baseline": {
+          "status": "wrong_location"
+        },
+        "reliable": {
+          "status": "wrong_location"
+        }
+      }
+    },
+    "F05": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F06": {
+      "located": false,
+      "arms": {
+        "baseline": {
+          "status": "peer_failed"
+        },
+        "reliable": {
+          "status": "wrong_location"
+        }
+      }
+    },
+    "F07": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "failed"
+        }
+      }
+    },
+    "F08": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "rejected"
+        }
+      }
+    },
+    "F09": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "failed"
+        }
+      }
+    },
+    "F10": {
+      "located": false,
+      "arms": {
+        "baseline": {
+          "status": "no_location"
+        },
+        "reliable": {
+          "status": "no_location"
+        }
+      }
+    },
+    "F11": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F13": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "passed"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F14": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "rejected"
+        }
+      }
+    },
+    "F15": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "failed"
+        },
+        "reliable": {
+          "status": "failed"
+        }
+      }
+    },
+    "F16": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "failed"
+        }
+      }
+    },
+    "F17": {
+      "located": false,
+      "arms": {
+        "baseline": {
+          "status": "no_location"
+        },
+        "reliable": {
+          "status": "no_location"
+        }
+      }
+    },
+    "F18": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "passed"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F19": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "rejected"
+        }
+      }
+    },
+    "F20": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "failed"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    },
+    "F21": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "rejected"
+        }
+      }
+    },
+    "F22": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "rejected"
+        }
+      }
+    },
+    "F23": {
+      "located": false,
+      "arms": {
+        "baseline": {
+          "status": "no_location"
+        },
+        "reliable": {
+          "status": "no_location"
+        }
+      }
+    },
+    "F24": {
+      "located": true,
+      "arms": {
+        "baseline": {
+          "status": "rejected"
+        },
+        "reliable": {
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "observations": {
+    "F01": {
+      "reliable": [
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "error",
+          "ValueError"
+        ],
+        [
+          "value",
+          2
+        ],
+        [
+          "error",
+          "ValueError"
+        ]
+      ]
+    },
+    "F03": {
+      "reliable": [
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            false
+          ]
+        ],
+        [
+          "value",
+          [
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          "value",
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        ]
+      ]
+    },
+    "F05": {
+      "reliable": [
+        [
+          "value",
+          {
+            "a": null
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 1,
+            "last": 2,
+            "abc": 4
+          }
+        ],
+        [
+          "value",
+          {
+            "last": 42,
+            "z": 1
+          }
+        ],
+        [
+          "value",
+          {}
+        ],
+        [
+          "value",
+          {
+            "first": 4,
+            "last": 0
+          }
+        ]
+      ]
+    },
+    "F11": {
+      "reliable": [
+        [
+          "value",
+          "a month ago"
+        ],
+        [
+          "value",
+          "2 months from now"
+        ],
+        [
+          "value",
+          "now"
+        ],
+        [
+          "value",
+          "33 days from now"
+        ],
+        [
+          "value",
+          "11 days ago"
+        ],
+        [
+          "value",
+          "70 days ago"
+        ]
+      ]
+    },
+    "F13": {
+      "reliable": [
+        [
+          "value",
+          "jour"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ],
+        [
+          "value",
+          "jours"
+        ]
+      ]
+    },
+    "F18": {
+      "reliable": [
+        [
+          "value",
+          [
+            "build",
+            1
+          ]
+        ],
+        [
+          "value",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "value",
+          [
+            "one",
+            "two",
+            0
+          ]
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            "a",
+            3
+          ]
+        ],
+        [
+          "value",
+          [
+            "pre",
+            "rev"
+          ]
+        ],
+        [
+          "value",
+          [
+            7
+          ]
+        ]
+      ]
+    },
+    "F20": {
+      "reliable": [
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          43200.0
+        ],
+        [
+          "value",
+          0.0
+        ],
+        [
+          "value",
+          28800.0
+        ],
+        [
+          "value",
+          -3600.0
+        ],
+        [
+          "value",
+          237600.0
+        ]
+      ]
+    },
+    "F24": {
+      "reliable": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          "key#2"
+        ],
+        [
+          "value",
+          "ALPHA"
+        ],
+        [
+          "value",
+          "space bar"
+        ],
+        [
+          "value",
+          "a"
+        ],
+        [
+          "value",
+          "b"
+        ]
+      ]
+    }
+  },
+  "correct_locations": 17
+}
