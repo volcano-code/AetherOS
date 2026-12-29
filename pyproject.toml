@@ -18,6 +18,20 @@ web = ["uvicorn==0.55.0"]
 [project.scripts]
 aetheros-approval-credentials = "aetheros.approvals.cli:main"
 
+[tool.setuptools]
+# Runtime imports used by local ranking, vector indexing and isolated execution.
+# Keep the historical harnesses and the rest of the CI tree out of the wheel.
+py-modules = [
+    "scripts.aetheros_bge_worker",
+    "scripts.aetheros_vector_worker",
+    "scripts.ci.ablation_worker",
+    "scripts.ci.build_retrieval",
+    "scripts.ci.paired_bge",
+    "scripts.ci.paired_container",
+    "scripts.ci.paired_worker",
+    "scripts.ci.retrieval_transport",
+]
+
 [tool.setuptools.packages.find]
 include = ["aetheros*"]
 
