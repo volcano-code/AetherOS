@@ -62,6 +62,10 @@ def explain(result):
         facts.append(
             "异常类型在 " + address(diagnostic["exception"]["at"]) + " 与期望不一致。检查调用边界。"
         )
+    if "operands" in diagnostic:
+        facts.append(
+            f"从实际执行过的语句中选出 {len(diagnostic['operands'])} 个操作数，保留外层结构，只修改其中一个。"
+        )
     for f in diagnostic.get("probes", []):
         action = {True: "进入分支", False: "跳过分支", None: "反转分支"}[f["force"]]
         change = "模拟在 " + address(f["at"]) + " " + action + "。"
@@ -348,7 +352,7 @@ def run(argv=None):
         require(ticket.adapter != causal_iterator.PREFIX, "choose one extension")
         version = causal_investigate.VERSION if live else recorded["binding"]["investigation"]
         require(
-            version in (causal_investigate.INITIAL, causal_investigate.VERSION),
+            version in causal_investigate.VERSIONS,
             "unknown investigation version",
         )
         binding["investigation"] = version

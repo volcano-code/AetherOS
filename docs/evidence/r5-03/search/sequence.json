@@ -1,0 +1,1108 @@
+{
+  "baseline": "3ebac1eae0051102829b48a229942cfdbc40f6d4f013ab802533ec3be8e294dd",
+  "diagnosis": {
+    "probes": [],
+    "exception": null
+  },
+  "attempt": {
+    "stage": "recover",
+    "origin": "rule",
+    "turn": null,
+    "kind": "equality_index",
+    "at": "A:40",
+    "patch": "460656fd30f89652b4a1aded6316bf3d90cbfc89c1612eab07b6e1a630e5f029",
+    "syntax": "c7e1808068fae97411cf8d8e0bd7df1edf337c2cb45bcd76b74c4391beb37a51",
+    "executed": true,
+    "error": null,
+    "candidates": [],
+    "repairs": [],
+    "selected": "option",
+    "route": null,
+    "diagnostic": "847aa45c92fbb036d1c1b296cf4ceadb77736b26dbc30cda7ccc6e08f5721e53",
+    "layer": "execution",
+    "tool": "exception",
+    "evidence": {
+      "at": "A:40",
+      "kind": "Assign",
+      "failed": [
+        0,
+        1,
+        2
+      ],
+      "stable": [
+        3
+      ],
+      "controls": [
+        [
+          "A:39",
+          "true"
+        ]
+      ],
+      "exception": [
+        "TypeError"
+      ],
+      "origin": [
+        0,
+        1,
+        2
+      ],
+      "handlers": []
+    },
+    "status": "public_pass",
+    "feedback": {
+      "failed": [],
+      "repaired": [
+        0,
+        1,
+        2
+      ],
+      "regressed": [],
+      "exceptions": [],
+      "outcomes": "1c74eceb5edad91c988ed21fb2a2731068e2971bd29b104283f96e13418d85a5"
+    },
+    "observed": [
+      {
+        "events": [
+          [
+            38,
+            "line",
+            ""
+          ],
+          [
+            39,
+            "line",
+            ""
+          ],
+          [
+            40,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            42,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            47,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            49,
+            "line",
+            ""
+          ],
+          [
+            50,
+            "line",
+            ""
+          ],
+          [
+            51,
+            "line",
+            ""
+          ],
+          [
+            52,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "return",
+            ""
+          ]
+        ],
+        "value": [
+          "value",
+          [
+            [
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                3
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "events": [
+          [
+            38,
+            "line",
+            ""
+          ],
+          [
+            39,
+            "line",
+            ""
+          ],
+          [
+            40,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            42,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            47,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            49,
+            "line",
+            ""
+          ],
+          [
+            50,
+            "line",
+            ""
+          ],
+          [
+            51,
+            "line",
+            ""
+          ],
+          [
+            52,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "return",
+            ""
+          ]
+        ],
+        "value": [
+          "value",
+          [
+            [
+              {
+                "x": 2
+              },
+              {
+                "x": 1
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "events": [
+          [
+            38,
+            "line",
+            ""
+          ],
+          [
+            39,
+            "line",
+            ""
+          ],
+          [
+            40,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            42,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            47,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            49,
+            "line",
+            ""
+          ],
+          [
+            50,
+            "line",
+            ""
+          ],
+          [
+            51,
+            "line",
+            ""
+          ],
+          [
+            52,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "return",
+            ""
+          ]
+        ],
+        "value": [
+          "value",
+          [
+            [
+              [
+                3
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                3
+              ],
+              [
+                9
+              ]
+            ],
+            [
+              [
+                9
+              ],
+              [
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "events": [
+          [
+            38,
+            "line",
+            ""
+          ],
+          [
+            39,
+            "line",
+            ""
+          ],
+          [
+            40,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            41,
+            "line",
+            ""
+          ],
+          [
+            42,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            47,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            49,
+            "line",
+            ""
+          ],
+          [
+            50,
+            "line",
+            ""
+          ],
+          [
+            51,
+            "line",
+            ""
+          ],
+          [
+            52,
+            "line",
+            ""
+          ],
+          [
+            48,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "line",
+            ""
+          ],
+          [
+            46,
+            "return",
+            ""
+          ]
+        ],
+        "value": [
+          "value",
+          [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "request": "a05d931cfaae0ffac86a7280f23bb9a477347299d4f83517c4ca34a1803db2b1",
+      "observed": [
+        {
+          "events": [
+            [
+              38,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              40,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              42,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              47,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              49,
+              "line",
+              ""
+            ],
+            [
+              50,
+              "line",
+              ""
+            ],
+            [
+              51,
+              "line",
+              ""
+            ],
+            [
+              52,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              [
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  3
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              38,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              40,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              42,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              47,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              49,
+              "line",
+              ""
+            ],
+            [
+              50,
+              "line",
+              ""
+            ],
+            [
+              51,
+              "line",
+              ""
+            ],
+            [
+              52,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              [
+                {
+                  "x": 2
+                },
+                {
+                  "x": 1
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              38,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              40,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              42,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              47,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              49,
+              "line",
+              ""
+            ],
+            [
+              50,
+              "line",
+              ""
+            ],
+            [
+              51,
+              "line",
+              ""
+            ],
+            [
+              52,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              [
+                [
+                  3
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  3
+                ],
+                [
+                  9
+                ]
+              ],
+              [
+                [
+                  9
+                ],
+                [
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              38,
+              "line",
+              ""
+            ],
+            [
+              39,
+              "line",
+              ""
+            ],
+            [
+              40,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              41,
+              "line",
+              ""
+            ],
+            [
+              42,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              47,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              49,
+              "line",
+              ""
+            ],
+            [
+              50,
+              "line",
+              ""
+            ],
+            [
+              51,
+              "line",
+              ""
+            ],
+            [
+              52,
+              "line",
+              ""
+            ],
+            [
+              48,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "line",
+              ""
+            ],
+            [
+              46,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              [
+                2,
+                3,
+                1
+              ],
+              [
+                3,
+                1,
+                2
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -853,7 +853,7 @@\n     \"\"\"\n     pool = tuple(iterable)\n     if by_index:\n-        pool_unique = list(set(pool))\n+        pool_unique = list(pool)\n         pool_ind = tuple([pool_unique.index(x) for x in pool])\n         indices = pool_ind\n     else:\n",
+  "checks": {
+    "ordinary": {
+      "parent": {
+        "status": "invalid_receipt",
+        "source": "fc312cef399b54d7742719ccc96de4cccc9e9da456ff5b94903c04595baab69e",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "f876a7cfb57c17597ab5e42fd940a1c691e3de1c0ade90e6665c9b279368c33f",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "candidate": {
+        "status": "invalid_receipt",
+        "source": "08b7becc0231779916e1646cf7d5a2bb764a2026bc33fd90642eac9470019b68",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "f876a7cfb57c17597ab5e42fd940a1c691e3de1c0ade90e6665c9b279368c33f",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "invalid_receipt",
+        "source": "96c0fa02082a8b8f14de5ca4cdff59cbddd8cf4a2f1b970d1eeaffb877e9c713",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "f876a7cfb57c17597ab5e42fd940a1c691e3de1c0ade90e6665c9b279368c33f",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    },
+    "original": {
+      "parent": {
+        "status": "completed",
+        "suite": "a12ce02260fa7b5376cdba2174e21db58e1297a66b78b5d66b2adf19532db43a",
+        "outcomes": "6ffbb68c7280927dec80baa3d92b27ccc9709cc8ccce87376a79878d5a7249d8",
+        "total": 27,
+        "failed": 1,
+        "skipped": 0,
+        "failures": [
+          "tests/test_more.py::DerangementsTests::test_list_unhashable"
+        ],
+        "kind": "TypeError",
+        "pytest": "9.2.0",
+        "source": "fc312cef399b54d7742719ccc96de4cccc9e9da456ff5b94903c04595baab69e",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "44c17120ddc86815e42062bf34e9b602521c4c0e29e1508468688100daddcbf0",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "candidate": {
+        "status": "completed",
+        "suite": "a12ce02260fa7b5376cdba2174e21db58e1297a66b78b5d66b2adf19532db43a",
+        "outcomes": "fceb468fee08ca973ad1204bdedaf8dfe964e019aba50f6d247d1ff5006cba78",
+        "total": 27,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "08b7becc0231779916e1646cf7d5a2bb764a2026bc33fd90642eac9470019b68",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "44c17120ddc86815e42062bf34e9b602521c4c0e29e1508468688100daddcbf0",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "completed",
+        "suite": "a12ce02260fa7b5376cdba2174e21db58e1297a66b78b5d66b2adf19532db43a",
+        "outcomes": "fceb468fee08ca973ad1204bdedaf8dfe964e019aba50f6d247d1ff5006cba78",
+        "total": 27,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "96c0fa02082a8b8f14de5ca4cdff59cbddd8cf4a2f1b970d1eeaffb877e9c713",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "44c17120ddc86815e42062bf34e9b602521c4c0e29e1508468688100daddcbf0",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    },
+    "properties": {
+      "parent": {
+        "status": "completed",
+        "suite": "f6980b11c5c0313a7f52052272fc7a40a75b42325a133060f28271e4ca06dd3e",
+        "outcomes": "63e36f8ff700ff69b76bbc040aff21846e430c85f03dc33e962e1bc4aaa1fc3c",
+        "total": 42,
+        "failed": 15,
+        "skipped": 0,
+        "failures": [
+          "tests/test_r53_supplement.py::test_distinct_positions",
+          "tests/test_r53_supplement.py::test_original_contract"
+        ],
+        "kind": "TypeError",
+        "pytest": "9.2.0",
+        "source": "fc312cef399b54d7742719ccc96de4cccc9e9da456ff5b94903c04595baab69e",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "fe14796dbb07443f6dbc0dea76c7efe6437ebcd357e0965a8410722e9e03791e",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "candidate": {
+        "status": "completed",
+        "suite": "f6980b11c5c0313a7f52052272fc7a40a75b42325a133060f28271e4ca06dd3e",
+        "outcomes": "f14106ce6cb4e1b828e3dad2c3f0e1d95fecea8c13c32ba5f013588fd156b194",
+        "total": 42,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "08b7becc0231779916e1646cf7d5a2bb764a2026bc33fd90642eac9470019b68",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "fe14796dbb07443f6dbc0dea76c7efe6437ebcd357e0965a8410722e9e03791e",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      },
+      "reference": {
+        "status": "completed",
+        "suite": "f6980b11c5c0313a7f52052272fc7a40a75b42325a133060f28271e4ca06dd3e",
+        "outcomes": "f14106ce6cb4e1b828e3dad2c3f0e1d95fecea8c13c32ba5f013588fd156b194",
+        "total": 42,
+        "failed": 0,
+        "skipped": 0,
+        "failures": [],
+        "kind": "",
+        "pytest": "9.2.0",
+        "source": "96c0fa02082a8b8f14de5ca4cdff59cbddd8cf4a2f1b970d1eeaffb877e9c713",
+        "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+        "environment": "fe14796dbb07443f6dbc0dea76c7efe6437ebcd357e0965a8410722e9e03791e",
+        "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+      }
+    }
+  }
+}

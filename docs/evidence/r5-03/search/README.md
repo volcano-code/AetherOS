@@ -28,7 +28,7 @@
 | [F02 · packaging](https://github.com/pypa/packaging/commit/524b701c6e30fc4da9355117367273f591c6de72) | 1/3 | 非法版本应转换为文件名异常。修改分隔符计数破坏了有效输入，另一份草稿试图在表达式内直接使用 `raise`。需要在调用边界处理异常。 |
 | [F03 · click](https://github.com/pallets/click/commit/43d1bcf2011cd6b8a8004550ab9d86f7a51c61f1) | 0/3 | 系统在 Windows 条件提前返回，解包流的循环没有执行。模型在条件中提前访问流类型，触发受保护操作限制，随后重复被拒。 |
 | [F04 · boltons](https://github.com/mahmoud/boltons/commit/a13bfb16fbf4f53ae23fb20cdafb69547fae8a02) | 1/1 | 空样本做分位数索引会越界。模型保留概率检查，根据样本是否为空选择正常计算或实例缺省值。下方另列真实包复核。 |
-| [F05 · python-dotenv](https://github.com/theskumar/python-dotenv/commit/26ff5b74c676dbed391eb535ad2a591ecf98d3c6) | 2/3 | 实例配置与同名形参可能不一致。两次执行都没有改变可见结果，最后重复已生成的语法树。需要明确条件实际读取的值来自哪里。 |
+| [F05 · python-dotenv](https://github.com/theskumar/python-dotenv/commit/26ff5b74c676dbed391eb535ad2a591ecf98d3c6) | 2/3 | 实例配置与同名形参可能不一致。两次执行都没有改变可见结果，最后重复已生成的语法树。复查发现适配器给实例设置了同名属性，父版类中没有对应的初始化。直接改读实例属性可能只在适配器上生效。 |
 | [F06 · packaging](https://github.com/pypa/packaging/commit/37b023285c27bc51940f33e50c1ebf692acf92c5) | 1/3 | 输入里的平台版本与 ABI 版本不同。修改下游输出没有纠正读取哪个配置项的问题。另两轮遇到语法错误或名称未定义。 |
 | [F07 · click](https://github.com/pallets/click/commit/6d64ca5d0eab6df9a66e1c732dc52d1b68a41ae4) | 2/3 | 路径工厂需要与字符串和字节转换分开处理。两次有效编辑都没有产生所需的路径对象。 |
 | [F08 · more-itertools](https://github.com/more-itertools/more-itertools/commit/449dee231ef258f8c1793793410da7524d4bd757) | 0/3 | 不可哈希元素不能用集合去重。三次回复分别遇到截断、编译失败和无效修改。还需保持分组与重复元素的语义。 |

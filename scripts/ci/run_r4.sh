@@ -37,6 +37,7 @@ python -ISB scripts/aetheros_causal_example.py
 python -ISB scripts/aetheros_causal_example.py --mode adaptive
 python -ISB scripts/aetheros_causal_package.py
 python -ISB scripts/aetheros_causal_iterator.py
+python -ISB scripts/aetheros_causal_sequence.py
 python -ISB scripts/aetheros_causal_followup.py
 python -ISB scripts/aetheros_causal_compat.py
 python -ISB scripts/aetheros_causal_link.py

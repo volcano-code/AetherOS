@@ -23,6 +23,7 @@ python -ISB scripts/aetheros_causal_followup.py
 python -ISB scripts/aetheros_causal_compat.py
 python -ISB scripts/aetheros_causal_link.py
 python -ISB scripts/aetheros_causal_siblings.py
+python -ISB scripts/aetheros_causal_sequence.py
 python -ISB scripts/aetheros_causal_subtests.py
 python -ISB scripts/aetheros_causal_alignment.py --check
 python -ISB scripts/aetheros_causal_report.py --check
@@ -102,9 +103,10 @@ python -ISB scripts/aetheros_causal_followup.py --roots "${roots[@]}" --execute
 python -ISB scripts/aetheros_causal_compat.py --roots "${roots[@]}" --execute
 python -ISB scripts/aetheros_causal_link.py --root "$HISTORY/packaging.git" --execute
 python -ISB scripts/aetheros_causal_siblings.py --root "$HISTORY/packaging.git" --execute
+python -ISB scripts/aetheros_causal_sequence.py --root "$HISTORY/more-itertools.git" --execute
 ```
 
-前两条复算公开候选与兼容性复核。后两条各用五个版本，先构造候选，再打开相应的上游测试。两种合并修改都仅用于事后检查。
+前两条复算公开候选与兼容性复核。第三、四条各用五个版本，先构造候选，再打开相应的上游测试。两种合并修改都仅用于事后检查。最后一条在真实包中复核去掉集合转换后的排列行为。
 
 ### 单独复核子测试
 

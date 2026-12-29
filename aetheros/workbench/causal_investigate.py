@@ -13,6 +13,7 @@ from . import (
     causal_boundaries,
     causal_fragments,
     causal_interventions as probes,
+    causal_operands as operands,
     causal_search as search,
     causal_translation,
     execution_context,
@@ -21,7 +22,9 @@ from . import (
 from .edit_policy import check
 
 INITIAL = "R5-03.5"
-VERSION = "R5-03.5.1"
+NUMERIC = "R5-03.5.1"
+VERSION = "R5-03.5.2"
+VERSIONS = (INITIAL, NUMERIC, VERSION)
 OPERATIONS = ("premature_return", "numeric_default")
 
 
@@ -109,7 +112,7 @@ def _option(options, prior):
 
 
 async def recover(repo, ticket, hit, prior, ask, *, trace, mode, version=VERSION):
-    require(version in (INITIAL, VERSION), "unknown investigation protocol")
+    require(version in VERSIONS, "unknown investigation protocol")
     require(len(prior) <= search.EDITS and mode in search.MODES, "unexpected recovery context")
     info = dict(probes=[], exception=None)
     if any(r["status"] in ("inconclusive", "public_pass") for r in prior):
@@ -126,20 +129,36 @@ async def recover(repo, ticket, hit, prior, ask, *, trace, mode, version=VERSION
     else:
         facts, options = probes.inspect(repo, ticket, hit, trace, legacy=version == INITIAL)
         info["probes"] = facts
-        if not facts or any(f["status"] != "measured" for f in facts):
+        if any(f["status"] != "measured" for f in facts):
             return info, None, None
-    row, proposal = _option(options, prior)
     profile = search.Profile(sources, parent, ticket.expected, ticket.issue)
+    evidence = info["probes"]
+    focus = version == VERSION and not evidence and not exception
+    if focus:
+        options = operands.sequence_options(repo, hit, ticket, profile, sources)
+    row, proposal = _option(options, prior)
     if not proposal:
-        evidence = info["probes"]
-        if mode == "rules" or not any(
-            f["repaired"] or f["regressed"] or f["exceptions"] for f in evidence
-        ):
+        if mode == "rules":
             return info, None, None
-        request = _question(profile, ticket, sources, hit, prior, evidence)
+        values = {}
+        if focus and prior:
+            values = operands.targets(profile, prior)
+        if values:
+            request = operands.request(profile, ticket, sources, hit, prior, values)
+            info["operands"] = {
+                k: dict(at=v.at, role=v.role, original=fingerprint(ast.dump(v.part)))
+                for k, v in values.items()
+            }
+        elif any(f["repaired"] or f["regressed"] or f["exceptions"] for f in evidence):
+            request = _question(profile, ticket, sources, hit, prior, evidence)
+        else:
+            return info, None, None
         row, answers = await search.base._ask(ask, request, None, [])
         row.update(stage="recover", origin="written", route=None, diagnostic=fingerprint(info))
         if answers:
+            if values:
+                row["operands"] = {k: item["at"] for k, item in answers.items()}
+                answers = operands.expand(values, answers)
             proposal = search._select(
                 repo, hit["sites"], sources, profile, answers, row, prior, _Candidate(evidence)
             )
