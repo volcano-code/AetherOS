@@ -72,6 +72,85 @@ class Preview(TestCase):
             ]
         )
 
+    def test_semantic_review_is_optional_and_never_overwrites_a_pass(self):
+        result = app.run(
+            [
+                "propose",
+                *self.args,
+                "--output",
+                str(self.output),
+                "--rules-only",
+                "--refine",
+                "--explain",
+            ]
+        )
+        evidence = json.loads((self.output / "evidence.json").read_bytes())
+        self.assertEqual(evidence["binding"]["refinement"], app.causal_refine.VERSION)
+        self.assertEqual(evidence["binding"]["investigation"], app.causal_investigate.VERSION)
+        self.assertEqual(result["status"], "review")
+        self.assertIsNone(result["refinement"])
+        self.assertEqual(self.replay(result["digest"])["digest"], result["digest"])
+        self.assertFalse(self.model.called)
+
+    def test_public_slice_problem_is_repaired_once_and_reverified(self):
+        from test_r53_refine import slicing
+
+        repo, case, hit = slicing()
+        self.args[1] = f"{self.project}::{repo.revision}"
+        self.ticket.write_text(
+            json.dumps(
+                dict(
+                    issue="Return a slice with integral length.",
+                    examples=[
+                        dict(args=x, actual_error="TypeError", expected=y[1])
+                        for x, y in zip(case.inputs, case.expected)
+                    ],
+                )
+            )
+        )
+
+        def observe(program, driver, inputs):
+            if "total // 3" in program:
+                return out([4], [6])
+            return hit["observations"]
+
+        self.trace.side_effect = observe
+        with patch.object(app.Repository, "open", return_value=repo):
+            result = app.run(
+                [
+                    "propose",
+                    *self.args,
+                    "--output",
+                    str(self.output),
+                    "--rules-only",
+                    "--refine",
+                    "--explain",
+                ]
+            )
+            self.assertEqual(result["refinement"], "index_type")
+            self.assertEqual(result["requests"], 0)
+            self.assertEqual(result["status"], "review")
+            self.assertIn("A:2", str(result["explanation"]))
+            self.assertIn("A:3", str(result["explanation"]))
+            self.assertIn("total // 3", (self.output / "proposal.patch").read_text())
+            n = self.trace.call_count
+            self.assertEqual(self.replay(result["digest"])["digest"], result["digest"])
+            self.assertEqual(self.trace.call_count, n)
+            self.assertEqual(self.replay(result["digest"], True)["digest"], result["digest"])
+            again = app.run(
+                [
+                    "verify",
+                    *self.args,
+                    "--output",
+                    str(self.output),
+                    "--digest",
+                    result["digest"],
+                    "--path-report",
+                ]
+            )
+            self.assertEqual(again["path_report"]["filename"], "paths.html")
+            self.assertFalse(self.model.called)
+
     def test_branch_mode_is_opt_in_replayed_and_does_not_retry_a_public_pass(self):
         result = app.run(
             [

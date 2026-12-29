@@ -23,6 +23,7 @@ from aetheros.workbench import (  # noqa: E402
     causal_context,
     causal_search,
     causal_investigate,
+    causal_refine,
     causal_iterator,
     delivery_bundle,
     execution_context,
@@ -78,7 +79,7 @@ def explain(result):
             change += "执行记录不完整，停止。"
         facts.append(change)
     for i, row in enumerate(result["attempts"], 1):
-        if row["stage"] == "recover":
+        if row["stage"] in ("recover", "refine"):
             notes.extend(facts)
             facts = []
         origin = {"written": "模型编写", "rule": "规则生成"}[row["origin"]]
@@ -86,6 +87,14 @@ def explain(result):
             address(t) for t in row.get("anchors", [row["at"]] if row.get("at") else [])
         )
         message = f"第 {i} 轮{origin}" + ("，位置 " + target if target else "") + "。"
+        if row["stage"] == "refine":
+            basis = row["basis"]
+            if row["kind"] == "normal_assignment":
+                message += f"复核第 {basis['step']} 轮的赋值路径后，重用原模型表达式。"
+            elif row["kind"] == "boundary":
+                message += f"第 {basis['step']} 轮只修好部分输入。核对剩余等号边界。"
+            elif row["kind"] == "index_type":
+                message += "在 " + address(basis["use"]) + " 发现浮点下标。回查最近赋值。"
         if row["executed"]:
             message += feedback(row["feedback"])
         elif row["status"] == "inconclusive":
@@ -243,6 +252,12 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False, captur
         rows, proposal = output[:2]
         if "investigation" in binding:
             result["investigation"] = output[2]
+        if "refinement" in binding and not proposal:
+            row, proposal = causal_refine.revise(
+                repo, grounded_revision.ground(ticket, hit), hit, rows, output[2], trace=check
+            )
+            if row:
+                rows.append(row)
         result.update(
             attempts=rows,
             session=session,
@@ -251,7 +266,7 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False, captur
             status="no_patch" if rows else "no_candidate",
         )
         if proposal:
-            code, modules, diff = causal_investigate.render(
+            code, modules, diff = causal_refine.render(
                 repo, hit["sites"], rows[-1], proposal["edits"]
             )
             require(
@@ -295,6 +310,11 @@ def arguments(argv):
             help="include a concise, verified public decision trace",
         )
     propose.add_argument(
+        "--refine",
+        action="store_true",
+        help="include investigation, then test at most one evidence-based correction without new inference",
+    )
+    propose.add_argument(
         "--investigate",
         action="store_true",
         help="after a failed search allow two branch tests and one additional edit",
@@ -337,7 +357,7 @@ def run(argv=None):
         mode = "rules" if args.rules_only else "adaptive"
         recorded = None
         require(
-            not (args.investigate and ticket.adapter == causal_iterator.PREFIX),
+            not ((args.investigate or args.refine) and ticket.adapter == causal_iterator.PREFIX),
             "choose one extension",
         )
         out.mkdir(mode=0o700)
@@ -356,7 +376,8 @@ def run(argv=None):
         mode=mode,
         model=MODEL.pin if mode == "adaptive" else None,
     )
-    investigate = args.investigate if live else "investigation" in recorded["binding"]
+    refine = args.refine if live else "refinement" in recorded["binding"]
+    investigate = (args.investigate or refine) if live else "investigation" in recorded["binding"]
     if investigate:
         require(ticket.adapter != causal_iterator.PREFIX, "choose one extension")
         version = causal_investigate.VERSION if live else recorded["binding"]["investigation"]
@@ -365,22 +386,29 @@ def run(argv=None):
             "unknown investigation version",
         )
         binding["investigation"] = version
+    if refine:
+        require(binding.get("investigation") == causal_investigate.VERSION, "incompatible review")
+        binding["refinement"] = causal_refine.VERSION
     if ticket.adapter == causal_iterator.PREFIX:
         binding["iterator"] = causal_iterator.VERSION
     if not live:
         same(binding, recorded["binding"])
     export = not live and args.path_report
     capture = [] if export else None
-    result, diff, _ = asyncio.run(
-        preview(
-            repo,
-            ticket,
-            binding,
-            recorded=recorded,
-            execute=not live and args.execute,
-            capture=capture,
+    from contextlib import nullcontext
+    from scripts.aetheros_causal_replay import operand_format
+
+    with operand_format() if refine else nullcontext():
+        result, diff, _ = asyncio.run(
+            preview(
+                repo,
+                ticket,
+                binding,
+                recorded=recorded,
+                execute=not live and args.execute,
+                capture=capture,
+            )
         )
-    )
     if live:
         prior.write(evidence, result)
         same(result, delivery_bundle.load(evidence))
@@ -421,6 +449,8 @@ def run(argv=None):
         report["interventions"] = len(result.get("investigation", {}).get("probes", []))
         report["candidate_executions"] = sum(r["executed"] for r in rows)
         report["recovery_attempted"] = any(r["stage"] == "recover" for r in rows)
+    if refine:
+        report["refinement"] = rows[-1]["kind"] if rows and rows[-1]["stage"] == "refine" else None
     if args.explain:
         report["explanation"] = explain(result)
     if export:

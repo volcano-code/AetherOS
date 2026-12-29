@@ -18,12 +18,13 @@ import sys
 sys.path.insert(0,str(Path.cwd()))
 from aetheros.workbench import causal_jobs, causal_agent, causal_retry, vector_index
 from aetheros.approvals import web
-from aetheros.workbench import causal_investigate, causal_local_view, causal_inspector, causal_search
+from aetheros.workbench import causal_refine, causal_investigate, causal_local_view, causal_inspector, causal_search
 from scripts.ci import paired_container as images
 assert causal_agent.VERSION==causal_jobs.descriptor()["version"]=="R5-03.1"
 assert causal_retry.VERSION==causal_jobs.retry_descriptor()["version"]=="R5-03.2"
 assert causal_search.VERSION=="R5-03.4"
 assert causal_investigate.VERSION=="R5-03.5.2"
+assert causal_refine.VERSION=="R5-03.6"
 assert callable(causal_local_view.build)
 assert causal_inspector.changes({"A":"a"},{"A":"b"})==[["A:1"],["A:1"]]
 assert len(vector_index.profile()["workers"])==64

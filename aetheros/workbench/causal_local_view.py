@@ -45,7 +45,7 @@ def _public_calls(result):
 
     remaining = probes()
     for number, row in enumerate(result["attempts"], 1):
-        if row["stage"] == "recover":
+        if row["stage"] in ("recover", "refine"):
             yield from remaining
         if row["executed"] or row["status"] == "inconclusive":
             origin = {"written": "模型", "rule": "规则"}[row["origin"]]
