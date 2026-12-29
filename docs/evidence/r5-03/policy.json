@@ -1,0 +1,43 @@
+{
+  "version": "R5-03.1",
+  "base": "4d2cf5f6373693acb176f05711f71069d22dfc4d",
+  "inherited": "73b93c3a4a2cf5413c6d6db5446fe1c001621d840bc7b287120f26cee6f2e22f",
+  "source": {
+    "aetheros/workbench/causal_flow.py": "2007e7449a7d03a0169e660d5424d9aab16d5b631d99da472c9e13440c8ac777",
+    "aetheros/workbench/causal_scope.py": "56bd7e9cf707cb74e6d7f97934439b282c2b563e254bf43a2e696f5b6972b955",
+    "aetheros/workbench/causal_evidence.py": "e80a6fea872604f9695ee74b0aff19f7b0136915b683145ed54c150dc23efced",
+    "aetheros/workbench/causal_edit.py": "24f48e4a634b3b1f57b5e53b070537695b6679c227a1027b5d11bd768922f8c0",
+    "aetheros/workbench/causal_prompt.py": "c2c9c5202224279d1954991e3d4e4bcf1aa46d7fa7d178d08084386bd5b3e831",
+    "aetheros/workbench/causal_agent.py": "07f3c8aeb0b458af268dc14a5bcb98b219edf46209eae4140652e959d4af81ef",
+    "aetheros/history/causal_study.py": "802e89d5a97fa8d433962405d26322aea37cc1796b65830a40238f7ec47956ce",
+    "aetheros/history/causal_score.py": "3040b17ef417514ea78424ed1f000ca3fb4de166e13f0940972dc69a83dc1e61",
+    "aetheros/history/causal_native.py": "41064490be85669577c9b1e302b8f12024ed29c18de7872518080b897f118a71",
+    "scripts/aetheros_causal.py": "5e0dc97512846e5a14d8c4ec1baa6bb90f60dfcc16c27b52b9379242cb074ef6",
+    "docs/evidence/r5-03/protocol.md": "1ccaae1a12547bdf51d9e6604539349d327d9481076b948373c97fbfb4f7812f"
+  },
+  "model": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "runtime": "0.13.4",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_thread": 12,
+    "num_gpu": 0,
+    "num_ctx": 4096,
+    "num_predict": 384
+  },
+  "edits": 3,
+  "diagnostic_calls": {
+    "direct": 0,
+    "causal": 2
+  },
+  "rule_fallback": false,
+  "retries": 0,
+  "stop": "first public pass, incomplete run or edit cap",
+  "scope": "previously disclosed regression",
+  "primary_metric": "hidden passes / all tickets",
+  "archived": "reliable"
+}
