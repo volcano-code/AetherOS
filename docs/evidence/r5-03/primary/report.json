@@ -1,0 +1,2290 @@
+{
+  "scope": "primary",
+  "batch": "6831ef129da14062fca3d061c2e4760cbb735771fbcb7034fa9fc03b679d836e",
+  "tasks": {
+    "F01": {
+      "repo": "more-itertools/more-itertools",
+      "target": "peekable._get_slice",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:15"
+          ],
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "ineffective_output"
+          ],
+          "requests": 3,
+          "tokens": 2483,
+          "completion": 186,
+          "model_ms": 67726
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "boundary",
+            "boundary"
+          ],
+          "focus": [
+            "A:4",
+            "A:4"
+          ],
+          "applied": [
+            "A:15"
+          ],
+          "errors": [
+            "ineffective_output",
+            "unchanged",
+            "duplicate_rejection"
+          ],
+          "requests": 5,
+          "tokens": 4712,
+          "completion": 428,
+          "model_ms": 142327
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:16",
+            "A:15"
+          ],
+          "errors": [
+            "wrong_result",
+            "repeated_output",
+            "protected_effect"
+          ],
+          "requests": 3,
+          "tokens": 2536,
+          "completion": 304,
+          "model_ms": 66402
+        }
+      }
+    },
+    "F02": {
+      "repo": "mahmoud/boltons",
+      "target": "get_all_subclasses",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 1,
+          "faults": [
+            "exception"
+          ],
+          "focus": [
+            "A:26"
+          ],
+          "applied": [],
+          "errors": [
+            "ineffective",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 4,
+          "tokens": 3026,
+          "completion": 298,
+          "model_ms": 81270
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "ineffective",
+            "duplicate_rejection",
+            "unbound_local"
+          ],
+          "requests": 3,
+          "tokens": 2081,
+          "completion": 218,
+          "model_ms": 43961
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "unbound_local",
+            "unbound_local",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 1990,
+          "completion": 326,
+          "model_ms": 64907
+        }
+      }
+    },
+    "F03": {
+      "repo": "pallets/click",
+      "target": "EchoingStdin._echo",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:3"
+          ],
+          "errors": [
+            "unchanged",
+            "ineffective_output",
+            "compile_error"
+          ],
+          "requests": 3,
+          "tokens": 1444,
+          "completion": 144,
+          "model_ms": 36350
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "computation",
+            "computation"
+          ],
+          "focus": [
+            "A:3",
+            "A:2"
+          ],
+          "applied": [
+            "A:3"
+          ],
+          "errors": [
+            "unchanged",
+            "ineffective_output",
+            "protected_effect"
+          ],
+          "requests": 5,
+          "tokens": 2766,
+          "completion": 246,
+          "model_ms": 75623
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:2"
+          ],
+          "errors": [
+            "compile_error",
+            "duplicate_rejection",
+            "regression"
+          ],
+          "requests": 3,
+          "tokens": 1560,
+          "completion": 225,
+          "model_ms": 47757
+        }
+      }
+    },
+    "F04": {
+      "repo": "pypa/packaging",
+      "target": "_is_threaded_cpython",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "state",
+            "state"
+          ],
+          "focus": [
+            "A:11",
+            "A:10"
+          ],
+          "applied": [
+            "A:11"
+          ],
+          "errors": [
+            "ineffective_output",
+            "unchanged",
+            "invalid_header"
+          ],
+          "requests": 5,
+          "tokens": 3257,
+          "completion": 332,
+          "model_ms": 93964
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:11"
+          ],
+          "errors": [
+            "unchanged",
+            "ineffective_output",
+            "invalid_header"
+          ],
+          "requests": 3,
+          "tokens": 1733,
+          "completion": 180,
+          "model_ms": 37534
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:10",
+            "A:11"
+          ],
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "unbound_local"
+          ],
+          "requests": 3,
+          "tokens": 1830,
+          "completion": 331,
+          "model_ms": 57164
+        }
+      }
+    },
+    "F05": {
+      "repo": "pypa/packaging",
+      "target": "generic_tags",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "passed",
+          "public": true,
+          "edits": 2,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:36"
+          ],
+          "errors": [
+            "lost_default_provider"
+          ],
+          "requests": 2,
+          "tokens": 1811,
+          "completion": 137,
+          "model_ms": 42706
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "default",
+            "default"
+          ],
+          "focus": [
+            "A:36",
+            "A:35"
+          ],
+          "applied": [
+            "A:36"
+          ],
+          "errors": [
+            "ineffective_output",
+            "compile_error",
+            "duplicate_rejection"
+          ],
+          "requests": 5,
+          "tokens": 4964,
+          "completion": 377,
+          "model_ms": 127749
+        },
+        "reliable": {
+          "status": "hidden_failed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:36"
+          ],
+          "errors": [],
+          "requests": 1,
+          "tokens": 674,
+          "completion": 53,
+          "model_ms": 14764
+        }
+      }
+    },
+    "F06": {
+      "repo": "pallets/click",
+      "target": "_length_hint",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 1,
+          "faults": [
+            "exception"
+          ],
+          "focus": [
+            "A:14"
+          ],
+          "applied": [
+            "A:14"
+          ],
+          "errors": [],
+          "requests": 2,
+          "tokens": 1314,
+          "completion": 129,
+          "model_ms": 36977
+        },
+        "direct": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:14"
+          ],
+          "errors": [],
+          "requests": 1,
+          "tokens": 631,
+          "completion": 85,
+          "model_ms": 15269
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "invalid_header",
+            "new_call",
+            "protected_effect"
+          ],
+          "requests": 3,
+          "tokens": 1981,
+          "completion": 292,
+          "model_ms": 57925
+        }
+      }
+    },
+    "F07": {
+      "repo": "mahmoud/boltons",
+      "target": "OrderedMultiDict.addlist",
+      "located": false,
+      "arms": {
+        "direct": {
+          "status": "no_location",
+          "public": false,
+          "edits": 0,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "causal": {
+          "status": "no_location",
+          "public": false,
+          "edits": 0,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "reliable": {
+          "status": "no_location",
+          "public": false,
+          "edits": 0,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        }
+      }
+    },
+    "F08": {
+      "repo": "more-itertools/more-itertools",
+      "target": "_windowed_running_max",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 1,
+          "faults": [
+            "computation"
+          ],
+          "focus": [
+            "A:6"
+          ],
+          "applied": [],
+          "errors": [
+            "loop_boundary",
+            "loop_boundary",
+            "duplicate_rejection"
+          ],
+          "requests": 4,
+          "tokens": 3307,
+          "completion": 320,
+          "model_ms": 85807
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:4"
+          ],
+          "errors": [
+            "ineffective_output",
+            "loop_boundary",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2384,
+          "completion": 305,
+          "model_ms": 70285
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:4",
+            "A:4"
+          ],
+          "errors": [
+            "regression",
+            "duplicate_ast",
+            "regression"
+          ],
+          "requests": 3,
+          "tokens": 1932,
+          "completion": 194,
+          "model_ms": 44580
+        }
+      }
+    },
+    "F09": {
+      "repo": "mahmoud/boltons",
+      "target": "BarrelList.del_slice",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:15"
+          ],
+          "errors": [
+            "ineffective_output",
+            "invalid_header",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 3162,
+          "completion": 185,
+          "model_ms": 67756
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "exception",
+            "exception"
+          ],
+          "focus": [
+            "A:15",
+            "A:16"
+          ],
+          "applied": [
+            "A:15"
+          ],
+          "errors": [
+            "ineffective_output",
+            "invalid_header",
+            "duplicate_rejection"
+          ],
+          "requests": 5,
+          "tokens": 5596,
+          "completion": 281,
+          "model_ms": 125511
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:16",
+            "A:15"
+          ],
+          "errors": [
+            "new_call",
+            "ineffective_output",
+            "runtime_error"
+          ],
+          "requests": 3,
+          "tokens": 2812,
+          "completion": 177,
+          "model_ms": 53572
+        }
+      }
+    },
+    "F10": {
+      "repo": "pypa/packaging",
+      "target": "_get_payload",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 2,
+          "faults": [
+            "exception",
+            "exception"
+          ],
+          "focus": [
+            "A:7",
+            "A:13"
+          ],
+          "applied": [
+            "A:7",
+            "A:13"
+          ],
+          "errors": [
+            "compile_error",
+            "ineffective_output",
+            "ineffective_output"
+          ],
+          "requests": 5,
+          "tokens": 3703,
+          "completion": 363,
+          "model_ms": 99313
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:7"
+          ],
+          "errors": [
+            "ineffective_output",
+            "compile_error",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2114,
+          "completion": 305,
+          "model_ms": 57918
+        },
+        "reliable": {
+          "status": "inconclusive",
+          "public": false,
+          "edits": 1,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "incomplete_execution"
+          ],
+          "requests": 1,
+          "tokens": 562,
+          "completion": 92,
+          "model_ms": 19464
+        }
+      }
+    },
+    "F11": {
+      "repo": "more-itertools/more-itertools",
+      "target": "nth_combination_with_replacement",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:21"
+          ],
+          "errors": [
+            "runtime_error",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2498,
+          "completion": 205,
+          "model_ms": 55769
+        },
+        "causal": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 3,
+          "diagnostics": 2,
+          "faults": [
+            "exception",
+            "exception"
+          ],
+          "focus": [
+            "A:20",
+            "A:18"
+          ],
+          "applied": [
+            "A:20",
+            "A:19",
+            "A:18"
+          ],
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "ineffective_output"
+          ],
+          "requests": 5,
+          "tokens": 4385,
+          "completion": 307,
+          "model_ms": 101595
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 3,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:21",
+            "A:21",
+            "A:21"
+          ],
+          "errors": [
+            "runtime_error",
+            "wrong_result",
+            "runtime_error"
+          ],
+          "requests": 3,
+          "tokens": 2353,
+          "completion": 272,
+          "model_ms": 53253
+        }
+      }
+    },
+    "F12": {
+      "repo": "pallets/click",
+      "target": "pass_obj",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 1,
+          "faults": [
+            "default"
+          ],
+          "focus": [
+            "A:9"
+          ],
+          "applied": [],
+          "errors": [
+            "protected_effect",
+            "duplicate_rejection",
+            "unchanged"
+          ],
+          "requests": 4,
+          "tokens": 2443,
+          "completion": 228,
+          "model_ms": 51983
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "compile_error",
+            "unchanged",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 1707,
+          "completion": 219,
+          "model_ms": 35703
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:9",
+            "A:9"
+          ],
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "duplicate_ast"
+          ],
+          "requests": 3,
+          "tokens": 1946,
+          "completion": 282,
+          "model_ms": 50542
+        }
+      }
+    },
+    "F13": {
+      "repo": "pallets/click",
+      "target": "Option.get_help_record",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2814,
+          "completion": 154,
+          "model_ms": 49583
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 1,
+          "faults": [
+            "default"
+          ],
+          "focus": [
+            "A:16"
+          ],
+          "applied": [],
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 4,
+          "tokens": 4009,
+          "completion": 199,
+          "model_ms": 72203
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:22",
+            "A:22"
+          ],
+          "errors": [
+            "unchanged",
+            "regression",
+            "regression"
+          ],
+          "requests": 3,
+          "tokens": 2959,
+          "completion": 301,
+          "model_ms": 69921
+        }
+      }
+    },
+    "F14": {
+      "repo": "more-itertools/more-itertools",
+      "target": "exactly_n",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 1,
+          "faults": [
+            "exception"
+          ],
+          "focus": [
+            "A:16"
+          ],
+          "applied": [
+            "A:16"
+          ],
+          "errors": [],
+          "requests": 2,
+          "tokens": 1111,
+          "completion": 132,
+          "model_ms": 32584
+        },
+        "direct": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:16"
+          ],
+          "errors": [],
+          "requests": 1,
+          "tokens": 545,
+          "completion": 101,
+          "model_ms": 15653
+        },
+        "reliable": {
+          "status": "passed",
+          "public": true,
+          "edits": 2,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:16",
+            "A:16"
+          ],
+          "errors": [
+            "ineffective_output"
+          ],
+          "requests": 2,
+          "tokens": 1129,
+          "completion": 204,
+          "model_ms": 36633
+        }
+      }
+    },
+    "F15": {
+      "repo": "pypa/packaging",
+      "target": "_format_marker",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:15"
+          ],
+          "errors": [],
+          "requests": 1,
+          "tokens": 926,
+          "completion": 81,
+          "model_ms": 24694
+        },
+        "causal": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 1,
+          "faults": [
+            "default"
+          ],
+          "focus": [
+            "A:15"
+          ],
+          "applied": [
+            "A:15"
+          ],
+          "errors": [],
+          "requests": 2,
+          "tokens": 1899,
+          "completion": 123,
+          "model_ms": 42571
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:18",
+            "A:19"
+          ],
+          "errors": [
+            "unchanged",
+            "ineffective_output",
+            "regression"
+          ],
+          "requests": 3,
+          "tokens": 2667,
+          "completion": 329,
+          "model_ms": 64213
+        }
+      }
+    },
+    "F16": {
+      "repo": "mahmoud/boltons",
+      "target": "Stats._calc_pearson_type",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "exception",
+            "exception"
+          ],
+          "focus": [
+            "A:25",
+            "A:25"
+          ],
+          "applied": [
+            "A:25"
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "duplicate_ast"
+          ],
+          "requests": 5,
+          "tokens": 5687,
+          "completion": 400,
+          "model_ms": 130951
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:25"
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "duplicate_ast"
+          ],
+          "requests": 3,
+          "tokens": 3180,
+          "completion": 265,
+          "model_ms": 65755
+        },
+        "reliable": {
+          "status": "passed",
+          "public": true,
+          "edits": 2,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:25",
+            "A:25"
+          ],
+          "errors": [
+            "wrong_result"
+          ],
+          "requests": 2,
+          "tokens": 1915,
+          "completion": 250,
+          "model_ms": 53361
+        }
+      }
+    },
+    "F17": {
+      "repo": "more-itertools/more-itertools",
+      "target": "_sample_counted",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2422,
+          "completion": 239,
+          "model_ms": 62529
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 1,
+          "faults": [
+            "exception"
+          ],
+          "focus": [
+            "A:18"
+          ],
+          "applied": [],
+          "errors": [
+            "protected_effect",
+            "invalid_header",
+            "unchanged"
+          ],
+          "requests": 4,
+          "tokens": 3458,
+          "completion": 246,
+          "model_ms": 72816
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "unchanged",
+            "invalid_reply",
+            "protected_effect"
+          ],
+          "requests": 3,
+          "tokens": 2186,
+          "completion": 251,
+          "model_ms": 59996
+        }
+      }
+    },
+    "F18": {
+      "repo": "pallets/click",
+      "target": "get_completion_script",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 2,
+          "faults": [
+            "format",
+            "format"
+          ],
+          "focus": [
+            "A:2",
+            "A:2"
+          ],
+          "applied": [
+            "A:2",
+            "A:2"
+          ],
+          "errors": [
+            "wrong_result",
+            "runtime_error",
+            "duplicate_ast"
+          ],
+          "requests": 5,
+          "tokens": 3912,
+          "completion": 668,
+          "model_ms": 130942
+        },
+        "direct": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:2",
+            "A:2"
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "wrong_result"
+          ],
+          "requests": 3,
+          "tokens": 2221,
+          "completion": 544,
+          "model_ms": 78941
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:2",
+            "A:2"
+          ],
+          "errors": [
+            "wrong_result",
+            "duplicate_ast",
+            "wrong_result"
+          ],
+          "requests": 3,
+          "tokens": 2185,
+          "completion": 558,
+          "model_ms": 92722
+        }
+      }
+    },
+    "F19": {
+      "repo": "pallets/click",
+      "target": "OptionParser._process_args_for_options",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "compile_error",
+            "preserve_suite",
+            "unchanged"
+          ],
+          "requests": 3,
+          "tokens": 2499,
+          "completion": 338,
+          "model_ms": 68932
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "boundary",
+            "boundary"
+          ],
+          "focus": [
+            "A:6",
+            "A:6"
+          ],
+          "applied": [
+            "A:16"
+          ],
+          "errors": [
+            "ineffective_output",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 5,
+          "tokens": 4357,
+          "completion": 277,
+          "model_ms": 100022
+        },
+        "reliable": {
+          "status": "failed",
+          "public": false,
+          "edits": 3,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:3",
+            "A:3"
+          ],
+          "errors": [
+            "output_truncated",
+            "runtime_error",
+            "ineffective_output"
+          ],
+          "requests": 3,
+          "tokens": 2318,
+          "completion": 525,
+          "model_ms": 100859
+        }
+      }
+    },
+    "F20": {
+      "repo": "pypa/packaging",
+      "target": "parse_tag",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "exception",
+            "exception"
+          ],
+          "focus": [
+            "A:24",
+            "A:23"
+          ],
+          "applied": [
+            "A:24"
+          ],
+          "errors": [
+            "ineffective_output",
+            "unchanged",
+            "duplicate_rejection"
+          ],
+          "requests": 5,
+          "tokens": 4237,
+          "completion": 297,
+          "model_ms": 106331
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:23"
+          ],
+          "errors": [
+            "ineffective_output",
+            "compile_error",
+            "unknown_name"
+          ],
+          "requests": 3,
+          "tokens": 2494,
+          "completion": 320,
+          "model_ms": 69414
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:23"
+          ],
+          "errors": [
+            "ineffective_output",
+            "unknown_name",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2373,
+          "completion": 452,
+          "model_ms": 98695
+        }
+      }
+    },
+    "F21": {
+      "repo": "pypa/packaging",
+      "target": "Requirement._iter_parts",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:12"
+          ],
+          "errors": [],
+          "requests": 1,
+          "tokens": 687,
+          "completion": 54,
+          "model_ms": 18341
+        },
+        "causal": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 1,
+          "faults": [
+            "format"
+          ],
+          "focus": [
+            "A:12"
+          ],
+          "applied": [
+            "A:12"
+          ],
+          "errors": [],
+          "requests": 2,
+          "tokens": 1460,
+          "completion": 106,
+          "model_ms": 32407
+        },
+        "reliable": {
+          "status": "passed",
+          "public": true,
+          "edits": 1,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:12"
+          ],
+          "errors": [],
+          "requests": 1,
+          "tokens": 558,
+          "completion": 57,
+          "model_ms": 19976
+        }
+      }
+    },
+    "F22": {
+      "repo": "mahmoud/boltons",
+      "target": "_norm_args_notimplemented",
+      "located": false,
+      "arms": {
+        "causal": {
+          "status": "no_location",
+          "public": false,
+          "edits": 0,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "direct": {
+          "status": "no_location",
+          "public": false,
+          "edits": 0,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        },
+        "reliable": {
+          "status": "no_location",
+          "public": false,
+          "edits": 0,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [],
+          "requests": 0,
+          "tokens": 0,
+          "completion": 0,
+          "model_ms": 0
+        }
+      }
+    },
+    "F23": {
+      "repo": "mahmoud/boltons",
+      "target": "FunctionBuilder.remove_arg",
+      "located": true,
+      "arms": {
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [],
+          "errors": [
+            "unchanged",
+            "duplicate_rejection",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2489,
+          "completion": 234,
+          "model_ms": 44348
+        },
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 0,
+          "diagnostics": 1,
+          "faults": [
+            "exception"
+          ],
+          "focus": [
+            "A:19"
+          ],
+          "applied": [],
+          "errors": [
+            "unchanged",
+            "ineffective",
+            "duplicate_rejection"
+          ],
+          "requests": 4,
+          "tokens": 3450,
+          "completion": 195,
+          "model_ms": 50182
+        },
+        "reliable": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:18"
+          ],
+          "errors": [
+            "compile_error",
+            "ineffective_output",
+            "unchanged"
+          ],
+          "requests": 3,
+          "tokens": 2436,
+          "completion": 391,
+          "model_ms": 103864
+        }
+      }
+    },
+    "F24": {
+      "repo": "more-itertools/more-itertools",
+      "target": "zip_broadcast",
+      "located": true,
+      "arms": {
+        "causal": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 2,
+          "faults": [
+            "default",
+            "default"
+          ],
+          "focus": [
+            "A:43",
+            "A:25"
+          ],
+          "applied": [
+            "A:43"
+          ],
+          "errors": [
+            "ineffective_output",
+            "compile_error",
+            "preserve_suite"
+          ],
+          "requests": 5,
+          "tokens": 4301,
+          "completion": 519,
+          "model_ms": 117800
+        },
+        "direct": {
+          "status": "rejected",
+          "public": false,
+          "edits": 3,
+          "executions": 1,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:43"
+          ],
+          "errors": [
+            "ineffective_output",
+            "compile_error",
+            "duplicate_rejection"
+          ],
+          "requests": 3,
+          "tokens": 2459,
+          "completion": 406,
+          "model_ms": 72038
+        },
+        "reliable": {
+          "status": "hidden_failed",
+          "public": true,
+          "edits": 2,
+          "executions": 2,
+          "diagnostics": 0,
+          "faults": [],
+          "focus": [],
+          "applied": [
+            "A:43",
+            "A:42"
+          ],
+          "errors": [
+            "ineffective_output"
+          ],
+          "requests": 2,
+          "tokens": 1271,
+          "completion": 152,
+          "model_ms": 46224
+        }
+      }
+    }
+  },
+  "totals": {
+    "direct": {
+      "tasks": 24,
+      "contacted": 22,
+      "edits": 57,
+      "executions": 17,
+      "execution_rate": 0.298246,
+      "coverage": 16,
+      "attempts_without_result": 0,
+      "diagnostics": {
+        "requests": 0,
+        "tokens": 0,
+        "completion": 0,
+        "model_ms": 0
+      },
+      "fallbacks": 0,
+      "reconsidered": 0,
+      "corrected_public": 0,
+      "corrected_hidden": 0,
+      "public": 5,
+      "passed": 5,
+      "errors": {
+        "compile_error": 6,
+        "duplicate_ast": 3,
+        "duplicate_rejection": 15,
+        "ineffective": 1,
+        "ineffective_output": 8,
+        "invalid_header": 2,
+        "loop_boundary": 1,
+        "lost_default_provider": 1,
+        "preserve_suite": 1,
+        "runtime_error": 1,
+        "unbound_local": 1,
+        "unchanged": 8,
+        "unknown_name": 1,
+        "wrong_result": 3
+      },
+      "blocked": {
+        "compile_error": 11,
+        "duplicate_ast": 8,
+        "duplicate_rejection": 28,
+        "ineffective": 1,
+        "invalid_header": 5,
+        "loop_boundary": 2,
+        "lost_default_provider": 1,
+        "new_call": 3,
+        "new_iteration": 1,
+        "preserve_suite": 9,
+        "protected_effect": 3,
+        "unbound_local": 2,
+        "unchanged": 17,
+        "unknown_name": 2
+      },
+      "corrections": {
+        "same_output": 8,
+        "improved": 6,
+        "new_regression": 0,
+        "net_improvement": 6
+      },
+      "paid_calls": 0,
+      "requests": 57,
+      "tokens": 44784,
+      "completion": 4905,
+      "model_ms": 1101205
+    },
+    "causal": {
+      "tasks": 24,
+      "contacted": 22,
+      "edits": 58,
+      "executions": 20,
+      "execution_rate": 0.344828,
+      "coverage": 16,
+      "attempts_without_result": 0,
+      "diagnostics": {
+        "requests": 34,
+        "tokens": 25420,
+        "completion": 1830,
+        "model_ms": 668984
+      },
+      "fallbacks": 0,
+      "reconsidered": 12,
+      "corrected_public": 0,
+      "corrected_hidden": 0,
+      "public": 4,
+      "passed": 4,
+      "errors": {
+        "compile_error": 3,
+        "duplicate_ast": 3,
+        "duplicate_rejection": 13,
+        "ineffective": 2,
+        "ineffective_output": 13,
+        "invalid_header": 3,
+        "loop_boundary": 2,
+        "preserve_suite": 1,
+        "protected_effect": 3,
+        "runtime_error": 1,
+        "unchanged": 8,
+        "wrong_result": 2
+      },
+      "blocked": {
+        "compile_error": 8,
+        "duplicate_ast": 13,
+        "duplicate_rejection": 26,
+        "ineffective": 4,
+        "invalid_header": 6,
+        "loop_boundary": 3,
+        "lost_default_provider": 1,
+        "new_iteration": 1,
+        "preserve_suite": 3,
+        "protected_effect": 10,
+        "unbound_local": 1,
+        "unchanged": 14
+      },
+      "corrections": {
+        "same_output": 13,
+        "improved": 4,
+        "new_regression": 1,
+        "net_improvement": 4
+      },
+      "paid_calls": 0,
+      "requests": 92,
+      "tokens": 77354,
+      "completion": 6471,
+      "model_ms": 1910928
+    },
+    "reliable": {
+      "tasks": 24,
+      "contacted": 22,
+      "edits": 57,
+      "executions": 32,
+      "execution_rate": 0.561404,
+      "coverage": 18,
+      "attempts_without_result": 1,
+      "diagnostics": {
+        "requests": 0,
+        "tokens": 0,
+        "completion": 0,
+        "model_ms": 0
+      },
+      "fallbacks": 0,
+      "reconsidered": 0,
+      "corrected_public": 3,
+      "corrected_hidden": 2,
+      "public": 5,
+      "passed": 3,
+      "errors": {
+        "compile_error": 2,
+        "duplicate_ast": 3,
+        "duplicate_rejection": 3,
+        "incomplete_execution": 1,
+        "ineffective_output": 11,
+        "invalid_header": 1,
+        "invalid_reply": 1,
+        "new_call": 2,
+        "output_truncated": 1,
+        "protected_effect": 3,
+        "regression": 6,
+        "repeated_output": 1,
+        "runtime_error": 4,
+        "unbound_local": 3,
+        "unchanged": 4,
+        "unknown_name": 1,
+        "wrong_result": 5
+      },
+      "blocked": {
+        "compile_error": 23,
+        "duplicate_ast": 20,
+        "duplicate_rejection": 9,
+        "invalid_header": 1,
+        "invalid_text": 4,
+        "new_call": 6,
+        "preserve_suite": 2,
+        "protected_effect": 11,
+        "unbound_local": 11,
+        "unchanged": 13,
+        "unknown_attribute": 2,
+        "unknown_name": 1
+      },
+      "corrections": {
+        "same_output": 11,
+        "improved": 8,
+        "new_regression": 7,
+        "net_improvement": 8
+      },
+      "paid_calls": 0,
+      "requests": 57,
+      "tokens": 42173,
+      "completion": 6018,
+      "model_ms": 1276794
+    }
+  },
+  "paired": {
+    "reliable": {
+      "both": [
+        "F14",
+        "F21"
+      ],
+      "causal_only": [
+        "F06",
+        "F15"
+      ],
+      "comparison_only": [
+        "F16"
+      ],
+      "neither": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    "direct": {
+      "both": [
+        "F06",
+        "F14",
+        "F15",
+        "F21"
+      ],
+      "causal_only": [],
+      "comparison_only": [
+        "F05"
+      ],
+      "neither": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    }
+  },
+  "observations": {
+    "F05": {
+      "direct": [
+        [
+          "value",
+          [
+            [
+              "py3",
+              "x",
+              "local"
+            ],
+            [
+              "py3",
+              "none",
+              "local"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "py3",
+              "none",
+              "win32"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "pp38",
+              "none",
+              "local"
+            ]
+          ]
+        ],
+        [
+          "value",
+          []
+        ],
+        [
+          "value",
+          [
+            [
+              "py2",
+              "none",
+              "a"
+            ],
+            [
+              "py2",
+              "none",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              "pp39",
+              "v",
+              "linux"
+            ],
+            [
+              "pp39",
+              "none",
+              "linux"
+            ]
+          ]
+        ]
+      ]
+    },
+    "F06": {
+      "causal": [
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          7
+        ]
+      ],
+      "direct": [
+        [
+          "value",
+          1
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          0
+        ],
+        [
+          "value",
+          7
+        ]
+      ]
+    },
+    "F14": {
+      "causal": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "direct": [
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          false
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ]
+      ]
+    },
+    "F15": {
+      "direct": [
+        [
+          "value",
+          "sys_platform == \"a\" or sys_platform == \"b\""
+        ],
+        [
+          "value",
+          "sys_platform == \"d\" or (sys_platform == \"e\" and sys_platform == \"f\")"
+        ],
+        [
+          "value",
+          "sys_platform == \"x\""
+        ],
+        [
+          "value",
+          "sys_platform == \"x\" or sys_platform == \"y\""
+        ],
+        [
+          "value",
+          "sys_platform == \"x\" and (sys_platform == \"y\" or sys_platform == \"z\")"
+        ],
+        [
+          "value",
+          "(sys_platform == \"q\" and sys_platform == \"r\") or (sys_platform == \"s\" and sys_platform == \"t\")"
+        ],
+        [
+          "value",
+          "sys_platform == \"u\" and sys_platform == \"v\""
+        ]
+      ],
+      "causal": [
+        [
+          "value",
+          "sys_platform == \"a\" or sys_platform == \"b\""
+        ],
+        [
+          "value",
+          "sys_platform == \"d\" or (sys_platform == \"e\" and sys_platform == \"f\")"
+        ],
+        [
+          "value",
+          "sys_platform == \"x\""
+        ],
+        [
+          "value",
+          "sys_platform == \"x\" or sys_platform == \"y\""
+        ],
+        [
+          "value",
+          "sys_platform == \"x\" and (sys_platform == \"y\" or sys_platform == \"z\")"
+        ],
+        [
+          "value",
+          "(sys_platform == \"q\" and sys_platform == \"r\") or (sys_platform == \"s\" and sys_platform == \"t\")"
+        ],
+        [
+          "value",
+          "sys_platform == \"u\" and sys_platform == \"v\""
+        ]
+      ]
+    },
+    "F21": {
+      "direct": [
+        [
+          "value",
+          "r @ file:///r ; os_name == 'x'"
+        ],
+        [
+          "value",
+          "other[cli] @ file:///c ; extra == 'cli'"
+        ],
+        [
+          "value",
+          "p[x,y]==2; python_version < '3.9'"
+        ],
+        [
+          "value",
+          "p"
+        ],
+        [
+          "value",
+          "demo[a] @ file:///d"
+        ],
+        [
+          "value",
+          "core!=2"
+        ]
+      ],
+      "causal": [
+        [
+          "value",
+          "r @ file:///r ; os_name == 'x'"
+        ],
+        [
+          "value",
+          "other[cli] @ file:///c ; extra == 'cli'"
+        ],
+        [
+          "value",
+          "p[x,y]==2; python_version < '3.9'"
+        ],
+        [
+          "value",
+          "p"
+        ],
+        [
+          "value",
+          "demo[a] @ file:///d"
+        ],
+        [
+          "value",
+          "core!=2"
+        ]
+      ]
+    }
+  }
+}
