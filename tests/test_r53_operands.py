@@ -90,6 +90,18 @@ class OperandTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             study.summary(data)
 
+    def test_reject_repeating_enclosing_predicate_as_a_single_operand(self):
+        for original, replacement in [
+            ("x is str", "x is not None and y is str"),
+            ("x is None", "x is not None"),
+            ("x + 1", "x + 1"),
+        ]:
+            tree = ast.parse(original, mode="eval").body
+            role = "compared" if isinstance(tree, ast.Compare) else "left"
+            value = values.Value("A:2", tree, tree.left, role)
+            with self.subTest(source=original), self.assertRaises(ValueError):
+                value.expression(ast.parse(replacement, mode="eval").body)
+
     def test_unicode_fstring_grouping_and_operand_labels(self):
         root = ast.parse("f'{文字*2 + 1}'", mode="eval").body
         part = next(x for x in ast.walk(root) if isinstance(x, ast.Name))

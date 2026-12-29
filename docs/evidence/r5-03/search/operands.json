@@ -1,0 +1,1212 @@
+{
+  "F05": {
+    "prefix": "489c328c89d8fdcdd3c07a8419c6ba4e2af73996c97cf651801449d9b29f4a95",
+    "session": {
+      "arm": "q8",
+      "session_sha256": "39c45e133abd08c792579178cc6d854d27990bff3c022b62f153b7381a7dc338",
+      "version": "0.13.4",
+      "exited": true,
+      "removed": true
+    },
+    "diagnosis": {
+      "probes": [],
+      "exception": null,
+      "operands": {
+        "V1": {
+          "at": "A:9",
+          "role": "compared",
+          "original": "e086f949c291f5681d28ba2f146b8666a184fbd2a40d520f223ae2f2f89f9931"
+        },
+        "V2": {
+          "at": "A:9",
+          "role": "compared with",
+          "original": "42b45b650cb735b773fe97a7fa808600332c3b11d06a7c675d78421412423bda"
+        },
+        "V3": {
+          "at": "A:7",
+          "role": "condition 1",
+          "original": "c724c5b14a81be62b1cb6bba45a85cc2f812df6a91c04393e36009ede6638bd4"
+        },
+        "V4": {
+          "at": "A:7",
+          "role": "condition 2",
+          "original": "db2c28ad70388db71db1156ece444c729ea8f4e8d346f93da0b76e47a262f714"
+        },
+        "V5": {
+          "at": "A:7",
+          "role": "compared",
+          "original": "cc394fcc17a56e85146f72d97866dd20944f887e27e231b265a5047a70d4b42f"
+        }
+      }
+    },
+    "row": {
+      "stage": "recover",
+      "turn": {
+        "request_sha256": "47adb2fd0ff4bab868eebe571792823195a75bca7265ae575ab794cf13d24780",
+        "elapsed_ms": 26937,
+        "elapsed_ns": 26936316658,
+        "version": "0.13.4",
+        "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "finish": "stop",
+        "response": "{\"fix\": {\"at\": \"V1\", \"expr\": \"v is not None\"}, \"other\": {\"at\": \"V2\", \"expr\": \"v is not None\"}}\n    ",
+        "usage": {
+          "prompt_tokens": 728,
+          "completion_tokens": 43,
+          "total_tokens": 771
+        },
+        "sha256": "8a42adf62fdd6cad220f658808a03ac16b14534ec87bd3c792a56636ca9d0e91"
+      },
+      "executed": true,
+      "status": "failed",
+      "layer": "execution",
+      "selected": "fix",
+      "error": "wrong_result",
+      "candidates": [
+        {
+          "at": "A:9",
+          "request": "89fd41fafd4bf802a4feaad7f217c66fafd8e8ff48a36e2e345b3419290ba8a0",
+          "role": "fix",
+          "error": null,
+          "layer": "review",
+          "syntax": "9fc3686dcfb5dfd0a4cb989dc8336425432ceed411f40734a6410730ade8694d",
+          "hypothesis": "77c77df4a322c5cd875ab5672e080b6ff0b1d913a019228256cd9e35aba5f218",
+          "repairs": [
+            "predicate_span"
+          ]
+        },
+        {
+          "at": "A:9",
+          "request": "827c3150b230cd06efc228be43701740af9d25aecd12ac2b53d6c8b5eb4cafd3",
+          "role": "other",
+          "error": null,
+          "layer": "review",
+          "syntax": "244fa76afc34a963adc0df0ce87d234c6eb62c0827d612747c170cc60549137a",
+          "hypothesis": "04c320e17480fcf799e96985fca9ead211f37e89d20b89838212582d1d4b03bc",
+          "repairs": [
+            "predicate_span"
+          ]
+        }
+      ],
+      "repairs": [],
+      "origin": "written",
+      "route": null,
+      "diagnostic": "8f22c948c892d1848627ca93117a2b3ed8633dac75a692e4f0541ebecfc5fb0c",
+      "operands": {
+        "fix": "V1",
+        "other": "V2"
+      },
+      "at": "A:9",
+      "syntax": "9fc3686dcfb5dfd0a4cb989dc8336425432ceed411f40734a6410730ade8694d",
+      "hypothesis": "77c77df4a322c5cd875ab5672e080b6ff0b1d913a019228256cd9e35aba5f218",
+      "patch": "4566a8fb7a91f0301984b17596e5ff40782c63c9b7367bd2d80198601edcfaf2",
+      "tool": "branch",
+      "evidence": {
+        "at": "A:9",
+        "kind": "If",
+        "failed": [
+          2
+        ],
+        "stable": [
+          3
+        ],
+        "edges": {
+          "false": [
+            2
+          ],
+          "true": [
+            3
+          ]
+        },
+        "unseen": [],
+        "controls": [
+          [
+            "A:6",
+            "body"
+          ]
+        ],
+        "repeated": false
+      },
+      "feedback": {
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "repaired": [],
+        "regressed": [],
+        "exceptions": [],
+        "outcomes": "8b8368dac80b248a4ebf3ac578bbf3931989ffc15ce6c569deab512ab74fd055",
+        "counterexample": {
+          "input": [
+            true,
+            {
+              "A": "old"
+            },
+            {
+              "A": "new"
+            }
+          ],
+          "observed": [
+            "value",
+            [
+              true,
+              [
+                [
+                  "A",
+                  "old"
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "value",
+            [
+              true,
+              [
+                [
+                  "A",
+                  "new"
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "observed": [
+        {
+          "events": [
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              true,
+              [
+                [
+                  "A",
+                  "old"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              true,
+              [
+                [
+                  "A",
+                  "z"
+                ],
+                [
+                  "B",
+                  "old"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              true,
+              [
+                [
+                  "C",
+                  ""
+                ],
+                [
+                  "D",
+                  null
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              8,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "line",
+              ""
+            ],
+            [
+              12,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              true,
+              [
+                [
+                  "A",
+                  "keep"
+                ],
+                [
+                  "X",
+                  "1"
+                ]
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "request": "602d2ec57218a3435415581fac565b6efab6eb5c07b0c9828b8f48d825c7c655",
+        "observed": [
+          {
+            "events": [
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                8,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                true,
+                [
+                  [
+                    "A",
+                    "old"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                8,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                8,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                true,
+                [
+                  [
+                    "A",
+                    "z"
+                  ],
+                  [
+                    "B",
+                    "old"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                8,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                9,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                true,
+                [
+                  [
+                    "C",
+                    ""
+                  ],
+                  [
+                    "D",
+                    null
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                8,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                9,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "line",
+                ""
+              ],
+              [
+                12,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                true,
+                [
+                  [
+                    "A",
+                    "keep"
+                  ],
+                  [
+                    "X",
+                    "1"
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "program": null,
+    "modules": null
+  },
+  "F06": {
+    "prefix": "a2074797072ef5229b959daa44078e4868f8a9cf3e2ae5a2bdeb33c407cf9fae",
+    "session": {
+      "arm": "q8",
+      "session_sha256": "8fa2e102d93ed7e4ccc7dd23f4451c67670e9edfc2a00f66df16f19473951af5",
+      "version": "0.13.4",
+      "exited": true,
+      "removed": true
+    },
+    "diagnosis": {
+      "probes": [],
+      "exception": null,
+      "operands": {
+        "V1": {
+          "at": "A:2",
+          "role": "arg 1 of sysconfig.get_config_var",
+          "original": "cc81e1a91e70f5b780e6ecdb40f8c9f236817a29b4006ac24ee020d8a5be6254"
+        },
+        "V2": {
+          "at": "A:4",
+          "role": "interpolation",
+          "original": "6cb8b2b0b9b4ee00cba2d5132fa2b6eb73bfd8baff8aa7a8fb0d789188601d60"
+        }
+      }
+    },
+    "row": {
+      "stage": "recover",
+      "turn": {
+        "request_sha256": "1973adf4f3d86e620fd0caa694ebd11e200b18e635aa6fcde6ef70cc54fb6a59",
+        "elapsed_ms": 24755,
+        "elapsed_ns": 24754071565,
+        "version": "0.13.4",
+        "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "finish": "stop",
+        "response": "{\"fix\": {\"at\": \"V1\", \"expr\": \"PYEMSCRIPTEN_PLATFORM_VERSION\"}, \"other\": {\"at\": \"V2\", \"expr\": \"PYEMSCRIPTEN_ABI_VERSION\"}}",
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 45,
+          "total_tokens": 687
+        },
+        "sha256": "47cd22f7f1d1a4d7e4be700388c5c560f4435cdc2ddf97b9b640d73e40cb48ed"
+      },
+      "executed": false,
+      "status": "rejected",
+      "layer": "policy",
+      "selected": null,
+      "error": "protected_effect",
+      "candidates": [
+        {
+          "at": "A:2",
+          "request": "0c4e9fdff8976d4912563740c7ab4be97a075b0f6bea6e61039ca0b750189910",
+          "role": "fix",
+          "error": "protected_effect",
+          "layer": "policy"
+        },
+        {
+          "at": "A:4",
+          "request": "db57acc8a43f5695577853a33f52089b1835cc5adcd47e16eb27d65af0216931",
+          "role": "other",
+          "error": "unknown_name",
+          "layer": "policy"
+        }
+      ],
+      "repairs": [],
+      "origin": "written",
+      "route": null,
+      "diagnostic": "5dab36572b1c3861790fdd304d2b2a80bce8857d9463571c07551f28f2c0f888",
+      "operands": {
+        "fix": "V1",
+        "other": "V2"
+      }
+    },
+    "calls": [],
+    "program": null,
+    "modules": null
+  },
+  "F07": {
+    "prefix": "d525234094dbf659e49603f8a20f78dbfdb44194d2035561821d454bdd9b8803",
+    "session": {
+      "arm": "q8",
+      "session_sha256": "b796653f1bfdb5fc6683ce14b058561d2c1eaa1902c71db27b19f56a1fca9ae7",
+      "version": "0.13.4",
+      "exited": true,
+      "removed": true
+    },
+    "diagnosis": {
+      "probes": [],
+      "exception": null,
+      "operands": {
+        "V1": {
+          "at": "A:3",
+          "role": "compared",
+          "original": "96bcee8c5c2e7bc8271d380329a18ef9b110096b4e131a16f26cbc6866e3214a"
+        },
+        "V2": {
+          "at": "A:3",
+          "role": "compared with",
+          "original": "28abf46889ead92d734b2825f09d7d76e8d7f035355e487e1aa717f98bede698"
+        },
+        "V3": {
+          "at": "A:2",
+          "role": "condition 1",
+          "original": "e206cf64a4870a8ca5df4f91263e7e56664779e3a015afc5c159c3286e6faac7"
+        },
+        "V4": {
+          "at": "A:2",
+          "role": "condition 2",
+          "original": "f15e609b6b8c510272e8a023ddfe32c7e2598669b5fee93dfbbd48da96761ada"
+        },
+        "V5": {
+          "at": "A:2",
+          "role": "compared",
+          "original": "96bcee8c5c2e7bc8271d380329a18ef9b110096b4e131a16f26cbc6866e3214a"
+        },
+        "V6": {
+          "at": "A:6",
+          "role": "arg 1 of rv.encode",
+          "original": "03026bc73577e7b59f26fe6548af165229bc025ee06081d56a53dd34cba155d8"
+        }
+      }
+    },
+    "row": {
+      "stage": "recover",
+      "turn": {
+        "request_sha256": "cb3935f7451d74da458dfc49be39052567a45096e250c0971de9814b5b130d73",
+        "elapsed_ms": 24298,
+        "elapsed_ns": 24296411412,
+        "version": "0.13.4",
+        "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "finish": "stop",
+        "response": "{\"fix\": {\"at\": \"V1\", \"expr\": \"self.type is not None and not isinstance(rv, self.type)\"}, \"other\": {\"at\": \"V1\", \"expr\": \"self.type is not None and isinstance(rv, self.type)\"}}\n    ",
+        "usage": {
+          "prompt_tokens": 652,
+          "completion_tokens": 58,
+          "total_tokens": 710
+        },
+        "sha256": "342a7383ff33c822a031e44e21f0ddf88653736f12aa9c38328deaa99d243fa3"
+      },
+      "executed": true,
+      "status": "failed",
+      "layer": "execution",
+      "selected": "fix",
+      "error": "ineffective_output",
+      "candidates": [
+        {
+          "at": "A:3",
+          "request": "361149620a19f0d2036e5a9f376049eddd32f182939a1fdafeb6346d68a86592",
+          "role": "fix",
+          "error": null,
+          "layer": "review",
+          "syntax": "2169a39f4f16936e429887ca9f7aa2d652b156828f341e130dfb1efbbde980f3",
+          "hypothesis": "362400d3cc2b8b8bc1a9291b20748f7ede9eb6085f682b6e70bdb1e878f0d0e5",
+          "repairs": [
+            "predicate_span"
+          ]
+        },
+        {
+          "at": "A:3",
+          "request": "629db773940c660bee93a2e8dc828370f7a200e80210b6cf6d0c12df269ec633",
+          "role": "other",
+          "error": null,
+          "layer": "review",
+          "syntax": "8a70ae9211becefe571fa36f7278007e942b960be995b1e54e3726a7c3cfabf8",
+          "hypothesis": "454f69871fe00c91d5f9a3d1c26a2f9639d7303b3ec31ce80b5866d2469915a1",
+          "repairs": [
+            "predicate_span"
+          ]
+        }
+      ],
+      "repairs": [],
+      "origin": "written",
+      "route": null,
+      "diagnostic": "4738f9528b1c19f43f45c459012773d3f40c0a04592e5add0144efcc16d5a29e",
+      "operands": {
+        "fix": "V1",
+        "other": "V1"
+      },
+      "at": "A:3",
+      "syntax": "2169a39f4f16936e429887ca9f7aa2d652b156828f341e130dfb1efbbde980f3",
+      "hypothesis": "362400d3cc2b8b8bc1a9291b20748f7ede9eb6085f682b6e70bdb1e878f0d0e5",
+      "patch": "f1817af51d1ab0f917526ca7778bde75181ff727a842355ad452a6593a2eab4c",
+      "tool": "branch",
+      "evidence": {
+        "at": "A:3",
+        "kind": "If",
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "stable": [],
+        "edges": {
+          "false": [
+            0,
+            1,
+            2
+          ]
+        },
+        "unseen": [
+          "true"
+        ],
+        "controls": [
+          [
+            "A:2",
+            "true"
+          ]
+        ],
+        "repeated": false
+      },
+      "feedback": {
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "repaired": [],
+        "regressed": [],
+        "exceptions": [],
+        "outcomes": "33781eff9bdbb3d3fe198287e0a7443a0ae3b3971f9d3a10a75a7bc43e7951ef",
+        "counterexample": {
+          "input": [
+            "path",
+            "text",
+            "tmp/a"
+          ],
+          "observed": [
+            "value",
+            [
+              "bytes",
+              "tmp/a"
+            ]
+          ],
+          "expected": [
+            "value",
+            [
+              "path",
+              "tmp/a"
+            ]
+          ]
+        }
+      },
+      "observed": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "bytes",
+              "tmp/a"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "bytes",
+              "."
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              6,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "bytes",
+              "中文/file"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "line",
+              ""
+            ],
+            [
+              7,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "text",
+              "sample"
+            ]
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "request": "4509c7f185d47f4ea6ef6efb935f79f8541b1c4266c0718bf79254146c6d5601",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                "bytes",
+                "tmp/a"
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                "bytes",
+                "."
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                6,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                "bytes",
+                "中文/file"
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "line",
+                ""
+              ],
+              [
+                7,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                "text",
+                "sample"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "program": null,
+    "modules": null
+  }
+}

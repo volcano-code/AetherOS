@@ -32,6 +32,18 @@ class Value:
 
     def expression(self, new):
         old = self.part
+        if (
+            self.role in ("compared", "compared with")
+            and isinstance(old, (ast.Name, ast.Attribute, ast.Constant))
+            and isinstance(new, (ast.Compare, ast.BoolOp))
+        ):
+            raise ValueError("full predicate supplied as one operand")
+        if any(
+            ast.dump(node) == ast.dump(self.root)
+            for node in ast.walk(new)
+            if type(node) is type(self.root)
+        ):
+            raise ValueError("outer expression nested in itself")
         if ast.dump(new) == ast.dump(old):
             raise ValueError("unchanged")
         if any(

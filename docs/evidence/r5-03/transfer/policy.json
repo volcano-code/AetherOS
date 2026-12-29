@@ -1,0 +1,31 @@
+{
+  "inherited": "690f11e224a6465be2f936896ba6be9630c090f39b6ff0dea4b05e3a500876a9",
+  "version": "R5-03.5.2",
+  "sources": {
+    "aetheros/workbench/causal_translation.py": "54743d7fd4cc0954dd95f6c07501e735ce22b5cdb87e96fa6f13fd19a8b44bd1",
+    "aetheros/workbench/causal_interventions.py": "16fc133ceec667b285c611e777eee8394726f4b7187f30ec522ae93c9d51acce",
+    "aetheros/workbench/causal_operands.py": "67c23bcc0098ceb2d65c81a2cdbff64cbf9a03d08d0dc0adbe541c5e4e2b0079",
+    "aetheros/workbench/causal_investigate.py": "8e61b348987490ab9171179961cbbaf729737af2c4928a33837f685d10cc5c4a",
+    "aetheros/history/causal_transfer.py": "da8c0693c01d67e2b7d3ba5481de5893285dc29b3b46a2508eaae79fbffca80a",
+    "scripts/aetheros_causal_transfer.py": "70b1978c3ace91c36409a24cf723e9a42b67ce965a0dd9203b355f65e7ffdb41",
+    "docs/evidence/r5-03/transfer/protocol.md": "e027efd1f71624df3f6a85972904e71e68df1c1ed38231f9cf5d12b911d043d9"
+  },
+  "exclude": "484c0b97070d19c0a25a7317e95097c7ed5baaf44d63d3c17945ef90a406ca31",
+  "size": 10,
+  "extra_edits": 1,
+  "diagnostic_probes": 2,
+  "extra_requests": 1,
+  "arms": [
+    "rules",
+    "guided",
+    "adaptive",
+    "rules_plus",
+    "adaptive_plus"
+  ],
+  "shared_prefix": {
+    "rules_plus": "rules",
+    "adaptive_plus": "adaptive"
+  },
+  "retries": 0,
+  "primary": "held passes including location / registered tasks"
+}
