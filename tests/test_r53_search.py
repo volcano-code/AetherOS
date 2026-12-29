@@ -8,11 +8,48 @@ from aetheros.history.ten_model import decode
 from aetheros.workbench import causal_search as search, autopilot
 from aetheros.workbench.edit_policy import EditError
 from test_r53_agent import out
+from test_r53_evidence import events
 from test_r5_edit import fixture
 
 
 def draft(fix, alternative=None, at="A:2"):
     return dict(fix=dict(at=at, expr=fix), other=dict(at=at, expr=alternative or fix))
+
+
+class Exceptions(unittest.TestCase):
+    def test_exception_in_handler_follows_the_operation_that_failed(self):
+        src = {
+            "A": "def parse(x):\n    try:\n        n = int(x)\n    except ValueError:\n        raise TypeError('bad')\n    return n"
+        }
+        trace = events(2, 3, (3, "ValueError"), 4, 5, (5, "TypeError"), exc="TypeError")
+        trace["frames"] = [[5, {}]]
+        ticket = autopilot.Ticket("treat blanks as zero", [[""]], [["value", 0]], [trace["value"]])
+        p = search.Profile(src, [trace], ticket.expected, ticket.issue)
+        h = dict(observations=[trace], grounding="")
+        chain = search.translations(p, h["observations"])
+        self.assertEqual(
+            chain,
+            [dict(case=0, source="A:3", caught="ValueError", handler="A:5", raised="TypeError")],
+        )
+        question = search.request(p, ticket, src, h, [])
+        self.assertIn("ValueError", question["context"])
+        self.assertEqual(
+            question["schema"]["properties"]["fix"]["properties"]["at"]["enum"], ["A:3"]
+        )
+
+    def test_handled_failure_and_unrelated_final_error_do_not_form_a_chain(self):
+        src = {
+            "A": "def parse(x):\n    try:\n        n = int(x)\n    except ValueError:\n        n = 0\n    raise TypeError('unrelated')"
+        }
+        obs = [events(2, 3, (3, "ValueError"), 4, 5, 6, (6, "TypeError"), exc="TypeError")]
+        p = search.Profile(src, obs, [["value", 0]], "default")
+        self.assertEqual(search.translations(p, obs), [])
+
+    def test_missing_terminal_event_stays_ambiguous(self):
+        src = {"A": "def f(x):\n    try:\n        int(x)\n    except ValueError:\n        return 0"}
+        obs = [events(2, 3, (3, "ValueError"), 4, 5, outcome=0)]
+        p = search.Profile(src, obs, [["value", 1]], "bad result")
+        self.assertEqual(search.translations(p, obs), [])
 
 
 class Search(unittest.TestCase):

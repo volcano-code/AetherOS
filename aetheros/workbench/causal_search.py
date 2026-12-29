@@ -1,7 +1,7 @@
 """R5-03.4. Public execution feedback for evidence-bound expression edits.
 
-Each slot runs either one independently authored change or one ranked rule.
-Rules never fill a rejected model slot. All candidates edit the original parent.
+Each slot runs at most one candidate. A path-confirmed second edit may retain a
+prior change from the same author. Rules never fill a rejected model slot.
 """
 
 import ast
@@ -13,6 +13,8 @@ from aetheros.history.ten_model import obj
 from . import (
     atomic_edit,
     causal_agent as base,
+    causal_closure,
+    causal_progress,
     causal_fragments as fragments,
     causal_prompt as prompt,
     causal_retry as retry,
@@ -72,14 +74,61 @@ def _target(profile, at):
     )
 
 
+def translations(profile, observations):
+    """Pair observed exceptions in a try body and its handler, without guessing a cause.
+
+    Only use the adjacent events leading into an explicitly raised terminal error.
+    Earlier swallowed exceptions and unrelated later failures do not qualify.
+    """
+    flow = profile.flow
+    chains = []
+    for i in profile.failed:
+        obs = observations[i]
+        if obs["value"][0] != "error":
+            continue
+        errors = [
+            (flow.site(line), exc) for line, event, exc in obs["events"] if event == "exception"
+        ]
+        if len(errors) < 2:
+            continue
+        (source, caught), (handler, raised) = errors[-2:]
+        if (
+            source not in profile.ranked
+            or handler not in profile.ranked
+            or i not in profile.origins.get(handler, ())
+            or raised != obs["value"][1]
+            or not isinstance(flow.nodes[handler], ast.Raise)
+        ):
+            continue
+        blocks = {owner for owner, arm in flow.points[handler].controls if arm == "handler"}
+        if any(owner in blocks and arm == "try" for owner, arm in flow.points[source].controls):
+            chains.append(
+                dict(case=i, source=source, caught=caught, handler=handler, raised=raised)
+            )
+    return chains
+
+
 def request(profile, ticket, sources, hit, history):
     facts = [
         _excerpt(ticket.issue, 560),
         _excerpt(prompt._cases(profile, hit, ticket), 900),
         _excerpt(hit["grounding"], 345),
     ]
+    chains = translations(profile, hit["observations"])
+    if chains:
+        facts.append(
+            "Earlier exception and later explicit raise in its handler: "
+            + previous._show(chains[:2], 238)
+        )
     if history:
-        facts.append(_excerpt(prompt._prior(history), 1060))
+        past = prompt._prior(history)
+        if hit.get("continued"):
+            past = past.replace(
+                "Rejected on original; do not repeat:",
+                "Results so far. Repair the next failure:",
+                1,
+            )
+        facts.append(_excerpt(past, 1060))
     texts = [_compact(v) for v in sources.values()]
     facts.extend(_excerpt(v, 1920 // len(texts)) for v in texts)
     facts.append("Targets: ID, statement kind, OLD expression, public evidence.")
@@ -88,8 +137,15 @@ def request(profile, ticket, sources, hit, history):
         for h in history
         if "at" in h and h["error"] in ("ineffective_output", "repeated_output")
     }
+    # Prefer repairable producers. A try header cannot hold a new expression.
+    operands = [
+        at for at in profile.ranked if fragments.operand(profile.flow.nodes[at]) is not None
+    ]
+    upstream = {c["source"] for c in chains}
     allowed = []
-    for at in sorted(profile.ranked, key=lambda key: key in unproductive)[:TARGETS]:
+    for at in sorted(
+        operands or profile.ranked, key=lambda key: (key in unproductive, key not in upstream)
+    )[:TARGETS]:
         line = _target(profile, at)
         if _size("\n".join([SYSTEM, *facts, line])) > BUDGET:
             break
@@ -105,7 +161,7 @@ def request(profile, ticket, sources, hit, history):
     )
 
 
-def _select(repo, sites, sources, profile, answers, row, prior):
+def _select(repo, sites, sources, profile, answers, row, prior, view):
     seen = {r["syntax"] for r in prior if "syntax" in r}
     disproved = {
         r["hypothesis"] for r in prior if r["error"] in ("ineffective_output", "repeated_output")
@@ -127,9 +183,10 @@ def _select(repo, sites, sources, profile, answers, row, prior):
             if token in rejected:
                 item["prior"] = rejected[token]
                 raise EditError("policy", "duplicate_rejection")
-            proposal = fragments.compile_change(repo, sites, sources, profile, at, answer["expr"])
+            compiler = view.compile_change if view else fragments.compile_change
+            proposal = compiler(repo, sites, sources, profile, at, answer["expr"])
             key = fragments.identity(proposal)
-            hypothesis = previous._hypothesis(proposal["edits"][0])
+            hypothesis = previous._hypothesis(proposal.get("inner_edit", proposal["edits"][-1]))
             item.update(syntax=key, hypothesis=hypothesis, repairs=proposal["repairs"])
             check(key not in seen, "policy", "duplicate_ast")
             check(hypothesis not in disproved, "policy", "duplicate_hypothesis")
@@ -185,37 +242,72 @@ async def solve(repo, ticket, hit, ask, *, trace, mode="adaptive"):
         "execution",
         "invalid_parent",
     )
+    grounding = previous._ground(repo, hit, sources)
+    closure = causal_closure.focus(sources, parent)
+    if closure:
+        sources = closure.sources
+        grounding = (
+            "Returned closure. Factory parameters: "
+            + ", ".join(closure.parameters)
+            + ". "
+            + grounding
+        )
+    observations = closure.observations if closure else parent
     profile = Profile(
         sources,
-        parent,
+        observations,
         ticket.expected,
         ticket.issue,
         aliases={"B": hit.get("edge", {}).get("name")},
     )
     if not profile.ranked:
         return [], None
-    hit = dict(hit, grounding=previous._ground(repo, hit, sources))
+    hit = dict(hit, grounding=grounding, observations=observations)
     catalog = None
     rows, history = [], []
+    pending = None
     for i in range(EDITS):
+        carry, pending = pending, None
         item = None
-        if mode == "rules" or i == 1:
+        if carry and mode == "rules":
+            item = carry.rule(repo, sites, sources, rows)
+            if item is None:
+                carry = None
+        if not carry and (mode == "rules" or i == 1):
             if catalog is None:
-                catalog = fragments.catalog(repo, sites, sources, profile, issue=ticket.issue)
+                catalog = (
+                    closure.catalog(repo, sites, profile, ticket)
+                    if closure
+                    else fragments.catalog(
+                        repo, sites, sources, profile, issue=ticket.issue, observations=parent
+                    )
+                )
             item = _next(profile, catalog, rows)
             if not item and mode == "rules":
                 break
+        active = carry.profile if carry else profile
         if item:
             row = retry._applied(item, "correct" if i else "edit", False)
             row["route"] = None
             rows.append(row)
             proposal = item.proposal
         else:
-            question = request(profile, ticket, sources, hit, history)
+            context = hit
+            if carry:
+                movement = carry.movement
+                note = f"Exception moved from {movement['source']} to {movement['to']}. Keep the first edit shown below. Fix only the newly reached target. "
+                context = dict(
+                    hit, observations=carry.observations, grounding=note + grounding, continued=True
+                )
+            question = request(
+                active, ticket, carry.sources if carry else sources, context, history
+            )
             row, answers = await base._ask(ask, question, None, rows)
             row.update(origin="written", route=None)
             proposal = (
-                _select(repo, sites, sources, profile, answers, row, rows[:-1]) if answers else None
+                _select(repo, sites, sources, active, answers, row, rows[:-1], carry or closure)
+                if answers
+                else None
             )
             if not proposal:
                 history.append(
@@ -224,8 +316,14 @@ async def solve(repo, ticket, hit, ask, *, trace, mode="adaptive"):
                     else dict(error=row["error"])
                 )
                 continue
-        lens = _lens(profile, row["at"])
-        row.update(tool=lens, evidence=profile.inspect(row["at"], lens), layer="execution")
+        if carry:
+            row["continued"] = carry.patch
+        lens = _lens(active, row["at"])
+        row.update(tool=lens, evidence=active.inspect(row["at"], lens), layer="execution")
+        if closure:
+            row["evidence"]["closure"] = closure.receipt()
+        if chain := translations(active, carry.observations if carry else observations):
+            row["evidence"]["exceptions"] = chain
         program = execution_context.bundle(repo, hit, proposal["code"])
         observed = trace(program, ticket.driver(sites["A"]), ticket.inputs)
         if not previous._confirmed(observed, len(ticket.inputs)):
@@ -241,6 +339,12 @@ async def solve(repo, ticket, hit, ask, *, trace, mode="adaptive"):
         )
         if not error:
             return rows, proposal
+        if not closure and not carry:
+            progress = causal_progress.moved(ticket, hit, sources, profile, row, proposal)
+            if progress:
+                row["movement"] = progress.movement
+                if mode == "rules" or row["origin"] == "written":
+                    pending = progress
         history.append(
             dict(
                 error=error,
@@ -248,7 +352,7 @@ async def solve(repo, ticket, hit, ask, *, trace, mode="adaptive"):
                 counterexample=facts["counterexample"],
                 regressed=facts["regressed"],
                 repaired=facts["repaired"],
-                change=_excerpt(proposal["edits"][0]["new"], 155),
+                change=_excerpt(proposal.get("inner_edit", proposal["edits"][-1])["new"], 155),
                 origin=row["origin"],
             )
         )

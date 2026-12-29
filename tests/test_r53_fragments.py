@@ -119,6 +119,35 @@ class Fragments(TestCase):
         self.setup_problem(source.replace("yield x, y", "ys.clear()"), [2, 3, 4, 3, 2, 3, 2])
         self.assertFalse(snapshots())
 
+    def test_an_optional_callback_cannot_be_silently_skipped_along_a_new_branch(self):
+        self.setup_problem(
+            "def sort(values, project=None, strict=True):\n"
+            "    items = values if project is None else map(project, values)\n"
+            "    return tuple(items)",
+            [2, 3],
+        )
+        for expression in (
+            "values if project is None else map(project, values) if not strict else values",
+            "values if strict or project is None else map(project, values)",
+            "values",
+            "values if project is None else (strict and map(project, values))",
+        ):
+            with self.subTest(text=expression), self.assertRaisesRegex(EditError, "lost_callback"):
+                self.apply("A:2", expression)
+        self.assertTrue(
+            self.apply("A:2", "map(project, values) if project is not None else values")
+        )
+        self.assertTrue(
+            self.apply("A:2", "tuple(map(project, values)) if project is not None else values")
+        )
+        self.assertTrue(self.apply("A:3", "list(items)"))
+
+    def test_callback_restriction_does_not_classify_unrelated_calls_as_optional(self):
+        self.setup_problem(
+            "def choose(x, transform):\n    return transform(x) if x is not None else None", [2]
+        )
+        self.assertTrue(self.apply("A:2", "x"))
+
     def test_cannot_copy_or_claim_an_offered_alternative(self):
         self.setup_problem("def off(n):\n    return n - 1", [2])
         draft = self.apply("A:2", "n + 1")

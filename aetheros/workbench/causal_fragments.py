@@ -1,6 +1,7 @@
 """One grounded edit per proposal. Preserve the statement, suites and UTF-8 offsets."""
 
 import ast
+from collections import Counter
 from copy import deepcopy
 from io import StringIO
 import re
@@ -89,7 +90,71 @@ def _line(source, stmt, old, new):
     return dedent("\n".join(lines))
 
 
-def compile_change(repo, sites, sources, profile, at, python):
+def _invokes(expr, name):
+    """Require a direct callback or eager argument evaluation on each expression path."""
+    if isinstance(expr, ast.IfExp):
+        return _invokes(expr.body, name) and _invokes(expr.orelse, name)
+    if isinstance(expr, ast.BoolOp):
+        return _invokes(expr.values[0], name)
+    if not isinstance(expr, ast.Call):
+        return False
+    if isinstance(expr.func, ast.Name) and (
+        expr.func.id == name
+        or expr.func.id in ("map", "filter")
+        and expr.args
+        and isinstance(expr.args[0], ast.Name)
+        and expr.args[0].id == name
+    ):
+        return True
+    return any(_invokes(arg, name) for arg in expr.args)
+
+
+def _callbacks(fn):
+    args = fn.args
+    defaults = list(zip(reversed(args.posonlyargs + args.args), reversed(args.defaults)))
+    defaults.extend(zip(args.kwonlyargs, args.kw_defaults))
+    params = {
+        param.arg for param, val in defaults if isinstance(val, ast.Constant) and val.value is None
+    }
+    result = Counter()
+    if not params:
+        return result
+    for stmt in ast.walk(fn):
+        if not isinstance(stmt, (ast.Assign, ast.AnnAssign, ast.Return)):
+            continue
+        expr = stmt.value
+        if not isinstance(expr, ast.IfExp):
+            continue
+        test = expr.test
+        if (
+            not isinstance(test, ast.Compare)
+            or len(test.ops) != 1
+            or not isinstance(test.ops[0], (ast.Is, ast.IsNot))
+        ):
+            continue
+        var, null = test.left, test.comparators[0]
+        if isinstance(var, ast.Constant):
+            var, null = null, var
+        if (
+            isinstance(var, ast.Name)
+            and var.id in params
+            and isinstance(null, ast.Constant)
+            and null.value is None
+        ):
+            supplied = expr.orelse if isinstance(test.ops[0], ast.Is) else expr.body
+            if _invokes(supplied, var.id):
+                result[var.id] += 1
+    return result
+
+
+def preserve_callbacks(profile, proposal):
+    for tag, source in proposal["code"].items():
+        required = _callbacks(profile.flow.functions[tag])
+        if required:
+            check(required <= _callbacks(ast.parse(source).body[0]), "policy", "lost_callback")
+
+
+def compile_change(repo, sites, sources, profile, at, python, *, render=bounds.build):
     try:
         check(at in profile.ranked, "scope", "invalid_anchor")
         raw = python.strip()
@@ -107,7 +172,7 @@ def compile_change(repo, sites, sources, profile, at, python):
         stmt = profile.flow.nodes[at]
         tag = at.split(":")[0]
         if raw.startswith("if ") and not raw.endswith(":"):
-            return bounds.build(repo, sites, sources, dict(at=at, python=raw, op="before"))
+            return render(repo, sites, sources, dict(at=at, python=raw, op="before"))
         old = operand(stmt)
         check(old is not None, "scope", "invalid_anchor")
         new = _value(stmt, raw)
@@ -121,7 +186,8 @@ def compile_change(repo, sites, sources, profile, at, python):
         )
         check(ast.dump(old) != ast.dump(new), "policy", "unchanged")
         reply = dict(at=at, python=_line(sources[tag], stmt, old, new))
-        proposal = bounds.build(repo, sites, sources, reply)
+        proposal = render(repo, sites, sources, reply)
+        preserve_callbacks(profile, proposal)
         # Reject accidental changes to grouping, adjacent operands and control flow.
         fn = profile.flow.functions[tag]
         expected = deepcopy(fn, {id(old): new})
@@ -224,12 +290,85 @@ def _snapshots(repo, sites, sources, profile, issue):
                 continue
 
 
-def catalog(repo, sites, sources, profile, *, issue=""):
+def _postconditions(repo, sites, sources, profile, observations):
+    """Restore a skipped guard at the first statement after the suppression scope."""
+    if not observations:
+        return
+    for tag, fn in profile.flow.functions.items():
+        for block, following in zip(fn.body, fn.body[1:]):
+            if not isinstance(block, ast.With) or len(block.items) != 1:
+                continue
+            call = block.items[0].context_expr
+            at = f"{tag}:{following.lineno}"
+            if (
+                at not in profile.ranked
+                or not isinstance(call, ast.Call)
+                or getattr(call.func, "id", None) != "suppress"
+                or len(call.args) != 1
+                or not isinstance(call.args[0], ast.Name)
+            ):
+                continue
+            for guard in block.body:
+                if not (
+                    isinstance(guard, ast.If)
+                    and not guard.orelse
+                    and len(guard.body) == 1
+                    and isinstance(guard.body[0], ast.Raise)
+                ):
+                    continue
+                visited = profile.visits[f"{tag}:{guard.lineno}"]
+                if not visited.intersection(profile.stable) or visited.intersection(profile.failed):
+                    continue
+
+                def interrupted(i):
+                    for line, event, kind in observations[i]["events"]:
+                        if event != "exception" or kind != call.args[0].id:
+                            continue
+                        source = profile.flow.site(line)
+                        if source and source.startswith(tag + ":"):
+                            n = profile.flow.nodes[source].lineno
+                            if block.lineno < n < guard.lineno:
+                                return True
+                    return False
+
+                if not any(interrupted(i) for i in profile.failed if i in profile.visits[at]):
+                    continue
+                text = "if " + ast.unparse(guard.test) + ": " + ast.unparse(guard.body[0])
+                if len(text.encode()) > 290:
+                    continue
+                try:
+                    proposal = bounds.build(
+                        repo, sites, sources, dict(at=at, python=text, op="before")
+                    )
+                    if "postcondition" not in proposal["repairs"]:
+                        continue
+                    yield actions.Action(
+                        at,
+                        "postcondition",
+                        text,
+                        identity(proposal),
+                        reliable_agent._hypothesis(proposal["edits"][0]),
+                        proposal,
+                    )
+                except INVALID:
+                    continue
+
+
+def catalog(repo, sites, sources, profile, *, issue="", observations=None):
     """Merge candidates by executable syntax, preserving the first attribution."""
-    regular = actions.catalog(repo, sites, sources, profile)
+    regular = []
+    for item in actions.catalog(repo, sites, sources, profile):
+        try:
+            preserve_callbacks(profile, item.proposal)
+        except EditError:
+            continue
+        regular.append(item)
     ranked = [(4 + i, item) for i, item in enumerate(regular)]
     seen = {x.syntax for x in regular}
-    for item in _snapshots(repo, sites, sources, profile, issue):
+    for item in (
+        *_snapshots(repo, sites, sources, profile, issue),
+        *_postconditions(repo, sites, sources, profile, observations),
+    ):
         if item.syntax not in seen:
             ranked.append((0, item))
             seen.add(item.syntax)
