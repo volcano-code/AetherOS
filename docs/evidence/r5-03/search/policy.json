@@ -1,0 +1,30 @@
+{
+  "version": "R5-03.4",
+  "inherited": "8f6294ac7c1118b38f724340da4fe3e13be7c10ba7cf02a3b797a104dd647ab3",
+  "sources": {
+    "aetheros/workbench/causal_context.py": "68b8205e50ec66dd7ee2d64dd7617a5ff30150778ed9ec58a017e55d06d646d6",
+    "aetheros/workbench/causal_closure.py": "a51dd647c084a26a15c0e681d0103a5ada8d92a150e197c09f52d30332b403b1",
+    "aetheros/workbench/causal_progress.py": "e1e0042a86a58a3a119c702ae329a0074d0bdff767bd30bc8a599facf8b052ec",
+    "aetheros/workbench/causal_fragments.py": "2023732c75f783964f36f238fdaf21efb31e135da393e7f70713b8629bbcde1c",
+    "aetheros/workbench/causal_boundaries.py": "edef040091085af956ea3c8486745dfc8748af4c524e49f4be4d7ae367bc4972",
+    "aetheros/workbench/causal_search.py": "9b6b248fd95c239a6ed9d2f4a8fb48921370786ad5cd3cdfb788a4add244b56f",
+    "aetheros/history/causal_search_study.py": "9078e6ad27af9f9caaadb4bd2a96f30e9c648d609b8d0ef987883fea8401362e",
+    "scripts/aetheros_causal_search.py": "06eee59478fe9f56ac2b228c8ed9764e93344029dcc50abad509f0dedc54d89d",
+    "docs/evidence/r5-03/search/protocol.md": "217a5e7216cb2bf6ffa8cee942514ce5b47832f7b32032b527089ee628be1ac9"
+  },
+  "exclude": "6b1986e48c96d1c576f05328631abe4c3c059147188c5bb6b87325e1fe12f17f",
+  "size": 10,
+  "per_repo": 4,
+  "arms": [
+    "rules",
+    "guided",
+    "adaptive"
+  ],
+  "edits": 3,
+  "targets": 10,
+  "context": 7020,
+  "rules": 12,
+  "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "retries": 0,
+  "primary": "independent passes / all registered tasks"
+}
