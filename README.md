@@ -4,6 +4,10 @@
 
 一份修复空列表异常的补丁，把单元素列表也清空了。它通过了公开测试。AetherOS 在单独授权的保留检查里发现回归，阻止导出。换一份候选，维护者可以查看差异、分别批准两组断网测试、下载交付包，再在新副本中复跑和撤回。
 
+**[R5-03 · 根因分析和多轮修复](docs/evidence/r5-03/README.md)** · [工作台试用](docs/evidence/r5-03/workbench/README.md) · [执行路径回放](docs/evidence/r5-03/report.html) · [候选差异](docs/evidence/r5-03/patches.md) · [本地预览](docs/evidence/r5-03/search/preview/README.md) · [离线复核](docs/evidence/r5-03/replay.md)
+
+Agent 现在会对照成功和失败路径，追踪赋值、分支、调用与异常，把执行反例带入下一轮编辑。已知 40 题上，直接编辑通过 6 题，模型选取或重写与纯规则各通过 13 题。三组全新历史缺陷各十题，带模型策略分别通过 **0、1、0** 题，纯规则各通过 0 题。唯一通过的新题是模型在首稿修好的 [boltons 空样本分位数问题](docs/evidence/r5-03/search/README.md)。独立组尚无执行失败后修好的题目。全部验证离线完成，未调用付费 API。
+
 **[R5-02 · 模型编辑和自主纠错](docs/evidence/r5-02/README.md)** · [工作台试用](docs/evidence/r5-02/workbench/README.md) · [逐题复盘](docs/evidence/r5-02/cases.md) · [离线对照页](docs/evidence/r5-02/report.html) · [复核方法](docs/evidence/r5-02/replay.md)
 
 在四个仓库的 24 道新缺陷上，本地 Qwen3 8B 使用相同定位和三轮预算，取得完整执行记录的请求从 4/64 提升到 **32/57（56.14%）**，低于 60% 的目标。独立通过从 0/24 提升到 **3/24**，其中两题依靠执行反馈修正。共有 4 题通过相应的上游变更测试，其中一题在额外边界输入上仍有回归。未调用付费 API。
