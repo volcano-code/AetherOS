@@ -4,9 +4,11 @@
 
 一份修复空列表异常的补丁，把单元素列表也清空了。它通过了公开测试。AetherOS 在单独授权的保留检查里发现回归，阻止导出。换一份候选，维护者可以查看差异、分别批准两组断网测试、下载交付包，再在新副本中复跑和撤回。
 
-**[R5-03 · 根因分析和多轮修复](docs/evidence/r5-03/README.md)** · [工作台试用](docs/evidence/r5-03/workbench/README.md) · [执行路径回放](docs/evidence/r5-03/report.html) · [候选差异](docs/evidence/r5-03/patches.md) · [本地预览](docs/evidence/r5-03/search/preview/README.md) · [离线复核](docs/evidence/r5-03/replay.md)
+**[R5-03 · 根因分析和多轮修复](docs/evidence/r5-03/README.md)** · [工作台试用](docs/evidence/r5-03/workbench/README.md) · [执行路径回放](docs/evidence/r5-03/report.html) · [普通问题单对照](docs/evidence/r5-03/direct/README.md) · [候选差异](docs/evidence/r5-03/patches.md) · [本地预览](docs/evidence/r5-03/search/preview/README.md) · [离线复核](docs/evidence/r5-03/replay.md)
 
-Agent 现在会对照成功和失败路径，追踪赋值、分支、调用与异常，把执行反例带入下一轮编辑。已知 40 题上，直接编辑通过 6 题，模型选取或重写与纯规则各通过 13 题。三组全新历史缺陷各十题，带模型策略分别通过 **0、1、0** 题，纯规则各通过 0 题。唯一通过的新题是模型在首稿修好的 [boltons 空样本分位数问题](docs/evidence/r5-03/search/README.md)。独立组尚无执行失败后修好的题目。[揭晓后的 C 组回归](docs/evidence/r5-03/transfer/review/README.md)补上类型、赋值与边界检查，模型与规则通过 3/10，纯规则通过 1/10。全部验证离线完成，未调用付费 API。
+Agent 现在会对照成功和失败路径，追踪赋值、分支、调用与异常，把执行反例带入下一轮编辑。已知 40 题上，直接编辑通过 6 题，模型选取或重写与纯规则各通过 13 题。三组全新历史缺陷各十题，带模型策略分别通过 **0、1、0** 题，纯规则各通过 0 题。这三组中唯一通过的是模型在首稿修好的 [boltons 空样本分位数问题](docs/evidence/r5-03/search/README.md)。这三组都没有在执行失败后修好题目。[揭晓后的 C 组回归](docs/evidence/r5-03/transfer/review/README.md)补上类型、赋值与边界检查，模型与规则通过 3/10，纯规则通过 1/10。全部验证离线完成，未调用付费 API。
+
+另用[六份普通问题单](docs/evidence/r5-03/direct/README.md)测试最新的本地预览入口。模型路径通过 **1/6**，纯规则为 **0/6**。两边都正确定位四题。模型首稿修复的 packaging 平台名称问题，在原包通过 12/12 个输入。上游测试缺少依赖，补充检查单列。该组只能说明有具体成功案例，尚未验证稳定的多轮修复增益。
 
 **[R5-02 · 模型编辑和自主纠错](docs/evidence/r5-02/README.md)** · [工作台试用](docs/evidence/r5-02/workbench/README.md) · [逐题复盘](docs/evidence/r5-02/cases.md) · [离线对照页](docs/evidence/r5-02/report.html) · [复核方法](docs/evidence/r5-02/replay.md)
 
