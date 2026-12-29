@@ -1,0 +1,47 @@
+{
+  "loop": {
+    "case": "937065c33d1a91717dec231a2a21011802ddbabc251c7da98f7c76e58b9a0e90",
+    "observations": [
+      {"events": [[2, "line", ""], [3, "line", ""], [4, "line", ""], [6, "line", ""], [8, "line", ""], [3, "line", ""], [4, "line", ""], [6, "line", ""], [7, "line", ""], [11, "line", ""], [11, "return", ""]], "value": ["value", 2]},
+      {"events": [[2, "line", ""], [3, "line", ""], [4, "line", ""], [5, "line", ""], [3, "line", ""], [4, "line", ""], [6, "line", ""], [8, "line", ""], [3, "line", ""], [10, "line", ""], [11, "line", ""], [11, "return", ""]], "value": ["value", 12]}
+    ]
+  },
+  "exception": {
+    "case": "e6b6da2793d818ece2a7c1bf0540c7f2541fc669cfe1ce80e36a8487877454a7",
+    "observations": [
+      {"events": [[2, "line", ""], [3, "line", ""], [3, "exception", "KeyError"], [4, "line", ""], [5, "line", ""], [9, "line", ""], [9, "exception", "ZeroDivisionError"], [9, "return", ""]], "value": ["error", "ZeroDivisionError"], "frames": [[9, {"values": "dict", "n": "int"}]]},
+      {"events": [[2, "line", ""], [3, "line", ""], [7, "line", ""], [9, "line", ""], [10, "line", ""], [10, "return", ""]], "value": ["value", 5]}
+    ]
+  },
+  "match": {
+    "case": "32d630ce00a63b78d0aa4e41a33a96739041c794d90b2b5bd8adad43829b513e",
+    "observations": [
+      {"events": [[2, "line", ""], [3, "line", ""], [4, "line", ""], [4, "return", ""]], "value": ["value", 0]},
+      {"events": [[2, "line", ""], [3, "line", ""], [5, "line", ""], [6, "line", ""], [6, "return", ""]], "value": ["value", -1]},
+      {"events": [[2, "line", ""], [3, "line", ""], [5, "line", ""], [6, "line", ""], [6, "return", ""]], "value": ["value", -1]},
+      {"events": [[2, "line", ""], [3, "line", ""], [4, "line", ""], [4, "return", ""]], "value": ["value", 2]}
+    ]
+  },
+  "helper": {
+    "case": "a30a30969c64d0fad54fa27509f3e994acd960894bcd9eb989a8863637734ad2",
+    "observations": [
+      {"events": [[2, "line", ""], [4, "line", ""], [4, "return", ""], [2, "return", ""]], "value": ["value", 5]},
+      {"events": [[2, "line", ""], [4, "line", ""], [4, "return", ""], [2, "return", ""]], "value": ["value", 5]},
+      {"events": [[2, "line", ""], [4, "line", ""], [4, "return", ""], [2, "return", ""]], "value": ["value", 3]}
+    ]
+  },
+  "generator": {
+    "case": "3a4c95160c342c98669f40905778933b060381b2f0e78dda3e28ee246d5009fc",
+    "observations": [
+      {"events": [[2, "line", ""], [3, "line", ""], [4, "line", ""], [6, "line", ""], [6, "return", ""], [6, "return", ""]], "value": ["value", [[]]]},
+      {"events": [[2, "line", ""], [3, "line", ""], [4, "line", ""], [5, "line", ""], [4, "line", ""], [6, "line", ""], [6, "return", ""], [6, "return", ""]], "value": ["value", [[3]]]}
+    ]
+  },
+  "recursion": {
+    "case": "66b144800c07a695b39ae1161332e251b6b29a420152bed864fcc011f5ad277a",
+    "observations": [
+      {"events": [[2, "line", ""], [4, "line", ""], [2, "line", ""], [4, "line", ""], [2, "line", ""], [3, "line", ""], [3, "return", ""], [4, "return", ""], [4, "return", ""]], "value": ["value", false]},
+      {"events": [[2, "line", ""], [4, "line", ""], [2, "line", ""], [3, "line", ""], [3, "return", ""], [4, "return", ""]], "value": ["value", false]}
+    ]
+  }
+}
