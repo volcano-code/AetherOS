@@ -72,6 +72,46 @@ class Preview(TestCase):
             ]
         )
 
+    def test_branch_mode_is_opt_in_replayed_and_does_not_retry_a_public_pass(self):
+        result = app.run(
+            [
+                "propose",
+                *self.args,
+                "--output",
+                str(self.output),
+                "--rules-only",
+                "--investigate",
+                "--explain",
+            ]
+        )
+        self.assertEqual(result["interventions"], 0)
+        self.assertFalse(result["recovery_attempted"])
+        self.assertEqual(result["candidate_executions"], 1)
+        self.assertNotIn(CASE["issue"], " ".join(result["explanation"]))
+        self.assertEqual(self.replay(result["digest"])["status"], "review")
+        path = self.output / "evidence.json"
+        record = json.loads(path.read_text())
+        record["binding"]["investigation"] = "changed"
+        path.write_text(json.dumps(record))
+        with self.assertRaises(ValueError):
+            self.replay(app.fingerprint(record))
+
+    def test_domain_exception_contract_distinct_from_return_values(self):
+        newrow = dict(args=["?"], actual_error="LookupError", expected_error="MissingKeyError")
+        sample = dict(CASE, examples=[newrow, CASE["examples"][0]])
+        t = app.parse(sample)
+        self.assertEqual(t.expected[0], ["error", "MissingKeyError"])
+        self.assertEqual(t.actual[0], ["error", "LookupError"])
+        for row in (
+            dict(newrow, expected=None),
+            dict(newrow, expected_error="TypeError()"),
+            dict(newrow, expected_error=4),
+        ):
+            with self.assertRaises(ValueError):
+                app.parse(dict(CASE, examples=[row]))
+        trace = app.explain(dict(location=dict(choice=None, ambiguous=True, unseen_peers=3)))
+        self.assertIn("3 个同名", " ".join(trace))
+
     def test_single_model_draft_is_redecoded_without_reopening_a_session(self):
         client = self.new_client(app.MODEL)
         self.model.side_effect = None

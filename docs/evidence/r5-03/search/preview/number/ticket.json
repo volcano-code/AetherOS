@@ -1,0 +1,52 @@
+{
+  "issue": "A pre-release marker with no numeral is lost by the parser. Use an implicit zero for a present alpha, beta or release candidate marker. Preserve numeric strings, treat rc and c as equivalent, and leave a missing marker unset.",
+  "examples": [
+    {
+      "args": [
+        "a",
+        null
+      ],
+      "actual": null,
+      "expected": [
+        "a",
+        0
+      ]
+    },
+    {
+      "args": [
+        "b",
+        null
+      ],
+      "actual": null,
+      "expected": [
+        "b",
+        0
+      ]
+    },
+    {
+      "args": [
+        "c",
+        null
+      ],
+      "actual": null,
+      "expected": [
+        "c",
+        0
+      ]
+    },
+    {
+      "args": [
+        "rc",
+        "2"
+      ],
+      "actual": [
+        "c",
+        2
+      ],
+      "expected": [
+        "c",
+        2
+      ]
+    }
+  ]
+}

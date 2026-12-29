@@ -4,6 +4,7 @@
 import argparse
 import asyncio
 import json
+from dataclasses import replace
 from pathlib import Path
 import re
 from subprocess import SubprocessError
@@ -18,9 +19,9 @@ from aetheros.history.fourteen_score import same  # noqa: E402
 from aetheros.history.snapshot import digest  # noqa: E402
 from aetheros.workbench import (  # noqa: E402
     auto_jobs,
-    causal_boundaries,
     causal_context,
     causal_search,
+    causal_investigate,
     causal_iterator,
     delivery_bundle,
     execution_context,
@@ -32,6 +33,95 @@ FORMAT = "local-public-preview.v1"
 MODEL = prior.MODEL
 
 
+def explain(result):
+    """Project only bounded verdicts, line identifiers and counts from a verified run."""
+    point = result["location"]
+    if point["choice"] is None:
+        if point.get("ambiguous"):
+            return [
+                f"已重现父版行为，但位置不唯一。另有 {point['unseen_peers']} 个同名位置未探测，停止编辑。"
+            ]
+        return ["没有候选重现所有父版公开结果，停止编辑。"]
+    notes = [
+        f"第 {point['choice'] + 1} 个候选重现了全部公开结果。A 为入口函数，B 为关联函数，行号从函数第一行算起。"
+    ]
+
+    def address(value):
+        return (
+            value
+            if isinstance(value, str) and re.fullmatch(r"[AB]:[1-9][0-9]{0,5}", value)
+            else "位置待定"
+        )
+
+    def feedback(item):
+        return f"修好 {len(item['repaired'])} 个，新增失败 {len(item['regressed'])} 个，仍失败 {len(item['failed'])} 个。"
+
+    diagnostic = result.get("investigation") or {}
+    facts = []
+    if diagnostic.get("exception"):
+        facts.append(
+            "异常类型在 " + address(diagnostic["exception"]["at"]) + " 与期望不一致。检查调用边界。"
+        )
+    for f in diagnostic.get("probes", []):
+        action = {True: "进入分支", False: "跳过分支", None: "反转分支"}[f["force"]]
+        change = "模拟在 " + address(f["at"]) + " " + action + "。"
+        if f["status"] == "measured":
+            change += feedback(f)
+            if f.get("new_error_at"):
+                change += "新路径在 " + address(f["new_error_at"]) + " 触发类型错误。"
+        else:
+            change += "执行记录不完整，停止。"
+        facts.append(change)
+    for i, row in enumerate(result["attempts"], 1):
+        if row["stage"] == "recover":
+            notes.extend(facts)
+            facts = []
+        origin = {"written": "模型编写", "rule": "规则生成"}[row["origin"]]
+        target = "、".join(
+            address(t) for t in row.get("anchors", [row["at"]] if row.get("at") else [])
+        )
+        message = f"第 {i} 轮{origin}" + ("，位置 " + target if target else "") + "。"
+        if row["executed"]:
+            message += feedback(row["feedback"])
+        elif row["status"] == "inconclusive":
+            message += "执行记录不完整。"
+        else:
+            message += "未通过执行前检查。"
+        if move := row.get("movement"):
+            message += "同类异常转移到 " + address(move["to"]) + "。"
+        notes.append(message)
+    notes.extend(facts)
+    notes.append(
+        "候选通过全部公开样例，等待审阅。尚未写入仓库。"
+        if result["status"] == "review"
+        else "没有可交付补丁。"
+    )
+    return notes
+
+
+def _ordinary(issue, examples):
+    """Handle expected exceptions without changing the frozen workbench grammar."""
+    expected = {}
+    if isinstance(examples, list):
+        rows = []
+        for i, item in enumerate(examples):
+            if isinstance(item, dict) and "expected_error" in item:
+                item = dict(item)
+                label = item.pop("expected_error")
+                require(
+                    "expected" not in item
+                    and isinstance(label, str)
+                    and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", label),
+                    "invalid expected exception",
+                )
+                expected[i] = ["error", label]
+                item["expected"] = None
+            rows.append(item)
+        examples = rows
+    ticket = auto_jobs.ticket(issue, json.dumps(examples))
+    return replace(ticket, expected=[expected.get(i, v) for i, v in enumerate(ticket.expected)])
+
+
 def parse(data):
     require(type(data) is dict and set(data) == {"issue", "examples"}, "unexpected ticket")
     examples = data["examples"]
@@ -41,7 +131,7 @@ def parse(data):
     ):
         t = causal_iterator.parse(issue, examples)
     else:
-        t = auto_jobs.ticket(issue, json.dumps(examples))
+        t = _ordinary(issue, examples)
     require(
         t.inputs and t.actual and fingerprint(t.expected) != fingerprint(t.actual),
         "need a failing example with parent observations",
@@ -130,7 +220,8 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
             return scope.trace(program, driver, inputs, run=tests)
 
         async def solve(ask):
-            return await causal_search.solve(
+            solver = causal_investigate.solve if "investigation" in binding else causal_search.solve
+            return await solver(
                 repo,
                 grounded_revision.ground(ticket, hit),
                 hit,
@@ -139,7 +230,10 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
                 mode=binding["mode"],
             )
 
-        (rows, proposal), session = await _draft(solve, binding["mode"], recorded)
+        output, session = await _draft(solve, binding["mode"], recorded)
+        rows, proposal = output[:2]
+        if "investigation" in binding:
+            result["investigation"] = output[2]
         result.update(
             attempts=rows,
             session=session,
@@ -148,7 +242,9 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
             status="no_patch" if rows else "no_candidate",
         )
         if proposal:
-            code, modules, diff = causal_boundaries.render(repo, hit["sites"], proposal["edits"])
+            code, modules, diff = causal_investigate.render(
+                repo, hit["sites"], rows[-1], proposal["edits"]
+            )
             require(
                 diff
                 and rows[-1]["status"] == "public_pass"
@@ -184,6 +280,16 @@ def arguments(argv):
         p.add_argument("--source", required=True, metavar="GIT_DIR::FULL_SHA")
         p.add_argument("--ticket", required=True, type=Path, metavar="PUBLIC_JSON")
         p.add_argument("--output", required=True, type=Path, metavar="PREVIEW_DIR")
+        p.add_argument(
+            "--explain",
+            action="store_true",
+            help="include a concise, verified public decision trace",
+        )
+    propose.add_argument(
+        "--investigate",
+        action="store_true",
+        help="after a failed search allow two branch tests and one additional edit",
+    )
     propose.add_argument(
         "--rules-only", action="store_true", help="skip Qwen and use local search rules"
     )
@@ -216,6 +322,10 @@ def run(argv=None):
     if live:
         mode = "rules" if args.rules_only else "adaptive"
         recorded = None
+        require(
+            not (args.investigate and ticket.adapter == causal_iterator.PREFIX),
+            "choose one extension",
+        )
         out.mkdir(mode=0o700)
     else:
         recorded = delivery_bundle.load(evidence)
@@ -232,6 +342,10 @@ def run(argv=None):
         mode=mode,
         model=MODEL.pin if mode == "adaptive" else None,
     )
+    investigate = args.investigate if live else "investigation" in recorded["binding"]
+    if investigate:
+        require(ticket.adapter != causal_iterator.PREFIX, "choose one extension")
+        binding["investigation"] = causal_investigate.VERSION
     if ticket.adapter == causal_iterator.PREFIX:
         binding["iterator"] = causal_iterator.VERSION
     if not live:
@@ -256,14 +370,15 @@ def run(argv=None):
     )
     rows = result["attempts"]
     turns = [r["turn"] for r in rows if r["turn"] is not None]
-    return dict(
-        status=result["status"],
+    report = dict(
+        status="ambiguous" if result["location"].get("ambiguous") else result["status"],
         mode=mode,
         digest=fingerprint(result),
         revision=pin,
         origin=rows[-1]["origin"] if diff else None,
         attempts=len(rows),
         probes=len(result["search_calls"]),
+        locations_considered=len(result["location"]["probes"]),
         executions=len(result["calls"]),
         requests=len(turns),
         tokens=sum(t["usage"]["total_tokens"] for t in turns),
@@ -274,6 +389,13 @@ def run(argv=None):
         errors=[r["error"] for r in rows if r["error"]],
         verification="generated" if live else "executed" if args.execute else "replayed",
     )
+    if investigate:
+        report["interventions"] = len(result.get("investigation", {}).get("probes", []))
+        report["candidate_executions"] = sum(r["executed"] for r in rows)
+        report["recovery_attempted"] = any(r["stage"] == "recover" for r in rows)
+    if args.explain:
+        report["explanation"] = explain(result)
+    return report
 
 
 if __name__ == "__main__":
