@@ -187,6 +187,28 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       if (options.some(m=>m.ready && m.id===previous.model)) model.value=previous.model;
     }
     if (previous?.rules_only && data.rule_policy) mode.value=previous.model;
+    function exampleProblem(rows) {
+      if (rows.length>8) return "最多填写 8 组不同的复现样例。";
+      let known=0;
+      for (const [index,row] of rows.entries()) {
+        const where="第 "+(index+1)+" 组";
+        if (!row || !Array.isArray(row.args) || row.args.length>12 || !Object.hasOwn(row,"expected")) {
+          return where+"需要参数数组 args 和期望值 expected，每组最多 12 个参数。";
+        }
+        if (Object.keys(row).some(k=>!["args","expected","actual","actual_error"].includes(k))) {
+          return where+"包含无法识别的字段。请检查 args、expected、actual 或 actual_error。";
+        }
+        if (Object.hasOwn(row,"actual_error")) {
+          if (Object.hasOwn(row,"actual") || typeof row.actual_error!=="string" ||
+              !/^[A-Za-z_][A-Za-z_0-9]{0,63}$/.test(row.actual_error)) {
+            return where+"只能填写实际值 actual 或异常名 actual_error 中的一项，异常名可填 ValueError 等。";
+          }
+          known++;
+        } else if (Object.hasOwn(row,"actual")) known++;
+      }
+      if (known && known!==rows.length) return "请给每组都填写实际值或异常名，或全部省略。";
+      return "";
+    }
     function begin(preview) {
       if (!issue.value.trim()) {issue.focus();status.textContent="请先填写问题描述。";return;}
       if (!preview && staticOnly()) {
@@ -197,6 +219,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       try {
         const rows=JSON.parse(raw);
         if (!Array.isArray(rows)) throw Error();
+        if (mode.value==="reliable") {
+          const problem=exampleProblem(rows);
+          if (problem) { examples.focus();status.textContent=problem;return; }
+        }
         if (!preview && ruleMode() && (!rows.length || !rows.every(row=>row && Array.isArray(row.args)
             && "expected" in row && (("actual" in row)!==("actual_error" in row)))
             || !rows.some(row=>"actual_error" in row || JSON.stringify(row.actual)!==JSON.stringify(row.expected)))) {
@@ -242,6 +268,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       auto.textContent=rules?"授权规则搜索":"授权自主定位与修复";
       exampleField.firstElementChild.textContent=rules?"公开复现样例（必填）":"公开复现样例（可选）";
       help.textContent=rules?"请提供 1 至 8 组位置参数。每组填写实际值 actual 或异常名 actual_error，以及期望值 expected。至少有一组会失败。":ordinaryHelp;
+      if (mode.value==="reliable") help.textContent="每组填写 args 和 expected，可再填写 actual 或 actual_error。"+ordinaryHelp;
       exampleField.style.display=help.style.display=staticOnly()?"none":"";
       const plan=data.native?.find(p=>p.repo===r.id && p.reference===r.id);
       const files=plan&&!plan.problem ? plan.suites.filter(p=>p.endsWith(".py")).length : r.tests;
@@ -265,7 +292,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           el("p","","在断网副本探测最多 "+policy.probes+" 个函数，执行最多 "+policy.executions+" 个规则候选。只填写可信且无敏感信息的样例。"),
           el("p","","仓库测试需要另外批准。"+(planForDelivery?"本仓库有独立验收，需再次确认后执行。":"本次没有独立验收，不能导出已验证交付包。")),
           el("h3","","适用范围"),
-          el("p","","24 道新缺陷中，两个规则组和实验模型组均未通过独立判题。请逐份审核差异，结项评测中可查看全部结果。"));
+          el("p","","R4-25 的 24 道新缺陷中，两个规则组和实验模型组均未通过独立判题。请逐份审核差异，结项评测中可查看全部结果。"));
         return;
       }
       if (native) {
@@ -645,6 +672,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           const d=s.decision, c=d.counts;
           part.append(el("p","",d.policy+" · 诊断 "+c.diagnostics+" 次 · 编辑 "+c.edits+
             " 次 · 模型补丁执行 "+c.model_executions+" 次 · 规则补丁执行 "+c.rule_executions+" 次"));
+          if (j.reliable && c.edits>0) {
+            if (c.diagnostics) part.append(el("p","","未提供公开样例，此次只做静态校验。"));
+            else part.append(el("p","","编辑执行率 "+(100*c.model_executions/c.edits).toFixed(1)+
+              "%（"+c.model_executions+"/"+c.edits+"）。每次编辑最多计一次，结果不符也计入已执行。"));
+          }
           if (d.status==="unverified") part.append(el("strong","","未提供复现样例，仅有静态提案。"));
           if (d.origin) part.append(el("p","","候选来源 · "+(d.origin==="model"?"模型编辑":d.origin==="operator"?"人工编辑":j.rules_only?"规则搜索":"规则回退")));
         }

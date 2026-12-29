@@ -34,6 +34,19 @@ class ReliableView(base.StopViews):
         mode.select_option("reliable")
         page.fill("#project-issue", "adding units")
         sample = '[{"args":[2,1],"actual":1,"expected":3}]'
+        for value, message in [
+            ('[{"args":[1]}]', "期望值"),
+            ('[{"args":[],"expected":2,"actual":1,"actual_error":"TypeError"}]', "只能填写"),
+            ('[{"args":[],"actual_error":"not valid","expected":2}]', "异常名"),
+            ('[{"args":[1],"actual":0,"expected":1},{"args":[],"expected":2}]', "或全部省略"),
+            ('[{"args":[],"expected":1,"private":true}]', "无法识别"),
+            ("[1,2,3,4,5,6,7,8,9]", "最多填写"),
+        ]:
+            page.fill("#project-examples", value)
+            page.get_by_role("button", name="授权自主定位与修复", exact=True).click()
+            self.assertIn(message, page.locator("main").inner_text())
+            self.assertEqual(page.evaluate("posts.length"), 0)
+            self.assertEqual(page.evaluate("document.activeElement.id"), "project-examples")
         page.fill("#project-examples", sample)
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
         mode.select_option("compose")
