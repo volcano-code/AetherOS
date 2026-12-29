@@ -1,0 +1,33 @@
+{
+  "issue": "Platform compatibility tags still contain spaces on systems whose platform description has word separators. Normalize every space to an underscore, preserving the current handling of dots, dashes, case and existing underscores.",
+  "examples": [
+    {
+      "args": [
+        "Acme linux"
+      ],
+      "actual": "Acme linux",
+      "expected": "Acme_linux"
+    },
+    {
+      "args": [
+        "OS 9.2"
+      ],
+      "actual": "OS 9_2",
+      "expected": "OS_9_2"
+    },
+    {
+      "args": [
+        "test arch-v8"
+      ],
+      "actual": "test arch_v8",
+      "expected": "test_arch_v8"
+    },
+    {
+      "args": [
+        "cpu_x64"
+      ],
+      "actual": "cpu_x64",
+      "expected": "cpu_x64"
+    }
+  ]
+}

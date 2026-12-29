@@ -1,0 +1,43 @@
+{
+  "issue": "Lists of option hints in error messages lose the original value representation. Embedded quotes and control characters can make a hint ambiguous. Use Python representations when joining each item with a slash separator, and leave a single non-list hint unchanged.",
+  "examples": [
+    {
+      "args": [
+        [
+          "--name",
+          "-n"
+        ]
+      ],
+      "actual": "\"--name\" / \"-n\"",
+      "expected": "'--name' / '-n'"
+    },
+    {
+      "args": [
+        [
+          "a\"b",
+          "one\ntwo"
+        ]
+      ],
+      "actual": "\"a\"b\" / \"one\ntwo\"",
+      "expected": "'a\"b' / 'one\\ntwo'"
+    },
+    {
+      "args": [
+        [
+          null,
+          true,
+          "e"
+        ]
+      ],
+      "actual": "\"None\" / \"True\" / \"e\"",
+      "expected": "None / True / 'e'"
+    },
+    {
+      "args": [
+        "--raw"
+      ],
+      "actual": "--raw",
+      "expected": "--raw"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "issue": "On macOS a processor reported as intel is missing the legacy universal wheel compatibility format. Add that fallback for Intel across releases. Preserve the native format first and do not add legacy universal for arm64 or unknown architectures.",
+  "examples": [
+    {
+      "args": [
+        [
+          10,
+          9
+        ],
+        "intel"
+      ],
+      "actual": [
+        "intel"
+      ],
+      "expected": [
+        "intel",
+        "universal"
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          15
+        ],
+        "intel"
+      ],
+      "actual": [
+        "intel"
+      ],
+      "expected": [
+        "intel",
+        "universal"
+      ]
+    },
+    {
+      "args": [
+        [
+          11,
+          0
+        ],
+        "intel"
+      ],
+      "actual": [
+        "intel"
+      ],
+      "expected": [
+        "intel",
+        "universal"
+      ]
+    },
+    {
+      "args": [
+        [
+          12,
+          5
+        ],
+        "mips"
+      ],
+      "actual": [
+        "mips"
+      ],
+      "expected": [
+        "mips"
+      ]
+    }
+  ]
+}

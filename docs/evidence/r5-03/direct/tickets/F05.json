@@ -1,0 +1,57 @@
+{
+  "issue": "Stringifying a function call produces different text when keyword arguments come from dictionaries inserted in different orders. Sort dictionary keywords by name for deterministic output. Keep positional arguments, quoting and explicitly ordered key-value pairs intact.",
+  "examples": [
+    {
+      "args": [
+        "work",
+        [
+          1
+        ],
+        {
+          "z": 3,
+          "a": 9
+        }
+      ],
+      "actual": "work(1, z=3, a=9)",
+      "expected": "work(1, a=9, z=3)"
+    },
+    {
+      "args": [
+        "make",
+        [],
+        {
+          "two": "t",
+          "one": "o"
+        }
+      ],
+      "actual": "make(two='t', one='o')",
+      "expected": "make(one='o', two='t')"
+    },
+    {
+      "args": [
+        "x",
+        [
+          true,
+          false
+        ],
+        {
+          "b": 2,
+          "a": 1,
+          "d": null
+        }
+      ],
+      "actual": "x(True, False, b=2, a=1, d=None)",
+      "expected": "x(True, False, a=1, b=2, d=None)"
+    },
+    {
+      "args": [
+        "echo",
+        [
+          1
+        ]
+      ],
+      "actual": "echo(1)",
+      "expected": "echo(1)"
+    }
+  ]
+}

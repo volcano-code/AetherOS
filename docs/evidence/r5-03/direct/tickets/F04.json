@@ -1,0 +1,45 @@
+{
+  "issue": "Python compatibility tags get an extra underscore in the interpreter version when the minor component has two digits. Produce the compact version by concatenating decimal components in order for all sizes. Preserve zero components.",
+  "examples": [
+    {
+      "args": [
+        [
+          3,
+          10
+        ]
+      ],
+      "actual": "3_10",
+      "expected": "310"
+    },
+    {
+      "args": [
+        [
+          3,
+          11
+        ]
+      ],
+      "actual": "3_11",
+      "expected": "311"
+    },
+    {
+      "args": [
+        [
+          3,
+          12
+        ]
+      ],
+      "actual": "3_12",
+      "expected": "312"
+    },
+    {
+      "args": [
+        [
+          3,
+          9
+        ]
+      ],
+      "actual": "39",
+      "expected": "39"
+    }
+  ]
+}

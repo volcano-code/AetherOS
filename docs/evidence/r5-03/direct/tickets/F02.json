@@ -1,0 +1,37 @@
+{
+  "issue": "When transferring capitalization between two phrases, a title-cased source only capitalizes the first word or leaves the destination unchanged. Mirror title case across words and keep the established behavior for lowercase, uppercase, mixed-case and blank sources.",
+  "examples": [
+    {
+      "args": [
+        "Good Morning",
+        "early bird"
+      ],
+      "actual": "early bird",
+      "expected": "Early Bird"
+    },
+    {
+      "args": [
+        "Red Car",
+        "blue train"
+      ],
+      "actual": "blue train",
+      "expected": "Blue Train"
+    },
+    {
+      "args": [
+        "High-Speed",
+        "fast boat"
+      ],
+      "actual": "fast boat",
+      "expected": "Fast Boat"
+    },
+    {
+      "args": [
+        "ordinary",
+        "LOWER ME"
+      ],
+      "actual": "lower me",
+      "expected": "lower me"
+    }
+  ]
+}
