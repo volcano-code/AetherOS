@@ -1,0 +1,545 @@
+{
+  "batch": "70d270680ea1159cac0a5e571760a937362e71fe5985b6b26b9d3a95b5954eba",
+  "protocol": "1abfbd1d8f761987b20eff9cde41cb3bc445251db24df1cdd713b8f5d90e71f5",
+  "results": {
+    "F05": {
+      "problem": null,
+      "groups": {
+        "tests/test_tags.py::TestCPythonTags::test_empty_platforms": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "c5b77d2f0dac94c40bf26a3c4e2b49748aa90915939cf323cc557cec86428e8c",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "1650b2f2e137acbee6f4ea7eda25eebe17415827ffd9ec50c1557bf2f40d9754",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "a59b3b96a6c01ee0f01d91e72c23ec7bc636e0315dffe08ee439347e713fc025",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "1650b2f2e137acbee6f4ea7eda25eebe17415827ffd9ec50c1557bf2f40d9754",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "baseline": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "9cd13edb75670fc552c11ed432e933f4b2fd3c7c8726b63a98a300146b5817c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "1650b2f2e137acbee6f4ea7eda25eebe17415827ffd9ec50c1557bf2f40d9754",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "9cd13edb75670fc552c11ed432e933f4b2fd3c7c8726b63a98a300146b5817c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "1650b2f2e137acbee6f4ea7eda25eebe17415827ffd9ec50c1557bf2f40d9754",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_tags.py::TestGenericTags::test_empty_platforms": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "c5b77d2f0dac94c40bf26a3c4e2b49748aa90915939cf323cc557cec86428e8c",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "19094e5209b662e6a753638439b6e29b189481ac1e11260f0599f2be55fc1223",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "a59b3b96a6c01ee0f01d91e72c23ec7bc636e0315dffe08ee439347e713fc025",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "19094e5209b662e6a753638439b6e29b189481ac1e11260f0599f2be55fc1223",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "baseline": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "9cd13edb75670fc552c11ed432e933f4b2fd3c7c8726b63a98a300146b5817c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "19094e5209b662e6a753638439b6e29b189481ac1e11260f0599f2be55fc1223",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "9cd13edb75670fc552c11ed432e933f4b2fd3c7c8726b63a98a300146b5817c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "19094e5209b662e6a753638439b6e29b189481ac1e11260f0599f2be55fc1223",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_tags.py::TestCompatibleTags::test_empty_platforms": {
+          "parent": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "c5b77d2f0dac94c40bf26a3c4e2b49748aa90915939cf323cc557cec86428e8c",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "36d4743c361b40069edeb142bff5abedd28a41c0771960a22f326ff84f73377d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "a59b3b96a6c01ee0f01d91e72c23ec7bc636e0315dffe08ee439347e713fc025",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "36d4743c361b40069edeb142bff5abedd28a41c0771960a22f326ff84f73377d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "baseline": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "9cd13edb75670fc552c11ed432e933f4b2fd3c7c8726b63a98a300146b5817c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "36d4743c361b40069edeb142bff5abedd28a41c0771960a22f326ff84f73377d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "dependency_missing",
+            "missing": "pretend",
+            "kind": "",
+            "source": "9cd13edb75670fc552c11ed432e933f4b2fd3c7c8726b63a98a300146b5817c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "36d4743c361b40069edeb142bff5abedd28a41c0771960a22f326ff84f73377d",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    },
+    "F14": {
+      "problem": null,
+      "groups": {
+        "tests/test_more.py::ExactlyNTests::test_true": {
+          "parent": {
+            "status": "completed",
+            "suite": "01a9b6558e354b7f1fc4bc049282ed17748fe15e9a2b788b6ef541b4f5f62536",
+            "outcomes": "ac74e0de76c6173aded39996d4cc5faf74564c09d4ac5a885332cbbb092baac1",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "fd37de39850d5109b5b8024dfcc48d2f30078dc9332df003622b80b716e800c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "eab901de746330f3b0188b906bb6a4fef21adc8c73a1c482b5f737c3ac569c8f",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "01a9b6558e354b7f1fc4bc049282ed17748fe15e9a2b788b6ef541b4f5f62536",
+            "outcomes": "ac74e0de76c6173aded39996d4cc5faf74564c09d4ac5a885332cbbb092baac1",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "83f7c121098b370ddd72542f2427da95a10682d00b9d16058bfe33216beac1f5",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "eab901de746330f3b0188b906bb6a4fef21adc8c73a1c482b5f737c3ac569c8f",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "01a9b6558e354b7f1fc4bc049282ed17748fe15e9a2b788b6ef541b4f5f62536",
+            "outcomes": "ac74e0de76c6173aded39996d4cc5faf74564c09d4ac5a885332cbbb092baac1",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "7659c5748362de92b09854c335c944a29cef8c64a2afde308dc0fef7ca5cea46",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "eab901de746330f3b0188b906bb6a4fef21adc8c73a1c482b5f737c3ac569c8f",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_more.py::ExactlyNTests::test_false": {
+          "parent": {
+            "status": "completed",
+            "suite": "d705a585df0d7cfb6401652f84ed284f1d4dcc24a6b02efdafb8f8a0ab5ccaa4",
+            "outcomes": "ba912d9996833e9325ec266559bec46588f98ee70626169e0c9937a0dca77bb6",
+            "total": 1,
+            "failed": 1,
+            "skipped": 0,
+            "failures": [
+              "tests/test_more.py::ExactlyNTests::test_false"
+            ],
+            "kind": "ValueError",
+            "pytest": "9.2.0",
+            "source": "fd37de39850d5109b5b8024dfcc48d2f30078dc9332df003622b80b716e800c8",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "ce5b78fc800615d5283fc7719ef2c04215a5b538fc13de4240080c713948fe1e",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "d705a585df0d7cfb6401652f84ed284f1d4dcc24a6b02efdafb8f8a0ab5ccaa4",
+            "outcomes": "7dd8ae2a73e03b978f4234c0105aabd548972253d9e6ed42c8ebaa0880fa663b",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "83f7c121098b370ddd72542f2427da95a10682d00b9d16058bfe33216beac1f5",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "ce5b78fc800615d5283fc7719ef2c04215a5b538fc13de4240080c713948fe1e",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "d705a585df0d7cfb6401652f84ed284f1d4dcc24a6b02efdafb8f8a0ab5ccaa4",
+            "outcomes": "7dd8ae2a73e03b978f4234c0105aabd548972253d9e6ed42c8ebaa0880fa663b",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "7659c5748362de92b09854c335c944a29cef8c64a2afde308dc0fef7ca5cea46",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "ce5b78fc800615d5283fc7719ef2c04215a5b538fc13de4240080c713948fe1e",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    },
+    "F16": {
+      "problem": null,
+      "groups": {
+        "tests/test_statsutils.py::test_pearson_type_covers_kappa_ge_zero": {
+          "parent": {
+            "status": "completed",
+            "suite": "67ab82c2f6a162597c5887134253b10951d4450151058883bb0d8e13b3b5e3ec",
+            "outcomes": "25087dd61ccfd692faec0bf38a5ede91464c02aab10e5b7548b0c3c1473d1e6c",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "1a633ed14159f5e2846e167c3912528fe711c17f2d74cac23a1f007dcda985d1",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "9a83800acdd3c90785a287a7d0cf0ebb83faeb00dde3b323f1af843aa67faea0",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "67ab82c2f6a162597c5887134253b10951d4450151058883bb0d8e13b3b5e3ec",
+            "outcomes": "25087dd61ccfd692faec0bf38a5ede91464c02aab10e5b7548b0c3c1473d1e6c",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "5ff9854eae31a706db517468a8c113938902eea79f49cc1baea49ffdc5121524",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "9a83800acdd3c90785a287a7d0cf0ebb83faeb00dde3b323f1af843aa67faea0",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "67ab82c2f6a162597c5887134253b10951d4450151058883bb0d8e13b3b5e3ec",
+            "outcomes": "25087dd61ccfd692faec0bf38a5ede91464c02aab10e5b7548b0c3c1473d1e6c",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "9dd70c291f36e80f993bdb100501b9bcfc99ad1a9b5e007446b6325812929709",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "9a83800acdd3c90785a287a7d0cf0ebb83faeb00dde3b323f1af843aa67faea0",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        },
+        "tests/test_statsutils.py::test_pearson_type_zero_denominator": {
+          "parent": {
+            "status": "completed",
+            "suite": "b5f869f9a1c4e25ac22e59b3f60c856fe928ded82a3a6fe9ff2fc8b194a04db7",
+            "outcomes": "4904aa1acb507692157703aa9e5141c169fe9a67715708b43d62e0acdfa4cfe8",
+            "total": 1,
+            "failed": 1,
+            "skipped": 0,
+            "failures": [
+              "tests/test_statsutils.py::test_pearson_type_zero_denominator"
+            ],
+            "kind": "ZeroDivisionError",
+            "pytest": "9.2.0",
+            "source": "1a633ed14159f5e2846e167c3912528fe711c17f2d74cac23a1f007dcda985d1",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "fa8849080e707001436a2596b7d47dd8c7ec82fabc9c87ccbe0ec14c7510ccb9",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "b5f869f9a1c4e25ac22e59b3f60c856fe928ded82a3a6fe9ff2fc8b194a04db7",
+            "outcomes": "0b83e199bf83663464ba036031f2553202e7e9de756112fa7f3659eb43cc2ade",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "5ff9854eae31a706db517468a8c113938902eea79f49cc1baea49ffdc5121524",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "fa8849080e707001436a2596b7d47dd8c7ec82fabc9c87ccbe0ec14c7510ccb9",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "b5f869f9a1c4e25ac22e59b3f60c856fe928ded82a3a6fe9ff2fc8b194a04db7",
+            "outcomes": "0b83e199bf83663464ba036031f2553202e7e9de756112fa7f3659eb43cc2ade",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "9dd70c291f36e80f993bdb100501b9bcfc99ad1a9b5e007446b6325812929709",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "fa8849080e707001436a2596b7d47dd8c7ec82fabc9c87ccbe0ec14c7510ccb9",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    },
+    "F21": {
+      "problem": null,
+      "groups": {
+        "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr": {
+          "parent": {
+            "status": "completed",
+            "suite": "d55e70b22571cbb8bcacfd6300a0324d4c9f8aa408222d5e47cff256801a78b9",
+            "outcomes": "5e65ffb2e4ce4a788c4fe798687197bec29e277eaa3a79cf1219635908e7d43d",
+            "total": 48,
+            "failed": 12,
+            "skipped": 0,
+            "failures": [
+              "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr"
+            ],
+            "kind": "AssertionError",
+            "pytest": "9.2.0",
+            "source": "51240597c430f873a77bedccd9e9d1f856920e9eac2012aa55576f7bfe025223",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "2eecc848ebadfbf4d2071b003f893b68528bf5472c7df41016ec721277a00262",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "d55e70b22571cbb8bcacfd6300a0324d4c9f8aa408222d5e47cff256801a78b9",
+            "outcomes": "6cf4723f5f5cb450e44cf6b9972170f58f682604bc5eaaa2737fb1c8d095e20a",
+            "total": 48,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "3ad7b3fdac4e5271e3ec1a691dfb4c50ea49b3069489eb28582a5e5fa2977566",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "2eecc848ebadfbf4d2071b003f893b68528bf5472c7df41016ec721277a00262",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "d55e70b22571cbb8bcacfd6300a0324d4c9f8aa408222d5e47cff256801a78b9",
+            "outcomes": "6cf4723f5f5cb450e44cf6b9972170f58f682604bc5eaaa2737fb1c8d095e20a",
+            "total": 48,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "29553079ee7f43e6a2bd7d4db70a606bc122e39964b280f25f6b96775a6ccd1f",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "2eecc848ebadfbf4d2071b003f893b68528bf5472c7df41016ec721277a00262",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    },
+    "F24": {
+      "problem": null,
+      "groups": {
+        "tests/test_more.py::ZipBroadcastTests::test_empty": {
+          "parent": {
+            "status": "completed",
+            "suite": "57280d060f75e3bdc0444c686d482e736db1429967a73d5f2ee45f3820d3a5fd",
+            "outcomes": "82608eed5d9d39e2a201788d9f761f52e568bcbd2d652f66081fdaaea6927421",
+            "total": 1,
+            "failed": 1,
+            "skipped": 0,
+            "failures": [
+              "tests/test_more.py::ZipBroadcastTests::test_empty"
+            ],
+            "kind": "AssertionError",
+            "pytest": "9.2.0",
+            "source": "a5584fcb76741039e760023f7940b6d144f598ad2e0a8693dedef3233fdfe7df",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "07c16d4d098b9a7476a30fbaa2cddea608db051d1f84d6e2fed611e5d3ff5e71",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reference": {
+            "status": "completed",
+            "suite": "57280d060f75e3bdc0444c686d482e736db1429967a73d5f2ee45f3820d3a5fd",
+            "outcomes": "a2be19bd1232ebf702e219989f01af0bae50c9ef2076504e912aa0f5560861c4",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "0c702f6775307d1e252cad0fc56dd5d8c7149447c11ff73cb9060b6acd639d01",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "07c16d4d098b9a7476a30fbaa2cddea608db051d1f84d6e2fed611e5d3ff5e71",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          },
+          "reliable": {
+            "status": "completed",
+            "suite": "57280d060f75e3bdc0444c686d482e736db1429967a73d5f2ee45f3820d3a5fd",
+            "outcomes": "a2be19bd1232ebf702e219989f01af0bae50c9ef2076504e912aa0f5560861c4",
+            "total": 1,
+            "failed": 0,
+            "skipped": 0,
+            "failures": [],
+            "kind": "",
+            "pytest": "9.2.0",
+            "source": "4b2759d04064a9b61bf0e27bbd8da22641cfeb0120be0f42f9dd569e844bf314",
+            "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+            "environment": "07c16d4d098b9a7476a30fbaa2cddea608db051d1f84d6e2fed611e5d3ff5e71",
+            "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+          }
+        }
+      }
+    }
+  },
+  "tasks": {
+    "F01": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F02": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F03": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F04": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F05": {
+      "baseline": "dependency_missing",
+      "reliable": "dependency_missing"
+    },
+    "F06": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F07": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F08": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F09": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F10": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F11": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F12": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F13": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F14": {
+      "baseline": "no_submission",
+      "reliable": "passed"
+    },
+    "F15": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F16": {
+      "baseline": "no_submission",
+      "reliable": "passed"
+    },
+    "F17": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F18": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F19": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F20": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F21": {
+      "baseline": "no_submission",
+      "reliable": "passed"
+    },
+    "F22": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F23": {
+      "baseline": "no_submission",
+      "reliable": "no_submission"
+    },
+    "F24": {
+      "baseline": "no_submission",
+      "reliable": "passed"
+    }
+  },
+  "totals": {
+    "baseline": {
+      "submitted": 1,
+      "passed": 0,
+      "tasks": 24
+    },
+    "reliable": {
+      "submitted": 5,
+      "passed": 4,
+      "tasks": 24
+    }
+  }
+}
