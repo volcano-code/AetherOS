@@ -37,6 +37,10 @@ python -ISB scripts/aetheros_causal_example.py
 python -ISB scripts/aetheros_causal_example.py --mode adaptive
 python -ISB scripts/aetheros_causal_package.py
 python -ISB scripts/aetheros_causal_iterator.py
+python -ISB scripts/aetheros_causal_followup.py
+python -ISB scripts/aetheros_causal_compat.py
+python -ISB scripts/aetheros_causal_link.py
+python -ISB scripts/aetheros_causal_siblings.py
 python -BS -m unittest discover -s tests -p 'test_r5*.py'
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT

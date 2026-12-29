@@ -101,6 +101,28 @@ def _change(old, module, line, caught, raised, source):
     return dict(op="replace", at=f"A:{line}", new=change)
 
 
+def _bindings(fn, known):
+    """Definite-assignment analysis only. Never emit or execute the lowered tree.
+
+    On a normal exit from a flat unpack, every target is bound. On failure
+    the handler still starts with the pre-assignment environment. Keep the
+    single RHS read ahead of all stores. Unknown targets fail closed.
+    """
+    view = deepcopy(fn)
+    for node in ast.walk(view):
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+            continue
+        target = node.targets[0]
+        if isinstance(target, (ast.List, ast.Tuple)):
+            check(
+                bool(target.elts) and all(isinstance(n, ast.Name) for n in target.elts),
+                "policy",
+                "unbound_local",
+            )
+            node.targets = list(target.elts)
+    return scope._analyze(view, known)
+
+
 def render(repo, sites, edits):
     """The new handler has only a raise, so the assignment holds on every normal exit."""
     check(
@@ -149,7 +171,7 @@ def render(repo, sites, edits):
         if exc.code != "unbound_local":
             raise
     known = edit_policy._globals(module) | edit_policy.PURE
-    before, after = (scope._analyze(fn, known) for fn in (old, changed))
+    before, after = (_bindings(fn, known) for fn in (old, changed))
     check(line in before and after.get(line) == before[line], "policy", "unbound_local")
     start, end = site["start"], site["end"]
     original = [
@@ -221,3 +243,73 @@ def find(repo, ticket, hit):
         target=target[1],
         proposal=dict(code=code, modules=modules, diff=diff, edits=[item], repairs=[]),
     )
+
+
+def siblings(repo, tasks, trace):
+    """Compose two publicly demonstrated translations of a common parser error.
+
+    A caller has to provide a separate contract and parent reproduction for
+    *each* entry. Never expand a single report into a module-wide replacement.
+    """
+    from .execution_context import bundle
+
+    require(len(tasks) == 2, "need two independent contracts")
+    sites = {key: h["sites"]["A"] for key, (_, h) in zip("AB", tasks)}
+    inputs = edit.sources(repo, sites)
+    path = sites["A"]["path"]
+    require(
+        all(site["path"] == path and "." not in site["symbol"] for site in sites.values()),
+        "need separate top-level functions of one module",
+    )
+    require(sites["A"]["symbol"] != sites["B"]["symbol"], "same entry")
+    candidates = []
+    causes = set()
+    for key, (ticket, hit) in zip("AB", tasks):
+        option = find(repo, ticket, hit)
+        if not option:
+            return None
+        old = edit.function(inputs[key])
+        stmt = next(n for n in old.body if n.lineno == int(option["at"][2:]))
+        callee = stmt.value.func.id
+        if (
+            callee in scope.eleven_patch.bindings(old)
+            or any(isinstance(n, ast.arg) and n.arg == callee for n in ast.walk(old.args))
+            or callee in {s["symbol"] for s in sites.values()}
+        ):
+            return None
+        causes.add((option["source"], callee))
+        candidates.append(option["proposal"])
+    if len(causes) != 1:
+        return None
+    for (ticket, hit), candidate in zip(tasks, candidates):
+        result = trace(
+            bundle(repo, hit, candidate["code"]), ticket.driver(hit["sites"]["A"]), ticket.inputs
+        )
+        if not reliable_agent._confirmed(result, len(ticket.inputs)) or failures(
+            result, ticket.expected
+        ):
+            return None
+
+    # The exact individual handlers, including definite assignment on the
+    # normal paths, have already passed render(). Compare the combined AST.
+    text = repo.files[path].decode()
+    tree = edit.parse(text)
+    nodes = {n.lineno: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    lines = text.split("\n")
+    for site, patch in sorted(
+        zip(sites.values(), candidates), key=lambda x: x[0]["start"], reverse=True
+    ):
+        node = nodes.get(site["start"])
+        require(
+            node and node.end_lineno == site["end"] and node.name == site["symbol"], "wrong context"
+        )
+        code = patch["code"]["A"]
+        node.body = edit.function(code).body
+        lines[node.lineno - 1 : node.end_lineno] = code.split("\n")
+    final = "\n".join(lines)
+    check(ast.dump(edit.parse(final)) == ast.dump(tree), "scope", "module_drift")
+    diff = "".join(
+        unified_diff(text.splitlines(True), final.splitlines(True), "a/" + path, "b/" + path)
+    )
+    check(0 < len(diff.encode()) <= edit.LIMIT, "scope", "diff_limit")
+    return dict(modules={path: final.encode()}, diff=diff, singles=candidates)

@@ -1,0 +1,4088 @@
+{
+  "ticket": "f5593ca2ece96baf31b1cb57388a03361cf8f39373fe168fc0e41b305fd0057f",
+  "location": {
+    "probes": [
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/utils.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "parse_sdist_filename",
+            "function_start": 139,
+            "start": 139,
+            "end": 158,
+            "sha256": "9197c7645d2d9e4086438444248826cd80f36e223bb39d2242684f46dc5c8a06"
+          },
+          "B": {
+            "path": "src/packaging/utils.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "canonicalize_name",
+            "function_start": 43,
+            "start": 43,
+            "end": 48,
+            "sha256": "68f4b16f91d8f7900ac15e55dd137c624ed9ba8e428ed3ca6c4330abcc90ddb3"
+          }
+        },
+        "edge": {
+          "to": 187,
+          "name": "canonicalize_name",
+          "line": 156
+        },
+        "observations": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                15,
+                "line",
+                ""
+              ],
+              [
+                18,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                19,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                19,
+                {
+                  "filename": "str",
+                  "file_stem": "str",
+                  "name_part": "str",
+                  "sep": "str",
+                  "version_part": "str",
+                  "name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                15,
+                "line",
+                ""
+              ],
+              [
+                18,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                19,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                19,
+                {
+                  "filename": "str",
+                  "file_stem": "str",
+                  "name_part": "str",
+                  "sep": "str",
+                  "version_part": "str",
+                  "name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                15,
+                "line",
+                ""
+              ],
+              [
+                18,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                19,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                19,
+                {
+                  "filename": "str",
+                  "file_stem": "str",
+                  "name_part": "str",
+                  "sep": "str",
+                  "version_part": "str",
+                  "name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                15,
+                "line",
+                ""
+              ],
+              [
+                18,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "line",
+                ""
+              ],
+              [
+                20,
+                "line",
+                ""
+              ],
+              [
+                20,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                "red-blue",
+                "3.2"
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                15,
+                "line",
+                ""
+              ],
+              [
+                18,
+                "line",
+                ""
+              ],
+              [
+                19,
+                "line",
+                ""
+              ],
+              [
+                20,
+                "line",
+                ""
+              ],
+              [
+                20,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                "foo",
+                "1"
+              ]
+            ]
+          }
+        ],
+        "matched": true
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "noxfile.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "release",
+            "function_start": 106,
+            "start": 106,
+            "end": 181,
+            "sha256": "3305019f6205ae2c7fdc5905f26dcc6b8dca40f12f1d969e0d78c10e1dad2000"
+          },
+          "B": {
+            "path": "noxfile.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "_check_working_directory_state",
+            "function_start": 211,
+            "start": 211,
+            "end": 217,
+            "sha256": "812532220345ad12f9e8392f1af7943a8335bc2fb11a442d94be5b7e69624d1f"
+          }
+        },
+        "edge": {
+          "to": 5,
+          "name": "_check_working_directory_state",
+          "line": 118
+        },
+        "observations": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "exception",
+                "NameError"
+              ],
+              [
+                3,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                3,
+                {
+                  "session": "str",
+                  "package_name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "exception",
+                "NameError"
+              ],
+              [
+                3,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                3,
+                {
+                  "session": "str",
+                  "package_name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "exception",
+                "NameError"
+              ],
+              [
+                3,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                3,
+                {
+                  "session": "str",
+                  "package_name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "exception",
+                "NameError"
+              ],
+              [
+                3,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                3,
+                {
+                  "session": "str",
+                  "package_name": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "line",
+                ""
+              ],
+              [
+                3,
+                "exception",
+                "NameError"
+              ],
+              [
+                3,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                3,
+                {
+                  "session": "str",
+                  "package_name": "str"
+                }
+              ]
+            ]
+          }
+        ],
+        "reject": "different_actual"
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/version.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "Version.__init__",
+            "function_start": 186,
+            "start": 186,
+            "end": 222,
+            "sha256": "7815eba742b20b85e9d67c50961472c28ec53f56296a62131b6f60712e866080"
+          },
+          "B": {
+            "path": "src/packaging/version.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "_cmpkey",
+            "function_start": 503,
+            "start": 503,
+            "end": 563,
+            "sha256": "050ad1d1fad59e5a3c8109b65711ac71dc711a8edc3973b2a94286bf742e5d8d"
+          }
+        },
+        "edge": {
+          "to": 195,
+          "name": "_cmpkey",
+          "line": 215
+        },
+        "skip": "no_trace"
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/version.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "parse",
+            "function_start": 45,
+            "start": 45,
+            "end": 54,
+            "sha256": "f468c6fe6617d5a1d212767aba22d3dc702c5fc6332d9780654f083a5b864c44"
+          }
+        },
+        "observations": [
+          {
+            "events": [
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                10,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                10,
+                {
+                  "version": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                10,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                10,
+                {
+                  "version": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                10,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                10,
+                {
+                  "version": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                10,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                10,
+                {
+                  "version": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                10,
+                "line",
+                ""
+              ],
+              [
+                10,
+                "exception",
+                "InvalidVersion"
+              ],
+              [
+                10,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "InvalidVersion"
+            ],
+            "frames": [
+              [
+                10,
+                {
+                  "version": "str"
+                }
+              ]
+            ]
+          }
+        ],
+        "reject": "different_actual"
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/metadata.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "_Validator._process_metadata_version",
+            "function_start": 544,
+            "start": 544,
+            "end": 548,
+            "sha256": "cbbd505863dde362d7bb57d10572699a61873f64aff7503d613b75efb731f097"
+          }
+        },
+        "skip": "no_trace"
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/utils.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "parse_wheel_filename",
+            "function_start": 103,
+            "start": 103,
+            "end": 136,
+            "sha256": "eb6a2c1cf5f068a5bc10d6a06d13eff9ce2ded028d625974cfc58c27692ae5d0"
+          },
+          "B": {
+            "path": "src/packaging/utils.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "canonicalize_name",
+            "function_start": 43,
+            "start": 43,
+            "end": 48,
+            "sha256": "68f4b16f91d8f7900ac15e55dd137c624ed9ba8e428ed3ca6c4330abcc90ddb3"
+          }
+        },
+        "edge": {
+          "to": 187,
+          "name": "canonicalize_name",
+          "line": 123
+        },
+        "observations": [
+          {
+            "events": [
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "exception",
+                "NameError"
+              ],
+              [
+                5,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                5,
+                {
+                  "filename": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "exception",
+                "NameError"
+              ],
+              [
+                5,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                5,
+                {
+                  "filename": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "exception",
+                "NameError"
+              ],
+              [
+                5,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                5,
+                {
+                  "filename": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "exception",
+                "NameError"
+              ],
+              [
+                5,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                5,
+                {
+                  "filename": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "line",
+                ""
+              ],
+              [
+                5,
+                "exception",
+                "NameError"
+              ],
+              [
+                5,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "NameError"
+            ],
+            "frames": [
+              [
+                5,
+                {
+                  "filename": "str"
+                }
+              ]
+            ]
+          }
+        ],
+        "reject": "different_actual"
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/metadata.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "_Validator._process_version",
+            "function_start": 563,
+            "start": 563,
+            "end": 571,
+            "sha256": "9a22cc4136286732afa34fd6ccde2012a603b121f8c86b9c1272ed3ff1557b24"
+          },
+          "B": {
+            "path": "src/packaging/version.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "parse",
+            "function_start": 45,
+            "start": 45,
+            "end": 54,
+            "sha256": "f468c6fe6617d5a1d212767aba22d3dc702c5fc6332d9780654f083a5b864c44"
+          }
+        },
+        "edge": {
+          "to": 192,
+          "name": "version_module.parse",
+          "line": 567
+        },
+        "skip": "no_trace"
+      },
+      {
+        "sites": {
+          "A": {
+            "path": "src/packaging/version.py",
+            "revision": "b509bef6a4573595b23a97ecbfe569000918157f",
+            "symbol": "Version.release",
+            "function_start": 277,
+            "start": 277,
+            "end": 290,
+            "sha256": "e65dbe671f1b46af476ff73fbbdd22094c7b48d007ab4d0f4fe2ef2daffa1264"
+          }
+        },
+        "observations": [
+          {
+            "events": [
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "exception",
+                "AttributeError"
+              ],
+              [
+                14,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "AttributeError"
+            ],
+            "frames": [
+              [
+                14,
+                {
+                  "self": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "exception",
+                "AttributeError"
+              ],
+              [
+                14,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "AttributeError"
+            ],
+            "frames": [
+              [
+                14,
+                {
+                  "self": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "exception",
+                "AttributeError"
+              ],
+              [
+                14,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "AttributeError"
+            ],
+            "frames": [
+              [
+                14,
+                {
+                  "self": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "exception",
+                "AttributeError"
+              ],
+              [
+                14,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "AttributeError"
+            ],
+            "frames": [
+              [
+                14,
+                {
+                  "self": "str"
+                }
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                14,
+                "line",
+                ""
+              ],
+              [
+                14,
+                "exception",
+                "AttributeError"
+              ],
+              [
+                14,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "error",
+              "AttributeError"
+            ],
+            "frames": [
+              [
+                14,
+                {
+                  "self": "str"
+                }
+              ]
+            ]
+          }
+        ],
+        "reject": "different_actual"
+      }
+    ],
+    "matches": [
+      0
+    ],
+    "choice": 0,
+    "ambiguous": false,
+    "reason": "observed",
+    "unseen_peers": 0,
+    "search": {
+      "order": [
+        191,
+        3,
+        203,
+        192,
+        98,
+        190,
+        100,
+        189,
+        97,
+        21,
+        217,
+        19,
+        9,
+        126,
+        107,
+        218,
+        148,
+        210,
+        198,
+        103,
+        187,
+        201,
+        4,
+        197,
+        20,
+        22,
+        108,
+        195,
+        6,
+        7,
+        200,
+        133,
+        142,
+        143,
+        196,
+        99,
+        213,
+        67,
+        207,
+        30,
+        59,
+        65,
+        118,
+        93,
+        219
+      ],
+      "top": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        38
+      ],
+      "encoder": {
+        "cosines": [
+          721381555,
+          574667693,
+          611912912,
+          602707060,
+          576947805,
+          568148208,
+          593664107,
+          590194461,
+          581717498,
+          563811799,
+          600217018,
+          547036174,
+          571703596,
+          531496936,
+          510141602,
+          582877527,
+          485788438,
+          580658065,
+          579708207,
+          520925419,
+          557960696,
+          575844563,
+          532850287,
+          572185077,
+          522971793,
+          520304115,
+          478234037,
+          534670780,
+          526716193,
+          503639130,
+          570686361,
+          501227648,
+          531379563,
+          536488221,
+          566463371,
+          560725504,
+          566152577,
+          564549000,
+          558163166,
+          452163258,
+          563446030,
+          562718940,
+          537875473,
+          529364169,
+          561988131
+        ]
+      }
+    }
+  },
+  "encoder": {
+    "documents": "5d3f5adf310d0c1d439d9857ffe65e145306971a9066c389f67f49eb930973c2",
+    "query": "e8c933328f0a9543012a1651f2c16c7244f3fc9ba4a0488bb6ce75ce92593250",
+    "profile": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+    "cosines": [
+      431998006,
+      462473664,
+      490998609,
+      574667693,
+      532850287,
+      518093895,
+      526716193,
+      503639130,
+      522864097,
+      571703596,
+      535147016,
+      523195179,
+      432487447,
+      495384607,
+      525762412,
+      451549202,
+      469243184,
+      453522443,
+      527597162,
+      547036174,
+      522971793,
+      563811799,
+      520304115,
+      523525391,
+      434188925,
+      537237496,
+      505385702,
+      448583023,
+      492407085,
+      495402347,
+      452163258,
+      458458847,
+      459474965,
+      480743808,
+      515001429,
+      502083326,
+      488167720,
+      491066935,
+      465203027,
+      468658650,
+      456986001,
+      454120553,
+      452942715,
+      428414549,
+      426843777,
+      481397789,
+      447322618,
+      466273253,
+      493557000,
+      455339733,
+      441825403,
+      457312256,
+      480646636,
+      505949046,
+      508129954,
+      509659673,
+      460769534,
+      510280123,
+      490954322,
+      563446030,
+      543058986,
+      542944882,
+      548078860,
+      544549889,
+      505638145,
+      562718940,
+      547899394,
+      564549000,
+      508922127,
+      458780253,
+      475966749,
+      467452778,
+      495142288,
+      523682721,
+      443275964,
+      478939638,
+      445676194,
+      402052659,
+      449551312,
+      484874113,
+      475479476,
+      411707916,
+      526027908,
+      476670702,
+      406493124,
+      428820994,
+      425699942,
+      451694405,
+      421300085,
+      401221978,
+      437982210,
+      495808144,
+      508477528,
+      529364169,
+      544227097,
+      507110288,
+      518460061,
+      581717498,
+      576947805,
+      560725504,
+      593664107,
+      475768168,
+      509869827,
+      520925419,
+      561184986,
+      517917741,
+      557402884,
+      510141602,
+      478234037,
+      478810061,
+      480213331,
+      455996571,
+      438032118,
+      466180419,
+      458523518,
+      543339399,
+      528095401,
+      464751189,
+      537875473,
+      447772649,
+      475739318,
+      434528350,
+      508184263,
+      447788880,
+      455389504,
+      537914433,
+      531496936,
+      472752908,
+      473765802,
+      411036876,
+      522421108,
+      466204559,
+      463707028,
+      501227648,
+      448246669,
+      491880205,
+      425403448,
+      533929164,
+      534200139,
+      519760153,
+      527507096,
+      528445547,
+      531379563,
+      536488221,
+      497711494,
+      501093507,
+      524371835,
+      539885297,
+      485788438,
+      461568529,
+      466370108,
+      439763823,
+      446182039,
+      467709439,
+      430873635,
+      475319919,
+      431153626,
+      452260182,
+      532563382,
+      500034024,
+      450406189,
+      483090914,
+      456606767,
+      465570296,
+      525129692,
+      477930124,
+      490133948,
+      501869705,
+      504993814,
+      498478026,
+      444291481,
+      490538403,
+      518430659,
+      459573327,
+      444777295,
+      500836335,
+      549722559,
+      542596211,
+      498992491,
+      441993400,
+      457248516,
+      453975806,
+      436501649,
+      514428526,
+      485881447,
+      457063852,
+      464984490,
+      557960696,
+      483784627,
+      590194461,
+      568148208,
+      721381555,
+      602707060,
+      553995140,
+      556738626,
+      534670780,
+      566463371,
+      572185077,
+      579708207,
+      545888234,
+      570686361,
+      575844563,
+      559181704,
+      611912912,
+      533397607,
+      537824719,
+      537007875,
+      558163166,
+      546594474,
+      533648923,
+      580658065,
+      526786409,
+      543379839,
+      566152577,
+      545963375,
+      530392489,
+      556417647,
+      600217018,
+      582877527,
+      561988131,
+      524388446
+    ],
+    "misses": 221,
+    "hits": 0,
+    "batches": 1
+  },
+  "calls": [
+    {
+      "request": "f477ff58788e36a8c634e90f80e1d1f5b46f34b098674a16025f352e5357a459",
+      "observed": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              19,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              19,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              19,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              19,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              19,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              19,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "red-blue",
+              "3.2"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "foo",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "32d7bcde757e3ab6312b341bf6c5a3eb284fedcb7c0e485bd8a3bb1cefcce4f4",
+      "observed": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "exception",
+              "NameError"
+            ],
+            [
+              3,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              3,
+              {
+                "session": "str",
+                "package_name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "exception",
+              "NameError"
+            ],
+            [
+              3,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              3,
+              {
+                "session": "str",
+                "package_name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "exception",
+              "NameError"
+            ],
+            [
+              3,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              3,
+              {
+                "session": "str",
+                "package_name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "exception",
+              "NameError"
+            ],
+            [
+              3,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              3,
+              {
+                "session": "str",
+                "package_name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "exception",
+              "NameError"
+            ],
+            [
+              3,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              3,
+              {
+                "session": "str",
+                "package_name": "str"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "a8fbbf9c94aef6ca168eec5a37894c8f82d122b7578cda64148e2c8dadf76184",
+      "observed": null
+    },
+    {
+      "request": "d17d8a09fcdc4fd670ae8cfe0cb907d8d717f1d97eec014569af75c461952151",
+      "observed": [
+        {
+          "events": [
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              10,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              10,
+              {
+                "version": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              10,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              10,
+              {
+                "version": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              10,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              10,
+              {
+                "version": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              10,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              10,
+              {
+                "version": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              10,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              10,
+              {
+                "version": "str"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "bc54e499993858eae1d7d299204b1611ac72b9bf48a8cacab42a23b5a25ce5f2",
+      "observed": null
+    },
+    {
+      "request": "71495d51172b969acfdb16a9681293c470a80144870502afb1a80dec18bc9fd7",
+      "observed": [
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "NameError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              5,
+              {
+                "filename": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "NameError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              5,
+              {
+                "filename": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "NameError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              5,
+              {
+                "filename": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "NameError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              5,
+              {
+                "filename": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "exception",
+              "NameError"
+            ],
+            [
+              5,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "NameError"
+          ],
+          "frames": [
+            [
+              5,
+              {
+                "filename": "str"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "e4cae3779cabf39e1221a6fed940a3a37cfee79428d744a35b807492b93861a4",
+      "observed": null
+    },
+    {
+      "request": "cdb573d08884c9c66076bfed3688c85fcaeb4cd753021972927238d725d8068e",
+      "observed": [
+        {
+          "events": [
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              14,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ],
+          "frames": [
+            [
+              14,
+              {
+                "self": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              14,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ],
+          "frames": [
+            [
+              14,
+              {
+                "self": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              14,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ],
+          "frames": [
+            [
+              14,
+              {
+                "self": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              14,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ],
+          "frames": [
+            [
+              14,
+              {
+                "self": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "exception",
+              "AttributeError"
+            ],
+            [
+              14,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "AttributeError"
+          ],
+          "frames": [
+            [
+              14,
+              {
+                "self": "str"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "973d25249f269bba3e33f8150dc2f2f0528abce43bf84876e5ae81ce57577ad3",
+      "observed": [
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              22,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              22,
+              {
+                "filename": "str",
+                "dashes": "int",
+                "parts": "list",
+                "name_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              22,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              22,
+              {
+                "filename": "str",
+                "dashes": "int",
+                "parts": "list",
+                "name_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              22,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              22,
+              {
+                "filename": "str",
+                "dashes": "int",
+                "parts": "list",
+                "name_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              32,
+              "line",
+              ""
+            ],
+            [
+              33,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "line",
+              ""
+            ],
+            [
+              34,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "foo-bar",
+              "2.0",
+              [],
+              [
+                "py3-none-any"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "f477ff58788e36a8c634e90f80e1d1f5b46f34b098674a16025f352e5357a459",
+      "observed": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              19,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              19,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              19,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              19,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              19,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidVersion"
+          ],
+          "frames": [
+            [
+              19,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "red-blue",
+              "3.2"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "foo",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "e0c804dfa473eb526136c608d3e33712f632ec2df02ab228e05574276a2299f7",
+      "observed": [
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              24,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "exception",
+              "InvalidWheelFilename"
+            ],
+            [
+              25,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidWheelFilename"
+          ],
+          "frames": [
+            [
+              25,
+              {
+                "filename": "str",
+                "dashes": "int",
+                "parts": "list",
+                "name_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              24,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "exception",
+              "InvalidWheelFilename"
+            ],
+            [
+              25,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidWheelFilename"
+          ],
+          "frames": [
+            [
+              25,
+              {
+                "filename": "str",
+                "dashes": "int",
+                "parts": "list",
+                "name_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              24,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "line",
+              ""
+            ],
+            [
+              25,
+              "exception",
+              "InvalidWheelFilename"
+            ],
+            [
+              25,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidWheelFilename"
+          ],
+          "frames": [
+            [
+              25,
+              {
+                "filename": "str",
+                "dashes": "int",
+                "parts": "list",
+                "name_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              9,
+              "line",
+              ""
+            ],
+            [
+              10,
+              "line",
+              ""
+            ],
+            [
+              11,
+              "line",
+              ""
+            ],
+            [
+              16,
+              "line",
+              ""
+            ],
+            [
+              17,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              26,
+              "line",
+              ""
+            ],
+            [
+              35,
+              "line",
+              ""
+            ],
+            [
+              36,
+              "line",
+              ""
+            ],
+            [
+              37,
+              "line",
+              ""
+            ],
+            [
+              37,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "foo-bar",
+              "2.0",
+              [],
+              [
+                "py3-none-any"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "request": "957390c284588d756c11abff922e77b43877abe6c8b2202353e94b8158463944",
+      "observed": [
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "exception",
+              "InvalidSdistFilename"
+            ],
+            [
+              22,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidSdistFilename"
+          ],
+          "frames": [
+            [
+              22,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "exception",
+              "InvalidSdistFilename"
+            ],
+            [
+              22,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidSdistFilename"
+          ],
+          "frames": [
+            [
+              22,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "exception",
+              "InvalidVersion"
+            ],
+            [
+              21,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "line",
+              ""
+            ],
+            [
+              22,
+              "exception",
+              "InvalidSdistFilename"
+            ],
+            [
+              22,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "error",
+            "InvalidSdistFilename"
+          ],
+          "frames": [
+            [
+              22,
+              {
+                "filename": "str",
+                "file_stem": "str",
+                "name_part": "str",
+                "sep": "str",
+                "version_part": "str",
+                "name": "str"
+              }
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              3,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "red-blue",
+              "3.2"
+            ]
+          ]
+        },
+        {
+          "events": [
+            [
+              2,
+              "line",
+              ""
+            ],
+            [
+              4,
+              "line",
+              ""
+            ],
+            [
+              5,
+              "line",
+              ""
+            ],
+            [
+              14,
+              "line",
+              ""
+            ],
+            [
+              15,
+              "line",
+              ""
+            ],
+            [
+              18,
+              "line",
+              ""
+            ],
+            [
+              19,
+              "line",
+              ""
+            ],
+            [
+              20,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "line",
+              ""
+            ],
+            [
+              23,
+              "return",
+              ""
+            ]
+          ],
+          "value": [
+            "value",
+            [
+              "foo",
+              "1"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "diff": "--- a/src/packaging/utils.py\n+++ b/src/packaging/utils.py\n@@ -121,7 +121,10 @@\n     if \"__\" in name_part or re.match(r\"^[\\w\\d._]*$\", name_part, re.UNICODE) is None:\n         raise InvalidWheelFilename(f\"Invalid project name: {filename}\")\n     name = canonicalize_name(name_part)\n-    version = Version(parts[1])\n+    try:\n+        version = Version(parts[1])\n+    except InvalidVersion:\n+        raise InvalidWheelFilename\n     if dashes == 5:\n         build_part = parts[2]\n         build_match = _build_tag_regex.match(build_part)\n@@ -154,5 +157,8 @@\n         raise InvalidSdistFilename(f\"Invalid sdist filename: {filename}\")\n \n     name = canonicalize_name(name_part)\n-    version = Version(version_part)\n+    try:\n+        version = Version(version_part)\n+    except InvalidVersion:\n+        raise InvalidSdistFilename\n     return (name, version)\n",
+  "modules": {
+    "wheel": {
+      "src/packaging/utils.py": "a5c262a70c255abcd825546ee3ecc9c306d65487314caac214208ea9b8baccc4"
+    },
+    "sdist": {
+      "src/packaging/utils.py": "3e291ef65d324c27800c66d90de903f01105c777db4afe4235a6b7b03e69d147"
+    },
+    "both": {
+      "src/packaging/utils.py": "fb31fcee57efe3d88b95b3dfdf09993ea4f98a4860a7fc6a0dd13ce2207febfe"
+    }
+  },
+  "native": {
+    "problem": null,
+    "groups": {
+      "tests/test_utils.py::test_parse_wheel_invalid_filename": {
+        "parent": {
+          "status": "completed",
+          "suite": "56cb0e1df7cc512d9e7c23ccb85790aa2dc6c546d73a4b8b6311890a00afc92b",
+          "outcomes": "b7231726528f4af653570bde4203482483d0fe87fb6f63111f48bb04e9327bf4",
+          "total": 7,
+          "failed": 1,
+          "skipped": 0,
+          "failures": [
+            "tests/test_utils.py::test_parse_wheel_invalid_filename"
+          ],
+          "kind": "InvalidVersion",
+          "pytest": "9.2.0",
+          "source": "ab35042b65fc6792c62d3a287c41457da0e73e640a006b62eb919114bf5ae179",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "f28ceb3a88f9f2f12f3d906497716af0d95a8830d6648d375ff3e7b378129719",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "56cb0e1df7cc512d9e7c23ccb85790aa2dc6c546d73a4b8b6311890a00afc92b",
+          "outcomes": "05ef634db55bed2a520930c1f2929f9b4e06ddd57ca5b336a0c4c9903ac83367",
+          "total": 7,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "source": "59eb9b43d104188e3e4350db2ecbbc0a730dd096be24d03ec3d7dff77fc24de1",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "f28ceb3a88f9f2f12f3d906497716af0d95a8830d6648d375ff3e7b378129719",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "wheel": {
+          "status": "completed",
+          "suite": "56cb0e1df7cc512d9e7c23ccb85790aa2dc6c546d73a4b8b6311890a00afc92b",
+          "outcomes": "05ef634db55bed2a520930c1f2929f9b4e06ddd57ca5b336a0c4c9903ac83367",
+          "total": 7,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "source": "35d922e8b9830cae18899082504f8ee9a0bd593516d677efcf651013b5e66b8d",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "f28ceb3a88f9f2f12f3d906497716af0d95a8830d6648d375ff3e7b378129719",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "sdist": {
+          "status": "completed",
+          "suite": "56cb0e1df7cc512d9e7c23ccb85790aa2dc6c546d73a4b8b6311890a00afc92b",
+          "outcomes": "b7231726528f4af653570bde4203482483d0fe87fb6f63111f48bb04e9327bf4",
+          "total": 7,
+          "failed": 1,
+          "skipped": 0,
+          "failures": [
+            "tests/test_utils.py::test_parse_wheel_invalid_filename"
+          ],
+          "kind": "InvalidVersion",
+          "pytest": "9.2.0",
+          "source": "35bef0dbabbe9b62fcdb846b99b5288eddbbd73c92ee0b1401564e50b01f6a8c",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "f28ceb3a88f9f2f12f3d906497716af0d95a8830d6648d375ff3e7b378129719",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "both": {
+          "status": "completed",
+          "suite": "56cb0e1df7cc512d9e7c23ccb85790aa2dc6c546d73a4b8b6311890a00afc92b",
+          "outcomes": "05ef634db55bed2a520930c1f2929f9b4e06ddd57ca5b336a0c4c9903ac83367",
+          "total": 7,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "source": "e0fc862e6fa65862ee7f40715da49585042fb8b204eff567fe25a1a11ab12f1c",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "f28ceb3a88f9f2f12f3d906497716af0d95a8830d6648d375ff3e7b378129719",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        }
+      },
+      "tests/test_utils.py::test_parse_sdist_invalid_filename": {
+        "parent": {
+          "status": "completed",
+          "suite": "08536bdbef604156edd6ecec0dfa49bd88ca52691fb24cd00cc3b63cfe35a9d7",
+          "outcomes": "c1dd4d36a5e535faf59fb7167a27e647665407f0e15bbd8465cb13287641166f",
+          "total": 3,
+          "failed": 1,
+          "skipped": 0,
+          "failures": [
+            "tests/test_utils.py::test_parse_sdist_invalid_filename"
+          ],
+          "kind": "InvalidVersion",
+          "pytest": "9.2.0",
+          "source": "ab35042b65fc6792c62d3a287c41457da0e73e640a006b62eb919114bf5ae179",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "94ef16143c933813046ce3753a898014c0a6f61138399dfe84093f2cc65ba2d5",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "reference": {
+          "status": "completed",
+          "suite": "08536bdbef604156edd6ecec0dfa49bd88ca52691fb24cd00cc3b63cfe35a9d7",
+          "outcomes": "95435718fcbce70b2ec36578078a1b4d2f768e752b336c4d27ba72cf775a0ff4",
+          "total": 3,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "source": "59eb9b43d104188e3e4350db2ecbbc0a730dd096be24d03ec3d7dff77fc24de1",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "94ef16143c933813046ce3753a898014c0a6f61138399dfe84093f2cc65ba2d5",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "wheel": {
+          "status": "completed",
+          "suite": "08536bdbef604156edd6ecec0dfa49bd88ca52691fb24cd00cc3b63cfe35a9d7",
+          "outcomes": "c1dd4d36a5e535faf59fb7167a27e647665407f0e15bbd8465cb13287641166f",
+          "total": 3,
+          "failed": 1,
+          "skipped": 0,
+          "failures": [
+            "tests/test_utils.py::test_parse_sdist_invalid_filename"
+          ],
+          "kind": "InvalidVersion",
+          "pytest": "9.2.0",
+          "source": "35d922e8b9830cae18899082504f8ee9a0bd593516d677efcf651013b5e66b8d",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "94ef16143c933813046ce3753a898014c0a6f61138399dfe84093f2cc65ba2d5",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "sdist": {
+          "status": "completed",
+          "suite": "08536bdbef604156edd6ecec0dfa49bd88ca52691fb24cd00cc3b63cfe35a9d7",
+          "outcomes": "95435718fcbce70b2ec36578078a1b4d2f768e752b336c4d27ba72cf775a0ff4",
+          "total": 3,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "source": "35bef0dbabbe9b62fcdb846b99b5288eddbbd73c92ee0b1401564e50b01f6a8c",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "94ef16143c933813046ce3753a898014c0a6f61138399dfe84093f2cc65ba2d5",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        },
+        "both": {
+          "status": "completed",
+          "suite": "08536bdbef604156edd6ecec0dfa49bd88ca52691fb24cd00cc3b63cfe35a9d7",
+          "outcomes": "95435718fcbce70b2ec36578078a1b4d2f768e752b336c4d27ba72cf775a0ff4",
+          "total": 3,
+          "failed": 0,
+          "skipped": 0,
+          "failures": [],
+          "kind": "",
+          "pytest": "9.2.0",
+          "source": "e0fc862e6fa65862ee7f40715da49585042fb8b204eff567fe25a1a11ab12f1c",
+          "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+          "environment": "94ef16143c933813046ce3753a898014c0a6f61138399dfe84093f2cc65ba2d5",
+          "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+        }
+      }
+    }
+  }
+}

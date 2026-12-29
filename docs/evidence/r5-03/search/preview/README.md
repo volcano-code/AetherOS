@@ -66,3 +66,18 @@ python -ISB scripts/aetheros_causal_propose.py verify "${args[@]}" --digest "$DI
 ```
 
 不带 `--execute` 会重建排序、定位、模型请求和补丁，核对记录。加上后还会重新执行父版与候选的公开样例。两种方式都复用原始向量分数和模型回复。摘要用于检查内容一致性，不能代替独立验收。
+
+## 跟踪一次失败后的补救
+
+普通函数的问题单还接受 `expected_error` 作为预期异常类名，与 `expected` 二选一。若要查看每轮编辑来源、相对行号、修好的输入数量和新增失败，添加 `--explain`。额外的分支诊断需在 `propose` 时指定 `--investigate`，不与迭代器的 `take` 混用。诊断的输入、结论与正式补丁分开记录。复核时按原记录的策略版本执行。
+
+以下示例重跑[缺省数字的内部函数问题](../followup.md)，从父版生成候选，不写回该仓库。需要将 `PACKAGING` 设为本地 packaging 仓库目录。
+
+```bash
+src="$PACKAGING::edb18dd900f78c8c97bd0d792ef8e98088b6d20e"
+task=docs/evidence/r5-03/search/preview/number/ticket.json
+args=(--source "$src" --ticket "$task" --output "$(mktemp -d)/result" --explain)
+python -ISB scripts/aetheros_causal_propose.py propose "${args[@]}" --investigate --rules-only
+```
+
+这个例子中两个普通候选都失败，诊断后生成的补丁通过了内部函数公开输入。真实类的入口还要另行检查。删去 `--rules-only` 时会调用本地 Qwen3 8B。启用诊断后最多多做两次临时探测，以及一次额外编辑。没有可用的取证结果就停止。
