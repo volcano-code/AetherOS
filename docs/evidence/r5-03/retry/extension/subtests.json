@@ -1,0 +1,92 @@
+{
+  "key": "F16",
+  "scope": "extension",
+  "selector": "tests/test_more.py::DistinctPermutationsTests::test_r",
+  "scored": false,
+  "source": "e06f17b982f8c7b4369438f5071c97155911e8e1c3053c0bda55488e46a3b2c3",
+  "harness": "644eaad03afe02d42bad3ea89997191176ebf4c3c7837ae758f98117361fa288",
+  "results": {
+    "parent": {
+      "status": "completed",
+      "suite": "f7fcbac4a1202665d2833d50a60ae07312fd01b9fc543a47b7871bb4603c80c1",
+      "outcomes": "93eb3bcf2d88f1a0255aa61affe3c1632f7b6af141797f7deb5920a1bbe6d6cb",
+      "total": 17,
+      "failed": 1,
+      "skipped": 0,
+      "failures": [
+        "tests/test_more.py::DistinctPermutationsTests::test_r"
+      ],
+      "kind": "AssertionError",
+      "pytest": "9.2.0",
+      "source": "223032e559009468c9dbc3e37b74f202b641b3463849cbcd9fdde2988f0e791e",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "environment": "15b55a70eb9196130dc9c9eda4c238b5e6fdf34294fc3f152394dcd6e195f50a",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+    },
+    "reference": {
+      "status": "completed",
+      "suite": "f7fcbac4a1202665d2833d50a60ae07312fd01b9fc543a47b7871bb4603c80c1",
+      "outcomes": "4501ccfc44341b24772fb0b0928068ddfe044b8281c90ddcae67a8e7988a33cf",
+      "total": 17,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "source": "0b53a43c8538c878cf18e02930ae18dea1843a18abbd21e9ffc1da2b838dde5a",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "environment": "15b55a70eb9196130dc9c9eda4c238b5e6fdf34294fc3f152394dcd6e195f50a",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+    },
+    "rules": {
+      "status": "completed",
+      "suite": "f7fcbac4a1202665d2833d50a60ae07312fd01b9fc543a47b7871bb4603c80c1",
+      "outcomes": "4501ccfc44341b24772fb0b0928068ddfe044b8281c90ddcae67a8e7988a33cf",
+      "total": 17,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "source": "406c2997293e7270fdd1ecc14f7c6adb511594ea66f07b035ea3f123088fb518",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "environment": "15b55a70eb9196130dc9c9eda4c238b5e6fdf34294fc3f152394dcd6e195f50a",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+    },
+    "ordered": {
+      "status": "completed",
+      "suite": "f7fcbac4a1202665d2833d50a60ae07312fd01b9fc543a47b7871bb4603c80c1",
+      "outcomes": "4501ccfc44341b24772fb0b0928068ddfe044b8281c90ddcae67a8e7988a33cf",
+      "total": 17,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "source": "406c2997293e7270fdd1ecc14f7c6adb511594ea66f07b035ea3f123088fb518",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "environment": "15b55a70eb9196130dc9c9eda4c238b5e6fdf34294fc3f152394dcd6e195f50a",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+    },
+    "guided": {
+      "status": "completed",
+      "suite": "f7fcbac4a1202665d2833d50a60ae07312fd01b9fc543a47b7871bb4603c80c1",
+      "outcomes": "4501ccfc44341b24772fb0b0928068ddfe044b8281c90ddcae67a8e7988a33cf",
+      "total": 17,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "source": "406c2997293e7270fdd1ecc14f7c6adb511594ea66f07b035ea3f123088fb518",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "environment": "15b55a70eb9196130dc9c9eda4c238b5e6fdf34294fc3f152394dcd6e195f50a",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe"
+    }
+  },
+  "verdicts": {
+    "rules": "passed",
+    "ordered": "passed",
+    "guided": "passed"
+  }
+}
