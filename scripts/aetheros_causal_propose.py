@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from subprocess import SubprocessError
 import sys
+import warnings
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aetheros.history import causal_score, reliable_study as prior  # noqa: E402
@@ -20,6 +21,7 @@ from aetheros.workbench import (  # noqa: E402
     causal_boundaries,
     causal_context,
     causal_search,
+    causal_iterator,
     delivery_bundle,
     execution_context,
     grounded_revision,
@@ -32,7 +34,14 @@ MODEL = prior.MODEL
 
 def parse(data):
     require(type(data) is dict and set(data) == {"issue", "examples"}, "unexpected ticket")
-    t = auto_jobs.ticket(auto_jobs.issue_text(data["issue"]), json.dumps(data["examples"]))
+    examples = data["examples"]
+    issue = auto_jobs.issue_text(data["issue"])
+    if isinstance(examples, list) and any(
+        isinstance(row, dict) and "take" in row for row in examples
+    ):
+        t = causal_iterator.parse(issue, examples)
+    else:
+        t = auto_jobs.ticket(issue, json.dumps(examples))
     require(
         t.inputs and t.actual and fingerprint(t.expected) != fingerprint(t.actual),
         "need a failing example with parent observations",
@@ -134,7 +143,7 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
         result.update(
             attempts=rows,
             session=session,
-            calls=tests.close(),
+            calls=None,
             context=scope.receipt(),
             status="no_patch" if rows else "no_candidate",
         )
@@ -151,6 +160,14 @@ async def preview(repo, ticket, binding, *, recorded=None, execute=False):
                 "patch differs from tested candidate",
             )
             result.update(status="review", patch=digest(diff.encode()))
+        elif ticket.adapter == causal_iterator.PREFIX:
+            extra, pair = causal_iterator.recover(repo, ticket, hit, rows, check)
+            if extra:
+                rows.append(extra)
+            if pair:
+                modules, diff = pair["modules"], pair["diff"]
+                result.update(status="review", patch=digest(diff.encode()))
+        result["calls"] = tests.close()
     if not live:
         same(result, recorded)
     return result, diff.encode(), modules
@@ -215,6 +232,8 @@ def run(argv=None):
         mode=mode,
         model=MODEL.pin if mode == "adaptive" else None,
     )
+    if ticket.adapter == causal_iterator.PREFIX:
+        binding["iterator"] = causal_iterator.VERSION
     if not live:
         same(binding, recorded["binding"])
     result, diff, _ = asyncio.run(
@@ -250,6 +269,7 @@ def run(argv=None):
         tokens=sum(t["usage"]["total_tokens"] for t in turns),
         public_examples=len(ticket.inputs),
         patch=result["patch"],
+        linked=any(r["stage"] == "linked" for r in rows),
         elapsed_ms=sum(t["elapsed_ms"] for t in turns),
         errors=[r["error"] for r in rows if r["error"]],
         verification="generated" if live else "executed" if args.execute else "replayed",
@@ -258,7 +278,11 @@ def run(argv=None):
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(run(), ensure_ascii=False))
+        with warnings.catch_warnings():
+            # Historical parents can emit the same parser warning on every
+            # candidate. Don't echo source excerpts into the terminal.
+            warnings.simplefilter("ignore", SyntaxWarning)
+            print(json.dumps(run(), ensure_ascii=False))
     except (
         OSError,
         ValueError,
@@ -268,7 +292,6 @@ if __name__ == "__main__":
         IndexError,
         OverflowError,
         SubprocessError,
-        TimeoutError,
     ) as exc:
         # Neither source code nor the ticket should accidentally enter CI logs.
         sys.exit(

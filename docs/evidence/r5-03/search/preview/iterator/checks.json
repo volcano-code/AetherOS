@@ -1,0 +1,221 @@
+{
+  "preview": "46ae16311a1907b39a2f702a9ebc99ad9f92dbe9bbf0feb493815e6aa116fac5",
+  "plan": {
+    "repo": "2169238b7de7c9699ec00cdf3590baf443fac0e8cb0aa57502883156da70e998",
+    "reference": "85ea9931b97af9baba18967164bf927ecdbe3c4b0c6c9377acdf0bb20686c386",
+    "parent_revision": "e81916c6b87ead0060451f409c1c3ae21c0d4e5f",
+    "revision": "40d8d73332186074088e765fb47cc942a61890fd",
+    "suite": "tests/test_iterutils.py",
+    "tests": "7c5cfa3cb967aaba8f566a06a90ad61e9d3f6055d6fd69e7fa76b64252b7fe58",
+    "dependencies": [],
+    "dependency_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "generated": [],
+    "config": [
+      "tox.ini"
+    ],
+    "fixtures": 0,
+    "catalogs": 0,
+    "entries": {},
+    "original": "7f35695ebc15d8b9993fef9f615886b36222efc9bb8ebfcbcbb514eb7353b7ac",
+    "comparison": "38f3a3ac1a9997c38ea3a15769d63b9864621dca739a5082f85cdd87f62e5260"
+  },
+  "held": [
+    [
+      "value",
+      [
+        2.0,
+        4.0,
+        8.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+      ]
+    ],
+    [
+      "error",
+      "ValueError"
+    ],
+    [
+      "value",
+      []
+    ],
+    [
+      "value",
+      [
+        4.0,
+        8.0,
+        9.0
+      ]
+    ],
+    [
+      "value",
+      [
+        3.0,
+        9.0,
+        27.0,
+        27.0,
+        27.0
+      ]
+    ],
+    [
+      "value",
+      [
+        1.0,
+        2.0,
+        4.0
+      ]
+    ],
+    [
+      "value",
+      [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        11.0,
+        11.0,
+        11.0,
+        11.0,
+        11.0
+      ]
+    ]
+  ],
+  "runs": {
+    "parent": {
+      "status": "completed",
+      "suite": "b50229c5bd5d200a331805a8c6d2419a422e704b1c5c0d67b02ea78a11d7b67f",
+      "outcomes": "87efe1a0c67f8258854434eb751427332e74152d95d75cae8077c9043e94fb4a",
+      "total": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "collection": "d6c2393a9ff1979d767d0a241135680f0253419192393b83500c2121fd2fd5bc",
+      "nodes": [
+        {
+          "digest": "86e63e2301bff2b8490e2af6ab069aa563657a5362e2ee75cc1cdf4091bcc809",
+          "name": "tests/test_iterutils.py::TestFirst::test_empty_iterables",
+          "sub": []
+        },
+        {
+          "digest": "4859da3db8994641dbeb4f29166a5fa0824fd063a4d34dbb88e4847696a8a0a6",
+          "name": "tests/test_iterutils.py::TestFirst::test_default_value",
+          "sub": []
+        },
+        {
+          "digest": "06b0aa9043473391d49c3e867779d00f14626a6fe7aaaed9efeecaf59347aecb",
+          "name": "tests/test_iterutils.py::TestFirst::test_selection",
+          "sub": []
+        }
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "collected": 3,
+      "failed_indices": [],
+      "subtests": 0,
+      "run": "57f94aa4-c63e-4253-93b2-c7087f3ca8ac",
+      "source": "7f35695ebc15d8b9993fef9f615886b36222efc9bb8ebfcbcbb514eb7353b7ac",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "environment": "e43cb569a446a7ac073ba9bc3ea871c20ee1235553d3a2a540eb9a80f58520bf",
+      "duration_ms": 2510,
+      "cleaned": true,
+      "exited": true
+    },
+    "candidate": {
+      "status": "completed",
+      "suite": "b50229c5bd5d200a331805a8c6d2419a422e704b1c5c0d67b02ea78a11d7b67f",
+      "outcomes": "87efe1a0c67f8258854434eb751427332e74152d95d75cae8077c9043e94fb4a",
+      "total": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "collection": "d6c2393a9ff1979d767d0a241135680f0253419192393b83500c2121fd2fd5bc",
+      "nodes": [
+        {
+          "digest": "86e63e2301bff2b8490e2af6ab069aa563657a5362e2ee75cc1cdf4091bcc809",
+          "name": "tests/test_iterutils.py::TestFirst::test_empty_iterables",
+          "sub": []
+        },
+        {
+          "digest": "4859da3db8994641dbeb4f29166a5fa0824fd063a4d34dbb88e4847696a8a0a6",
+          "name": "tests/test_iterutils.py::TestFirst::test_default_value",
+          "sub": []
+        },
+        {
+          "digest": "06b0aa9043473391d49c3e867779d00f14626a6fe7aaaed9efeecaf59347aecb",
+          "name": "tests/test_iterutils.py::TestFirst::test_selection",
+          "sub": []
+        }
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "collected": 3,
+      "failed_indices": [],
+      "subtests": 0,
+      "run": "12bf136b-38a0-41de-8961-e7dee2217db6",
+      "source": "38f3a3ac1a9997c38ea3a15769d63b9864621dca739a5082f85cdd87f62e5260",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "environment": "e43cb569a446a7ac073ba9bc3ea871c20ee1235553d3a2a540eb9a80f58520bf",
+      "duration_ms": 2617,
+      "cleaned": true,
+      "exited": true
+    },
+    "reference": {
+      "status": "completed",
+      "suite": "b50229c5bd5d200a331805a8c6d2419a422e704b1c5c0d67b02ea78a11d7b67f",
+      "outcomes": "87efe1a0c67f8258854434eb751427332e74152d95d75cae8077c9043e94fb4a",
+      "total": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failures": [],
+      "kind": "",
+      "pytest": "9.2.0",
+      "collection": "d6c2393a9ff1979d767d0a241135680f0253419192393b83500c2121fd2fd5bc",
+      "nodes": [
+        {
+          "digest": "86e63e2301bff2b8490e2af6ab069aa563657a5362e2ee75cc1cdf4091bcc809",
+          "name": "tests/test_iterutils.py::TestFirst::test_empty_iterables",
+          "sub": []
+        },
+        {
+          "digest": "4859da3db8994641dbeb4f29166a5fa0824fd063a4d34dbb88e4847696a8a0a6",
+          "name": "tests/test_iterutils.py::TestFirst::test_default_value",
+          "sub": []
+        },
+        {
+          "digest": "06b0aa9043473391d49c3e867779d00f14626a6fe7aaaed9efeecaf59347aecb",
+          "name": "tests/test_iterutils.py::TestFirst::test_selection",
+          "sub": []
+        }
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "collected": 3,
+      "failed_indices": [],
+      "subtests": 0,
+      "run": "cea1022e-8d63-4791-8c6a-3902d3cdc5f8",
+      "source": "38f3a3ac1a9997c38ea3a15769d63b9864621dca739a5082f85cdd87f62e5260",
+      "image": "sha256:013171f2eeff258e5f02253e73940ae65f0a2d02fd2fdeaf86c3c15fa67b51cd",
+      "backend": "f9fb2a010b2f7c5803b8c7826968a412ed303dd6510f95876ef47926f14a5ffe",
+      "environment": "e43cb569a446a7ac073ba9bc3ea871c20ee1235553d3a2a540eb9a80f58520bf",
+      "duration_ms": 2490,
+      "cleaned": true,
+      "exited": true
+    }
+  }
+}

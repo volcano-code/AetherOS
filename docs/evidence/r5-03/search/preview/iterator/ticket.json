@@ -1,0 +1,73 @@
+{
+  "issue": "Backoff raises TypeError for the repeating mode when its count is provided as a string assembled at runtime. The repeat option should keep yielding the configured maximum after ramp-up. Finite limits must still stop and invalid counts must fail.",
+  "examples": [
+    {
+      "args": [
+        1,
+        8,
+        "repeat",
+        2
+      ],
+      "take": 5,
+      "actual_error": "TypeError",
+      "expected": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "args": [
+        2,
+        10,
+        "repeat",
+        3
+      ],
+      "take": 4,
+      "actual_error": "TypeError",
+      "expected": [
+        2.0,
+        6.0,
+        10.0,
+        10.0
+      ]
+    },
+    {
+      "args": [
+        0.25,
+        2,
+        "repeat",
+        2
+      ],
+      "take": 6,
+      "actual_error": "TypeError",
+      "expected": [
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "args": [
+        1,
+        9,
+        2,
+        2
+      ],
+      "take": 5,
+      "actual": [
+        1.0,
+        2.0
+      ],
+      "expected": [
+        1.0,
+        2.0
+      ]
+    }
+  ]
+}
