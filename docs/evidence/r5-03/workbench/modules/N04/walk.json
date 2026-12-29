@@ -1,0 +1,487 @@
+{
+ "actions": [
+  {
+   "action": "causal_context",
+   "binding": "448e234cd2c11a5a567416ee249b3a1d1ecbdc3ce1e3798d0c365f9df0f7b398",
+   "seconds": 441.561,
+   "status": "invalid"
+  }
+ ],
+ "changed": {},
+ "chrome": "144.0.7559.109",
+ "digest": null,
+ "errors": 0,
+ "job": {
+  "atomic": true,
+  "attempts": [
+   {
+    "calls": 2,
+    "code": {},
+    "diff": "",
+    "edits": [],
+    "elapsed_ms": 161956,
+    "error": "regression",
+    "events": [
+     {
+      "elapsed_ms": 60096,
+      "elapsed_ns": 60094871888,
+      "finish": "stop",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "request_sha256": "dedfc6c966eb228c03dba75b9dec99a61f0c7e9fd1f08a184b113dd4cbcff5ae",
+      "sha256": "1f66530cba99b860a61c5039018ea8c698751d09152ad8fbf4b7a5649fe4f8a6",
+      "stage": "edit",
+      "usage": {
+       "completion_tokens": 62,
+       "prompt_tokens": 658,
+       "total_tokens": 720
+      },
+      "version": "0.13.4"
+     },
+     {
+      "elapsed_ms": 49869,
+      "elapsed_ns": 49865131449,
+      "finish": "stop",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "request_sha256": "a44b6d3d2c7d05836a968b7d39c23f6d229b2698520ad31749ef85a86a2b6fbe",
+      "sha256": "6f6fcb751332bdb2648bce299698c68f205b01147fa1dd2d54971705ebda28c9",
+      "stage": "correct",
+      "usage": {
+       "completion_tokens": 67,
+       "prompt_tokens": 709,
+       "total_tokens": 776
+      },
+      "version": "0.13.4"
+     },
+     {
+      "elapsed_ms": 51991,
+      "elapsed_ns": 51988187222,
+      "finish": "stop",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "request_sha256": "ab8bf788cc893f07d6e80329dcf5ab7181a77d2a33339da0df3b80b0a9720265",
+      "sha256": "b2398423f2b2bed50b214aed21230966cfa1f8746d1166e7e86f80cc54527678",
+      "stage": "correct",
+      "usage": {
+       "completion_tokens": 60,
+       "prompt_tokens": 773,
+       "total_tokens": 833
+      },
+      "version": "0.13.4"
+     }
+    ],
+    "proofs": [
+     [
+      {
+       "args_sha256": "8e9c4d3b0060a8e4c1fb1d3a4288e88bcd08003a88c227c4433540de2e0de7c1",
+       "receipt": {
+        "action_sha256": "sha256:995fd304bec170c7a2f24836520af706854d7f7637df0714f2f82af813910ef6",
+        "effect_id": "35e17cc0-00cf-40b7-ba36-08d6afe32d51",
+        "elapsed_ns": 53107245
+       },
+       "result_sha256": "1ba4fcd88df13a79d25f4b8196cb2e143fe6a9019eea9409d90f34edd905c8db",
+       "tool": "search"
+      },
+      {
+       "args_sha256": "8f088556bb5ab580cb7ffe2773d4cfa39cc544446cab37a6bce05308820b4f0c",
+       "receipt": {
+        "action_sha256": "sha256:248b29b2b38dec385dd4afa0164ffa5047373bf8aa0ac4a404e54399fe5bcec6",
+        "effect_id": "4d59d1e1-4aeb-483d-b840-0c3f16878474",
+        "elapsed_ns": 1368421
+       },
+       "result_sha256": "b316a71c4b2d3b3a972343db7ef0ac361d8fbcf7c68bd01d073baaf3439a9cb4",
+       "tool": "read"
+      },
+      {
+       "args_sha256": "fdc1cd20c5307a719800079c579c38475d3eb59eb3df8dcdc28525a814717cae",
+       "receipt": {
+        "action_sha256": "sha256:9a0001085b7a526286fe6960bbc61a8b25c060c01778d0a1ab0a7fa6c5d86e20",
+        "effect_id": "bcf2eb72-8ad8-419b-a931-b687db6f60bb",
+        "elapsed_ns": 2404316
+       },
+       "result_sha256": "e55c7132291d6bd6113d89d7c75f5807e8754707b7cb8a5ed067c4cf666580e0",
+       "tool": "read"
+      }
+     ],
+     [
+      {
+       "args_sha256": "0d6c0ea0724c632d2fa0eea8daa1b4c3f56dd097a58922ce6df3bb8f7112b8ae",
+       "receipt": {
+        "action_sha256": "sha256:f655227516d334cd99a59098662e574d415e07602df5922f0c8357dbe33d2387",
+        "effect_id": "8ef0aea3-1b44-4bfa-b42f-9a33c5b01632",
+        "elapsed_ns": 42829386
+       },
+       "result_sha256": "f484866ba5345dafce8bceb9317963e3d3dd00f2e5a3c47c072584ad21068aee",
+       "tool": "search"
+      },
+      {
+       "args_sha256": "6f00d802f2a02d9673a2780569200669e184b00c92f68d70aa8879e487a41aa0",
+       "receipt": {
+        "action_sha256": "sha256:c2ef71609d9da2ab5c21a7f82e3ec06d2d7bb654a3c3ae6657f96bf424d500ac",
+        "effect_id": "9ddd86af-4630-42fb-b5e2-d96e9c6cb501",
+        "elapsed_ns": 1654287
+       },
+       "result_sha256": "f484866ba5345dafce8bceb9317963e3d3dd00f2e5a3c47c072584ad21068aee",
+       "tool": "read"
+      }
+     ]
+    ],
+    "receipt": "2682382de749661330877280b9ba8781c5485c193a58a52bfc81c44516c8fcce",
+    "summary": {
+     "decision": {
+      "constants": {
+       "digest": "c65fff7aa066aad8693407ae359e67c7859b6d7fa3ddbf2aa4a3024a4f58ca15",
+       "lines": [
+        274,
+        312
+       ]
+      },
+      "counts": {
+       "diagnostics": 0,
+       "edits": 3,
+       "model_executions": 2,
+       "rule_executions": 0,
+       "written": 3
+      },
+      "policy": "R5-03.3",
+      "status": "invalid"
+     },
+     "errors": [
+      "invalid_header",
+      "ineffective_output",
+      "regression"
+     ],
+     "lines": [],
+     "probes": 8,
+     "resolution": {
+      "batches": 4,
+      "candidates": [
+       {
+        "observed": true,
+        "path": "boltons/strutils.py",
+        "result": "matched",
+        "selected": true,
+        "start": 201,
+        "symbol": "singularize"
+       },
+       {
+        "observed": true,
+        "path": "boltons/strutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 235,
+        "symbol": "pluralize"
+       },
+       {
+        "observed": true,
+        "path": "boltons/gcutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 68,
+        "symbol": "get_all"
+       },
+       {
+        "observed": false,
+        "path": "boltons/statsutils.py",
+        "result": "receiver",
+        "selected": false,
+        "start": 605,
+        "symbol": "Stats.format_histogram"
+       },
+       {
+        "observed": false,
+        "path": "boltons/strutils.py",
+        "result": "signature",
+        "selected": false,
+        "start": 186,
+        "symbol": "cardinalize"
+       },
+       {
+        "observed": true,
+        "path": "boltons/strutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 150,
+        "symbol": "ordinalize"
+       },
+       {
+        "observed": true,
+        "path": "boltons/urlutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 136,
+        "symbol": "find_all_links"
+       },
+       {
+        "observed": true,
+        "path": "boltons/dictutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 1029,
+        "symbol": "subdict"
+       }
+      ],
+      "documents": "c4073b532461495d034390546a66c2ec3cceadb0b74518e0025eb8145495d7f2",
+      "functions": 871,
+      "hits": 0,
+      "index_ms": 255373,
+      "input_sha256": "9a8625e2d1885d28a004830809d1210b4021659fb6519e0504912e1219e59190",
+      "matched": 1,
+      "misses": 871,
+      "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+      "probe_ms": 7177,
+      "ranking_ms": 409,
+      "reason": "observed",
+      "routes": {
+       "dense": 24,
+       "full": 53,
+       "graph": 32,
+       "lexical": 24,
+       "merged": 53,
+       "structural": 32
+      },
+      "unseen_peers": 0
+     },
+     "status": "invalid",
+     "steps": [
+      {
+       "alternatives": 2,
+       "anchors": [],
+       "elapsed_ms": 60096,
+       "error": "invalid_header",
+       "executed": false,
+       "format": null,
+       "layer": "scope",
+       "normalized": false,
+       "rejections": [
+        "invalid_header",
+        "invalid_header"
+       ],
+       "relationship": null,
+       "result": "rejected",
+       "round": 1,
+       "stage": "edit",
+       "tokens": 720
+      },
+      {
+       "alternatives": 2,
+       "anchors": [
+        "A:24"
+       ],
+       "elapsed_ms": 49869,
+       "error": "ineffective_output",
+       "executed": true,
+       "failed": 2,
+       "format": "fix",
+       "layer": "execution",
+       "normalized": true,
+       "regressed": 0,
+       "rejections": [],
+       "relationship": null,
+       "repaired": 0,
+       "result": "failed",
+       "round": 2,
+       "stage": "correct",
+       "tokens": 776,
+       "witnesses": [
+        "still",
+        "still",
+        "stable",
+        "stable"
+       ]
+      },
+      {
+       "alternatives": 2,
+       "anchors": [
+        "A:22"
+       ],
+       "elapsed_ms": 51991,
+       "error": "regression",
+       "executed": true,
+       "failed": 4,
+       "format": "fix",
+       "layer": "execution",
+       "normalized": true,
+       "regressed": 2,
+       "rejections": [],
+       "relationship": null,
+       "repaired": 0,
+       "result": "failed",
+       "round": 3,
+       "stage": "correct",
+       "tokens": 833,
+       "witnesses": [
+        "still",
+        "still",
+        "broken",
+        "broken"
+       ]
+      }
+     ],
+     "trials": [],
+     "turns": 3
+    },
+    "tokens": 2329
+   }
+  ],
+  "auto": true,
+  "binding": "448e234cd2c11a5a567416ee249b3a1d1ecbdc3ce1e3798d0c365f9df0f7b398",
+  "causal": true,
+  "citation": {
+   "end": 232,
+   "function_start": 201,
+   "path": "boltons/strutils.py",
+   "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+   "sha256": "7cc60cb9be3c2eb9089b8ab70dc1df2c2b4719136343b651617c5e7e270b67cd",
+   "start": 201,
+   "symbol": "singularize"
+  },
+  "contract": "0b017e7a231b0420807e93cbcdc4fd1642636c057b9b6a1d283c1370c88b6dcd",
+  "delivery": true,
+  "expression": false,
+  "guided": false,
+  "id": "6fc368f24b594f0eb0f4074fb8affa35",
+  "issue": "singularize damages words that are already singular and end in double s. These words should be returned unchanged. Ordinary plural nouns should still work.",
+  "linked": true,
+  "model": "q8",
+  "module_context": true,
+  "native_binding": "0b017e7a231b0420807e93cbcdc4fd1642636c057b9b6a1d283c1370c88b6dcd",
+  "public_examples": "[{\"args\":[\"mass\"],\"actual\":\"mas\",\"expected\":\"mass\"},{\"args\":[\"glass\"],\"actual\":\"glas\",\"expected\":\"glass\"},{\"args\":[\"animals\"],\"actual\":\"animal\",\"expected\":\"animal\"},{\"args\":[\"cats\"],\"actual\":\"cat\",\"expected\":\"cat\"}]",
+  "recover": true,
+  "reliable": true,
+  "repo": "7638706ae3a151f507382152f093056b84d504c6cb3b1a5aceae3f32511c5834",
+  "resolve": true,
+  "retry": true,
+  "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+  "round": 1,
+  "sites": {
+   "A": {
+    "end": 232,
+    "function_start": 201,
+    "path": "boltons/strutils.py",
+    "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+    "sha256": "7cc60cb9be3c2eb9089b8ab70dc1df2c2b4719136343b651617c5e7e270b67cd",
+    "start": 201,
+    "symbol": "singularize"
+   },
+   "B": {
+    "end": 270,
+    "function_start": 261,
+    "path": "boltons/strutils.py",
+    "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+    "sha256": "3f23d65911959b4ab5033a3574eff72f11669b25ea5739a313b512d3880019ba",
+    "start": 261,
+    "symbol": "_match_case"
+   }
+  },
+  "status": "invalid",
+  "test_problem": null,
+  "timeline": [
+   {
+    "action": "causal_context",
+    "cache": "cold",
+    "elapsed_ms": 441459,
+    "finished_ms": 1798550626076,
+    "outcome": "invalid",
+    "reservation": "07736f356561478fb6ee1c8d562aa4e4",
+    "stages": [
+     {
+      "elapsed_ms": 6,
+      "name": "queue"
+     },
+     {
+      "elapsed_ms": 255808,
+      "name": "index"
+     },
+     {
+      "elapsed_ms": 1179,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 1173,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 1316,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 1418,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 1159,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 923,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 3058,
+      "name": "read"
+     },
+     {
+      "elapsed_ms": 2938,
+      "name": "read"
+     },
+     {
+      "elapsed_ms": 66626,
+      "name": "edit"
+     },
+     {
+      "elapsed_ms": 14,
+      "name": "review"
+     },
+     {
+      "elapsed_ms": 49870,
+      "name": "correct"
+     },
+     {
+      "elapsed_ms": 300,
+      "name": "review"
+     },
+     {
+      "elapsed_ms": 1560,
+      "name": "candidate"
+     },
+     {
+      "elapsed_ms": 3,
+      "name": "review"
+     },
+     {
+      "elapsed_ms": 51993,
+      "name": "correct"
+     },
+     {
+      "elapsed_ms": 291,
+      "name": "review"
+     },
+     {
+      "elapsed_ms": 980,
+      "name": "candidate"
+     },
+     {
+      "elapsed_ms": 835,
+      "name": "review"
+     }
+    ],
+    "waiting_ms": 0
+   }
+  ]
+ },
+ "posted": [
+  [
+   "causal_context",
+   200
+  ]
+ ],
+ "screens": [
+  {
+   "overflow": false,
+   "width": 1290
+  },
+  {
+   "overflow": false,
+   "width": 360
+  }
+ ]
+}

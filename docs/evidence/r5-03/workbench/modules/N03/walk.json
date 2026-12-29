@@ -1,0 +1,413 @@
+{
+ "actions": [
+  {
+   "action": "causal_context",
+   "binding": "fb477585dd7363c55a38d4292f70cba72672f5a612f880e21ed756507abd94a3",
+   "seconds": 377.735,
+   "status": "invalid"
+  }
+ ],
+ "changed": {},
+ "chrome": "144.0.7559.109",
+ "digest": null,
+ "errors": 0,
+ "job": {
+  "atomic": true,
+  "attempts": [
+   {
+    "calls": 1,
+    "code": {},
+    "diff": "",
+    "edits": [],
+    "elapsed_ms": 123670,
+    "error": "duplicate_rejection",
+    "events": [
+     {
+      "elapsed_ms": 38348,
+      "elapsed_ns": 38346943386,
+      "finish": "stop",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "request_sha256": "e5ce3960f8c59bd0e36777ab6c9ded026075ae4dff9bdd03f59ef7d69edc95d6",
+      "sha256": "5bf478400d9894b2f4652aea05e2b5c55e55422592f62c4d1b82c579a3d7d825",
+      "stage": "edit",
+      "usage": {
+       "completion_tokens": 58,
+       "prompt_tokens": 517,
+       "total_tokens": 575
+      },
+      "version": "0.13.4"
+     },
+     {
+      "elapsed_ms": 40855,
+      "elapsed_ns": 40854439306,
+      "finish": "stop",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "request_sha256": "bc2d42f0f920b95ce6f521bd2320ed2c94dbd50a0b2c918e1f235e2b0233bf4b",
+      "sha256": "5331943b735f767777146696ac32ca97101b5dc55aed51254f3deaac81505046",
+      "stage": "correct",
+      "usage": {
+       "completion_tokens": 53,
+       "prompt_tokens": 564,
+       "total_tokens": 617
+      },
+      "version": "0.13.4"
+     },
+     {
+      "elapsed_ms": 44467,
+      "elapsed_ns": 44464935973,
+      "finish": "stop",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "request_sha256": "8493fef0856e2ed27a142f46d5b6b055522a00052a0f2fcba74508dbc52e41e9",
+      "sha256": "c505ee9b2a56134df60af98cc87e383bca5ca0599609df64a3f9bf959c50ee66",
+      "stage": "correct",
+      "usage": {
+       "completion_tokens": 53,
+       "prompt_tokens": 600,
+       "total_tokens": 653
+      },
+      "version": "0.13.4"
+     }
+    ],
+    "proofs": [
+     [
+      {
+       "args_sha256": "70586c58ff82ce7ea9d5ea640d67230d958d5257eef6389f089e3a98a4c0fef0",
+       "receipt": {
+        "action_sha256": "sha256:ff4e332efda39b3362e9ea80907c2a3f5c0c17ee02b8bc1dc16fa00e36d08d2b",
+        "effect_id": "eb1292bd-5dd3-453f-9e34-1b034cad942c",
+        "elapsed_ns": 51194011
+       },
+       "result_sha256": "47790b3062e96a10167baaec7e198e3ef2cb340e5c713c2fba155ab2e1fea0c4",
+       "tool": "search"
+      },
+      {
+       "args_sha256": "613ceb7e514f16fc90f61d8c667ab4455ae04b74aee987fb99e5cd55efd46d8d",
+       "receipt": {
+        "action_sha256": "sha256:65dd78615d2666b895ef361304747cb7278e8fd4697413630bccc64ab907f3ff",
+        "effect_id": "9e828c57-1208-4846-bf24-e3ca09e7d287",
+        "elapsed_ns": 1625944
+       },
+       "result_sha256": "2a10bb8021a4396c8ce3646fc619dee41adf697e7057f5e279af77e8bbd00e41",
+       "tool": "read"
+      },
+      {
+       "args_sha256": "f17faa8da9b6feaeafe5494bedbd9e1a3c7aab9969863f5e3ff0d494618dbd28",
+       "receipt": {
+        "action_sha256": "sha256:0f09980486d1d590aeed15dd94f1a6207be63e15c3bf79f28337e49cd5a30e62",
+        "effect_id": "1cb16da9-4035-42a9-9fa1-c71358fc9284",
+        "elapsed_ns": 2008235
+       },
+       "result_sha256": "e69f8e408c00355a5fa0a3ebe4fcba6173f8dd3430b462b7376f3de45b642383",
+       "tool": "read"
+      }
+     ]
+    ],
+    "receipt": "8a4242ec1eb5cd0241cd0afd9253defe51659723d9fbc415f588232328fdfdc1",
+    "summary": {
+     "decision": {
+      "constants": {
+       "digest": "33e455b5e0820028a62601b335d3ca34f3dc553f910e4a29cc28427d38305902",
+       "lines": [
+        546,
+        547,
+        548
+       ]
+      },
+      "counts": {
+       "diagnostics": 0,
+       "edits": 3,
+       "model_executions": 0,
+       "rule_executions": 0,
+       "written": 3
+      },
+      "policy": "R5-03.3",
+      "status": "invalid"
+     },
+     "errors": [
+      "unbound_local",
+      "duplicate_rejection",
+      "duplicate_rejection"
+     ],
+     "lines": [],
+     "probes": 8,
+     "resolution": {
+      "batches": 4,
+      "candidates": [
+       {
+        "observed": true,
+        "path": "boltons/strutils.py",
+        "result": "matched",
+        "selected": true,
+        "start": 551,
+        "symbol": "bytes2human"
+       },
+       {
+        "observed": false,
+        "path": "boltons/statsutils.py",
+        "result": "receiver",
+        "selected": false,
+        "start": 605,
+        "symbol": "Stats.format_histogram"
+       },
+       {
+        "observed": true,
+        "path": "boltons/strutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 126,
+        "symbol": "unit_len"
+       },
+       {
+        "observed": true,
+        "path": "boltons/statsutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 771,
+        "symbol": "format_histogram_counts"
+       },
+       {
+        "observed": false,
+        "path": "boltons/mathutils.py",
+        "result": "receiver",
+        "selected": false,
+        "start": 211,
+        "symbol": "Bits.as_hex"
+       },
+       {
+        "observed": false,
+        "path": "boltons/ioutils.py",
+        "result": "receiver",
+        "selected": false,
+        "start": 302,
+        "symbol": "SpooledBytesIO.write"
+       },
+       {
+        "observed": false,
+        "path": "boltons/statsutils.py",
+        "result": "receiver",
+        "selected": false,
+        "start": 658,
+        "symbol": "Stats.describe"
+       },
+       {
+        "observed": true,
+        "path": "boltons/statsutils.py",
+        "result": "different_actual",
+        "selected": false,
+        "start": 726,
+        "symbol": "describe"
+       }
+      ],
+      "documents": "b302e07c09fd25983aeea6e52d7ddf61823a9475efcb6e41100fc70ab97b47d1",
+      "functions": 870,
+      "hits": 0,
+      "index_ms": 237888,
+      "input_sha256": "04fc4c16dcf44a6900256b35e43c1b6c6c14d53dc380b2307451a704b0724952",
+      "matched": 1,
+      "misses": 870,
+      "model": "374602de90e0ae71fe77c702759035060b5f556ad41553a14762435890f423ff",
+      "probe_ms": 2668,
+      "ranking_ms": 279,
+      "reason": "observed",
+      "routes": {
+       "dense": 24,
+       "full": 52,
+       "graph": 32,
+       "lexical": 24,
+       "merged": 51,
+       "structural": 33
+      },
+      "unseen_peers": 0
+     },
+     "status": "invalid",
+     "steps": [
+      {
+       "alternatives": 2,
+       "anchors": [],
+       "elapsed_ms": 38348,
+       "error": "unbound_local",
+       "executed": false,
+       "format": null,
+       "layer": "policy",
+       "normalized": false,
+       "rejections": [
+        "unbound_local",
+        "unbound_local"
+       ],
+       "relationship": null,
+       "result": "rejected",
+       "round": 1,
+       "stage": "edit",
+       "tokens": 575
+      },
+      {
+       "alternatives": 2,
+       "anchors": [],
+       "elapsed_ms": 40855,
+       "error": "duplicate_rejection",
+       "executed": false,
+       "format": null,
+       "layer": "policy",
+       "normalized": false,
+       "rejections": [
+        "duplicate_rejection",
+        "duplicate_rejection"
+       ],
+       "relationship": null,
+       "result": "rejected",
+       "round": 2,
+       "stage": "correct",
+       "tokens": 617
+      },
+      {
+       "alternatives": 2,
+       "anchors": [],
+       "elapsed_ms": 44467,
+       "error": "duplicate_rejection",
+       "executed": false,
+       "format": null,
+       "layer": "policy",
+       "normalized": false,
+       "rejections": [
+        "duplicate_rejection",
+        "duplicate_rejection"
+       ],
+       "relationship": null,
+       "result": "rejected",
+       "round": 3,
+       "stage": "correct",
+       "tokens": 653
+      }
+     ],
+     "trials": [],
+     "turns": 3
+    },
+    "tokens": 1845
+   }
+  ],
+  "auto": true,
+  "binding": "fb477585dd7363c55a38d4292f70cba72672f5a612f880e21ed756507abd94a3",
+  "causal": true,
+  "citation": {
+   "end": 570,
+   "function_start": 551,
+   "path": "boltons/strutils.py",
+   "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+   "sha256": "5af311db3820f548d9ee7e9801ee557754de684aec0d43ae598561576b93bee4",
+   "start": 551,
+   "symbol": "bytes2human"
+  },
+  "contract": "638ed47b59d700c252dde14f57ad26812ba0ba4f70432cc819dd07fa1c687f96",
+  "delivery": true,
+  "expression": false,
+  "guided": false,
+  "id": "406fac0dfcb54921a97a2f5c5f6e151d",
+  "issue": "bytes2human formats an exact power of 1024 in the smaller unit. At each unit boundary the output should use the larger unit, and values below the boundary should keep the smaller unit.",
+  "linked": true,
+  "model": "q8",
+  "module_context": true,
+  "native_binding": "638ed47b59d700c252dde14f57ad26812ba0ba4f70432cc819dd07fa1c687f96",
+  "public_examples": "[{\"args\":[1024],\"actual\":\"1024B\",\"expected\":\"1K\"},{\"args\":[1048576],\"actual\":\"1024K\",\"expected\":\"1M\"},{\"args\":[1023],\"actual\":\"1023B\",\"expected\":\"1023B\"},{\"args\":[0,1],\"actual\":\"0.0B\",\"expected\":\"0.0B\"}]",
+  "recover": true,
+  "reliable": true,
+  "repo": "cd425252d6d5db2c0147c720d4ef81149fe531e46b4ad60a989bc8fa65a8264f",
+  "resolve": true,
+  "retry": true,
+  "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+  "round": 1,
+  "sites": {
+   "A": {
+    "end": 570,
+    "function_start": 551,
+    "path": "boltons/strutils.py",
+    "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+    "sha256": "5af311db3820f548d9ee7e9801ee557754de684aec0d43ae598561576b93bee4",
+    "start": 551,
+    "symbol": "bytes2human"
+   }
+  },
+  "status": "invalid",
+  "test_problem": null,
+  "timeline": [
+   {
+    "action": "causal_context",
+    "cache": "cold",
+    "elapsed_ms": 377397,
+    "finished_ms": 1798550158228,
+    "outcome": "invalid",
+    "reservation": "2fa84abc3f064c1f97087cffdd57f677",
+    "stages": [
+     {
+      "elapsed_ms": 5,
+      "name": "queue"
+     },
+     {
+      "elapsed_ms": 238184,
+      "name": "index"
+     },
+     {
+      "elapsed_ms": 894,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 580,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 671,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 516,
+      "name": "probe"
+     },
+     {
+      "elapsed_ms": 2711,
+      "name": "read"
+     },
+     {
+      "elapsed_ms": 47315,
+      "name": "edit"
+     },
+     {
+      "elapsed_ms": 73,
+      "name": "review"
+     },
+     {
+      "elapsed_ms": 40855,
+      "name": "correct"
+     },
+     {
+      "elapsed_ms": 2,
+      "name": "review"
+     },
+     {
+      "elapsed_ms": 44468,
+      "name": "correct"
+     },
+     {
+      "elapsed_ms": 1117,
+      "name": "review"
+     }
+    ],
+    "waiting_ms": 0
+   }
+  ]
+ },
+ "posted": [
+  [
+   "causal_context",
+   200
+  ]
+ ],
+ "screens": [
+  {
+   "overflow": false,
+   "width": 1290
+  },
+  {
+   "overflow": false,
+   "width": 360
+  }
+ ]
+}
