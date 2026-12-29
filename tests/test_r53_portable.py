@@ -5,6 +5,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from unittest import TestCase
 import test_r53_experiment as experiment
+import test_r53_search_study as search
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = spec_from_file_location("retry_recount", ROOT / "docs/evidence/r5-03/retry/recount_retry.py")
@@ -59,7 +60,14 @@ class Counts(TestCase):
         site = dict(path="iter.py", start=5)
         match = dict(sites={"A": site}, matched=True, observations=[dict(value=["value", 1])])
         item = dict(
-            location=dict(probes=[match], choice=0),
+            location=dict(
+                probes=[match],
+                choice=0,
+                matches=[0],
+                ambiguous=False,
+                reason="observed",
+                unseen_peers=0,
+            ),
             editable=True,
             search_calls=[{}],
             encoder=dict(profile=policy["encoder"], query=audit.sha256(b"limit").hexdigest()),
@@ -87,11 +95,38 @@ class Counts(TestCase):
         report["reproduced"] = False
         item["location"]["choice"] = None
         with self.assertRaises(ValueError):
+            audit._position(dict(item, editable=False), t, dict(report, editable=False), policy)
+        item["location"].update(ambiguous=True, reason="ambiguous", unseen_peers=3)
+        with self.assertRaises(ValueError):
             audit._position(item, t, report, policy)
         self.assertEqual(
             audit._position(dict(item, editable=False), t, dict(report, editable=False), policy),
             (None, None),
         )
+
+    def test_separate_payloads_and_rotation_do_not_imply_a_shared_first_draft(self):
+        fixture = search.Blind()
+        fixture.setUp()
+        item = fixture.entry()
+        ticket = fixture.st.data["tickets"]["one"]
+        metrics, actual = audit.inspect(item, ticket, self.policy, audit.SEARCH)
+        self.assertEqual((actual["requests"], actual["reused"], actual["tokens"]), (2, 0, 40))
+        self.assertEqual(metrics["adaptive"]["written"], 1)
+        self.assertEqual(metrics["adaptive"]["rule"], 1)
+        self.assertEqual(metrics["adaptive"]["corrected_public"], 1)
+        self.assertEqual(metrics["rules"]["requests"], 0)
+        for mutate in (
+            lambda a: a["ledger"][0].update(reused=True),
+            lambda a: a["arms"]["adaptive"]["attempts"][0].update(continued="sha"),
+            lambda a: a["arms"]["adaptive"]["attempts"][0].update(origin="rule"),
+            lambda a: a["arms"]["adaptive"]["attempts"][1].update(
+                movement={"source": "A:2", "to": "A:3", "cases": [1]}
+            ),
+        ):
+            bad = deepcopy(item)
+            mutate(bad)
+            with self.assertRaises(ValueError):
+                audit.inspect(bad, ticket, self.policy, audit.SEARCH)
 
     def test_no_location_requires_no_model_or_execution(self):
         row = self.stub.run_trial(False)

@@ -75,6 +75,11 @@ REASONS = {
     "signature_mismatch": "实参与函数签名不匹配",
     "call_arity": "函数参数数量不符",
     "duplicate_keyword": "关键字参数重复",
+    "lost_callback": "绕过原有回调",
+    "invalid_anchor": "位置不在允许范围内",
+    "no_executable_anchor": "无可编辑表达式",
+    "predicate_drift": "改动了原有语句结构",
+    "invalid_expression": "表达式无效",
 }
 NATIVE = {
     "passed": "通过",
@@ -276,6 +281,7 @@ def dashboard(*, include_retry=True):
         groups=groups,
         retry=retry.collect(groups) if include_retry else None,
         holdout=retry.independent() if include_retry else None,
+        search=retry.independent(expression=True) if include_retry else None,
         actions=retry.ACTIONS,
         stops=retry.STOPS,
         labels=LABELS,

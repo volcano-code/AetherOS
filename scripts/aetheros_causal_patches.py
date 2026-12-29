@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from aetheros.history import (  # noqa: E402
     causal_holdout as hold,
+    causal_search_study as search,
     causal_retry_report as retry,
     causal_report as report,
     causal_score as first,
@@ -21,7 +22,12 @@ from aetheros.history.admit_runner import fingerprint, hashes  # noqa: E402
 from aetheros.history.fourteen_score import same  # noqa: E402
 from aetheros.workbench.delivery_bundle import _diff  # noqa: E402
 
-LABELS = {"direct": "直接编辑", "causal": "先诊断再编辑", **retry.NAMES}
+LABELS = {
+    "direct": "直接编辑",
+    "causal": "先诊断再编辑",
+    "adaptive": retry.EXPRESSION["adaptive"],
+    **retry.NAMES,
+}
 
 
 def checked_diff(parent, files, arm):
@@ -116,10 +122,11 @@ async def build(roots):
         "这些是评测样例，尚未经过维护者审核。上游检查只覆盖随历史修复变更的测试。请勿直接应用到工作目录。每条摘要按归档格式对原始差异的 JSON 字符串计算，表中展示时去除了行末空白。见[许可索引](LICENSES.md)。",
         "",
     ]
-    data, plan = hold.inputs()
-    batch = hold.read(hold.EV / "frozen.json")
-    _, modules = await hold.replay(data, plan, batch, roots)
-    lines.extend(section("独立组", data, batch, modules, views["holdout"], roots))
+    for title, source, label in (("独立组 B", search, "search"), ("独立组 A", hold, "holdout")):
+        data, plan = source.inputs()
+        batch = source.read(source.EV / "frozen.json")
+        _, modules = await source.replay(data, plan, batch, roots)
+        lines.extend(section(title, data, batch, modules, views[label], roots))
     for title, source, scorer, label in (
         ("反例纠错", retry.study, retry.score, "retry"),
         ("根因诊断", study, first, "groups"),

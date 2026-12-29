@@ -162,6 +162,8 @@ def build(folder, *, check):
         outputs["retry/cases.md"] = causal_retry_report.markdown(data)
         if data.get("holdout"):
             outputs["holdout/cases.md"] = causal_retry_report.markdown(data, independent=True)
+        if data.get("search"):
+            outputs["search/cases.md"] = causal_retry_report.markdown(data, expression=True)
     for filename, content in outputs.items():
         dest = folder / filename
         encoded = content.encode()

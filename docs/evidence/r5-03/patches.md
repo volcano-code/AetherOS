@@ -4,11 +4,41 @@
 
 这些是评测样例，尚未经过维护者审核。上游检查只覆盖随历史修复变更的测试。请勿直接应用到工作目录。每条摘要按归档格式对原始差异的 JSON 字符串计算，表中展示时去除了行末空白。见[许可索引](LICENSES.md)。
 
-## 独立组
+## 独立组 B
+
+1 道题有提交，合计 1 份，按同题相同差异合并后展示 1 份。
+
+### 独立组 B F04 · mahmoud/boltons · `Stats.get_quantile`
+
+[父版本 b7a534db3d](https://github.com/mahmoud/boltons/tree/b7a534db3d7f92a425693e24c9d2975fec652b56)
+
+Computing a quantile on an empty statistics sample raises an indexing error. For any valid probability return the configured default if the sample is empty. Keep interpolation of populated samples and the error for probabilities outside the unit interval.
+
+| 策略 | 来源 | 样例判定 | 上游检查 |
+|---|---|---|---|
+| 表达式编辑与纠错 | 模型编写 | 保留通过 | 无变更测试 |
+
+差异摘要 `62c3d601451423551088a37976ae66ed1b0d534fd95d7c2ef1debef59c74398f`
+
+```diff
+--- a/boltons/statsutils.py
++++ b/boltons/statsutils.py
+@@ -395,7 +395,7 @@
+         q = float(q)
+         if not 0.0 <= q <= 1.0:
+             raise ValueError('expected q between 0.0 and 1.0, not %r' % q)
+-        return self._get_quantile(self._get_sorted_data(), q)
++        return self._get_quantile(self._get_sorted_data(), q) if self.data else self.default
+
+     def get_zscore(self, value):
+         """Get the z-score for *value* in the group. If the standard deviation
+```
+
+## 独立组 A
 
 1 道题有提交，合计 2 份，按同题相同差异合并后展示 1 份。
 
-### 独立组 F10 · mahmoud/boltons · `slugify`
+### 独立组 A F10 · mahmoud/boltons · `slugify`
 
 [父版本 48c243ba77](https://github.com/mahmoud/boltons/tree/48c243ba776cba31b21a99111c4f1c3ebbbf264a)
 

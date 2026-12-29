@@ -1,4 +1,4 @@
-"""R5-03.2 independent counts. Python standard library only, no model or patch execution.
+"""R5-03.2 and R5-03.4 independent counts. Python standard library only, no model or patch execution.
 
 Use the sibling R5-03.1 audit to validate the fixed population, archived
 locations and withheld labels. For the independent set, verify the fresh
@@ -16,6 +16,7 @@ base = module_from_spec(SPEC)
 SPEC.loader.exec_module(base)
 read, check, digest = base.read, base.check, base.digest
 MODES = ("rules", "ordered", "guided")
+SEARCH = ("rules", "guided", "adaptive")
 USAGE = ("requests", "tokens", "completion", "model_ms")
 KEYS = (
     *USAGE,
@@ -84,19 +85,53 @@ def _source(row, name, i):
                 "unoffered intervention",
             )
             return "selected"
+    if name == "adaptive" and i == 1 and row["turn"] is None:
+        return "rule"
     if name == "rules" or (name == "ordered" and row["turn"] is None and i > 0):
         return "rule"
     return "written"
 
 
-def inspect(entry, ticket, policy):
+def _progress(rows, i, ticket):
+    row = rows[i]
+    if "movement" in row:
+        move = row["movement"]
+        check(
+            row["executed"]
+            and row["status"] == "failed"
+            and row["origin"] != "selected"
+            and "continued" not in row
+            and not row["feedback"]["regressed"]
+            and move["cases"]
+            and move["cases"] == row["feedback"]["failed"]
+            and move["source"] == row["at"] != move["to"]
+            and all(
+                ticket["actual"][j][0] == "error"
+                and ticket["actual"][j] == row["observed"][j]["value"]
+                for j in move["cases"]
+            ),
+            "exception movement",
+        )
+    if "continued" in row:
+        prev = rows[i - 1] if i else {}
+        check(
+            prev.get("movement")
+            and prev["movement"]["to"] == row.get("at")
+            and row["origin"] == prev["origin"]
+            and row["continued"] == prev["patch"]
+            and row["continued"] != row.get("patch"),
+            "different continuation",
+        )
+
+
+def inspect(entry, ticket, policy, modes=MODES):
     cache = {}
     physical = Counter(dict.fromkeys((*USAGE, "reused"), 0))
     original = _failed(ticket["actual"], ticket["expected"])
     ledger = []
     groups = {}
     calls = iter(entry["calls"])
-    check(set(entry["arms"]) == set(MODES) and original, "missing mode or no failure")
+    check(set(entry["arms"]) == set(modes) and original, "missing mode or no failure")
     for name, arm in entry["arms"].items():
         rows = arm["attempts"]
         seen = set()
@@ -108,6 +143,8 @@ def inspect(entry, ticket, policy):
             check(not stopped and row["stage"] == ("edit" if i == 0 else "correct"), "order")
             origin = _source(row, name, i)
             route = row["route"]
+            if modes == SEARCH:
+                _progress(rows, i, ticket)
             check(
                 (row["turn"] is not None) == (origin == "written") and origin == row["origin"],
                 "attribution",
@@ -126,7 +163,7 @@ def inspect(entry, ticket, policy):
                 key = turn["request_sha256"]
                 sequence[key] += 1
                 slot = key, sequence[key]
-                reused = slot in cache
+                reused = modes == MODES and slot in cache
                 if reused:
                     check(cache[slot] == turn["sha256"], "different shared reply")
                     physical["reused"] += 1
@@ -171,23 +208,50 @@ def inspect(entry, ticket, policy):
         next(calls, None) is None and digest(ledger) == digest(entry["ledger"]),
         "execution or call ledger",
     )
-    a, b = (entry["arms"][k]["attempts"][:1] for k in ("ordered", "guided"))
-    check(
-        digest(a) == digest(b) and bool(a) == (entry["session"] is not None), "unpaired first draft"
-    )
+    if modes == MODES:
+        a, b = (entry["arms"][k]["attempts"][:1] for k in ("ordered", "guided"))
+        check(
+            digest(a) == digest(b) and bool(a) == (entry["session"] is not None),
+            "unpaired first draft",
+        )
+    else:
+        for name in ("guided", "adaptive"):
+            check(
+                bool(entry["arms"][name]["attempts"]) == (entry["session"] is not None),
+                "missing draft",
+            )
+        check(len({r["receipt"] for r in ledger}) == len(ledger), "reused reply")
     return groups, physical
 
 
-def _holdout(folder, policy):
-    path = folder.parent / "holdout"
-    identity, plan, data, answer = (
+def _holdout(folder, policy, scope="holdout"):
+    path = folder.parent / scope
+    declared, plan, data, answer = (
         read(path / (f + ".json")) for f in ("policy", "plan", "public", "controls")
     )
+    earlier = folder.parent / "holdout"
+    identity = read(earlier / "policy.json")
+    exclusions = dict(identity["exclusions"])
+    if scope == "search":
+        previous = read(earlier / "public.json")
+        check(
+            declared["inherited"] == digest(identity)
+            and declared["exclude"] == digest(previous)
+            and declared["model"] == policy["model"]["pin"]
+            and declared["edits"] == policy["edits"]
+            and declared["retries"] == 0
+            and declared["per_repo"] == identity["per_repo"]
+            and declared["size"] == identity["size"]
+            and declared["arms"] == list(SEARCH)
+            and declared["version"] == "R5-03.4",
+            "search policy",
+        )
+        exclusions["first"] = declared["exclude"]
     check(
         digest(policy) == identity["inherited"]
         and digest(read(folder.parent / "policy.json")) == policy["inherited"]
         and policy["version"] == identity["strategy"]
-        and digest(identity) == plan["policy"]
+        and digest(declared) == plan["policy"]
         and digest(data) == plan["public"]
         and digest(answer) == data["commitment"]
         and data["scope"] == plan["scope"] == "blind"
@@ -197,8 +261,12 @@ def _holdout(folder, policy):
     tasks = list(data["tickets"].values())
     repos = Counter(t["repo"] for t in tasks)
     check(len(repos) >= 3 and max(repos.values()) <= identity["per_repo"] == 4, "source balance")
-    for scope, receipt in identity["exclusions"].items():
-        prior = read(folder.parent.parent / "r5-02" / scope / "public.json")
+    for old, receipt in exclusions.items():
+        prior = read(
+            earlier / "public.json"
+            if old == "first"
+            else folder.parent.parent / "r5-02" / old / "public.json"
+        )
         check(digest(prior) == receipt, "earlier tickets")
         for key in ("parent", "issue"):
             ids = {t[key] for t in tasks}
@@ -235,6 +303,19 @@ def _position(item, t, target, identity):
         and target["reproduced"] is (index is not None),
         "search receipt",
     )
+    matches = [n for n, probe in enumerate(probes) if probe.get("matched") is True]
+    check(
+        digest(location["matches"]) == digest(matches)
+        and all(
+            digest([a["value"] for a in probes[n]["observations"]]) == digest(t["actual"])
+            for n in matches
+        )
+        and location["ambiguous"] is (bool(matches) and index is None)
+        and (location["reason"] == "ambiguous") == location["ambiguous"]
+        and type(location["unseen_peers"]) is int
+        and location["unseen_peers"] >= 0,
+        "ambiguous or mismatched probe",
+    )
     if index is None:
         check(not item["editable"], "invented edit location")
         return None, None
@@ -249,8 +330,8 @@ def _position(item, t, target, identity):
 
 
 def _inputs(scope, folder, policy):
-    if scope == "holdout":
-        return _holdout(folder, policy)
+    if scope in ("holdout", "search"):
+        return _holdout(folder, policy, scope)
     base.recount(scope, folder.parent)
     old, n = base.COHORTS[scope]
     previous = folder.parent.parent / "r5-02" / old
@@ -275,9 +356,12 @@ def recount(scope, folder=ROOT):
     path, plan, n, data, answer, hits, identity = _inputs(scope, folder, policy)
     batch, report, native = (read(path / (f + ".json")) for f in ("frozen", "report", "native"))
     ids = [f"F{i:02}" for i in range(1, n + 1)]
+    modes = SEARCH if scope == "search" else MODES
+    primary = modes[-1]
+    sessions = set()
     check(
         policy["arms"] == list(MODES)
-        and scope == report.get("scope", "holdout")
+        and scope == report.get("scope", scope if identity else None)
         and digest(plan) == batch["registration"]
         and digest(batch["records"]) == batch["seal"]
         and digest(batch) == report["batch"] == native["batch"]
@@ -291,10 +375,10 @@ def recount(scope, folder=ROOT):
         == list(native["tasks"]),
         "registration",
     )
-    totals = {name: Counter() for name in MODES}
+    totals = {name: Counter() for name in modes}
     pairs = {
-        name: dict(both=[], guided_only=[], other_only=[], neither=[])
-        for name in ("rules", "ordered")
+        name: {"both": [], primary + "_only": [], "other_only": [], "neither": []}
+        for name in modes[:-1]
     }
     physical = Counter()
     submitted = []
@@ -316,6 +400,15 @@ def recount(scope, folder=ROOT):
             and site["start"] == task["lines"][0]
             and site["symbol"].split(".")[-1] == task["symbol"]
         )
+        if item["session"]:
+            sid = item["session"]["session_sha256"]
+            check(sid not in sessions, "reused session")
+            sessions.add(sid)
+        expected_order = (
+            list(modes[i % 3 :] + modes[: i % 3])
+            if modes == SEARCH
+            else ["rules", *MODES[1:][:: (-1 if i % 2 else 1)]]
+        )
         check(
             item["key"] == k == task["id"]
             and target["repo"] == task["repo"]
@@ -335,12 +428,10 @@ def recount(scope, folder=ROOT):
                     and item["session"]["arm"] == policy["model"]["arm"]
                 )
             )
-            and list(item["arms"])
-            == plan["order"][k]
-            == ["rules", *MODES[1:][:: (-1 if i % 2 else 1)]],
+            and list(item["arms"]) == plan["order"][k] == expected_order,
             "pairing",
         )
-        arms, used = inspect(item, t, policy)
+        arms, used = inspect(item, t, policy, modes)
         physical.update(used)
         for name, m in arms.items():
             if m["public"]:
@@ -380,9 +471,9 @@ def recount(scope, folder=ROOT):
             )
             totals[name].update(m)
         for name, groups in pairs.items():
-            a, b = arms["guided"]["passed"], arms[name]["passed"]
+            a, b = arms[primary]["passed"], arms[name]["passed"]
             groups[
-                "both" if a and b else "guided_only" if a else "other_only" if b else "neither"
+                "both" if a and b else primary + "_only" if a else "other_only" if b else "neither"
             ].append(k)
     check(
         submitted == list(native["results"])
@@ -412,7 +503,7 @@ def recount(scope, folder=ROOT):
 
 
 if __name__ == "__main__":
-    for scope in (*base.COHORTS, "holdout"):
+    for scope in (*base.COHORTS, "holdout", "search"):
         totals, actual = recount(scope)
         print(scope, "local usage", dict(actual))
         for name, m in totals.items():

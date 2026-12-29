@@ -13,6 +13,8 @@ PUBLISHED = {
     "primary": "392dca77efc31077f7350d90ace796d8ab69b77b072ef70b4aa1b1a878cf8868",
     "extension": "dd598a74f71597daebdad32afc799c9e6248faf66d40a21af4c3f8943f8f5a03",
 }
+SEARCH = "5159963a84454b6896c21b41b37994a8f704b468dbd99d11c883639aa7ba38fb"
+EXPRESSION = {"adaptive": "表达式编辑与纠错", "guided": "上一版模型选取或重写", "rules": "纯规则"}
 HOLDOUT = "fe3c8da561a42b4310b448370f7676a03806736d079a6e8e98d45c1d918199d5"
 NAMES = {"guided": "模型选取或重写", "ordered": "初稿后按序尝试", "rules": "纯规则"}
 ORIGINS = {"written": "模型编写", "selected": "模型选取", "rule": "规则选取"}
@@ -35,11 +37,15 @@ ACTIONS = {
     "unformatted": "保留原文",
     "validation": "输入校验",
     "zero": "分母检查",
+    "restrict_branch": "缩小分支条件",
+    "postcondition": "退出前补做检查",
+    "value_comparison": "按值比较",
+    "snapshot": "保存迭代结果",
 }
 EFFECTS = {"none": "未改善", "partial": "部分改善", "regression": "新增失败", "all": "全部通过"}
 totals = base.totals
 STOPS = {
-    "no_location": "未复现",
+    "no_location": "未确认位置",
     "wrong_location": "定位有误",
     "no_anchor": "无可编辑语句",
     "no_option": "无适用规则",
@@ -81,6 +87,10 @@ def case(summary, arm, upstream):
         if row["origin"] != "written":
             require(row["kind"] in ACTIONS, "unknown intervention")
             event["action"] = row["kind"]
+        if move := row.get("movement"):
+            event["moved_to"] = base._code(move["to"], r"[AB]:[1-9][0-9]*")
+        if row.get("continued"):
+            event["continued"] = True
         route = row["route"]
         if route:
             require(
@@ -98,7 +108,7 @@ def case(summary, arm, upstream):
     return result
 
 
-def project(original, batch, report, native):
+def project(original, batch, report, native, *, modes=NAMES):
     first = {r["id"]: r for r in original["rows"]}
     same(list(first), list(batch["records"]))
     same(list(first), list(report["tasks"]))
@@ -109,7 +119,7 @@ def project(original, batch, report, native):
         same([item["repo"], item["target"]], [prior["repo"], prior["target"]])
         arms = {
             name: case(item["arms"][name], record["arms"][name], native["tasks"][key][name])
-            for name in NAMES
+            for name in modes
         }
         rows.append(
             dict(
@@ -123,7 +133,7 @@ def project(original, batch, report, native):
             )
         )
     summary = {}
-    for name in NAMES:
+    for name in modes:
         values = [row["arms"][name] for row in rows]
         raw = report["totals"][name]
         summary[name] = dict(
@@ -143,17 +153,18 @@ def project(original, batch, report, native):
         same(sum(raw["origins"].values()), raw["passed"])
         same(raw["corrected_hidden"], sum(v["retry"] and v["status"] == "passed" for v in values))
     guided = [r["arms"]["guided"] for r in rows]
+    peer = "ordered" if "ordered" in modes else "adaptive"
     shared = [
         record["arms"]
         for record in batch["records"].values()
-        if record["arms"]["guided"]["program"] and record["arms"]["ordered"]["program"]
+        if record["arms"]["guided"]["program"] and record["arms"][peer]["program"]
     ]
     choices = [e for v in guided for e in v["events"] if "pick" in e]
     s = summary["guided"]
     same(s["routes"], len(choices))
     s.update(
         shared=len(shared),
-        identical=sum(r["guided"]["modules"] == r["ordered"]["modules"] for r in shared),
+        identical=sum(r["guided"]["modules"] == r[peer]["modules"] for r in shared),
         menu_tasks=sum(any("pick" in e for e in v["events"]) for v in guided),
         predicted_all=sum(e["prediction"] == "all" and e["outcome"] is not None for e in choices),
         predicted_partial=sum(
@@ -216,7 +227,7 @@ def collect(original):
     return {k: _read(k, original[k], *pair) for k, pair in checked.items()}
 
 
-def fresh(batch, report, native):
+def fresh(batch, report, native, *, modes=NAMES):
     # Fresh tasks have no historical localization or previous cohort to align against.
     original = dict(
         rows=[
@@ -224,37 +235,57 @@ def fresh(batch, report, native):
             for k, t in report["tasks"].items()
         ]
     )
-    view = project(original, batch, report, native)
+    view = project(original, batch, report, native, modes=modes)
     fields = ("reproduced", "located", "editable", "probes")
     for row in view["rows"]:
         item = report["tasks"][row["id"]]
-        row["locator"] = {k: item[k] for k in fields}
+        loc = row["locator"] = {k: item[k] for k in fields}
+        # In the frozen scores reproduced means a *selected* location.
+        # Distinguish a matching probe that did not resolve a name collision.
+        point = batch["records"][row["id"]].get("location", {})
+        if point.get("ambiguous"):
+            require(
+                not loc["reproduced"] and point["matches"] and point["choice"] is None,
+                "mixed location verdict",
+            )
+            missing = point["unseen_peers"]
+            require(type(missing) is int and missing >= 0, "invalid count")
+            loc.update(ambiguous=True, unseen_peers=missing)
     for totals in view["summary"].values():
         totals.update({k: sum(r["locator"][k] for r in view["rows"]) for k in fields})
+        totals["ambiguous_tasks"] = sum(bool(r["locator"].get("ambiguous")) for r in view["rows"])
+        totals["matching_tasks"] = totals["reproduced"] + totals["ambiguous_tasks"]
     return view
 
 
-def independent():
-    from . import causal_holdout as trial
+def independent(*, expression=False):
+    if expression:
+        from . import causal_search_study as trial
+
+        seal, modes = SEARCH, trial.MODES
+    else:
+        from . import causal_holdout as trial
+
+        seal, modes = HOLDOUT, study.MODES
 
     data, plan = trial.inputs()
     batch = trial.read(trial.EV / "frozen.json")
     trial.validate(data, plan, batch)
     report, native = (trial.read(trial.EV / (name + ".json")) for name in ("report", "native"))
-    same(study.fingerprint([batch, report, native]), HOLDOUT)
+    same(study.fingerprint([batch, report, native]), seal)
     answer = trial.read(trial.EV / "controls.json")
     same(trial.summarize(data, plan, batch, answer, report["observations"]), report)
-    same(causal_native.native.recount(batch, native["results"], arms=study.MODES), native)
-    return fresh(batch, report, native)
+    same(causal_native.native.recount(batch, native["results"], arms=modes), native)
+    return fresh(batch, report, native, modes=modes)
 
 
-def _table(groups):
+def _table(groups, names=NAMES):
     out = [
         "| 策略 | 保留通过 | 公开通过 | 执行 / 编辑 | 编写执行 / 编写请求 | 保留与上游均过 | 模型编写通过 | 模型选取通过 | 规则选取通过 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    metrics = {name: totals(groups, name) for name in NAMES}
-    for name, title in NAMES.items():
+    metrics = {name: totals(groups, name) for name in names}
+    for name, title in names.items():
         m = metrics[name]
         authored = f"{m['written_runs']}/{m['written']}" if m["written"] else "—"
         out.append(
@@ -267,7 +298,7 @@ def _table(groups):
             "|---|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
-    for name, title in NAMES.items():
+    for name, title in names.items():
         m = metrics[name]
         out.append(
             f"| {title} | {m['first_passes']} | {m['retries']} | {m['corrected_public']} | {m['corrected_hidden']} | {m['requests']} | {m['tokens']:,} | {m['model_ms'] / 1000:,.1f} |"
@@ -289,11 +320,11 @@ def _table(groups):
     out += [
         "每题只计入下表一行。失败数与父版的公开结果对比，采用各次完整执行中失败最少的一次分析进展。仍按首次公开全过的提交判定保留成绩。",
         "",
-        "| 过程与结果 | " + " | ".join(NAMES.values()) + " |",
+        "| 过程与结果 | " + " | ".join(names.values()) + " |",
         "|---|---:|---:|---:|",
     ]
     for key, label in STOPS.items():
-        counts = [metrics[n]["stop_" + key] for n in NAMES]
+        counts = [metrics[n]["stop_" + key] for n in names]
         if any(counts):
             out.append("| " + label + " | " + " | ".join(map(str, counts)) + " |")
     out.append("")
@@ -319,6 +350,10 @@ def _steps(arm):
             fields.append(event["at"])
         if event.get("action"):
             fields.append(ACTIONS[event["action"]])
+        if event.get("moved_to"):
+            fields.append("异常转到" + event["moved_to"])
+        if event.get("continued"):
+            fields.append("保留上一处修改")
         if error := event["error"]:
             fields.append(base.REASONS.get(error, error))
         elif not event.get("outcome"):
@@ -384,17 +419,23 @@ def _bridge(data):
     return out
 
 
-def markdown(data, *, independent=False):
-    groups = {"holdout": data["holdout"]} if independent else data["retry"]
-    scopes = {"holdout": "独立组"} if independent else data["scopes"]
+def markdown(data, *, independent=False, expression=False):
+    independent = independent or expression
+    names = EXPRESSION if expression else NAMES
+    primary = "adaptive" if expression else "guided"
+    key = "search" if expression else "holdout"
+    groups = {key: data[key]} if independent else data["retry"]
+    scopes = {key: "独立组 B" if expression else "独立组"} if independent else data["scopes"]
     if independent:
-        s = groups["holdout"]["summary"]["guided"]
+        s = groups[key]["summary"][primary]
         lines = [
-            "# R5-03.2 独立任务逐题复核",
+            "# R5-03.4 独立任务逐题复核" if expression else "# R5-03.2 独立任务逐题复核",
             "",
-            "从问题描述和公开样例重新检索。三种方法共享定位，两种模型策略共享初稿。单列这组小样本，不并入已知题回归。请结合[预登记方案](protocol.md)阅读。",
+            "从问题描述和公开样例检索。三种策略共享定位，独立编辑。新版尝试表达式修改，可根据执行反馈切换假设。请结合[预登记方案](protocol.md)阅读。"
+            if expression
+            else "从问题描述和公开样例重新检索。三种方法共享定位，两种模型策略共享初稿。单列这组小样本，不并入已知题回归。请结合[预登记方案](protocol.md)阅读。",
             "",
-            f"共 {s['tasks']} 题，探测 {s['probes']} 次，复现 {s['reproduced']} 题，命中目标 {s['located']} 题，有可编辑语句 {s['editable']} 题。复现和可编辑均不保证定位正确。",
+            f"共 {s['tasks']} 题，探测 {s['probes']} 次。至少一次匹配父版行为 {s['matching_tasks']} 题，其中 {s['ambiguous_tasks']} 题因位置不唯一停止。确认位置 {s['reproduced']} 题，命中目标 {s['located']} 题，有可编辑语句 {s['editable']} 题。",
         ]
     else:
         lines = [
@@ -404,20 +445,22 @@ def markdown(data, *, independent=False):
         ]
     lines += [
         "",
-        "通过要求定位、公开和保留样例全部合格。执行失败后继续编辑才计入纠错。来源按最后提交的代码归类，选择并不等于编写。各策略展示单独运行时的逻辑开销，实际开销按同题共享回执去重。",
+        "每题最多三次编辑，正确定位并通过全部公开和保留输入才算修复。区分模型编写、模型选中和规则提交。执行失败后继续编辑才计入执行纠错。本轮不复用模型答案。"
+        if expression
+        else "通过要求定位、公开和保留样例全部合格。执行失败后继续编辑才计入纠错。来源按最后提交的代码归类，选择并不等于编写。各策略展示单独运行时的逻辑开销，实际开销按同题共享回执去重。",
         "",
     ]
     if not independent:
         lines += ["## 两组合计", "", *_table(groups), *_bridge(data)]
     for scope, g in groups.items():
         prefix = "" if independent else scope + "/"
-        lines.extend(["## " + scopes[scope], "", *_table({scope: g})])
+        lines.extend(["## " + scopes[scope], "", *_table({scope: g}, names)])
         for name, pairs in g["paired"].items():
-            gains = "、".join(pairs["guided_only"]) or "无"
+            gains = "、".join(pairs[primary + "_only"]) or "无"
             losses = "、".join(pairs["other_only"]) or "无"
             lines.extend(
                 [
-                    f"与{NAMES[name]}相比，双方通过 {len(pairs['both'])} 题，双方未通过 {len(pairs['neither'])} 题。仅模型选取或重写通过的题号为 {gains}。仅对照通过的题号为 {losses}。",
+                    f"与{names[name]}相比，双方通过 {len(pairs['both'])} 题，双方未通过 {len(pairs['neither'])} 题。仅{names[primary]}通过的题号为 {gains}。仅对照通过的题号为 {losses}。",
                     "",
                 ]
             )
@@ -432,7 +475,11 @@ def markdown(data, *, independent=False):
             if independent:
                 loc = r["locator"]
                 marks = (
-                    "复现" if loc["reproduced"] else "未复现",
+                    f"已复现，位置不唯一，另有 {loc['unseen_peers']} 个同名位置未探测"
+                    if loc.get("ambiguous")
+                    else "复现"
+                    if loc["reproduced"]
+                    else "未复现",
                     "命中目标" if loc["located"] else "未命中目标",
                     "可编辑" if loc["editable"] else "无可编辑位置",
                 )
@@ -443,13 +490,13 @@ def markdown(data, *, independent=False):
                     "|---|---|---|---:|---|---:|---:|",
                 ]
             )
-            for name, title in NAMES.items():
+            for name, title in names.items():
                 a = r["arms"][name]
                 up = base.NATIVE.get(a["upstream"], a["upstream"])
                 lines.append(
                     f"| {title} | {base.LABELS[a['status']]} | {ORIGINS.get(a['origin'], '—')} | {a['executions']}/{a['edits']} | {up} | {a['tokens']:,} | {a['model_ms'] / 1000:.1f} |"
                 )
-            best = r["arms"]["guided"]
+            best = r["arms"][primary]
             steps = _steps(best)
             lines.extend(["", (steps + "。" if steps else "") + best["note"], ""])
     return "\n".join(lines)
