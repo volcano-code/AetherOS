@@ -14,97 +14,11 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from aetheros.history.admit_runner import fingerprint  # noqa: E402
+from aetheros.history.causal_walkthrough import CASES, PATH  # noqa: E402
 from aetheros.workbench import execution_context  # noqa: E402
 from aetheros.workbench.causal_evidence import Profile  # noqa: E402
 
-PATH = ROOT / "tests/fixtures/r53_paths.json"
 EXECUTE = __name__ == "__main__" and "--execute" in sys.argv
-
-CASES = {
-    "loop": (
-        {
-            "A": """def scan(values):
-    total = 0
-    for x in values:
-        if x < 0:
-            continue
-        if x == 0:
-            break
-        total += x
-    else:
-        total += 10
-    return total"""
-        },
-        "return scan(x)",
-        [[2, 0, 4], [-1, 2]],
-        [16, 12],
-    ),
-    "exception": (
-        {
-            "A": """def lookup(values):
-    try:
-        n = values["count"]
-    except KeyError:
-        n = 0
-    else:
-        n += 1
-    finally:
-        n = 10 // n
-    return n"""
-        },
-        "return lookup(x)",
-        [{}, {"count": 1}],
-        [0, 5],
-    ),
-    "match": (
-        {
-            "A": """def first(items):
-    match items:
-        case [n, *tail] if n >= 0:
-            return n
-        case _:
-            return -1"""
-        },
-        "return first(x)",
-        [[0], [-3], [], [2]],
-        [-1, -1, -1, 2],
-    ),
-    "helper": (
-        {
-            "A": """def caller(x):
-    return transform(x)""",
-            "B": """def helper(x=None):
-    return x or 5""",
-        },
-        "return caller(x)",
-        [0, None, 3],
-        [0, 5, 3],
-    ),
-    "generator": (
-        {
-            "A": """def chunks(values):
-    parts = []
-    alias = parts
-    for item in values:
-        alias.append(item)
-    yield parts"""
-        },
-        "return list(chunks(x))",
-        [[], [3]],
-        [[], [[3]]],
-    ),
-    "recursion": (
-        {
-            "A": """def terminal(seq, keep=False):
-    if not seq:
-        return keep
-    return terminal(seq[1:])"""
-        },
-        "return terminal(*x)",
-        [[[1, 2], True], [[1], False]],
-        [True, False],
-    ),
-}
 
 
 def observe(name):
