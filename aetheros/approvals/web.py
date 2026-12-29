@@ -286,10 +286,13 @@ class ApprovalWebApp:
                 "owner_id": principal.owner_id, "credential_id": principal.credential_id,
                 "expires_at": principal.expires_at.isoformat(),
             }
-        elif self.workflows is not None and path == "/api/projects/evidence":
+        elif self.workflows is not None and path in ("/api/projects/evidence", "/api/projects/editing"):
             if method != "GET":
                 raise ApprovalError("method_not_allowed", 405)
-            from aetheros.history.closeout import collect
+            if path == "/api/projects/editing":
+                from aetheros.history.reliable_native import collect
+            else:
+                from aetheros.history.closeout import collect
             try:
                 value = await asyncio.to_thread(collect)
             except (ValueError, OSError, KeyError, TypeError, AttributeError, IndexError):

@@ -58,7 +58,7 @@ const corrections = {compile_error:"只返回一条有效表达式",unknown_name
   duplicate_rejection:"改用其他表达式或位置",preserve_suite:"只修改条件，保留原有分支内容",
   new_call:"沿用原调用名和已有依赖",output_truncated:"缩短替换内容"};
 
-export function render(root, data, {el, fold, diff, request, benchmark, evidence, errorMessage}) {
+export function render(root, data, {el, fold, diff, request, benchmark, evidence, editing, errorMessage}) {
   const panel = el("div", "projects"), view = el("div"), tabs = el("div","project-tabs");
   const status = el("p","project-notice");
   status.setAttribute("role","status");
@@ -823,6 +823,47 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
   }
   tabs.append(button("创建任务",()=>refresh(intake)),button("修复记录",()=>refresh(history)),button("双模型评测",scores));
   if (data.native?.length) tabs.append(button("原生复现",()=>refresh(nativeForm)));
+  if (editing && data.reliable_policy) {
+    const position=tabs.children.length;
+    tabs.append(button("纠错评测",()=>{
+      reset(position);
+      const pending=el("p","","正在复算封存记录…");
+      view.append(pending);
+      load(editing,({summary,rows,located})=>{
+        const versions={baseline:"R5-01",reliable:"R5-02"};
+        const labels={passed:"独立通过",hidden_failed:"保留未过",failed:"结果不符",wrong_location:"定位偏差",
+          rejected:"末轮被拒",no_location:"未定位",inconclusive:"无法确认"};
+        const checks={passed:"通过",failed:"未通过",no_submission:"无提案",unsupported_snapshot:"仓库快照不兼容",
+          unreproduced:"原版未复现",reference_failed:"上游修复未通过",no_changed_tests:"无可选测试",
+          dependency_missing:"缺少依赖",collection_error:"测试收集失败",inconclusive:"无法确认"};
+        view.append(el("h2","","R5-02 · 新缺陷盲测"),
+          el("p","project-meta","本地 Qwen3 8B · "+rows.length+" 道历史缺陷 · "+located+" 道命中目标函数。两版共用定位，每题各有三次编辑机会。"));
+        for (const [name,version] of Object.entries(versions)) {
+          const s=summary[name], rate=s.requests?(s.executions/s.requests*100).toFixed(2)+"%":"无请求";
+          view.append(box("project-score",
+            box("",el("strong","",version+" · 编辑执行率"),el("p","",s.executions+" 次执行 / "+s.requests+" 次请求")),
+            el("b","",rate),el("span","","公开通过 "+s.public+"/"+s.tasks+" 题，独立通过 "+s.independent+"/"+s.tasks+" 题")));
+        }
+        const s=summary.reliable;
+        view.append(el("p","project-meta","执行率目标为 60%。结果不符但取得完整观测仍计为执行。独立通过还要求入口正确且全部保留输入通过。"),
+          el("h3","","新版纠错结果"),
+          el("p","","首轮未执行、后续成功执行 "+s.executed_after_rejection+" 题。执行失败后改到公开通过 "+s.corrected_after_execution+" 题。"),
+          el("p","","上游变更测试单列，R5-01 通过 "+summary.baseline.upstream+" 题，R5-02 通过 "+s.upstream+" 题。未复现、跳过或缺少依赖均未计入。"),
+          el("h3","","逐题回看"));
+        for (const row of rows) {
+          const title=row.id+" · "+row.repo+" · "+(labels[row.arms.reliable.status]||"未通过");
+          const body=box("project-readout",el("code","project-path",row.symbol));
+          for (const [name,version] of Object.entries(versions)) {
+            const arm=row.arms[name];
+            const steps=arm.errors.map(code=>code?(errors[code]||code):"公开通过").join(" → ");
+            body.append(el("p","",version+" · "+(labels[arm.status]||"未通过")+" · 上游测试"+(checks[arm.upstream]||"未确认")),
+              el("p","project-meta",arm.requests?arm.executions+"/"+arm.requests+" 次执行 · "+steps:"未发出模型请求"));
+          }
+          view.append(fold(title,body));
+        }
+      }).finally(()=>pending.remove());
+    }));
+  }
   if (evidence) {
     const position=tabs.children.length;
     tabs.append(button("结项评测",()=>{

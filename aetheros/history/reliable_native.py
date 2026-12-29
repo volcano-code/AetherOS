@@ -207,11 +207,11 @@ def check_main():
         read(EV / (k + ".json")) for k in ("public", "plan", "frozen", "controls", "report")
     )
     same(score.summarize(data, plan, batch, answer, report["observations"]), report)
-    return data, plan, batch, answer
+    return data, plan, batch, answer, report
 
 
 async def run(roots):
-    data, plan, batch, answer = check_main()
+    data, plan, batch, answer, _ = check_main()
     await score.replay(data, plan, batch, roots)
     score.history(answer, roots)
     results = {}
@@ -223,3 +223,50 @@ async def run(roots):
         results[key] = suites(roots[data["tickets"][key]["repo"]], task, entry)
         print(key, "groups", len(results[key]["groups"]), flush=True)
     return recount(batch, results)
+
+
+def dashboard(report, native):
+    """Only the aggregate counters and per-task outcomes needed by the workbench."""
+    summary = {}
+    for name in study.ARMS:
+        stats = report["totals"][name]
+        summary[name] = {
+            key: stats[key]
+            for key in (
+                "tasks",
+                "requests",
+                "executions",
+                "coverage",
+                "public",
+                "independent",
+                "executed_after_rejection",
+                "corrected_after_execution",
+                "tokens",
+                "model_ms",
+            )
+        }
+        summary[name]["upstream"] = native["totals"][name]["passed"]
+    rows = []
+    for key, task in report["tasks"].items():
+        details = {}
+        for name in study.ARMS:
+            arm = task["arms"][name]
+            details[name] = dict(
+                status=arm["status"],
+                requests=arm["requests"],
+                executions=arm["executions"],
+                errors=arm["errors"],
+                upstream=native["tasks"][key][name],
+            )
+        rows.append(
+            dict(id=key, repo=task["repo"].partition("/")[2], symbol=task["target"], arms=details)
+        )
+    return dict(summary=summary, rows=rows, located=report["correct_locations"])
+
+
+def collect():
+    _, _, batch, _, report = check_main()
+    saved = study.read(EV / "native.json")
+    actual = recount(batch, saved["results"])
+    same(actual, saved)
+    return dashboard(report, actual)
