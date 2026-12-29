@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AetherOS · R5-02 模型编辑与独立判题</title>
+<style>
+:root{--ink:#1d324e;--muted:#50647c;--teal:#006d61;--blue:#2a50a0;--line:#d8e0e7;--paper:#f2f5f9;--rust:#98461b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:24px 32px 44px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(25px,3.5vw,40px);font-weight:750;line-height:1.24;letter-spacing:-.025em}
+h2{font-size:21px}
+small,.note,footer{font-size:14px;color:var(--muted)}
+b,strong{font-weight:700}
+header,.brand,.section,.counts,.key,.tab,.pair,.round,.trajectory{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.section{justify-content:space-between}
+header{margin-bottom:28px}
+.brand{gap:9px;font:700 21px/1.3 "DejaVu Sans",sans-serif;letter-spacing:-.7px}
+.brand svg{width:32px;height:32px}
+.brand span{color:var(--muted);font-weight:500;font-size:16px;letter-spacing:0}
+input{accent-color:var(--blue);width:16px;height:16px;cursor:pointer;vertical-align:middle;margin:0 4px 2px 0}
+input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cf591d;outline-offset:4px}
+label{cursor:pointer;font-size:15px;display:inline-flex;align-items:center;padding:6px 4px}
+label:has(input:checked){color:var(--blue);font-weight:bold}
+.tab{gap:16px}
+body:has(#blind:checked) #dev-page,body:has(#dev:checked) #blind-page{display:none}
+.deck{max-width:76ch;font-size:16px;margin:10px 0 22px;color:var(--muted)}
+.scoreboard{background:white;padding:22px clamp(16px,3vw,32px);border-radius:14px;box-shadow:0 3px 14px #1937540a;margin-bottom:28px}
+.matrix{display:grid;align-items:center;grid-template-columns:82px minmax(226px,1.8fr) repeat(3,minmax(74px,.68fr));gap:22px 4%;text-align:right}
+.matrix .ver,.matrix .measure,.matrix .goal{text-align:left}
+.matrix .metric,.measure{font-size:14px;color:var(--muted)}
+.measure{display:flex;justify-content:space-between}
+.goal{color:var(--blue)}
+.matrix .metric strong{display:block;color:var(--ink);font-weight:500}
+.ver{font-weight:bold}
+.matrix .row{display:contents}
+.number{font:700 22px/1.3 "DejaVu Sans",sans-serif}
+.number span{font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap}
+.current,.current .number{color:var(--teal)}
+.meter{position:relative;padding:0;text-align:left}
+.meter .reading{font-size:15px;display:flex;gap:10px;align-items:baseline;padding:0 0 6px}
+.meter .reading b{font:700 21px "DejaVu Sans",sans-serif}
+.bar{position:relative;border-radius:5px;background:#e6edf4;height:15px}
+.bar:after{content:"";position:absolute;left:60%;top:-5px;height:25px;border-left:2px dotted var(--blue)}
+.bar em{display:block;height:100%;border-radius:4px;background:#6a819a}
+.current .bar em{background:var(--teal)}
+.counts{border-top:1px solid var(--line);padding-top:17px;margin-top:24px;font-size:15px;gap:8px 22px}
+.counts b{color:var(--teal);font-size:18px}
+.cost{margin-top:10px;color:var(--muted);font-size:14px}
+.section{margin:22px 0 6px}
+.key{gap:5px 15px;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{height:19px;width:19px;font-size:13px}
+.key i.f{font-size:9px}
+.filters{display:flex;flex-wrap:wrap;gap:1px 15px;margin:5px 0 12px}
+.filters label{font-size:14px}
+.tasks{background:white;border-radius:12px;overflow:hidden}
+.titles,summary{display:grid;align-items:center;grid-template-columns:minmax(170px,1fr) repeat(2,minmax(174px,.68fr)) 20px;gap:16px;padding:13px 22px}
+.titles{background:#e3eaf2;color:var(--muted);font-size:14px}
+summary{cursor:pointer;list-style:none;min-height:78px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:21px;color:var(--blue)}
+summary:hover,details[open] summary{background:#f4f8ff}
+details[open] summary:after{content:"−"}
+summary:focus-visible{outline-offset:-3px}
+details+details{border-top:1px solid var(--line)}
+.issue{font-weight:650;overflow-wrap:anywhere}
+.issue small{display:block;font-weight:400;font-size:13px}
+.pair{flex-wrap:nowrap;gap:10px}
+.pair small{display:none}
+.pair strong{font-size:14px;font-weight:500}
+.pair .ok{color:var(--teal);font-weight:700}
+.trajectory{gap:3px;flex-wrap:nowrap}
+i{display:inline-grid;place-items:center;width:24px;height:25px;font:700 15px/1 "DejaVu Sans",sans-serif;border-radius:5px;color:var(--muted);background:#eef2f7}
+i.r{background:#e1e7ef;color:#4a5d73}
+i.f{font-size:11px;color:var(--rust);background:#ffead6}
+i.p{color:white;background:var(--teal)}
+i.u{color:#93294b;background:#ffe4ed}
+.detail{font-size:15px;padding:0 22px 20px;overflow-wrap:anywhere}
+.description{padding:16px 0;max-width:88ch}
+a{color:var(--blue);text-underline-offset:3px}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:16px}
+.columns section{border-top:2px solid var(--line);padding-top:12px}
+.columns h3{font-size:16px}
+.round{gap:7px;font-size:14px;margin-top:13px}
+.round small{font-size:12px}
+.detail pre{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 12px;background:#edf3f8;border-radius:6px;font:14px/1.5 "DejaVu Sans Mono",monospace}
+table{border-collapse:collapse;width:100%;background:#fff;margin-top:14px;table-layout:fixed;font-size:15px;overflow-wrap:anywhere}
+th,td{padding:10px 16px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child{text-align:left;width:35%}
+thead th{background:#e3eaf2;color:var(--muted);font-weight:500}
+td:last-of-type b{color:var(--teal)}
+.detail .example{background:#fcf3ea;color:#6c3515;font-size:13px}
+.held{color:var(--teal);margin-top:12px;font-weight:bold}
+footer{max-width:87ch;margin-top:28px}
+footer p{margin-top:10px}
+.cohort:has([value="wins"]:checked) details:not(.wins),
+.cohort:has([value="stuck"]:checked) details:not(.stuck),
+.cohort:has([value="revised"]:checked) details:not(.revised),
+.cohort:has([value="miss"]:checked) details:not(.miss){display:none}
+@media(max-width:850px){
+ main{padding:20px 16px}
+ .matrix{gap:22px 2%}
+ .titles,summary{padding:12px 14px;gap:10px}
+ .pair{gap:6px}
+}
+@media(max-width:705px){
+ header{margin-bottom:20px}
+ .matrix{display:block}
+ .matrix>.metric,.matrix>.measure{display:none}
+ .matrix .row{display:grid;grid-template-columns:repeat(3,minmax(70px,1fr));gap:13px 4px;text-align:left}
+ .row+.row{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+ .row .meter{grid-column:1/-1;grid-row:2}
+ .meter .reading{gap:6px}
+ .meter .reading:after{content:"目标 60%";color:var(--blue);margin-left:auto;font-size:13px}
+ .row .ver{grid-column:1/-1}
+ .row .ver:after{content:"模型编辑执行率";font-weight:400;margin-left:12px;font-size:14px;color:var(--muted)}
+ th,td{padding:9px 6px;font-size:13px}
+ .number{font-size:19px}
+ .number:before{content:attr(data-caption);font:13px/1.5 "Noto Sans CJK SC",sans-serif;display:block;color:var(--muted)}
+ .titles{display:none}
+ summary{grid-template-columns:minmax(0,1fr) 18px;gap:9px 0;padding:15px 17px}
+ summary:after{grid-area:1/2}
+ .pair{grid-column:1/-1;gap:14px}
+ .pair small{display:inline;width:55px;font-size:13px}
+ .columns{grid-template-columns:minmax(0,1fr);gap:18px}
+ .detail{padding:0 17px 16px}
+ .tab{gap:12px}
+ .deck{font-size:15px}
+ .section{gap:10px}
+ .filters{gap:0 10px}
+}
+@media print{body{background:white}main{padding:0}.tab,.filters{display:none}details,.scoreboard{break-inside:avoid}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d324e" d="M3 26L15 4L27 26H17"/><path stroke="#007867" d="M6 26L12 16H19"/></svg>AetherOS <span>R5-02</span></div>
+<div class="tab" role="group" aria-label="选择数据集">
+<label><input id="blind" type="radio" name="scope" checked>新缺陷盲测</label>
+<label><input id="dev" type="radio" name="scope">开发集回归</label>
+</div>
+</header>
+<h1>模型编辑与独立判题</h1>
+<!-- REPORT -->
+<footer>
+<b>如何读这份报告</b>
+<p>每轮向本地 Qwen3 8B 发送一次编辑请求。最多执行一个候选，收到所有公开输入的完整观测才算执行。格式错误、静态拒绝和未确认执行均保留在分母。独立通过还要求主函数定位正确，公开和保留输入全部通过。</p>
+<p>公开通过指当前入口通过了全部公开输入，即使定位偏差也保留该记录。展开后的代码取自模型回复，可能经过格式规范化才执行。A 表示入口，B 表示关联函数，数字是函数内相对行号。保留样例仅在两版生成记录封存后用于判分。</p>
+<p>新缺陷来自已有开源项目的历史提交。出题人看过上游修复，生成流程只能使用原版仓库和公开复现材料。结果只覆盖抽取的函数和直接依赖。模型可能在预训练时见过这些仓库。推理与判题均断网运行，点击上游链接时才会离开本页。</p>
+</footer>
+</main>
+</html>
