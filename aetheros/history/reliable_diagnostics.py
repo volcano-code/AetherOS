@@ -223,7 +223,9 @@ def validate_group(target, runs, originals, arms):
                 and all(type(current[k]) is int for k in ("total", "failed", "skipped"))
                 and current["total"] == 1
                 and current["failed"] in (0, 1)
-                and current["skipped"] == 0,
+                and current["skipped"] == 0
+                and current["kind"] == ("AssertionError" if current["failed"] else "")
+                and re.fullmatch(r"\d+\.\d+\.\d+", current["pytest"]),
                 "incomplete or unrelated test",
             )
             same(current["suite"], fingerprint([target]))
@@ -241,8 +243,14 @@ def audit(roots=None):
     """Only read the two frozen grades. Keep all diagnostic receipts in a separate file."""
     native.collect()
     trial.collect()
-    saved = read(OUTPUT)["groups"] if roots is None else None
-    if saved is not None:
+    return _inspect(roots)
+
+
+def _inspect(roots=None):
+    archive = read(OUTPUT) if roots is None else None
+    saved = archive["groups"] if archive is not None else None
+    if roots is None:
+        require(type(saved) is dict, "missing diagnostic receipts")
         same(sorted(saved), sorted(CASES))
     inputs, groups, summary = {}, {}, {}
     for label, (targets, arms) in CASES.items():
@@ -266,5 +274,43 @@ def audit(roots=None):
             }
     result = dict(original=inputs, groups=groups, failures=summary)
     if saved is not None:
-        same(read(OUTPUT), result)
+        same(archive, result)
+    return result
+
+
+def notes(scope):
+    """Human-readable diagnostic evidence, kept separate from official statuses."""
+    require(scope in ("blind", "extension"), "diagnostic scope")
+    data = _inspect()
+    messages = {}
+    for label, (targets, arms) in CASES.items():
+        batch, key = label.split("-")
+        if batch != scope:
+            continue
+        counts = data["failures"][label]
+        if targets == (SUBTEST,):
+            result = data["groups"][label][SUBTEST]["scoped"]["result"]
+            types = sum(error == "TypeError" for _, error in result["parts"])
+            text = (
+                f"R5-02.2 通过了冻结的列表输入。上游改用迭代器时，"
+                f"{len(result['parts'])} 个子用例中有 {types} 个抛出 TypeError。"
+                "这份补丁不能交付。"
+            )
+        else:
+            names = {"baseline": "R5-01", "reliable": "R5-02.1"}
+            passed = "，".join(
+                f"{names[k]} 通过 {len(targets) - counts[k]}/{len(targets)} 项" for k in arms
+            )
+            text = "仅抽取不依赖 pretend 的上游变更方法，" + passed + "。完整文件仍缺少依赖。"
+        messages[key] = "另行诊断（不计分） · " + text
+    return messages
+
+
+def dashboard(scope):
+    # Add only the display notes. Never expose a raw assertion, path or model response.
+    result = {"blind": native.collect, "extension": trial.collect}[scope]()
+    messages = notes(scope)
+    for row in result["rows"]:
+        if row["id"] in messages:
+            row["diagnosis"] = messages[row["id"]]
     return result

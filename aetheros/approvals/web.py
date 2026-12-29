@@ -291,12 +291,13 @@ class ApprovalWebApp:
         ):
             if method != "GET":
                 raise ApprovalError("method_not_allowed", 405)
-            if path == "/api/projects/editing":
-                from aetheros.history.reliable_native import collect
-            elif path == "/api/projects/confirmation":
-                from aetheros.history.reliable_confirmation import collect
-            else:
+            if path == "/api/projects/evidence":
                 from aetheros.history.closeout import collect
+            else:
+                from functools import partial
+                from aetheros.history.reliable_diagnostics import dashboard
+                group = "blind" if path == "/api/projects/editing" else "extension"
+                collect = partial(dashboard, group)
             try:
                 value = await asyncio.to_thread(collect)
             except (ValueError, OSError, KeyError, TypeError, AttributeError, IndexError):

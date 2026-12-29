@@ -93,6 +93,8 @@ class NewEvidence(TestCase):
 
 class Dashboard(views.StopViews):
     def test_stop_states_evidence_and_explicit_native_approval(self):
+        model = extra()
+        model["rows"][0]["diagnosis"] = "补充诊断提示"
         view = views.FIXTURE.replace(
             "const job=", "data.scoped_policy=policy;data.reliable_policy=policy; const job="
         ).replace(
@@ -100,7 +102,7 @@ class Dashboard(views.StopViews):
             "{el,benchmark,editing:async()=>("
             + json.dumps(preview())
             + "),confirmation:async()=>("
-            + json.dumps(extra())
+            + json.dumps(model)
             + "),",
         )
         with patch.object(views, "FIXTURE", view):
@@ -132,6 +134,9 @@ class Dashboard(views.StopViews):
             headers.all_text_contents(), ["R5-02.1 · 编辑执行率", "R5-02.2 · 编辑执行率"]
         )
         self.assertIn("按需调整了 2 次请求", main.inner_text())
+        self.assertEqual(main.locator(".project-alert").count(), 0)
+        main.locator("summary").first.click()
+        self.assertIn("补充诊断提示", main.inner_text())
         for key, shown in (("new", 0), ("lost", 1), ("failed", 1)):
             mode.select_option(key)
             self.assertEqual(main.locator("summary:visible").count(), shown)

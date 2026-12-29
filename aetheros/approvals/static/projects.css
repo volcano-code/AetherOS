@@ -11,6 +11,7 @@
 .project-options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
 .project-options > div,.project-layout > div {min-width:0}
 .project-meta {font-size:13px; margin:6px 0 20px}
+.projects .project-alert {background:#fff5e6; color:#713514; border-left:4px solid #98461b; border-radius:5px; padding:12px 16px; font-size:14px}
 .project-notice:not(:empty) {color:#843b19; background:#fff6e9; padding:10px; margin-bottom:16px}
 .project-field textarea {width:100%; padding:14px; min-height:120px; resize:vertical; font:inherit; border:1px solid #bccbdd; border-radius:7px; color:inherit; margin-bottom:10px}
 .project-field textarea::placeholder {color:#596c84}

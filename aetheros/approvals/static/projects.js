@@ -855,7 +855,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           rejected:"末轮被拒",no_location:"未定位",inconclusive:"无法确认"};
         const checks={passed:"通过",failed:"未通过",no_submission:"无提案",unsupported_snapshot:"仓库快照不兼容",
           unreproduced:"原版未复现",reference_failed:"上游修复未通过",no_changed_tests:"无可选测试",
-          dependency_missing:"缺少依赖",collection_error:"测试收集失败",inconclusive:"无法确认"};
+          dependency_missing:"缺少依赖",collection_error:"测试收集失败",invalid_receipt:"回执未确认",inconclusive:"无法确认"};
         view.append(el("h2","",extra?"R5-02 · 补充盲测":"R5-02 · 新缺陷盲测"),
           el("p","project-meta","本地 Qwen3 8B · "+rows.length+" 道历史缺陷 · "+located+" 道命中目标函数。两版共用定位，每题各有三次编辑机会。"));
         for (const [name,version] of Object.entries(versions)) {
@@ -872,6 +872,8 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           el("h3","","新版纠错结果"),
           el("p","","首轮未执行、后续成功执行 "+s.executed_after_rejection+" 题。执行失败后改到公开通过 "+s.corrected_after_execution+" 题。"),
           el("p","","上游变更测试单列，"+versions[previous]+" 通过 "+summary[previous].upstream+" 题，"+versions[current]+" 通过 "+s.upstream+" 题。未复现、跳过或缺少依赖均未计入。"),
+          ...rows.filter(row=>row.diagnosis && row.arms[current].status==="passed")
+            .map(row=>el("p","project-alert",row.id+" · "+row.diagnosis)),
           el("h3","","逐题回看"));
         const filter=el("select"), tally=el("p","project-meta");
         tally.setAttribute("role","status");
@@ -894,6 +896,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
             body.append(el("p","",version+" · "+(labels[arm.status]||"未通过")+" · 上游测试"+(checks[arm.upstream]||"未确认")),
               el("p","project-meta",arm.requests?arm.executions+"/"+arm.requests+" 次执行 · "+steps:"未发出模型请求"));
           }
+          if (row.diagnosis) body.append(el("p","project-meta",row.diagnosis));
           const article=fold(title,body);
           reviews.push({article,arms:row.arms});
           view.append(article);
