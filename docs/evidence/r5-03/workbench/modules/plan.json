@@ -1,0 +1,107 @@
+{
+  "policy": {
+    "version": "R5-03.3",
+    "probes": 8,
+    "executions": 3,
+    "diagnostics": 2,
+    "edits": 3,
+    "output_tokens": 384,
+    "alternatives": 8,
+    "examples_required": true,
+    "actual_required": true
+  },
+  "model": {
+    "arm": "q8",
+    "name": "qwen3:8b-q4_K_M",
+    "pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "sources": {
+    "aetheros/workbench/causal_context.py": "68b8205e50ec66dd7ee2d64dd7617a5ff30150778ed9ec58a017e55d06d646d6",
+    "aetheros/workbench/causal_jobs.py": "64c514d87f833227ac5a7d040fa89514a472a8bc5569786e17ef45ac2402afdd",
+    "aetheros/workbench/causal_outcomes.py": "3c7f04c5c7797eece2b469a44a0880fe2239952aa64eaa28756e6c4c3cbdc8ac",
+    "aetheros/workbench/causal_retry.py": "be6c0861af6fa30732e06256d75ea97edad4a87dde183c64da8b1d3f1237d32c",
+    "aetheros/workbench/causal_actions.py": "9fb50dfe0d2237c98630d891353a0d0994488928d85a0074e0ce3dcd63b27c94",
+    "aetheros/workbench/causal_agent.py": "07f3c8aeb0b458af268dc14a5bcb98b219edf46209eae4140652e959d4af81ef",
+    "aetheros/workbench/causal_evidence.py": "e80a6fea872604f9695ee74b0aff19f7b0136915b683145ed54c150dc23efced",
+    "aetheros/workbench/causal_edit.py": "24f48e4a634b3b1f57b5e53b070537695b6679c227a1027b5d11bd768922f8c0",
+    "aetheros/workbench/causal_scope.py": "56bd7e9cf707cb74e6d7f97934439b282c2b563e254bf43a2e696f5b6972b955",
+    "aetheros/workbench/causal_prompt.py": "c2c9c5202224279d1954991e3d4e4bcf1aa46d7fa7d178d08084386bd5b3e831",
+    "aetheros/workbench/causal_flow.py": "2007e7449a7d03a0169e660d5424d9aab16d5b631d99da472c9e13440c8ac777",
+    "aetheros/workbench/local_jobs.py": "b492bafb6cd7319c85849aec7ba989c314a6d86df10126bb4ce207d0613f1ddc",
+    "aetheros/workbench/review_cycle.py": "c305ca54e901325ef32e27db457f9cce8e7b1f3aa1a0dc47d952890f69b06b0f",
+    "docs/evidence/r5-03/workbench/modules/protocol.md": "6598117d60d3d272eac8dbba07857d33bebc1c2b775ca7ce54bbf9667e6cdf68"
+  },
+  "tasks": {
+    "N03": {
+      "contract": "638ed47b59d700c252dde14f57ad26812ba0ba4f70432cc819dd07fa1c687f96",
+      "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+      "issue": "bytes2human formats an exact power of 1024 in the smaller unit. At each unit boundary the output should use the larger unit, and values below the boundary should keep the smaller unit.",
+      "examples": [
+        {
+          "args": [
+            1024
+          ],
+          "actual": "1024B",
+          "expected": "1K"
+        },
+        {
+          "args": [
+            1048576
+          ],
+          "actual": "1024K",
+          "expected": "1M"
+        },
+        {
+          "args": [
+            1023
+          ],
+          "actual": "1023B",
+          "expected": "1023B"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "actual": "0.0B",
+          "expected": "0.0B"
+        }
+      ]
+    },
+    "N04": {
+      "contract": "0b017e7a231b0420807e93cbcdc4fd1642636c057b9b6a1d283c1370c88b6dcd",
+      "revision": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+      "issue": "singularize damages words that are already singular and end in double s. These words should be returned unchanged. Ordinary plural nouns should still work.",
+      "examples": [
+        {
+          "args": [
+            "mass"
+          ],
+          "actual": "mas",
+          "expected": "mass"
+        },
+        {
+          "args": [
+            "glass"
+          ],
+          "actual": "glas",
+          "expected": "glass"
+        },
+        {
+          "args": [
+            "animals"
+          ],
+          "actual": "animal",
+          "expected": "animal"
+        },
+        {
+          "args": [
+            "cats"
+          ],
+          "actual": "cat",
+          "expected": "cat"
+        }
+      ]
+    }
+  }
+}

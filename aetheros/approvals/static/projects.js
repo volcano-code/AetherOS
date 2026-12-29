@@ -168,7 +168,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     if (data.causal_policy && Object.keys(data.contracts||{}).length) mode.add(causal);
     const retry=new Option("R5-03.2 · 反例纠错与候选选择","causal_retry");
     if (data.retry_policy && Object.keys(data.contracts||{}).length) mode.add(retry);
-    const needsExamples=()=>mode.value==="causal" || mode.value==="causal_retry";
+    const moduleOption=new Option("R5-03.3 · 模块常量与反例纠错","causal_context");
+    if (data.context_policy && Object.keys(data.contracts||{}).length) mode.add(moduleOption);
+    const choosing=()=>mode.value==="causal_retry" || mode.value==="causal_context";
+    const needsExamples=()=>mode.value==="causal" || choosing();
     const correctionMode=()=>needsExamples() || ["reliable","scoped"].includes(mode.value);
     const nativeMode=()=>["deliver","compose"].includes(mode.value) || correctionMode();
     const staticOnly=()=>nativeMode() && !correctionMode();
@@ -217,6 +220,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
           known++;
         } else if (Object.hasOwn(row,"actual")) known++;
       }
+      if (mode.value==="causal_context" && known!==rows.length) return "模块常量模式需要原版实际结果，请给每组填写 actual 或 actual_error。";
       if (known && known!==rows.length) return "请给每组都填写实际值或异常名，或全部省略。";
       return "";
     }
@@ -261,9 +265,10 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     function update() {
       const r=repositories.get(repo.value);
       const planForDelivery=data.contracts?.[r.id];
-      delivery.disabled=compose.disabled=reliable.disabled=scoped.disabled=causal.disabled=retry.disabled=!planForDelivery;
+      delivery.disabled=compose.disabled=reliable.disabled=scoped.disabled=causal.disabled=retry.disabled=moduleOption.disabled=!planForDelivery;
       if (r.id!==current) {
         if (data.delivery_policy && planForDelivery && !previous && (!data.rule_policy || selectedModel)) mode.value="deliver";
+        else if (planForDelivery && !current && previous?.module_context && data.context_policy) mode.value="causal_context";
         else if (planForDelivery && !current && previous?.retry && data.retry_policy) mode.value="causal_retry";
         else if (planForDelivery && !current && previous?.causal && data.causal_policy) mode.value="causal";
         else if (planForDelivery && !current && previous?.scoped && data.scoped_policy) mode.value="scoped";
@@ -283,6 +288,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       exampleField.firstElementChild.textContent=rules||needsExamples()?"公开复现样例（必填）":"公开复现样例（可选）";
       help.textContent=rules?"请提供 1 至 8 组位置参数。每组填写实际值 actual 或异常名 actual_error，以及期望值 expected。至少有一组会失败。":ordinaryHelp;
       if (correctionMode()) help.textContent="每组填写 args 和 expected，可再填写 actual 或 actual_error。"+ordinaryHelp;
+      if (mode.value==="causal_context") help.textContent="每组填写 args、expected 和原版实际结果 actual 或异常名 actual_error。"+ordinaryHelp;
       if (needsExamples()) help.textContent="需要能复现故障的参数和期望结果。建议再提供一组原本正常的样例，便于比较两条路径。"+help.textContent;
       exampleField.style.display=help.style.display=staticOnly()?"none":"";
       const plan=data.native?.find(p=>p.repo===r.id && p.reference===r.id);
@@ -291,9 +297,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         (files ? files+" 个测试文件" : "未找到仓库测试");
       auto.disabled=(!rules && !model.value)||data.busy;
       const extended=["extended","statement","expression","compact","guided"].includes(mode.value);
-      const active={causal_retry:data.retry_policy,causal:data.causal_policy,scoped:data.scoped_policy,reliable:data.reliable_policy,compose:data.atomic_policy,deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
+      const active={causal_context:data.context_policy,causal_retry:data.retry_policy,causal:data.causal_policy,scoped:data.scoped_policy,reliable:data.reliable_policy,compose:data.atomic_policy,deliver:data.delivery_policy,recover:data.recovery_policy,resolve:data.resolution_policy,guided:data.guided_policy,compact:data.compact_policy,expression:data.expression_policy,statement:data.statement_policy}[mode.value];
       const limits=active ? active.version+" · "+(needsExamples()?"最多 ":"")+active.diagnostics+
-        (mode.value==="causal_retry"?" 次选择，最多 ":" 次诊断，最多 ")+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
+        (choosing()?" 次选择，最多 ":" 次诊断，最多 ")+active.edits+" 次编辑，每轮 "+active.output_tokens+" 个输出 token" :
         extended ? "最多 4 轮，每轮 384 个输出 token，最多修改 6 处" : "自主模式最多 3 轮，每轮 96 个输出 token";
       const experiment=data.rule_policy?"实验功能 · ":"";
       budget.textContent=experiment+(model.value ? limits : "本机暂不可推理，可先定位函数");
@@ -316,7 +322,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         guide.replaceChildren(el("h2","","仓库验收"),el("strong","",r.name),el("code","",r.revision),
           el("h3","","公开 "+plan.public+" 项 · 独立 "+plan.independent+" 项"),
           el("code","project-path",plan.suite),
-          el("p","",mode.value==="causal_retry"?
+          el("p","",mode.value==="causal_context"?
+            "在断网副本中补齐同一文件的模块常量。只采用可从原版追溯的简单声明与有限查表运算。必须复现填写的实际结果，才会进入模型编辑与候选选择。":
+            mode.value==="causal_retry"?
             "先由模型编写补丁。修改被拒绝或执行失败后，模型结合反例，从原代码推导的候选中选择，也可以放弃候选并重写。每次选择和实测结果都会记录。":
             mode.value==="causal"?
             "比较失败与正常样例的执行路径。模型选择可疑语句，检查分支、变量来源、异常或参数传递。补丁运行失败后，可再检查一次修复假设。":
@@ -651,7 +659,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
     const left=box("project-composer",el("h2","",cite.symbol),el("p","",j.issue),
       el("code","project-path",cite.path?cite.path+" · L"+cite.start+"–"+cite.end:"尚未锁定函数"));
     const right=box("project-guide",el("h2","",modelName(j.model)),el("strong","",repo.name),
-      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.rules_only?"规则搜索记录":j.reliable?(j.retry?"反例纠错与候选选择 · 第 ":j.causal?"根因分析与修复 · 第 ":j.scoped?"作用域提示纠错 · 第 ":"模型自主纠错 · 第 ")+j.round+" 份提案":j.atomic?"多处协同编辑 · 第 "+j.round+" 份提案":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
+      el("code","",j.revision),el("h3","",j.locate?"仅定位记录":j.rules_only?"规则搜索记录":j.reliable?(j.module_context?"模块常量与反例纠错 · 第 ":j.retry?"反例纠错与候选选择 · 第 ":j.causal?"根因分析与修复 · 第 ":j.scoped?"作用域提示纠错 · 第 ":"模型自主纠错 · 第 ")+j.round+" 份提案":j.atomic?"多处协同编辑 · 第 "+j.round+" 份提案":j.delivery?"原生修复 · 第 "+j.round+" 份提案":j.recover?"执行反馈修复 · 第 "+j.round+" 份提案":j.guided?"带约束的填空修复记录":j.compact?"表达式填空修复记录":j.expression?"表达式修复记录":j.statement?"完整语句修复记录":j.extended?"长补丁修复记录":j.auto?"自主修复记录":"第 "+j.round+" 轮"));
     const config=data.contracts?.[j.repo];
     const bundle=j.contract && config?.binding===j.contract ? config : null;
     timing(j,j.progress?left:right);
@@ -694,6 +702,11 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         }
         if (s.decision) {
           const d=s.decision, c=d.counts;
+          if (j.module_context && d.constants) {
+            const where=d.constants.lines;
+            part.append(el("p","project-meta",where.length?"复用原版模块常量 "+where.length+" 处 · 原文件 "+where.map(n=>"L"+n).join("、"):
+              "未补入模块常量，按原函数执行。"));
+          }
           if (j.retry) {
             part.append(el("p","",d.policy+" · 选择请求 "+c.diagnostics+" 次 · 编辑 "+c.edits+" 次"));
             part.append(el("p","project-meta","已执行 / 已提出 · 自由编写 "+c.model_executions+"/"+c.written+
@@ -877,7 +890,7 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       right.append(el("p","","补丁已封存。将在新容器中运行原版和候选的保留测试。"),
         command("批准独立验收","accept"));
     } else if (j.recover && j.status==="failed" && j.round===1 && last?.native_receipt && (!j.contract || bundle)) {
-      const budget=j.retry?data.retry_policy:j.causal?data.causal_policy:j.scoped?data.scoped_policy:j.reliable?data.reliable_policy:null;
+      const budget=j.module_context?data.context_policy:j.retry?data.retry_policy:j.causal?data.causal_policy:j.scoped?data.scoped_policy:j.reliable?data.reliable_policy:null;
       const limit=budget?budget.diagnostics+budget.edits:4;
       right.append(el("p","","可再生成一份提案，最多向本地模型发出 "+limit+" 次请求。新差异需要重新批准，系统不会自行重跑测试。"),
         command("根据仓库失败重新提案","revise"));

@@ -13,6 +13,7 @@ class CausalView(base.StopViews):
             + """
         data.delivery_policy={...policy,version:"R4-23.6"};
         data.causal_policy={...policy,version:"R5-03.1",diagnostics:2,edits:3,executions:3,probes:8};
+        data.context_policy={...data.causal_policy,version:"R5-03.3"};
         const item=data.jobs[0];
         Object.assign(item,{atomic:true,delivery:true,reliable:true,causal:true,sites:{A:{path:"stock.py",start:19,end:28}}});
         Object.assign(item.attempts[0].summary,{decision:{policy:"R5-03.1",origin:"model",
@@ -29,6 +30,13 @@ class CausalView(base.StopViews):
     def exercise(self, page):
         page.set_default_timeout(10000)
         mode = page.locator("#project-mode")
+        mode.select_option("causal_context")
+        self.assertIn("模块常量", page.locator("main").inner_text())
+        page.fill("#project-issue", "check add")
+        page.fill("#project-examples", '[{"args":[2,1],"expected":3}]')
+        page.get_by_role("button", name="授权自主定位与修复", exact=True).click()
+        self.assertEqual(page.evaluate("posts.length"), 0)
+        self.assertIn("需要原版实际结果", page.locator("main").inner_text())
         mode.select_option("causal")
         text = page.locator("main").inner_text()
         self.assertIn("2 次诊断", text)

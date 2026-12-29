@@ -134,6 +134,44 @@ class Workbench(unittest.TestCase):
         self.assertEqual(package["proposal"]["selected_by"], "q8")
         self.assertNotIn(body["examples"], str(package))
 
+    def test_module_mode_requires_actual_binds_the_snapshot_and_survives_revision(self):
+        self.attach()
+        self.assertEqual(self.send()["context_policy"]["version"], "R5-03.3")
+        body = dict(self.body(), action="causal_context")
+        with base.prior.offline([edit("return current + extra if extra > 0 else current")]) as qs:
+            self.send(dict(body, examples='[{"args":[3,2],"expected":5}]'), status=400)
+            self.send(body)
+            old = self.wait("review")
+        self.assertEqual(len(qs), 1)
+        self.operate(old, "test", "failed", [0])
+        self.restart()
+        with base.prior.offline([edit("return current + extra")]) as qs:
+            self.send(dict(old, action="revise", proposal=uuid4().hex))
+            new = self.wait("review")
+        self.assertEqual(len(qs), 1)
+        item = self.send()["jobs"][0]
+        self.assertTrue(item["module_context"])
+        self.assertTrue(item["retry"])
+        decision = item["attempts"][0]["summary"]["decision"]
+        self.assertEqual(decision["policy"], "R5-03.3")
+        self.assertEqual(decision["constants"]["lines"], [])
+        self.assertNotIn("prefix", str(decision))
+        job = self.service.history()[0][item["id"]]
+        for change in [
+            lambda j: j.pop("module_context"),
+            lambda j: j.pop("retry"),
+            lambda j: j["attempts"][0]["summary"]["decision"]["constants"].update(lines=[1]),
+        ]:
+            bad = deepcopy(job)
+            change(bad)
+            with self.assertRaises(ApprovalError):
+                self.service._candidate(bad)
+        self.operate(new, "test", "passed")
+        self.operate(new, "accept", "verified")
+        package = self.send(dict(new, action="bundle"))["package"]
+        self.assertEqual(package["proposal"]["policy"], "R5-03.3")
+        self.assertEqual(package["proposal"]["origin"], "model")
+
     def test_declining_options_tracks_two_requests_on_one_edit(self):
         body = dict(self.body(), action="causal_retry")
         self.attach()

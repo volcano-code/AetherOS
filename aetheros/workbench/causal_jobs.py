@@ -10,6 +10,7 @@ from . import (
     atomic_edit,
     auto_jobs,
     causal_agent,
+    causal_context,
     causal_edit,
     causal_retry,
     delivery_agent,
@@ -19,6 +20,9 @@ from . import (
     local_execution,
     resolution,
 )
+
+
+ACTIONS = ("causal", "causal_retry", "causal_context")
 
 
 def descriptor():
@@ -44,10 +48,31 @@ def retry_descriptor():
     )
 
 
-def _binding(job, a, modules):
+def context_descriptor():
+    return dict(retry_descriptor(), version=causal_context.VERSION, actual_required=True)
+
+
+def _context(repo, sites):
+    original = atomic_edit.sources(repo, sites)
+    return causal_context.resolve(repo, "\n".join(original[k] for k in sorted(original)))
+
+
+def _version(job):
+    if "module_context" in job:
+        require(job["module_context"] is True and job.get("retry") is True, "invalid module mode")
+        return causal_context.VERSION
+    return causal_retry.VERSION if job.get("retry") is True else causal_agent.VERSION
+
+
+def _binding(repo, job, a, modules):
     decision = a["summary"]["decision"]
     retry = job.get("retry") is True
-    version = causal_retry.VERSION if retry else causal_agent.VERSION
+    version = _version(job)
+    if version == causal_context.VERSION:
+        actual = _context(repo, job["sites"]).receipt()
+        require(fingerprint(actual) == fingerprint(decision["constants"]), "changed constant slice")
+    else:
+        require("constants" not in decision, "unexpected constant slice")
     if retry:
         choice = a["summary"]["steps"][-1]["format"] == "option"
         require(
@@ -105,7 +130,7 @@ def candidate(repo, job):
             and repo.revision == job["revision"]
             and code == a["code"]
             and diff == a["diff"]
-            and job["binding"] == _binding(job, a, modules),
+            and job["binding"] == _binding(repo, job, a, modules),
             "proposal drift",
         )
         return modules
@@ -199,11 +224,19 @@ async def _solve(job, repo, vectors, ask, effect):
     ticket = auto_jobs.ticket(job["issue"], job["public_examples"])
     require(ticket.inputs, "missing public witnesses")
     search = live_resolution.Search(vectors, effect)
-    point = search.locate(repo, ticket, search, search.trace)
+    probe = search.trace
+    if job.get("module_context"):
+        require(ticket.actual, "missing parent values")
+
+        def probe(program, driver, rows):
+            scope = causal_context.resolve(repo, program)
+            return scope.trace(program, driver, rows, run=search.trace)
+
+    point = search.locate(repo, ticket, search, probe)
     counts = dict(diagnostics=0, edits=0, model_executions=0, rule_executions=0)
     retry = job.get("retry") is True
     strategy = causal_retry if retry else causal_agent
-    decision = dict(policy=strategy.VERSION, status="invalid", counts=counts)
+    decision = dict(policy=_version(job), status="invalid", counts=counts)
     if retry:
         counts["written"] = 0
     summary = dict(
@@ -239,6 +272,11 @@ async def _solve(job, repo, vectors, ask, effect):
         return stop(point["reason"] if point["probes"] else "not_located")
     hit = point["probes"][point["choice"]]
     job.update(sites=hit["sites"], citation=hit["sites"]["A"])
+    execute = execution_context.spectrum
+    if job.get("module_context"):
+        scope = _context(repo, hit["sites"])
+        decision["constants"] = scope.receipt()
+        execute = scope.trace
     for i, c in enumerate(summary["resolution"]["candidates"]):
         c["selected"] = i == point["choice"]
     for cite in job["sites"].values():
@@ -267,7 +305,7 @@ async def _solve(job, repo, vectors, ask, effect):
             grounded_revision.ground(ticket, hit),
             hit,
             request,
-            trace=execution_context.spectrum,
+            trace=execute,
             feedback=job.get("native_feedback"),
             effect=effect,
         )
@@ -293,7 +331,7 @@ async def _solve(job, repo, vectors, ask, effect):
     summary.update(status="pending")
     a.update(edits=proposal["edits"], diff=proposal["diff"], code=proposal["code"])
     a["receipt"] = delivery_agent._receipt(a)
-    job.update(status="review", binding=_binding(job, a, proposal["modules"]))
+    job.update(status="review", binding=_binding(repo, job, a, proposal["modules"]))
 
 
 def generate(job, repo, profile, vectors, effect):
