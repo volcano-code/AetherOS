@@ -315,6 +315,10 @@
           request: body => api("projects", body), benchmark: () => api("projects/benchmark"),
           editing: () => api("projects/editing"),
           confirmation: () => api("projects/confirmation"),
+          causal: async () => {
+            const [data, component] = await Promise.all([api("projects/causal"), import("/causal.js")]);
+            return target => component.mountCausal(target, data);
+          },
           evidence: async () => {
             const [report, component] = await Promise.all([api("projects/evidence"), import("/evidence.js")]);
             return target => component.mountEvidence(target, report, "blind");

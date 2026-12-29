@@ -34,6 +34,8 @@ _ASSETS = {
 _WORKBENCH_ASSETS = {
     "/evidence.js": ("evidence.js", "text/javascript; charset=utf-8"),
     "/evidence.css": ("evidence.css", "text/css; charset=utf-8"),
+    "/causal.js": ("causal.js", "text/javascript; charset=utf-8"),
+    "/causal.css": ("causal.css", "text/css; charset=utf-8"),
     "/projects.js": ("projects.js", "text/javascript; charset=utf-8"),
     "/projects.css": ("projects.css", "text/css; charset=utf-8"),
     "/": ("workbench.html", "text/html; charset=utf-8"),
@@ -288,11 +290,14 @@ class ApprovalWebApp:
             }
         elif self.workflows is not None and path in (
             "/api/projects/evidence", "/api/projects/editing", "/api/projects/confirmation",
+            "/api/projects/causal",
         ):
             if method != "GET":
                 raise ApprovalError("method_not_allowed", 405)
             if path == "/api/projects/evidence":
                 from aetheros.history.closeout import collect
+            elif path == "/api/projects/causal":
+                from aetheros.history.causal_report import dashboard as collect
             else:
                 from functools import partial
                 from aetheros.history.reliable_diagnostics import dashboard

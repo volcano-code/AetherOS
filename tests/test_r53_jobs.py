@@ -11,6 +11,48 @@ import test_23_agent as base
 from test_r53_agent import edit, plan
 
 
+class EvidenceCard(unittest.TestCase):
+    def test_public_summary_maps_control_flow_and_omits_private_values(self):
+        record = dict(
+            stage="reconsider",
+            layer="evidence",
+            status="diagnosed",
+            error=None,
+            executed=False,
+            plan=dict(
+                at="A:6",
+                tool="branch",
+                fault="boundary",
+                goal="number",
+                invariant="private free text",
+            ),
+            evidence=dict(
+                failed=[2],
+                stable=[0, 1],
+                edges={"true": [2]},
+                unseen=["false"],
+                controls=[["A:2", "body"]],
+                repeated=True,
+                definitions=["A:3"],
+                uses=["B:4"],
+                calls=["B:2"],
+                recursive_defaults=["private_name"],
+                reads=["private data"],
+            ),
+            turn=dict(usage=dict(total_tokens=52), elapsed_ms=700, response="private message"),
+        )
+        step = causal_jobs._step(3, record)
+        self.assertNotIn("private", json.dumps(step))
+        self.assertEqual(step["goal"], "number")
+        evidence = step["evidence"]
+        self.assertEqual(evidence["unseen"], ["false"])
+        self.assertEqual(evidence["controls"], [["A:2", "body"]])
+        self.assertEqual(evidence["calls"], ["B:2"])
+        self.assertEqual(evidence["uses"], ["B:4"])
+        self.assertEqual(evidence["omitted"], 1)
+        self.assertIs(evidence["repeated"], True)
+
+
 class Workbench(unittest.TestCase):
     setUp = base.Agent.setUp
     send = base.Agent.send

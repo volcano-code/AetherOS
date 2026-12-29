@@ -14,11 +14,11 @@ class CausalView(base.StopViews):
         data.delivery_policy={...policy,version:"R4-23.6"};
         data.causal_policy={...policy,version:"R5-03.1",diagnostics:2,edits:3,executions:3,probes:8};
         const item=data.jobs[0];
-        Object.assign(item,{atomic:true,delivery:true,reliable:true,causal:true});
+        Object.assign(item,{atomic:true,delivery:true,reliable:true,causal:true,sites:{A:{path:"stock.py",start:19,end:28}}});
         Object.assign(item.attempts[0].summary,{decision:{policy:"R5-03.1",origin:"model",
           counts:{diagnostics:1,edits:1,model_executions:1,rule_executions:0}},steps:[
           {round:1,stage:"diagnose",anchors:["A:4"],result:"diagnosed",tool:"branch",fault:"boundary",
-           evidence:{failed:1,stable:1,edges:{true:1,false:1},signals:[],definitions:[]},tokens:110,elapsed_ms:3200},
+           goal:"number",evidence:{failed:1,stable:1,edges:{true:1},unseen:["false"],controls:[["A:2","body"]],repeated:true,signals:[],definitions:[]},tokens:110,elapsed_ms:3200},
           {round:2,stage:"edit",anchors:["A:4"],executed:true,relationship:"same",
            result:"public_pass",layer:"execution",tokens:150,elapsed_ms:4100}]});
         """
@@ -48,7 +48,17 @@ class CausalView(base.StopViews):
         page.get_by_role("button", name="修复记录", exact=True).click()
         page.locator(".project-row").filter(has_text="stage-a1").first.click()
         text = page.locator("main").inner_text()
-        for limit in ("边界条件", "分支路径", "编辑 1", "110 token", "100.0%", "批准公开测试"):
+        for limit in (
+            "边界条件",
+            "分支路径",
+            "编辑 1",
+            "110 token",
+            "stock.py L22",
+            "期望数值",
+            "尚未观察到条件不成立",
+            "100.0%",
+            "批准公开测试",
+        ):
             self.assertIn(limit, text)
         self.assertNotIn("未提供公开样例", text)
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))

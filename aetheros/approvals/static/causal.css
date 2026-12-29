@@ -1,0 +1,64 @@
+.causal-report {
+  --cr-ink:#152b41; --cr-copy:#334a60; --cr-muted:#51667b; --cr-line:#d8e1ea;
+  --cr-teal:#076459; --cr-blue:#254da3; --cr-sand:#854213;
+  color:var(--cr-ink); line-height:1.65; overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums; min-width:0;
+}
+.causal-report * {box-sizing:border-box}
+.causal-report h2,.causal-report h3,.causal-report h4 {margin:0; line-height:1.42; color:var(--cr-ink)}
+.causal-report h2 {font-size:clamp(21px,3vw,30px); letter-spacing:-.02em; margin-top:6px}
+.causal-report h3 {font-size:18px; margin:25px 0 6px}
+.causal-report h4 {font-size:15px}
+.causal-report p {margin:6px 0; color:var(--cr-copy); font-size:14px}
+.causal-report .cr-quiet,.causal-report .cr-count {color:var(--cr-muted); font-size:13px}
+.causal-report .cr-header {border-bottom:1px solid var(--cr-line); padding:4px 0 16px}
+.causal-report .cr-header small {white-space:pre-wrap; color:var(--cr-teal); font:bold 12px/1.5 ui-monospace,monospace}
+.causal-report .cr-header p {max-width:54em}
+.causal-report .cr-bar {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0}
+.causal-report .cr-field {font-size:13px; font-weight:600; display:grid; gap:4px; min-width:0; color:var(--cr-copy)}
+.causal-report .cr-field :is(select,input) {
+  display:block; border:1px solid #adbfce; border-radius:6px; padding:9px 10px; width:100%;
+  min-width:0; background:white; color:var(--cr-ink); font:inherit; font-weight:400; font-size:14px; min-height:42px;
+}
+.causal-report :is(select,input,summary):focus-visible {outline:3px solid #3573cb; outline-offset:3px}
+.causal-report .cr-paired {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; margin:16px 0}
+.causal-report .cr-paired button {border:0; border-radius:0; font:inherit; cursor:pointer; display:grid; justify-items:center; gap:1px; background:#f0f4f8; padding:10px 6px; color:var(--cr-muted)}
+.causal-report .cr-paired button:hover,.causal-report .cr-paired button[aria-pressed=true] {box-shadow:inset 0 -3px currentColor}
+.causal-report .cr-paired button:focus-visible {outline:3px solid var(--cr-blue); outline-offset:-3px}
+.causal-report .cr-overlap {padding:5px 8px; margin:0}
+.causal-report .cr-bar {scroll-margin-top:85px}
+.causal-report .cr-paired b {font-size:22px; line-height:1.35}
+.causal-report .cr-paired span {font-size:13px}
+.causal-report .cr-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.causal-report .cr-card {background:#fff; border:1px solid var(--cr-line); border-top:3px solid var(--cr-blue); border-radius:8px; padding:16px}
+.causal-report .cr-card h3 {font-size:15px; margin:0 0 4px}
+.causal-report .cr-big {display:block; color:var(--cr-blue); font-size:clamp(22px,2.6vw,29px); line-height:1.2}
+.causal-report .cr-causal {border-top-color:var(--cr-teal)}
+.causal-report .cr-causal .cr-big {color:var(--cr-teal)}
+.causal-report dl {display:grid; grid-template-columns:auto 1fr; gap:7px; font-size:14px; border-top:1px solid var(--cr-line); padding-top:12px; margin:12px 0 0}
+.causal-report dd {text-align:right; margin:0; font-weight:600}
+.causal-report dt {color:var(--cr-muted)}
+.causal-report .cr-cases {margin:8px 0 20px; border-top:1px solid var(--cr-line)}
+.causal-report .cr-row {background:white; border:none; border-bottom:1px solid var(--cr-line); margin:0; padding:0; border-radius:0}
+.causal-report .cr-row summary {display:grid; grid-template-columns:6.8em 1fr auto; gap:12px; align-items:center; min-height:54px; cursor:pointer; padding:10px 6px; font-size:14px; font-weight:500}
+.causal-report .cr-row summary::-webkit-details-marker {display:none}
+.causal-report .cr-row summary:hover,.causal-report .cr-row[open] summary {background:#f4f7fb}
+.causal-report .cr-id {font-size:13px; color:var(--cr-muted)}
+.causal-report .cr-id::before {content:"＋"; font-weight:700; margin-right:6px; color:var(--cr-blue)}
+.causal-report .cr-row[open] .cr-id::before {content:"−"}
+.causal-report .cr-name {font-family:ui-monospace,monospace; font-size:13px}
+.causal-report .cr-badge {justify-self:end; font-size:12px; font-weight:600; color:var(--cr-muted); background:#f0f4f8; padding:3px 9px; border-radius:4px}
+.causal-report .cr-paired .cr-causal_only,.causal-report .cr-badge.cr-causal_only {color:var(--cr-teal); background:#def4eb}
+.causal-report .cr-paired .cr-comparison_only,.causal-report .cr-badge.cr-comparison_only {color:var(--cr-sand); background:#fff1e2}
+.causal-report .cr-paired .cr-both,.causal-report .cr-badge.cr-both {color:var(--cr-blue); background:#eaf0fc}
+.causal-report .cr-trace {padding:16px 8px}
+.causal-report .cr-trace ol {padding-left:20px; font-size:13px; color:var(--cr-copy)}
+.causal-report .cr-trace li {margin-bottom:5px}
+@media(max-width:760px) {
+  .causal-report .cr-grid,.causal-report .cr-bar {grid-template-columns:minmax(0,1fr); gap:10px}
+  .causal-report .cr-paired {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .causal-report .cr-row summary {grid-template-columns:1fr auto; gap:6px}
+  .causal-report .cr-name {grid-column:1/-1; grid-row:2}
+  .causal-report .cr-trace {padding:10px 6px}
+  .causal-report dl {font-size:13px}
+}

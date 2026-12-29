@@ -60,7 +60,7 @@ const corrections = {compile_error:"只返回一条有效表达式",unknown_name
   duplicate_rejection:"改用其他表达式或位置",preserve_suite:"只修改条件，保留原有分支内容",
   new_call:"沿用原调用名和已有依赖",output_truncated:"缩短替换内容"};
 
-export function render(root, data, {el, fold, diff, request, benchmark, evidence, editing, confirmation, errorMessage}) {
+export function render(root, data, {el, fold, diff, request, benchmark, evidence, editing, confirmation, causal, errorMessage}) {
   const panel = el("div", "projects"), view = el("div"), tabs = el("div","project-tabs");
   const status = el("p","project-notice");
   status.setAttribute("role","status");
@@ -719,9 +719,16 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
         const tools={compare_paths:"比较执行路径",inspect_callee:"检查调用关系",inspect_exception:"检查异常栈",inspect_branch:"检查分支"};
         if (s.tool) part.append(el("p","",tools[s.tool]+
           (s.lines.length?" · 可疑行 "+s.lines.join("、"):" · 仅静态检查")));
-        let editNumber=0;
+        let editNumber=0, priorDiagnosis;
+        function describeAnchor(id) {
+          if (!j.causal) return id;
+          const [tag,offset]=id.split(":");
+          const site=j.sites?.[tag];
+          const line=site?.start+Number(offset)-1;
+          return site && line>=site.start && line<=site.end?id+"（"+site.path+" L"+line+"）":id;
+        }
         for (const step of s.steps||[]) {
-          const anchors=step.anchors.length?step.anchors.join(" + "):"未选定位置";
+          const anchors=step.anchors.length?step.anchors.map(describeAnchor).join(" + "):"未选定位置";
           if (j.causal && step.evidence) {
             const tools={branch:"分支路径",data:"变量来源",exception:"异常位置",contract:"参数与调用约定"};
             const faults={boundary:"边界条件",computation:"计算逻辑",state:"状态更新",exception:"异常处理",
@@ -734,7 +741,25 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
             record.append(el("strong","",(step.stage==="diagnose"?"初步诊断":"复查假设")+" · "+anchors+" · "+faults[step.fault]));
             const e=step.evidence;
             const facts=[tools[step.tool],"经过这里的样例中，失败 "+e.failed+" 组，正常 "+e.stable+" 组"];
+            const goals={number:"数值",text:"文本",true:"True",false:"False",none:"None",exception:"抛出异常",
+              empty_sequence:"空序列",nonempty_sequence:"非空序列",mapping:"映射"};
+            if (goals[step.goal]) facts.push("首个失败样例期望"+goals[step.goal]);
+            if (step.result==="fallback") facts.push("诊断未采纳，按公开证据排序选择位置");
+            if (priorDiagnosis && step.result!=="fallback" && priorDiagnosis.result!=="fallback") {
+              const moves=[];
+              if (priorDiagnosis.anchors[0]!==step.anchors[0]) moves.push("位置");
+              if (priorDiagnosis.fault!==step.fault) moves.push("假设类别");
+              if (priorDiagnosis.tool!==step.tool) moves.push("检查方法");
+              facts.push(moves.length?"重新选择"+moves.join("、"):"复查同一位置与假设类别");
+            }
+            priorDiagnosis=step;
             for (const [name,n] of Object.entries(e.edges)) facts.push((labels[name]||name)+" "+n+" 组");
+            for (const name of e.unseen||[]) facts.push("尚未观察到"+(labels[name]||name));
+            for (const [id,when] of e.controls||[]) facts.push("受 "+id+" 控制（"+(labels[when]||when)+"）");
+            if (e.repeated) facts.push("失败路径多次到达此处");
+            if (e.calls?.length) facts.push("调用进入 "+e.calls.join("、"));
+            if (e.uses?.length) facts.push("可能影响 "+e.uses.join("、"));
+            if (e.omitted) facts.push("递归调用有 "+e.omitted+" 个参数可能使用默认值");
             if (e.definitions.length) facts.push("可能来自 "+e.definitions.join("、"));
             if (e.origins) facts.push(e.origins+" 组最终异常源于此处");
             if (e.signals.includes("recursive")) facts.push("存在递归调用");
@@ -818,7 +843,9 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       right.append(el("p","","补丁已封存。将在新容器中运行原版和候选的保留测试。"),
         command("批准独立验收","accept"));
     } else if (j.recover && j.status==="failed" && j.round===1 && last?.native_receipt && (!j.contract || bundle)) {
-      right.append(el("p","","可再生成一份提案，最多向本地模型发出 4 次请求。新差异需要重新批准，系统不会自行重跑测试。"),
+      const budget=j.causal?data.causal_policy:j.scoped?data.scoped_policy:j.reliable?data.reliable_policy:null;
+      const limit=budget?budget.diagnostics+budget.edits:4;
+      right.append(el("p","","可再生成一份提案，最多向本地模型发出 "+limit+" 次请求。新差异需要重新批准，系统不会自行重跑测试。"),
         command("根据仓库失败重新提案","revise"));
     } else if (j.recover && j.round===2 && j.status==="failed") {
       right.append(el("p","","本次修正仍未通过，已停止。请核对失败用例。"));
@@ -958,6 +985,15 @@ export function render(root, data, {el, fold, diff, request, benchmark, evidence
       }).finally(()=>pending.remove());
     }
     tabs.append(button("纠错评测",()=>assessment(false)));
+  }
+  if (causal && data.causal_policy) {
+    const position=tabs.children.length;
+    tabs.append(button("根因评测",()=>{
+      reset(position);
+      const pending=el("p","","正在复核两组任务和调用记录…");
+      view.append(pending);
+      load(causal,mount=>mount(view)).finally(()=>pending.remove());
+    }));
   }
   if (evidence) {
     const position=tabs.children.length;
