@@ -4,6 +4,7 @@ from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
 from aetheros.history import causal_holdout as hold
+import test_r53_experiment as experiment
 
 
 class Holdout(TestCase):
@@ -75,6 +76,91 @@ class Holdout(TestCase):
         for point in (dict(choice=1, probes=[]), dict(choice=0, probes=[dict(matched=False)])):
             with self.assertRaises(ValueError):
                 hold.chosen(point)
+
+    def test_resealed_live_probe_still_needs_the_bound_query_parent_and_session(self):
+        stub = experiment.Paired()
+        stub.setUp()
+        stub.hit["matched"] = True
+        stub.plan["scope"] = "blind"
+        entry = stub.run_trial()
+        entry.update(
+            encoder=dict(
+                profile=hold.fingerprint(hold.prior.vector_index.profile()),
+                query=hold.digest(stub.ticket.issue.encode()),
+            ),
+            location=dict(choice=0, probes=[stub.hit]),
+            editable=True,
+            search_calls=[],
+        )
+
+        def validate(row):
+            records = {"one": row}
+            batch = dict(
+                registration=hold.fingerprint(stub.plan),
+                records=records,
+                seal=hold.fingerprint(records),
+            )
+            return hold.validate(stub.data, stub.plan, batch)
+
+        self.assertEqual(validate(entry)["one"], stub.hit)
+        for change in (
+            lambda r: r["encoder"].update(query="a" * 64),
+            lambda r: r["encoder"].update(profile="b" * 64),
+            lambda r: r.update(search_calls=[{}] * 9),
+            lambda r: r["location"].update(choice=None),
+            lambda r: r["location"]["probes"][0]["observations"][0].update(value=["value", True]),
+            lambda r: r.update(editable=False),
+            lambda r: r["session"].update(exited=False),
+            lambda r: r["session"].update(removed=False),
+            lambda r: r["arms"]["ordered"]["attempts"].pop(0),
+        ):
+            bad = deepcopy(entry)
+            change(bad)
+            with self.assertRaises(ValueError):
+                validate(bad)
+
+    def test_reproduced_but_uneditable_and_wrong_location_remain_in_denominator(self):
+        stub = experiment.Paired()
+        stub.setUp()
+        stub.plan["scope"] = "blind"
+        row = stub.run_trial(False)
+        site = stub.hit["sites"]["A"]
+        row.update(
+            encoder=dict(
+                profile=hold.fingerprint(hold.prior.vector_index.profile()),
+                query=hold.digest(stub.ticket.issue.encode()),
+            ),
+            location=dict(choice=0, probes=[dict(stub.hit, matched=True)]),
+            editable=False,
+            search_calls=[],
+        )
+        task = dict(
+            repo="test/code",
+            qualified="add",
+            symbol="add",
+            path=site["path"],
+            parent=site["revision"],
+            lines=[site["start"]],
+        )
+        records = {"one": row}
+        for reason in ("no_anchor", "wrong_location", "no_location"):
+            if reason == "wrong_location":
+                task["path"] = "other.py"
+            if reason == "no_location":
+                row["location"] = dict(probes=[], choice=None)
+            batch = dict(
+                registration=hold.fingerprint(stub.plan),
+                records=records,
+                seal=hold.fingerprint(records),
+            )
+            labels = dict(tasks={"one": task}, controls={"one": {}})
+            with patch.object(hold, "controls"):
+                out = hold.summarize(stub.data, stub.plan, batch, labels, {})
+            self.assertEqual(out["physical"]["requests"], 0)
+            self.assertEqual(out["tasks"]["one"]["located"], reason == "no_anchor")
+            for m in hold.study.MODES:
+                self.assertEqual(out["totals"][m]["tasks"], 1)
+                self.assertEqual(out["tasks"]["one"]["arms"][m]["status"], reason)
 
     def test_require_bounded_public_probe_and_unchanged_order(self):
         hit = dict(matched=True)
