@@ -1,4 +1,4 @@
-"""Curated, read-only comparison of four published Python repair paths.
+"""Curated, read-only comparison of published Python repair paths.
 
 The workbench never opens user jobs, executes code or calls a provider here.
 Only the pinned public excerpts, input values, and observed per-line facts
@@ -100,7 +100,7 @@ def records():
         )
 
 
-def examples():
+def _display(source):
     return [
         dict(
             header,
@@ -108,5 +108,106 @@ def examples():
                 name: trace(*values[:2], ticket, values[-1]) for name, values in paths.items()
             },
         )
-        for _, ticket, _, paths, header in records()
+        for _, ticket, _, paths, header in source
     ]
+
+
+def examples():
+    return _display(records())
+
+
+# These examples were added after C was disclosed. They share no score
+# with the corresponding unsuccessful independent attempts.
+REVIEW = {
+    "F01": (
+        "boltons · 裁剪比例上限",
+        "输入为样本和裁剪比例。比例必须小于 0.5。选择第一个输入，对照初稿与候选，二者只在等号边界上表现不同。",
+        "模型初稿增加了一道检查，修好两个输入。0.5 仍被接收。复核步骤用反例收紧边界，合并了两道重复的检查。另在原始 Stats 类复核了缓存是否正确失效。",
+        "规则修正模型初稿",
+    ),
+    "F04": (
+        "boltons · 切片长度",
+        "输入为分块列表、分块大小上限和目标位置。过大的块要按上限的一半向下取整拆分。实际包另用 insert 检查顺序。",
+        "父版在 A:10 切片时抛出 TypeError。回看 half_limit 的写入位置 A:7。运行记录显示，整数上限经过除法后变成浮点数。新规则只改计算长度的语句，保留原循环。纯规则也得到相同补丁。",
+        "纯规则也能修复",
+    ),
+    "F08": (
+        "packaging · 已解析的版本对象",
+        "输入为是否预先解析和版本字符串。已是版本对象时无需再次构造。这里用简化解析器，另用原包检验了全部 12 个输入。",
+        "首次校验认为 version 可能未赋值。但是异常分支会直接返回。补充正常退出路径检查后，原来的模型表达式通过校验。上游对应测试由 11/12 到 12/12。",
+        "复用被误拦的模型原稿",
+    ),
+}
+REVIEW_INPUT = "e5cd647d7cd3341f02b34ecc4fb45525bab3e2d7dfe227b9b4835cb179be3c25"
+REVIEW_GRADE = "41e166f8c440d8ea9fe12abc69161cdb42e9de5976137240679920763f598a03"
+
+
+def review_records():
+    from aetheros.workbench import reliable_agent
+    from . import causal_transfer as panel
+
+    root = panel.EV / "review"
+    data, plan = panel.inputs()
+    batch = panel.read(panel.EV / "frozen.json")
+    ledger, checks, src = [
+        panel.read(root / (k + ".json")) for k in ("extra", "checks", "excerpts")
+    ]
+    same(fingerprint([ledger, checks]), REVIEW_GRADE)
+    same(fingerprint(src), REVIEW_INPUT)
+    same(fingerprint(batch), ledger["parent"])
+    same(ledger["cohort"], "disclosed")
+    records = panel.validate(data, plan, batch)["records"]
+    same(list(src), list(REVIEW))
+    mode = "adaptive_plus"
+    for k, labels in REVIEW.items():
+        original = records[k]["arms"][mode]
+        hit = study.old.hit(records[k])
+        ticket = data["tickets"][k]
+        registration = ledger["records"][k][mode]
+        row = registration["row"]
+        same(registration["prefix"], fingerprint(original))
+        same([original["program"], row["status"], row["turn"]], [None, "public_pass", None])
+        same(checks["tasks"][k][mode]["passed"], True)
+        held = len(checks["observations"][k][mode])
+        before, after = src[k]["parent"], src[k]["candidate"]
+        same([o["value"] for o in hit["observations"]], ticket["actual"])
+        same([o["value"] for o in row["observed"]], ticket["expected"])
+        same(reliable_agent._syntax(after), row["syntax"])
+        same(fingerprint(after["A"]), row["program"])
+        same(digest(after["A"].encode()), registration["program"])
+        left, right = changes(before, after)
+        paths = {"parent": (before, hit["observations"], left)}
+        if k == "F01":
+            partial = src[k]["partial"]
+            first = original["attempts"][0]
+            same(first["syntax"], reliable_agent._syntax(partial))
+            same(first["feedback"]["failed"], [0])
+            paths["partial"] = (partial, first["observed"], changes(before, partial)[1])
+        paths["candidate"] = (after, row["observed"], right)
+        yield (
+            k,
+            ticket,
+            hit,
+            paths,
+            dict(
+                key="C-" + k,
+                title=labels[0],
+                context=labels[1],
+                lesson=labels[2],
+                attribution=labels[3],
+                panel="C",
+                number=k,
+                original=False,
+                revision=ticket["parent"][:10],
+                file=hit["sites"]["A"]["path"],
+                symbol=hit["sites"]["A"]["symbol"],
+                held=held,
+                total=held,
+                args=ticket["inputs"],
+                want=ticket["expected"],
+            ),
+        )
+
+
+def reviews():
+    return _display(review_records())

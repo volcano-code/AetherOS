@@ -281,7 +281,7 @@ def dashboard(*, include_retry=True):
         )
     return dict(
         examples=causal_walkthrough.examples(),
-        real=causal_exhibits.examples() if include_retry else None,
+        real=causal_exhibits.examples() + causal_exhibits.reviews() if include_retry else None,
         groups=groups,
         retry=retry.collect(groups) if include_retry else None,
         holdout=retry.independent() if include_retry else None,

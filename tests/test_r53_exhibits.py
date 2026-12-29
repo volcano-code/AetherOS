@@ -44,6 +44,24 @@ class Paths(TestCase):
         self.assertIn("A:5", wrappers["parent"]["marked"])
         self.assertEqual(wrappers["candidate"]["marked"], [])
 
+    def test_disclosed_cases_show_actual_failed_step_and_no_extra_model(self):
+        cases = {x["key"]: x for x in show.reviews()}
+        self.assertEqual(list(cases), ["C-F01", "C-F04", "C-F08"])
+        steps = cases["C-F01"]["variants"]
+        self.assertEqual([v["passed"] for v in steps.values()], [1, 3, 4])
+        self.assertFalse(steps["partial"]["rows"][0]["ok"])
+        self.assertTrue(steps["candidate"]["rows"][0]["ok"])
+        row = cases["C-F04"]["variants"]["parent"]["rows"][0]
+        self.assertEqual(row["path"][-1], "A:10")
+        self.assertIn("A:7", [row["path"][p["index"]] for p in row["links"][-1]["writes"]])
+        self.assertIn("模型", cases["C-F08"]["attribution"])
+        for group in cases.values():
+            self.assertFalse(group["original"])
+            self.assertEqual(group["held"], group["total"])
+            self.assertEqual(group["variants"]["candidate"]["passed"], 4)
+        for name in ("session", "frames", "adapter", "request", "response", "turn"):
+            self.assertNotIn('"' + name + '"', json.dumps(cases))
+
     def test_the_public_projection_contains_no_unreviewed_data(self):
         text = json.dumps(self.cases)
         for k in (
@@ -76,7 +94,7 @@ class Browser(views.StopViews):
     def exercise(self, browser):
         with TemporaryDirectory() as root:
             p = Path(root) / "exhibit.html"
-            p.write_text(report.render(dict(first.sample(), real=show.examples())))
+            p.write_text(report.render(dict(first.sample(), real=show.examples() + show.reviews())))
             traffic = []
             browser.on("request", lambda request: traffic.append(request.url))
             browser.goto(p.as_uri())
@@ -118,6 +136,21 @@ class Browser(views.StopViews):
             self.assertIn("InvalidWheelFilename", live.inner_text())
             self.assertIn("符合", check.inner_text())
             self.assertEqual(box.locator("[aria-current=step]").count(), 1)
+            pick.select_option("C-F01")
+            box.locator('button[value="partial"]').click()
+            self.assertIn("3/4", box.inner_text())
+            self.assertIn("不符", check.inner_text())
+            candidate.click()
+            self.assertIn("实际 抛出 ValueError", check.inner_text())
+            pick.select_option("C-F04")
+            forward.click()
+            forward.click()
+            forward.click()
+            self.assertIn("TypeError", live.inner_text())
+            box.get_by_role("button", name="可能写入 half_limit", exact=False).click()
+            self.assertIn("A:7", live.inner_text())
+            pick.select_option("C-F08")
+            self.assertIn("模型原稿", box.inner_text())
             self.assertNotIn("undefined", box.inner_text())
             self.assertTrue(browser.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
             self.assertEqual(traffic, [p.as_uri()])

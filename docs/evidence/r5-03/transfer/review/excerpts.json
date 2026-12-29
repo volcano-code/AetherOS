@@ -1,0 +1,29 @@
+{
+  "F01": {
+    "parent": {
+      "A": "def trim_relative(self, amount=0.15):\n    \"\"\"A utility function used to cut a proportion of values off each end\n    of a list of values. This has the effect of limiting the\n    effect of outliers.\n\n    .. note:\n\n        This operation modifies the data in-place. It does not\n        make or return a copy.\n    \"\"\"\n    trim = float(amount)\n    if not 0.0 <= trim <= 1.0:\n        raise ValueError('expected amount between 0.0 and 1.0, not %r'\n                         % trim)\n    size = len(self.data)\n    size_diff = int(size * trim)\n    if size_diff == 0.0:\n        return\n    self.data = self._get_sorted_data()[size_diff:-size_diff]\n    self.clear_cache()"
+    },
+    "partial": {
+      "A": "def trim_relative(self, amount=0.15):\n    \"\"\"A utility function used to cut a proportion of values off each end\n    of a list of values. This has the effect of limiting the\n    effect of outliers.\n\n    .. note:\n\n        This operation modifies the data in-place. It does not\n        make or return a copy.\n    \"\"\"\n    trim = float(amount)\n    if not 0.0 <= trim <= 0.5: raise ValueError('expected amount between 0.0 and 0.5, not %r' % trim)\n    if not 0.0 <= trim <= 1.0:\n        raise ValueError('expected amount between 0.0 and 1.0, not %r'\n                         % trim)\n    size = len(self.data)\n    size_diff = int(size * trim)\n    if size_diff == 0.0:\n        return\n    self.data = self._get_sorted_data()[size_diff:-size_diff]\n    self.clear_cache()"
+    },
+    "candidate": {
+      "A": "def trim_relative(self, amount=0.15):\n    \"\"\"A utility function used to cut a proportion of values off each end\n    of a list of values. This has the effect of limiting the\n    effect of outliers.\n\n    .. note:\n\n        This operation modifies the data in-place. It does not\n        make or return a copy.\n    \"\"\"\n    trim = float(amount)\n    if not 0.0 <= trim < 0.5:\n        raise ValueError('expected amount between 0.0 and 0.5, not %r' % trim)\n    size = len(self.data)\n    size_diff = int(size * trim)\n    if size_diff == 0.0:\n        return\n    self.data = self._get_sorted_data()[size_diff:-size_diff]\n    self.clear_cache()"
+    }
+  },
+  "F04": {
+    "parent": {
+      "A": "def _balance_list(self, list_idx):\n    if list_idx < 0:\n        list_idx += len(self.lists)\n    cur_list, len_self = self.lists[list_idx], len(self)\n    size_limit = self._cur_size_limit\n    if len(cur_list) > size_limit:\n        half_limit = size_limit / 2\n        while len(cur_list) > half_limit:\n            next_list_idx = list_idx + 1\n            self.lists.insert(next_list_idx, cur_list[-half_limit:])\n            del cur_list[-half_limit:]\n        return True\n    return False"
+    },
+    "candidate": {
+      "A": "def _balance_list(self, list_idx):\n    if list_idx < 0:\n        list_idx += len(self.lists)\n    cur_list, len_self = self.lists[list_idx], len(self)\n    size_limit = self._cur_size_limit\n    if len(cur_list) > size_limit:\n        half_limit = size_limit // 2\n        while len(cur_list) > half_limit:\n            next_list_idx = list_idx + 1\n            self.lists.insert(next_list_idx, cur_list[-half_limit:])\n            del cur_list[-half_limit:]\n        return True\n    return False"
+    }
+  },
+  "F08": {
+    "parent": {
+      "A": "def canonicalize_version(_version):\n    # type: (str) -> Union[Version, str]\n    \"\"\"\n    This is very similar to Version.__str__, but has one subtle difference\n    with the way it handles the release segment.\n    \"\"\"\n\n    try:\n        version = Version(_version)\n    except InvalidVersion:\n        # Legacy versions cannot be normalized\n        return _version\n\n    parts = []\n\n    # Epoch\n    if version.epoch != 0:\n        parts.append(\"{0}!\".format(version.epoch))\n\n    # Release segment\n    # NB: This strips trailing '.0's to normalize\n    parts.append(re.sub(r\"(\\.0)+$\", \"\", \".\".join(str(x) for x in version.release)))\n\n    # Pre-release\n    if version.pre is not None:\n        parts.append(\"\".join(str(x) for x in version.pre))\n\n    # Post-release\n    if version.post is not None:\n        parts.append(\".post{0}\".format(version.post))\n\n    # Development release\n    if version.dev is not None:\n        parts.append(\".dev{0}\".format(version.dev))\n\n    # Local version segment\n    if version.local is not None:\n        parts.append(\"+{0}\".format(version.local))\n\n    return \"\".join(parts)"
+    },
+    "candidate": {
+      "A": "def canonicalize_version(_version):\n    # type: (str) -> Union[Version, str]\n    \"\"\"\n    This is very similar to Version.__str__, but has one subtle difference\n    with the way it handles the release segment.\n    \"\"\"\n\n    try:\n        version = Version(_version) if isinstance(_version, str) else _version\n    except InvalidVersion:\n        # Legacy versions cannot be normalized\n        return _version\n\n    parts = []\n\n    # Epoch\n    if version.epoch != 0:\n        parts.append(\"{0}!\".format(version.epoch))\n\n    # Release segment\n    # NB: This strips trailing '.0's to normalize\n    parts.append(re.sub(r\"(\\.0)+$\", \"\", \".\".join(str(x) for x in version.release)))\n\n    # Pre-release\n    if version.pre is not None:\n        parts.append(\"\".join(str(x) for x in version.pre))\n\n    # Post-release\n    if version.post is not None:\n        parts.append(\".post{0}\".format(version.post))\n\n    # Development release\n    if version.dev is not None:\n        parts.append(\".dev{0}\".format(version.dev))\n\n    # Local version segment\n    if version.local is not None:\n        parts.append(\"+{0}\".format(version.local))\n\n    return \"\".join(parts)"
+    }
+  }
+}

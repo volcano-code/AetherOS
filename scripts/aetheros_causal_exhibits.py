@@ -19,6 +19,7 @@ from scripts import aetheros_causal_followup as follow  # noqa: E402
 async def check(roots, execute=False):
     examples = display.examples()
     same([e["key"] for e in examples], list(display.CASES))
+    examples.extend(display.reviews())
     count = 0
     for e in examples:
         before, after = (e["variants"][k] for k in ("parent", "candidate"))
@@ -30,7 +31,7 @@ async def check(roots, execute=False):
                     "bad path",
                 )
                 count += 1
-    same(count, 40)
+    same(count, 68)
     require(roots or not execute, "provide local histories for execution")
     if roots:
         study = display.study
@@ -58,6 +59,19 @@ async def check(roots, execute=False):
                     )
                     same(result, obs)
                 print(k, name, len(obs), "executed" if execute else "reconstructed", flush=True)
+        for k, item, hit, paths, _ in display.review_records():
+            repo, ticket = study.prior.base.protocol.inputs(roots, item)
+            same(atomic_edit.sources(repo, hit["sites"]), paths["parent"][0])
+            for name, (blocks, obs, _) in paths.items():
+                program = execution_context.bundle(repo, hit, blocks)
+                if execute:
+                    result = execution_context.spectrum(
+                        program, ticket.driver(hit["sites"]["A"]), ticket.inputs
+                    )
+                    same(result, obs)
+                print(
+                    "C", k, name, len(obs), "executed" if execute else "reconstructed", flush=True
+                )
     print(len(examples), "published examples,", count, "public traces checked")
 
 

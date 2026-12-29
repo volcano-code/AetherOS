@@ -431,7 +431,7 @@ const cue={identity:"对象身份比较",exit:"退出",loop:"循环",boundary:"�
 function realPaths(examples,node,field,local=false) {
   const section=node("details","cr-real");
   const controls=node("div","cr-bar cr-inputs");
-  const pick=local?null:field("选择真实缺陷",examples.map(x=>[x.key,"B · "+x.key+" · "+x.title]));
+  const pick=local?null:field("选择真实缺陷",examples.map(x=>[x.key,(x.panel||"B")+" · "+(x.number||x.key)+" · "+x.title]));
   const input=field("公开输入",[]);
   const context=node("p"), provenance=node("p","cr-quiet");
   const choices=node("div","cr-versions");
@@ -457,10 +457,10 @@ function realPaths(examples,node,field,local=false) {
   controls.append(input.wrap);
   section.append(node("summary","",local?"逐步查看执行记录":"真实缺陷复盘 · "+examples.length+" 个案例"),
     node("p","cr-quiet",local?"选择同一输入，对照父版本与取得完整记录的各次执行。临时探测仅用于诊断。":
-      "以下案例来自独立组 B。只展示公开输入，调用环境有所简化。选择代码版本，逐步查看该输入经过的语句。"),
+      "只展示公开输入，调用环境有所简化。B 组包含一次独立通过和三次事后复盘，C 组为揭晓后复盘。可在不同版本间切换并回看语句。"),
     controls,context,provenance,choices,verdict,viewer,guide,bound);
 
-  const titles={parent:"父版本",probe:"临时探测",candidate:"候选补丁"};
+  const titles={parent:"父版本",probe:"临时探测",partial:"模型初稿",candidate:"候选补丁"};
   const format=pair=>pair[0]==="error"?"抛出 "+pair[1]:JSON.stringify(pair[1]);
   let example,active,index,at;
   function move(to) {
@@ -557,7 +557,7 @@ function realPaths(examples,node,field,local=false) {
     };
     provenance.textContent=example.file+" · "+example.symbol+" · 父版 "+example.revision;
     guide.textContent=local?"读取和写入来自静态语法。回看链接按当前输入的执行顺序查找可能的赋值和控制条件。递归、别名和同行多个操作会造成歧义。":example.lesson;
-    bound.textContent=local?"静态拒绝和执行不完整的修改只在决策列表中显示。":(example.original?"独立评测 · 模型首稿":"揭晓后复盘 · 额外规则，未改动原评测成绩")+
+    bound.textContent=local?"静态拒绝和执行不完整的修改只在决策列表中显示。":(example.original?"独立评测 · 模型首稿":"揭晓后复盘 · "+(example.attribution||"额外规则")+"，未改动原评测成绩")+
       " · 候选通过原保留输入 "+example.held+"/"+example.total+" 项。临时探测不计作候选。";
     active="parent";
     input.control.value="0";
