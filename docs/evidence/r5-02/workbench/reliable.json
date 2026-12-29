@@ -1,0 +1,61 @@
+{
+  "summary": {
+    "steps": [
+      {
+        "alternatives": 3,
+        "anchors": [
+          "A:2"
+        ],
+        "error": null,
+        "executed": true,
+        "failed": 0,
+        "format": "fix",
+        "layer": "execution",
+        "normalized": false,
+        "operations": [
+          "replace"
+        ],
+        "regressed": 0,
+        "rejections": [
+          "duplicate_ast"
+        ],
+        "repaired": 2,
+        "result": "public_pass",
+        "round": 1
+      }
+    ],
+    "counts": {
+      "diagnostics": 0,
+      "edits": 1,
+      "model_executions": 1,
+      "rule_executions": 0
+    },
+    "tokens": 363,
+    "elapsed_ms": 33983,
+    "model": "q8",
+    "patch": "--- a/stock.py\n+++ b/stock.py\n@@ -1,2 +1,2 @@\n def add_units(current, extra):\n-    return current - extra\n+    return current + extra\n"
+  },
+  "outcome": {
+    "public": 1,
+    "independent": 2,
+    "replayed": true,
+    "calls": [
+      [
+        "reliable",
+        200
+      ],
+      [
+        "test",
+        200
+      ],
+      [
+        "accept",
+        200
+      ],
+      [
+        "bundle",
+        200
+      ]
+    ]
+  }
+}

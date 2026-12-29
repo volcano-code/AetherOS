@@ -5,6 +5,7 @@ import json
 import unittest
 from uuid import uuid4
 from aetheros.approvals import ApprovalError
+from aetheros.workbench import scoped_jobs
 import test_23_agent as prior
 
 
@@ -120,6 +121,28 @@ class Reliable(unittest.TestCase):
         self.assertEqual(independent["after"]["failed"], 1)
         for name in ("private", "failed_indices", "failures", "nodes"):
             self.assertNotIn(name, json.dumps(independent))
+
+    def test_invalid_planner_evidence_always_produces_a_review_conflict(self):
+        decision = {
+            "request_planner": scoped_jobs.descriptor()["version"],
+            "counts": {"edits": 2},
+            "scope_hints": [False, True],
+        }
+
+        def job(summary):
+            return dict(scoped=True, reliable=True, atomic=True, attempts=[{"summary": summary}])
+
+        scoped_jobs.validate(job({"decision": decision}))
+        invalid = [None, {}, {"decision": None}, {"decision": []}]
+        for flags in (None, [], [True], [False, 1], ["false", "true"]):
+            invalid.append({"decision": dict(decision, scope_hints=flags)})
+        invalid.append({"decision": dict(decision, counts={"edits": True}, scope_hints=[False])})
+        for summary in invalid:
+            with self.subTest(summary=summary):
+                with self.assertRaises(ApprovalError) as exc:
+                    scoped_jobs.validate(job(summary))
+                self.assertEqual(exc.exception.code, "project_candidate_changed")
+                self.assertEqual(exc.exception.status_code, 409)
 
     def test_scoped_prompt_is_opt_in_bound_and_survives_review(self):
         self.attach()

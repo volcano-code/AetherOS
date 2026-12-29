@@ -10,13 +10,31 @@ def descriptor():
 
 
 def validate(job):
-    attempts = job.get("attempts") or []
-    decision = attempts[-1].get("summary", {}).get("decision", {}) if attempts else {}
-    planner = decision.get("request_planner")
-    if job.get("scoped"):
-        if not (job.get("atomic") and job.get("reliable") and planner == scoped_prompt.VERSION):
-            raise ApprovalError("project_candidate_changed", 409)
-    elif planner is not None:
+    # A restored record may be incomplete. Report the same conflict as the
+    # receipt check instead of raising when trying to read a missing summary.
+    try:
+        decision = job["attempts"][-1]["summary"]["decision"]
+        if not isinstance(decision, dict):
+            raise TypeError
+        if not job.get("scoped"):
+            if "request_planner" in decision or "scope_hints" in decision:
+                raise ApprovalError("project_candidate_changed", 409)
+            return
+        edits = decision["counts"]["edits"]
+        flags = decision["scope_hints"]
+        valid = (
+            job["scoped"] is True
+            and job.get("atomic") is True
+            and job.get("reliable") is True
+            and decision.get("request_planner") == scoped_prompt.VERSION
+            and type(edits) is int
+            and isinstance(flags, list)
+            and 0 < len(flags) == edits
+            and all(type(flag) is bool for flag in flags)
+        )
+    except (KeyError, TypeError, IndexError):
+        valid = False
+    if not valid:
         raise ApprovalError("project_candidate_changed", 409)
 
 

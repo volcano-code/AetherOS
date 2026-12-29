@@ -17,7 +17,8 @@ from scripts import aetheros_rule_example, aetheros_edit  # noqa: E402
 SOURCE = Path(__file__).resolve().parents[1] / "docs/evidence/r5-02/workbench"
 
 
-def check(summary, outcome):
+def check(summary, outcome, *, action="reliable"):
+    require(action in ("reliable", "scoped"), "unexpected workbench action")
     steps = summary["steps"]
     counts = summary["counts"]
     same(
@@ -26,11 +27,12 @@ def check(summary, outcome):
             public=1,
             independent=2,
             replayed=True,
-            calls=[[k, 200] for k in ("reliable", "test", "accept", "bundle")],
+            calls=[[k, 200] for k in (action, "test", "accept", "bundle")],
         ),
     )
     require(
-        summary["model"] == "q8" and summary["tokens"] > 0 and summary["elapsed_ms"] > 0,
+        summary["model"] == "q8"
+        and all(type(summary[k]) is int and summary[k] > 0 for k in ("tokens", "elapsed_ms")),
         "missing local usage",
     )
     same(
@@ -45,7 +47,9 @@ def check(summary, outcome):
     require(
         1 <= len(steps) <= 3
         and steps[-1]["result"] == "public_pass"
+        and all(type(step["executed"]) is bool for step in steps)
         and steps[-1]["executed"]
+        and type(steps[-1]["failed"]) is int
         and not steps[-1]["failed"]
         and not any(r["result"] == "public_pass" for r in steps[:-1]),
         "missing or extra proposal",
@@ -82,11 +86,17 @@ def main():
     patch = check(
         *(json.loads((SOURCE / name).read_bytes()) for name in ("summary.json", "result.json"))
     )
+    # Both later UI runs yielded the exact same patch. Replay it just once.
+    for action in ("reliable", "scoped"):
+        evidence = json.loads((SOURCE / (action + ".json")).read_bytes())
+        same(check(evidence["summary"], evidence["outcome"], action=action), patch)
     if args.execute:
         with TemporaryDirectory() as directory:
             replay(Path(directory) / "fixture", patch)
     print(
-        "Synthetic stock task", "replayed" if args.execute else "records checked", "no model calls"
+        "Synthetic stock task (both policies)",
+        "replayed" if args.execute else "records checked",
+        "no model calls",
     )
 
 
