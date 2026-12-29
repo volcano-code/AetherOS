@@ -1,0 +1,973 @@
+{
+  "scope": "blind",
+  "tickets": {
+    "F01": {
+      "repo": "more-itertools",
+      "parent": "c3bad73b8338ef3a16fc80f87499c81e5a67973f",
+      "issue": "An expiring large float erases the contribution of the newest observation in the moving average. For each full sliding window, remove the outgoing sample before adding the incoming one. Also keep partial windows and integer inputs accurate.",
+      "adapter": "global deque\nfrom collections import deque\nreturn list(ENTRY(iter(x[0]), x[1]))",
+      "inputs": [
+        [
+          [
+            1e+16,
+            1.0
+          ],
+          1
+        ],
+        [
+          [
+            -1e+16,
+            -1.0
+          ],
+          1
+        ],
+        [
+          [
+            1e+16,
+            0.0,
+            1.0
+          ],
+          2
+        ],
+        [
+          [
+            3,
+            7,
+            9
+          ],
+          2
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            1e+16,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            -1e+16,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            1e+16,
+            5000000000000000.0,
+            0.0
+          ]
+        ],
+        [
+          "value",
+          [
+            3.0,
+            5.0,
+            8.0
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            1e+16,
+            1.0
+          ]
+        ],
+        [
+          "value",
+          [
+            -1e+16,
+            -1.0
+          ]
+        ],
+        [
+          "value",
+          [
+            1e+16,
+            5000000000000000.0,
+            0.5
+          ]
+        ],
+        [
+          "value",
+          [
+            3.0,
+            5.0,
+            8.0
+          ]
+        ]
+      ]
+    },
+    "F02": {
+      "repo": "packaging",
+      "parent": "b509bef6a4573595b23a97ecbfe569000918157f",
+      "issue": "Invalid versions embedded in wheel filenames leak a version-specific exception. Treat an invalid version as InvalidWheelFilename, also when the wheel contains a build tag. Keep parsing valid wheels and rejecting invalid names and extensions.",
+      "adapter": "global Version, InvalidVersion, InvalidWheelFilename, canonicalize_name, parse_tag, cast, BuildTag, _build_tag_regex\nfrom typing import cast\nclass InvalidWheelFilename(ValueError):pass\nclass InvalidVersion(ValueError):pass\ndef Version(v):\n    if not re.fullmatch(\"[0-9]+(?:[.][0-9]+)*(?:[+][a-z]+)?\",v):raise InvalidVersion(v)\n    return v\ncanonicalize_name=lambda s:s.lower().replace(\"_\",\"-\")\nparse_tag=lambda s:[s]\nBuildTag=tuple\n_build_tag_regex=re.compile(\"([0-9]+)(.*)\")\nname,version,build,tags=ENTRY(x[0])\nreturn [name,str(version),build,sorted(str(tag) for tag in tags)]",
+      "inputs": [
+        [
+          "pkg-nope-py3-none-any.whl"
+        ],
+        [
+          "pack-1..2-cp311-abi3-linux.whl"
+        ],
+        [
+          "test-1!-py2-none-any.whl"
+        ],
+        [
+          "foo_bar-2.0-py3-none-any.whl"
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "InvalidVersion"
+        ],
+        [
+          "error",
+          "InvalidVersion"
+        ],
+        [
+          "error",
+          "InvalidVersion"
+        ],
+        [
+          "value",
+          [
+            "foo-bar",
+            "2.0",
+            [],
+            [
+              "py3-none-any"
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "error",
+          "InvalidWheelFilename"
+        ],
+        [
+          "error",
+          "InvalidWheelFilename"
+        ],
+        [
+          "error",
+          "InvalidWheelFilename"
+        ],
+        [
+          "value",
+          [
+            "foo-bar",
+            "2.0",
+            [],
+            [
+              "py3-none-any"
+            ]
+          ]
+        ]
+      ]
+    },
+    "F03": {
+      "repo": "click",
+      "parent": "80086c4b393f2e5532c9ad35b79fee653aa47730",
+      "issue": "Notebook output detection does not recognize IPython kernel streams on Windows, so styling is lost. Inspect the original stream behind the usual stream wrappers on both Windows and Unix. Do not classify ordinary console streams as kernel output.",
+      "adapter": "global WIN,_FixupStream,_NonClosingTextIOWrapper\nWIN=x[0]\nclass _FixupStream:\n    def __init__(self,stream):self._stream=stream\nclass _NonClosingTextIOWrapper:\n    def __init__(self,stream):self._stream=stream\ns=type(\"SampleOutput\",(),{\"__module__\":x[1]})()\nfor n in range(x[2]):\n    s=(_FixupStream if n%2==0 else _NonClosingTextIOWrapper)(s)\nreturn ENTRY(s)",
+      "inputs": [
+        [
+          true,
+          "ipykernel.iostream",
+          0
+        ],
+        [
+          true,
+          "ipykernel.iostream",
+          1
+        ],
+        [
+          true,
+          "ipykernel.displayhook",
+          2
+        ],
+        [
+          false,
+          "io",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          false
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          true
+        ],
+        [
+          "value",
+          false
+        ]
+      ]
+    },
+    "F04": {
+      "repo": "boltons",
+      "parent": "b7a534db3d7f92a425693e24c9d2975fec652b56",
+      "issue": "Computing a quantile on an empty statistics sample raises an indexing error. For any valid probability return the configured default if the sample is empty. Keep interpolation of populated samples and the error for probabilities outside the unit interval.",
+      "adapter": "from math import floor,ceil\ndata=x[0]\ndef quantile(data,q):\n    index=q*(len(data)-1)\n    low,high=int(floor(index)),int(ceil(index))\n    if low==high:return data[low]\n    return data[low]*(high-index)+data[high]*(index-low)\ns=N(data=data,default=x[2],_get_sorted_data=lambda:sorted(data),_get_quantile=quantile)\nreturn ENTRY(s,x[1])",
+      "inputs": [
+        [
+          [],
+          0.5,
+          7
+        ],
+        [
+          [],
+          0,
+          "missing"
+        ],
+        [
+          [],
+          1,
+          9
+        ],
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          0.5,
+          55
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "error",
+          "IndexError"
+        ],
+        [
+          "value",
+          2
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          7
+        ],
+        [
+          "value",
+          "missing"
+        ],
+        [
+          "value",
+          9
+        ],
+        [
+          "value",
+          2
+        ]
+      ]
+    },
+    "F05": {
+      "repo": "python-dotenv",
+      "parent": "17dba65244c1d4d10f591fe37c924bd2c6fd1cfc",
+      "issue": "Loading parsed values ignores the override setting of the dotenv object. When override is enabled replace earlier entries. Otherwise preserve them. In either mode add missing entries, ignore entries without a value and leave other entries untouched.",
+      "adapter": "global os, to_env\nstore=dict(x[1])\nos=N(environ=store)\nto_env=lambda v:v\nobj=N(override=x[0],dict=lambda:dict(x[2]))\nreturn [ENTRY(obj),sorted(store.items())]",
+      "inputs": [
+        [
+          true,
+          {
+            "A": "old"
+          },
+          {
+            "A": "new"
+          }
+        ],
+        [
+          true,
+          {
+            "B": "old",
+            "A": "z"
+          },
+          {
+            "A": "",
+            "B": "y"
+          }
+        ],
+        [
+          true,
+          {
+            "C": ""
+          },
+          {
+            "C": "yes",
+            "D": null
+          }
+        ],
+        [
+          false,
+          {
+            "A": "keep"
+          },
+          {
+            "A": "new",
+            "X": "1"
+          }
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "A",
+                "old"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "A",
+                "z"
+              ],
+              [
+                "B",
+                "old"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "C",
+                ""
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "A",
+                "keep"
+              ],
+              [
+                "X",
+                "1"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "A",
+                "new"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "A",
+                ""
+              ],
+              [
+                "B",
+                "y"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "C",
+                "yes"
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            true,
+            [
+              [
+                "A",
+                "keep"
+              ],
+              [
+                "X",
+                "1"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "F06": {
+      "repo": "packaging",
+      "parent": "b51fc198071f5ee5ea84a84ed8efc7b7d46c0edd",
+      "issue": "Support for Python wheels on WebAssembly reads the wrong configuration value. Use the PyEmscripten platform version to produce the specific wasm32 tag, followed by the generic platform tags. No nonempty version means no specific tag.",
+      "adapter": "global sysconfig, _generic_platforms\nsysconfig=N(get_config_var=x[0].get)\n_generic_platforms=lambda:iter([x[1]])\nreturn list(ENTRY())",
+      "inputs": [
+        [
+          {
+            "PYEMSCRIPTEN_PLATFORM_VERSION": "2025.0"
+          },
+          "generic"
+        ],
+        [
+          {
+            "PYEMSCRIPTEN_PLATFORM_VERSION": "3",
+            "PYEMSCRIPTEN_ABI_VERSION": "1"
+          },
+          "wasm"
+        ],
+        [
+          {
+            "PYEMSCRIPTEN_ABI_VERSION": "2"
+          },
+          "any"
+        ],
+        [
+          {},
+          "generic"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "generic"
+          ]
+        ],
+        [
+          "value",
+          [
+            "pyemscripten_1_wasm32",
+            "wasm"
+          ]
+        ],
+        [
+          "value",
+          [
+            "pyemscripten_2_wasm32",
+            "any"
+          ]
+        ],
+        [
+          "value",
+          [
+            "generic"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "pyemscripten_2025.0_wasm32",
+            "generic"
+          ]
+        ],
+        [
+          "value",
+          [
+            "pyemscripten_3_wasm32",
+            "wasm"
+          ]
+        ],
+        [
+          "value",
+          [
+            "any"
+          ]
+        ],
+        [
+          "value",
+          [
+            "generic"
+          ]
+        ]
+      ]
+    },
+    "F07": {
+      "repo": "click",
+      "parent": "1472e3d697215039f499cb0b51d8bea6a9aa3144",
+      "issue": "A path option configured to produce pathlib.Path can yield bytes instead of the requested type. Honor the path factory. Use filesystem conversions for string and bytes targets. Return an already suitable value or an unconstrained path unchanged.",
+      "adapter": "global get_filesystem_encoding\nfrom pathlib import Path\nget_filesystem_encoding=lambda:\"utf-8\"\ntypes={\"text\":str,\"bytes\":bytes,\"path\":Path,\"any\":None}\nconstruct={\"text\":str,\"bytes\":os.fsencode,\"path\":Path}\nv=construct[x[1]](x[2])\nresult=ENTRY(N(type=types[x[0]]),v)\nkind=\"path\" if isinstance(result,Path) else \"bytes\" if isinstance(result,bytes) else \"text\"\nreturn [kind,os.fsdecode(result)]",
+      "inputs": [
+        [
+          "path",
+          "text",
+          "tmp/a"
+        ],
+        [
+          "path",
+          "text",
+          "."
+        ],
+        [
+          "path",
+          "text",
+          "中文/file"
+        ],
+        [
+          "text",
+          "text",
+          "sample"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          [
+            "bytes",
+            "tmp/a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "bytes",
+            "."
+          ]
+        ],
+        [
+          "value",
+          [
+            "bytes",
+            "中文/file"
+          ]
+        ],
+        [
+          "value",
+          [
+            "text",
+            "sample"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "path",
+            "tmp/a"
+          ]
+        ],
+        [
+          "value",
+          [
+            "path",
+            "."
+          ]
+        ],
+        [
+          "value",
+          [
+            "path",
+            "中文/file"
+          ]
+        ],
+        [
+          "value",
+          [
+            "text",
+            "sample"
+          ]
+        ]
+      ]
+    },
+    "F08": {
+      "repo": "more-itertools",
+      "parent": "741609d36b45b940ec680bfbf5503e0863008293",
+      "issue": "Derangement generation fails for unhashable input elements such as lists and mappings. Support equality-based grouping when by-index mode is enabled. Keep duplicate handling and the requested permutation length. Ordinary sequences should continue to work.",
+      "adapter": "global compress,permutations,repeat,operator,unique_everseen\nfrom itertools import compress,permutations,repeat\nimport operator\ndef unique_everseen(items):\n    seen=[]\n    for y in items:\n        if y not in seen:\n            seen.append(y)\n            yield y\nreturn list(ENTRY(x[0],r=x[1],by_index=x[2]))",
+      "inputs": [
+        [
+          [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          null,
+          true
+        ],
+        [
+          [
+            {
+              "x": 1
+            },
+            {
+              "x": 2
+            }
+          ],
+          null,
+          true
+        ],
+        [
+          [
+            [
+              1
+            ],
+            [
+              3
+            ],
+            [
+              9
+            ]
+          ],
+          2,
+          true
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          null,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "error",
+          "TypeError"
+        ],
+        [
+          "value",
+          [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            [
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                3
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              {
+                "x": 2
+              },
+              {
+                "x": 1
+              }
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              [
+                3
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                3
+              ],
+              [
+                9
+              ]
+            ],
+            [
+              [
+                9
+              ],
+              [
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ]
+      ]
+    },
+    "F09": {
+      "repo": "packaging",
+      "parent": "edb18dd900f78c8c97bd0d792ef8e98088b6d20e",
+      "issue": "A pre-release marker with no numeral is lost by the parser. Use an implicit zero for a present alpha, beta or release candidate marker. Preserve numeric strings, treat rc and c as equivalent, and leave a missing marker unset.",
+      "adapter": "return ENTRY(*x)",
+      "inputs": [
+        [
+          "a",
+          null
+        ],
+        [
+          "b",
+          null
+        ],
+        [
+          "c",
+          null
+        ],
+        [
+          "rc",
+          "2"
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          null
+        ],
+        [
+          "value",
+          [
+            "c",
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "a",
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            "b",
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            "c",
+            0
+          ]
+        ],
+        [
+          "value",
+          [
+            "c",
+            2
+          ]
+        ]
+      ]
+    },
+    "F10": {
+      "repo": "click",
+      "parent": "537e7b386a1e3452f0828674238f71e38ba80a5c",
+      "issue": "When reporting a missing required command parameter with no extra message, the rendered text ends in a literal None. Omit the spurious suffix. Keep the parameter type, aliases, punctuation, and any explicit or type-specific message.",
+      "adapter": "opts,kind,msg,extra=x\nparam=N(opts=opts,human_readable_name=\"name\",param_type_name=\"option\",type=N(get_missing_message=lambda p:extra))\nreturn ENTRY(N(param=param,param_hint=None,param_type=kind,message=msg))",
+      "inputs": [
+        [
+          [
+            "--size"
+          ],
+          null,
+          null,
+          null
+        ],
+        [
+          [
+            "-p",
+            "--path"
+          ],
+          "option",
+          null,
+          null
+        ],
+        [
+          [],
+          "argument",
+          null,
+          null
+        ],
+        [
+          [
+            "-f"
+          ],
+          null,
+          "Required",
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "value",
+          "Missing option \"--size\".None"
+        ],
+        [
+          "value",
+          "Missing option \"-p\" / \"--path\".None"
+        ],
+        [
+          "value",
+          "Missing argument \"name\".None"
+        ],
+        [
+          "value",
+          "Missing option \"-f\".  Required"
+        ]
+      ],
+      "expected": [
+        [
+          "value",
+          "Missing option \"--size\"."
+        ],
+        [
+          "value",
+          "Missing option \"-p\" / \"--path\"."
+        ],
+        [
+          "value",
+          "Missing argument \"name\"."
+        ],
+        [
+          "value",
+          "Missing option \"-f\".  Required"
+        ]
+      ]
+    }
+  },
+  "commitment": "c6678caf390e8a089fb13b3f0b9a6de72d38b5b90f83df870beebea0b148c0e5"
+}
