@@ -10,6 +10,7 @@ from . import (
     auto_jobs,
     causal_agent,
     causal_edit,
+    causal_retry,
     delivery_agent,
     execution_context,
     grounded_revision,
@@ -31,8 +32,33 @@ def descriptor():
     )
 
 
+def retry_descriptor():
+    return dict(
+        descriptor(),
+        version=causal_retry.VERSION,
+        diagnostics=causal_retry.REVISITS,
+        edits=causal_retry.EDITS,
+        executions=causal_retry.EDITS,
+        alternatives=causal_retry.OPTIONS,
+    )
+
+
 def _binding(job, a, modules):
     decision = a["summary"]["decision"]
+    retry = job.get("retry") is True
+    version = causal_retry.VERSION if retry else causal_agent.VERSION
+    if retry:
+        choice = a["summary"]["steps"][-1]["format"] == "option"
+        require(
+            decision["method"] == ("selected" if choice else "written")
+            and decision["origin"] == ("grammar" if choice else "model"),
+            "changed action source",
+        )
+    else:
+        require(
+            "retry" not in job and decision["origin"] == "model" and "method" not in decision,
+            "changed planner",
+        )
     require(
         job.get("causal") is True
         and job.get("atomic") is True
@@ -40,15 +66,14 @@ def _binding(job, a, modules):
         and job.get("delivery") is True
         and not job.get("scoped")
         and job["sites"]["A"] == job["citation"]
-        and decision["policy"] == causal_agent.VERSION
-        and decision["origin"] == "model"
+        and decision["policy"] == version
         and decision["patch"] == fingerprint(a["diff"])
         and a["receipt"] == delivery_agent._receipt(a),
         "changed diagnostic proposal",
     )
     return fingerprint(
         [
-            causal_agent.VERSION,
+            version,
             atomic_edit.VERSION,
             job["repo"],
             job["revision"],
@@ -99,6 +124,8 @@ def candidate(repo, job):
 
 def _step(index, row):
     """Only allowlisted categories, line labels and counts, never prompts or raw test data."""
+    route = row.get("route")
+    turns = [x for x in (route and route["turn"], row["turn"]) if x]
     step = dict(
         round=index,
         stage=row["stage"],
@@ -107,8 +134,8 @@ def _step(index, row):
         result=row["status"],
         layer=row["layer"],
         anchors=[],
-        tokens=row["turn"]["usage"]["total_tokens"],
-        elapsed_ms=row["turn"]["elapsed_ms"],
+        tokens=sum(t["usage"]["total_tokens"] for t in turns),
+        elapsed_ms=sum(t["elapsed_ms"] for t in turns),
     )
     if row["stage"] in causal_agent.PLANNING:
         plan = row["plan"]
@@ -145,6 +172,20 @@ def _step(index, row):
             or any(c.get("repairs") for c in candidates if c["role"] == row["selected"])
         ),
     )
+    if route:
+        step["route"] = dict(
+            offered=len(route["offered"]),
+            choice=route["pick"],
+            prediction=route["prediction"],
+            outcome=route.get("outcome"),
+            error=route["error"],
+        )
+    if row.get("origin") == "selected":
+        info = row["evidence"]
+        step.update(
+            intervention=row["kind"],
+            reached=dict(failed=len(info["failed"]), stable=len(info["stable"]), tool=row["tool"]),
+        )
     step["relationship"] = row.get("relationship")
     if row["executed"]:
         for name in ("failed", "repaired", "regressed"):
@@ -158,7 +199,11 @@ async def _solve(job, repo, vectors, ask, effect):
     search = live_resolution.Search(vectors, effect)
     point = search.locate(repo, ticket, search, search.trace)
     counts = dict(diagnostics=0, edits=0, model_executions=0, rule_executions=0)
-    decision = dict(policy=causal_agent.VERSION, status="invalid", counts=counts)
+    retry = job.get("retry") is True
+    strategy = causal_retry if retry else causal_agent
+    decision = dict(policy=strategy.VERSION, status="invalid", counts=counts)
+    if retry:
+        counts["written"] = 0
     summary = dict(
         probes=len(point["probes"]),
         resolution=resolution.summary(point),
@@ -205,12 +250,17 @@ async def _solve(job, repo, vectors, ask, effect):
         a["events"].append(dict(stage=stage, **{k: v for k, v in turn.items() if k != "response"}))
         a["tokens"] += turn["usage"]["total_tokens"]
         a["elapsed_ms"] += turn["elapsed_ms"]
-        counts["diagnostics" if stage in causal_agent.PLANNING else "edits"] += 1
+        if stage in causal_agent.PLANNING:
+            counts["diagnostics"] += 1
+        else:
+            counts["edits"] += 1
+            if retry:
+                counts["written"] += 1
         summary["turns"] += 1
         return answer, error, turn
 
     try:
-        rows, proposal = await causal_agent.solve(
+        rows, proposal = await strategy.solve(
             repo,
             grounded_revision.ground(ticket, hit),
             hit,
@@ -223,13 +273,21 @@ async def _solve(job, repo, vectors, ask, effect):
         return stop(exc.code)
     for index, row in enumerate(rows, 1):
         summary["steps"].append(_step(index, row))
-        counts["model_executions"] += int(row["executed"])
+        if row.get("origin") == "selected":
+            counts["edits"] += 1
+            counts["rule_executions"] += int(row["executed"])
+        else:
+            counts["model_executions"] += int(row["executed"])
         if row["error"]:
             summary["errors"].append(row["error"])
     if not proposal:
         return stop(rows[-1]["error"] if rows else "no_reached_statement")
     summary["steps"][-1]["operations"] = [e["op"] for e in proposal["edits"]]
     decision.update(status="pending", origin="model", patch=fingerprint(proposal["diff"]))
+    if retry:
+        decision["method"] = rows[-1]["origin"]
+        if decision["method"] == "selected":
+            decision["origin"] = "grammar"
     summary.update(status="pending")
     a.update(edits=proposal["edits"], diff=proposal["diff"], code=proposal["code"])
     a["receipt"] = delivery_agent._receipt(a)

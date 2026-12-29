@@ -79,6 +79,98 @@ class Workbench(unittest.TestCase):
         self.assertEqual(requests, [])
         self.assertEqual(self.send()["causal_policy"]["diagnostics"], 2)
 
+    def test_require_public_examples_for_retry_and_preserve_selection_attribution(self):
+        body = dict(self.body(), action="causal_retry")
+        self.attach()
+        self.assertEqual(self.send()["retry_policy"]["version"], "R5-03.2")
+        with base.prior.offline(
+            [edit("return current * extra"), dict(pick="M1", prediction="all")]
+        ) as prompts:
+            self.send(dict(body, examples="[]"), status=400)
+            self.send(body)
+            approval = self.wait("review")
+        self.assertEqual([p["stage"] for p in prompts], ["edit", "reconsider"])
+        self.assertNotIn("private", json.dumps(prompts))
+        self.restart()
+        item = self.send()["jobs"][0]
+        self.assertTrue(item["retry"])
+        attempt = item["attempts"][-1]
+        self.assertEqual(attempt["tokens"], 2 * 47)
+        summary = attempt["summary"]
+        self.assertEqual(summary["turns"], 2)
+        self.assertEqual(summary["decision"]["method"], "selected")
+        self.assertEqual(summary["decision"]["origin"], "grammar")
+        self.assertEqual(
+            summary["decision"]["counts"],
+            dict(edits=2, written=1, diagnostics=1, model_executions=1, rule_executions=1),
+        )
+        step = summary["steps"][-1]
+        self.assertEqual(step["intervention"], "arithmetic")
+        self.assertEqual(
+            step["route"], dict(offered=1, choice="M1", prediction="all", outcome="all", error=None)
+        )
+        self.assertEqual(step["tokens"], 47)
+        for private in ("counterexample", "response", "public_examples", "current * extra"):
+            self.assertNotIn(private, json.dumps(item))
+        job = self.service.history()[0][body["id"]]
+        self.assertTrue(self.service._candidate(job))
+        for change in [
+            lambda j: j.pop("retry"),
+            lambda j: j["attempts"][0]["summary"]["decision"].update(method="written"),
+            lambda j: j["attempts"][0]["summary"]["steps"][-1]["route"].update(choice="write"),
+        ]:
+            copy = deepcopy(job)
+            change(copy)
+            with self.assertRaises(ApprovalError):
+                self.service._candidate(copy)
+        self.send(dict(approval, action="accept"), status=409)
+        self.operate(approval, "test", "passed")
+        self.operate(approval, "accept", "verified")
+        package = self.send(dict(approval, action="bundle"))["package"]
+        self.assertEqual(package["proposal"]["policy"], "R5-03.2")
+        self.assertEqual(package["proposal"]["origin"], "grammar")
+        self.assertEqual(package["proposal"]["selected_by"], "q8")
+        self.assertNotIn(body["examples"], str(package))
+
+    def test_declining_options_tracks_two_requests_on_one_edit(self):
+        body = dict(self.body(), action="causal_retry")
+        self.attach()
+        with base.prior.offline(
+            [
+                edit("return current * extra"),
+                dict(pick="write", prediction="partial"),
+                edit("return current + extra"),
+            ]
+        ):
+            self.send(body)
+            self.wait("review")
+        summary = self.send()["jobs"][0]["attempts"][-1]["summary"]
+        self.assertEqual(summary["decision"]["method"], "written")
+        self.assertEqual(summary["decision"]["counts"]["edits"], 2)
+        self.assertEqual(summary["decision"]["counts"]["written"], 2)
+        self.assertEqual(summary["turns"], 3)
+        self.assertEqual(summary["steps"][-1]["tokens"], 2 * 47)
+        self.assertEqual(summary["steps"][-1]["route"]["choice"], "write")
+
+    def test_approved_project_retry_does_not_downgrade_or_leak_private_results(self):
+        self.attach()
+        body = dict(self.body(), action="causal_retry")
+        first = edit("return current + extra if extra > 0 else current")
+        with base.prior.offline([first]):
+            self.send(body)
+            old = self.wait("review")
+        self.operate(old, "test", "failed", [0])
+        self.restart()
+        with base.prior.offline([first, dict(pick="M1", prediction="all")]) as prompts:
+            self.send(dict(old, action="revise", proposal=uuid4().hex))
+            new = self.wait("review")
+        self.assertTrue(self.send()["jobs"][0]["retry"])
+        self.assertIn("duplicate_ast", prompts[-1]["context"])
+        self.assertNotIn("private", json.dumps(prompts))
+        self.operate(new, "test", "passed")
+        self.operate(new, "accept", "verified")
+        self.assertEqual(self.send(dict(new, action="bundle"))["package"]["proposal"]["round"], 2)
+
     def test_persisted_proposal_and_bound_evidence(self):
         self.attach()
         body = self.body()

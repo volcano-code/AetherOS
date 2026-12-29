@@ -158,6 +158,7 @@ class LocalJobs:
                         reliable_policy=atomic_jobs.reliable_descriptor(),
                         scoped_policy=scoped_jobs.descriptor(),
                         causal_policy=causal_jobs.descriptor(),
+                        retry_policy=causal_jobs.retry_descriptor(),
                         statement_policy=linked_jobs.grounded_revision.descriptor(),
                         expression_policy=linked_jobs.expression_agent.descriptor(),
                         compact_policy=linked_jobs.compact_agent.descriptor(),
@@ -215,20 +216,22 @@ class LocalJobs:
                     return delivery_bundle.export(self._contract(job), job, self._candidate(job))
                 except (KeyError, TypeError, ValueError, AttributeError) as exc:
                     raise ApprovalError("stale_project_review", 409) from exc
-            if action in ("deliver", "propose", "compose", "reliable", "scoped", "causal"):
+            if action in ("deliver", "propose", "compose", "reliable", "scoped", "causal", "causal_retry"):
                 extra = {"propose": ("choice", "edits"), "reliable": ("examples",), "scoped": ("examples",),
-                         "causal": ("examples",)}.get(action, ())
+                         "causal": ("examples",), "causal_retry": ("examples",)}.get(action, ())
                 fields(body, "action", "id", "repo", "issue", "model", *extra)
                 repo, issue = self._input(body)
                 job = delivery_agent.reserve(repo, issue, body, self.auto_models, self.contracts, jobs)
-                if action in ("compose", "reliable", "scoped", "causal"):
+                if action in ("compose", "reliable", "scoped", "causal", "causal_retry"):
                     job["atomic"] = True
-                if action in ("reliable", "scoped", "causal"):
+                if action in ("reliable", "scoped", "causal", "causal_retry"):
                     ticket = auto_jobs.ticket(issue, body["examples"])
-                    if action == "causal":
+                    if action in ("causal", "causal_retry"):
                         if not ticket.inputs:
                             raise ApprovalError("invalid_examples", 400)
                         job["causal"] = True
+                        if action == "causal_retry":
+                            job["retry"] = True
                     job.update(reliable=True, public_examples=body["examples"])
                     if action == "scoped":
                         job["scoped"] = True

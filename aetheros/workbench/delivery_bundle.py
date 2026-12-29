@@ -60,6 +60,8 @@ def export(contract, job, modules):
         tokens=last["tokens"],
         elapsed_ms=last["elapsed_ms"],
     )
+    if decision.get("method") == "selected" and origin == "grammar":
+        proposal["selected_by"] = job["model"]
     item = dict(
         version=VERSION,
         contract=contract.record,

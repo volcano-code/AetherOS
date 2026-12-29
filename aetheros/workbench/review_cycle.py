@@ -136,6 +136,8 @@ def revise(registry, jobs, body, candidate, models, contract=None):
                 child["reliable"] = True
                 if job.get("causal"):
                     child["causal"] = True
+                    if job.get("retry"):
+                        child["retry"] = True
                 if job.get("scoped"):
                     child["scoped"] = True
     if "contract" in job:
