@@ -41,15 +41,37 @@ def located(task, point):
 
 def count_arm(entry, arm, public, calls):
     turns = entry["attempts"]
-    stats = dict(requests=len(turns), executions=0, public=0, independent=0, tokens=0, model_ms=0)
+    stats = dict(
+        requests=len(turns),
+        executions=0,
+        public=0,
+        independent=0,
+        tokens=0,
+        model_ms=0,
+        prompt_tokens=0,
+        completion_tokens=0,
+        complete_rejections=0,
+        unconfirmed=0,
+        contacted=int(bool(turns)),
+        first_executions=0,
+        first_pass=0,
+    )
     for i, row in enumerate(turns):
         receipt = row["turn"]
         check(sha({k: v for k, v in receipt.items() if k != "sha256"}) == receipt["sha256"], "turn")
-        stats["tokens"] += receipt["usage"]["total_tokens"]
+        usage = receipt["usage"]
+        for key in ("prompt_tokens", "completion_tokens"):
+            check(type(usage[key]) is int and usage[key] >= 0, "token count")
+            stats[key] += usage[key]
+        total = usage["prompt_tokens"] + usage["completion_tokens"]
+        check(type(usage["total_tokens"]) is int and total == usage["total_tokens"], "token sum")
+        check(type(receipt["elapsed_ms"]) is int and receipt["elapsed_ms"] >= 0, "latency")
+        stats["tokens"] += total
         stats["model_ms"] += receipt["elapsed_ms"]
         # A refused proposal has no patch. Consume real execution records in order.
         if not row.get("patch"):
-            check(row["status"] == "rejected" and not row["executed"], "unaccounted edit")
+            check(row["status"] == "rejected" and row["executed"] is False, "unaccounted edit")
+            stats["complete_rejections"] += 1
             continue
         call = next(calls, None)
         check(call is not None, "missing execution trace")
@@ -69,11 +91,39 @@ def count_arm(entry, arm, public, calls):
             check(sha(obs) == sha(row["observed"]), "different execution")
             stats["executions"] += 1
             stats["public"] = int(sha([v["value"] for v in obs]) == sha(public))
+            check(
+                row["status"] == ("public_pass" if stats["public"] else "failed"), "public verdict"
+            )
+            if not i:
+                stats["first_executions"] = 1
+                stats["first_pass"] = stats["public"]
+        else:
+            check(row["status"] == "inconclusive", "unconfirmed trace")
+            stats["unconfirmed"] += 1
         if not complete or stats["public"]:
             check(i + 1 == len(turns), "extra attempt")
     stats["coverage"] = int(stats["executions"] > 0)
+    stats["executed_after_rejection"] = stats["coverage"] - stats["first_executions"]
+    stats["corrected_after_execution"] = int(stats["public"] and stats["executions"] > 1)
     check(bool(entry["program"]) == bool(stats["public"]), arm + " submission")
     return stats
+
+
+def count_changes(totals, rows, ticket):
+    """Count executions changing observable behaviour, distinct from edited text."""
+    before = list(map(sha, ticket["actual"]))
+    expected = list(map(sha, ticket["expected"]))
+    prior = [a == b for a, b in zip(before, expected, strict=True)]
+    for row in rows:
+        if not row["executed"]:
+            continue
+        now = [sha(o["value"]) for o in row["observed"]]
+        after = [a == b for a, b in zip(now, expected, strict=True)]
+        totals["same_output"] += int(before == now)
+        totals["net_improvement"] += int(sum(after) > sum(prior))
+        pairs = set(zip(prior, after, strict=True))
+        totals["improved"] += int((False, True) in pairs)
+        totals["new_regression"] += int((True, False) in pairs)
 
 
 def controls_ok(control):
@@ -119,7 +169,8 @@ def recount(folder, report=None, *, extension=False):
 
     prefix = "extension/" if extension else "blind/"
     arms = EXTENSION if extension else ARMS
-    policy = read("extension/policy" if extension else "policy")
+    settings = read("policy")
+    policy = read("extension/policy") if extension else settings
     plan, public, batch, answer = (
         read(prefix + name) for name in ("plan", "public", "frozen", "controls")
     )
@@ -146,6 +197,10 @@ def recount(folder, report=None, *, extension=False):
     seen = {}
     records = []
     receipts = set()
+    effects = {
+        arm: dict(same_output=0, improved=0, new_regression=0, net_improvement=0) for arm in arms
+    }
+    check(set(report["totals"]) == set(arms) and list(report["tasks"]) == keys, "report population")
     for i, key in enumerate(keys):
         row = batch["records"][key]
         ticket = public["tickets"][key]
@@ -193,8 +248,17 @@ def recount(folder, report=None, *, extension=False):
         for arm, entry in row["arms"].items():
             n = len(entry["attempts"])
             check(1 <= n <= 3 if point["choice"] is not None else n == 0, "attempts")
-            for attempt in entry["attempts"]:
-                receipt = attempt["turn"]["sha256"]
+            for i_turn, attempt in enumerate(entry["attempts"]):
+                turn = attempt["turn"]
+                check(attempt["stage"] == ("correct" if i_turn else "edit"), "round order")
+                check(
+                    turn["model"] == settings["model"]["pin"]
+                    and turn["version"] == settings["runtime"]
+                    and turn["usage"]["completion_tokens"] <= settings["options"]["num_predict"]
+                    and turn["usage"]["total_tokens"] <= settings["options"]["num_ctx"],
+                    "model or budget",
+                )
+                receipt = turn["sha256"]
                 check(receipt not in receipts, "duplicate receipt")
                 receipts.add(receipt)
             stats = count_arm(entry, arm, ticket["expected"], calls)
@@ -204,26 +268,46 @@ def recount(folder, report=None, *, extension=False):
                 expected = control["after"][4:]
                 check(len(got) == len(expected), "incomplete held inputs")
                 stats["independent"] = int(sha(got) == sha(expected))
-            result = grade["arms"][arm]
-            check(
-                stats["executions"] == result["executions"]
-                and n == result["requests"]
-                and bool(stats["public"]) is result["public"]
-                and bool(stats["independent"]) == (result["status"] == "passed"),
-                "per-task result",
+            turns = entry["attempts"]
+            count_changes(effects[arm], turns, ticket)
+            if not n:
+                status = "no_location"
+            elif not item["located"]:
+                status = "wrong_location"
+            elif stats["public"]:
+                status = "passed" if stats["independent"] else "hidden_failed"
+            else:
+                status = turns[-1]["status"]
+            result = dict(
+                status=status,
+                requests=n,
+                executions=stats["executions"],
+                public=bool(stats["public"]),
+                errors=[t["error"] for t in turns],
             )
+            if not extension:
+                result["selected"] = [t.get("selected") for t in turns]
+            check(sha(result) == sha(grade["arms"][arm]), "per-task result")
             item[arm] = stats
         check(next(calls, None) is None, "unused trace")
         records.append(item)
     check(sha(seen) == sha(report["observations"]), "observations")
-    check(compare_pairs(keys, records, arms, extension) == report["paired"], "paired outcomes")
-    check(sum(r["located"] for r in records) == report["correct_locations"], "locations")
+    check(
+        sha(compare_pairs(keys, records, arms, extension)) == sha(report["paired"]),
+        "paired outcomes",
+    )
+    check(sha(sum(r["located"] for r in records)) == sha(report["correct_locations"]), "locations")
     if extension:
-        check(report["adapted_requests"] == adapted, "planner count")
+        check(sha(report["adapted_requests"]) == sha(adapted), "planner count")
     for arm in arms:
-        for field in records[0][arm]:
-            value = sum(r[arm][field] for r in records)
-            check(value == report["totals"][arm][field], arm + " " + field)
+        totals = report["totals"][arm]
+        derived = {field: sum(r[arm][field] for r in records) for field in records[0][arm]}
+        calls = derived["requests"]
+        rate = round(derived["executions"] / calls, 6) if calls else None
+        derived.update(execution_rate=rate, tasks=n_tasks, paid_calls=0)
+        for field, value in derived.items():
+            check(sha(value) == sha(totals[field]), arm + " " + field)
+        check(sha(effects[arm]) == sha(totals["public_effects"]), arm + " public effects")
     return records
 
 
@@ -246,6 +330,7 @@ def show(folder, extension=False):
             version,
             rate(items, name),
             f"公开 {public}/{len(items)}  独立 {independent}/{len(items)}",
+            f"执行后纠正到公开通过 {sum(r[name]['corrected_after_execution'] for r in items)} 题",
         )
     print("逐一排除一个仓库时的执行率，供判断样本构成的影响")
     for repo in sorted({r["repo"] for r in items}):

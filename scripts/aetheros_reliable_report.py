@@ -269,7 +269,7 @@ def detail(name, card):
         )
         if name == "scoped":
             kind = "本轮调整了可用变量和候选位置" if card["planner"][n - 1] else "本轮沿用原提示"
-            out.append(f"<small>{kind}</small>")
+            out.append(f'<small class="hint">{kind}</small>')
         candidates = row.get("candidates", [])
         if candidates:
             cues = []

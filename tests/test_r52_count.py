@@ -16,7 +16,10 @@ class CountTests(unittest.TestCase):
 
     def test_execution_requires_external_trace_and_typed_outputs(self):
         api = runpy.run_path(str(HERE / "recount.py"))
-        receipt = {"usage": {"total_tokens": 8}, "elapsed_ms": 17}
+        receipt = {
+            "usage": {"total_tokens": 8, "prompt_tokens": 5, "completion_tokens": 3},
+            "elapsed_ms": 17,
+        }
         receipt["sha256"] = api["sha"](receipt)
         expected = [["value", 0]] * 4
         got = [{"events": [[2, "line", ""]], "value": ["value", False]} for _ in expected]
@@ -24,7 +27,13 @@ class CountTests(unittest.TestCase):
             "program": None,
             "attempts": [
                 {"turn": receipt, "status": "rejected", "executed": False},
-                {"turn": receipt, "patch": "abc", "observed": got, "executed": True},
+                {
+                    "turn": receipt,
+                    "patch": "abc",
+                    "observed": got,
+                    "executed": True,
+                    "status": "failed",
+                },
             ],
         }
         total = api["count_arm"](entry, "reliable", expected, iter([{"observed": got}]))
@@ -105,3 +114,45 @@ class CountTests(unittest.TestCase):
     def test_boolean_and_integer_are_not_equivalent(self):
         api = runpy.run_path(str(HERE / "recount.py"))
         self.assertNotEqual(api["sha"]([False]), api["sha"]([0]))
+
+    def test_cannot_claim_more_corrections_or_fewer_unchanged_edits(self):
+        for name, version in (("blind", "reliable"), ("extension", "scoped")):
+            stats = json.loads((HERE / name / "report.json").read_bytes())
+            totals = stats["totals"][version]
+            for field in (
+                "first_executions",
+                "first_pass",
+                "complete_rejections",
+                "unconfirmed",
+                "corrected_after_execution",
+                "executed_after_rejection",
+                "prompt_tokens",
+                "completion_tokens",
+                "execution_rate",
+                "tasks",
+                "paid_calls",
+            ):
+                previous = totals[field]
+                totals[field] += 1
+                with self.subTest(name=name, field=field), self.assertRaises(ValueError):
+                    self.count(HERE, report=stats, extension=name == "extension")
+                totals[field] = previous
+            totals["public_effects"]["same_output"] -= 1
+            with self.assertRaisesRegex(ValueError, "public effects"):
+                self.count(HERE, report=stats, extension=name == "extension")
+
+    def test_verify_failure_labels_and_boolean_counts(self):
+        data = json.loads((HERE / "blind/report.json").read_bytes())
+        arm = data["tasks"]["F01"]["arms"]["baseline"]
+        for change in (
+            {"status": "inconclusive"},
+            {"executions": False},
+            {"errors": []},
+            {"selected": []},
+            {"requests": 3.0},
+        ):
+            orig = arm.copy()
+            arm.update(change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "per-task result"):
+                self.count(HERE, report=data)
+            arm.update(orig)
