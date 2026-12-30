@@ -218,6 +218,8 @@ def check_project_files():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    unified = commands.add_parser("repair", help="Open R5-04 local approval console")
+    unified.add_argument("config")
     commands.add_parser("check-project-files",
                         help="Check packaged project workers and MCP source files offline")
     init = commands.add_parser("init", help="Create a new private state directory and token")
@@ -259,6 +261,9 @@ def main(argv=None):
     if args.command in ("demo", "serve") and not 1024 <= args.port <= 65535:
         parser.error("port must be between 1024 and 65535")
     try:
+        if args.command == "repair":
+            from scripts.aetheros_unified import main as unified_main
+            return unified_main(["web", args.config])
         if args.command == "check-project-files":
             result = check_project_files()
             print(json.dumps(result))

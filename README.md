@@ -4,6 +4,8 @@
 
 一份修复空列表异常的补丁，把单元素列表也清空了。它通过了公开测试。AetherOS 在单独授权的保留检查里发现回归，阻止导出。换一份候选，维护者可以查看差异、分别批准两组断网测试、下载交付包，再在新副本中复跑和撤回。
 
+**[R5-04 · 统一工作台、单题与批量评测](docs/evidence/r5-04/README.md)**　使用 `scripts/aetheros_workbench.py repair` 启动本地审批。六份已披露问题单在三入口回放一致。packaging 与 boltons 两份已知修复完成脚本审批、原包分区验收、交付与临时副本回滚。
+
 **[R5-03 · 根因分析和多轮修复](docs/evidence/r5-03/README.md)** · [工作台试用](docs/evidence/r5-03/workbench/README.md) · [执行路径回放](docs/evidence/r5-03/report.html) · [普通问题单对照](docs/evidence/r5-03/direct/README.md) · [候选差异](docs/evidence/r5-03/patches.md) · [本地预览](docs/evidence/r5-03/search/preview/README.md) · [离线复核](docs/evidence/r5-03/replay.md)
 
 Agent 现在会对照成功和失败路径，追踪赋值、分支、调用与异常，把执行反例带入下一轮编辑。已知 40 题上，直接编辑通过 6 题，模型选取或重写与纯规则各通过 13 题。三组全新历史缺陷各十题，带模型策略分别通过 **0、1、0** 题，纯规则各通过 0 题。这三组中唯一通过的是模型在首稿修好的 [boltons 空样本分位数问题](docs/evidence/r5-03/search/README.md)。这三组都没有在执行失败后修好题目。[揭晓后的 C 组回归](docs/evidence/r5-03/transfer/review/README.md)补上类型、赋值与边界检查，模型与规则通过 3/10，纯规则通过 1/10。全部验证离线完成，未调用付费 API。

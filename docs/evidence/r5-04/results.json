@@ -1,0 +1,299 @@
+{
+  "deliveries": {
+    "packaging": {
+      "sha256": "3e0ea381ad74e5e1a9c0afc8dc7a28026e6e5f3b8e40ecd76c7251a4c51589b0",
+      "summary": {
+        "status": "review",
+        "mode": "adaptive",
+        "digest": "6b58a0a7e605ce53e30949d070eda7971176736336c75ecdb45035e2f0fd0b23",
+        "revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+        "origin": "written",
+        "attempts": 1,
+        "probes": 3,
+        "locations_considered": 8,
+        "executions": 1,
+        "requests": 1,
+        "tokens": 407,
+        "public_examples": 4,
+        "patch": "2e095f0b9ea374382677ffa9e490e2c719afd0dfa59cdec2520c28438a98b485",
+        "linked": false,
+        "elapsed_ms": 12439,
+        "errors": [],
+        "verification": "replayed",
+        "interventions": 0,
+        "candidate_executions": 1,
+        "recovery_attempted": false,
+        "refinement": null
+      },
+      "checks": {
+        "public": {
+          "passed": true,
+          "total": 4,
+          "run": "1a08befc-9ffe-47f0-b2da-ca355072447d",
+          "baseline": "3a6cd72b-051f-4dc3-8214-fcf86da64038",
+          "suite": "c7211b860583e7d7b6712e116ea79130d8d350e91ab8a113af21da5a2d2ae027"
+        },
+        "independent": {
+          "passed": true,
+          "total": 8,
+          "run": "18883206-e035-4242-9038-cd548c32d248",
+          "baseline": "e94494f5-3c85-44ce-8a04-dcdabe20cfa6",
+          "suite": "ac196a441e62db76ba2e6cf2be33cb7109410929a8ec09fa5cca4442dc021e90"
+        }
+      }
+    },
+    "boltons": {
+      "sha256": "1dcdb8aad7ae2ea27b1512487540e7f13ff4a1783b87105e04cf1c18aba1f173",
+      "summary": {
+        "status": "review",
+        "mode": "rules",
+        "digest": "82029dd6b4ec8cb7291a441623f9a44886a960d13eea80d584502c3165d4a81f",
+        "revision": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+        "origin": "rule",
+        "attempts": 1,
+        "probes": 4,
+        "locations_considered": 8,
+        "executions": 1,
+        "requests": 0,
+        "tokens": 0,
+        "public_examples": 4,
+        "patch": "12a7f283c5e2506b16a6aea102963b25aa52d67a6aad390609a538b44a457a48",
+        "linked": false,
+        "elapsed_ms": 0,
+        "errors": [],
+        "verification": "replayed",
+        "interventions": 0,
+        "candidate_executions": 1,
+        "recovery_attempted": false,
+        "refinement": null
+      },
+      "checks": {
+        "public": {
+          "passed": true,
+          "total": 4,
+          "run": "7925506a-a7e8-4b79-ab1d-147f96709e55",
+          "baseline": "ae0d6e31-ab09-402b-84a5-51ecde93e399",
+          "suite": "8d4df715bb21fccaef103f66868b330e8ee65f64649c58b634ae618cd3f376cc"
+        },
+        "independent": {
+          "passed": true,
+          "total": 3,
+          "run": "6efe6de1-3add-482c-a09f-1cdf3ffd74a5",
+          "baseline": "7af9825f-4e5a-4dc9-a1f0-2397cea8ae10",
+          "suite": "86d1803e1b1ee43c70cf7ffe1863b302e47fbca24a5be64b36b4c898167c5aa3"
+        }
+      }
+    }
+  },
+  "negative": {
+    "public": {
+      "passed": true,
+      "total": 4,
+      "run": "33b861c4-20e6-492d-b03f-4207c1b40e4b",
+      "baseline": "3652f556-f771-435b-b459-02764bcd9a31",
+      "suite": "c7211b860583e7d7b6712e116ea79130d8d350e91ab8a113af21da5a2d2ae027"
+    },
+    "independent": {
+      "passed": false,
+      "total": 8,
+      "run": "9130a5f9-f742-468a-95e7-5d9f1c057979",
+      "baseline": "7f4661bc-dbb3-40c2-8d93-bba6cf5d74ab",
+      "suite": "5357dd86dd89e0e9ea1836e6a4fcd2eef3e30680506165523074639cca74f534"
+    }
+  },
+  "browser": [
+    "bolweb propose review",
+    "bolweb public public",
+    "bolweb independent verified",
+    "bolweb export delivered",
+    "bolweb rollback restored",
+    "liveweb propose review",
+    "liveweb public public",
+    "liveweb independent verified",
+    "liveweb export delivered",
+    "liveweb rollback restored",
+    "F01 propose review",
+    "F02 propose no_patch",
+    "F03 propose no_patch",
+    "F04 propose not_reproduced",
+    "F05 propose not_reproduced",
+    "F06 propose no_patch"
+  ],
+  "batch": {
+    "total": 6,
+    "verified": 1,
+    "results": [
+      {
+        "state": "verified",
+        "summary": {
+          "status": "review",
+          "mode": "adaptive",
+          "digest": "5ae65b2ffe9ddd0b7a2d40245c741e6c439a8664709977a12f504af41d3f5469",
+          "revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+          "origin": "written",
+          "attempts": 1,
+          "probes": 3,
+          "locations_considered": 8,
+          "executions": 1,
+          "requests": 1,
+          "tokens": 407,
+          "public_examples": 4,
+          "patch": "2e095f0b9ea374382677ffa9e490e2c719afd0dfa59cdec2520c28438a98b485",
+          "linked": false,
+          "elapsed_ms": 21171,
+          "errors": [],
+          "verification": "replayed",
+          "interventions": 0,
+          "candidate_executions": 1,
+          "recovery_attempted": false,
+          "refinement": null
+        }
+      },
+      {
+        "state": "no_patch",
+        "summary": {
+          "status": "no_patch",
+          "mode": "adaptive",
+          "digest": "7f6b6b24faf5581e4f862e85d170545001b23e12233d5aaad97bd9dfcc9068c2",
+          "revision": "21d37fc8a8f9e0894226f2e9a406c80d7a492e90",
+          "origin": null,
+          "attempts": 4,
+          "probes": 4,
+          "locations_considered": 8,
+          "executions": 2,
+          "requests": 4,
+          "tokens": 2689,
+          "public_examples": 4,
+          "patch": null,
+          "linked": false,
+          "elapsed_ms": 83960,
+          "errors": [
+            "ineffective_output",
+            "ineffective_output",
+            "invalid_header",
+            "constant_guard"
+          ],
+          "verification": "replayed",
+          "interventions": 0,
+          "candidate_executions": 2,
+          "recovery_attempted": true,
+          "refinement": null
+        }
+      },
+      {
+        "state": "no_patch",
+        "summary": {
+          "status": "no_patch",
+          "mode": "adaptive",
+          "digest": "2acacf9ebc5c68eee261b7e8ee53e5f4af4c6b7b0c5be173d0da4328adf28291",
+          "revision": "f8f02bfc63cb6e63b7a3373384758f7226553408",
+          "origin": null,
+          "attempts": 4,
+          "probes": 2,
+          "locations_considered": 8,
+          "executions": 3,
+          "requests": 4,
+          "tokens": 2711,
+          "public_examples": 4,
+          "patch": null,
+          "linked": false,
+          "elapsed_ms": 112808,
+          "errors": [
+            "regression",
+            "repeated_output",
+            "ineffective_output",
+            "invalid_text"
+          ],
+          "verification": "replayed",
+          "interventions": 0,
+          "candidate_executions": 3,
+          "recovery_attempted": true,
+          "refinement": null
+        }
+      },
+      {
+        "state": "not_reproduced",
+        "summary": {
+          "status": "not_reproduced",
+          "mode": "adaptive",
+          "digest": "9778dd69d535817f9e9480f13da8c2f13eb754ed791b1bfd2a83134ec97e3ff8",
+          "revision": "4b9b3f8edaf1feba2bc84ac12172f7d4af47e277",
+          "origin": null,
+          "attempts": 0,
+          "probes": 5,
+          "locations_considered": 8,
+          "executions": 0,
+          "requests": 0,
+          "tokens": 0,
+          "public_examples": 4,
+          "patch": null,
+          "linked": false,
+          "elapsed_ms": 0,
+          "errors": [],
+          "verification": "replayed",
+          "interventions": 0,
+          "candidate_executions": 0,
+          "recovery_attempted": false,
+          "refinement": null
+        }
+      },
+      {
+        "state": "not_reproduced",
+        "summary": {
+          "status": "not_reproduced",
+          "mode": "adaptive",
+          "digest": "7b0213c689d699366acce57c347a067a5445ae2620acb5c051a6894dd18b1540",
+          "revision": "626df0f696eafd2a1983bfc2e0dbd428be920eec",
+          "origin": null,
+          "attempts": 0,
+          "probes": 2,
+          "locations_considered": 8,
+          "executions": 0,
+          "requests": 0,
+          "tokens": 0,
+          "public_examples": 4,
+          "patch": null,
+          "linked": false,
+          "elapsed_ms": 0,
+          "errors": [],
+          "verification": "replayed",
+          "interventions": 0,
+          "candidate_executions": 0,
+          "recovery_attempted": false,
+          "refinement": null
+        }
+      },
+      {
+        "state": "no_patch",
+        "summary": {
+          "status": "no_patch",
+          "mode": "adaptive",
+          "digest": "51a36e4f4bd1888a3a83391f26a403a2229c869f7d38577e902def7f48769a7e",
+          "revision": "69855f324f58d7a421fc1791b7794dfa80cf519d",
+          "origin": null,
+          "attempts": 4,
+          "probes": 4,
+          "locations_considered": 8,
+          "executions": 2,
+          "requests": 4,
+          "tokens": 4098,
+          "public_examples": 4,
+          "patch": null,
+          "linked": false,
+          "elapsed_ms": 131298,
+          "errors": [
+            "ineffective_output",
+            "invalid_text",
+            "duplicate_rejection",
+            "wrong_result"
+          ],
+          "verification": "replayed",
+          "interventions": 0,
+          "candidate_executions": 2,
+          "recovery_attempted": true,
+          "refinement": null
+        }
+      }
+    ]
+  }
+}
