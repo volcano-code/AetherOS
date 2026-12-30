@@ -1,0 +1,913 @@
+{
+  "cross_file": {
+    "version": "R5-05.1",
+    "status": "located",
+    "frames": [
+      [
+        "pkg/service.py",
+        "update",
+        3,
+        4
+      ]
+    ],
+    "filtered": {
+      "signature": 1
+    },
+    "top": [
+      [
+        "pkg/service.py",
+        "update",
+        3
+      ]
+    ],
+    "probes": [
+      "matched"
+    ],
+    "confirmed": [
+      "pkg/service.py",
+      "update",
+      3
+    ],
+    "chain": [
+      {
+        "caller": [
+          "pkg/service.py",
+          "update",
+          3
+        ],
+        "callee": [
+          "pkg/arithmetic.py",
+          "adjust",
+          1
+        ],
+        "line": 4,
+        "depth": 1
+      }
+    ],
+    "executed": [
+      {
+        "path": "pkg/service.py",
+        "symbol": "update",
+        "lines": [
+          4
+        ]
+      },
+      {
+        "path": "pkg/arithmetic.py",
+        "symbol": "adjust",
+        "lines": [
+          2
+        ]
+      }
+    ],
+    "observations": "bcfe728253b5be6f276686eb5caa0f02d83825c8ec9c0891cc09a42925e8cbff",
+    "query": "cc660f4fbe20e3fef9dd2fc7cd7c055d9930be0572f60c24a6b573bd20c6c271"
+  },
+  "chinese_example": {
+    "version": "R5-05.1",
+    "status": "located",
+    "frames": [
+      [
+        "packaging/tags.py",
+        "_version_nodot",
+        828,
+        834
+      ]
+    ],
+    "filtered": {
+      "signature": 12,
+      "receiver": 17
+    },
+    "top": [
+      [
+        "packaging/tags.py",
+        "_version_nodot",
+        828
+      ],
+      [
+        "packaging/tags.py",
+        "_py_interpreter_range",
+        333
+      ],
+      [
+        "noxfile.py",
+        "tests",
+        24
+      ],
+      [
+        "packaging/tags.py",
+        "_abi3_applies",
+        188
+      ],
+      [
+        "noxfile.py",
+        "lint",
+        50
+      ],
+      [
+        "noxfile.py",
+        "release",
+        87
+      ],
+      [
+        "packaging/version.py",
+        "_parse_version_parts",
+        208
+      ],
+      [
+        "packaging/tags.py",
+        "cpython_tags",
+        235
+      ]
+    ],
+    "probes": [
+      "matched",
+      "no_trace",
+      "different_actual",
+      "different_actual",
+      "different_actual",
+      "different_actual",
+      "no_trace",
+      "no_trace"
+    ],
+    "confirmed": [
+      "packaging/tags.py",
+      "_version_nodot",
+      828
+    ],
+    "chain": [
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_cpython_abis",
+          198
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_version_nodot",
+          828
+        ],
+        "line": 202,
+        "depth": 1
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_version_nodot",
+          828
+        ],
+        "line": 261,
+        "depth": 1
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_version_nodot",
+          828
+        ],
+        "line": 290,
+        "depth": 1
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_py_interpreter_range",
+          333
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_version_nodot",
+          828
+        ],
+        "line": 342,
+        "depth": 1
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_py_interpreter_range",
+          333
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_version_nodot",
+          828
+        ],
+        "line": 346,
+        "depth": 1
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "interpreter_version",
+          814
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_version_nodot",
+          828
+        ],
+        "line": 824,
+        "depth": 1
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_cpython_abis",
+          198
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_get_config_var",
+          173
+        ],
+        "line": 204,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_cpython_abis",
+          198
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_get_config_var",
+          173
+        ],
+        "line": 213,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_cpython_abis",
+          198
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_get_config_var",
+          173
+        ],
+        "line": 217,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_warn_keyword_parameter",
+          157
+        ],
+        "line": 257,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_abi3_applies",
+          188
+        ],
+        "line": 280,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_abi3_applies",
+          188
+        ],
+        "line": 286,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_platform_tags",
+          788
+        ],
+        "line": 276,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "generic_tags",
+          302
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "interpreter_version",
+          814
+        ],
+        "line": 320,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "compatible_tags",
+          349
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_py_interpreter_range",
+          333
+        ],
+        "line": 366,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "compatible_tags",
+          349
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_py_interpreter_range",
+          333
+        ],
+        "line": 371,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "interpreter_version",
+          814
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_warn_keyword_parameter",
+          157
+        ],
+        "line": 819,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "interpreter_version",
+          814
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_get_config_var",
+          173
+        ],
+        "line": 820,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "sys_tags",
+          837
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "cpython_tags",
+          235
+        ],
+        "line": 849,
+        "depth": 2
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "generic_tags",
+          302
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "interpreter_name",
+          801
+        ],
+        "line": 319,
+        "depth": 3
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "generic_tags",
+          302
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_generic_abi",
+          295
+        ],
+        "line": 323,
+        "depth": 3
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_platform_tags",
+          788
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "mac_platforms",
+          419
+        ],
+        "line": 794,
+        "depth": 3
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_platform_tags",
+          788
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_linux_platforms",
+          768
+        ],
+        "line": 796,
+        "depth": 3
+      },
+      {
+        "caller": [
+          "packaging/tags.py",
+          "_platform_tags",
+          788
+        ],
+        "callee": [
+          "packaging/tags.py",
+          "_generic_platforms",
+          783
+        ],
+        "line": 798,
+        "depth": 3
+      }
+    ],
+    "observations": "d3b5cba77fc50adf32dd1f9dab081a5cbd073c9e19cfdea65f176a0bbd416eb8",
+    "query": "8c6596745beb4384126434453dcbdf7e03f4ecec271e9b8d8d77016bbfda1b0d"
+  },
+  "known_issue": {
+    "summary": {
+      "status": "review",
+      "mode": "adaptive",
+      "digest": "fa4cc0a6e62f03babbeef0fd432854ce35863372ac40f2bb165a7a6e4da33580",
+      "revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+      "origin": "written",
+      "attempts": 1,
+      "probes": 3,
+      "locations_considered": 8,
+      "executions": 1,
+      "requests": 1,
+      "tokens": 423,
+      "public_examples": 4,
+      "patch": "2e095f0b9ea374382677ffa9e490e2c719afd0dfa59cdec2520c28438a98b485",
+      "linked": false,
+      "elapsed_ms": 14511,
+      "errors": [],
+      "verification": "generated",
+      "interventions": 0,
+      "candidate_executions": 1,
+      "recovery_attempted": false,
+      "refinement": null,
+      "diagnosis": {
+        "version": "R5-05.1",
+        "status": "located",
+        "frames": [],
+        "filtered": {
+          "signature": 15,
+          "receiver": 11
+        },
+        "top": [
+          [
+            "src/packaging/tags.py",
+            "_normalize_string",
+            122
+          ],
+          [
+            "src/packaging/_musllinux.py",
+            "platform_tags",
+            54
+          ],
+          [
+            "src/packaging/tags.py",
+            "compatible_tags",
+            315
+          ],
+          [
+            "src/packaging/tags.py",
+            "generic_tags",
+            269
+          ],
+          [
+            "src/packaging/tags.py",
+            "_linux_platforms",
+            470
+          ],
+          [
+            "src/packaging/metadata.py",
+            "_parse_project_urls",
+            134
+          ],
+          [
+            "src/packaging/tags.py",
+            "cpython_tags",
+            171
+          ],
+          [
+            "src/packaging/tags.py",
+            "parse_tag",
+            97
+          ]
+        ],
+        "probes": [
+          "matched",
+          "no_trace",
+          "no_trace",
+          "no_trace",
+          "no_trace",
+          "different_actual",
+          "no_trace",
+          "different_actual"
+        ],
+        "confirmed": [
+          "src/packaging/tags.py",
+          "_normalize_string",
+          122
+        ],
+        "chain": [
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_generic_abi",
+              228
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_normalize_string",
+              122
+            ],
+            "line": 266,
+            "depth": 1
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_linux_platforms",
+              470
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_normalize_string",
+              122
+            ],
+            "line": 471,
+            "depth": 1
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_generic_platforms",
+              483
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_normalize_string",
+              122
+            ],
+            "line": 484,
+            "depth": 1
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_generic_abi",
+              228
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_get_config_var",
+              113
+            ],
+            "line": 243,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_generic_abi",
+              228
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_cpython_abis",
+              135
+            ],
+            "line": 249,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "generic_tags",
+              269
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_generic_abi",
+              228
+            ],
+            "line": 289,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_linux_platforms",
+              470
+            ],
+            "callee": [
+              "src/packaging/_manylinux.py",
+              "platform_tags",
+              206
+            ],
+            "line": 478,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_linux_platforms",
+              470
+            ],
+            "callee": [
+              "src/packaging/_musllinux.py",
+              "platform_tags",
+              54
+            ],
+            "line": 479,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "platform_tags",
+              487
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_linux_platforms",
+              470
+            ],
+            "line": 494,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "platform_tags",
+              487
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_generic_platforms",
+              483
+            ],
+            "line": 496,
+            "depth": 2
+          },
+          {
+            "caller": [
+              "src/packaging/_manylinux.py",
+              "platform_tags",
+              206
+            ],
+            "callee": [
+              "src/packaging/_manylinux.py",
+              "_have_compatible_abi",
+              53
+            ],
+            "line": 207,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/_manylinux.py",
+              "platform_tags",
+              206
+            ],
+            "callee": [
+              "src/packaging/_manylinux.py",
+              "_get_glibc_version",
+              162
+            ],
+            "line": 214,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/_manylinux.py",
+              "platform_tags",
+              206
+            ],
+            "callee": [
+              "src/packaging/_manylinux.py",
+              "_is_compatible",
+              170
+            ],
+            "line": 234,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/_manylinux.py",
+              "platform_tags",
+              206
+            ],
+            "callee": [
+              "src/packaging/_manylinux.py",
+              "_is_compatible",
+              170
+            ],
+            "line": 239,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/_musllinux.py",
+              "platform_tags",
+              54
+            ],
+            "callee": [
+              "src/packaging/_musllinux.py",
+              "_get_musl_version",
+              32
+            ],
+            "line": 63,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "_cpython_abis",
+              135
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_version_nodot",
+              522
+            ],
+            "line": 138,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "cpython_tags",
+              171
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_cpython_abis",
+              135
+            ],
+            "line": 200,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "cpython_tags",
+              171
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "platform_tags",
+              487
+            ],
+            "line": 211,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "generic_tags",
+              269
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "interpreter_name",
+              499
+            ],
+            "line": 285,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "generic_tags",
+              269
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "interpreter_version",
+              510
+            ],
+            "line": 286,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "compatible_tags",
+              315
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "platform_tags",
+              487
+            ],
+            "line": 330,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "interpreter_version",
+              510
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "_get_config_var",
+              113
+            ],
+            "line": 514,
+            "depth": 3
+          },
+          {
+            "caller": [
+              "src/packaging/tags.py",
+              "sys_tags",
+              526
+            ],
+            "callee": [
+              "src/packaging/tags.py",
+              "generic_tags",
+              269
+            ],
+            "line": 538,
+            "depth": 3
+          }
+        ],
+        "observations": "6ca0087429cb36ae7610faa32d71b75771007d7a0a05869c0aded0dd9ea3a1a7",
+        "query": "02aac59e16e28f05f2e812c3d2b6d8de1cc3357fd464272c79d94c90243f3073"
+      }
+    },
+    "checks": {
+      "public": {
+        "passed": true,
+        "total": 4,
+        "run": "78b76d27-0a0a-49ec-ada8-b65adf42f583",
+        "baseline": "6b4fd5bf-340e-490e-8372-b93235dc2981",
+        "suite": "c7211b860583e7d7b6712e116ea79130d8d350e91ab8a113af21da5a2d2ae027"
+      },
+      "independent": {
+        "passed": true,
+        "total": 8,
+        "run": "a6ab61ac-3fa6-4560-a7db-366ee0d37eab",
+        "baseline": "b70a81e0-8d32-48c5-9cb6-82907c1b620c",
+        "suite": "ac196a441e62db76ba2e6cf2be33cb7109410929a8ec09fa5cca4442dc021e90"
+      }
+    },
+    "sha256": "bcc0e0e4838dfa04c4d01e1de94c048ea9ddd513913465055b7f15c0458807b3"
+  }
+}

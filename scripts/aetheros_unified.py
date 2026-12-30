@@ -1,4 +1,4 @@
-"""R5-04: local review console, terminal and batch use one proposal/session engine."""
+"""R5-05: local review console, terminal and batch use one proposal/session engine."""
 
 import argparse
 import html
@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts import aetheros_issue as triage
 from scripts import aetheros_causal_propose as engine, aetheros_causal_contract as tests
 from aetheros.history.admission import require
 from aetheros.history.snapshot import digest
@@ -127,6 +128,29 @@ class Session:
         self.message = ""
         self.checksum = None
 
+    def prepare(self):
+        if not self.cfg.get("diagnose"):
+            return True
+        require("digest" not in self.cfg, "start a fresh diagnosis")
+        report, normalized = triage.diagnose(self.cfg["source"], read(self.cfg["ticket"]))
+        require(self.pin() == self.binding, "input changed")
+        self.report = report
+        if not normalized or self.cfg.get("diagnose") == "only":
+            self.state = report["status"]
+            return False
+        self.normalized = normalized
+        self.diagnosis = report
+        return True
+
+    def execution(self):
+        if not hasattr(self, "normalized"):
+            return self.cfg
+        if not hasattr(self, "temp"):
+            self.temp = TemporaryDirectory()
+        ticket = Path(self.temp.name) / "ticket.json"
+        ticket.write_text(json.dumps(self.normalized))
+        return dict(self.cfg, ticket=str(ticket))
+
     def step(self, op):
         require(self.pin() == self.binding, "changed inputs")
         if op == "rollback" and self.state == "delivered":
@@ -156,7 +180,20 @@ class Session:
     def action(self, op):
         require(self.pin() == self.binding, "changed inputs")
         if self.state == "start" and op == "propose":
-            self.report, self.patch = propose(self.cfg)
+            if not self.prepare():
+                return
+            self.report, self.patch = propose(self.execution())
+            if hasattr(self, "diagnosis"):
+                self.report["diagnosis"] = self.diagnosis
+                evidence = read(Path(self.cfg["output"]) / "evidence.json")
+                loc = evidence["location"]
+                if loc["choice"] is not None:
+                    cite = loc["probes"][loc["choice"]]["sites"]["A"]
+                    require(
+                        [cite["path"], cite["symbol"], cite["start"]]
+                        == self.diagnosis["confirmed"],
+                        "repair target changed",
+                    )
             self.state = self.report["status"]
             return
         require(self.state in ("review", "public", "verified"), "invalid state")
@@ -167,7 +204,7 @@ class Session:
             {"review": "public", "public": "independent", "verified": "export"}[self.state] == op,
             "wrong approval",
         )
-        cfg = dict(self.cfg, digest=self.report["digest"])
+        cfg = dict(self.execution(), digest=self.report["digest"])
         _, patch = propose(cfg)
         require(patch == self.patch and self.pin() == self.binding, "changed proposal")
         if op == "export":
@@ -182,6 +219,9 @@ class Session:
             require(
                 engine.fingerprint(payload["evidence"]) == self.report["digest"], "changed receipt"
             )
+            if hasattr(self, "normalized"):
+                payload["normalized"] = self.normalized
+                payload["version"] = "R5-05"
             target = Path(cfg["output"]) / "delivery.json"
             with target.open("x") as f:
                 json.dump(payload, f)
@@ -200,8 +240,13 @@ def replay(session, checksum):
     require(digest(data) == checksum, "wrong delivery digest")
     bundle = json.loads(data)
     require(
-        bundle["binding"] == session.binding and bundle["version"] == "R5-04", "changed contract"
+        bundle["binding"] == session.binding
+        and bundle["version"] == ("R5-05" if cfg.get("diagnose") else "R5-04"),
+        "changed contract",
     )
+    if cfg.get("diagnose"):
+        session.normalized = bundle["normalized"]
+        cfg = session.execution()
     with TemporaryDirectory() as folder:
         (Path(folder) / "proposal.patch").write_text(bundle["patch"])
         (Path(folder) / "evidence.json").write_text(json.dumps(bundle["evidence"]))
@@ -263,23 +308,41 @@ def console(job):
                 self.send_error(403)
                 return
             mode = (
-                "封存回放"
+                "只做复现与定位"
+                if job.cfg.get("diagnose") == "only"
+                else "封存回放"
                 if "digest" in job.cfg
                 else "纯规则"
                 if job.cfg.get("rules")
                 else "本地 Qwen3 8B 与规则"
             )
+            version = triage.VERSION if job.cfg.get("diagnose") else "R5-03.6"
             buttons = ""
             if job.state in STEPS:
                 op, label = STEPS[job.state]
+                if job.state == "start" and job.cfg.get("diagnose") == "only":
+                    label = "授权隔离复现与定位"
                 buttons = f'<button name="op" value="{op}">{label}</button>'
                 if job.state in ("review", "public", "verified"):
                     buttons += '<button name="op" value="reject">拒绝并结束</button>'
             info = html.escape(json.dumps(job.report, ensure_ascii=False, indent=2))
+            report = job.report.get("diagnosis", job.report)
+            notes = []
+            if report.get("question"):
+                notes.append(report["question"])
+            if report.get("confirmed"):
+                path, name, line = report["confirmed"]
+                notes.append(f"两次复现一致 · {path}:{line} · {name}")
+            for row in report.get("executed", []):
+                notes.append(f"实际执行 · {row['path']} · {row['symbol']} · {row['lines']}")
+            for edge in report.get("chain", [])[:8]:
+                a, b = edge["caller"], edge["callee"]
+                notes.append(f"静态调用 · {a[0]}:{edge['line']} {a[1]} → {b[0]} {b[1]}")
+            panel = "<pre>" + html.escape(chr(10).join(notes)) + "</pre>" if notes else ""
             page = f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>AetherOS · 统一修复工作台</title><style>body{{max-width:880px;margin:5vh auto;padding:18px;background:#eff5f3;color:#153d3b;font:16px/1.65 system-ui;overflow-wrap:anywhere}}pre,article{{background:white;padding:18px;white-space:pre-wrap;border-radius:10px}}button{{background:#086759;color:white;border:none;border-radius:7px;font:inherit;padding:10px 18px;margin:8px 10px 0 0;cursor:pointer}}button+button{{background:#893e32}}</style>
-<b>AetherOS　/　R5-04 · 本机工作台</b><h1>补丁审核 · {html.escape(job.state)}</h1>
-<article>{html.escape(job.issue)}</article><p>{mode} · R5-03.6　{html.escape(job.cfg["source"].rsplit("::", 1)[-1])}</p><p>绑定摘要　{job.binding}</p><pre>{html.escape(job.patch or "暂无补丁")}</pre>
+<b>AetherOS　/　R5-05 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
+<article>{html.escape(job.issue)}</article><p>{mode} · {version}　{html.escape(job.cfg["source"].rsplit("::", 1)[-1])}</p><p>绑定摘要　{job.binding}</p>{panel}<pre>{html.escape(job.patch or "暂无补丁")}</pre>
 <form method="post">{buttons}</form><p>{html.escape(job.message)}</p>
 <details open><summary>提案与执行记录</summary><pre>{info}</pre></details></html>"""
             self.send_response(200)
@@ -321,13 +384,17 @@ def console(job):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["web", "review", "propose", "batch", "grade", "verify"])
+    p.add_argument(
+        "mode", choices=["diagnose", "web", "review", "propose", "batch", "grade", "verify"]
+    )
     p.add_argument("config")
     p.add_argument("--checksum")
     a = p.parse_args(argv)
     if a.mode in ("batch", "grade"):
         return batch(a.config, a.mode == "grade")
     s = Session(a.config)
+    if a.mode == "diagnose":
+        return triage.diagnose(s.cfg["source"], read(s.cfg["ticket"]))[0]
     if a.mode == "verify":
         return replay(s, a.checksum)
     if a.mode == "web":

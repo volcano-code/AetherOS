@@ -4,6 +4,8 @@
 
 一份修复空列表异常的补丁，把单元素列表也清空了。它通过了公开测试。AetherOS 在单独授权的保留检查里发现回归，阻止导出。换一份候选，维护者可以查看差异、分别批准两组断网测试、下载交付包，再在新副本中复跑和撤回。
 
+**[R5-05 · 从问题描述到执行定位](docs/evidence/r5-05/README.md)**　支持中文或英文输入输出、Python 堆栈、简单 pytest 断言和跨文件调用关系。已披露的六份普通问题单从定位 4 题到 6 题。尚无真实用户未知工单验证。
+
 **[R5-04 · 统一工作台、单题与批量评测](docs/evidence/r5-04/README.md)**　使用 `scripts/aetheros_workbench.py repair` 启动本地审批。六份已披露问题单在三入口回放一致。packaging 与 boltons 两份已知修复完成脚本审批、原包分区验收、交付与临时副本回滚。
 
 **[R5-03 · 根因分析和多轮修复](docs/evidence/r5-03/README.md)** · [工作台试用](docs/evidence/r5-03/workbench/README.md) · [执行路径回放](docs/evidence/r5-03/report.html) · [普通问题单对照](docs/evidence/r5-03/direct/README.md) · [候选差异](docs/evidence/r5-03/patches.md) · [本地预览](docs/evidence/r5-03/search/preview/README.md) · [离线复核](docs/evidence/r5-03/replay.md)
