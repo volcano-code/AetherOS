@@ -1,0 +1,554 @@
+{
+  "H13": {
+    "repo": "humanize",
+    "parent": "29d37fb15945433d295b942bd839ae152770eca0",
+    "issue": "intcomma \u2014 Fix intcomma with ndigits=0",
+    "inputs": [
+      [
+        1234.8,
+        0
+      ],
+      [
+        56.3,
+        1
+      ],
+      [
+        4000,
+        null
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        "1,234.8"
+      ],
+      [
+        "value",
+        "56.3"
+      ],
+      [
+        "value",
+        "4,000"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "1,235"
+      ],
+      [
+        "value",
+        "56.3"
+      ],
+      [
+        "value",
+        "4,000"
+      ]
+    ],
+    "adapter": "global thousands_separator\nthousands_separator=lambda:','\nreturn ENTRY(*x)",
+    "symbol": "intcomma",
+    "path": "src/humanize/number.py"
+  },
+  "H3": {
+    "repo": "humanize",
+    "parent": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+    "issue": "fractional \u2014 Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354)",
+    "inputs": [
+      [
+        1.99999
+      ],
+      [
+        2.5
+      ],
+      [
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        "1 1/1"
+      ],
+      [
+        "value",
+        "2 1/2"
+      ],
+      [
+        "value",
+        "1"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "2"
+      ],
+      [
+        "value",
+        "2 1/2"
+      ],
+      [
+        "value",
+        "1"
+      ]
+    ],
+    "adapter": "return ENTRY(*x)",
+    "symbol": "fractional",
+    "path": "src/humanize/number.py"
+  },
+  "H12": {
+    "repo": "humanize",
+    "parent": "dab62bfbc9ac4cd9e5d558b38723d31d453c37da",
+    "issue": "metric \u2014 Fix metric(0) crash.",
+    "inputs": [
+      [
+        0
+      ],
+      [
+        1200
+      ],
+      [
+        -5
+      ]
+    ],
+    "actual": [
+      [
+        "error",
+        "ValueError"
+      ],
+      [
+        "value",
+        "1.20 k"
+      ],
+      [
+        "value",
+        "-5.00"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "0.00"
+      ],
+      [
+        "value",
+        "1.20 k"
+      ],
+      [
+        "value",
+        "-5.00"
+      ]
+    ],
+    "adapter": "global math\nimport math\nreturn ENTRY(*x)",
+    "symbol": "metric",
+    "path": "src/humanize/number.py"
+  },
+  "H16": {
+    "repo": "humanize",
+    "parent": "aaca29f35306c48c9965047ac5d39807a33652a7",
+    "issue": "apnumber \u2014 Fix: AP style for 0 is 'zero'",
+    "inputs": [
+      [
+        0
+      ],
+      [
+        2
+      ],
+      [
+        12
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        "0"
+      ],
+      [
+        "value",
+        "two"
+      ],
+      [
+        "value",
+        "12"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "zero"
+      ],
+      [
+        "value",
+        "two"
+      ],
+      [
+        "value",
+        "12"
+      ]
+    ],
+    "adapter": "global _\n_=str\nreturn ENTRY(*x)",
+    "symbol": "apnumber",
+    "path": "src/humanize/number.py"
+  },
+  "M5": {
+    "repo": "more-itertools",
+    "parent": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+    "issue": "bucket.__init__ \u2014 fix: honour a falsey validator in bucket (#1308)",
+    "inputs": [
+      [
+        true,
+        3
+      ],
+      [
+        false,
+        2
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        true
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        false
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "adapter": "global defaultdict,deque\nfrom collections import defaultdict,deque\nV=type('V',(),{'__bool__':lambda s:False,'__call__':lambda s,t:False})\ns=N()\nENTRY(s,[],str,V() if x[0] else None)\nreturn s._validator(x[1])",
+    "symbol": "bucket.__init__",
+    "path": "more_itertools/more.py"
+  },
+  "M15": {
+    "repo": "more-itertools",
+    "parent": "8a27da60d70fbfc348b124ce89733d8a7104977a",
+    "issue": "windowed \u2014 Issue 462: windowed should yield nothing for empty iterables",
+    "inputs": [
+      [
+        [],
+        2
+      ],
+      [
+        [
+          1
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        2
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          [
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1,
+            null
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        []
+      ],
+      [
+        "value",
+        [
+          [
+            1,
+            null
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    ],
+    "adapter": "global deque,chain,repeat\nfrom collections import deque\nfrom itertools import chain,repeat\nreturn list(ENTRY(*x))",
+    "symbol": "windowed",
+    "path": "more_itertools/more.py"
+  },
+  "M17": {
+    "repo": "more-itertools",
+    "parent": "727f01d070190d0a1ea1135548c40f1f39b53857",
+    "issue": "repeat_each \u2014 fixed repeat_each() to accept infinite iterators as input",
+    "inputs": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        2,
+        1
+      ],
+      [
+        [
+          4
+        ],
+        1,
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          3
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            4
+          ],
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          1
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            4
+          ],
+          1
+        ]
+      ]
+    ],
+    "adapter": "global chain,repeat\nfrom itertools import chain,repeat,islice\nseen=[]\nit=(i for i in x[0] if not seen.append(i))\ngot=list(islice(ENTRY(it,x[1]),x[2]))\nreturn [got,len(seen)]",
+    "symbol": "repeat_each",
+    "path": "more_itertools/more.py"
+  },
+  "M18": {
+    "repo": "more-itertools",
+    "parent": "c7e73ffbf9c7e15969f9ed301d0431770061ab90",
+    "issue": "split_before \u2014 Fix split_before for an empty collections.",
+    "inputs": [
+      [
+        [],
+        -1
+      ],
+      [
+        [
+          1,
+          -1
+        ],
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          []
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        []
+      ],
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ]
+      ]
+    ],
+    "adapter": "return list(ENTRY(x[0],lambda n:n<0,x[1]))",
+    "symbol": "split_before",
+    "path": "more_itertools/more.py"
+  },
+  "M22": {
+    "repo": "more-itertools",
+    "parent": "c0465331cbc0d882cd7dce5c0bd19aaf46dfb968",
+    "issue": "spy \u2014 Fix spy to make returned iterable immutable",
+    "inputs": [
+      [
+        [
+          1,
+          2
+        ],
+        1
+      ],
+      [
+        [],
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          2
+        ]
+      ],
+      [
+        "value",
+        []
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "value",
+        []
+      ]
+    ],
+    "adapter": "global chain,take\nfrom itertools import chain,islice\ntake=lambda n,it:list(islice(it,n))\nhead,it=ENTRY(*x)\nhead.clear()\nreturn list(it)",
+    "symbol": "spy",
+    "path": "more_itertools/more.py"
+  },
+  "B4": {
+    "repo": "boltons",
+    "parent": "3970a80f63807392e512340c25dc2db473bcba70",
+    "issue": "split_iter \u2014 Fix split maxsplit zero handling",
+    "inputs": [
+      [
+        [
+          1,
+          0,
+          2
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          0,
+          2
+        ],
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          [
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    "adapter": "global is_iterable,is_scalar\nis_iterable=lambda a:True\nis_scalar=lambda a:True\nreturn list(ENTRY(x[0],0,x[1]))",
+    "symbol": "split_iter",
+    "path": "boltons/iterutils.py"
+  }
+}

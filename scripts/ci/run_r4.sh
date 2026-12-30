@@ -55,6 +55,10 @@ python -ISB scripts/aetheros_semantic_score.py verify
 python -ISB scripts/aetheros_semantic_score.py verify --choice
 python -ISB scripts/aetheros_semantic_compare.py
 python -ISB scripts/aetheros_intervention_score.py verify
+python -ISB scripts/aetheros_contrast_score.py verify
+python -ISB scripts/aetheros_contrast_native.py
+python -ISB scripts/aetheros_contrast_report.py --check
+(cd docs/evidence/r5-08 && sha256sum -c SHA256SUMS)
 (cd docs/evidence/r5-07 && sha256sum -c SHA256SUMS)
 (cd docs/evidence/r5-06 && sha256sum -c SHA256SUMS)
 python -BS -m unittest discover -s tests -p 'test_r5*.py'

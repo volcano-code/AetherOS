@@ -18,13 +18,23 @@ async def repair(
     prior=None,
     *,
     model=True,
+    contrast=False,
+    profile=None,
+    root=None,
     selection=False,
     intervention=False,
     branch_diagnosis=False,
     refine=False,
 ):
     """Rebuild a confirmed location. Neither target nor model receives a hidden test."""
-    if refine:
+    profile = profile or engine.MODEL
+    if contrast:
+        require(
+            not (refine or selection or intervention or branch_diagnosis),
+            "contrast is a standalone strategy",
+        )
+        from scripts import aetheros_contrast as strategy
+    elif refine:
         require(intervention and model and not selection, "refine needs intervention model")
         from scripts import aetheros_intervention_refine as strategy
     elif intervention:
@@ -51,21 +61,21 @@ async def repair(
     rows = []
     candidate = None
     points = {}
-    if intervention and not model:
+    if (intervention or contrast) and not model:
         rows, candidate, points = await strategy.solve(repo, ticket, hit, None, trace)
     elif model:
         if prior:
             turns = iter(r["turn"] for r in prior["attempts"])
-            client = engine.prior.long_agent.transport(engine.MODEL)
+            client = engine.prior.long_agent.transport(profile)
 
             async def ask(prompt):
                 turn = next(turns)
-                return (*client.verify(prompt, turn, engine.MODEL.arm), turn)
+                return (*client.verify(prompt, turn, profile.arm), turn)
 
             rows, candidate, points = await strategy.solve(repo, ticket, hit, ask, trace)
             require(next(turns, None) is None, "unused response")
         else:
-            async with grounded_revision.local_model(engine.MODEL) as ask:
+            async with grounded_revision.local_model(profile, root) as ask:
                 rows, candidate, points = await strategy.solve(repo, ticket, hit, ask, trace)
     origin = ("selected" if selection else "written") if candidate else None
     fallback = []
@@ -74,7 +84,7 @@ async def repair(
         from scripts import aetheros_branch_probe
 
         points["branch_diagnosis"] = aetheros_branch_probe.diagnose(repo, ticket, hit, trace)
-    if intervention:
+    if intervention or contrast:
         fallback = points["probes"]
         if candidate and not rows:
             origin = "rule"
@@ -89,7 +99,7 @@ async def repair(
         version=strategy.VERSION,
         revision=repo.revision,
         repo=repo.key,
-        model=engine.MODEL.pin if model else None,
+        model=profile.pin if model else None,
         ticket=fingerprint(vars(ticket)),
         location=dict(choice=0, probes=[hit]),
         attempts=rows,
@@ -104,7 +114,29 @@ async def repair(
     return evidence, diff
 
 
+def local_profile(cfg, replay=False):
+    from scripts import aetheros_contrast as contrast
+
+    settings = cfg.get("local_model")
+    if settings is None:
+        return engine.MODEL, None
+    require(
+        cfg.get("contrast") is True
+        and not cfg.get("rules")
+        and isinstance(settings, dict)
+        and set(settings) == {"name", "pin", "root"},
+        "expected an explicit local model",
+    )
+    root = Path(settings["root"])
+    require(root.is_absolute(), "absolute model root required")
+    profile = contrast.profile(settings["name"], settings["pin"])
+    if not replay:
+        engine.prior.long_agent.transport(profile, root)._mounts(profile.arm)
+    return profile, root
+
+
 def propose(cfg):
+    profile, model_root = local_profile(cfg, "digest" in cfg)
     out = Path(cfg["output"])
     root = Path(cfg["source"].rsplit("::", 1)[0]).resolve(strict=True)
     require(
@@ -127,6 +159,9 @@ def propose(cfg):
             cfg["confirmed"],
             prior,
             model=not cfg.get("rules"),
+            contrast=cfg.get("contrast") is True,
+            profile=profile,
+            root=model_root,
             refine=cfg.get("refine") is True,
             branch_diagnosis=cfg.get("branch_diagnosis") is True,
             intervention=cfg.get("intervention") is True,
