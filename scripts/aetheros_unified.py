@@ -27,6 +27,10 @@ def seal(value):
 
 
 def propose(cfg):
+    if cfg.get("semantic"):
+        from scripts import aetheros_semantic_session
+
+        return aetheros_semantic_session.propose(cfg)
     args = ["--source", cfg["source"], "--ticket", cfg["ticket"], "--output", cfg["output"]]
     if "digest" in cfg:
         args = ["verify", *args, "--digest", cfg["digest"]]
@@ -45,23 +49,40 @@ def propose(cfg):
     return report, patch
 
 
-def apply(plan, path, patch):
+def apply(plan, path, patch, *, coordinated=False):
+    """Only the validated package subset enters the scratch copy. Reverse the whole patch."""
+    import re
+
+    headers = re.findall(r"^--- a/([^\n]+)\n\+\+\+ b/([^\n]+)$", patch, re.M)
+    paths = {a for a, b in headers if a == b}
     require(
         path in plan.parent
-        and patch.startswith(f"--- a/{path}\n+++ b/{path}\n")
-        and patch.count(chr(10) + "+++ ") == 1,
-        "single package file required",
+        and len(headers) == len(paths)
+        and paths
+        and paths <= plan.parent.keys()
+        and all(
+            not Path(name).is_absolute() and ".." not in Path(name).parts and name.endswith(".py")
+            for name in paths
+        )
+        and patch.startswith("--- a/")
+        and patch.count("\n+++ ") == len(paths)
+        and (len(paths) <= 2 if coordinated else paths == {path}),
+        "unexpected package files",
     )
     with TemporaryDirectory() as temp:
-        target = Path(temp) / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(plan.parent[path])
+        targets = {name: Path(temp) / name for name in paths}
+        for name, target in targets.items():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(plan.parent[name])
         git(temp, "apply", "--whitespace=nowarn", "-", data=patch.encode())
-        changed = target.read_bytes()
-        require(changed != plan.parent[path], "empty edit")
+        changed = {name: t.read_bytes() for name, t in targets.items()}
+        require(all(data != plan.parent[name] for name, data in changed.items()), "empty edit")
         git(temp, "apply", "--reverse", "-", data=patch.encode())
-        require(target.read_bytes() == plan.parent[path], "rollback mismatch")
-    return plan.parent | {path: changed}
+        require(
+            all(t.read_bytes() == plan.parent[name] for name, t in targets.items()),
+            "rollback mismatch",
+        )
+    return plan.parent | changed
 
 
 def check(cfg, patch, private):
@@ -84,7 +105,7 @@ def check(cfg, patch, private):
     name = contract["symbol"]
     task = dict(path=contract["path"], symbol=name, qualified=name, parent=rev, fixed=rev)
     plan = tests.package(root, task, dict(driver="return ENTRY(*x)", rows=rows, after=answers))
-    modified = apply(plan, task["path"], patch)
+    modified = apply(plan, task["path"], patch, coordinated=cfg.get("semantic") is True)
     base = tests.run.run(plan, plan.parent, None)
     candidate = tests.run.run(plan, modified, None)
     require(
@@ -129,6 +150,15 @@ class Session:
         self.checksum = None
 
     def prepare(self):
+        if self.cfg.get("selection"):
+            require(
+                self.cfg.get("semantic") is True and not self.cfg.get("rules"),
+                "selection requires semantic model",
+            )
+        if self.cfg.get("semantic"):
+            require(
+                self.cfg.get("diagnose") is True, "enable public diagnosis before semantic editing"
+            )
         if not self.cfg.get("diagnose"):
             return True
         require("digest" not in self.cfg, "start a fresh diagnosis")
@@ -149,7 +179,10 @@ class Session:
             self.temp = TemporaryDirectory()
         ticket = Path(self.temp.name) / "ticket.json"
         ticket.write_text(json.dumps(self.normalized))
-        return dict(self.cfg, ticket=str(ticket))
+        cfg = dict(self.cfg, ticket=str(ticket))
+        if cfg.get("semantic"):
+            cfg["confirmed"] = self.diagnosis["confirmed"]
+        return cfg
 
     def step(self, op):
         require(self.pin() == self.binding, "changed inputs")
@@ -221,7 +254,7 @@ class Session:
             )
             if hasattr(self, "normalized"):
                 payload["normalized"] = self.normalized
-                payload["version"] = "R5-05"
+                payload["version"] = "R5-06" if cfg.get("semantic") else "R5-05"
             target = Path(cfg["output"]) / "delivery.json"
             with target.open("x") as f:
                 json.dump(payload, f)
@@ -241,11 +274,13 @@ def replay(session, checksum):
     bundle = json.loads(data)
     require(
         bundle["binding"] == session.binding
-        and bundle["version"] == ("R5-05" if cfg.get("diagnose") else "R5-04"),
+        and bundle["version"]
+        == ("R5-06" if cfg.get("semantic") else "R5-05" if cfg.get("diagnose") else "R5-04"),
         "changed contract",
     )
     if cfg.get("diagnose"):
         session.normalized = bundle["normalized"]
+        session.diagnosis = bundle["summary"]["diagnosis"]
         cfg = session.execution()
     with TemporaryDirectory() as folder:
         (Path(folder) / "proposal.patch").write_text(bundle["patch"])
@@ -317,6 +352,8 @@ def console(job):
                 else "本地 Qwen3 8B 与规则"
             )
             version = triage.VERSION if job.cfg.get("diagnose") else "R5-03.6"
+            if job.cfg.get("semantic"):
+                version = "R5-06 · 候选选择" if job.cfg.get("selection") else "R5-06 · 语义编辑"
             buttons = ""
             if job.state in STEPS:
                 op, label = STEPS[job.state]
@@ -341,7 +378,7 @@ def console(job):
             panel = "<pre>" + html.escape(chr(10).join(notes)) + "</pre>" if notes else ""
             page = f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>AetherOS · 统一修复工作台</title><style>body{{max-width:880px;margin:5vh auto;padding:18px;background:#eff5f3;color:#153d3b;font:16px/1.65 system-ui;overflow-wrap:anywhere}}pre,article{{background:white;padding:18px;white-space:pre-wrap;border-radius:10px}}button{{background:#086759;color:white;border:none;border-radius:7px;font:inherit;padding:10px 18px;margin:8px 10px 0 0;cursor:pointer}}button+button{{background:#893e32}}</style>
-<b>AetherOS　/　R5-05 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
+<b>AetherOS　/　R5-06 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
 <article>{html.escape(job.issue)}</article><p>{mode} · {version}　{html.escape(job.cfg["source"].rsplit("::", 1)[-1])}</p><p>绑定摘要　{job.binding}</p>{panel}<pre>{html.escape(job.patch or "暂无补丁")}</pre>
 <form method="post">{buttons}</form><p>{html.escape(job.message)}</p>
 <details open><summary>提案与执行记录</summary><pre>{info}</pre></details></html>"""

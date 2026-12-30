@@ -1,0 +1,678 @@
+{
+  "version": "R5-06",
+  "ticket": {
+    "issue": "pkg/service.py update Inventory update has TWO bugs. In update return the helper result directly without subtracting one. Inside adjust ADD b multiplied by scale to a instead of subtracting. Change both functions together and keep the scale argument.",
+    "examples": [
+      {
+        "args": [
+          4,
+          2
+        ],
+        "actual": -1,
+        "expected": 8
+      },
+      {
+        "args": [
+          10,
+          -3
+        ],
+        "actual": 15,
+        "expected": 4
+      },
+      {
+        "args": [
+          7,
+          0
+        ],
+        "actual": 6,
+        "expected": 7
+      }
+    ]
+  },
+  "summary": {
+    "status": "review",
+    "version": "R5-06.2",
+    "digest": "5e8478af622b6618b5e6304e7a3831cc9d20949e34922f0e19cb37b7c7503bd0",
+    "revision": "2f54f474b69975a39a429714166b559538f48f51",
+    "origin": "written",
+    "patch": "dd57e6f26a01013b247fc75b2ce99ab86e35069228295d682ab481382c0e05ed",
+    "requests": 1,
+    "executions": 1,
+    "tokens": 563,
+    "rule_attempts": 0,
+    "errors": [],
+    "selected": [
+      [
+        {
+          "at": "B:2",
+          "expr": "a + b * scale"
+        },
+        {
+          "at": "A:2",
+          "expr": "change(value, step, 2)"
+        }
+      ]
+    ],
+    "evidence": {
+      "A:2": {
+        "expr": "change(value, step, 2) - 1",
+        "kind": "Return",
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "stable": [],
+        "reads": [
+          "change",
+          "step",
+          "value"
+        ],
+        "writes": [],
+        "definitions": [],
+        "uses": [],
+        "controls": [],
+        "edges": {},
+        "calls": [
+          "B:2"
+        ]
+      },
+      "B:2": {
+        "expr": "a - b * scale",
+        "kind": "Return",
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "stable": [],
+        "reads": [
+          "a",
+          "b",
+          "scale"
+        ],
+        "writes": [],
+        "definitions": [],
+        "uses": [],
+        "controls": [],
+        "edges": {},
+        "calls": []
+      }
+    },
+    "diagnosis": {
+      "version": "R5-05.1",
+      "status": "located",
+      "frames": [],
+      "filtered": {
+        "signature": 1
+      },
+      "top": [
+        [
+          "pkg/service.py",
+          "update",
+          3
+        ]
+      ],
+      "probes": [
+        "matched"
+      ],
+      "confirmed": [
+        "pkg/service.py",
+        "update",
+        3
+      ],
+      "chain": [
+        {
+          "caller": [
+            "pkg/service.py",
+            "update",
+            3
+          ],
+          "callee": [
+            "pkg/arithmetic.py",
+            "adjust",
+            1
+          ],
+          "line": 4,
+          "depth": 1
+        }
+      ],
+      "executed": [
+        {
+          "path": "pkg/service.py",
+          "symbol": "update",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "path": "pkg/arithmetic.py",
+          "symbol": "adjust",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "observations": "195c3ddc542cfa5284bbb16722d073c5dcbe210faf3d449260804ee0e8dbcf8a",
+      "query": "af6b9ba6bb043202b21f420fa9eca772a27fcd28b5dbf54b01caba0eb0d0cf45"
+    }
+  },
+  "checks": {
+    "public": {
+      "passed": true,
+      "total": 3,
+      "run": "c8d44ab6-d011-4d4e-9bbc-2d6387e17e9b",
+      "baseline": "0cd40036-0791-4018-8ee1-5fecb2c3ba2f",
+      "suite": "33f63ca60f142b690fb000a20d3c0f8b9f2f73d72e343f654cc60d430d56bada"
+    },
+    "independent": {
+      "passed": true,
+      "total": 3,
+      "run": "1b70fede-abc1-4e85-8e94-dfe95000689b",
+      "baseline": "77236067-7c21-4d89-a1e2-18e1216e723a",
+      "suite": "b0bd353855d5dcc2bdef602250e0644c06b49e4daa431a3fe9280704472a0569"
+    }
+  },
+  "patch": "--- a/pkg/arithmetic.py\n+++ b/pkg/arithmetic.py\n@@ -1,2 +1,2 @@\n def adjust(a,b,scale):\n-    return a-b*scale\n+    return a + b * scale\n--- a/pkg/service.py\n+++ b/pkg/service.py\n@@ -1,4 +1,4 @@\n from .arithmetic import adjust as change\n \n def update(value, step):\n-    return change(value,step,2) - 1\n+    return change(value, step, 2)\n",
+  "evidence": {
+    "version": "R5-06.2",
+    "revision": "2f54f474b69975a39a429714166b559538f48f51",
+    "repo": "fa35b255b12c8525b7e1b91468aebb7840d68ed49e4bfaceb81723976a9af96a",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ticket": "76b855318896da8e26c72d1407f20695e294f36d936239d1d94f37b20df3852d",
+    "location": {
+      "choice": 0,
+      "probes": [
+        {
+          "sites": {
+            "A": {
+              "path": "pkg/service.py",
+              "revision": "2f54f474b69975a39a429714166b559538f48f51",
+              "symbol": "update",
+              "function_start": 3,
+              "start": 3,
+              "end": 4,
+              "sha256": "0fb0184dc8d78ec6d875e197c146cc55a0ce05e015627eec36ab010c73c4281b"
+            },
+            "B": {
+              "path": "pkg/arithmetic.py",
+              "revision": "2f54f474b69975a39a429714166b559538f48f51",
+              "symbol": "adjust",
+              "function_start": 1,
+              "start": 1,
+              "end": 2,
+              "sha256": "8aa9758e5009c6e17e43e1dd5f80f1a763a93922763c982e00769399e26af9c1"
+            }
+          },
+          "edge": {
+            "to": 0,
+            "name": "change",
+            "line": 4
+          },
+          "observations": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                -1
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                15
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                6
+              ]
+            }
+          ],
+          "matched": true
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "turn": {
+          "request_sha256": "946ce938017b8324ac5f05d70c8e46de4d3ed7cd384b3a7ad5edb2e50d92dddd",
+          "elapsed_ms": 35114,
+          "elapsed_ns": 35113276513,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\n  \"alternative\": {\n    \"at\": \"A:2\",\n    \"expr\": \"change(value, step, 2)\"\n  },\n  \"cause\": \"The update function incorrectly subtracts 1 from the helper result, leading to incorrect values.\",\n  \"fix\": {\n    \"at\": \"B:2\",\n    \"expr\": \"a + b * scale\"\n  },\n  \"guard\": {\n    \"at\": \"A:2\",\n    \"expr\": \"if step < 0: return change(value, step, 2)\"\n  }\n  ,\n  \"mode\": \"pair\"\n}",
+          "usage": {
+            "prompt_tokens": 431,
+            "completion_tokens": 132,
+            "total_tokens": 563
+          },
+          "sha256": "91591bad30de180a4bb902cff4784be8de0a296cf525b9333435d59fa5b3c01b"
+        },
+        "answer": {
+          "alternative": {
+            "at": "A:2",
+            "expr": "change(value, step, 2)"
+          },
+          "cause": "The update function incorrectly subtracts 1 from the helper result, leading to incorrect values.",
+          "fix": {
+            "at": "B:2",
+            "expr": "a + b * scale"
+          },
+          "guard": {
+            "at": "A:2",
+            "expr": "if step < 0: return change(value, step, 2)"
+          },
+          "mode": "pair"
+        },
+        "error": null,
+        "executed": true,
+        "rejections": [],
+        "selected": [
+          {
+            "at": "B:2",
+            "expr": "a + b * scale"
+          },
+          {
+            "at": "A:2",
+            "expr": "change(value, step, 2)"
+          }
+        ],
+        "patch": "c64a2b715f69ac0eafb332ecd779a66d52a0c93c26add3378aa47399e6fd7f62",
+        "feedback": {
+          "failed": [],
+          "repaired": [
+            0,
+            1,
+            2
+          ],
+          "regressed": [],
+          "exceptions": [],
+          "outcomes": "b7d9c586bb554c406664e46a58a708a980877bdb4b825f1ac6d70f58e824bfbd"
+        },
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              4
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              7
+            ]
+          }
+        ]
+      }
+    ],
+    "points": {
+      "A:2": {
+        "expr": "change(value, step, 2) - 1",
+        "kind": "Return",
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "stable": [],
+        "reads": [
+          "change",
+          "step",
+          "value"
+        ],
+        "writes": [],
+        "definitions": [],
+        "uses": [],
+        "controls": [],
+        "edges": {},
+        "calls": [
+          "B:2"
+        ]
+      },
+      "B:2": {
+        "expr": "a - b * scale",
+        "kind": "Return",
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "stable": [],
+        "reads": [
+          "a",
+          "b",
+          "scale"
+        ],
+        "writes": [],
+        "definitions": [],
+        "uses": [],
+        "controls": [],
+        "edges": {},
+        "calls": []
+      }
+    },
+    "rules": [],
+    "origin": "written",
+    "calls": [
+      {
+        "request": "ca5ad13734068291cbf6ac7f7c652253a53b7d9044b9ac55c54e80a5e6eac781",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              -1
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              15
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "request": "962c2358cf860a19702124dd59de8117308721d935c6f0863d99f3a4fcd96ee1",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              4
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              7
+            ]
+          }
+        ]
+      }
+    ],
+    "patch": "dd57e6f26a01013b247fc75b2ce99ab86e35069228295d682ab481382c0e05ed"
+  }
+}

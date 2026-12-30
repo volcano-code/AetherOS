@@ -51,6 +51,10 @@ python -ISB scripts/aetheros_causal_followup.py
 python -ISB scripts/aetheros_causal_compat.py
 python -ISB scripts/aetheros_causal_link.py
 python -ISB scripts/aetheros_causal_siblings.py
+python -ISB scripts/aetheros_semantic_score.py verify
+python -ISB scripts/aetheros_semantic_score.py verify --choice
+python -ISB scripts/aetheros_semantic_compare.py
+(cd docs/evidence/r5-06 && sha256sum -c SHA256SUMS)
 python -BS -m unittest discover -s tests -p 'test_r5*.py'
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT

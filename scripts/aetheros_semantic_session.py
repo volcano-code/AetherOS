@@ -1,0 +1,131 @@
+"""Public-only semantic editing mode for the R5-04 approval state machine."""
+
+import asyncio
+import json
+from pathlib import Path
+
+from scripts import aetheros_semantic as agent, aetheros_causal_propose as engine
+from aetheros.history.admission import require
+from aetheros.history.admit_runner import fingerprint
+from aetheros.history.snapshot import digest
+from aetheros.workbench import causal_context, grounded_revision, evidence_search
+
+
+async def repair(repo, ticket, target, prior=None, *, model=True, selection=False):
+    """Rebuild a confirmed location. Neither target nor model receives a hidden test."""
+    if selection:
+        from scripts import aetheros_semantic_choice as strategy
+    else:
+        strategy = agent
+    witness = engine.prior.Witness(
+        None if prior else agent.ctx.spectrum, prior["calls"] if prior else None
+    )
+
+    def trace(program, driver, inputs):
+        return causal_context.resolve(repo, program).trace(program, driver, inputs, run=witness)
+
+    (index,) = [
+        i for i, (c, *_) in enumerate(repo.index) if [c["path"], c["symbol"], c["start"]] == target
+    ]
+    hit = evidence_search._probe(
+        repo, ticket, evidence_search.call_search.graph(repo), index, trace
+    )
+    require(hit.get("matched") is True, "diagnosis not reproducible")
+    rows = []
+    candidate = None
+    points = {}
+    if model:
+        if prior:
+            turns = iter(r["turn"] for r in prior["attempts"])
+            client = engine.prior.long_agent.transport(engine.MODEL)
+
+            async def ask(prompt):
+                turn = next(turns)
+                return (*client.verify(prompt, turn, engine.MODEL.arm), turn)
+
+            rows, candidate, points = await strategy.solve(repo, ticket, hit, ask, trace)
+            require(next(turns, None) is None, "unused response")
+        else:
+            async with grounded_revision.local_model(engine.MODEL) as ask:
+                rows, candidate, points = await strategy.solve(repo, ticket, hit, ask, trace)
+    origin = ("selected" if selection else "written") if candidate else None
+    fallback = []
+    if not candidate and not any(r["error"] == "incomplete_execution" for r in rows):
+        fallback, candidate = await agent.search.retry.solve(
+            repo, grounded_revision.ground(ticket, hit), hit, None, trace=trace, mode="rules"
+        )
+        if candidate:
+            origin = "rule"
+    diff = candidate["diff"] if candidate else ""
+    evidence = dict(
+        version=strategy.VERSION,
+        revision=repo.revision,
+        repo=repo.key,
+        model=engine.MODEL.pin if model else None,
+        ticket=fingerprint(vars(ticket)),
+        location=dict(choice=0, probes=[hit]),
+        attempts=rows,
+        points=points,
+        rules=fallback,
+        origin=origin,
+        calls=witness.close(),
+        patch=digest(diff.encode()) if diff else None,
+    )
+    if prior:
+        require(fingerprint(evidence) == fingerprint(prior), "semantic replay changed")
+    return evidence, diff
+
+
+def propose(cfg):
+    out = Path(cfg["output"])
+    root = Path(cfg["source"].rsplit("::", 1)[0]).resolve(strict=True)
+    require(
+        not out.is_symlink() and not out.resolve().is_relative_to(root), "output inside repository"
+    )
+    repo = engine.Repository.open(cfg["source"])
+    ticket = engine.parse(engine.delivery_bundle.load(Path(cfg["ticket"])))
+    file = out / "evidence.json"
+    patch = out / "proposal.patch"
+    prior = None
+    if "digest" in cfg:
+        prior = engine.delivery_bundle.load(file)
+        require(fingerprint(prior) == cfg["digest"], "semantic digest mismatch")
+    else:
+        out.mkdir(mode=0o700)
+    evidence, diff = asyncio.run(
+        repair(
+            repo,
+            ticket,
+            cfg["confirmed"],
+            prior,
+            model=not cfg.get("rules"),
+            selection=cfg.get("selection") is True,
+        )
+    )
+    if prior is None:
+        with file.open("x") as f:
+            json.dump(evidence, f, allow_nan=False)
+        if diff:
+            with patch.open("xb") as f:
+                f.write(diff.encode())
+    require(
+        not patch.is_symlink()
+        and (patch.read_bytes() == diff.encode() if diff else not patch.exists()),
+        "patch mismatch",
+    )
+    rows = evidence["attempts"]
+    return dict(
+        status="review" if diff else "no_patch",
+        version=evidence["version"],
+        digest=fingerprint(evidence),
+        revision=repo.revision,
+        origin=evidence["origin"],
+        patch=evidence["patch"],
+        requests=len(rows),
+        executions=sum(r["executed"] for r in rows),
+        tokens=sum(r["turn"]["usage"]["total_tokens"] for r in rows),
+        rule_attempts=len(evidence["rules"]),
+        errors=[r["error"] for r in rows if r["error"]],
+        selected=[r.get("selected") for r in rows],
+        evidence=evidence["points"],
+    ), diff
