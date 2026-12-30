@@ -150,6 +150,22 @@ class Session:
         self.checksum = None
 
     def prepare(self):
+        if self.cfg.get("refine"):
+            require(
+                self.cfg.get("intervention") is True and not self.cfg.get("rules"),
+                "refine requires intervention model",
+            )
+        if self.cfg.get("branch_diagnosis"):
+            require(
+                self.cfg.get("intervention") is True, "branch diagnosis requires intervention mode"
+            )
+        if self.cfg.get("intervention"):
+            require(
+                self.cfg["intervention"] is True
+                and self.cfg.get("semantic") is True
+                and not self.cfg.get("selection"),
+                "intervention requires semantic mode without selection",
+            )
         if self.cfg.get("selection"):
             require(
                 self.cfg.get("semantic") is True and not self.cfg.get("rules"),
@@ -254,7 +270,13 @@ class Session:
             )
             if hasattr(self, "normalized"):
                 payload["normalized"] = self.normalized
-                payload["version"] = "R5-06" if cfg.get("semantic") else "R5-05"
+                payload["version"] = (
+                    "R5-07"
+                    if cfg.get("intervention")
+                    else "R5-06"
+                    if cfg.get("semantic")
+                    else "R5-05"
+                )
             target = Path(cfg["output"]) / "delivery.json"
             with target.open("x") as f:
                 json.dump(payload, f)
@@ -275,7 +297,15 @@ def replay(session, checksum):
     require(
         bundle["binding"] == session.binding
         and bundle["version"]
-        == ("R5-06" if cfg.get("semantic") else "R5-05" if cfg.get("diagnose") else "R5-04"),
+        == (
+            "R5-07"
+            if cfg.get("intervention")
+            else "R5-06"
+            if cfg.get("semantic")
+            else "R5-05"
+            if cfg.get("diagnose")
+            else "R5-04"
+        ),
         "changed contract",
     )
     if cfg.get("diagnose"):
@@ -333,6 +363,30 @@ STEPS = {
 }
 
 
+def intervention_notes(report):
+    facts = report.get("evidence", {})
+    if not isinstance(facts, dict) or "samples" not in facts:
+        return []
+    notes = [f"动态追踪 · {sum(bool(v) for v in facts['samples'])} 个公开输入有变量快照"]
+    for row in facts["probes"]:
+        feedback = row.get("feedback", {})
+        notes.append(
+            f"规则试跑 · {row['selected'][0]['at']} · {row['error'] or '公开通过'} · 修复 {len(feedback.get('repaired', []))} 项，回归 {len(feedback.get('regressed', []))} 项"
+        )
+    diag = facts.get("branch_diagnosis")
+    if diag:
+        notes.append(f"分支诊断（不交付） · {diag.get('predicate', '')} · {diag['status']}")
+        for item in diag.get("runs", []):
+            notes.append(
+                f"强制 {item['force']} · 修复样例 {item['repaired']} · 回归样例 {item['regressed']}"
+            )
+    notes.append(
+        f"模型请求 {report['requests']} 次，实际执行 {report['executions']} 次 · 提案来源 "
+        + {"written": "模型编写", "rule": "规则"}.get(report.get("origin"), "无")
+    )
+    return notes
+
+
 def console(job):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -354,6 +408,8 @@ def console(job):
             version = triage.VERSION if job.cfg.get("diagnose") else "R5-03.6"
             if job.cfg.get("semantic"):
                 version = "R5-06 · 候选选择" if job.cfg.get("selection") else "R5-06 · 语义编辑"
+            if job.cfg.get("intervention"):
+                version = "R5-07 · 反事实验证"
             buttons = ""
             if job.state in STEPS:
                 op, label = STEPS[job.state]
@@ -375,10 +431,12 @@ def console(job):
             for edge in report.get("chain", [])[:8]:
                 a, b = edge["caller"], edge["callee"]
                 notes.append(f"静态调用 · {a[0]}:{edge['line']} {a[1]} → {b[0]} {b[1]}")
+            if job.cfg.get("intervention"):
+                notes.extend(intervention_notes(job.report))
             panel = "<pre>" + html.escape(chr(10).join(notes)) + "</pre>" if notes else ""
             page = f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>AetherOS · 统一修复工作台</title><style>body{{max-width:880px;margin:5vh auto;padding:18px;background:#eff5f3;color:#153d3b;font:16px/1.65 system-ui;overflow-wrap:anywhere}}pre,article{{background:white;padding:18px;white-space:pre-wrap;border-radius:10px}}button{{background:#086759;color:white;border:none;border-radius:7px;font:inherit;padding:10px 18px;margin:8px 10px 0 0;cursor:pointer}}button+button{{background:#893e32}}</style>
-<b>AetherOS　/　R5-06 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
+<b>AetherOS　/　R5-07 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
 <article>{html.escape(job.issue)}</article><p>{mode} · {version}　{html.escape(job.cfg["source"].rsplit("::", 1)[-1])}</p><p>绑定摘要　{job.binding}</p>{panel}<pre>{html.escape(job.patch or "暂无补丁")}</pre>
 <form method="post">{buttons}</form><p>{html.escape(job.message)}</p>
 <details open><summary>提案与执行记录</summary><pre>{info}</pre></details></html>"""

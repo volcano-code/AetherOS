@@ -1,0 +1,1884 @@
+{
+  "version": "R5-07",
+  "summary": {
+    "status": "review",
+    "version": "R5-07.2+refine",
+    "digest": "ba525d9758850e867e08e2780f934eb9abb129252794478db912322db7013538",
+    "revision": "2f54f474b69975a39a429714166b559538f48f51",
+    "origin": "written",
+    "patch": "dd57e6f26a01013b247fc75b2ce99ab86e35069228295d682ab481382c0e05ed",
+    "requests": 2,
+    "executions": 2,
+    "tokens": 1422,
+    "rule_attempts": 1,
+    "errors": [
+      "wrong_result"
+    ],
+    "selected": [
+      [
+        {
+          "at": "A:2",
+          "expr": "return change(value, step, 2) + 1"
+        },
+        {
+          "at": "B:2",
+          "expr": "return a + b * scale"
+        }
+      ],
+      [
+        {
+          "at": "A:2",
+          "expr": "return change(value, step, 2)"
+        },
+        {
+          "at": "B:2",
+          "expr": "return a + b * scale"
+        }
+      ]
+    ],
+    "evidence": {
+      "samples": [
+        [
+          [
+            "update",
+            2,
+            "line",
+            {
+              "value": 4,
+              "step": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "line",
+            {
+              "a": 4,
+              "b": 2,
+              "scale": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "return",
+            {
+              "a": 4,
+              "b": 2,
+              "scale": 2
+            }
+          ],
+          [
+            "update",
+            2,
+            "return",
+            {
+              "value": 4,
+              "step": 2
+            }
+          ]
+        ],
+        [
+          [
+            "update",
+            2,
+            "line",
+            {
+              "value": 10,
+              "step": -3
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "line",
+            {
+              "a": 10,
+              "b": -3,
+              "scale": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "return",
+            {
+              "a": 10,
+              "b": -3,
+              "scale": 2
+            }
+          ],
+          [
+            "update",
+            2,
+            "return",
+            {
+              "value": 10,
+              "step": -3
+            }
+          ]
+        ],
+        [
+          [
+            "update",
+            2,
+            "line",
+            {
+              "value": 7,
+              "step": 0
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "line",
+            {
+              "a": 7,
+              "b": 0,
+              "scale": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "return",
+            {
+              "a": 7,
+              "b": 0,
+              "scale": 2
+            }
+          ],
+          [
+            "update",
+            2,
+            "return",
+            {
+              "value": 7,
+              "step": 0
+            }
+          ]
+        ]
+      ],
+      "points": {
+        "A:2": {
+          "expr": "change(value, step, 2) - 1",
+          "kind": "Return",
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "stable": [],
+          "reads": [
+            "change",
+            "step",
+            "value"
+          ],
+          "writes": [],
+          "definitions": [],
+          "uses": [],
+          "controls": [],
+          "edges": {},
+          "calls": [
+            "B:2"
+          ]
+        },
+        "B:2": {
+          "expr": "a - b * scale",
+          "kind": "Return",
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "stable": [],
+          "reads": [
+            "a",
+            "b",
+            "scale"
+          ],
+          "writes": [],
+          "definitions": [],
+          "uses": [],
+          "controls": [],
+          "edges": {},
+          "calls": []
+        }
+      },
+      "probes": [
+        {
+          "selected": [
+            {
+              "at": "A:2",
+              "kind": "arithmetic",
+              "op": "replace",
+              "python": "return change(value, step, 2) + 1"
+            }
+          ],
+          "patch": "c2325180db4234407e85b9fd31238c517eebb1fa6a384e00da4747fa109c386f",
+          "observed": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                1
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                17
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                8
+              ]
+            }
+          ],
+          "executed": true,
+          "error": "wrong_result",
+          "feedback": {
+            "failed": [
+              0,
+              1,
+              2
+            ],
+            "repaired": [],
+            "regressed": [],
+            "exceptions": [],
+            "outcomes": "d067d15326673109ffb7614f5d84622d62bcba21b0b582de3f2953420c04ff3f",
+            "counterexample": {
+              "input": [
+                4,
+                2
+              ],
+              "observed": [
+                "value",
+                1
+              ],
+              "expected": [
+                "value",
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "diagnosis": {
+      "version": "R5-05.1",
+      "status": "located",
+      "frames": [],
+      "filtered": {
+        "signature": 1
+      },
+      "top": [
+        [
+          "pkg/service.py",
+          "update",
+          3
+        ]
+      ],
+      "probes": [
+        "matched"
+      ],
+      "confirmed": [
+        "pkg/service.py",
+        "update",
+        3
+      ],
+      "chain": [
+        {
+          "caller": [
+            "pkg/service.py",
+            "update",
+            3
+          ],
+          "callee": [
+            "pkg/arithmetic.py",
+            "adjust",
+            1
+          ],
+          "line": 4,
+          "depth": 1
+        }
+      ],
+      "executed": [
+        {
+          "path": "pkg/service.py",
+          "symbol": "update",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "path": "pkg/arithmetic.py",
+          "symbol": "adjust",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "observations": "195c3ddc542cfa5284bbb16722d073c5dcbe210faf3d449260804ee0e8dbcf8a",
+      "query": "af6b9ba6bb043202b21f420fa9eca772a27fcd28b5dbf54b01caba0eb0d0cf45"
+    }
+  },
+  "patch": "--- a/pkg/arithmetic.py\n+++ b/pkg/arithmetic.py\n@@ -1,2 +1,2 @@\n def adjust(a,b,scale):\n-    return a-b*scale\n+    return a + b * scale\n--- a/pkg/service.py\n+++ b/pkg/service.py\n@@ -1,4 +1,4 @@\n from .arithmetic import adjust as change\n \n def update(value, step):\n-    return change(value,step,2) - 1\n+    return change(value, step, 2)\n",
+  "checks": {
+    "public": {
+      "passed": true,
+      "total": 3,
+      "run": "f5c31f26-ea75-4f6a-adfc-9e17c85e4914",
+      "baseline": "d84bad7a-8100-44d0-9bf2-ec776985033c",
+      "suite": "33f63ca60f142b690fb000a20d3c0f8b9f2f73d72e343f654cc60d430d56bada"
+    },
+    "independent": {
+      "passed": true,
+      "total": 3,
+      "run": "9670285d-6561-4e41-84a5-58fa47e09378",
+      "baseline": "28e58563-322e-4889-8c2f-4dc9e04b3bed",
+      "suite": "b0bd353855d5dcc2bdef602250e0644c06b49e4daa431a3fe9280704472a0569"
+    }
+  },
+  "evidence": {
+    "version": "R5-07.2+refine",
+    "revision": "2f54f474b69975a39a429714166b559538f48f51",
+    "repo": "fa35b255b12c8525b7e1b91468aebb7840d68ed49e4bfaceb81723976a9af96a",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ticket": "76b855318896da8e26c72d1407f20695e294f36d936239d1d94f37b20df3852d",
+    "location": {
+      "choice": 0,
+      "probes": [
+        {
+          "sites": {
+            "A": {
+              "path": "pkg/service.py",
+              "revision": "2f54f474b69975a39a429714166b559538f48f51",
+              "symbol": "update",
+              "function_start": 3,
+              "start": 3,
+              "end": 4,
+              "sha256": "0fb0184dc8d78ec6d875e197c146cc55a0ce05e015627eec36ab010c73c4281b"
+            },
+            "B": {
+              "path": "pkg/arithmetic.py",
+              "revision": "2f54f474b69975a39a429714166b559538f48f51",
+              "symbol": "adjust",
+              "function_start": 1,
+              "start": 1,
+              "end": 2,
+              "sha256": "8aa9758e5009c6e17e43e1dd5f80f1a763a93922763c982e00769399e26af9c1"
+            }
+          },
+          "edge": {
+            "to": 0,
+            "name": "change",
+            "line": 4
+          },
+          "observations": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                -1
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                15
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                6
+              ]
+            }
+          ],
+          "matched": true
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "answer": {
+          "fix": {
+            "at": "A:2",
+            "expr": "return change(value, step, 2) + 1"
+          },
+          "guard": {
+            "at": "B:2",
+            "expr": "if scale <= 0: return a"
+          },
+          "mode": "pair",
+          "other": {
+            "at": "B:2",
+            "expr": "return a + b * scale"
+          },
+          "third": {
+            "at": "A:2",
+            "expr": "return change(value, step, 2) * 2"
+          }
+        },
+        "error": "wrong_result",
+        "turn": {
+          "request_sha256": "4fcb5dab8fd1c69a7f8277602b800a7c35f00034640df39c8d8c5c7abb572dc9",
+          "elapsed_ms": 111066,
+          "elapsed_ns": 111064113357,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\n  \"fix\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return change(value, step, 2) + 1\"\n  },\n  \"guard\": {\n    \"at\": \"B:2\",\n    \"expr\": \"if scale <= 0: return a\"\n  },\n  \"mode\": \"pair\"\n  ,\n  \"other\": {\n    \"at\": \"B:2\",\n    \"expr\": \"return a + b * scale\"\n  }\n  ,\n  \"third\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return change(value, step, 2) * 2\"\n  }\n}",
+          "usage": {
+            "prompt_tokens": 486,
+            "completion_tokens": 145,
+            "total_tokens": 631
+          },
+          "sha256": "d9e33973a377d714f17d7778f41a34bce91b54c173d383acc28a0bef5c1cbbdf"
+        },
+        "rejections": [],
+        "executed": true,
+        "selected": [
+          {
+            "at": "A:2",
+            "expr": "return change(value, step, 2) + 1"
+          },
+          {
+            "at": "B:2",
+            "expr": "return a + b * scale"
+          }
+        ],
+        "patch": "e248caab9b724497f004471b7ff2ad22e484962048b495493bc001a63abe79dc",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              9
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              5
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          }
+        ],
+        "feedback": {
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "repaired": [],
+          "regressed": [],
+          "exceptions": [],
+          "outcomes": "613b3ed343a434fd3e57b7001db21fdfc4407e8f89a04051ee0a938122a24ad4",
+          "counterexample": {
+            "input": [
+              4,
+              2
+            ],
+            "observed": [
+              "value",
+              9
+            ],
+            "expected": [
+              "value",
+              8
+            ]
+          }
+        }
+      },
+      {
+        "answer": {
+          "alternative": {
+            "at": "A:2",
+            "expr": "return change(value, step, 2)"
+          },
+          "cause": "The subtraction of 1 in A is incorrect and the subtraction in B is wrong, leading to wrong results.",
+          "fix": {
+            "at": "A:2",
+            "expr": "return change(value, step, 2)"
+          },
+          "guard": {
+            "at": "A:2",
+            "expr": "if not value: return None"
+          },
+          "mode": "pair"
+        },
+        "turn": {
+          "request_sha256": "033f73dc9b865c264c4be40d5c254475b518c19d5d1447695d1d5c5cce6560f3",
+          "elapsed_ms": 99879,
+          "elapsed_ns": 99878683682,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\n  \"alternative\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return change(value, step, 2)\"\n  },\n  \"cause\": \"The subtraction of 1 in A is incorrect and the subtraction in B is wrong, leading to wrong results.\",\n  \"fix\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return change(value, step, 2)\"\n  },\n  \"guard\": {\n    \"at\": \"A:2\",\n    \"expr\": \"if not value: return None\"\n  },\n  \"mode\": \"pair\"\n}",
+          "usage": {
+            "prompt_tokens": 663,
+            "completion_tokens": 128,
+            "total_tokens": 791
+          },
+          "sha256": "0eea3b11a6e500f2fea6ad0b073e3f2cec11921cd1c966ed355ca922dddce2bb"
+        },
+        "error": null,
+        "executed": true,
+        "rejections": [
+          [
+            "scope",
+            "distinct_functions_required"
+          ]
+        ],
+        "retained": "B:2",
+        "selected": [
+          {
+            "at": "A:2",
+            "expr": "return change(value, step, 2)"
+          },
+          {
+            "at": "B:2",
+            "expr": "return a + b * scale"
+          }
+        ],
+        "patch": "c64a2b715f69ac0eafb332ecd779a66d52a0c93c26add3378aa47399e6fd7f62",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              4
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              7
+            ]
+          }
+        ],
+        "feedback": {
+          "failed": [],
+          "repaired": [
+            0,
+            1,
+            2
+          ],
+          "regressed": [],
+          "exceptions": [],
+          "outcomes": "b7d9c586bb554c406664e46a58a708a980877bdb4b825f1ac6d70f58e824bfbd"
+        }
+      }
+    ],
+    "points": {
+      "samples": [
+        [
+          [
+            "update",
+            2,
+            "line",
+            {
+              "value": 4,
+              "step": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "line",
+            {
+              "a": 4,
+              "b": 2,
+              "scale": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "return",
+            {
+              "a": 4,
+              "b": 2,
+              "scale": 2
+            }
+          ],
+          [
+            "update",
+            2,
+            "return",
+            {
+              "value": 4,
+              "step": 2
+            }
+          ]
+        ],
+        [
+          [
+            "update",
+            2,
+            "line",
+            {
+              "value": 10,
+              "step": -3
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "line",
+            {
+              "a": 10,
+              "b": -3,
+              "scale": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "return",
+            {
+              "a": 10,
+              "b": -3,
+              "scale": 2
+            }
+          ],
+          [
+            "update",
+            2,
+            "return",
+            {
+              "value": 10,
+              "step": -3
+            }
+          ]
+        ],
+        [
+          [
+            "update",
+            2,
+            "line",
+            {
+              "value": 7,
+              "step": 0
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "line",
+            {
+              "a": 7,
+              "b": 0,
+              "scale": 2
+            }
+          ],
+          [
+            "adjust",
+            4,
+            "return",
+            {
+              "a": 7,
+              "b": 0,
+              "scale": 2
+            }
+          ],
+          [
+            "update",
+            2,
+            "return",
+            {
+              "value": 7,
+              "step": 0
+            }
+          ]
+        ]
+      ],
+      "points": {
+        "A:2": {
+          "expr": "change(value, step, 2) - 1",
+          "kind": "Return",
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "stable": [],
+          "reads": [
+            "change",
+            "step",
+            "value"
+          ],
+          "writes": [],
+          "definitions": [],
+          "uses": [],
+          "controls": [],
+          "edges": {},
+          "calls": [
+            "B:2"
+          ]
+        },
+        "B:2": {
+          "expr": "a - b * scale",
+          "kind": "Return",
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "stable": [],
+          "reads": [
+            "a",
+            "b",
+            "scale"
+          ],
+          "writes": [],
+          "definitions": [],
+          "uses": [],
+          "controls": [],
+          "edges": {},
+          "calls": []
+        }
+      },
+      "probes": [
+        {
+          "selected": [
+            {
+              "at": "A:2",
+              "kind": "arithmetic",
+              "op": "replace",
+              "python": "return change(value, step, 2) + 1"
+            }
+          ],
+          "patch": "c2325180db4234407e85b9fd31238c517eebb1fa6a384e00da4747fa109c386f",
+          "observed": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                1
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                17
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "line",
+                  ""
+                ],
+                [
+                  4,
+                  "return",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                8
+              ]
+            }
+          ],
+          "executed": true,
+          "error": "wrong_result",
+          "feedback": {
+            "failed": [
+              0,
+              1,
+              2
+            ],
+            "repaired": [],
+            "regressed": [],
+            "exceptions": [],
+            "outcomes": "d067d15326673109ffb7614f5d84622d62bcba21b0b582de3f2953420c04ff3f",
+            "counterexample": {
+              "input": [
+                4,
+                2
+              ],
+              "observed": [
+                "value",
+                1
+              ],
+              "expected": [
+                "value",
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "rules": [
+      {
+        "selected": [
+          {
+            "at": "A:2",
+            "kind": "arithmetic",
+            "op": "replace",
+            "python": "return change(value, step, 2) + 1"
+          }
+        ],
+        "patch": "c2325180db4234407e85b9fd31238c517eebb1fa6a384e00da4747fa109c386f",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              1
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              17
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          }
+        ],
+        "executed": true,
+        "error": "wrong_result",
+        "feedback": {
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "repaired": [],
+          "regressed": [],
+          "exceptions": [],
+          "outcomes": "d067d15326673109ffb7614f5d84622d62bcba21b0b582de3f2953420c04ff3f",
+          "counterexample": {
+            "input": [
+              4,
+              2
+            ],
+            "observed": [
+              "value",
+              1
+            ],
+            "expected": [
+              "value",
+              8
+            ]
+          }
+        }
+      }
+    ],
+    "origin": "written",
+    "calls": [
+      {
+        "request": "ca5ad13734068291cbf6ac7f7c652253a53b7d9044b9ac55c54e80a5e6eac781",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              -1
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              15
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "request": "b62d4843eadac5d960134545feee0b87de63e0bfd080fc0771474ef7b6b90e12",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  -1
+                ],
+                [
+                  [
+                    "update",
+                    2,
+                    "line",
+                    {
+                      "value": 4,
+                      "step": 2
+                    }
+                  ],
+                  [
+                    "adjust",
+                    4,
+                    "line",
+                    {
+                      "a": 4,
+                      "b": 2,
+                      "scale": 2
+                    }
+                  ],
+                  [
+                    "adjust",
+                    4,
+                    "return",
+                    {
+                      "a": 4,
+                      "b": 2,
+                      "scale": 2
+                    }
+                  ],
+                  [
+                    "update",
+                    2,
+                    "return",
+                    {
+                      "value": 4,
+                      "step": 2
+                    }
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  15
+                ],
+                [
+                  [
+                    "update",
+                    2,
+                    "line",
+                    {
+                      "value": 10,
+                      "step": -3
+                    }
+                  ],
+                  [
+                    "adjust",
+                    4,
+                    "line",
+                    {
+                      "a": 10,
+                      "b": -3,
+                      "scale": 2
+                    }
+                  ],
+                  [
+                    "adjust",
+                    4,
+                    "return",
+                    {
+                      "a": 10,
+                      "b": -3,
+                      "scale": 2
+                    }
+                  ],
+                  [
+                    "update",
+                    2,
+                    "return",
+                    {
+                      "value": 10,
+                      "step": -3
+                    }
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  6
+                ],
+                [
+                  [
+                    "update",
+                    2,
+                    "line",
+                    {
+                      "value": 7,
+                      "step": 0
+                    }
+                  ],
+                  [
+                    "adjust",
+                    4,
+                    "line",
+                    {
+                      "a": 7,
+                      "b": 0,
+                      "scale": 2
+                    }
+                  ],
+                  [
+                    "adjust",
+                    4,
+                    "return",
+                    {
+                      "a": 7,
+                      "b": 0,
+                      "scale": 2
+                    }
+                  ],
+                  [
+                    "update",
+                    2,
+                    "return",
+                    {
+                      "value": 7,
+                      "step": 0
+                    }
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "request": "3c727f46a605a2ace5c093e6536a2b4ee1e6edcdf549383b4588dff72ea7f084",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              1
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              17
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "request": "10f55c480c3f3e04da2eeaa06132c8eae785b66132ae6de42b9022b22bbde205",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              9
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              5
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "request": "962c2358cf860a19702124dd59de8117308721d935c6f0863d99f3a4fcd96ee1",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              8
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              4
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "line",
+                ""
+              ],
+              [
+                4,
+                "return",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              7
+            ]
+          }
+        ]
+      }
+    ],
+    "patch": "dd57e6f26a01013b247fc75b2ce99ab86e35069228295d682ab481382c0e05ed"
+  },
+  "ticket": {
+    "issue": "pkg/service.py update Inventory update has TWO bugs. In update return the helper result directly without subtracting one. Inside adjust ADD b multiplied by scale to a instead of subtracting. Change both functions together and keep the scale argument.",
+    "examples": [
+      {
+        "args": [
+          4,
+          2
+        ],
+        "actual": -1,
+        "expected": 8
+      },
+      {
+        "args": [
+          10,
+          -3
+        ],
+        "actual": 15,
+        "expected": 4
+      },
+      {
+        "args": [
+          7,
+          0
+        ],
+        "actual": 6,
+        "expected": 7
+      }
+    ]
+  }
+}

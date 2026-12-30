@@ -1,0 +1,1310 @@
+{
+  "version": "R5-07",
+  "summary": {
+    "status": "review",
+    "version": "R5-07.1",
+    "digest": "1d3659193c64f3e368878f56a360c6e362d14f463f22424c00753abb51b2a27f",
+    "revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+    "origin": "written",
+    "patch": "2e095f0b9ea374382677ffa9e490e2c719afd0dfa59cdec2520c28438a98b485",
+    "requests": 1,
+    "executions": 1,
+    "tokens": 514,
+    "rule_attempts": 0,
+    "errors": [],
+    "selected": [
+      [
+        {
+          "at": "A:2",
+          "expr": "return string.replace(' ', '_').replace('.', '_').replace('-', '_')"
+        }
+      ]
+    ],
+    "evidence": {
+      "samples": [
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                10
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                10
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                6
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                6
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                12
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                12
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                7
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                7
+              ]
+            }
+          ]
+        ]
+      ],
+      "points": {
+        "A:2": {
+          "expr": "string.replace('.', '_').replace('-', '_')",
+          "kind": "Return",
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "stable": [
+            3
+          ],
+          "reads": [
+            ".replace",
+            "string"
+          ],
+          "writes": [],
+          "definitions": [],
+          "uses": [],
+          "controls": [],
+          "edges": {},
+          "calls": []
+        }
+      },
+      "probes": []
+    },
+    "diagnosis": {
+      "version": "R5-05.1",
+      "status": "located",
+      "frames": [],
+      "filtered": {
+        "signature": 15,
+        "receiver": 11
+      },
+      "top": [
+        [
+          "src/packaging/tags.py",
+          "_normalize_string",
+          122
+        ],
+        [
+          "src/packaging/_musllinux.py",
+          "platform_tags",
+          54
+        ],
+        [
+          "src/packaging/tags.py",
+          "compatible_tags",
+          315
+        ],
+        [
+          "src/packaging/tags.py",
+          "generic_tags",
+          269
+        ],
+        [
+          "src/packaging/tags.py",
+          "_linux_platforms",
+          470
+        ],
+        [
+          "src/packaging/metadata.py",
+          "_parse_project_urls",
+          134
+        ],
+        [
+          "src/packaging/tags.py",
+          "cpython_tags",
+          171
+        ],
+        [
+          "src/packaging/tags.py",
+          "parse_tag",
+          97
+        ]
+      ],
+      "probes": [
+        "matched",
+        "no_trace",
+        "no_trace",
+        "no_trace",
+        "no_trace",
+        "different_actual",
+        "no_trace",
+        "different_actual"
+      ],
+      "confirmed": [
+        "src/packaging/tags.py",
+        "_normalize_string",
+        122
+      ],
+      "chain": [
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_generic_abi",
+            228
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_normalize_string",
+            122
+          ],
+          "line": 266,
+          "depth": 1
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_linux_platforms",
+            470
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_normalize_string",
+            122
+          ],
+          "line": 471,
+          "depth": 1
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_generic_platforms",
+            483
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_normalize_string",
+            122
+          ],
+          "line": 484,
+          "depth": 1
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_generic_abi",
+            228
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_get_config_var",
+            113
+          ],
+          "line": 243,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_generic_abi",
+            228
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_cpython_abis",
+            135
+          ],
+          "line": 249,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "generic_tags",
+            269
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_generic_abi",
+            228
+          ],
+          "line": 289,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_linux_platforms",
+            470
+          ],
+          "callee": [
+            "src/packaging/_manylinux.py",
+            "platform_tags",
+            206
+          ],
+          "line": 478,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_linux_platforms",
+            470
+          ],
+          "callee": [
+            "src/packaging/_musllinux.py",
+            "platform_tags",
+            54
+          ],
+          "line": 479,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "platform_tags",
+            487
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_linux_platforms",
+            470
+          ],
+          "line": 494,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "platform_tags",
+            487
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_generic_platforms",
+            483
+          ],
+          "line": 496,
+          "depth": 2
+        },
+        {
+          "caller": [
+            "src/packaging/_manylinux.py",
+            "platform_tags",
+            206
+          ],
+          "callee": [
+            "src/packaging/_manylinux.py",
+            "_have_compatible_abi",
+            53
+          ],
+          "line": 207,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/_manylinux.py",
+            "platform_tags",
+            206
+          ],
+          "callee": [
+            "src/packaging/_manylinux.py",
+            "_get_glibc_version",
+            162
+          ],
+          "line": 214,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/_manylinux.py",
+            "platform_tags",
+            206
+          ],
+          "callee": [
+            "src/packaging/_manylinux.py",
+            "_is_compatible",
+            170
+          ],
+          "line": 234,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/_manylinux.py",
+            "platform_tags",
+            206
+          ],
+          "callee": [
+            "src/packaging/_manylinux.py",
+            "_is_compatible",
+            170
+          ],
+          "line": 239,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/_musllinux.py",
+            "platform_tags",
+            54
+          ],
+          "callee": [
+            "src/packaging/_musllinux.py",
+            "_get_musl_version",
+            32
+          ],
+          "line": 63,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "_cpython_abis",
+            135
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_version_nodot",
+            522
+          ],
+          "line": 138,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "cpython_tags",
+            171
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_cpython_abis",
+            135
+          ],
+          "line": 200,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "cpython_tags",
+            171
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "platform_tags",
+            487
+          ],
+          "line": 211,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "generic_tags",
+            269
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "interpreter_name",
+            499
+          ],
+          "line": 285,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "generic_tags",
+            269
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "interpreter_version",
+            510
+          ],
+          "line": 286,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "compatible_tags",
+            315
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "platform_tags",
+            487
+          ],
+          "line": 330,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "interpreter_version",
+            510
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "_get_config_var",
+            113
+          ],
+          "line": 514,
+          "depth": 3
+        },
+        {
+          "caller": [
+            "src/packaging/tags.py",
+            "sys_tags",
+            526
+          ],
+          "callee": [
+            "src/packaging/tags.py",
+            "generic_tags",
+            269
+          ],
+          "line": 538,
+          "depth": 3
+        }
+      ],
+      "executed": [
+        {
+          "path": "src/packaging/tags.py",
+          "symbol": "_normalize_string",
+          "lines": [
+            123
+          ]
+        }
+      ],
+      "observations": "6ca0087429cb36ae7610faa32d71b75771007d7a0a05869c0aded0dd9ea3a1a7",
+      "query": "02aac59e16e28f05f2e812c3d2b6d8de1cc3357fd464272c79d94c90243f3073"
+    }
+  },
+  "patch": "--- a/src/packaging/tags.py\n+++ b/src/packaging/tags.py\n@@ -120,7 +120,7 @@\n \n \n def _normalize_string(string: str) -> str:\n-    return string.replace(\".\", \"_\").replace(\"-\", \"_\")\n+    return string.replace(' ', '_').replace('.', '_').replace('-', '_')\n \n \n def _abi3_applies(python_version: PythonVersion) -> bool:\n",
+  "checks": {
+    "public": {
+      "passed": true,
+      "total": 4,
+      "run": "cd82a83c-4203-4e1f-adb7-8336894bbf88",
+      "baseline": "e2848669-7aec-4801-9be6-6d500ae2f7f5",
+      "suite": "c7211b860583e7d7b6712e116ea79130d8d350e91ab8a113af21da5a2d2ae027"
+    },
+    "independent": {
+      "passed": true,
+      "total": 8,
+      "run": "59522565-96b6-4c7f-a111-d7b10066141c",
+      "baseline": "d876b5f4-5c8f-40a0-ac1f-4bc59ac7e2f3",
+      "suite": "ac196a441e62db76ba2e6cf2be33cb7109410929a8ec09fa5cca4442dc021e90"
+    }
+  },
+  "evidence": {
+    "version": "R5-07.1",
+    "revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+    "repo": "a1f1ff220ffa1fb2c51bb84f44a046b8fe58d37296e79c4a1e2d55348bf40dde",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ticket": "40bf9a6c559f18e475bf284d7d69abd33a4ead398a6be98473ae35cdb5deb0a2",
+    "location": {
+      "choice": 0,
+      "probes": [
+        {
+          "sites": {
+            "A": {
+              "path": "src/packaging/tags.py",
+              "revision": "28c1a05d571d15a3c54c1dedc2ce0e503d486697",
+              "symbol": "_normalize_string",
+              "function_start": 122,
+              "start": 122,
+              "end": 123,
+              "sha256": "cf7e2a9d40c124c821fe98f22dc10745f84e5abac509fe7f6b1b2c0c5941c391"
+            }
+          },
+          "observations": [
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                "Acme linux"
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                "OS 9_2"
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                "test arch_v8"
+              ]
+            },
+            {
+              "events": [
+                [
+                  2,
+                  "line",
+                  ""
+                ],
+                [
+                  2,
+                  "return",
+                  ""
+                ]
+              ],
+              "value": [
+                "value",
+                "cpu_x64"
+              ]
+            }
+          ],
+          "matched": true
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "answer": {
+          "fix": {
+            "at": "A:2",
+            "expr": "return string.replace(' ', '_').replace('.', '_').replace('-', '_')"
+          },
+          "guard": {
+            "at": "A:2",
+            "expr": "if not isinstance(string, str): return string"
+          },
+          "mode": "single",
+          "other": {
+            "at": "A:2",
+            "expr": "return string.replace(' ', '_').replace('.', '_').replace('-', '_')"
+          },
+          "third": {
+            "at": "A:2",
+            "expr": "return string.replace(' ', '_').replace('.', '_').replace('-', '_')"
+          }
+        },
+        "error": null,
+        "turn": {
+          "request_sha256": "ccf00cea899b4c81c033e37988db82f7c35bed8086dc24deb8ae9bad665d3eb8",
+          "elapsed_ms": 58104,
+          "elapsed_ns": 58102921594,
+          "version": "0.13.4",
+          "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "finish": "stop",
+          "response": "{\n  \"fix\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return string.replace(' ', '_').replace('.', '_').replace('-', '_')\"\n  },\n  \"guard\": {\n    \"at\": \"A:2\",\n    \"expr\": \"if not isinstance(string, str): return string\"\n  },\n  \"mode\": \"single\"\n  ,\n  \"other\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return string.replace(' ', '_').replace('.', '_').replace('-', '_')\"\n  }\n  ,\n  \"third\": {\n    \"at\": \"A:2\",\n    \"expr\": \"return string.replace(' ', '_').replace('.', '_').replace('-', '_')\"\n  }\n}",
+          "usage": {
+            "prompt_tokens": 355,
+            "completion_tokens": 159,
+            "total_tokens": 514
+          },
+          "sha256": "64af0aa5b0fa9d9c8150a1b2332b32dce95b6af43054e308538806f9c92ab5ef"
+        },
+        "rejections": [],
+        "executed": true,
+        "selected": [
+          {
+            "at": "A:2",
+            "expr": "return string.replace(' ', '_').replace('.', '_').replace('-', '_')"
+          }
+        ],
+        "patch": "3aa6315e861b993575774fced20f57f044a66d1bc92e8cfb6e1aca73eb66a350",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "Acme_linux"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "OS_9_2"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "test_arch_v8"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "cpu_x64"
+            ]
+          }
+        ],
+        "feedback": {
+          "failed": [],
+          "repaired": [
+            0,
+            1,
+            2
+          ],
+          "regressed": [],
+          "exceptions": [],
+          "outcomes": "1b1a54dc39cc4cd426918f6a8e1bd16e0230398933ca169b39df12abd221f5d3"
+        }
+      }
+    ],
+    "points": {
+      "samples": [
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                10
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                10
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                6
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                6
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                12
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                12
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "_normalize_string",
+            2,
+            "line",
+            {
+              "string": [
+                "str",
+                7
+              ]
+            }
+          ],
+          [
+            "_normalize_string",
+            2,
+            "return",
+            {
+              "string": [
+                "str",
+                7
+              ]
+            }
+          ]
+        ]
+      ],
+      "points": {
+        "A:2": {
+          "expr": "string.replace('.', '_').replace('-', '_')",
+          "kind": "Return",
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "stable": [
+            3
+          ],
+          "reads": [
+            ".replace",
+            "string"
+          ],
+          "writes": [],
+          "definitions": [],
+          "uses": [],
+          "controls": [],
+          "edges": {},
+          "calls": []
+        }
+      },
+      "probes": []
+    },
+    "rules": [],
+    "origin": "written",
+    "calls": [
+      {
+        "request": "a06554660e5ea5b4ddaf1e89e4d66c6b952fd65d51fa0dbe4ea040d989a93b69",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "Acme linux"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "OS 9_2"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "test arch_v8"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "cpu_x64"
+            ]
+          }
+        ]
+      },
+      {
+        "request": "289d998fdcf8ecc1f5fe9da47d9c352c0618ba5b63c8c7c8ee6cb8bd588942ad",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  "Acme linux"
+                ],
+                [
+                  [
+                    "_normalize_string",
+                    2,
+                    "line",
+                    {
+                      "string": [
+                        "str",
+                        10
+                      ]
+                    }
+                  ],
+                  [
+                    "_normalize_string",
+                    2,
+                    "return",
+                    {
+                      "string": [
+                        "str",
+                        10
+                      ]
+                    }
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  "OS 9_2"
+                ],
+                [
+                  [
+                    "_normalize_string",
+                    2,
+                    "line",
+                    {
+                      "string": [
+                        "str",
+                        6
+                      ]
+                    }
+                  ],
+                  [
+                    "_normalize_string",
+                    2,
+                    "return",
+                    {
+                      "string": [
+                        "str",
+                        6
+                      ]
+                    }
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  "test arch_v8"
+                ],
+                [
+                  [
+                    "_normalize_string",
+                    2,
+                    "line",
+                    {
+                      "string": [
+                        "str",
+                        12
+                      ]
+                    }
+                  ],
+                  [
+                    "_normalize_string",
+                    2,
+                    "return",
+                    {
+                      "string": [
+                        "str",
+                        12
+                      ]
+                    }
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              [
+                [
+                  "value",
+                  "cpu_x64"
+                ],
+                [
+                  [
+                    "_normalize_string",
+                    2,
+                    "line",
+                    {
+                      "string": [
+                        "str",
+                        7
+                      ]
+                    }
+                  ],
+                  [
+                    "_normalize_string",
+                    2,
+                    "return",
+                    {
+                      "string": [
+                        "str",
+                        7
+                      ]
+                    }
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "request": "5124b0d9028b4a2ad77f3f612df635697713c0fdde152d3788ce5338af2916a6",
+        "observed": [
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "Acme_linux"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "OS_9_2"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "test_arch_v8"
+            ]
+          },
+          {
+            "events": [
+              [
+                2,
+                "line",
+                ""
+              ],
+              [
+                2,
+                "return",
+                ""
+              ]
+            ],
+            "value": [
+              "value",
+              "cpu_x64"
+            ]
+          }
+        ]
+      }
+    ],
+    "patch": "2e095f0b9ea374382677ffa9e490e2c719afd0dfa59cdec2520c28438a98b485"
+  },
+  "ticket": {
+    "issue": "src/packaging/tags.py _normalize_string Platform compatibility tags still contain spaces on systems whose platform description has word separators. Normalize every space to an underscore, preserving the current handling of dots, dashes, case and existing underscores.",
+    "examples": [
+      {
+        "args": [
+          "Acme linux"
+        ],
+        "actual": "Acme linux",
+        "expected": "Acme_linux"
+      },
+      {
+        "args": [
+          "OS 9.2"
+        ],
+        "actual": "OS 9_2",
+        "expected": "OS_9_2"
+      },
+      {
+        "args": [
+          "test arch-v8"
+        ],
+        "actual": "test arch_v8",
+        "expected": "test_arch_v8"
+      },
+      {
+        "args": [
+          "cpu_x64"
+        ],
+        "actual": "cpu_x64",
+        "expected": "cpu_x64"
+      }
+    ]
+  }
+}

@@ -11,9 +11,26 @@ from aetheros.history.snapshot import digest
 from aetheros.workbench import causal_context, grounded_revision, evidence_search
 
 
-async def repair(repo, ticket, target, prior=None, *, model=True, selection=False):
+async def repair(
+    repo,
+    ticket,
+    target,
+    prior=None,
+    *,
+    model=True,
+    selection=False,
+    intervention=False,
+    branch_diagnosis=False,
+    refine=False,
+):
     """Rebuild a confirmed location. Neither target nor model receives a hidden test."""
-    if selection:
+    if refine:
+        require(intervention and model and not selection, "refine needs intervention model")
+        from scripts import aetheros_intervention_refine as strategy
+    elif intervention:
+        require(not selection, "conflicting model modes")
+        from scripts import aetheros_intervention as strategy
+    elif selection:
         from scripts import aetheros_semantic_choice as strategy
     else:
         strategy = agent
@@ -34,7 +51,9 @@ async def repair(repo, ticket, target, prior=None, *, model=True, selection=Fals
     rows = []
     candidate = None
     points = {}
-    if model:
+    if intervention and not model:
+        rows, candidate, points = await strategy.solve(repo, ticket, hit, None, trace)
+    elif model:
         if prior:
             turns = iter(r["turn"] for r in prior["attempts"])
             client = engine.prior.long_agent.transport(engine.MODEL)
@@ -50,7 +69,16 @@ async def repair(repo, ticket, target, prior=None, *, model=True, selection=Fals
                 rows, candidate, points = await strategy.solve(repo, ticket, hit, ask, trace)
     origin = ("selected" if selection else "written") if candidate else None
     fallback = []
-    if not candidate and not any(r["error"] == "incomplete_execution" for r in rows):
+    if branch_diagnosis:
+        require(intervention, "branch diagnosis requires intervention mode")
+        from scripts import aetheros_branch_probe
+
+        points["branch_diagnosis"] = aetheros_branch_probe.diagnose(repo, ticket, hit, trace)
+    if intervention:
+        fallback = points["probes"]
+        if candidate and not rows:
+            origin = "rule"
+    elif not candidate and not any(r["error"] == "incomplete_execution" for r in rows):
         fallback, candidate = await agent.search.retry.solve(
             repo, grounded_revision.ground(ticket, hit), hit, None, trace=trace, mode="rules"
         )
@@ -99,6 +127,9 @@ def propose(cfg):
             cfg["confirmed"],
             prior,
             model=not cfg.get("rules"),
+            refine=cfg.get("refine") is True,
+            branch_diagnosis=cfg.get("branch_diagnosis") is True,
+            intervention=cfg.get("intervention") is True,
             selection=cfg.get("selection") is True,
         )
     )
