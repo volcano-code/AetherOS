@@ -1,0 +1,469 @@
+{
+  "T01": {
+    "repo": "boltons",
+    "parent": "e66cade323f5c11cebb4bd0f099e634b245adccd",
+    "issue": "Constructing a bit string accepts an integer too large for its explicit length. Values that fit should still work.",
+    "inputs": [
+      [
+        8,
+        3
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          8,
+          3
+        ]
+      ],
+      [
+        "value",
+        [
+          7,
+          3
+        ]
+      ],
+      [
+        "error",
+        "ValueError"
+      ]
+    ],
+    "expected": [
+      [
+        "error",
+        "ValueError"
+      ],
+      [
+        "value",
+        [
+          7,
+          3
+        ]
+      ],
+      [
+        "error",
+        "ValueError"
+      ]
+    ],
+    "adapter": "s=N()\nENTRY(s,*x)\nreturn [s.val,s.len]"
+  },
+  "T02": {
+    "repo": "python-dotenv",
+    "parent": "68ea2d10dd8e97e6dea67c32742085f27729e3fe",
+    "issue": "An initial UTF-8 byte order mark in a dotenv text stream becomes part of the first variable. Keep ordinary stream contents unchanged.",
+    "inputs": [
+      [
+        "\ufeffA=1"
+      ],
+      [
+        "A=1"
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        "\ufeffA=1"
+      ],
+      [
+        "value",
+        "A=1"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "A=1"
+      ],
+      [
+        "value",
+        "A=1"
+      ]
+    ],
+    "adapter": "global Position\nfrom io import StringIO\nPosition=N(start=lambda:0)\ns=N()\nENTRY(s,StringIO(x[0]))\nreturn s.string"
+  },
+  "T03": {
+    "repo": "humanize",
+    "parent": "5cb0323fa93ea9b70da385f521da8df70861963a",
+    "issue": "Formatting a metric SI measurement with low precision crashes for some magnitudes. Keep the decimal places valid.",
+    "inputs": [
+      [
+        123,
+        "g",
+        1
+      ],
+      [
+        1,
+        "g",
+        3
+      ]
+    ],
+    "actual": [
+      [
+        "error",
+        "ValueError"
+      ],
+      [
+        "value",
+        "1.00 g"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "123 g"
+      ],
+      [
+        "value",
+        "1.00 g"
+      ]
+    ],
+    "adapter": "global math\nimport math\nreturn ENTRY(*x)"
+  },
+  "T04": {
+    "repo": "click",
+    "parent": "1dee2552f3555b4299f00d03b4bd971f1ce89555",
+    "issue": "A CLI argument with two parameter declarations is silently accepted. Reject ambiguous declarations and continue normalizing single names.",
+    "inputs": [
+      [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      [
+        [
+          "my-name"
+        ]
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          "a",
+          [
+            "b"
+          ],
+          []
+        ]
+      ],
+      [
+        "value",
+        [
+          "my_name",
+          [
+            "my-name"
+          ],
+          []
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "error",
+        "TypeError"
+      ],
+      [
+        "value",
+        [
+          "my_name",
+          [
+            "my-name"
+          ],
+          []
+        ]
+      ]
+    ],
+    "adapter": "return ENTRY(N(),x[0],True)"
+  },
+  "T05": {
+    "repo": "packaging",
+    "parent": "68cdb4d400823b401c1a40969964f509636a8094",
+    "issue": "The macOS wheel compatibility tags contain a misspelled fat binary format for some CPU architectures.",
+    "inputs": [
+      [
+        [
+          10,
+          6
+        ],
+        "x86_64"
+      ],
+      [
+        [
+          10,
+          3
+        ],
+        "i386"
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          "x86_64",
+          "intel",
+          "fat64",
+          "fat32",
+          "universal2",
+          "universal"
+        ]
+      ],
+      [
+        "value",
+        []
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          "x86_64",
+          "intel",
+          "fat64",
+          "fat3",
+          "universal2",
+          "universal"
+        ]
+      ],
+      [
+        "value",
+        []
+      ]
+    ],
+    "adapter": "return ENTRY(tuple(x[0]),x[1])"
+  },
+  "T06": {
+    "repo": "packaging",
+    "parent": "332d716676eb934b67ede4054a3e3e0d4022b2d3",
+    "issue": "A lock filename with a trailing newline is incorrectly accepted. Match the entire pylock filename.",
+    "inputs": [
+      [
+        "pylock.test.toml\n"
+      ],
+      [
+        "pylock.toml"
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        true
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        false
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "adapter": "global _PYLOCK_FILE_NAME_RE\n_PYLOCK_FILE_NAME_RE=re.compile(r'^pylock\\.([^.]+)\\.toml$')\nreturn ENTRY(N(name=x[0]))"
+  },
+  "T07": {
+    "repo": "more-itertools",
+    "parent": "fdbd43c569feb4388302ddee0551d18edd39fadc",
+    "issue": "When a partial Cartesian product repeats a one-shot iterator the copies consume each other. Match the behavior for reusable sequences.",
+    "inputs": [
+      [
+        [
+          1,
+          2
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      [
+        "value",
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    "adapter": "global tee\nfrom itertools import tee\nreturn list(ENTRY(iter(x[0]),repeat=x[1]))"
+  },
+  "T08": {
+    "repo": "click",
+    "parent": "f1a846081b241c742c9700354ebe16f56c1c28fc",
+    "issue": "Automatic short help for a command stops in the middle of a word containing a period. Keep real sentence endings.",
+    "inputs": [
+      [
+        "Use foo.bar as input. More"
+      ],
+      [
+        "Print output. More"
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        "Use foo."
+      ],
+      [
+        "value",
+        "Print output."
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "Use foo.bar as input."
+      ],
+      [
+        "value",
+        "Print output."
+      ]
+    ],
+    "adapter": "return ENTRY(*x)"
+  },
+  "T09": {
+    "repo": "click",
+    "parent": "8efb348e2bc820aeba60d4cce6939708c6b2b11c",
+    "issue": "Empty options metavar creates a spurious blank piece in command usage. Keep positional parameters.",
+    "inputs": [
+      [
+        "",
+        [
+          "NAME"
+        ]
+      ],
+      [
+        "[OPTIONS]",
+        []
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        [
+          "",
+          "NAME"
+        ]
+      ],
+      [
+        "value",
+        [
+          "[OPTIONS]"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          "NAME"
+        ]
+      ],
+      [
+        "value",
+        [
+          "[OPTIONS]"
+        ]
+      ]
+    ],
+    "adapter": "s=N(options_metavar=x[0],get_params=lambda ctx:[N(get_usage_pieces=lambda c:x[1])])\nreturn ENTRY(s,None)"
+  },
+  "T10": {
+    "repo": "click",
+    "parent": "ef11be6e49e19a055fe7e5a89f0f1f4062c68dba",
+    "issue": "An empty automatic environment variable should count as absent for a command line option.",
+    "inputs": [
+      [
+        "",
+        "APP"
+      ],
+      [
+        "a",
+        "APP"
+      ]
+    ],
+    "actual": [
+      [
+        "value",
+        ""
+      ],
+      [
+        "value",
+        "a"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        null
+      ],
+      [
+        "value",
+        "a"
+      ]
+    ],
+    "adapter": "global os,super\nos=N(environ={x[1]+'_FLAG':x[0]})\nsuper=lambda *a:N(resolve_envvar_value=lambda ctx:None)\ns=N(name='flag',allow_from_autoenv=True)\nreturn ENTRY(s,N(auto_envvar_prefix=x[1]))"
+  }
+}

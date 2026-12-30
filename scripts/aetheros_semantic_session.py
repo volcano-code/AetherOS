@@ -19,6 +19,8 @@ async def repair(
     *,
     model=True,
     contrast=False,
+    portfolio=False,
+    portfolio_retry=False,
     profile=None,
     root=None,
     selection=False,
@@ -28,7 +30,17 @@ async def repair(
 ):
     """Rebuild a confirmed location. Neither target nor model receives a hidden test."""
     profile = profile or engine.MODEL
-    if contrast:
+    require(not portfolio_retry or portfolio, "retry needs portfolio")
+    if portfolio:
+        require(
+            not (contrast or refine or selection or intervention or branch_diagnosis),
+            "conflicting portfolio strategy",
+        )
+        if portfolio_retry:
+            from scripts import aetheros_portfolio_retry as strategy
+        else:
+            from scripts import aetheros_portfolio as strategy
+    elif contrast:
         require(
             not (refine or selection or intervention or branch_diagnosis),
             "contrast is a standalone strategy",
@@ -61,7 +73,7 @@ async def repair(
     rows = []
     candidate = None
     points = {}
-    if (intervention or contrast) and not model:
+    if (intervention or contrast or portfolio) and not model:
         rows, candidate, points = await strategy.solve(repo, ticket, hit, None, trace)
     elif model:
         if prior:
@@ -84,7 +96,9 @@ async def repair(
         from scripts import aetheros_branch_probe
 
         points["branch_diagnosis"] = aetheros_branch_probe.diagnose(repo, ticket, hit, trace)
-    if intervention or contrast:
+    if portfolio and candidate:
+        origin = "rule" if points["attempts"][points["choice"]]["origin"] == "rules" else "written"
+    if intervention or contrast or portfolio:
         fallback = points["probes"]
         if candidate and not rows:
             origin = "rule"
@@ -121,7 +135,7 @@ def local_profile(cfg, replay=False):
     if settings is None:
         return engine.MODEL, None
     require(
-        cfg.get("contrast") is True
+        (cfg.get("contrast") is True or cfg.get("portfolio") is True)
         and not cfg.get("rules")
         and isinstance(settings, dict)
         and set(settings) == {"name", "pin", "root"},
@@ -159,6 +173,8 @@ def propose(cfg):
             cfg["confirmed"],
             prior,
             model=not cfg.get("rules"),
+            portfolio_retry=cfg.get("portfolio_retry") is True,
+            portfolio=cfg.get("portfolio") is True,
             contrast=cfg.get("contrast") is True,
             profile=profile,
             root=model_root,

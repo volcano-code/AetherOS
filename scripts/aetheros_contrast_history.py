@@ -13,8 +13,8 @@ from aetheros.workbench.local_repository import git, ENV
 BASE = "7041a7c2997f756dbecb92b8a77fa90a256ad9ef"
 
 
-def old_ids():
-    paths = git(EV.parents[2], "ls-tree", "-r", "--name-only", BASE).decode().splitlines()
+def old_ids(base=BASE):
+    paths = git(EV.parents[2], "ls-tree", "-r", "--name-only", base).decode().splitlines()
     ids = set()
     for name in paths:
         if Path(name).suffix not in {
@@ -29,7 +29,7 @@ def old_ids():
             ".yml",
         }:
             continue
-        data = git(EV.parents[2], "cat-file", "blob", BASE + ":" + name)
+        data = git(EV.parents[2], "cat-file", "blob", base + ":" + name)
         ids.update(h.decode() for h in re.findall(rb"(?<![0-9a-f])[a-f0-9]{40}(?![0-9a-f])", data))
     return ids
 
