@@ -60,6 +60,12 @@ python -ISB scripts/aetheros_portfolio_score.py verify
 python -ISB scripts/aetheros_portfolio_followup.py verify
 python -ISB scripts/aetheros_portfolio_report.py --check
 (cd docs/evidence/r5-09 && sha256sum -c SHA256SUMS)
+python -ISB scripts/aetheros_response_score.py verify
+python -ISB scripts/aetheros_response_intake.py
+python -ISB scripts/aetheros_response_report.py --check
+python -ISB scripts/aetheros_response_recovery.py verify
+python -ISB scripts/aetheros_response_compat.py
+(cd docs/evidence/r5-10 && sha256sum -c SHA256SUMS)
 python -ISB scripts/aetheros_contrast_native.py
 python -ISB scripts/aetheros_contrast_report.py --check
 (cd docs/evidence/r5-08 && sha256sum -c SHA256SUMS)

@@ -49,7 +49,7 @@ async def reconstruct(roots, tickets, plan, batch, execute):
     return programs
 
 
-def upstream(root, item, answer, active):
+def upstream(root, item, answer, active, *, augment=None):
     specs = [str(root) + "::" + v for v in (item["parent"], answer["fixed"])]
     a, b = map(st.Repository.open, specs)
     try:
@@ -63,6 +63,8 @@ def upstream(root, item, answer, active):
             )
     except (SyntaxError, ValueError, RecursionError):
         return dict(problem="unsupported_snapshot", groups={})
+    if augment:
+        plans = {key: augment(plan, item["repo"]) for key, plan in plans.items()}
     runner = adapted()
     groups = {}
     for selector, plan in plans.items():
@@ -80,8 +82,8 @@ def upstream(root, item, answer, active):
     return dict(problem=None, groups=groups)
 
 
-def grade(roots, tickets, answers, programs):
-    old = old_ids(BASE)
+def grade(roots, tickets, answers, programs, *, base=BASE, augment=None):
+    old = old_ids(base)
     previous = {}
     seen = set()
     checks = {}
@@ -125,16 +127,16 @@ def grade(roots, tickets, answers, programs):
             held={
                 a: oracle.observe(code, driver, ans["inputs"]) for a, (code, _) in active.items()
             },
-            native=upstream(root, item, ans, active) if active else None,
+            native=upstream(root, item, ans, active, augment=augment) if active else None,
         )
         print("graded", k, list(active), flush=True)
     return checks
 
 
-def audit_arm(record, item, arm):
+def audit_arm(record, item, arm, limit=engine.LIMIT):
     attempts = record["attempts"]
     require(
-        len(attempts) <= engine.LIMIT and len({r["patch"] for r in attempts}) == len(attempts),
+        len(attempts) <= limit and len({r["patch"] for r in attempts}) == len(attempts),
         "candidate budget or duplicate",
     )
     passed = []

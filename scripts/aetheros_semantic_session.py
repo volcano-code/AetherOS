@@ -21,6 +21,7 @@ async def repair(
     contrast=False,
     portfolio=False,
     portfolio_retry=False,
+    feedback_repair=False,
     profile=None,
     root=None,
     selection=False,
@@ -31,12 +32,18 @@ async def repair(
     """Rebuild a confirmed location. Neither target nor model receives a hidden test."""
     profile = profile or engine.MODEL
     require(not portfolio_retry or portfolio, "retry needs portfolio")
+    require(
+        not feedback_repair or (portfolio and not portfolio_retry),
+        "feedback repair requires standalone portfolio",
+    )
     if portfolio:
         require(
             not (contrast or refine or selection or intervention or branch_diagnosis),
             "conflicting portfolio strategy",
         )
-        if portfolio_retry:
+        if feedback_repair:
+            from scripts import aetheros_response as strategy
+        elif portfolio_retry:
             from scripts import aetheros_portfolio_retry as strategy
         else:
             from scripts import aetheros_portfolio as strategy
@@ -173,6 +180,7 @@ def propose(cfg):
             cfg["confirmed"],
             prior,
             model=not cfg.get("rules"),
+            feedback_repair=cfg.get("feedback_repair") is True,
             portfolio_retry=cfg.get("portfolio_retry") is True,
             portfolio=cfg.get("portfolio") is True,
             contrast=cfg.get("contrast") is True,

@@ -1,0 +1,567 @@
+{
+  "T01": {
+    "repo": "packaging",
+    "parent": "c34f81d244cbbc679d2b5a238f485afa214385ae",
+    "issue": "TOML integer field lookup accepts booleans even though the expected type is int. Keep optional missing keys.",
+    "inputs": [
+      [
+        {
+          "n": true
+        }
+      ],
+      [
+        {
+          "n": 3
+        }
+      ],
+      [
+        {}
+      ]
+    ],
+    "expected": [
+      [
+        "error",
+        "ValueError"
+      ],
+      [
+        "value",
+        3
+      ],
+      [
+        "value",
+        null
+      ]
+    ],
+    "adapter": "global PylockValidationError\nPylockValidationError=lambda *a,**kw:ValueError()\nreturn ENTRY(x[0],int,'n')"
+  },
+  "T02": {
+    "repo": "packaging",
+    "parent": "28c299e8a823600dd66d4adeb7c7cc98e11089d2",
+    "issue": "Netloc formatting truncates the wrong part of a synthetic label containing several at signs. Keep plain hosts.",
+    "inputs": [
+      [
+        "a:b@c@host",
+        []
+      ],
+      [
+        "host",
+        []
+      ],
+      [
+        "u@h",
+        []
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "host"
+      ],
+      [
+        "value",
+        "host"
+      ],
+      [
+        "value",
+        "h"
+      ]
+    ],
+    "adapter": "global _PEP610_USER_PASS_ENV_VARS_REGEX\n_PEP610_USER_PASS_ENV_VARS_REGEX=re.compile('^XYZ$')\nreturn ENTRY(*x)"
+  },
+  "T03": {
+    "repo": "humanize",
+    "parent": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+    "issue": "Absolute duration overflows for very large negative days in natural time formatting.",
+    "inputs": [
+      [
+        -900000
+      ],
+      [
+        12
+      ],
+      [
+        -2
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        900000
+      ],
+      [
+        "value",
+        12
+      ],
+      [
+        "value",
+        2
+      ]
+    ],
+    "adapter": "global _now,dt\nimport datetime as dt\n_now=lambda:dt.datetime(2020,1,1)\nreturn ENTRY(dt.timedelta(days=x[0])).days"
+  },
+  "T04": {
+    "repo": "boltons",
+    "parent": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+    "issue": "Complement set comparison raises AttributeError for excluded sets. Preserve subset semantics.",
+    "inputs": [
+      [
+        null,
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [],
+        [
+          2
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        true
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "adapter": "global _norm_args_notimplemented\n_norm_args_notimplemented=lambda a:(None,set(a))\nreturn ENTRY(N(_included=None if x[0] is None else set(x[0]),_excluded=set(x[1])),x[2])"
+  },
+  "T05": {
+    "repo": "boltons",
+    "parent": "0c88f25323de3ff85bcca844b9ce6cd171a80392",
+    "issue": "Sorting a segmented barrel list crashes when there are multiple lists. Return sorted items.",
+    "inputs": [
+      [
+        [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "value",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "adapter": "global chain\nfrom itertools import chain\ns=N(lists=x[0],_balance_list=lambda i:None)\nENTRY(s)\nreturn list(chain.from_iterable(s.lists))"
+  },
+  "T06": {
+    "repo": "boltons",
+    "parent": "b9eeaaa7cef93fc72035a5ec0b1aee13146a6c55",
+    "issue": "Apparent index is wrong after dead index intervals are removed from an indexed set.",
+    "inputs": [
+      [
+        [
+          [
+            2,
+            4
+          ]
+        ],
+        6
+      ],
+      [
+        [],
+        3
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        4
+      ],
+      [
+        "value",
+        3
+      ]
+    ],
+    "adapter": "return ENTRY(N(dead_indices=x[0]),x[1])"
+  },
+  "T07": {
+    "repo": "click",
+    "parent": "8929d392781c8113bc569f388c15c47b94f86581",
+    "issue": "Optional argument metavar adds double brackets around an already bracketed choice in command synopsis.",
+    "inputs": [
+      [
+        "[a|b]",
+        false
+      ],
+      [
+        "TEXT",
+        false
+      ],
+      [
+        "STR",
+        true
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "[a|b]"
+      ],
+      [
+        "value",
+        "[TEXT]"
+      ],
+      [
+        "value",
+        "STR"
+      ]
+    ],
+    "adapter": "s=N(metavar=None,type=N(get_metavar=lambda **kw:x[0]),name='foo',deprecated=False,required=x[1],nargs=1)\nreturn ENTRY(s,None)"
+  },
+  "T08": {
+    "repo": "click",
+    "parent": "df1a8f57c3e6467ae277ba487c962239745f392e",
+    "issue": "Environment variable should take precedence over context default when consuming an option value. Explicit values still win.",
+    "inputs": [
+      [
+        null,
+        2,
+        1
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        null,
+        null,
+        1
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        2
+      ],
+      [
+        "value",
+        3
+      ],
+      [
+        "value",
+        1
+      ]
+    ],
+    "adapter": "return ENTRY(N(name='k',value_from_envvar=lambda ctx:x[1]),N(lookup_default=lambda k:x[2]),{'k':x[0]})"
+  },
+  "T09": {
+    "repo": "click",
+    "parent": "7f1d70c54565ec978f49dc78a65299f9e94cd01d",
+    "issue": "Context closes too late after popping the current context. Nested contexts must remain open.",
+    "inputs": [
+      [
+        1,
+        "stop"
+      ],
+      [
+        2,
+        "stay"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          "stop",
+          "pop"
+        ]
+      ],
+      [
+        "value",
+        [
+          "pop"
+        ]
+      ]
+    ],
+    "adapter": "global pop_context\nlog=[]\npop_context=lambda:log.append('pop')\ns=N(_depth=x[0],close=lambda:log.append(x[1]))\nENTRY(s,None,None,None)\nreturn log"
+  },
+  "T10": {
+    "repo": "click",
+    "parent": "a939618ed6096076d46ece7f8a621fe9f25f6d33",
+    "issue": "Command invocation discards the callback return value. A missing callback should still return None.",
+    "inputs": [
+      [
+        5,
+        true
+      ],
+      [
+        1,
+        false
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        5
+      ],
+      [
+        "value",
+        null
+      ]
+    ],
+    "adapter": "return ENTRY(N(callback=(lambda:x[0]) if x[1] else None),N(invoke=lambda f:f(),params={}))"
+  },
+  "T11": {
+    "repo": "click",
+    "parent": "c7299c431933db47c9fab6771e34a9dd46a09415",
+    "issue": "Argument without an explicit nargs should be required by default unless a default value is provided.",
+    "inputs": [
+      [
+        {}
+      ],
+      [
+        {
+          "default": "a"
+        }
+      ],
+      [
+        {
+          "nargs": 2
+        }
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        true
+      ],
+      [
+        "value",
+        false
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "adapter": "global Parameter\nParameter=N(__init__=lambda s,d,**kw:setattr(s,'required',kw['required']))\ns=N()\nENTRY(s,[],**x[0])\nreturn s.required"
+  },
+  "T12": {
+    "repo": "click",
+    "parent": "d8a7cea172977d48a58023b80ca42b76e7ac3956",
+    "issue": "Usage wrapping on narrow terminals ignores the length of a custom prefix. Wide terminals are fine.",
+    "inputs": [
+      [
+        14,
+        "Go: "
+      ],
+      [
+        80,
+        "Go: "
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        [
+          "Go: run ",
+          "\n",
+          8,
+          "\n"
+        ]
+      ],
+      [
+        "value",
+        [
+          8,
+          "\n"
+        ]
+      ]
+    ],
+    "adapter": "global term_len,wrap_text\nterm_len=len\nwrap_text=lambda a,w,**k:len(k['subsequent_indent'])\nout=[]\nENTRY(N(width=x[0],current_indent=0,write=out.append),'run','a',x[1])\nreturn out"
+  },
+  "T13": {
+    "repo": "click",
+    "parent": "a4f5450a2541e2f2f8cacf57f50435eb78422f99",
+    "issue": "Empty help after cleaning whitespace still writes a paragraph. Avoid blank lines for empty text.",
+    "inputs": [
+      [
+        "   "
+      ],
+      [
+        "abc"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        []
+      ],
+      [
+        "value",
+        [
+          "p",
+          "abc"
+        ]
+      ]
+    ],
+    "adapter": "global inspect\nimport inspect,contextlib\nlog=[]\nENTRY(N(help=x[0],deprecated=False),None,N(write_paragraph=lambda:log.append('p'),indentation=contextlib.nullcontext,write_text=log.append))\nreturn log"
+  },
+  "T14": {
+    "repo": "more-itertools",
+    "parent": "08dca284ba5446a026afdc34067b658f9da989eb",
+    "issue": "Equal numeric ranges above the machine size limit raise OverflowError instead of comparing their lengths.",
+    "inputs": [
+      [
+        1000000000000000000000,
+        1000000000000000000000
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        true
+      ],
+      [
+        "value",
+        false
+      ],
+      [
+        "value",
+        true
+      ]
+    ],
+    "adapter": "global numeric_range\nnumeric_range=type('R',(),{'__len__':lambda s:s.n,'_len':property(lambda s:s.n),'_start':0,'_step':1})\na,b=numeric_range(),numeric_range()\na.n,b.n=x\nreturn ENTRY(a,b)"
+  },
+  "T15": {
+    "repo": "humanize",
+    "parent": "772dc48c2ca3785674681db2e476d3b0939fd720",
+    "issue": "Activating a None locale raises an exception instead of resetting the translation to the default.",
+    "inputs": [
+      [
+        null,
+        0
+      ],
+      [
+        "fr",
+        0
+      ],
+      [
+        "en_US",
+        0
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        0
+      ],
+      [
+        "value",
+        1
+      ],
+      [
+        "value",
+        0
+      ]
+    ],
+    "adapter": "global _CURRENT,_TRANSLATIONS\n_CURRENT=N()\n_TRANSLATIONS={None:x[1],'fr':1}\nreturn ENTRY(x[0],'here')"
+  },
+  "T16": {
+    "repo": "python-dotenv",
+    "parent": "6ca2e2ab399c7e41be276bc830f21af3092f5d28",
+    "issue": "Unquoted environment values with consecutive spaces are truncated. Preserve internal spaces and remove comments.",
+    "inputs": [
+      [
+        "foo  bar"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a # not text"
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        "foo  bar"
+      ],
+      [
+        "value",
+        "a"
+      ],
+      [
+        "value",
+        "a"
+      ]
+    ],
+    "adapter": "global _unquoted_value_part,_unquoted_value\n_unquoted_value_part=re.compile(r'([^ \\r\\n]*)')\n_unquoted_value=re.compile(r'([^\\r\\n]*)')\ns=N(v=x[0])\nread=lambda n:(s.v[:n],setattr(s,'v',s.v[n:]))[0]\ns.read=read\ns.peek=lambda n:s.v[:n]\ns.read_regex=lambda r:(read(len(r.match(s.v)[0])),)\nreturn ENTRY(s)"
+  },
+  "T17": {
+    "repo": "python-dotenv",
+    "parent": "c5f5a8f9c3bbe72bcdb1f3e236037393fadff365",
+    "issue": "Empty self referential variable substitutions leave a placeholder in dotenv values.",
+    "inputs": [
+      [
+        {
+          "A": "${A}"
+        }
+      ],
+      [
+        {
+          "A": "ok"
+        }
+      ]
+    ],
+    "expected": [
+      [
+        "value",
+        {
+          "A": ""
+        }
+      ],
+      [
+        "value",
+        {
+          "A": "ok"
+        }
+      ]
+    ],
+    "adapter": "global os,__posix_variable\nos=N(getenv=lambda n,d:d)\n__posix_variable=re.compile(r'\\$\\{[^}]*\\}')\nreturn ENTRY(x[0])"
+  }
+}

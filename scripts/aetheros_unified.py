@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts import aetheros_issue as triage
+from scripts import aetheros_reproduce as triage
 from scripts import aetheros_causal_propose as engine, aetheros_causal_contract as tests
 from aetheros.history.admission import require
 from aetheros.history.snapshot import digest
@@ -150,6 +150,13 @@ class Session:
         self.checksum = None
 
     def prepare(self):
+        if self.cfg.get("feedback_repair"):
+            require(
+                self.cfg["feedback_repair"] is True
+                and self.cfg.get("portfolio") is True
+                and not self.cfg.get("portfolio_retry"),
+                "enable feedback repair without portfolio_retry",
+            )
         if self.cfg.get("portfolio_retry"):
             require(self.cfg.get("portfolio") is True, "additional round requires portfolio")
         if self.cfg.get("portfolio") or self.cfg.get("contrast") or "local_model" in self.cfg:
@@ -299,6 +306,7 @@ class Session:
 
 def delivery_version(cfg):
     for flag, version in [
+        ("feedback_repair", "R5-10"),
         ("portfolio", "R5-09"),
         ("contrast", "R5-08"),
         ("intervention", "R5-07"),
@@ -382,7 +390,7 @@ def intervention_notes(report):
     notes = [f"动态追踪 · {sum(bool(v) for v in facts['samples'])} 个公开输入有变量快照"]
     if "attempts" in facts:
         for i, r in enumerate(facts["attempts"]):
-            if i == facts.get("round_two_start"):
+            if i == facts.get("round_two_start") or r.get("round") == 2:
                 notes.append("根据首轮失败反馈再次生成")
             origin = "模型" if r["origin"] == "model" else "规则"
             chosen = " · 已选中" if i == facts["choice"] else ""
@@ -431,7 +439,11 @@ def console(job):
                 if job.cfg.get("rules")
                 else "本地 Qwen3 8B 与规则"
             )
-            version = triage.VERSION if job.cfg.get("diagnose") else "R5-03.6"
+            version = (
+                job.report.get("diagnosis", job.report).get("version", triage.VERSION)
+                if job.cfg.get("diagnose")
+                else "R5-03.6"
+            )
             if job.cfg.get("semantic"):
                 version = "R5-06 · 候选选择" if job.cfg.get("selection") else "R5-06 · 语义编辑"
             if job.cfg.get("intervention"):
@@ -456,6 +468,8 @@ def console(job):
                         )
                         + " 与规则协同"
                     )
+            if job.cfg.get("feedback_repair"):
+                version = "R5-10 · 语句编辑与执行反馈"
             buttons = ""
             if job.state in STEPS:
                 op, label = STEPS[job.state]
@@ -469,6 +483,8 @@ def console(job):
             notes = []
             if report.get("question"):
                 notes.append(report["question"])
+            if report.get("inferred"):
+                notes.append(f"已从原版本自动获取 {report['inferred']} 组实际输出")
             if report.get("confirmed"):
                 path, name, line = report["confirmed"]
                 notes.append(f"两次复现一致 · {path}:{line} · {name}")
@@ -482,7 +498,7 @@ def console(job):
             panel = "<pre>" + html.escape(chr(10).join(notes)) + "</pre>" if notes else ""
             page = f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>AetherOS · 统一修复工作台</title><style>body{{max-width:880px;margin:5vh auto;padding:18px;background:#eff5f3;color:#153d3b;font:16px/1.65 system-ui;overflow-wrap:anywhere}}pre,article{{background:white;padding:18px;white-space:pre-wrap;border-radius:10px}}button{{background:#086759;color:white;border:none;border-radius:7px;font:inherit;padding:10px 18px;margin:8px 10px 0 0;cursor:pointer}}button+button{{background:#893e32}}</style>
-<b>AetherOS　/　R5-09 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
+<b>AetherOS　/　R5-10 · 本机工作台</b><h1>复现与修复 · {html.escape(job.state)}</h1>
 <article>{html.escape(job.issue)}</article><p>{mode} · {version}　{html.escape(job.cfg["source"].rsplit("::", 1)[-1])}</p><p>绑定摘要　{job.binding}</p>{panel}<pre>{html.escape(job.patch or "暂无补丁")}</pre>
 <form method="post">{buttons}</form><p>{html.escape(job.message)}</p>
 <details open><summary>提案与执行记录</summary><pre>{info}</pre></details></html>"""
